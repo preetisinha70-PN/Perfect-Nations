@@ -1,0 +1,160 @@
+<!-- ===========================================================================
+PERFECT NATIONS - HOMEPAGE - SECTION 04 - MEMBERSHIP: FOLLOW THE MONEY THAT BUILDS NATIONS - v1.0 - 2026-11-28
+v1.0 (homepage v14.0, 28 Nov 2026), the President and CEO: "a membership and subscription. They first sign up; a
+  teaser, then a fee for the full subscription." Three ways in, side by side:
+  Free: State of Nations every Monday, the live newswire and every public blueprint. Join free opens /subscribe/
+    (the Jetpack newsletter form already on the site).
+  Pro: the Data Room of every nation covered: the Solutions, the capital already committed as a spreadsheet, the
+    Living Line and the asset ledger. Until the Pro checkout opens, Request Pro access opens the Contact page on
+    Request the deal pipeline (?about=pipeline). No price is shown until the President and CEO sets one.
+  Institutions: seats for a whole team and a briefing for one nation: Ask about team seats (?about=briefing).
+Ground: Lagoon to Depth; the Pro card carries the gold edge. Gold only for the actions.
+Phones: one column in the order a visitor joins (Free, then Pro, then Institutions), buttons across the full width.
+Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
+=========================================================================== -->
+<style>
+#pn-members{
+  --bg:#0F4C5C; --bg2:#082A30;
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.82); --dim:rgba(245,241,232,.60); --hair:rgba(245,241,232,.16);
+  --g:#E3C258; --gs:#F0D68F; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  padding:clamp(34px,6vh,64px) 0 clamp(34px,6vh,62px);
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+  background:
+    radial-gradient(50% 80% at 50% 0%, rgba(227,194,88,.12) 0%, transparent 66%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+#pn-members *,#pn-members *::before,#pn-members *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-members),
+.elementor-widget:has(#pn-members),
+.e-con-inner:has(#pn-members),
+.e-con:has(#pn-members){
+  padding-top:0 !important; padding-bottom:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-members h2,#pn-members h3,#pn-members p{ text-shadow:none !important; margin:0; }
+#pn-members a{ text-decoration:none; }
+#pn-members .pnmb-in{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+#pn-members .pnmb-top{ text-align:center; max-width:760px; margin:0 auto; }
+#pn-members .pnmb-eb{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--g);
+}
+#pn-members .pnmb-eb::before,#pn-members .pnmb-eb::after{ content:""; width:26px; height:1px; background:rgba(var(--grgb),.7); }
+#pn-members h2.pnmb-h{
+  margin-top:12px; font-family:var(--hd); font-weight:600; font-size:clamp(2.3rem,4.8vw,4.4rem); line-height:.94; letter-spacing:-.022em;
+  color:var(--fg) !important; text-transform:none; text-wrap:balance;
+}
+#pn-members .pnmb-line{ margin:14px auto 0; max-width:52ch; font-size:clamp(1.02rem,1.25vw,1.18rem); line-height:1.45; color:var(--mut); text-wrap:balance; }
+
+#pn-members ul.pnmb-tiers{
+  list-style:none; margin:clamp(22px,3.6vh,36px) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2vw,24px); align-items:stretch;
+}
+#pn-members .pnmb-t{
+  position:relative; margin:0; padding:clamp(22px,2.4vw,30px); border-radius:16px;
+  border:1px solid var(--hair); background:rgba(245,241,232,.04);
+  display:flex; flex-direction:column; gap:10px;
+}
+#pn-members .pnmb-t--pro{
+  border-color:rgba(var(--grgb),.75);
+  background:linear-gradient(165deg, rgba(227,194,88,.16) 0%, rgba(245,241,232,.05) 45%, rgba(8,42,48,.2) 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.28), 0 0 0 1px rgba(var(--grgb),.18) inset;
+}
+#pn-members .pnmb-k{
+  font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--dim);
+}
+#pn-members .pnmb-t--pro .pnmb-k{ color:var(--g); }
+#pn-members h3.pnmb-n{
+  font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,2.6vw,2.4rem); line-height:1; letter-spacing:-.01em;
+  color:var(--fg) !important; text-transform:none;
+}
+#pn-members .pnmb-p{ font-family:var(--hd); font-size:1.05rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
+#pn-members ul.pnmb-f{ list-style:none; margin:6px 0 0; padding:0; border-top:1px solid var(--hair); flex:1 1 auto; }
+#pn-members .pnmb-f li{
+  position:relative; margin:0; padding:9px 0 9px 22px; border-bottom:1px solid var(--hair);
+  font-size:.98rem; line-height:1.35; color:var(--mut);
+}
+#pn-members .pnmb-f li::before{
+  content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; transform:rotate(45deg);
+  border:1px solid rgba(var(--grgb),.8);
+}
+#pn-members .pnmb-t--pro .pnmb-f li::before{ background:var(--g); }
+#pn-members .pnmb-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; margin-top:8px; padding:13px 22px 11px;
+  border-radius:999px; border:1px solid rgba(227,194,88,.55); color:var(--g);
+  font-family:var(--hd); font-size:.84rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:transform .25s ease, background .25s ease, border-color .25s ease;
+}
+#pn-members .pnmb-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-members .pnmb-btn:hover{ transform:translateY(-2px); border-color:var(--g); background:rgba(227,194,88,.10); }
+#pn-members .pnmb-btn:hover::after{ transform:translateX(5px); }
+#pn-members .pnmb-btn:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+#pn-members .pnmb-t--pro .pnmb-btn{ background:var(--g); color:#1A140C; border-color:var(--g); box-shadow:0 14px 36px rgba(227,194,88,.26); }
+#pn-members .pnmb-t--pro .pnmb-btn:hover{ background:var(--gs); }
+#pn-members .pnmb-note{ margin-top:16px; text-align:center; font-size:.9rem; color:var(--dim); }
+
+@media (max-width:900px){
+  #pn-members ul.pnmb-tiers{ grid-template-columns:minmax(0,1fr); max-width:520px; margin-left:auto; margin-right:auto; }
+}
+@media (max-width:600px){
+  #pn-members h2.pnmb-h{ font-size:2.35rem; }
+  #pn-members .pnmb-line{ font-size:1rem; }
+  #pn-members .pnmb-t{ padding:20px; }
+  #pn-members h3.pnmb-n{ font-size:1.8rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-members .pnmb-btn,#pn-members .pnmb-btn::after{ transition:none; }
+}
+</style>
+
+<section id="pn-members" aria-labelledby="pnmb-h">
+  <div class="pnmb-in">
+    <div class="pnmb-top">
+      <p class="pnmb-eb">Membership</p>
+      <h2 class="pnmb-h" id="pnmb-h">Follow the money that builds nations.</h2>
+      <p class="pnmb-line">Join free for the newswire every Monday. Go Pro for the Data Room of every nation: the Solutions, the capital already committed and the gap still open.</p>
+    </div>
+
+    <ul class="pnmb-tiers">
+      <li class="pnmb-t">
+        <p class="pnmb-k">Free</p>
+        <h3 class="pnmb-n">Member</h3>
+        <p class="pnmb-p">Free, for everyone</p>
+        <ul class="pnmb-f">
+          <li>State of Nations, every Monday</li>
+          <li>The newswire for development finance, live</li>
+          <li>Every national blueprint</li>
+        </ul>
+        <a class="pnmb-btn" href="https://perfectnations.com/subscribe/">Join free</a>
+      </li>
+      <li class="pnmb-t pnmb-t--pro">
+        <p class="pnmb-k">Pro</p>
+        <h3 class="pnmb-n">Data Room</h3>
+        <p class="pnmb-p">Annual subscription</p>
+        <ul class="pnmb-f">
+          <li>The Data Room of every nation covered</li>
+          <li>Every Solution, with what Perfect Nations advises</li>
+          <li>Capital already committed, as a spreadsheet to download</li>
+          <li>The Living Line and the asset ledger of each nation</li>
+        </ul>
+        <a class="pnmb-btn" href="https://perfectnations.com/contact/?about=pipeline">Request Pro access</a>
+      </li>
+      <li class="pnmb-t">
+        <p class="pnmb-k">Institutions</p>
+        <h3 class="pnmb-n">Team</h3>
+        <p class="pnmb-p">For banks, funds, ministries and missions</p>
+        <ul class="pnmb-f">
+          <li>Pro for every seat on your team</li>
+          <li>A briefing with Perfect Nations on one nation</li>
+        </ul>
+        <a class="pnmb-btn" href="https://perfectnations.com/contact/?about=briefing">Ask about team seats</a>
+      </li>
+    </ul>
+    <p class="pnmb-note">Every figure carries its source and its year. Not investment advice.</p>
+  </div>
+</section>
