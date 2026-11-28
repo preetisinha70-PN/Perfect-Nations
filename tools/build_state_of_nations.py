@@ -61,7 +61,8 @@ OUT = PAGES / 'state-of-nations.html'
 NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 
-VERSION = '9.4'  # v9.4: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)  # Now possible with AI: each Solution names what AI makes possible, after the finance (Preeti Sinha, President and CEO, 24 Nov 2026)
+VERSION = '10.0'  # v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
+# v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
 # 9.1: each standard filter shows the Solutions designed for it (the President and CEO, 21 Nov 2026)
 # 8.5: Solutions No. 45 to 50: Cameroon, Chad, Cuba, Iraq, Palestine and Nigeria, after Energy and Health were re-measured (the Steward-General, 12 Nov 2026)
@@ -339,15 +340,19 @@ def std_chips(stds):
     return '<ul class="sn-std">%s</ul>' % ''.join(('<li class="is-lead" title="Designed for %s">%s</li>' % (a(s), a(s))) if i == 0 else '<li>%s</li>' % a(s) for i, s in enumerate(stds))
 
 
+LOCK_ROW = ('<div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span>'
+            '<a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div>')
+
+
 def solution_card(s):
     """A Perfect Nations Solution: nation and number, the name, the idea, The challenge, What Perfect Nations
     advises, the standards it moves and Read the Solution (the reader opens on the page)."""
     no = int(s['no'])
     stds = s.get('standards', [])
     bp = ' data-bp="%s"' % a(s['blueprint']) if str(s.get('blueprint', '')).startswith('https://') else ''
-    rows = [(t, s.get(k)) for t, k in (('The challenge', 'challenge'), ('What Perfect Nations advises', 'advises')) if s.get(k)]
-    # v9.3: Now possible with AI, after the finance (24 Nov 2026)
-    ai = '<div class="sn-ai"><dt>Now possible with Perfect Nations Intelligence</dt><dd>%s</dd></div>' % a(s['ai']) if s.get('ai') else ''
+    rows = [(t, s.get(k)) for t, k in (('The challenge', 'challenge'),) if s.get(k)]
+    # v10.0: What Perfect Nations advises (and the AI line) is in the Data Room: never written into the page
+    ai = LOCK_ROW
     return ''.join([
         '<li class="sn-c" data-no="%d" data-std="%s"%s data-q="%s">' % (no, a(';'.join(stds)), bp, a(nrm('%s %s' % (s.get('nation', ''), s['title'])))),
         '<div class="sn-c__k"><b>%s</b><span>Solution No. %02d</span></div>' % (a(s.get('nation', '')), no),
@@ -472,6 +477,7 @@ def build_page(nat, son):
     page = put(page, 'n-deal', str(n_deal))
     page = page.replace('<!--pn:n-wire-->', str(n_wire))
     page = put(page, 'n-wnat', str(n_wnat))
+    page = put(page, 'n-wnat2', str(n_wnat))
     page = put(page, 'edition', long_date(son.get('updated') or today))
     try:
         page.encode('ascii')
