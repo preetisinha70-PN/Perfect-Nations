@@ -1,0 +1,284 @@
+<!-- ===========================================================================
+PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE NEWSWIRE FOR DEVELOPMENT FINANCE - v1.0 - 2026-11-28
+v1.0 (homepage v14.0, 28 Nov 2026), the President and CEO: the site serves banks, funders and governments, and the
+  newswire leads. Five deals to know, from the Correspondent's ranked wire (data/ticker.json, the same file as the
+  Capital Wire tape above): the lead deal large, four more beside it, each with its nation, date, signal, figure,
+  one line, the kind of deal and the source it comes from; on laptops the lead deal also quotes the headline of
+  the source. Then the two actions: get it every Monday, free
+  (/subscribe/), and read the full newswire (/state-of-nations/).
+The section changes only its look: the Correspondent owns every fact in data/ticker.json.
+Static first: tools/build_home.py writes the five deals, the counts and the edition into the GENERATED blocks below
+  from data/ticker.json, so the section is complete without script. Live: after the page loads, the script reads
+  data/ticker.json from GitHub (jsDelivr as the mirror, cache 'no-cache') and redraws the five deals, the counts
+  and the edition, so a wire merged on GitHub shows without a rebuild. Built with textContent only; links must be
+  https.
+Ground: Depth to Earthrise, with a faint ruled grid, as a dealing-room screen. Gold only for the money figures and
+  the actions. Phones: one column, the lead first, each deal a full-width row, buttons across the full width.
+Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
+=========================================================================== -->
+<style>
+#pn-newswire{
+  --bg:#082A30; --bg2:#0B3D45; --plate:rgba(245,241,232,.035);
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.80); --dim:rgba(245,241,232,.60); --hair:rgba(245,241,232,.14);
+  --g:#E3C258; --gs:#F0D68F; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  padding:clamp(34px,6vh,64px) 0 clamp(34px,6vh,60px);
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+  background:
+    linear-gradient(rgba(245,241,232,.035) 1px, transparent 1px) 0 0/100% 48px,
+    linear-gradient(90deg, rgba(245,241,232,.035) 1px, transparent 1px) 0 0/48px 100%,
+    radial-gradient(60% 90% at 85% 0%, rgba(227,194,88,.10) 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+#pn-newswire *,#pn-newswire *::before,#pn-newswire *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-newswire),
+.elementor-widget:has(#pn-newswire),
+.e-con-inner:has(#pn-newswire),
+.e-con:has(#pn-newswire){
+  padding-top:0 !important; padding-bottom:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-newswire h2,#pn-newswire h3,#pn-newswire p{ text-shadow:none !important; margin:0; }
+#pn-newswire a{ text-decoration:none; }
+#pn-newswire .pnnw-in{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+
+#pn-newswire .pnnw-top{
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px clamp(28px,5vw,72px); align-items:end;
+}
+#pn-newswire .pnnw-eb{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g);
+}
+#pn-newswire .pnnw-live{
+  display:inline-flex; align-items:center; gap:7px; padding:3px 10px 2px; border-radius:999px;
+  border:1px solid rgba(var(--grgb),.55); color:var(--fg); letter-spacing:.22em;
+}
+#pn-newswire .pnnw-live i{
+  width:7px; height:7px; border-radius:50%; background:#E05A3A; box-shadow:0 0 0 0 rgba(224,90,58,.7);
+  animation:pnnwPulse 1.8s ease-out infinite;
+}
+@keyframes pnnwPulse{ 0%{ box-shadow:0 0 0 0 rgba(224,90,58,.7); } 80%,100%{ box-shadow:0 0 0 9px rgba(224,90,58,0); } }
+#pn-newswire h2.pnnw-h{
+  grid-column:1; margin-top:12px;
+  font-family:var(--hd); font-weight:600; font-size:clamp(2.3rem,4.8vw,4.6rem); line-height:.94; letter-spacing:-.022em;
+  color:var(--fg) !important; text-transform:none; text-wrap:balance;
+}
+#pn-newswire h2.pnnw-h span{ color:var(--g); }
+#pn-newswire .pnnw-line{
+  grid-column:2; max-width:42ch; font-size:clamp(1.02rem,1.25vw,1.18rem); line-height:1.45; color:var(--mut);
+}
+#pn-newswire .pnnw-stats{
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 18px; margin-top:clamp(18px,3vh,28px);
+  padding:12px 0; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+  font-family:var(--hd); font-size:.8rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--dim);
+}
+#pn-newswire .pnnw-stats b{ font-size:1.5rem; font-weight:700; letter-spacing:0; color:var(--fg); margin-right:6px; }
+#pn-newswire .pnnw-stats time{ margin-left:auto; color:var(--mut); }
+
+#pn-newswire ol.pnnw-list{
+  list-style:none; margin:clamp(16px,2.6vh,24px) 0 0; padding:0;
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); grid-auto-rows:auto; gap:0 clamp(24px,3.4vw,48px);
+}
+#pn-newswire .pnnw-i{
+  position:relative; margin:0; padding:14px 0 14px 54px; border-bottom:1px solid var(--hair);
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 16px; align-items:baseline;
+}
+#pn-newswire .pnnw-no{
+  position:absolute; left:0; top:15px; width:40px;
+  font-family:var(--hd); font-size:1.5rem; font-weight:700; line-height:1; color:rgba(245,241,232,.30);
+}
+#pn-newswire .pnnw-k{
+  grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px;
+  font-family:var(--hd); font-size:.76rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--dim);
+}
+#pn-newswire .pnnw-k a,#pn-newswire .pnnw-k b{ color:var(--fg); font-weight:700; }
+#pn-newswire .pnnw-k a:hover{ color:var(--g); }
+#pn-newswire .pnnw-sig{
+  font-style:normal; padding:2px 8px 1px; border-radius:4px; border:1px solid rgba(245,241,232,.55);
+  color:var(--fg); font-size:.66rem; letter-spacing:.18em;
+}
+#pn-newswire .pnnw-t{
+  grid-column:1; grid-row:2; font-family:var(--hd); font-weight:600; font-size:1.3rem; line-height:1.12; letter-spacing:-.005em;
+  color:var(--fg) !important; text-transform:none;
+}
+#pn-newswire .pnnw-t a{ color:inherit; background:linear-gradient(var(--g),var(--g)) 0 100%/0 1px no-repeat; transition:background-size .3s ease; }
+#pn-newswire .pnnw-t a:hover{ background-size:100% 1px; }
+#pn-newswire .pnnw-f{
+  grid-column:2; grid-row:2; font-family:var(--hd); font-weight:700; font-size:1.5rem; line-height:1; color:var(--g); white-space:nowrap;
+}
+#pn-newswire .pnnw-s{ grid-column:1 / -1; font-size:.86rem; color:var(--dim); }
+#pn-newswire .pnnw-s a{ color:var(--mut); border-bottom:1px solid rgba(245,241,232,.28); }
+#pn-newswire .pnnw-s a:hover{ color:var(--g); border-color:var(--g); }
+
+/* the lead deal: the first column, every row */
+#pn-newswire .pnnw-i--lead{
+  grid-column:1; grid-row:1 / span 4; align-self:stretch; align-content:start;
+  margin-top:14px; padding:clamp(20px,2.4vw,30px); border:1px solid rgba(var(--grgb),.35); border-radius:14px;
+  background:linear-gradient(160deg, rgba(227,194,88,.10) 0%, rgba(245,241,232,.03) 55%, rgba(8,42,48,.0) 100%);
+  grid-template-columns:minmax(0,1fr); gap:10px;
+}
+#pn-newswire .pnnw-i--lead .pnnw-no{ position:static; width:auto; font-size:.76rem; letter-spacing:.2em; color:var(--g); }
+#pn-newswire .pnnw-i--lead .pnnw-k{ grid-column:1; }
+#pn-newswire .pnnw-i--lead .pnnw-f{
+  grid-column:1; grid-row:auto; font-size:clamp(3.4rem,7vw,6.2rem); line-height:.9; letter-spacing:-.02em; margin-top:6px;
+}
+#pn-newswire .pnnw-i--lead .pnnw-t{ grid-column:1; grid-row:auto; font-size:clamp(1.6rem,2.4vw,2.2rem); line-height:1.04; }
+#pn-newswire .pnnw-i--lead .pnnw-s{ grid-column:1; margin-top:4px; font-size:.95rem; }
+#pn-newswire .pnnw-q{
+  grid-column:1; margin-top:auto; padding-top:16px; border-top:1px solid var(--hair);
+  font-size:1.02rem; line-height:1.45; font-style:italic; color:var(--mut);
+}
+#pn-newswire .pnnw-i:not(.pnnw-i--lead){ grid-column:2; }
+
+#pn-newswire .pnnw-act{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin-top:clamp(20px,3.4vh,32px); }
+#pn-newswire .pnnw-btn{
+  display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:13px 26px 11px; border-radius:999px;
+  border:1px solid transparent; font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:transform .25s ease, background .25s ease, border-color .25s ease;
+}
+#pn-newswire .pnnw-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-newswire .pnnw-btn:hover{ transform:translateY(-2px); }
+#pn-newswire .pnnw-btn:hover::after{ transform:translateX(5px); }
+#pn-newswire .pnnw-btn:focus-visible,#pn-newswire a:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+#pn-newswire .pnnw-btn--gold{ background:var(--g); color:#1A140C; box-shadow:0 14px 36px rgba(227,194,88,.26); }
+#pn-newswire .pnnw-btn--gold:hover{ background:var(--gs); }
+#pn-newswire .pnnw-btn--line{ color:var(--g); border-color:rgba(227,194,88,.55); }
+#pn-newswire .pnnw-btn--line:hover{ border-color:var(--g); background:rgba(227,194,88,.10); }
+#pn-newswire .pnnw-free{ font-size:.92rem; color:var(--dim); }
+
+@media (max-width:900px){
+  #pn-newswire .pnnw-top{ grid-template-columns:minmax(0,1fr); }
+  #pn-newswire .pnnw-line{ grid-column:1; }
+  #pn-newswire ol.pnnw-list{ grid-template-columns:minmax(0,1fr); }
+  #pn-newswire .pnnw-i--lead,#pn-newswire .pnnw-i:not(.pnnw-i--lead){ grid-column:1; grid-row:auto; }
+  #pn-newswire .pnnw-i--lead{ margin:0 0 6px; }
+  #pn-newswire .pnnw-q{ display:none; }
+}
+@media (max-width:600px){
+  #pn-newswire h2.pnnw-h{ font-size:2.35rem; }
+  #pn-newswire .pnnw-line{ font-size:1rem; }
+  #pn-newswire .pnnw-stats{ font-size:.72rem; gap:4px 14px; }
+  #pn-newswire .pnnw-stats b{ font-size:1.3rem; }
+  #pn-newswire .pnnw-stats time{ margin-left:0; width:100%; }
+  #pn-newswire .pnnw-i{ padding-left:40px; }
+  #pn-newswire .pnnw-no{ width:30px; font-size:1.25rem; }
+  #pn-newswire .pnnw-t{ font-size:1.14rem; }
+  #pn-newswire .pnnw-f{ font-size:1.25rem; }
+  #pn-newswire .pnnw-i--lead{ padding:18px; }
+  #pn-newswire .pnnw-i--lead .pnnw-f{ font-size:3.3rem; }
+  #pn-newswire .pnnw-i--lead .pnnw-t{ font-size:1.5rem; }
+  #pn-newswire .pnnw-act{ flex-direction:column; align-items:stretch; }
+  #pn-newswire .pnnw-btn{ justify-content:center; }
+  #pn-newswire .pnnw-free{ text-align:center; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-newswire .pnnw-live i{ animation:none; }
+  #pn-newswire .pnnw-btn,#pn-newswire .pnnw-btn::after,#pn-newswire .pnnw-t a{ transition:none; }
+}
+</style>
+
+<section id="pn-newswire" aria-labelledby="pnnw-h" data-src="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/ticker.json" data-mirror="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/ticker.json">
+  <div class="pnnw-in">
+    <div class="pnnw-top">
+      <p class="pnnw-eb"><span class="pnnw-live"><i aria-hidden="true"></i>Live</span>State of Nations</p>
+      <h2 class="pnnw-h" id="pnnw-h">The newswire for <span>development finance.</span></h2>
+      <p class="pnnw-line">Every loan, bond, grant and guarantee for every nation, as it is announced: who financed it, for what, and why it matters.</p>
+    </div>
+
+    <p class="pnnw-stats"><span><b data-k="deals"><!-- GENERATED:WIRE-DEALS -->195<!-- /GENERATED:WIRE-DEALS --></b>deals on the wire</span><span><b data-k="nations"><!-- GENERATED:WIRE-NATIONS -->85<!-- /GENERATED:WIRE-NATIONS --></b>nations</span><!-- GENERATED:WIRE-EDITION --><time data-k="edition" datetime="2026-11-28">Updated 28 Nov 2026, 8 am</time><!-- /GENERATED:WIRE-EDITION --></p>
+
+    <ol class="pnnw-list" aria-label="Five deals to know this week">
+<!-- GENERATED:WIRE -->
+<li class="pnnw-i pnnw-i--lead"><span class="pnnw-no" aria-hidden="true">01</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/pakistan/">Pakistan</a><time datetime="2026-11-27">27 Nov 2026</time></p><p class="pnnw-f">US$468m</p><h3 class="pnnw-t"><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener">ADB loans for irrigation and hill torrents</a></h3><p class="pnnw-s">Development bank loan &#183; Source: <a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener">Dawn</a></p><p class="pnnw-q">&#8220;ADB approves $468m in loans to boost water, agriculture management in KP and Punjab&#8221;</p></li>
+<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">02</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/nepal/">Nepal</a><time datetime="2026-11-27">27 Nov 2026</time></p><p class="pnnw-f">US$50m</p><h3 class="pnnw-t"><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener">ADB reform loan for valley water</a></h3><p class="pnnw-s">Development bank loan &#183; Source: <a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener">The Kathmandu Post</a></p></li>
+<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">03</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/jordan/">Jordan</a><time datetime="2026-11-26">26 Nov 2026</time><em class="pnnw-sig">Record</em></p><p class="pnnw-f">US$6bn+</p><h3 class="pnnw-t"><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener">Desalination and conveyance for Amman</a></h3><p class="pnnw-s">Project finance &#183; Source: <a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener">IFC</a></p></li>
+<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">04</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/portugal/">Portugal</a><time datetime="2026-11-26">26 Nov 2026</time><em class="pnnw-sig">First</em></p><p class="pnnw-f">EUR 45m</p><h3 class="pnnw-t"><a href="https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720/" target="_blank" rel="noopener">EIF guarantee opens SME credit fund</a></h3><p class="pnnw-s">Guarantee &#183; Source: <a href="https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720/" target="_blank" rel="noopener">EuropaWire</a></p></li>
+<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">05</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/uzbekistan/">Uzbekistan</a><time datetime="2026-11-25">25 Nov 2026</time></p><p class="pnnw-f">US$800m</p><h3 class="pnnw-t"><a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector" target="_blank" rel="noopener">World Bank reform package for jobs</a></h3><p class="pnnw-s">Development bank loan &#183; Source: <a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector" target="_blank" rel="noopener">World Bank</a></p></li>
+<!-- /GENERATED:WIRE -->
+    </ol>
+
+    <div class="pnnw-act">
+      <a class="pnnw-btn pnnw-btn--gold" href="https://perfectnations.com/subscribe/">Get it every Monday</a>
+      <a class="pnnw-btn pnnw-btn--line" href="https://perfectnations.com/state-of-nations/">Read the full newswire</a>
+      <span class="pnnw-free">Free. One email a week.</span>
+    </div>
+  </div>
+</section>
+
+<script><!--
+(function(){
+  var root = document.getElementById('pn-newswire');
+  if (!root || !window.fetch) { return; }
+  var list = root.querySelector('.pnnw-list');
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SITE = 'https://perfectnations.com';
+  function day(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    return m ? (parseInt(m[3], 10) + ' ' + MON[parseInt(m[2], 10) - 1] + ' ' + m[1]) : '';
+  }
+  function safe(u){ return /^https:\/\/[^\s"<>]+$/.test(String(u || '')) ? String(u) : ''; }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text) { e.textContent = text; }
+    return e;
+  }
+  function item(d, i){
+    var li = el('li', 'pnnw-i' + (i === 0 ? ' pnnw-i--lead' : ''));
+    var no = el('span', 'pnnw-no', (i < 9 ? '0' : '') + (i + 1));
+    no.setAttribute('aria-hidden', 'true');
+    li.appendChild(no);
+    var k = el('p', 'pnnw-k');
+    if (d.slug && /^[a-z0-9-]+$/.test(d.slug)) {
+      var na = el('a', '', d.nation || ''); na.href = SITE + '/blueprints/' + d.slug + '/'; k.appendChild(na);
+    } else { k.appendChild(el('b', '', d.nation || '')); }
+    if (d.date) { var t = el('time', '', day(d.date)); t.setAttribute('datetime', d.date); k.appendChild(t); }
+    if (d.signal) { k.appendChild(el('em', 'pnnw-sig', d.signal)); }
+    li.appendChild(k);
+    if (d.figure) { li.appendChild(el('p', 'pnnw-f', d.figure)); }
+    var h = el('h3', 'pnnw-t'), u = safe(d.url);
+    if (u) { var a = el('a', '', d.line || d.title || ''); a.href = u; a.target = '_blank'; a.rel = 'noopener'; h.appendChild(a); }
+    else { h.textContent = d.line || d.title || ''; }
+    li.appendChild(h);
+    var s = el('p', 'pnnw-s');
+    if (d.type) { s.appendChild(document.createTextNode(d.type + ' \u00b7 ')); }
+    if (d.source) {
+      s.appendChild(document.createTextNode('Source: '));
+      if (u) { var sa = el('a', '', d.source); sa.href = u; sa.target = '_blank'; sa.rel = 'noopener'; s.appendChild(sa); }
+      else { s.appendChild(document.createTextNode(d.source)); }
+    }
+    li.appendChild(s);
+    if (i === 0 && d.title && d.title !== d.line) { li.appendChild(el('p', 'pnnw-q', '\u201c' + d.title + '\u201d')); }
+    return li;
+  }
+  function draw(j){
+    var items = (j && j.items || []).filter(function(d){ return d && d.nation && (d.line || d.title); }).slice(0, 5);
+    if (items.length < 3) { return; }
+    list.textContent = '';
+    items.forEach(function(d, i){ list.appendChild(item(d, i)); });
+    var c = j.count || {};
+    var deals = root.querySelector('[data-k="deals"]'), nations = root.querySelector('[data-k="nations"]');
+    if (deals && typeof c.deals === 'number') { deals.textContent = c.deals; }
+    if (nations && typeof c.nations === 'number') { nations.textContent = c.nations; }
+    var ed = root.querySelector('[data-k="edition"]');
+    if (ed && /^\d{4}-\d{2}-\d{2}$/.test(String(j.updated || ''))) {
+      ed.setAttribute('datetime', j.updated);
+      ed.textContent = 'Updated ' + day(j.updated) + (j.edition ? ', ' + j.edition : '');
+    }
+  }
+  var urls = [root.getAttribute('data-src'), root.getAttribute('data-mirror')];
+  function load(n){
+    if (n >= urls.length) { return; }
+    fetch(urls[n], { cache: 'no-cache' }).then(function(r){
+      if (!r.ok) { throw new Error('status ' + r.status); }
+      return r.json();
+    }).then(draw).catch(function(){ load(n + 1); });
+  }
+  if (document.readyState === 'complete') { load(0); }
+  else { window.addEventListener('load', function(){ load(0); }); }
+})();
+//--></script>

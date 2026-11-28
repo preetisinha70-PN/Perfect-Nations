@@ -24,7 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '13.4'  # the hero globe's borders are fine engraved bronze lines, not thick dark ones (hero v8.2; the President and CEO, 24 Nov 2026)
+VERSION = '14.0'  # for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
+# move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
+# Imagine, Now possible, the Solutions, Governance first, What we do and the close leave the homepage; their parts stay in
+# pages/ and return with one line in ORDER (Preeti Sinha, President and CEO, 28 Nov 2026).
+# 13.4: the hero globe's borders are fine engraved bronze lines, not thick dark ones (hero v8.2; the President and CEO, 24 Nov 2026)
 # 13.3: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 13.2: Now possible: AI joins innovative finance; a slim band before the Solutions, the AI line on each Solution, and AI in Governance first and the Cup (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 13.1: Palestine links to /blueprints/state-of-palestine/ (hero v8.1, nations menu v3.2), 21 Nov 2026
@@ -68,17 +72,13 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 # v9.0 (8 Nov 2026): Assets. Capital. Solutions. (the gold, the laurels, the seven stars).
 ORDER = [
     'nations-menu.html',          # the moving list of 195 nations (also on other pages)
-    'home-hero.html',             # 01 Civilization Re-Defined / Designing the Prosperity of Nations
+    'home-hero.html',             # 01 Civilization Re-Defined / Designing the Prosperity of Nations; Subscribe free (v8.3)
     'home-capital-wire.html',     # 01b the Capital Wire, the deal tape (kept by the Correspondent)
-    'home-imagine.html',          # 01c Imagine a Perfect Nation: the story in three acts (new, v11.0)
-    'home-blueprints.html',       # 02 Blueprints of Nations
+    'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know (v14.0)
+    'home-blueprints.html',       # 03 Blueprints of Nations
     'rule',
-    'home-now-possible.html',     # 02b Now possible: innovative finance funds it, AI makes it possible (v13.2, 24 Nov 2026)
-    'home-solutions.html',        # 03 Solutions for Nations: the latest Solutions from State of Nations
-    'rule',
-    'home-governance.html',       # 03b Governance first, and the Perfect Nations Cup, the whole logo on its seal (v11.9; here from v12.0)
-    'home-steps.html',            # 04 What we do: Assets. Capital. Solutions. (ivory; tiles open the About page)
-    'home-pledge.html',           # 05 The close: What could your nation become? The ReDesign Studio
+    'home-membership.html',       # 04 Membership: Free, Pro (the Data Room) and Institutions (v14.0)
+    'home-convenor.html',         # 05 Perfect Nations, the Convenor: the close (v14.0)
 ]
 
 def ascii_html(text):
@@ -175,8 +175,66 @@ def write_solutions():
     return len(ds)
 
 
+WIRE_SHOWN = 5
+
+
+def wire_item(d, i):
+    """One deal of the newswire, the same markup the live script in home-newswire.html draws (keep the two in step)."""
+    lead = i == 0
+    out = ['<li class="pnnw-i%s">' % (' pnnw-i--lead' if lead else ''),
+           '<span class="pnnw-no" aria-hidden="true">%02d</span>' % (i + 1)]
+    slug = str(d.get('slug') or '')
+    nation = ascii_html(d.get('nation', ''))
+    k = ('<a href="%s/blueprints/%s/">%s</a>' % (SITE, slug, nation)) if re.match(r'^[a-z0-9-]+$', slug) else '<b>%s</b>' % nation
+    if re.match(r'^\d{4}-\d{2}-\d{2}$', str(d.get('date', ''))):
+        k += '<time datetime="%s">%s</time>' % (d['date'], day(d['date']))
+    if d.get('signal'):
+        k += '<em class="pnnw-sig">%s</em>' % ascii_html(d['signal'])
+    out.append('<p class="pnnw-k">%s</p>' % k)
+    if d.get('figure'):
+        out.append('<p class="pnnw-f">%s</p>' % ascii_html(d['figure']))
+    url = str(d.get('url') or '')
+    url = url if re.match(r'^https://[^\s"<>]+$', url) else ''
+    head = ascii_html(d.get('line') or d.get('title') or '')
+    out.append('<h3 class="pnnw-t">%s</h3>' % ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (ascii_html(url), head) if url else head))
+    s = ''
+    if d.get('type'):
+        s += '%s &#183; ' % ascii_html(d['type'])
+    if d.get('source'):
+        src = ascii_html(d['source'])
+        s += 'Source: ' + ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (ascii_html(url), src) if url else src)
+    out.append('<p class="pnnw-s">%s</p>' % s)
+    if lead and d.get('title') and d.get('title') != d.get('line'):
+        out.append('<p class="pnnw-q">&#8220;%s&#8221;</p>' % ascii_html(d['title']))
+    out.append('</li>')
+    return ''.join(out)
+
+
+def write_newswire():
+    """The static newswire in pages/home-newswire.html, from data/ticker.json (the Correspondent's ranked wire)."""
+    part = PAGES / 'home-newswire.html'
+    tk = json.loads((DATA / 'ticker.json').read_text(encoding='utf-8'))
+    items = [d for d in tk.get('items', []) if d.get('nation') and (d.get('line') or d.get('title'))][:WIRE_SHOWN]
+    if len(items) < 3:
+        sys.exit('data/ticker.json: fewer than three deals to show')
+    code = part.read_text(encoding='utf-8')
+    code = put(code, 'WIRE', '\n'.join(wire_item(d, i) for i, d in enumerate(items)))
+    c = tk.get('count') or {}
+    code = put(code, 'WIRE-DEALS', str(int(c.get('deals', 0))), inline=True)
+    code = put(code, 'WIRE-NATIONS', str(int(c.get('nations', 0))), inline=True)
+    up = str(tk.get('updated', ''))
+    if re.match(r'^\d{4}-\d{2}-\d{2}$', up):
+        ed = '<time data-k="edition" datetime="%s">Updated %s%s</time>' % (
+            up, day(up), (', ' + ascii_html(tk['edition'])) if tk.get('edition') else '')
+        code = put(code, 'WIRE-EDITION', ed, inline=True)
+    part.write_text(code, encoding='utf-8')
+    return len(items)
+
+
 def main():
     today = date.today().isoformat()
+    if 'home-newswire.html' in ORDER:
+        print('pages/home-newswire.html: %d deals written in' % write_newswire())
     if 'home-solutions.html' in ORDER:
         n = write_solutions()
         print('pages/home-solutions.html: %d of %d Solutions written in' % (min(n, SOLUTIONS_SHOWN), n))
