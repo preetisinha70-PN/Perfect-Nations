@@ -1,0 +1,116 @@
+<!-- ===========================================================================
+PERFECT NATIONS - HOMEPAGE - SECTION 05 - PERFECT NATIONS, THE CONVENOR - v1.0 - 2026-11-28
+v1.0 (homepage v14.0, 28 Nov 2026), the President and CEO: one role, beautifully designed, in one section. "Call it
+  Perfect Nations as the convenor. The Perfect Nations logo in the middle between the laurels, and then speak to
+  Perfect Nations." Nations on one side, capital on the other, and the whole logo on its seal between them
+  (drawn from the logo kit, pages/home-logo-kit.html, in its one gold). The close of the homepage: one line, one
+  action, Speak to Perfect Nations (/contact/).
+Ground: ivory paper, Earthrise ink, terracotta eyebrow; the seal is Depth with a gold rim. Gold marks the action.
+Phones: the two words above and below the seal, the button across the full width.
+Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
+=========================================================================== -->
+<style>
+#pn-convenor{
+  --paper:#F4ECD8; --paper2:#EADFC4; --ink:#16252A; --ink2:#3E4C50; --er:#0B3D45; --tc:#8A3A22;
+  --g:#E3C258; --gs:#F0D68F; --gd:#7E5A0C;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  padding:clamp(36px,6.5vh,70px) 0 clamp(38px,6.5vh,72px);
+  color:var(--ink); font-family:var(--bd); line-height:1.5; box-sizing:border-box; text-align:center;
+  background:
+    radial-gradient(46% 70% at 50% 40%, rgba(227,194,88,.22) 0%, transparent 70%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+}
+#pn-convenor *,#pn-convenor *::before,#pn-convenor *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-convenor),
+.elementor-widget:has(#pn-convenor),
+.e-con-inner:has(#pn-convenor),
+.e-con:has(#pn-convenor){
+  padding-top:0 !important; padding-bottom:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-convenor h2,#pn-convenor p{ text-shadow:none !important; margin:0; }
+#pn-convenor a{ text-decoration:none; }
+#pn-convenor .pncv-in{ width:100%; max-width:1100px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+#pn-convenor .pncv-eb{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--tc);
+}
+#pn-convenor .pncv-eb::before,#pn-convenor .pncv-eb::after{ content:""; width:26px; height:1px; background:rgba(138,58,34,.6); }
+
+#pn-convenor .pncv-row{
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:clamp(14px,2.4vw,34px);
+  margin-top:clamp(18px,3vh,30px);
+}
+#pn-convenor .pncv-side{
+  display:flex; align-items:center; gap:clamp(12px,1.8vw,22px);
+  font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,3.2vw,3rem); line-height:1; letter-spacing:.04em;
+  text-transform:uppercase; color:var(--er);
+}
+#pn-convenor .pncv-side::after{
+  content:""; flex:1 1 auto; height:1px; min-width:24px;
+  background:linear-gradient(90deg, rgba(126,90,12,.7), rgba(227,194,88,.95));
+}
+#pn-convenor .pncv-side--r{ flex-direction:row-reverse; }
+#pn-convenor .pncv-side--r::after{ background:linear-gradient(270deg, rgba(126,90,12,.7), rgba(227,194,88,.95)); }
+#pn-convenor .pncv-seal{
+  width:clamp(150px,17vw,210px); aspect-ratio:1; border-radius:50%;
+  filter:drop-shadow(0 18px 34px rgba(11,61,69,.30));
+}
+#pn-convenor svg.pncv-art{ display:block; width:100%; height:auto; fill:var(--g); overflow:visible; }
+#pn-convenor .pncv-art .disc{ fill:#082A30; }
+#pn-convenor .pncv-art .rim{ fill:none; stroke:var(--g); stroke-width:7; }
+#pn-convenor .pncv-art .rim2{ fill:none; stroke:var(--g); stroke-opacity:.45; stroke-width:2; }
+
+#pn-convenor h2.pncv-h{
+  max-width:22ch; margin:clamp(18px,3vh,30px) auto 0;
+  font-family:var(--hd); font-weight:600; font-size:clamp(2.1rem,4.2vw,3.9rem); line-height:.96; letter-spacing:-.02em;
+  color:var(--er) !important; text-transform:none; text-wrap:balance;
+}
+#pn-convenor .pncv-line{ margin:12px auto 0; max-width:46ch; font-size:clamp(1.02rem,1.3vw,1.2rem); line-height:1.45; color:var(--ink2); }
+#pn-convenor .pncv-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:50px; margin-top:clamp(18px,3vh,28px);
+  padding:14px 30px 12px; border-radius:999px; background:var(--g); color:#1A140C;
+  font-family:var(--hd); font-size:.9rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  box-shadow:0 14px 34px rgba(126,90,12,.28); transition:transform .25s ease, background .25s ease;
+}
+#pn-convenor .pncv-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-convenor .pncv-btn:hover{ transform:translateY(-2px); background:var(--gs); }
+#pn-convenor .pncv-btn:hover::after{ transform:translateX(5px); }
+#pn-convenor .pncv-btn:focus-visible{ outline:2px solid var(--gd); outline-offset:3px; }
+
+@media (max-width:600px){
+  #pn-convenor .pncv-row{ grid-template-columns:minmax(0,1fr); gap:10px; }
+  #pn-convenor .pncv-side,#pn-convenor .pncv-side--r{ flex-direction:column; gap:10px; font-size:1.6rem; }
+  #pn-convenor .pncv-side::after,#pn-convenor .pncv-side--r::after{ flex:0 0 auto; width:1px; height:22px; min-width:0;
+    background:linear-gradient(180deg, rgba(126,90,12,.7), rgba(227,194,88,.95)); }
+  #pn-convenor .pncv-side--r{ flex-direction:column-reverse; }
+  #pn-convenor .pncv-side--r::after{ background:linear-gradient(0deg, rgba(126,90,12,.7), rgba(227,194,88,.95)); }
+  #pn-convenor .pncv-seal{ width:150px; margin:0 auto; }
+  #pn-convenor h2.pncv-h{ font-size:2.2rem; }
+  #pn-convenor .pncv-line{ font-size:1rem; }
+  #pn-convenor .pncv-btn{ display:flex; width:100%; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-convenor .pncv-btn,#pn-convenor .pncv-btn::after{ transition:none; }
+}
+</style>
+
+<section id="pn-convenor" aria-labelledby="pncv-h">
+  <div class="pncv-in">
+    <p class="pncv-eb">Perfect Nations, the Convenor</p>
+    <div class="pncv-row">
+      <p class="pncv-side">Nations</p>
+      <div class="pncv-seal">
+        <svg class="pncv-art" viewBox="0 0 512 512" role="img" aria-label="The Perfect Nations logo on its seal: the cup, the laurels and the seven stars" focusable="false"><circle class="disc" cx="256" cy="256" r="252"/><circle class="rim" cx="256" cy="256" r="236"/><circle class="rim2" cx="256" cy="256" r="222"/><g transform="translate(256 262) scale(.68) translate(-256 -256)"><use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/></g></svg>
+      </div>
+      <p class="pncv-side pncv-side--r">Capital</p>
+    </div>
+    <h2 class="pncv-h" id="pncv-h">Between the nations that know the gap and the capital that can close it.</h2>
+    <p class="pncv-line">One nation, one solution, one Accord at a time.</p>
+    <a class="pncv-btn" href="https://perfectnations.com/contact/">Speak to Perfect Nations</a>
+  </div>
+</section>
