@@ -1,5 +1,11 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v21.2 EARTHRISE - 2026-11-25
+PERFECT NATIONS - CUSTOM HEADER - v22.0 EARTHRISE - 2026-11-28
+v22.0: the site serves banks, funders and governments (Preeti Sinha, President and CEO, 28 Nov 2026). The menu is the
+one she approved: The intelligence (01 State of Nations, 02 Blueprints of Nations, 03 Capital Architecture), Membership
+(Subscribe free, Membership) and Who we are (About, Contact). Art of Nations and the game move to their own sites; Sovereign
+Assets, Perfect Capita, Perfect States, Perfect Nations Intelligence, the ReDesign Studio and its three mandates and For
+Funders leave the menu (the pages stay, and the search still finds them). The bar carries Subscribe free on laptops
+(pn-hd--withcta), and the open menu carries it on phones, in place of Start a Conversation.
 v21.2: The 50 States becomes Perfect States, at /perfect-states/, under Where we work; the search finds it as
 "Perfect States" (and still as "50 states"), and an American state not yet open goes to /perfect-states/?state=
 (Preeti Sinha, President and CEO, 25 Nov 2026: "go ahead and implement" the Perfect States plan). Nothing else changes.
@@ -292,7 +298,7 @@ html:has(.pn-hd__toggle:checked){ overflow:hidden; }
 .pn-hd__subtoggle:checked ~ .pn-hd__msub{ max-height:340px; }
 .pn-hd__subtoggle:checked ~ .pn-hd__mrow .pn-hd__mcaret svg{ transform:rotate(180deg); }
 
-/* ---------- v20.0: the menu of an advisory firm (What we do, Where we work, Insights, Who we are, Work with us) ---------- */
+/* ---------- v22.0: the menu (The intelligence, Membership, Who we are); v20.0 had five groups ---------- */
 .pn-hd__groups{
   display:grid; grid-template-columns:minmax(0,1fr); gap:22px;
 }
@@ -339,8 +345,8 @@ html:has(.pn-hd__toggle:checked){ overflow:hidden; }
 .pn-hd__toggle:checked ~ .pn-hd__in{ background:#0F4C5C; box-shadow:0 1px 0 var(--pn-hair); }
 @media (min-width:900px){
   .pn-hd__groups{
-    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"do where who" "do insights work"; gap:28px clamp(22px,3vw,44px); align-content:center;
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+    grid-template-areas:"do where" "do who"; gap:28px clamp(22px,3vw,44px); align-content:center;
   }
   .pn-hd__grp--do{ grid-area:do; }
   .pn-hd__grp--where{ grid-area:where; }
@@ -489,7 +495,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
 .pn-hd:not(.pn-hd--float){ width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); }
 </style>
 
-<header class="pn-hd" id="pn-hd">
+<header class="pn-hd pn-hd--withcta" id="pn-hd">
 
   <input type="checkbox" class="pn-hd__toggle" id="pn-hd-toggle" aria-label="Menu">
 
@@ -505,7 +511,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     </a>
 
     <div class="pn-hd__right">
-      <a class="pn-hd__cta" href="https://perfectnations.com/contact/">Start a Conversation</a>
+      <a class="pn-hd__cta" href="https://perfectnations.com/subscribe/">Subscribe free</a>
       <a class="pn-hd__cart" href="https://perfectnations.com/cart/" aria-label="Cart">
         <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 4h2.2l2.1 10.4a1.6 1.6 0 0 0 1.6 1.3h7.4a1.6 1.6 0 0 0 1.6-1.2L19.6 8H6.1"/><circle cx="9.6" cy="19" r="1.15"/><circle cx="16.4" cy="19" r="1.15"/></svg>
         <span class="pn-hd__cartbadge" aria-hidden="true"></span>
@@ -526,48 +532,25 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
 
       <nav class="pn-hd__groups" aria-label="Primary">
         <div class="pn-hd__grp pn-hd__grp--do">
-          <p class="pn-hd__gh" id="pn-hd-g1">What we do</p>
+          <p class="pn-hd__gh" id="pn-hd-g1">The intelligence</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g1">
-            <li><a href="https://perfectnations.com/sovereign-assets/"><span class="pn-hd__gn">01</span><span class="pn-hd__gt">Assets<small>Sovereign Assets: what a nation owns, valued</small></span></a></li>
-            <li><a href="https://perfectnations.com/capital-architecture/"><span class="pn-hd__gn">02</span><span class="pn-hd__gt">Capital<small>Capital Architecture: the instruments of innovative FfD</small></span></a></li>
-            <li><a href="https://perfectnations.com/perfect-capita/"><span class="pn-hd__gn">03</span><span class="pn-hd__gt">Solutions<small>Perfect Capita: seven basic standards of living for all</small></span></a></li>
+            <li><a href="https://perfectnations.com/state-of-nations/"><span class="pn-hd__gn">01</span><span class="pn-hd__gt">State of Nations<small>The newswire for development finance</small></span></a></li>
+            <li><a href="https://perfectnations.com/blueprints/"><span class="pn-hd__gn">02</span><span class="pn-hd__gt">Blueprints of Nations<small>What each nation owns, who finances it, and the gap still open</small></span></a></li>
+            <li><a href="https://perfectnations.com/capital-architecture/"><span class="pn-hd__gn">03</span><span class="pn-hd__gt">Capital Architecture<small>The instruments of innovative financing for development</small></span></a></li>
           </ul>
         </div>
         <div class="pn-hd__grp pn-hd__grp--where">
-          <p class="pn-hd__gh" id="pn-hd-g2">Where we work</p>
+          <p class="pn-hd__gh" id="pn-hd-g2">Membership</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g2">
-            <li><a href="https://perfectnations.com/blueprints/"><span class="pn-hd__gt">Blueprints of Nations<small>One blueprint for each client nation</small></span></a></li>
-            <li><a href="https://perfectnations.com/perfect-states/"><span class="pn-hd__gt">Perfect States<small>One blueprint for each American state</small></span></a></li>
-          </ul>
-        </div>
-        <div class="pn-hd__grp pn-hd__grp--insights">
-          <p class="pn-hd__gh" id="pn-hd-g3">Insights</p>
-          <ul class="pn-hd__gl" aria-labelledby="pn-hd-g3">
-            <li><a href="https://perfectnations.com/state-of-nations/"><span class="pn-hd__gt">State of Nations<small>The deals, the dispatches and the wire</small></span></a></li>
-            <li><a href="https://perfectnations.com/intelligence/"><span class="pn-hd__gt">Perfect Nations Intelligence<small>Every need identified, every solution financed</small></span></a></li>
+            <li><a href="https://perfectnations.com/subscribe/"><span class="pn-hd__gt">Subscribe free<small>State of Nations, every Monday</small></span></a></li>
+            <li><a href="https://perfectnations.com/membership/"><span class="pn-hd__gt">Membership<small>Free, Pro and Institutions</small></span></a></li>
           </ul>
         </div>
         <div class="pn-hd__grp pn-hd__grp--who">
           <p class="pn-hd__gh" id="pn-hd-g4">Who we are</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g4">
             <li><a href="https://perfectnations.com/about/"><span class="pn-hd__gt">About<small>The Vision, the Mission and the President and CEO</small></span></a></li>
-            <li><a href="https://perfectnations.com/art-of-nations/"><span class="pn-hd__gt">Art of Nations<small>The nation portraits</small></span></a></li>
-          </ul>
-        </div>
-        <div class="pn-hd__grp pn-hd__grp--work">
-          <p class="pn-hd__gh" id="pn-hd-g5">Work with us</p>
-          <ul class="pn-hd__gl" aria-labelledby="pn-hd-g5">
-            <li class="pn-hd__dd">
-              <a href="https://perfectnations.com/design-studio/"><span class="pn-hd__gt">ReDesign Studio<small>Co-design your nation</small></span></a>
-              <button type="button" class="pn-hd__ddbtn" aria-expanded="false" aria-controls="pn-hd-dd-studio">The three mandates<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8 9.5 4.5"/></svg></button>
-              <ul class="pn-hd__ddl" id="pn-hd-dd-studio" hidden>
-                <li class="pn-hd__sub"><a href="https://perfectnations.com/blueprints/barbados/nation-briefing/"><span class="pn-hd__gn">I</span><span class="pn-hd__gt">The Nation Briefing<small>3 hours, shown for Barbados</small></span></a></li>
-                <li class="pn-hd__sub"><a href="https://perfectnations.com/blueprints/barbados/blueprint-lab/"><span class="pn-hd__gn">II</span><span class="pn-hd__gt">The Blueprint Lab<small>3 days, shown for Barbados</small></span></a></li>
-                <li class="pn-hd__sub"><a href="https://perfectnations.com/blueprints/barbados/sovereign-mandate/"><span class="pn-hd__gn">III</span><span class="pn-hd__gt">The Sovereign Mandate<small>End to end, shown for Barbados</small></span></a></li>
-              </ul>
-            </li>
-            <li><a href="https://perfectnations.com/for-funders/"><span class="pn-hd__gt">For Funders<small>The deal pipeline for development capital</small></span></a></li>
-            <li><a href="https://perfectnations.com/contact/"><span class="pn-hd__gt">Contact<small>Start a conversation</small></span></a></li>
+            <li><a href="https://perfectnations.com/contact/"><span class="pn-hd__gt">Contact<small>Speak to Perfect Nations</small></span></a></li>
           </ul>
         </div>
       </nav>
@@ -588,7 +571,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
           <ul class="pn-hd__res" id="pn-hd-res" role="listbox" aria-label="Results" hidden></ul>
         </div>
 
-        <a class="pn-hd__mcta" href="https://perfectnations.com/contact/">Start a Conversation</a>
+        <a class="pn-hd__mcta" href="https://perfectnations.com/subscribe/">Subscribe free</a>
         <a class="pn-hd__mcart" href="https://perfectnations.com/cart/">View Cart<span class="pn-hd__mcartcount"></span></a>
       </div>
     </div>
@@ -667,7 +650,9 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       ['Perfect Nations Intelligence', '/intelligence/', 'intelligence perfect nations intelligence civilization engine perfect capita platform needs data'],
       ['About', '/about/', 'about mission vision founder president ceo preeti sinha logo story'],
       ['For Funders', '/for-funders/', 'funders funder investors investor impact pipeline deal pipeline development banks foundations climate funds blended finance'],
-      ['Contact', '/contact/', 'contact conversation partner invest enquiry email']
+      ['Contact', '/contact/', 'contact conversation partner invest enquiry email'],
+      ['Membership', '/membership/', 'membership member join pro data room subscription subscribe institutions team seats price'],
+      ['Subscribe free', '/subscribe/', 'subscribe newsletter monday email free state of nations sign up']
     ];
     var EXTRA = [];        /* letters and dispatches, from the live pages list */
     var live = null;       /* slug: true for a published blueprint */

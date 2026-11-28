@@ -1,0 +1,328 @@
+<!-- ===========================================================================
+PERFECT NATIONS - MEMBERSHIP - v1.0 - 2026-11-28
+Served live from GitHub (pages/membership.html) by the Perfect Nations Live Pages plugin on the page /membership/,
+in place of a Custom HTML block whose root id is pn-membership.
+v1.0 (28 Nov 2026), Preeti Sinha, President and CEO: "a membership and subscription. They first sign up; a teaser,
+  then a fee for the full subscription", for banks, funders and governments. The page has four parts:
+  1. Follow the money that builds nations, with the record: 2,696 lines of capital already committed in 194
+     nations (data/capital-architecture.json, record, as of 25 Nov 2026).
+  2. The three ways in: Free (Join free opens /subscribe/, the Jetpack newsletter form), Pro, the Data Room
+     (Request Pro access opens the Contact page on the deal pipeline until the Pro checkout opens; no price
+     until the President and CEO sets one) and Institutions (Ask about team seats).
+  3. Inside the Data Room, shown for Albania: what Pro opens, and the teaser a free member sees. Three of the
+     22 lines of capital already committed for Albania are open (data/albania.json, capital.register, each with
+     its source); the other lines are locked bars that carry no data.
+  4. Why members trust it, then the two actions again.
+Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, Lagoon for the close. Gold only for
+  money figures and the actions. Phones: one column, Free first, buttons across the full width, the table as cards.
+=========================================================================== -->
+<style>
+#pn-membership{
+  --er:#0B3D45; --er2:#082A30; --lg:#0F4C5C;
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.82); --dim:rgba(245,241,232,.60); --hair:rgba(245,241,232,.16);
+  --paper:#F4ECD8; --paper2:#EADFC4; --ink:#16252A; --ink2:#3E4C50; --inkh:rgba(22,37,42,.14); --tc:#8A3A22;
+  --g:#E3C258; --gs:#F0D68F; --gd:#7E5A0C; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+}
+#pn-membership *,#pn-membership *::before,#pn-membership *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-membership),
+.elementor-widget:has(#pn-membership),
+.e-con-inner:has(#pn-membership),
+.e-con:has(#pn-membership),
+.wp-block-html:has(#pn-membership),
+.entry-content:has(#pn-membership){
+  padding-top:0 !important; padding-bottom:0 !important; margin-top:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-membership h1,#pn-membership h2,#pn-membership h3,#pn-membership p{ text-shadow:none !important; margin:0; }
+#pn-membership a{ text-decoration:none; }
+#pn-membership .pnms-in{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+#pn-membership .pnms-eb{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--g);
+}
+#pn-membership .pnms-eb::before{ content:""; width:26px; height:1px; background:rgba(var(--grgb),.7); }
+
+/* 1. the opening */
+#pn-membership .pnms-top{
+  padding:clamp(40px,8vh,90px) 0 clamp(26px,4vh,40px);
+  background:
+    radial-gradient(55% 90% at 85% 0%, rgba(227,194,88,.14) 0%, transparent 64%),
+    linear-gradient(180deg, var(--er) 0%, var(--er2) 100%);
+}
+#pn-membership .pnms-topg{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:24px clamp(28px,5vw,72px); align-items:end; }
+#pn-membership h1.pnms-h{
+  margin-top:14px; font-family:var(--hd); font-weight:600; font-size:clamp(2.7rem,6vw,5.6rem); line-height:.92; letter-spacing:-.025em;
+  color:var(--fg) !important; text-transform:none; text-wrap:balance;
+}
+#pn-membership h1.pnms-h span{ color:var(--g); }
+#pn-membership .pnms-line{ margin-top:16px; max-width:46ch; font-size:clamp(1.05rem,1.4vw,1.25rem); line-height:1.45; color:var(--mut); }
+#pn-membership .pnms-rec{ padding:20px 0 20px 24px; border-left:1px solid rgba(var(--grgb),.6); }
+#pn-membership .pnms-rec b{ display:block; font-family:var(--hd); font-weight:700; font-size:clamp(3.4rem,6vw,5.4rem); line-height:.9; color:var(--fg); letter-spacing:-.02em; }
+#pn-membership .pnms-rec span{ display:block; margin-top:8px; font-family:var(--hd); font-size:1.2rem; font-weight:600; color:var(--mut); }
+#pn-membership .pnms-rec small{ display:block; margin-top:8px; font-size:.84rem; color:var(--dim); }
+
+/* 2. the tiers */
+#pn-membership .pnms-tiersec{ padding:clamp(10px,2vh,20px) 0 clamp(36px,6vh,64px); background:var(--er2); }
+#pn-membership ul.pnms-tiers{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2vw,24px); }
+#pn-membership .pnms-t{
+  margin:0; padding:clamp(22px,2.4vw,30px); border-radius:16px; border:1px solid var(--hair); background:rgba(245,241,232,.04);
+  display:flex; flex-direction:column; gap:10px;
+}
+#pn-membership .pnms-t--pro{
+  border-color:rgba(var(--grgb),.75);
+  background:linear-gradient(165deg, rgba(227,194,88,.16) 0%, rgba(245,241,232,.05) 45%, rgba(8,42,48,.2) 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+#pn-membership .pnms-k{ font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--dim); }
+#pn-membership .pnms-t--pro .pnms-k{ color:var(--g); }
+#pn-membership h2.pnms-n{ font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,2.6vw,2.4rem); line-height:1; color:var(--fg) !important; text-transform:none; }
+#pn-membership .pnms-p{ font-family:var(--hd); font-size:1.05rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
+#pn-membership ul.pnms-f{ list-style:none; margin:6px 0 0; padding:0; border-top:1px solid var(--hair); flex:1 1 auto; }
+#pn-membership .pnms-f li{ position:relative; margin:0; padding:9px 0 9px 22px; border-bottom:1px solid var(--hair); font-size:.98rem; line-height:1.35; color:var(--mut); }
+#pn-membership .pnms-f li::before{ content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; transform:rotate(45deg); border:1px solid rgba(var(--grgb),.8); }
+#pn-membership .pnms-t--pro .pnms-f li::before{ background:var(--g); }
+
+#pn-membership .pnms-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; margin-top:8px; padding:13px 22px 11px;
+  border-radius:999px; border:1px solid rgba(227,194,88,.55); color:var(--g);
+  font-family:var(--hd); font-size:.84rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:transform .25s ease, background .25s ease, border-color .25s ease;
+}
+#pn-membership .pnms-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-membership .pnms-btn:hover{ transform:translateY(-2px); border-color:var(--g); background:rgba(227,194,88,.10); }
+#pn-membership .pnms-btn:hover::after{ transform:translateX(5px); }
+#pn-membership .pnms-btn:focus-visible,#pn-membership a:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+#pn-membership .pnms-btn--gold,#pn-membership .pnms-t--pro .pnms-btn{ background:var(--g); color:#1A140C; border-color:var(--g); box-shadow:0 14px 36px rgba(227,194,88,.26); }
+#pn-membership .pnms-btn--gold:hover,#pn-membership .pnms-t--pro .pnms-btn:hover{ background:var(--gs); }
+
+/* 3. inside the Data Room (ivory) */
+#pn-membership .pnms-dr{
+  padding:clamp(38px,7vh,72px) 0; color:var(--ink);
+  background:linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+}
+#pn-membership .pnms-dr .pnms-eb{ color:var(--tc); }
+#pn-membership .pnms-dr .pnms-eb::before{ background:rgba(138,58,34,.6); }
+#pn-membership h2.pnms-dh{
+  margin-top:12px; font-family:var(--hd); font-weight:600; font-size:clamp(2.2rem,4.4vw,4rem); line-height:.95; letter-spacing:-.02em;
+  color:var(--er) !important; text-transform:none; text-wrap:balance;
+}
+#pn-membership .pnms-dline{ margin-top:12px; max-width:60ch; font-size:clamp(1.02rem,1.25vw,1.15rem); color:var(--ink2); }
+#pn-membership ul.pnms-room{
+  list-style:none; margin:clamp(20px,3vh,30px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
+}
+#pn-membership .pnms-room li{
+  margin:0; padding:18px; border-radius:12px; background:rgba(255,255,255,.55); border:1px solid var(--inkh);
+}
+#pn-membership .pnms-room b{ display:block; font-family:var(--hd); font-size:1.35rem; font-weight:600; line-height:1.05; color:var(--er); }
+#pn-membership .pnms-room span{ display:block; margin-top:6px; font-size:.92rem; line-height:1.35; color:var(--ink2); }
+#pn-membership .pnms-room i{ display:block; margin-bottom:10px; font-style:normal; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); }
+
+#pn-membership .pnms-sheet{
+  position:relative; margin-top:clamp(22px,3.4vh,34px); border-radius:14px; overflow:hidden;
+  background:#FFFDF7; border:1px solid var(--inkh); box-shadow:0 20px 50px rgba(11,61,69,.12);
+}
+#pn-membership .pnms-sh{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:16px 20px;
+  background:var(--er); color:var(--fg);
+}
+#pn-membership .pnms-sh p{ font-family:var(--hd); font-size:1.15rem; font-weight:600; }
+#pn-membership .pnms-sh small{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--g); }
+#pn-membership table.pnms-tb{ width:100%; border-collapse:collapse; font-size:.95rem; }
+#pn-membership .pnms-tb th{
+  padding:10px 20px; text-align:left; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink2); border-bottom:1px solid var(--inkh); background:rgba(244,236,216,.6);
+}
+#pn-membership .pnms-tb td{ padding:12px 20px; border-bottom:1px solid var(--inkh); vertical-align:top; color:var(--ink); }
+#pn-membership .pnms-tb td.pnms-amt{ font-family:var(--hd); font-size:1.2rem; font-weight:700; color:var(--gd); white-space:nowrap; text-align:right; }
+#pn-membership .pnms-tb th.pnms-amt{ text-align:right; }
+#pn-membership .pnms-tb td b{ display:block; font-weight:600; }
+#pn-membership .pnms-tb td small{ display:block; margin-top:2px; font-size:.84rem; color:var(--ink2); }
+#pn-membership .pnms-tb td a{ color:var(--er); border-bottom:1px solid rgba(11,61,69,.3); }
+#pn-membership .pnms-st{ display:inline-block; padding:2px 8px 1px; border-radius:4px; border:1px solid rgba(11,61,69,.35); font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--er); }
+#pn-membership .pnms-lockwrap{ position:relative; min-height:250px; }
+#pn-membership .pnms-lr{ display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,.7fr) minmax(0,.6fr); gap:20px; padding:17px 20px; border-bottom:1px solid var(--inkh); }
+#pn-membership .pnms-bar{ display:block; height:10px; border-radius:5px; background:linear-gradient(90deg, rgba(22,37,42,.16), rgba(22,37,42,.07)); }
+#pn-membership .pnms-veil{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px; text-align:center;
+  background:linear-gradient(180deg, rgba(255,253,247,.55) 0%, rgba(255,253,247,.9) 45%, #FFFDF7 100%);
+}
+#pn-membership .pnms-veil p{ max-width:44ch; font-family:var(--hd); font-size:1.3rem; font-weight:600; line-height:1.15; color:var(--er); }
+#pn-membership .pnms-veil svg{ width:26px; height:26px; fill:none; stroke:var(--gd); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#pn-membership .pnms-veil .pnms-btn{ margin-top:4px; }
+
+/* 4. trust and the close */
+#pn-membership .pnms-close{
+  padding:clamp(36px,6vh,64px) 0; text-align:center;
+  background:radial-gradient(50% 80% at 50% 0%, rgba(227,194,88,.12) 0%, transparent 66%), linear-gradient(180deg, var(--lg) 0%, var(--er2) 100%);
+}
+#pn-membership ul.pnms-trust{ list-style:none; margin:0 auto; padding:0; max-width:980px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; text-align:left; }
+#pn-membership .pnms-trust li{ margin:0; padding:16px 18px; border-top:1px solid rgba(var(--grgb),.6); font-size:1rem; line-height:1.4; color:var(--mut); }
+#pn-membership .pnms-trust b{ display:block; margin-bottom:4px; font-family:var(--hd); font-size:1.25rem; font-weight:600; color:var(--fg); }
+#pn-membership h2.pnms-ch{ margin-top:clamp(26px,4vh,40px); font-family:var(--hd); font-weight:600; font-size:clamp(2rem,4vw,3.4rem); line-height:.96; color:var(--fg) !important; text-transform:none; }
+#pn-membership .pnms-acts{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px 16px; margin-top:20px; }
+#pn-membership .pnms-acts .pnms-btn{ margin-top:0; padding-left:28px; padding-right:28px; }
+#pn-membership .pnms-fine{ margin-top:16px; font-size:.86rem; color:var(--dim); }
+
+@media (max-width:900px){
+  #pn-membership .pnms-topg{ grid-template-columns:minmax(0,1fr); }
+  #pn-membership ul.pnms-tiers{ grid-template-columns:minmax(0,1fr); max-width:520px; margin:0 auto; }
+  #pn-membership ul.pnms-room{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pn-membership ul.pnms-trust{ grid-template-columns:minmax(0,1fr); max-width:520px; }
+}
+@media (max-width:600px){
+  #pn-membership h1.pnms-h{ font-size:2.7rem; }
+  #pn-membership .pnms-line{ font-size:1.02rem; }
+  #pn-membership .pnms-rec{ padding:12px 0 12px 18px; }
+  #pn-membership .pnms-rec b{ font-size:3.2rem; }
+  #pn-membership h2.pnms-dh{ font-size:2.2rem; }
+  #pn-membership .pnms-room li{ padding:14px; }
+  #pn-membership .pnms-room b{ font-size:1.15rem; }
+  #pn-membership .pnms-tb thead{ display:none; }
+  #pn-membership .pnms-tb tr{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:12px 16px; border-bottom:1px solid var(--inkh); }
+  #pn-membership .pnms-tb td{ display:block; padding:0; border:0; }
+  #pn-membership .pnms-tb td.pnms-what{ grid-column:1 / -1; }
+  #pn-membership .pnms-tb td.pnms-amt{ grid-column:2; grid-row:2; }
+  #pn-membership .pnms-lr{ grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+  #pn-membership .pnms-lr .pnms-bar:nth-child(n+3){ display:none; }
+  #pn-membership .pnms-veil p{ font-size:1.15rem; }
+  #pn-membership .pnms-btn{ display:flex; width:100%; }
+  #pn-membership .pnms-acts{ flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-membership .pnms-btn,#pn-membership .pnms-btn::after{ transition:none; }
+}
+</style>
+
+<div id="pn-membership">
+
+  <section class="pnms-top" aria-labelledby="pnms-h">
+    <div class="pnms-in pnms-topg">
+      <div>
+        <p class="pnms-eb">Membership</p>
+        <h1 class="pnms-h" id="pnms-h">Follow the money that <span>builds nations.</span></h1>
+        <p class="pnms-line">Every sovereign deal, every blueprint and every gap, dated and sourced. Free to join. Pro opens the Data Room of every nation.</p>
+      </div>
+      <p class="pnms-rec"><b>2,696</b><span>lines of capital already committed, in 194 nations</span><small>The Perfect Nations record, 25 November 2026. Counts, never sums: the amounts are in many currencies.</small></p>
+    </div>
+  </section>
+
+  <section class="pnms-tiersec" aria-label="The three ways in">
+    <div class="pnms-in">
+      <ul class="pnms-tiers">
+        <li class="pnms-t">
+          <p class="pnms-k">Free</p>
+          <h2 class="pnms-n">Member</h2>
+          <p class="pnms-p">Free, for everyone</p>
+          <ul class="pnms-f">
+            <li>State of Nations, every Monday</li>
+            <li>The newswire for development finance, live</li>
+            <li>Every national blueprint</li>
+            <li>A first look inside the Data Room</li>
+          </ul>
+          <a class="pnms-btn" href="https://perfectnations.com/subscribe/">Join free</a>
+        </li>
+        <li class="pnms-t pnms-t--pro">
+          <p class="pnms-k">Pro</p>
+          <h2 class="pnms-n">Data Room</h2>
+          <p class="pnms-p">Annual subscription</p>
+          <ul class="pnms-f">
+            <li>The Data Room of every nation covered</li>
+            <li>Every Solution, with what Perfect Nations advises</li>
+            <li>Capital already committed, as a spreadsheet to download</li>
+            <li>The Living Line and the asset ledger of each nation</li>
+          </ul>
+          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=pipeline">Request Pro access</a>
+        </li>
+        <li class="pnms-t">
+          <p class="pnms-k">Institutions</p>
+          <h2 class="pnms-n">Team</h2>
+          <p class="pnms-p">For banks, funds, ministries and missions</p>
+          <ul class="pnms-f">
+            <li>Pro for every seat on your team</li>
+            <li>A briefing with Perfect Nations on one nation</li>
+          </ul>
+          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=briefing">Ask about team seats</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pnms-dr" aria-labelledby="pnms-dh">
+    <div class="pnms-in">
+      <p class="pnms-eb">Inside the Data Room</p>
+      <h2 class="pnms-dh" id="pnms-dh">What Pro opens, shown for Albania.</h2>
+      <p class="pnms-dline">Each nation has its own Data Room. A free member sees the first lines; Pro opens every line, every Solution and the spreadsheet.</p>
+      <ul class="pnms-room">
+        <li><i>01</i><b>The Solutions</b><span>Each challenge, and what Perfect Nations advises.</span></li>
+        <li><i>02</i><b>Capital already committed</b><span>Who finances the nation, line by line, to download.</span></li>
+        <li><i>03</i><b>The Living Line</b><span>Food, water, shelter, energy, education, health and livelihood.</span></li>
+        <li><i>04</i><b>The asset ledger</b><span>What the nation owns, with its source.</span></li>
+      </ul>
+
+      <div class="pnms-sheet">
+        <div class="pnms-sh"><p>Albania: capital already committed</p><small>3 of 22 lines open</small></div>
+        <table class="pnms-tb">
+          <thead><tr><th scope="col">What</th><th scope="col">Who</th><th scope="col">Status</th><th scope="col" class="pnms-amt">Amount</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="pnms-what"><b>Eurobond due 2035</b><small>Republic of Albania, coupon 4.75%, matures 14 February 2035. <a href="https://financa.gov.al/wp-content/uploads/2026/05/Macroeconomic-Developments-Newsletter-March-2026.pdf" target="_blank" rel="noopener">Source</a></small></td>
+              <td>Ministry of Finance of Albania</td>
+              <td><span class="pnms-st">Issued</span></td>
+              <td class="pnms-amt">&#8364;650M</td>
+            </tr>
+            <tr>
+              <td class="pnms-what"><b>Western Balkans Trade and Transport Facilitation 2.0, Phase II</b><small>World Bank, P514860, approved 30 June 2026. <a href="https://financesone.worldbank.org/countries/Albania" target="_blank" rel="noopener">Source</a></small></td>
+              <td>World Bank</td>
+              <td><span class="pnms-st">Approved</span></td>
+              <td class="pnms-amt">$33.35M</td>
+            </tr>
+            <tr>
+              <td class="pnms-what"><b>Equitable access to public services through GovTech, additional financing</b><small>World Bank, P177845, approved 10 March 2025. <a href="https://www.worldbank.org/en/news/press-release/2025/03/10/world-bank-approves-additional-support-to-advance-albania-s-public-service-transformation" target="_blank" rel="noopener">Source</a></small></td>
+              <td>World Bank</td>
+              <td><span class="pnms-st">Approved</span></td>
+              <td class="pnms-amt">$80M</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pnms-lockwrap">
+          <div class="pnms-lrs" aria-hidden="true">
+            <div class="pnms-lr"><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span></div>
+            <div class="pnms-lr"><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span></div>
+            <div class="pnms-lr"><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span></div>
+            <div class="pnms-lr"><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span></div>
+            <div class="pnms-lr"><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span><span class="pnms-bar"></span></div>
+          </div>
+          <div class="pnms-veil">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <p>19 more lines for Albania, and the spreadsheet to download, are in the Data Room.</p>
+            <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/contact/?about=pipeline">Request Pro access</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pnms-close" aria-labelledby="pnms-ch">
+    <div class="pnms-in">
+      <ul class="pnms-trust">
+        <li><b>Sourced</b>Every figure carries its source and its year.</li>
+        <li><b>Primary sources first</b>Governments, central banks and development banks.</li>
+        <li><b>For decisions</b>Built for banks, funders and governments. Not investment advice.</li>
+      </ul>
+      <h2 class="pnms-ch" id="pnms-ch">Begin with the Monday newswire.</h2>
+      <div class="pnms-acts">
+        <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/subscribe/">Join free</a>
+        <a class="pnms-btn" href="https://perfectnations.com/contact/?about=pipeline">Request Pro access</a>
+      </div>
+      <p class="pnms-fine">Free: one email a week, and you can unsubscribe at any time.</p>
+    </div>
+  </section>
+
+</div>
