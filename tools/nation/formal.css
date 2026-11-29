@@ -1,0 +1,108 @@
+/* ---------- v16.0 the formal blueprint (tools/build_nations.py, FORMAL): bigger type, fewer facts ---------- */
+#R.bpf h2.bpx-h2{ font-size:clamp(2.3rem,4.6vw,4.2rem); }
+#R.bpf .bpx-lead{ font-size:clamp(1.02rem,1.3vw,1.18rem); }
+
+/* the hero: the name, the line, one sourced figure, two actions */
+#R .bpf-hero .bpx-hero__grid{ grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; }
+#R .bpf-hero .bpx-hero__nation{ max-width:36ch; font-size:clamp(1.05rem,1.4vw,1.25rem); }
+#R .bpf-fig{ display:grid; gap:4px; margin:clamp(16px,2.6vh,24px) 0 0; padding:14px 0 14px 18px; border-left:2px solid var(--g); max-width:40ch; }
+#R .bpf-fig b{ font-family:var(--hd); font-weight:700; font-size:clamp(2.6rem,4.6vw,4rem); line-height:.9; letter-spacing:-.02em; }
+#R .bpf-fig span{ font-size:.98rem; line-height:1.4; color:var(--mut); }
+#R .bpf-fig a{ font-size:.84rem; color:var(--dim); text-decoration:underline; text-underline-offset:3px; }
+#R .bpf-ctas{ margin-top:clamp(18px,3vh,26px); }
+
+/* the Newswire */
+#R .bpf-nw__top{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:14px clamp(24px,4vw,60px); align-items:end; }
+#R .bpf-stew{ display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:14px; background:rgba(255,255,255,.55); border:1px solid var(--ihair); }
+#R .bpf-stew img,#R .bpf-stew .bpx-stew__ini{ width:52px; height:52px; border-radius:50%; object-fit:cover; flex:none; }
+#R .bpf-stew p{ margin:0; display:grid; gap:2px; }
+#R .bpf-stew b{ font-family:var(--hd); font-size:1.2rem; font-weight:600; color:var(--er); }
+#R .bpf-stew span{ font-size:.86rem; color:var(--inkd); }
+#R ul.bpf-wire{ list-style:none; margin:clamp(16px,2.6vh,24px) 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(20px,3vw,44px); }
+#R .bpf-wire li{ margin:0; padding:14px 0; border-top:1px solid var(--ihair); display:grid; gap:4px; }
+#R .bpf-wire time{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--tc); }
+#R .bpf-wire a{ font-family:var(--hd); font-size:clamp(1.25rem,1.7vw,1.5rem); font-weight:600; line-height:1.12; color:var(--er); text-decoration:none; }
+#R .bpf-wire a:hover{ text-decoration:underline; text-decoration-color:var(--gd); text-underline-offset:4px; }
+#R .bpf-wire .bpx-money{ font-weight:700; }
+#R .bpf-src{ font-size:.86rem; color:var(--inkd); }
+#R .bpf-nw__foot{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin-top:16px; }
+#R .bpf-all{ min-height:44px; padding:10px 20px; border-radius:999px; border:1px solid var(--gd); background:transparent; color:var(--gd); cursor:pointer;
+  font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+#R .bpf-disc{ margin:12px 0 0; font-size:.82rem; color:var(--inkd); }
+
+/* the national symbols: a slim strip that moves slowly; it pauses on hover and is still for reduced motion */
+#R .bpf-syms{ position:relative; padding:18px 0 20px; background:linear-gradient(180deg,#082A30 0%,#0B3D45 100%); overflow:hidden; }
+#R .bpf-syms__h{ display:flex; align-items:baseline; gap:12px; margin:0 0 12px; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g); }
+#R .bpf-syms__h i{ font-style:normal; letter-spacing:.12em; color:var(--dim); }
+#R .bpf-syms__view{ overflow:hidden; -webkit-mask:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+#R ul.bpf-syms__track{ list-style:none; margin:0; padding:0; display:flex; gap:14px; width:max-content; animation:bpfMarq 42s linear infinite; }
+#R .bpf-syms__view:hover ul.bpf-syms__track{ animation-play-state:paused; }
+@keyframes bpfMarq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+#R .bpf-sym{ flex:none; display:flex; align-items:center; gap:14px; margin:0; padding:10px 22px 10px 10px; border-radius:999px; border:1px solid rgba(227,194,88,.35); background:rgba(245,241,232,.04); }
+#R .bpf-sym img,#R .bpf-sym__type{ width:72px; height:72px; border-radius:50%; object-fit:cover; flex:none; border:1px solid rgba(227,194,88,.55); }
+#R .bpf-sym.is-flag img{ object-fit:cover; background:#E41E20; }
+#R .bpf-sym__type{ display:flex; align-items:center; justify-content:center; background:#0F4C5C; font-family:var(--hd); font-size:1.9rem; font-weight:700; color:var(--g); }
+#R .bpf-sym p{ margin:0; display:grid; gap:2px; }
+#R .bpf-sym i{ font-style:normal; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--g); }
+#R .bpf-sym b{ font-family:var(--hd); font-size:1.25rem; font-weight:600; color:var(--fg); white-space:nowrap; }
+
+/* the gap and the Data Room */
+#R .bpx-band.bpf-dr{ --fg:#F5F1E8; --mut:rgba(245,241,232,.84); --dim:rgba(245,241,232,.62); --hair:rgba(245,241,232,.15); color:var(--fg); background:radial-gradient(45% 60% at 0% 0%, rgba(227,194,88,.12) 0%, transparent 70%), linear-gradient(180deg,#0F4C5C 0%,#082A30 100%); }
+#R .bpx-band.bpf-dr h2.bpx-h2{ color:#F5F1E8 !important; }
+#R .bpx-band.bpf-dr .bpx-eb{ color:var(--g) !important; }
+#R .bpx-band.bpf-dr .bpx-lead{ color:rgba(245,241,232,.84) !important; }
+#R .bpx-band.bpf-dr .bpx-btn--line{ color:var(--g) !important; border-color:rgba(227,194,88,.6) !important; background:transparent; }
+#R .bpx-band.bpf-dr .bpx-btn--line:hover{ background:rgba(227,194,88,.1); }
+#R .bpf-dr__grid{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:clamp(20px,4vw,56px); align-items:start; }
+#R .bpf-gap{ padding:22px; border-radius:18px; background:rgba(8,42,48,.5); border:1px solid rgba(227,194,88,.45); }
+#R .bpf-gap b{ display:block; font-family:var(--hd); font-weight:700; font-size:clamp(4rem,8vw,6.4rem); line-height:.85; letter-spacing:-.03em; color:var(--g); }
+#R .bpf-gap span{ display:block; margin-top:8px; font-family:var(--hd); font-size:clamp(1.25rem,1.8vw,1.55rem); font-weight:600; line-height:1.12; color:var(--fg); }
+#R .bpf-gap small{ display:block; margin-top:10px; font-size:.84rem; color:var(--dim); }
+#R .bpf-gap small a{ color:var(--mut); }
+#R ul.bpf-rooms{ list-style:none; margin:18px 0 18px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#R .bpf-rooms li{ position:relative; margin:0; padding:16px 16px 14px; border-radius:14px; border:1px solid rgba(227,194,88,.35); background:rgba(245,241,232,.04); display:grid; gap:4px; }
+#R .bpf-rooms svg{ position:absolute; top:14px; right:14px; width:16px; height:16px; fill:none; stroke:var(--g); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#R .bpf-rooms b{ padding-right:22px; font-family:var(--hd); font-size:1.25rem; font-weight:600; line-height:1.05; color:var(--fg); }
+#R .bpf-rooms span{ font-size:.92rem; line-height:1.35; color:var(--mut); }
+#R .bpf-rooms em{ font-style:normal; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--g); }
+
+/* the Accord, convened by Perfect Nations */
+#R .bpf-accord__in{ text-align:center; }
+#R .bpf-accord .bpx-eb{ justify-content:center; }
+#R .bpf-accord__row{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:clamp(10px,2vw,26px); max-width:680px; margin:6px auto 0; }
+#R .bpf-accord__row span{ display:flex; align-items:center; gap:12px; font-family:var(--hd); font-size:clamp(1.15rem,2.2vw,1.9rem); font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--er); }
+#R .bpf-accord__row span:first-child{ justify-content:flex-end; }
+#R .bpf-accord__row span:first-child::after,#R .bpf-accord__row span:last-child::before{ content:""; flex:1 1 auto; height:1px; min-width:16px; background:rgba(11,61,69,.5); }
+#R .bpf-accord__row span:first-child::after{ order:2; }
+#R svg.bpf-logo{ width:clamp(70px,8vw,104px); height:auto; fill:var(--er); }
+#R .bpf-accord h2.bpx-h2{ max-width:none; margin:12px auto 0; font-size:clamp(2rem,3.8vw,3.4rem); }
+#R .bpf-accord .bpx-lead{ margin:10px auto 0; }
+#R .bpf-accord .bpx-btns{ justify-content:center; margin-top:18px; }
+#R .bpf-fine{ margin:12px 0 0; font-size:.86rem; color:var(--inkd); }
+
+/* the close */
+#R .bpf-close .bpx-btns--az{ justify-content:center; }
+
+@media (max-width:900px){
+  #R .bpf-hero .bpx-hero__grid{ grid-template-columns:minmax(0,1fr); }
+  #R .bpf-nw__top,#R .bpf-dr__grid{ grid-template-columns:minmax(0,1fr); }
+  #R ul.bpf-wire{ grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:600px){
+  #R.bpf h2.bpx-h2{ font-size:2.25rem; }
+  #R .bpf-fig b{ font-size:2.6rem; }
+  #R .bpf-wire a{ font-size:1.18rem; }
+  #R .bpf-sym img,#R .bpf-sym__type{ width:56px; height:56px; }
+  #R .bpf-sym b{ font-size:1.08rem; }
+  #R ul.bpf-rooms{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #R .bpf-rooms li{ padding:14px 12px 12px; }
+  #R .bpf-rooms b{ font-size:1.05rem; }
+  #R .bpf-rooms span{ font-size:.82rem; }
+  #R .bpf-gap b{ font-size:4.2rem; }
+  #R .bpf-accord__row span{ font-size:1.05rem; gap:8px; }
+  #R svg.bpf-logo{ width:64px; }
+  #R .bpf-accord .bpx-btns .bpx-btn{ width:100%; justify-content:center; }
+}
+@media (prefers-reduced-motion:reduce){
+  #R ul.bpf-syms__track{ animation:none; }
+}

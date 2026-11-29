@@ -1457,6 +1457,192 @@ def open_slugs():
     return sorted(set(out))
 
 
+# ---------------------------------------------------------------- v16: the formal blueprint (Albania first)
+# Preeti Sinha, President and CEO, 27-29 Nov 2026: bolder headlines, bigger type, fewer facts; the Newswire prominent;
+# the Solutions, the capital already committed and the Living Line in the Data Room; the national symbols after the
+# assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
+# Only the nations in FORMAL are built this way; every other blueprint keeps v15.
+FORMAL = {'albania'}
+FORMAL_VERSION = '16.0'
+
+
+def hero_formal(d, p):
+    name = d['nation']
+    rec = [x for x in (d.get('capital') or {}).get('record') or [] if x.get('value') and x.get('text') and ok_https(x.get('url'))]
+    fig = ''
+    if rec:
+        x = rec[0]
+        fig = ('<div class="bpf-fig"><b class="bpx-money">%s</b><span>%s</span>'
+               '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a></div>'
+               % (ent(x['value']), ent(x['text']), ent(https(x['url'])), ent(x.get('source') or 'Source')))
+    long_name = ' is-long' if len(name) > 11 else ''
+    return (
+        '<section class="bpx-band bpx-er bpx-hero bpf-hero" aria-labelledby="bp-h1"><div class="bpx-in bpx-hero__grid">'
+        '<div class="bpx-hero__head"><div class="bpx-kick"><span class="bpx-cup">%s</span><p class="bpx-eb">%s</p></div>'
+        '<h1 class="bpx-h1%s" id="bp-h1">%s</h1><p class="bpx-hero__nation">%s</p>%s'
+        '<div class="bpx-btns bpf-ctas"><a class="bpx-btn" href="#bp-newswire">Read the %s Newswire</a>'
+        '<a class="bpx-btn bpx-btn--line" href="#bp-dataroom">Open the Data Room</a></div></div>'
+        '<div class="bpx-globe-cell"><div class="bpx-globe" id="%s-globe" role="img" aria-label="%s, in gold on the globe">'
+        '%s<canvas class="bpx-globe__still"></canvas><canvas class="bpx-globe__gl"></canvas></div></div>'
+        '</div></section>'
+        % (cup(), ent(p['eyebrow']), long_name, ent(name), ent((d.get('hero') or {}).get('lead', '')), fig, ent(name),
+           p['slug'], ent(name), globe_svg(p['slug'], p['globe'])))
+
+
+def newswire_formal(d, p):
+    name = d['nation']
+    steward = d.get('steward') or {}
+    rows = []
+    for w in d.get('newswire') or []:
+        if not (w.get('title') and ok_https(w.get('url'))):
+            continue
+        t, hl = curl(w['title']), curl(w.get('highlight')) if w.get('highlight') else None
+        b = ent(t)
+        if hl and hl in t:
+            i = t.index(hl)
+            b = ent(t[:i]) + '<span class="bpx-money">%s</span>' % ent(hl) + ent(t[i + len(hl):])
+        rows.append('<li%s><time datetime="%s">%s</time><a href="%s" target="_blank" rel="noopener noreferrer">%s</a><span class="bpf-src">%s</span></li>'
+                    % (' class="bpf-more" hidden' if len(rows) >= 4 else '', ent(w.get('date', '')),
+                       ent(w.get('label') or short_date(w.get('date'))), ent(https(w['url'])), b, ent(w.get('source', ''))))
+    if not rows:
+        rows = ['<li><b>The first sourced news for %s is in review.</b></li>' % ent(name)]
+    more = ('<button type="button" class="bpf-all" data-more="%d">All %d stories</button>' % (len(rows), len(rows))) if len(rows) > 4 else ''
+    stew = ''
+    if steward.get('name'):
+        stew = ('<div class="bpx-stew bpf-stew">%s<p><b>%s</b><span>%s &#183; updated %s</span></p></div>'
+                % (stew_face(p.get('steward_photo'), steward), ent(steward['name']), ent(steward.get('role', '')), ent(long_date(d.get('updated')))))
+    disclose = ('<p class="bpf-disc">%s is a character created by Perfect Nations.</p>' % ent(steward['name'])) if steward.get('name') else ''
+    return (
+        '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
+        '<div class="bpf-nw__top"><div><p class="bpx-eb">The %s Newswire</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
+        '<p class="bpx-lead">Every loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>'
+        '<ul class="bpf-wire">%s</ul>'
+        '<div class="bpf-nw__foot">%s<a class="bpx-btn" href="https://perfectnations.com/subscribe/">Follow %s &#183; free</a></div>%s'
+        '</div></section>'
+        % (ent(name), ent(name), ent(name), stew, ''.join(rows), more, ent(name), disclose))
+
+
+def symbols_formal(d):
+    syms = [s for s in d.get('symbols') or [] if s.get('title')]
+    if not syms:
+        return ''
+    cards = []
+    for s in syms:
+        if ok_https(s.get('img')):
+            art = '<img src="%s" alt="%s" width="120" height="120" loading="lazy" decoding="async">' % (ent(https(s['img'])), ent(s.get('alt') or s['title']))
+        else:
+            art = '<span class="bpf-sym__type" aria-hidden="true">%s</span>' % ent(s.get('mark') or s['title'][:1])
+        cards.append('<li class="bpf-sym%s">%s<p><i>%s</i><b>%s</b></p></li>'
+                     % (' is-flag' if s.get('flag') else '', art, ent(s.get('kicker') or ''), ent(s['title'])))
+    track = ''.join(cards)
+    return (
+        '<section class="bpf-syms" aria-labelledby="bp-sym-h"><div class="bpx-in bpf-syms__in">'
+        '<p class="bpf-syms__h" id="bp-sym-h"><span>The symbols of %s</span><i>%s</i></p></div>'
+        '<div class="bpf-syms__view"><ul class="bpf-syms__track">%s%s</ul></div>'
+        '</section>'
+        % (ent(d['nation']), ent(d.get('name_native') or ''), track, track.replace('<li class="bpf-sym', '<li aria-hidden="true" class="bpf-dup bpf-sym')))
+
+
+def dataroom_formal(d, p):
+    name, slug = d['nation'], p['slug']
+    cov = d.get('coverage') or {}
+    g, bind = standards(d)
+    gap = ''
+    if bind and cov.get('gap'):
+        x = g[bind]
+        src = ('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(x['url'])), ent(x.get('source') or 'Source'))
+               if ok_https(x.get('url')) else ent(x.get('source') or ''))
+        gap = ('<div class="bpf-gap"><p class="bpx-eb">The gap &#183; %s</p><b>%s</b><span>%s</span><small>%s</small></div>'
+               % (lab(bind), ent(cov['gap']), ent(gap_label(cov.get('gap_text'), cov['gap'])), src))
+    n_assets = len([a for a in (d.get('assets') or {}).get('items') or [] if a])
+    n_lines = len([x for x in (d.get('capital') or {}).get('register') or [] if x.get('name') and x.get('url')])
+    lock = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+    rooms = [('The Solutions', 'Each challenge, and what Perfect Nations advises', '%s first' % lab(bind) if bind else 'Designed'),
+             ('Capital already committed', 'Who already finances %s, line by line, as a spreadsheet' % name, '%d lines' % n_lines),
+             ('The Living Line', 'Food, water, shelter, energy, education, health and livelihood', '7 standards'),
+             ('The asset ledger', 'What %s owns, with its source' % name, '%d assets' % n_assets)]
+    return (
+        '<section class="bpx-band bpx-lg bpf-dr" id="bp-dataroom" aria-labelledby="bp-dr-h"><div class="bpx-in">'
+        '<div class="bpf-dr__grid">%s<div class="bpf-dr__room"><p class="bpx-eb">The Data Room</p>'
+        '<h2 class="bpx-h2" id="bp-dr-h">The full blueprint of %s.</h2>'
+        '<p class="bpx-lead">For those who will finance %s. Observers see a first look; Envoys see everything.</p>'
+        '<ul class="bpf-rooms">%s</ul>'
+        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Open the Data Room</a>'
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join as an Observer</a></div></div></div>'
+        '</div></section>'
+        % (gap, ent(name), ent(name),
+           ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms)))
+
+
+def accord_formal(d, p):
+    name, slug = d['nation'], p['slug']
+    q = urllib.parse.quote(name)
+    return (
+        '<section class="bpx-band bpx-iv bpf-accord" aria-labelledby="bp-acc-h"><div class="bpx-in bpf-accord__in">'
+        '<p class="bpx-eb">The %s Accord &#183; convened by Perfect Nations</p>'
+        '<div class="bpf-accord__row"><span>%s</span><svg class="bpf-logo" viewBox="12 12 488 488" role="img" aria-label="The Perfect Nations logo" focusable="false"><g>'
+        '<use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/>'
+        '</g></svg><span>Funders</span></div>'
+        '<h2 class="bpx-h2" id="bp-acc-h">One gap. One solution. One table.</h2>'
+        '<p class="bpx-lead">Perfect Nations convenes the Government of %s and the funders who can close the gap.</p>'
+        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">I represent the Government</a>'
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?about=funders&amp;country=%s">I represent a funder</a></div>'
+        '<p class="bpf-fine">Scope and fees are agreed in writing before any work begins.</p>'
+        '</div></section>'
+        % (ent(name), ent(name), ent(name), q, q))
+
+
+def close_formal(d, p):
+    srcs = ''.join('<li>%s</li>' % raw(committed(s)) for s in p['sources'])
+    return (
+        '<section class="bpx-band bpx-dp bpx-close bpf-close" aria-label="More blueprints"><div class="bpx-in">'
+        '<div class="bpx-btns bpx-btns--az">%s<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/blueprints/">All 195 nations</a></div>'
+        '<details class="bpx-sources" id="bp-sources"><summary>Sources</summary><ol>%s</ol></details>'
+        '</div></section>'
+        % (prev_next(p['slug']), srcs))
+
+
+FORMAL_JS = r'''(function(){
+  var root = document.getElementById('%s'); if (!root) { return; }
+  var b = root.querySelector('.bpf-all');
+  if (b) { b.addEventListener('click', function(){ Array.prototype.forEach.call(root.querySelectorAll('.bpf-more'), function(li){ li.hidden = false; }); b.hidden = true; }); }
+})();'''
+
+
+def build_formal(slug, d, p, rid, css, globe, script, today):
+    extra = (HERE / 'formal.css').read_text(encoding='utf-8').replace('#R', '#' + rid)
+    head = ('<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s FORMAL . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
+            '<!-- v16.0 (29 November 2026), Preeti Sinha, President and CEO: the formal blueprint. The globe and the head of\n'
+            '     government; the Newswire first; the assets; the national symbols; the gap and the Data Room (the Solutions,\n'
+            '     the capital already committed, the Living Line and the asset ledger); the %s Accord, convened by Perfect\n'
+            '     Nations; the Letter; the previous and next blueprints. Built only for the nations in FORMAL. -->\n'
+            '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>\n'
+            '<link rel="preload" as="image" href="%s" media="(min-width:768px)" crossorigin>\n'
+            '<link rel="preload" as="image" href="%s" media="(max-width:767px)" crossorigin>\n'
+            % (d['nation'].upper().encode('ascii', 'xmlcharrefreplace').decode('ascii'), FORMAL_VERSION, today, ent(d['nation']),
+               EARTH['lg'][0], EARTH['sm'][0]))
+    body = '\n'.join([
+        '<style>\n%s\n%s\n</style>' % (css, extra),
+        '<div id="%s" class="bpx bpf" data-version="%s">' % (rid, FORMAL_VERSION),
+        kit(),
+        hero_formal(d, p),
+        protocol_band(d, slug),
+        newswire_formal(d, p),
+        assets(d),
+        symbols_formal(d),
+        RULE,
+        dataroom_formal(d, p),
+        accord_formal(d, p),
+        letter(d, p),
+        close_formal(d, p),
+        '</div>',
+        wp_script(globe),
+        wp_script(script),
+        wp_script(FORMAL_JS % rid),
+    ])
+    return head + body + '\n'
+
+
 def build(slug, sbn, son, today):
     d = json.loads((DATA / ('%s.json' % slug)).read_text(encoding='utf-8'))
     p = json.loads((HERE / ('%s.json' % slug)).read_text(encoding='utf-8'))
@@ -1469,6 +1655,9 @@ def build(slug, sbn, son, today):
     globe = (HERE / 'globe.js').read_text(encoding='utf-8').replace('/*pn:globe-cfg*/', 'var CFG = %s;' % js_str(globe_cfg))
     cfg = {'root': rid, 'slug': slug, 'name': d['nation'], 'nameIn': the_name(d['nation']), 'colours': COLOURS}
     script = (HERE / 'script.js').read_text(encoding='utf-8').replace('/*pn:cfg*/', 'var CFG = %s;' % js_str(cfg))
+    if slug in FORMAL:
+        page = build_formal(slug, d, p, rid, css, globe, script, today)
+        return _finish(slug, rid, page)
     head = (
         '<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
         '<!-- v15.2 (24 November 2026): the three mandates, each with its own outcome (Preeti Sinha, President and CEO):\n'
@@ -1541,6 +1730,10 @@ def build(slug, sbn, son, today):
         wp_script(script),
     ])
     page = head + body + '\n'
+    return _finish(slug, rid, page)
+
+
+def _finish(slug, rid, page):
     first = re.search(r'\bid\s*=\s*["\'](pn-[a-z0-9-]+)["\']', page)
     if not first or first.group(1) != rid:
         sys.exit('%s: the first pn- id must be %s, found %s' % (slug, rid, first and first.group(1)))
@@ -1583,7 +1776,7 @@ def main():
             hit = False
             for key, v in man['pages'].items():
                 if v.get('file') == 'pages/blueprint-%s.html' % s:
-                    v['version'] = VERSION
+                    v['version'] = FORMAL_VERSION if s in FORMAL else VERSION
                     hit = True
             if not hit:
                 # v12.3: a new blueprint joins the manifest (its pn-bp-<slug> key turns it gold across the site)
