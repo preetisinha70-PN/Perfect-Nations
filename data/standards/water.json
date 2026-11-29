@@ -1,0 +1,115 @@
+{
+ "page": "standard-water",
+ "updated": "2026-11-29",
+ "about": "The Water standard page (perfectnations.com/water/). Built by tools/build_standards.py with the deals, investors and nations read from each data/<nation>.json at build time. Solutions must be deployed or piloted, each with a dated primary source; no forecasts.",
+ "no": 2,
+ "name": "Water",
+ "slug": "water",
+ "line": "Safe water at home, for every citizen.",
+ "lead": "Every financing, technology and enterprise already proven to bring safe water into homes, with the deals that prove it, the investors behind them and the nations furthest from reach.",
+ "gap": {
+  "figure": "2.1B",
+  "label": "people without safely managed drinking water, 1 in 4 people on Earth",
+  "source": "WHO/UNICEF JMP, August 2025",
+  "url": "https://data.unicef.org/resources/jmp-report-2025/"
+ },
+ "match": "\\b(water|sanitation|WASH|desalin\\w*|wastewater|drinking|sewer\\w*|sewage|aqueduct)\\b",
+ "not": "hydropower|hydroelectric|hydro power",
+ "exclude": [
+  "Three European Union financings for youth employment and eastern Chad",
+  "EIB loans to the Czech Republic, drawn in 2025",
+  "Promoting Sustainable Land Management to Achieve Land Degradation Neutrality",
+  "Community Based Marine and Coastal Ecosystem Restoration",
+  "Southwest Phnom Penh Irrigation and Drainage Rehabilitation and Improvement Project (III)",
+  "Hot water distribution and utility systems (Reykjavík Energy)",
+  "Lesotho Highlands Water Project royalties",
+  "Climate-neutral investment programme of Tauragė",
+  "Mitigating Water Stress, and Inland Aquaculture Value Chain Development",
+  "EIB financing signed in 2025",
+  "Conservation of Water Resources in the Saïss Plain (SAISS III)",
+  "Agricultural Water Development in the Southeast Gharb Plain",
+  "Climate Resilience Flood Protection Dams Project",
+  "Ibri III Solar Independent Power Project",
+  "Energy savings in public buildings and district heating (ELENA)",
+  "Syndicated loan for power, water and public utilities",
+  "Financing for water and energy procurement, NEXI",
+  "Six concessional development loans",
+  "Second Strengthening Water and Irrigation Management Project (SWIM-2)",
+  "Irrigation Water Security, Resilience and Value-Addition Project (P511719)",
+  "Round-the-clock solar and battery project, Abu Dhabi",
+  "USDA Rural Development loans and grants, fiscal year 2026"
+ ],
+ "exclude_prefix": [
+  "Resilience to Negative Impacts of Climate-Aggravated Water Scarcity in the Agric",
+  "Enhancing Climate-Adapted Agricultural Productivity through Improved Water Manag",
+  "Uganda Multipurpose Water for Climate Resilient Irrigation"
+ ],
+ "solutions": [
+  {
+   "kind": "Finance",
+   "lib": "debt-for-climate",
+   "name": "Debt-for-climate-resilience swap"
+  },
+  {
+   "kind": "Finance",
+   "lib": "ppp",
+   "name": "Public-private partnership"
+  },
+  {
+   "kind": "Finance",
+   "lib": "ipo-cornerstone",
+   "name": "Cornerstone investment in a water utility"
+  },
+  {
+   "kind": "Finance",
+   "lib": "development-grant",
+   "name": "Development grant"
+  },
+  {
+   "kind": "Technology",
+   "name": "AI to find lost water",
+   "how": "AI reads a utility’s production, meter and billing data together to find the leaks, illegal connections and faulty meters that lose water between the plant and the tap.",
+   "where": "Zambia",
+   "slug": "zambia",
+   "year": "2026",
+   "figure": "Pilot",
+   "label": "launched with Lusaka Water, on AI computing hosted in Zambia",
+   "source": "UNDP Zambia, 14 October 2026",
+   "url": "https://www.undp.org/zambia/news/lusakas-water-about-get-smarter"
+  },
+  {
+   "kind": "Technology",
+   "name": "Solar-powered water systems",
+   "how": "Solar panels drive the pump that lifts safe groundwater into a storage tank, replacing diesel and handpumps, so water keeps flowing through droughts and fuel shortages.",
+   "where": "Worldwide",
+   "year": "2025",
+   "figure": "1,700+",
+   "label": "systems in one year, with climate-resilient water for 9 million+ people",
+   "source": "UNICEF, Global Annual Results Report 2025, Goal Area 4",
+   "url": "https://www.unicef.org/reports/global-annual-results-2025-goal-area-4"
+  },
+  {
+   "kind": "Technology",
+   "name": "Robots inside the pipes",
+   "how": "A camera robot, driven from the surface, travels inside the water main and shows engineers exactly where a pipe is cracked, so it is repaired without digging up the street.",
+   "where": "Sudan",
+   "slug": "sudan",
+   "year": "2026",
+   "figure": "< 1 hour",
+   "label": "to find a Khartoum leak residents had searched for over several days",
+   "source": "UNICEF Sudan, 11 November 2026",
+   "url": "https://www.unicef.org/sudan/stories/finding-invisible-leaks"
+  },
+  {
+   "kind": "Enterprise",
+   "name": "Small loans for a home water connection",
+   "how": "Local lenders offer small loans that families repay in instalments to connect their homes to piped water or install a toilet; repaid loans are lent again.",
+   "where": "15 nations",
+   "year": "2026",
+   "figure": "$8.2B",
+   "label": "in 20.4 million loans, 98% repaid, for 92 million+ people",
+   "source": "Water.org, press kit, June 2026",
+   "url": "https://water.org/documents/401/Water.org_press_kit_-_June_2026.pdf"
+  }
+ ]
+}
