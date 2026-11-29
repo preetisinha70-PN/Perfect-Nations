@@ -52,15 +52,69 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '13.3'  # v13.3: Governance first says Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
+VERSION = '14.0'  # the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
     ('GOVERNANCE', 'home-governance.html'),
-    ('STEPS', 'home-steps.html'),
     ('VISION', 'home-vision.html'),
-    ('PLEDGE', 'home-pledge.html'),
 ]
+# v14.0 (29 Nov 2026): What we do (home-steps) and the ReDesign Studio close (home-pledge) leave this page; the
+# platform in four numbers (NUMBERS) and The platform (PLATFORM) are written from the deal index and the data files.
+
+
+def platform_counts():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import deals_index
+    from collections import defaultdict
+    deals = deals_index.build()
+    F = defaultdict(set)
+    for x in deals:
+        for g in x['funders']:
+            F[g].add(x['nation'])
+    funders = sum(1 for g in F if len(F[g]) >= 2)
+    stds = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((DATA / 'standards').glob('*.json'))]
+    son = json.loads((DATA / 'state-of-nations.json').read_text(encoding='utf-8'))
+    ca = json.loads((DATA / 'capital-architecture.json').read_text(encoding='utf-8'))
+    bp = json.loads((DATA / 'blueprints.json').read_text(encoding='utf-8'))
+    return {
+        'deals': len(deals), 'nations': len(bp.get('open', [])), 'funders': funders,
+        'proven': sum(len(s.get('solutions', [])) for s in stds),
+        'wire': len(son.get('wire', [])),
+        'designed': sum(1 for d in son.get('dispatches', []) if d.get('kind') == 'design'),
+        'instruments': sum(len(f.get('items', [])) for f in ca['index']['families']),
+    }
+
+
+def numbers_block(c):
+    return ('        <dl class="ab-nums ab-rise ab-rise--4">'
+            '<div><dt>%s</dt><dd>deals on record, each with its source</dd></div>'
+            '<div><dt>%d</dt><dd>nations, each with a blueprint</dd></div>'
+            '<div><dt>%d</dt><dd>funders profiled</dd></div>'
+            '<div><dt>%d</dt><dd>Solutions proven across seven standards</dd></div></dl>'
+            % ('{:,}'.format(c['deals']), c['nations'], c['funders'], c['proven']))
+
+
+def platform_block(c):
+    tiles = [
+        ('01', 'State of Nations', 'The newswire for development finance, every Monday.', '%d deals on the wire' % c['wire'], 'state-of-nations', ''),
+        ('02', 'League Tables', 'Development finance, ranked by funder, standard, region and nation.', '%d funders ranked' % c['funders'], 'league-tables', ''),
+        ('03', 'Funder Profiles', 'Every funder: its deals, the nations it reaches and the standards it finances.', '%d profiles' % c['funders'], 'funders', ''),
+        ('04', 'The seven standards', 'Food to livelihood: the Solutions proven, the deals and the nations furthest from reach.', '%d Solutions proven' % c['proven'], 'food', ''),
+        ('05', 'Blueprints of Nations', 'What each nation owns, who finances it, and the gap still open.', '%d nations' % c['nations'], 'blueprints', ''),
+        ('06', 'Capital Architecture', 'The instruments of innovative financing for development, each with a deal that proves it.', '%d instruments' % c['instruments'], 'capital-architecture', ''),
+        ('07', 'The Investor Portal', 'The Data Room of every nation: every deal on record and every Solution Perfect Nations designs.', '%d Solutions designed' % c['designed'], 'membership', ' is-portal'),
+    ]
+    cards = '\n'.join('        <a class="ab-pt%s" href="https://perfectnations.com/%s/"><i>%s</i><b>%s</b><span>%s</span><strong>%s</strong></a>'
+                      % (cls, url, no, ascii_html(t), ascii_html(d), ascii_html(n)) for no, t, d, n, url, cls in tiles)
+    return ('  <section class="ab-band ab-plat" id="ab-platform" aria-labelledby="ab-plat-h">\n'
+            '    <div class="ab-in">\n'
+            '      <div class="ab-plat__head"><div><p class="ab-eb">The platform</p>'
+            '<h2 class="ab-h2" id="ab-plat-h">Development finance, in one place.</h2></div>'
+            '<p class="ab-lead">Seven products, one record: %s deals in %d nations, each with its source.</p></div>\n'
+            '      <div class="ab-plat__grid">\n%s\n      </div>\n'
+            '    </div>\n'
+            '  </section>' % ('{:,}'.format(c['deals']), c['nations'], cards))
 
 
 def ascii_html(text):
@@ -199,6 +253,9 @@ def main():
     page = put(page, 'LOGO-KIT', logo_kit_block())
     for block, name in PARTS:
         page = put(page, block, part_block(name))
+    counts = platform_counts()
+    page = put(page, 'NUMBERS', numbers_block(counts))
+    page = put(page, 'PLATFORM', platform_block(counts))
     first = re.search(r'\bid\s*=\s*["\'](pn-[a-z0-9-]+)["\']', page, re.I)
     if not first or first.group(1) != 'pn-about':
         sys.exit('the first pn- id must be pn-about, found %s' % (first.group(1) if first else None))
