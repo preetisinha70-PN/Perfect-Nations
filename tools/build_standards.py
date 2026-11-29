@@ -18,6 +18,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import deals_index  # noqa: E402  (the shared funder names)
 VERSION = '1.0'
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
@@ -209,12 +211,7 @@ def build(slug):
     # ---- the investors: groups active in two nations or more ----
     inv = {}
     for s, j, r, dt in deals:
-        seen = set()
-        for b in r.get('by', []):
-            g = GROUPS.get(b, b)
-            if g in seen:
-                continue
-            seen.add(g)
+        for g in deals_index.funders(r, nation_name(j)):
             e = inv.setdefault(g, {'deals': 0, 'nations': set()})
             e['deals'] += 1
             e['nations'].add(s)
@@ -223,10 +220,10 @@ def build(slug):
     top = league[0][1] if league else 1
     inv_rows = []
     for i, (g, d, n) in enumerate(league, 1):
-        inv_rows.append('<tr><td class="st-rk">%02d</td><td><span class="st-nm">%s</span></td>'
+        inv_rows.append('<tr><td class="st-rk">%02d</td><td><a class="st-nat st-nm" href="https://perfectnations.com/funders/#%s">%s</a></td>'
                         '<td><span class="st-bar"><i style="width:%d%%"></i><b>%d<span class="st-u"> deals</span></b></span></td>'
                         '<td class="n"><b>%d</b><span class="st-u"> %s</span></td></tr>'
-                        % (i, esc(g), max(4, round(100 * d / top)), d, n, 'nation' if n == 1 else 'nations'))
+                        % (i, deals_index.slug(g), esc(g), max(4, round(100 * d / top)), d, n, 'nation' if n == 1 else 'nations'))
 
     # ---- the nations, from each blueprint ----
     rows = []
