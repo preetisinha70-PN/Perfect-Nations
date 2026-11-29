@@ -1463,7 +1463,7 @@ def open_slugs():
 # assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
 # Only the nations in FORMAL are built this way; every other blueprint keeps v15.
 FORMAL = {'albania'}
-FORMAL_VERSION = '16.0'
+FORMAL_VERSION = '16.1'  # 16.1: the Data Room names the Observer and Investor Portals (29 Nov 2026)
 
 
 def hero_formal(d, p):
@@ -1565,10 +1565,10 @@ def dataroom_formal(d, p):
         '<section class="bpx-band bpx-lg bpf-dr" id="bp-dataroom" aria-labelledby="bp-dr-h"><div class="bpx-in">'
         '<div class="bpf-dr__grid">%s<div class="bpf-dr__room"><p class="bpx-eb">The Data Room</p>'
         '<h2 class="bpx-h2" id="bp-dr-h">The full blueprint of %s.</h2>'
-        '<p class="bpx-lead">For those who will finance %s. Observers see a first look; Envoys see everything.</p>'
+        '<p class="bpx-lead">For those who will finance %s. The Observer Portal shows a first look; the Investor Portal shows everything.</p>'
         '<ul class="bpf-rooms">%s</ul>'
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Open the Data Room</a>'
-        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join as an Observer</a></div></div></div>'
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a></div></div></div>'
         '</div></section>'
         % (gap, ent(name), ent(name),
            ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms)))
