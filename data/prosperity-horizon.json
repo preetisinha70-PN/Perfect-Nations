@@ -1,0 +1,151 @@
+{
+  "page": "Civilization Re-Defined: The Prosperity Horizon",
+  "decided": "2026-11-29",
+  "rule": "No forecasts. Every pathway stands on a real, dated and sourced deal, read from data/capital-architecture.json (lib) or from the playbook proof in tools/build_state_of_nations.py (playbook). Add a pathway only with such a proof.",
+  "standards": [
+    {
+      "name": "Food",
+      "horizon": "Enough to eat, every season.",
+      "pathways": [
+        {
+          "name": "Sovereign drought insurance",
+          "playbook": "Food",
+          "how": "Payouts follow measured rainfall, so food reaches families within weeks of a failed season."
+        },
+        {
+          "name": "Crop finance risk-sharing",
+          "lib": "commodity-risk-participation"
+        },
+        {
+          "name": "Food import finance",
+          "lib": "trade-finance-facility"
+        }
+      ]
+    },
+    {
+      "name": "Water",
+      "horizon": "Safe water at home.",
+      "pathways": [
+        {
+          "name": "Debt-for-climate-resilience swap",
+          "lib": "debt-for-climate"
+        },
+        {
+          "name": "Public-private partnership",
+          "lib": "ppp"
+        },
+        {
+          "name": "Cornerstone investment in a water utility",
+          "lib": "ipo-cornerstone"
+        },
+        {
+          "name": "Development grant",
+          "lib": "development-grant"
+        }
+      ]
+    },
+    {
+      "name": "Shelter",
+      "horizon": "A safe home, with a toilet.",
+      "pathways": [
+        {
+          "name": "Social bond",
+          "lib": "social-bond"
+        },
+        {
+          "name": "Mortgage refinance bond",
+          "lib": "mortgage-refinance-bond"
+        },
+        {
+          "name": "Concessional home-loan finance",
+          "lib": "concessional-loan"
+        },
+        {
+          "name": "Housing finance for women",
+          "lib": "gender-finance"
+        }
+      ]
+    },
+    {
+      "name": "Energy",
+      "horizon": "Clean power and clean cooking.",
+      "pathways": [
+        {
+          "name": "Sovereign green bond",
+          "lib": "green-bond"
+        },
+        {
+          "name": "Project finance for clean power",
+          "lib": "project-finance"
+        },
+        {
+          "name": "Cover for rural electrification",
+          "lib": "breach-of-contract-cover"
+        },
+        {
+          "name": "National green bank",
+          "lib": "green-bank"
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "horizon": "Every child learning.",
+      "pathways": [
+        {
+          "name": "Program-for-Results",
+          "lib": "program-for-results"
+        },
+        {
+          "name": "Debt-for-education swap",
+          "lib": "debt-for-education"
+        },
+        {
+          "name": "Debt buy-back for schools",
+          "lib": "debt-for-development"
+        },
+        {
+          "name": "Development impact bond",
+          "lib": "development-impact-bond"
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "horizon": "Essential care for every citizen.",
+      "pathways": [
+        {
+          "name": "Debt-for-health guarantee",
+          "playbook": "Health",
+          "how": "A development bank guarantee cuts the cost of existing debt, and the savings are bound to the health system."
+        }
+      ]
+    },
+    {
+      "name": "Livelihood",
+      "horizon": "Work that pays a decent living.",
+      "pathways": [
+        {
+          "name": "Small-business credit guarantee",
+          "lib": "sme-credit-guarantee"
+        },
+        {
+          "name": "Local-currency microfinance",
+          "lib": "local-currency-microfinance"
+        },
+        {
+          "name": "First-loss capital for local lenders",
+          "lib": "first-loss"
+        },
+        {
+          "name": "Bonds backed by micro-loans",
+          "lib": "asset-backed-securities"
+        },
+        {
+          "name": "Paying for jobs found",
+          "lib": "social-impact-bond"
+        }
+      ]
+    }
+  ]
+}

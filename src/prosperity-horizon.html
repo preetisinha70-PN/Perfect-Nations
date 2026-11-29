@@ -1,0 +1,241 @@
+<!-- ===========================================================================
+PERFECT NATIONS - CIVILIZATION RE-DEFINED: THE PROSPERITY HORIZON - v1.0 - 2026-11-29
+Built by tools/build_horizon.py from data/prosperity-horizon.json (the pathways) and data/capital-architecture.json
+(each pathway's proof: nation, year, figure, label, source); never edit pages/prosperity-horizon.html by hand.
+Served live from GitHub by the Perfect Nations Live Pages plugin on /prosperity-horizon/ (root id pn-horizon).
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "Civilization Re-Defined: The Prosperity Horizon. I do not want to
+  make predictions about the future. I just want to show the existing pathways to that horizon and add to the
+  pathways as new deals and new innovations come through."
+  The horizon is a destination, never a date: every citizen of every nation above the Living Line. Each standard has
+  its line to the horizon; each pathway on it stands on a real, dated and sourced deal. No forecasts, no "will",
+  no years in the future.
+  Bands: the dawn (seven rays, one per standard, longer as pathways are proven); the seven lines (one tab per
+  standard, its pathways as cards with their proof); how the horizon grows; the two actions.
+Ground: Earthrise dawn, ivory for the pathways, Lagoon for the close. Gold only for actions and money figures.
+Phones: the standards scroll in one line; one column of pathways; buttons across the full width.
+=========================================================================== -->
+<style>
+#pn-horizon{
+  --er:#0B3D45; --dp:#082A30; --lg:#0F4C5C;
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.84); --dim:rgba(245,241,232,.62); --hair:rgba(245,241,232,.15);
+  --paper:#F4ECD8; --paper2:#EFE5CC; --ink:#10262B; --ink2:#34464A; --ink3:#5C696C; --ihair:rgba(16,38,43,.13); --tc:#8A3A22;
+  --g:#E3C258; --gs:#F0D68F; --gd:#7E5A0C; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+}
+#pn-horizon *,#pn-horizon *::before,#pn-horizon *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-horizon),
+.elementor-widget:has(#pn-horizon),
+.e-con-inner:has(#pn-horizon),
+.e-con:has(#pn-horizon),
+.wp-block-html:has(#pn-horizon),
+.entry-content:has(#pn-horizon){
+  padding-top:0 !important; padding-bottom:0 !important; margin-top:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-horizon h1,#pn-horizon h2,#pn-horizon h3,#pn-horizon p{ text-shadow:none !important; margin:0; }
+#pn-horizon a{ text-decoration:none; }
+#pn-horizon .hz-in{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+#pn-horizon .hz-eb{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--g);
+}
+#pn-horizon .hz-eb::before{ content:""; width:26px; height:1px; background:rgba(var(--grgb),.7); }
+
+/* 1. the dawn */
+#pn-horizon .hz-dawn{
+  position:relative; padding:clamp(40px,7vh,84px) 0 0; overflow:hidden;
+  background:
+    radial-gradient(60% 75% at 50% 100%, rgba(240,214,143,.38) 0%, rgba(227,194,88,.14) 34%, rgba(11,61,69,0) 66%),
+    linear-gradient(180deg, #061F24 0%, var(--dp) 38%, var(--er) 100%);
+}
+#pn-horizon .hz-top{ text-align:center; max-width:880px; margin:0 auto; }
+#pn-horizon h1.hz-h1{
+  margin-top:14px; font-family:var(--hd); font-weight:600; font-size:clamp(3rem,7.4vw,7rem); line-height:.88; letter-spacing:-.03em;
+  color:var(--fg) !important; text-transform:none;
+}
+#pn-horizon h1.hz-h1 span{ display:block; color:var(--g); }
+#pn-horizon .hz-line{ margin:18px auto 0; max-width:60ch; font-size:clamp(1.05rem,1.4vw,1.24rem); line-height:1.5; color:var(--mut); }
+#pn-horizon .hz-line b{ color:var(--fg); font-weight:600; }
+#pn-horizon .hz-stats{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px 34px; margin:22px 0 0; padding:0; list-style:none; }
+#pn-horizon .hz-stats li{ margin:0; display:flex; align-items:baseline; gap:8px; font-family:var(--hd); font-size:.8rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+#pn-horizon .hz-stats b{ font-size:2rem; font-weight:700; letter-spacing:0; color:var(--fg); }
+#pn-horizon .hz-sky{ position:relative; margin:clamp(26px,4vh,44px) auto 0; max-width:1100px; }
+#pn-horizon svg.hz-sun{ display:block; width:100%; height:auto; overflow:visible; }
+#pn-horizon .hz-sun .ray{ stroke:url(#hzRay); stroke-width:3; stroke-linecap:round; opacity:.9; transition:opacity .3s ease, stroke-width .3s ease; }
+#pn-horizon .hz-sun a:hover .ray,#pn-horizon .hz-sun a:focus .ray,#pn-horizon .hz-sun a.is-on .ray{ stroke-width:6; opacity:1; }
+#pn-horizon .hz-sun .tip{ fill:var(--g); }
+#pn-horizon .hz-sun .disc{ fill:url(#hzDisc); }
+#pn-horizon .hz-sun .glow{ fill:url(#hzGlow); animation:hzBreath 6s ease-in-out infinite; transform-origin:600px 300px; }
+#pn-horizon .hz-sun .line{ stroke:rgba(240,214,143,.85); stroke-width:1.5; }
+#pn-horizon .hz-sun text{ font-family:var(--hd); font-size:19px; font-weight:700; letter-spacing:.14em; fill:#F5F1E8; text-transform:uppercase; }
+#pn-horizon .hz-sun a:focus{ outline:none; }
+@keyframes hzBreath{ 0%,100%{ opacity:.75; transform:scale(1); } 50%{ opacity:1; transform:scale(1.04); } }
+
+/* 2. the seven lines */
+#pn-horizon .hz-lines{ padding:clamp(34px,6vh,64px) 0 clamp(36px,6vh,64px); color:var(--ink); background:linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%); }
+#pn-horizon .hz-lines .hz-eb{ color:var(--tc); }
+#pn-horizon .hz-lines .hz-eb::before{ background:rgba(138,58,34,.6); }
+#pn-horizon h2.hz-h2{ margin-top:10px; font-family:var(--hd); font-weight:600; font-size:clamp(2.2rem,4.4vw,4rem); line-height:.95; letter-spacing:-.02em; color:var(--er) !important; text-transform:none; }
+#pn-horizon .hz-lines .hz-lead{ margin-top:10px; max-width:62ch; font-size:clamp(1rem,1.2vw,1.12rem); color:var(--ink2); }
+#pn-horizon .hz-tabs{ display:flex; gap:8px; margin:clamp(18px,3vh,26px) 0 0; padding:2px 0 6px; overflow-x:auto; scrollbar-width:none; }
+#pn-horizon .hz-tabs::-webkit-scrollbar{ display:none; }
+#pn-horizon .hz-tab{
+  flex:none; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px 8px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(11,61,69,.28); background:#FFFDF8; color:var(--er);
+  font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+}
+#pn-horizon .hz-tab i{ font-style:normal; min-width:22px; padding:1px 6px; border-radius:999px; background:rgba(11,61,69,.1); font-size:.74rem; letter-spacing:0; text-align:center; }
+#pn-horizon .hz-tab[aria-selected="true"]{ background:var(--er); border-color:var(--er); color:var(--fg); }
+#pn-horizon .hz-tab[aria-selected="true"] i{ background:var(--g); color:#1A140C; }
+#pn-horizon .hz-tab:focus-visible{ outline:2px solid var(--gd); outline-offset:3px; }
+#pn-horizon .hz-panel{ margin-top:18px; }
+#pn-horizon .hz-panel[hidden]{ display:none; }
+#pn-horizon .hz-ph{ display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; padding-bottom:14px; border-bottom:1px solid var(--ihair); }
+#pn-horizon h3.hz-std{ font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,3vw,2.6rem); line-height:1; color:var(--er) !important; text-transform:none; }
+#pn-horizon .hz-hor{ font-family:var(--hd); font-size:1.2rem; font-weight:600; color:var(--tc); }
+#pn-horizon ol.hz-paths{ list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+#pn-horizon .hz-p{
+  position:relative; margin:0; padding:20px 20px 18px; border-radius:16px; background:#FFFDF8; border:1px solid var(--ihair);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 12px 28px rgba(16,38,43,.07); display:flex; flex-direction:column; gap:8px;
+}
+#pn-horizon .hz-p::before{ content:""; position:absolute; left:20px; right:20px; top:0; height:3px; border-radius:0 0 3px 3px; background:linear-gradient(90deg, var(--g), rgba(227,194,88,0)); }
+#pn-horizon .hz-pk{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ink3); }
+#pn-horizon .hz-p h4{ margin:0; font-family:var(--hd); font-weight:600; font-size:1.45rem; line-height:1.05; color:var(--er); }
+#pn-horizon .hz-how{ margin:0; font-size:.98rem; line-height:1.42; color:var(--ink2); }
+#pn-horizon .hz-proof{ margin-top:auto; padding:12px 14px; border-radius:12px; background:rgba(11,61,69,.05); border:1px solid rgba(11,61,69,.1); display:grid; gap:2px; }
+#pn-horizon .hz-proof .w{ font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--tc); }
+#pn-horizon .hz-proof .w a{ color:var(--er); border-bottom:1px solid rgba(11,61,69,.3); }
+#pn-horizon .hz-proof .f{ font-family:var(--hd); font-size:1.7rem; font-weight:700; line-height:1.05; color:var(--gd); }
+#pn-horizon .hz-proof .l{ font-size:.92rem; line-height:1.35; color:var(--ink2); }
+#pn-horizon .hz-proof .s{ font-size:.8rem; color:var(--ink3); }
+#pn-horizon .hz-proof .s a{ color:var(--ink2); text-decoration:underline; text-underline-offset:3px; }
+#pn-horizon .hz-open{
+  margin:0; padding:20px; border-radius:16px; border:1px dashed rgba(126,90,12,.5); background:rgba(227,194,88,.07);
+  display:flex; flex-direction:column; justify-content:center; gap:6px; color:var(--ink2); font-size:.98rem; line-height:1.4;
+}
+#pn-horizon .hz-open b{ font-family:var(--hd); font-size:1.25rem; font-weight:600; color:var(--er); }
+
+/* 3. how it grows, and the close */
+#pn-horizon .hz-grow{ padding:clamp(34px,6vh,64px) 0; text-align:center; background:radial-gradient(50% 80% at 50% 0%, rgba(227,194,88,.12) 0%, transparent 66%), linear-gradient(180deg, var(--lg) 0%, var(--dp) 100%); }
+#pn-horizon .hz-grow h2.hz-h2{ color:var(--fg) !important; }
+#pn-horizon ol.hz-steps{ list-style:none; margin:clamp(18px,3vh,28px) auto 0; padding:0; max-width:1040px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; text-align:left; }
+#pn-horizon .hz-steps li{ margin:0; padding:18px; border-top:1px solid rgba(var(--grgb),.6); color:var(--mut); font-size:1rem; line-height:1.42; }
+#pn-horizon .hz-steps b{ display:block; margin-bottom:6px; font-family:var(--hd); font-size:1.35rem; font-weight:600; color:var(--fg); }
+#pn-horizon .hz-steps i{ display:block; margin-bottom:6px; font-style:normal; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.22em; color:var(--g); }
+#pn-horizon .hz-rule{ margin:22px auto 0; max-width:60ch; font-size:.95rem; color:var(--dim); }
+#pn-horizon .hz-acts{ display:flex; justify-content:center; flex-wrap:wrap; gap:12px 16px; margin-top:22px; }
+#pn-horizon .hz-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; padding:13px 26px 11px; border-radius:999px;
+  border:1px solid rgba(227,194,88,.6); color:var(--g); font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:transform .25s ease, background .25s ease;
+}
+#pn-horizon .hz-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-horizon .hz-btn:hover{ transform:translateY(-2px); background:rgba(227,194,88,.1); }
+#pn-horizon .hz-btn:hover::after{ transform:translateX(5px); }
+#pn-horizon .hz-btn--gold{ background:var(--g); color:#1A140C; border-color:var(--g); box-shadow:0 14px 36px rgba(227,194,88,.26); }
+#pn-horizon .hz-btn--gold:hover{ background:var(--gs); }
+#pn-horizon .hz-btn:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+
+@media (max-width:900px){
+  #pn-horizon ol.hz-steps{ grid-template-columns:minmax(0,1fr); max-width:560px; }
+}
+@media (max-width:600px){
+  #pn-horizon .hz-dawn{ padding-top:30px; }
+  #pn-horizon h1.hz-h1{ font-size:3.1rem; }
+  #pn-horizon .hz-line{ font-size:1.02rem; }
+  #pn-horizon .hz-stats{ gap:6px 18px; }
+  #pn-horizon .hz-stats b{ font-size:1.6rem; }
+  #pn-horizon .hz-sun text{ display:none; }
+  #pn-horizon h2.hz-h2{ font-size:2.2rem; }
+  #pn-horizon ol.hz-paths{ grid-template-columns:minmax(0,1fr); }
+  #pn-horizon .hz-p h4{ font-size:1.3rem; }
+  #pn-horizon .hz-acts{ flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-horizon .hz-sun .glow{ animation:none; }
+  #pn-horizon .hz-btn,#pn-horizon .hz-btn::after{ transition:none; }
+}
+</style>
+
+<div id="pn-horizon">
+  <section class="hz-dawn" aria-labelledby="hz-h1">
+    <div class="hz-in">
+      <div class="hz-top">
+        <p class="hz-eb">Civilization Re-Defined</p>
+        <h1 class="hz-h1" id="hz-h1">The Prosperity <span>Horizon</span></h1>
+        <p class="hz-line">Every citizen of every nation above <b>the Living Line</b>: the basic standard of living every citizen should stand above: food, water, shelter, energy, education, health and livelihood. These are the pathways already proven to reach it. The map grows with every new deal.</p>
+        <ul class="hz-stats" aria-label="The horizon today">
+          <li><b>7</b>standards</li>
+          <li><b><!--pn:n-path--></b>pathways proven</li>
+          <li><b><!--pn:n-nat--></b>nations where they work</li>
+        </ul>
+      </div>
+      <div class="hz-sky"><!--pn:rays--></div>
+    </div>
+  </section>
+
+  <section class="hz-lines" id="hz-lines" aria-labelledby="hz-lines-h">
+    <div class="hz-in">
+      <p class="hz-eb">Seven lines to the horizon</p>
+      <h2 class="hz-h2" id="hz-lines-h">The pathways already proven.</h2>
+      <p class="hz-lead">Each pathway is a way of financing one standard that has already worked in a nation, with its deal, its figure and its source.</p>
+      <div class="hz-tabs" role="tablist" aria-label="The seven standards"><!--pn:tabs--></div>
+<!--pn:panels-->
+    </div>
+  </section>
+
+  <section class="hz-grow" aria-labelledby="hz-grow-h">
+    <div class="hz-in">
+      <p class="hz-eb">How the horizon grows</p>
+      <h2 class="hz-h2" id="hz-grow-h">Every new deal adds to the map.</h2>
+      <ol class="hz-steps">
+        <li><i>01</i><b>A deal is announced</b>State of Nations records every loan, bond, grant and guarantee for every nation, each dated and sourced.</li>
+        <li><i>02</i><b>It joins its pathway</b>A deal that finances a standard strengthens the pathway it follows, and lights one more nation.</li>
+        <li><i>03</i><b>A first opens a new one</b>A deal that is the first of its kind, or an innovation put to work, opens a new pathway to the horizon.</li>
+      </ol>
+      <p class="hz-rule">No forecasts. Every pathway stands on a real, dated and sourced deal.</p>
+      <div class="hz-acts">
+        <a class="hz-btn hz-btn--gold" href="https://perfectnations.com/subscribe/">Follow the horizon every Monday</a>
+        <a class="hz-btn" href="https://perfectnations.com/state-of-nations/">Read the newswire</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script><!--
+(function(){
+  var root = document.getElementById('pn-horizon');
+  if (!root || root.getAttribute('data-on') === '1') { return; }
+  root.setAttribute('data-on', '1');
+  var tabs = root.querySelectorAll('.hz-tab'), panels = root.querySelectorAll('.hz-panel'), rays = root.querySelectorAll('.hz-sun a');
+  function show(key, focus){
+    var hit = false;
+    Array.prototype.forEach.call(tabs, function(t){ var on = t.getAttribute('data-k') === key; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on) { hit = true; if (focus) { t.focus(); } var bar = t.parentNode; if (bar && bar.scrollWidth > bar.clientWidth) { bar.scrollLeft = Math.max(0, t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2); } } });
+    if (!hit) { return false; }
+    Array.prototype.forEach.call(panels, function(p){ p.hidden = p.getAttribute('data-k') !== key; });
+    Array.prototype.forEach.call(rays, function(r){ r.classList.toggle('is-on', r.getAttribute('data-k') === key); });
+    return true;
+  }
+  Array.prototype.forEach.call(tabs, function(t, i){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-k')); });
+    t.addEventListener('keydown', function(e){
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (n === null) { return; }
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; show(tabs[n].getAttribute('data-k'), true);
+    });
+  });
+  Array.prototype.forEach.call(rays, function(r){
+    r.addEventListener('click', function(e){
+      e.preventDefault(); show(r.getAttribute('data-k'));
+      var s = document.getElementById('hz-lines'); if (s && s.scrollIntoView) { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+  var h = (location.hash || '').replace('#hz-', '');
+  if (h) { show(h); }
+})();
+//--></script>

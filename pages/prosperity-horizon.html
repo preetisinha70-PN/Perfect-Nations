@@ -1,0 +1,247 @@
+<!-- ===========================================================================
+PERFECT NATIONS - CIVILIZATION RE-DEFINED: THE PROSPERITY HORIZON - v1.0 - 2026-11-29
+Built by tools/build_horizon.py from data/prosperity-horizon.json (the pathways) and data/capital-architecture.json
+(each pathway's proof: nation, year, figure, label, source); never edit pages/prosperity-horizon.html by hand.
+Served live from GitHub by the Perfect Nations Live Pages plugin on /prosperity-horizon/ (root id pn-horizon).
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "Civilization Re-Defined: The Prosperity Horizon. I do not want to
+  make predictions about the future. I just want to show the existing pathways to that horizon and add to the
+  pathways as new deals and new innovations come through."
+  The horizon is a destination, never a date: every citizen of every nation above the Living Line. Each standard has
+  its line to the horizon; each pathway on it stands on a real, dated and sourced deal. No forecasts, no "will",
+  no years in the future.
+  Bands: the dawn (seven rays, one per standard, longer as pathways are proven); the seven lines (one tab per
+  standard, its pathways as cards with their proof); how the horizon grows; the two actions.
+Ground: Earthrise dawn, ivory for the pathways, Lagoon for the close. Gold only for actions and money figures.
+Phones: the standards scroll in one line; one column of pathways; buttons across the full width.
+=========================================================================== -->
+<style>
+#pn-horizon{
+  --er:#0B3D45; --dp:#082A30; --lg:#0F4C5C;
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.84); --dim:rgba(245,241,232,.62); --hair:rgba(245,241,232,.15);
+  --paper:#F4ECD8; --paper2:#EFE5CC; --ink:#10262B; --ink2:#34464A; --ink3:#5C696C; --ihair:rgba(16,38,43,.13); --tc:#8A3A22;
+  --g:#E3C258; --gs:#F0D68F; --gd:#7E5A0C; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+}
+#pn-horizon *,#pn-horizon *::before,#pn-horizon *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-horizon),
+.elementor-widget:has(#pn-horizon),
+.e-con-inner:has(#pn-horizon),
+.e-con:has(#pn-horizon),
+.wp-block-html:has(#pn-horizon),
+.entry-content:has(#pn-horizon){
+  padding-top:0 !important; padding-bottom:0 !important; margin-top:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-horizon h1,#pn-horizon h2,#pn-horizon h3,#pn-horizon p{ text-shadow:none !important; margin:0; }
+#pn-horizon a{ text-decoration:none; }
+#pn-horizon .hz-in{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+#pn-horizon .hz-eb{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--g);
+}
+#pn-horizon .hz-eb::before{ content:""; width:26px; height:1px; background:rgba(var(--grgb),.7); }
+
+/* 1. the dawn */
+#pn-horizon .hz-dawn{
+  position:relative; padding:clamp(40px,7vh,84px) 0 0; overflow:hidden;
+  background:
+    radial-gradient(60% 75% at 50% 100%, rgba(240,214,143,.38) 0%, rgba(227,194,88,.14) 34%, rgba(11,61,69,0) 66%),
+    linear-gradient(180deg, #061F24 0%, var(--dp) 38%, var(--er) 100%);
+}
+#pn-horizon .hz-top{ text-align:center; max-width:880px; margin:0 auto; }
+#pn-horizon h1.hz-h1{
+  margin-top:14px; font-family:var(--hd); font-weight:600; font-size:clamp(3rem,7.4vw,7rem); line-height:.88; letter-spacing:-.03em;
+  color:var(--fg) !important; text-transform:none;
+}
+#pn-horizon h1.hz-h1 span{ display:block; color:var(--g); }
+#pn-horizon .hz-line{ margin:18px auto 0; max-width:60ch; font-size:clamp(1.05rem,1.4vw,1.24rem); line-height:1.5; color:var(--mut); }
+#pn-horizon .hz-line b{ color:var(--fg); font-weight:600; }
+#pn-horizon .hz-stats{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px 34px; margin:22px 0 0; padding:0; list-style:none; }
+#pn-horizon .hz-stats li{ margin:0; display:flex; align-items:baseline; gap:8px; font-family:var(--hd); font-size:.8rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+#pn-horizon .hz-stats b{ font-size:2rem; font-weight:700; letter-spacing:0; color:var(--fg); }
+#pn-horizon .hz-sky{ position:relative; margin:clamp(26px,4vh,44px) auto 0; max-width:1100px; }
+#pn-horizon svg.hz-sun{ display:block; width:100%; height:auto; overflow:visible; }
+#pn-horizon .hz-sun .ray{ stroke:url(#hzRay); stroke-width:3; stroke-linecap:round; opacity:.9; transition:opacity .3s ease, stroke-width .3s ease; }
+#pn-horizon .hz-sun a:hover .ray,#pn-horizon .hz-sun a:focus .ray,#pn-horizon .hz-sun a.is-on .ray{ stroke-width:6; opacity:1; }
+#pn-horizon .hz-sun .tip{ fill:var(--g); }
+#pn-horizon .hz-sun .disc{ fill:url(#hzDisc); }
+#pn-horizon .hz-sun .glow{ fill:url(#hzGlow); animation:hzBreath 6s ease-in-out infinite; transform-origin:600px 300px; }
+#pn-horizon .hz-sun .line{ stroke:rgba(240,214,143,.85); stroke-width:1.5; }
+#pn-horizon .hz-sun text{ font-family:var(--hd); font-size:19px; font-weight:700; letter-spacing:.14em; fill:#F5F1E8; text-transform:uppercase; }
+#pn-horizon .hz-sun a:focus{ outline:none; }
+@keyframes hzBreath{ 0%,100%{ opacity:.75; transform:scale(1); } 50%{ opacity:1; transform:scale(1.04); } }
+
+/* 2. the seven lines */
+#pn-horizon .hz-lines{ padding:clamp(34px,6vh,64px) 0 clamp(36px,6vh,64px); color:var(--ink); background:linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%); }
+#pn-horizon .hz-lines .hz-eb{ color:var(--tc); }
+#pn-horizon .hz-lines .hz-eb::before{ background:rgba(138,58,34,.6); }
+#pn-horizon h2.hz-h2{ margin-top:10px; font-family:var(--hd); font-weight:600; font-size:clamp(2.2rem,4.4vw,4rem); line-height:.95; letter-spacing:-.02em; color:var(--er) !important; text-transform:none; }
+#pn-horizon .hz-lines .hz-lead{ margin-top:10px; max-width:62ch; font-size:clamp(1rem,1.2vw,1.12rem); color:var(--ink2); }
+#pn-horizon .hz-tabs{ display:flex; gap:8px; margin:clamp(18px,3vh,26px) 0 0; padding:2px 0 6px; overflow-x:auto; scrollbar-width:none; }
+#pn-horizon .hz-tabs::-webkit-scrollbar{ display:none; }
+#pn-horizon .hz-tab{
+  flex:none; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px 8px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(11,61,69,.28); background:#FFFDF8; color:var(--er);
+  font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+}
+#pn-horizon .hz-tab i{ font-style:normal; min-width:22px; padding:1px 6px; border-radius:999px; background:rgba(11,61,69,.1); font-size:.74rem; letter-spacing:0; text-align:center; }
+#pn-horizon .hz-tab[aria-selected="true"]{ background:var(--er); border-color:var(--er); color:var(--fg); }
+#pn-horizon .hz-tab[aria-selected="true"] i{ background:var(--g); color:#1A140C; }
+#pn-horizon .hz-tab:focus-visible{ outline:2px solid var(--gd); outline-offset:3px; }
+#pn-horizon .hz-panel{ margin-top:18px; }
+#pn-horizon .hz-panel[hidden]{ display:none; }
+#pn-horizon .hz-ph{ display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; padding-bottom:14px; border-bottom:1px solid var(--ihair); }
+#pn-horizon h3.hz-std{ font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,3vw,2.6rem); line-height:1; color:var(--er) !important; text-transform:none; }
+#pn-horizon .hz-hor{ font-family:var(--hd); font-size:1.2rem; font-weight:600; color:var(--tc); }
+#pn-horizon ol.hz-paths{ list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+#pn-horizon .hz-p{
+  position:relative; margin:0; padding:20px 20px 18px; border-radius:16px; background:#FFFDF8; border:1px solid var(--ihair);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 12px 28px rgba(16,38,43,.07); display:flex; flex-direction:column; gap:8px;
+}
+#pn-horizon .hz-p::before{ content:""; position:absolute; left:20px; right:20px; top:0; height:3px; border-radius:0 0 3px 3px; background:linear-gradient(90deg, var(--g), rgba(227,194,88,0)); }
+#pn-horizon .hz-pk{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ink3); }
+#pn-horizon .hz-p h4{ margin:0; font-family:var(--hd); font-weight:600; font-size:1.45rem; line-height:1.05; color:var(--er); }
+#pn-horizon .hz-how{ margin:0; font-size:.98rem; line-height:1.42; color:var(--ink2); }
+#pn-horizon .hz-proof{ margin-top:auto; padding:12px 14px; border-radius:12px; background:rgba(11,61,69,.05); border:1px solid rgba(11,61,69,.1); display:grid; gap:2px; }
+#pn-horizon .hz-proof .w{ font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--tc); }
+#pn-horizon .hz-proof .w a{ color:var(--er); border-bottom:1px solid rgba(11,61,69,.3); }
+#pn-horizon .hz-proof .f{ font-family:var(--hd); font-size:1.7rem; font-weight:700; line-height:1.05; color:var(--gd); }
+#pn-horizon .hz-proof .l{ font-size:.92rem; line-height:1.35; color:var(--ink2); }
+#pn-horizon .hz-proof .s{ font-size:.8rem; color:var(--ink3); }
+#pn-horizon .hz-proof .s a{ color:var(--ink2); text-decoration:underline; text-underline-offset:3px; }
+#pn-horizon .hz-open{
+  margin:0; padding:20px; border-radius:16px; border:1px dashed rgba(126,90,12,.5); background:rgba(227,194,88,.07);
+  display:flex; flex-direction:column; justify-content:center; gap:6px; color:var(--ink2); font-size:.98rem; line-height:1.4;
+}
+#pn-horizon .hz-open b{ font-family:var(--hd); font-size:1.25rem; font-weight:600; color:var(--er); }
+
+/* 3. how it grows, and the close */
+#pn-horizon .hz-grow{ padding:clamp(34px,6vh,64px) 0; text-align:center; background:radial-gradient(50% 80% at 50% 0%, rgba(227,194,88,.12) 0%, transparent 66%), linear-gradient(180deg, var(--lg) 0%, var(--dp) 100%); }
+#pn-horizon .hz-grow h2.hz-h2{ color:var(--fg) !important; }
+#pn-horizon ol.hz-steps{ list-style:none; margin:clamp(18px,3vh,28px) auto 0; padding:0; max-width:1040px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; text-align:left; }
+#pn-horizon .hz-steps li{ margin:0; padding:18px; border-top:1px solid rgba(var(--grgb),.6); color:var(--mut); font-size:1rem; line-height:1.42; }
+#pn-horizon .hz-steps b{ display:block; margin-bottom:6px; font-family:var(--hd); font-size:1.35rem; font-weight:600; color:var(--fg); }
+#pn-horizon .hz-steps i{ display:block; margin-bottom:6px; font-style:normal; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.22em; color:var(--g); }
+#pn-horizon .hz-rule{ margin:22px auto 0; max-width:60ch; font-size:.95rem; color:var(--dim); }
+#pn-horizon .hz-acts{ display:flex; justify-content:center; flex-wrap:wrap; gap:12px 16px; margin-top:22px; }
+#pn-horizon .hz-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; padding:13px 26px 11px; border-radius:999px;
+  border:1px solid rgba(227,194,88,.6); color:var(--g); font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:transform .25s ease, background .25s ease;
+}
+#pn-horizon .hz-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-horizon .hz-btn:hover{ transform:translateY(-2px); background:rgba(227,194,88,.1); }
+#pn-horizon .hz-btn:hover::after{ transform:translateX(5px); }
+#pn-horizon .hz-btn--gold{ background:var(--g); color:#1A140C; border-color:var(--g); box-shadow:0 14px 36px rgba(227,194,88,.26); }
+#pn-horizon .hz-btn--gold:hover{ background:var(--gs); }
+#pn-horizon .hz-btn:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+
+@media (max-width:900px){
+  #pn-horizon ol.hz-steps{ grid-template-columns:minmax(0,1fr); max-width:560px; }
+}
+@media (max-width:600px){
+  #pn-horizon .hz-dawn{ padding-top:30px; }
+  #pn-horizon h1.hz-h1{ font-size:3.1rem; }
+  #pn-horizon .hz-line{ font-size:1.02rem; }
+  #pn-horizon .hz-stats{ gap:6px 18px; }
+  #pn-horizon .hz-stats b{ font-size:1.6rem; }
+  #pn-horizon .hz-sun text{ display:none; }
+  #pn-horizon h2.hz-h2{ font-size:2.2rem; }
+  #pn-horizon ol.hz-paths{ grid-template-columns:minmax(0,1fr); }
+  #pn-horizon .hz-p h4{ font-size:1.3rem; }
+  #pn-horizon .hz-acts{ flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-horizon .hz-sun .glow{ animation:none; }
+  #pn-horizon .hz-btn,#pn-horizon .hz-btn::after{ transition:none; }
+}
+</style>
+
+<div id="pn-horizon">
+  <section class="hz-dawn" aria-labelledby="hz-h1">
+    <div class="hz-in">
+      <div class="hz-top">
+        <p class="hz-eb">Civilization Re-Defined</p>
+        <h1 class="hz-h1" id="hz-h1">The Prosperity <span>Horizon</span></h1>
+        <p class="hz-line">Every citizen of every nation above <b>the Living Line</b>: the basic standard of living every citizen should stand above: food, water, shelter, energy, education, health and livelihood. These are the pathways already proven to reach it. The map grows with every new deal.</p>
+        <ul class="hz-stats" aria-label="The horizon today">
+          <li><b>7</b>standards</li>
+          <li><b>25</b>pathways proven</li>
+          <li><b>19</b>nations where they work</li>
+        </ul>
+      </div>
+      <div class="hz-sky"><svg class="hz-sun" viewBox="0 0 1200 330" role="img" aria-label="The Prosperity Horizon: seven rays, one for each standard, longer as more pathways are proven" focusable="false"><defs><linearGradient id="hzRay" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FBE7A6"/><stop offset="1" stop-color="#E3C258" stop-opacity=".35"/></linearGradient><radialGradient id="hzDisc" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".55" stop-color="#F0D68F"/><stop offset="1" stop-color="#E3C258"/></radialGradient><radialGradient id="hzGlow" cx=".5" cy="1" r=".5"><stop offset="0" stop-color="#F0D68F" stop-opacity=".55"/><stop offset="1" stop-color="#E3C258" stop-opacity="0"/></radialGradient><clipPath id="hzAbove"><rect x="0" y="0" width="1200" height="300"/></clipPath></defs><ellipse class="glow" cx="600" cy="300" rx="420" ry="240" clip-path="url(#hzAbove)"/><a href="#hz-food" data-k="food" aria-label="Food: 3 pathways"><line class="ray" x1="507.3" y1="275.2" x2="352.7" y2="233.7"/><circle class="tip" cx="352.7" cy="233.7" r="5"/><text x="327.6" y="227.0" text-anchor="end" dominant-baseline="middle">Food &#183; 3</text></a><a href="#hz-water" data-k="water" aria-label="Water: 4 pathways"><line class="ray" x1="526.5" y1="238.3" x2="380.9" y2="116.2"/><circle class="tip" cx="380.9" cy="116.2" r="5"/><text x="361.0" y="99.5" text-anchor="end" dominant-baseline="middle">Water &#183; 4</text></a><a href="#hz-shelter" data-k="shelter" aria-label="Shelter: 4 pathways"><line class="ray" x1="559.4" y1="213.0" x2="479.1" y2="40.8"/><circle class="tip" cx="479.1" cy="40.8" r="5"/><text x="468.1" y="17.2" text-anchor="end" dominant-baseline="middle">Shelter &#183; 4</text></a><a href="#hz-energy" data-k="energy" aria-label="Energy: 4 pathways"><line class="ray" x1="600.0" y1="204.0" x2="600.0" y2="14.0"/><circle class="tip" cx="600.0" cy="14.0" r="5"/><text x="600.0" y="-12.0" text-anchor="middle" dominant-baseline="middle">Energy &#183; 4</text></a><a href="#hz-education" data-k="education" aria-label="Education: 4 pathways"><line class="ray" x1="640.6" y1="213.0" x2="720.9" y2="40.8"/><circle class="tip" cx="720.9" cy="40.8" r="5"/><text x="731.9" y="17.2" text-anchor="start" dominant-baseline="middle">Education &#183; 4</text></a><a href="#hz-health" data-k="health" aria-label="Health: 1 pathway"><line class="ray" x1="673.5" y1="238.3" x2="750.1" y2="174.0"/><circle class="tip" cx="750.1" cy="174.0" r="5"/><text x="770.1" y="157.3" text-anchor="start" dominant-baseline="middle">Health &#183; 1</text></a><a href="#hz-livelihood" data-k="livelihood" aria-label="Livelihood: 5 pathways"><line class="ray" x1="692.7" y1="275.2" x2="905.2" y2="218.2"/><circle class="tip" cx="905.2" cy="218.2" r="5"/><text x="930.3" y="211.5" text-anchor="start" dominant-baseline="middle">Livelihood &#183; 5</text></a><path class="disc" d="M520 300 A80 80 0 0 1 680 300 Z"/><line class="line" x1="0" y1="300" x2="1200" y2="300"/></svg></div>
+    </div>
+  </section>
+
+  <section class="hz-lines" id="hz-lines" aria-labelledby="hz-lines-h">
+    <div class="hz-in">
+      <p class="hz-eb">Seven lines to the horizon</p>
+      <h2 class="hz-h2" id="hz-lines-h">The pathways already proven.</h2>
+      <p class="hz-lead">Each pathway is a way of financing one standard that has already worked in a nation, with its deal, its figure and its source.</p>
+      <div class="hz-tabs" role="tablist" aria-label="The seven standards"><button type="button" class="hz-tab" role="tab" id="hz-t-food" data-k="food" aria-controls="hz-food" aria-selected="true" tabindex="0">Food<i>3</i></button><button type="button" class="hz-tab" role="tab" id="hz-t-water" data-k="water" aria-controls="hz-water" aria-selected="false" tabindex="-1">Water<i>4</i></button><button type="button" class="hz-tab" role="tab" id="hz-t-shelter" data-k="shelter" aria-controls="hz-shelter" aria-selected="false" tabindex="-1">Shelter<i>4</i></button><button type="button" class="hz-tab" role="tab" id="hz-t-energy" data-k="energy" aria-controls="hz-energy" aria-selected="false" tabindex="-1">Energy<i>4</i></button><button type="button" class="hz-tab" role="tab" id="hz-t-education" data-k="education" aria-controls="hz-education" aria-selected="false" tabindex="-1">Education<i>4</i></button><button type="button" class="hz-tab" role="tab" id="hz-t-health" data-k="health" aria-controls="hz-health" aria-selected="false" tabindex="-1">Health<i>1</i></button><button type="button" class="hz-tab" role="tab" id="hz-t-livelihood" data-k="livelihood" aria-controls="hz-livelihood" aria-selected="false" tabindex="-1">Livelihood<i>5</i></button></div>
+<div class="hz-panel" role="tabpanel" id="hz-food" data-k="food" aria-labelledby="hz-t-food"><div class="hz-ph"><h3 class="hz-std">Food</h3><p class="hz-hor">The horizon: Enough to eat, every season.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Sovereign drought insurance</h4><p class="hz-how">Payouts follow measured rainfall, so food reaches families within weeks of a failed season.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/malawi/">Malawi</a> &#183; 2024</span><span class="f">$11.2M</span><span class="l">released after the El Ni&#241;o drought, for food aid to about 235,000 households</span><span class="s">Source: <a href="https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-and-african-risk-capacity-group-issue-112-million-insurance-payout-government-malawi-73593" target="_blank" rel="noopener">African Development Bank, August 2024</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 02</span><h4>Crop finance risk-sharing</h4><p class="hz-how">The development bank takes part of the risk on a bank&#8217;s loans to crop buyers, without lending itself.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/ghana/">Ghana</a> &#183; 2026</span><span class="f">$50M</span><span class="l">traceable cocoa from 139,000+ smallholders</span><span class="s">Source: <a href="https://www.ifc.org/en/pressroom/2026/ifc-partners-with-absa-bank-ghana-and-complete-farmer-to-expand-agricultural-finan" target="_blank" rel="noopener">IFC, September 2026</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 03</span><h4>Food import finance</h4><p class="hz-how">A trade finance lender pays for a state buyer&#8217;s imports, repaid within months from sales.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/egypt/">Egypt</a> &#183; 2025</span><span class="f">$1.5B</span><span class="l">planned for fuel and strategic food imports</span><span class="s">Source: <a href="https://moic.gov.eg/news/1989" target="_blank" rel="noopener">Ministry of Planning, Economic Development and International Cooperation of Egypt, February 2025</a></span></div></li></ol></div>
+<div class="hz-panel" role="tabpanel" id="hz-water" data-k="water" aria-labelledby="hz-t-water" hidden><div class="hz-ph"><h3 class="hz-std">Water</h3><p class="hz-hor">The horizon: Safe water at home.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Debt-for-climate-resilience swap</h4><p class="hz-how">Multilateral guarantees replace costly debt with cheaper debt, and the savings are spent on resilience: here water and sewerage.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/barbados/">Barbados</a> &#183; 2024</span><span class="f">$300M</span><span class="l">the world&#8217;s first for resilience</span><span class="s">Source: <a href="https://www.iadb.org/en/news/barbados-launched-worlds-first-debt-climate-resilience-operation" target="_blank" rel="noopener">Inter-American Development Bank, 2024</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 02</span><h4>Public-private partnership</h4><p class="hz-how">The partner finances, builds and operates under a long concession; the asset then passes to the state.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/jordan/">Jordan</a> &#183; 2026</span><span class="f">$407M</span><span class="l">IFC loan and hedging for the national water carrier</span><span class="s">Source: <a href="https://disclosures.ifc.org/project-detail/SII/47924/aqaba-amman-water-desalination-conveyance-aawdc" target="_blank" rel="noopener">IFC disclosure, February 2026</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 03</span><h4>Cornerstone investment in a water utility</h4><p class="hz-how">A cornerstone investor commits before the public offer, giving other investors confidence in the price.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/philippines/">Philippines</a> &#183; 2025</span><span class="f">$145M</span><span class="l">Maynilad, water for about 10.5 million people</span><span class="s">Source: <a href="https://www.adb.org/news/adb-invests-145-million-improve-water-infrastructure-philippines" target="_blank" rel="noopener">Asian Development Bank, November 2025</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 04</span><h4>Development grant</h4><p class="hz-how">IDA and similar windows give grants to nations at high risk of debt distress.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/burundi/">Burundi</a> &#183; 2025</span><span class="f">$80M</span><span class="l">for water and sanitation</span><span class="s">Source: <a href="https://www.worldbank.org/en/news/press-release/2025/12/10/world-bank-group-helps-expand-access-to-clean-water-and-sanitation-for-healthy-communities-in-burundi" target="_blank" rel="noopener">World Bank, December 2025</a></span></div></li></ol></div>
+<div class="hz-panel" role="tabpanel" id="hz-shelter" data-k="shelter" aria-labelledby="hz-t-shelter" hidden><div class="hz-ph"><h3 class="hz-std">Shelter</h3><p class="hz-hor">The horizon: A safe home, with a toilet.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Social bond</h4><p class="hz-how">The proceeds can be spent only on eligible social projects, reported to investors each year.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/ecuador/">Ecuador</a> &#183; 2020</span><span class="f">$400M</span><span class="l">for affordable homes</span><span class="s">Source: <a href="https://www.iadb.org/en/news/ecuador-issues-worlds-first-sovereign-social-bond-support-idb-guarantee" target="_blank" rel="noopener">Inter-American Development Bank, 2020</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 02</span><h4>Mortgage refinance bond</h4><p class="hz-how">A national refinance company borrows on the bond market and lends long to banks for mortgages.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/kenya/">Kenya</a> &#183; 2022</span><span class="f">KSh 1.4B</span><span class="l">first tranche, oversubscribed more than fourfold</span><span class="s">Source: <a href="https://kmrc.co.ke/74/kmrc-corporate-bond-begins-trading-nairobi-securities-exchange" target="_blank" rel="noopener">Kenya Mortgage Refinance Company, 2022</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 03</span><h4>Concessional home-loan finance</h4><p class="hz-how">Concessional windows lend for decades, with long grace periods, to the nations that need it most.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/bangladesh/">Bangladesh</a> &#183; 2026</span><span class="f">$100M</span><span class="l">home loans for at least 40,000 households</span><span class="s">Source: <a href="https://www.adb.org/news/adb-approves-100-million-loan-expand-access-affordable-resilient-housing-finance-bangladesh" target="_blank" rel="noopener">Asian Development Bank, September 2026</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 04</span><h4>Housing finance for women</h4><p class="hz-how">Investment tied to lending for women, such as home loans for women buyers.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/mexico/">Mexico</a> &#183; 2025</span><span class="f">$250M</span><span class="l">housing finance for women</span><span class="s">Source: <a href="https://www.ifc.org/en/pressroom/2025/ifc-invierte-en-scotiabank-m-xico-para-ampliar-el-acceso-a-financiamiento-de-vivie" target="_blank" rel="noopener">IFC, December 2025</a></span></div></li></ol></div>
+<div class="hz-panel" role="tabpanel" id="hz-energy" data-k="energy" aria-labelledby="hz-t-energy" hidden><div class="hz-ph"><h3 class="hz-std">Energy</h3><p class="hz-hor">The horizon: Clean power and clean cooking.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Sovereign green bond</h4><p class="hz-how">The proceeds finance eligible green projects under a published framework, with allocation reports to investors.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/india/">India</a> &#183; 2023</span><span class="f">INR 16,000 cr</span><span class="l">in the first issuance</span><span class="s">Source: <a href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55004" target="_blank" rel="noopener">Reserve Bank of India, 2023</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 02</span><h4>Project finance for clean power</h4><p class="hz-how">A company set up for one project borrows against its future sales, such as power sold under a long contract.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/egypt/">Egypt</a> &#183; 2025</span><span class="f">$703.6M</span><span class="l">senior debt for a 1.1 GW wind farm</span><span class="s">Source: <a href="https://acwapower.com/en/media-center/latest-news/acwa-power-and-hau-energy-achieve-financial-close-for-11gw-suez-wind-farm/" target="_blank" rel="noopener">ACWA Power, January 2025</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 03</span><h4>Cover for rural electrification</h4><p class="hz-how">MIGA pays the investor if the state fails to honour agreed terms, such as payments for power.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/burundi/">Burundi</a> &#183; 2024</span><span class="f">$10.9M</span><span class="l">for rural electrification</span><span class="s">Source: <a href="https://www.miga.org/press-release/miga-guarantee-support-rural-electrification-burundi" target="_blank" rel="noopener">MIGA, December 2024</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 04</span><h4>National green bank</h4><p class="hz-how">Public and climate-fund equity capitalise a bank that lends to households and firms for energy, water and resilience.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/barbados/">Barbados</a> &#183; 2023</span><span class="f">$15.5M</span><span class="l">Green Climate Fund equity</span><span class="s">Source: <a href="https://www.greenclimate.fund/project/fp213" target="_blank" rel="noopener">Green Climate Fund, FP213</a></span></div></li></ol></div>
+<div class="hz-panel" role="tabpanel" id="hz-education" data-k="education" aria-labelledby="hz-t-education" hidden><div class="hz-ph"><h3 class="hz-std">Education</h3><p class="hz-hor">The horizon: Every child learning.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Program-for-Results</h4><p class="hz-how">Each tranche is tied to a disbursement-linked indicator, such as pupils reaching a learning level, and is released when that result is verified.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/tanzania/">Tanzania</a> &#183; 2021</span><span class="f">$588M</span><span class="l">for primary school learning</span><span class="s">Source: <a href="https://projects.worldbank.org/en/projects-operations/project-detail/P169380" target="_blank" rel="noopener">World Bank, project P169380</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 02</span><h4>Debt-for-education swap</h4><p class="hz-how">A guaranteed commercial loan prepays costlier loans; most of the savings build secondary schools.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/angola/">Angola</a> &#183; 2026</span><span class="f">$400M</span><span class="l">30 more secondary schools</span><span class="s">Source: <a href="https://www.worldbank.org/en/news/press-release/2026/03/06/new-world-bank-group-financing-supports-angola-s-economic-reforms-to-promote-inclusive-growth-and-job-creation" target="_blank" rel="noopener">World Bank, March 2026</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 03</span><h4>Debt buy-back for schools</h4><p class="hz-how">A World Bank guarantee stands behind a cheaper, longer loan that buys back the most expensive commercial debt.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/cote-d-ivoire/">C&#244;te d&#8217;Ivoire</a> &#183; 2024</span><span class="f">EUR 500M</span><span class="l">about EUR 330M freed for schools</span><span class="s">Source: <a href="https://www.worldbank.org/en/news/press-release/2024/12/05/c-te-d-ivoire-s-debt-for-development-swap-enabled-by-the-world-bank-group-will-free-up-funds-for-education" target="_blank" rel="noopener">World Bank, December 2024</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 04</span><h4>Development impact bond</h4><p class="hz-how">Investors pay for delivery up front. A donor or foundation repays them, with a return, only once an independent evaluator verifies the results.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/india/">India</a> &#183; 2018</span><span class="f">160%</span><span class="l">of the learning target</span><span class="s">Source: <a href="https://www.educategirls.ngo/dib/" target="_blank" rel="noopener">Educate Girls, 2018</a></span></div></li></ol></div>
+<div class="hz-panel" role="tabpanel" id="hz-health" data-k="health" aria-labelledby="hz-t-health" hidden><div class="hz-ph"><h3 class="hz-std">Health</h3><p class="hz-hor">The horizon: Essential care for every citizen.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Debt-for-health guarantee</h4><p class="hz-how">A development bank guarantee cuts the cost of existing debt, and the savings are bound to the health system.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/barbados/">Barbados</a> &#183; 2026</span><span class="f">$175M</span><span class="l">IDB guarantee, 20 years; about US$160 million of the savings for health care</span><span class="s">Source: <a href="https://www.iadb.org/en/project/BA-U0003" target="_blank" rel="noopener">Inter-American Development Bank, project BA-U0003</a></span></div></li><li class="hz-open"><b>The next pathway</b>Opens when a new deal or innovation for health is proven in a nation.</li></ol></div>
+<div class="hz-panel" role="tabpanel" id="hz-livelihood" data-k="livelihood" aria-labelledby="hz-t-livelihood" hidden><div class="hz-ph"><h3 class="hz-std">Livelihood</h3><p class="hz-hor">The horizon: Work that pays a decent living.</p></div><ol class="hz-paths"><li class="hz-p"><span class="hz-pk">Pathway 01</span><h4>Small-business credit guarantee</h4><p class="hz-how">The facility guarantees up to 80 percent of each loan, capped at $1 million, through local banks.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/barbados/">Barbados</a> &#183; 2025</span><span class="f">$50M</span><span class="l">up to 80% of each loan</span><span class="s">Source: <a href="https://www.iadb.org/en/news/barbados-expands-msmes-access-financing-us50-million-idb-loan" target="_blank" rel="noopener">Inter-American Development Bank, July 2025</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 02</span><h4>Local-currency microfinance</h4><p class="hz-how">Lending in local currency removes exchange-rate risk from the smallest borrowers.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/ethiopia/">Ethiopia</a> &#183; 2025</span><span class="f">$10M</span><span class="l">in birr; half for women-owned firms</span><span class="s">Source: <a href="https://www.ifc.org/en/pressroom/2025/ifc-announces-landmark-local-currency-loan-to-support-small-business-growth-in-eth" target="_blank" rel="noopener">IFC, September 2025</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 03</span><h4>First-loss capital for local lenders</h4><p class="hz-how">A concessional window absorbs the first share of any defaults, so a bank lends to borrowers it once refused.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/madagascar/">Madagascar</a> &#183; 2025</span><span class="f">$30M</span><span class="l">in ariary; 30% for women-led firms</span><span class="s">Source: <a href="https://ifc.org/en/pressroom/2025/ifc-and-bni-madagascar-partner-to-expand-access-to-finance-for-smaller-businesses-in-madagascar" target="_blank" rel="noopener">IFC, January 2025</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 04</span><h4>Bonds backed by micro-loans</h4><p class="hz-how">A lender pools many small loans and sells securities backed by their repayments, freeing it to lend again.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/indonesia/">Indonesia</a> &#183; 2023</span><span class="f">$25M</span><span class="l">micro-loans for women entrepreneurs</span><span class="s">Source: <a href="https://disclosures.ifc.org/project-detail/SII/47575/amartha-abs" target="_blank" rel="noopener">IFC disclosure, 2023</a></span></div></li><li class="hz-p"><span class="hz-pk">Pathway 05</span><h4>Paying for jobs found</h4><p class="hz-how">Investors fund a programme; the government repays them only for the outcomes it wanted, here formal jobs found and kept.</p><div class="hz-proof"><span class="w">Proven in <a href="https://perfectnations.com/blueprints/colombia/">Colombia</a> &#183; 2017</span><span class="l">paid for jobs found, not for training given</span><span class="s">Source: <a href="https://www.iadb.org/en/story/colombias-innovative-strategy-employ-its-youth" target="_blank" rel="noopener">Inter-American Development Bank</a></span></div></li></ol></div>
+    </div>
+  </section>
+
+  <section class="hz-grow" aria-labelledby="hz-grow-h">
+    <div class="hz-in">
+      <p class="hz-eb">How the horizon grows</p>
+      <h2 class="hz-h2" id="hz-grow-h">Every new deal adds to the map.</h2>
+      <ol class="hz-steps">
+        <li><i>01</i><b>A deal is announced</b>State of Nations records every loan, bond, grant and guarantee for every nation, each dated and sourced.</li>
+        <li><i>02</i><b>It joins its pathway</b>A deal that finances a standard strengthens the pathway it follows, and lights one more nation.</li>
+        <li><i>03</i><b>A first opens a new one</b>A deal that is the first of its kind, or an innovation put to work, opens a new pathway to the horizon.</li>
+      </ol>
+      <p class="hz-rule">No forecasts. Every pathway stands on a real, dated and sourced deal.</p>
+      <div class="hz-acts">
+        <a class="hz-btn hz-btn--gold" href="https://perfectnations.com/subscribe/">Follow the horizon every Monday</a>
+        <a class="hz-btn" href="https://perfectnations.com/state-of-nations/">Read the newswire</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script><!--
+(function(){
+  var root = document.getElementById('pn-horizon');
+  if (!root || root.getAttribute('data-on') === '1') { return; }
+  root.setAttribute('data-on', '1');
+  var tabs = root.querySelectorAll('.hz-tab'), panels = root.querySelectorAll('.hz-panel'), rays = root.querySelectorAll('.hz-sun a');
+  function show(key, focus){
+    var hit = false;
+    Array.prototype.forEach.call(tabs, function(t){ var on = t.getAttribute('data-k') === key; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on) { hit = true; if (focus) { t.focus(); } var bar = t.parentNode; if (bar && bar.scrollWidth > bar.clientWidth) { bar.scrollLeft = Math.max(0, t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2); } } });
+    if (!hit) { return false; }
+    Array.prototype.forEach.call(panels, function(p){ p.hidden = p.getAttribute('data-k') !== key; });
+    Array.prototype.forEach.call(rays, function(r){ r.classList.toggle('is-on', r.getAttribute('data-k') === key); });
+    return true;
+  }
+  Array.prototype.forEach.call(tabs, function(t, i){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-k')); });
+    t.addEventListener('keydown', function(e){
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (n === null) { return; }
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; show(tabs[n].getAttribute('data-k'), true);
+    });
+  });
+  Array.prototype.forEach.call(rays, function(r){
+    r.addEventListener('click', function(e){
+      e.preventDefault(); show(r.getAttribute('data-k'));
+      var s = document.getElementById('hz-lines'); if (s && s.scrollIntoView) { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+  var h = (location.hash || '').replace('#hz-', '');
+  if (h) { show(h); }
+})();
+//--></script>
