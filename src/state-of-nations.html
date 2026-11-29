@@ -12,7 +12,8 @@ v10.0 (28 Nov 2026), Preeti Sinha, President and CEO: State of Nations becomes t
   show the nation, the name, the idea and The challenge with its source; What Perfect Nations advises, how it works,
   the deal that proves it, the first move and the AI line are not written into the page or drawn by the script, and a
   locked line opens /membership/. The seven-standard shortcuts in the hero and the ReDesign Studio button leave.
-  The Data Room is for Envoys, the paid level of membership (Observer, Envoy, Delegation; 29 Nov 2026).
+  The Data Room is in the Investor Portal, the paid level of membership (the Observer, Investor and Deal Maker
+  Portals; Preeti Sinha, 29 Nov 2026).
 v9.4 (24 Nov 2026): Now possible with Perfect Nations Intelligence: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026).
 v9.3 (24 Nov 2026): Now possible with AI (Preeti Sinha, President and CEO): technology now makes possible
   solutions to development challenges that were not feasible before. Each Solution keeps The challenge and What
@@ -625,7 +626,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <nav class="sn-stats" aria-label="On this page">
             <a href="#sn-wire"><b data-count-w><!--pn:n-wire--></b><span>Deals on the wire</span></a>
             <a href="#sn-wire"><b data-count-wn><!--pn:n-wnat2--></b><span>Nations</span></a>
-            <a href="#sn-solutions"><b data-count-s><!--pn:n-sol--></b><span>Solutions, for Envoys</span></a>
+            <a href="#sn-solutions"><b data-count-s><!--pn:n-sol--></b><span>Solutions, for Investors</span></a>
           </nav>
         </div>
       </div>
@@ -688,7 +689,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     <div class="sn-in">
       <div class="sn-head">
         <div>
-          <p class="sn-eb">For Envoys &#183; the Data Room</p>
+          <p class="sn-eb">The Investor Portal &#183; the Data Room</p>
           <h2 class="sn-h2" id="sn-sol-h">A Solution for every nation</h2>
           <p class="sn-lead">One for every open blueprint nation. Each card names the challenge; what Perfect Nations advises, the deal that proves it and the first move are in the Data Room. <span class="sn-swipe">Swipe for all <span data-count-s2><!--pn:n-sol--></span> &#8594;</span></p>
         </div>
@@ -956,7 +957,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     var more = q('.rd-more'); more.textContent = '';
     if ((d.standards || []).length) { var su = el('ul', 'rd-std'); d.standards.forEach(function (s) { su.appendChild(el('li', '', s)); }); more.appendChild(su); }
     var lk = el('div', 'rd-lock'), lp = el('p', '', 'What Perfect Nations advises, how it works, the deal that proves it and the first move are in the Data Room.'), la = el('a', 'rd-lock__go', 'Open the Data Room');
-    la.href = PRO; lk.appendChild(el('span', 'rd-lock__k', 'For Envoys')); lk.appendChild(lp); lk.appendChild(la); more.appendChild(lk);
+    la.href = PRO; lk.appendChild(el('span', 'rd-lock__k', 'Investor Portal')); lk.appendChild(lp); lk.appendChild(la); more.appendChild(lk);
     var n = natOf(d.nation);
     if (n && (n.seven || []).length) { more.appendChild(sec('Where ' + d.nation + ' stands on the seven standards', sevenBox(n))); }
     if (n && n.at_work && safe(n.at_work.url)) {
