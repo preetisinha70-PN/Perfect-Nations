@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '14.1'  # Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
+VERSION = '14.2'  # the Data Room in place of the membership levels (home-dataroom), and the Convenor compact with the logo in Earthrise (home-convenor v1.1); Preeti Sinha, 29 Nov 2026
+# 14.1: Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
 # 14.0: for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
 # move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
 # Imagine, Now possible, the Solutions, Governance first, What we do and the close leave the homepage; their parts stay in
@@ -78,7 +79,7 @@ ORDER = [
     'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know (v14.0)
     'home-blueprints.html',       # 03 Blueprints of Nations
     'rule',
-    'home-membership.html',       # 04 Membership: Free, Pro (the Data Room) and Institutions (v14.0)
+    'home-dataroom.html',         # 04 The Data Room: the four rooms of every nation, with their counts (v14.2; home-membership.html is kept in pages/)
     'home-convenor.html',         # 05 Perfect Nations, the Convenor: the close (v14.0)
 ]
 
@@ -232,8 +233,28 @@ def write_newswire():
     return len(items)
 
 
+def write_dataroom():
+    """The counts of the four rooms in pages/home-dataroom.html, from the data files (v14.2)."""
+    part = PAGES / 'home-dataroom.html'
+    n_sol = len(solutions())
+    rec = json.loads((DATA / 'capital-architecture.json').read_text(encoding='utf-8')).get('record') or {}
+    bp = json.loads((DATA / 'blueprints.json').read_text(encoding='utf-8'))
+    n_bp = bp.get('count') if isinstance(bp.get('count'), int) else len(bp.get('open') or [])
+    if not (n_sol and rec.get('count') and rec.get('nations') and n_bp):
+        sys.exit('home-dataroom: a count is missing')
+    code = part.read_text(encoding='utf-8')
+    code = put(code, 'DR-SOL', str(n_sol), inline=True)
+    code = put(code, 'DR-CAP', '{:,}'.format(int(rec['count'])), inline=True)
+    code = put(code, 'DR-CAPN', 'lines in %d nations' % int(rec['nations']), inline=True)
+    code = put(code, 'DR-BP', str(int(n_bp)), inline=True)
+    part.write_text(code, encoding='utf-8')
+    return n_sol, rec['count'], rec['nations'], n_bp
+
+
 def main():
     today = date.today().isoformat()
+    if 'home-dataroom.html' in ORDER:
+        print('pages/home-dataroom.html: %d Solutions, %s lines in %s nations, %d nations recorded' % write_dataroom())
     if 'home-newswire.html' in ORDER:
         print('pages/home-newswire.html: %d deals written in' % write_newswire())
     if 'home-solutions.html' in ORDER:
