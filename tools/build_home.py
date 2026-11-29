@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '14.0'  # for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
+VERSION = '14.1'  # Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
+# 14.0: for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
 # move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
 # Imagine, Now possible, the Solutions, Governance first, What we do and the close leave the homepage; their parts stay in
 # pages/ and return with one line in ORDER (Preeti Sinha, President and CEO, 28 Nov 2026).
