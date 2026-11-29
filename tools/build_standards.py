@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Build the seven standard pages (perfectnations.com/<standard>/) in the PitchBook look.
+
+Reads src/standard.html, data/standards/<slug>.json, data/capital-architecture.json (the Solutions library),
+data/blueprints.json and every data/<nation>.json (the capital instruments register and the seven guarantees).
+Writes pages/standard-<slug>.html with root id pn-std-<slug>. Adds no fact: the deals, the investors and the
+nation figures are read from the nation files as published; the Solutions not in the library carry their own
+dated primary source in the standard file.
+
+    python3 tools/build_standards.py            # every standard with a data file
+    python3 tools/build_standards.py water      # one standard
+"""
+import glob
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSION = '1.0'
+LIMIT = 12
+STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+          'November', 'December']
+SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+# One name for each investor group, so the league table counts a group once.
+GROUPS = {
+    'World Bank': 'World Bank Group', 'World Bank (IDA)': 'World Bank Group', 'IDA': 'World Bank Group',
+    'IBRD': 'World Bank Group', 'World Bank Group': 'World Bank Group', 'IFC': 'World Bank Group',
+    'International Finance Corporation': 'World Bank Group', 'MIGA': 'World Bank Group',
+    'Inter-American Development Bank': 'IDB Group', 'IDB': 'IDB Group', 'IDB Invest': 'IDB Group',
+    'IDB Group': 'IDB Group',
+    'African Development Bank': 'African Development Bank Group', 'African Development Fund':
+    'African Development Bank Group', 'AfDB': 'African Development Bank Group',
+    'African Development Bank Group': 'African Development Bank Group',
+    'European Union': 'European Union', 'European Commission': 'European Union', 'EU': 'European Union',
+    'Asian Development Bank': 'Asian Development Bank', 'ADB': 'Asian Development Bank',
+    'European Investment Bank': 'European Investment Bank', 'EIB': 'European Investment Bank',
+    'EIB Global': 'European Investment Bank',
+    'AFD': 'AFD', 'French Development Agency': 'AFD', 'Agence Française de Développement': 'AFD',
+    'Asian Infrastructure Investment Bank': 'Asian Infrastructure Investment Bank', 'AIIB':
+    'Asian Infrastructure Investment Bank',
+    'Islamic Development Bank': 'Islamic Development Bank', 'IsDB': 'Islamic Development Bank',
+}
+
+ICONS = {
+    'water': ('<svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4" stroke-linecap="round" '
+              'stroke-linejoin="round"><path d="M24 5C24 5 11 19.5 11 29a13 13 0 0 0 26 0C37 19.5 24 5 24 5Z"/>'
+              '<path d="M17.5 30.5a7 7 0 0 0 6.5 6"/></svg>'),
+}
+DEFAULT_ICON = ('<svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4"><circle cx="24" cy="24" '
+                'r="15"/></svg>')
+
+
+def esc(s):
+    """HTML-escape, curl straight apostrophes, and write every non-ASCII character as an entity."""
+    s = html.escape(str(s if s is not None else ''), quote=True).replace('&#x27;', '&#8217;')
+    return ''.join(c if ord(c) < 128 else '&#%d;' % ord(c) for c in s)
+
+
+def plain(s):
+    return re.sub(r"['’\"]", '', str(s or '')).lower()
+
+
+def load(p):
+    with open(os.path.join(ROOT, p), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def nation_name(j):
+    n = j.get('nation')
+    return n if isinstance(n, str) else (n or {}).get('name', '')
+
+
+def money(fig):
+    return bool(re.search(r'[$€£¥]|\b(USD|EUR|GBP|INR|KWD|CHF|AED|BGN|CZK|FCFA|N\$|C\$|A\$)\b',
+                          str(fig or '')))
+
+
+def deal_date(text, upto):
+    """The most recent dated event named in a deal's detail line, up to the build date (a programme's end
+    date is not an event), as (year, month), else (year, 0), else (0, 0)."""
+    best = None
+    for d, mon, y in re.findall(r'(\d{1,2})?\s*(' + '|'.join(MONTHS) + r')\s+(\d{4})', text):
+        k = (int(y), MONTHS.index(mon) + 1)
+        if k <= upto and (best is None or k > best):
+            best = k
+    if best:
+        return best
+    ys = [int(y) for y in re.findall(r'\b(20[12]\d)\b', text) if int(y) <= upto[0]]
+    return (max(ys), 0) if ys else (0, 0)
+
+
+def build(slug):
+    std = load('data/standards/%s.json' % slug)
+    name, lower = std['name'], std['name'].lower()
+    ca = load('data/capital-architecture.json')
+    lib = {i['id']: i for f in ca['index']['families'] for i in f['items']}
+    cats = {c['cat']: c['label'] for c in ca['record']['by']}
+    bp = {o['slug']: o for o in load('data/blueprints.json')['open']}
+
+    nations = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'data', '*.json'))):
+        s = os.path.splitext(os.path.basename(f))[0]
+        try:
+            j = load('data/%s.json' % s)
+        except ValueError:
+            continue
+        if isinstance(j, dict) and 'capital' in j and 'guarantees' in j:
+            nations[s] = j
+
+    def url_of(s):
+        return (bp.get(s) or {}).get('url', 'https://perfectnations.com/blueprints/%s/' % s)
+
+    by_name = {nation_name(j): s for s, j in nations.items()}
+
+    # ---- the Solutions ----
+    sols = []
+    for it in std['solutions']:
+        r = dict(it)
+        if it.get('lib'):
+            li = lib[it['lib']]
+            for k in ('how', 'year', 'figure', 'label', 'source', 'url'):
+                r.setdefault(k, li.get(k))
+            r.setdefault('slug', li.get('nation'))
+            if r.get('slug') in nations:
+                r.setdefault('where', nation_name(nations[r['slug']]))
+        sols.append(r)
+    kinds = [k for k in ('Finance', 'Technology', 'Enterprise') if any(s['kind'] == k for s in sols)]
+    sol_rows = []
+    for i, s in enumerate(sols, 1):
+        where = esc(s.get('where', ''))
+        if s.get('slug') in nations:
+            where = '<a class="st-nat" href="%s">%s</a>' % (esc(url_of(s['slug'])), where)
+        fig_cls = 'st-fig' if money(s.get('figure')) else 'st-fig is-plain'
+        sol_rows.append(
+            '<tr data-k="%s"><td><span class="st-nm">%s</span><span class="st-how">%s</span></td>'
+            '<td><span class="st-pill k-%s">%s</span></td>'
+            '<td class="r">%s<span class="st-sm">%s</span></td>'
+            '<td class="n"><span class="%s">%s</span><span class="st-sm">%s</span></td>'
+            '<td><a class="st-src" href="%s" target="_blank" rel="noopener">%s</a></td></tr>'
+            % (s['kind'].lower(), esc(s['name']), esc(s.get('how', '')), s['kind'].lower(), esc(s['kind']), where,
+               esc(s.get('year', '')), fig_cls, esc(s.get('figure', '')), esc(s.get('label', '')),
+               esc(s.get('url', '')), esc(s.get('source', ''))))
+    kind_btns = ['<button type="button" class="st-f" data-k="all" aria-pressed="true">All<em>%d</em></button>' % len(sols)]
+    for k in kinds:
+        kind_btns.append('<button type="button" class="st-f" data-k="%s" aria-pressed="false">%s<em>%d</em></button>'
+                         % (k.lower(), k, sum(1 for s in sols if s['kind'] == k)))
+
+    # ---- the deals ----
+    rx, rxn = re.compile(std['match'], re.I), re.compile(std['not'], re.I) if std.get('not') else None
+    excl, expre = set(std.get('exclude', [])), tuple(std.get('exclude_prefix', []))
+    upto = tuple(int(x) for x in std['updated'].split('-')[:2])
+    deals = []
+    for s, j in nations.items():
+        for r in j['capital'].get('register', []):
+            t = ' '.join(str(r.get(k, '')) for k in ('name', 'detail'))
+            if not rx.search(t) or (rxn and rxn.search(t)):
+                continue
+            if r['name'] in excl or r['name'].startswith(expre):
+                continue
+            deals.append((s, j, r, deal_date(str(r.get('detail', '')), upto)))
+    deals.sort(key=lambda d: (d[3], nation_name(d[1])), reverse=True)
+    dnat = sorted({d[0] for d in deals})
+    deal_rows, catn = [], {}
+    for s, j, r, dt in deals:
+        nm = nation_name(j)
+        by = [b for b in r.get('by', []) if b]
+        byt = ' &#183; '.join(esc(b) for b in by[:3]) + (' +%d' % (len(by) - 3) if len(by) > 3 else '')
+        when = ('%s %d' % (SHORT[dt[1] - 1], dt[0]) if dt[1] else str(dt[0])) if dt[0] else ''
+        cat = r.get('cat', 'other')
+        catn[cat] = catn.get(cat, 0) + 1
+        amt_cls = 'st-amt' if r.get('money') else 'st-amt is-plain'
+        detail = str(r.get('detail', ''))
+        detail = detail if len(detail) <= 96 else detail[:93].rsplit(' ', 1)[0] + '...'
+        link = ('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                % (esc(r['url']), esc(r['name']))) if r.get('url') else esc(r['name'])
+        deal_rows.append(
+            '<tr class="st-d" data-c="%s" data-s="%s"><td><a class="st-nat" href="%s">%s</a>'
+            '<span class="st-sm">%s</span></td><td><span class="st-dn">%s</span>'
+            '<span class="st-sm">%s</span></td><td class="n"><span class="%s">%s</span></td>'
+            '<td><span class="st-stat">%s</span></td>'
+            '<td><span class="st-by">%s</span></td></tr>'
+            % (esc(cat), esc(plain(' '.join([nm, r['name']] + by))), esc(url_of(s)), esc(nm), esc(when), link,
+               esc(detail), amt_cls, esc(r.get('amount', '')), esc(r.get('status', '')), byt))
+    deal_rows.append('<tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>')
+    deal_rows.append(
+        '<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Investor Portal</b>All <span data-n>%d'
+        '</span> %s deals on record, each with its source, and the spreadsheet to download.</p>'
+        '<a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>'
+        '</div></td></tr>' % (len(deals), lower))
+    order = [c['cat'] for c in ca['record']['by']]
+    cat_btns = ['<button type="button" class="st-f" data-c="all" aria-pressed="true">All<em>%d</em></button>' % len(deals)]
+    for c in sorted(catn, key=lambda c: (order.index(c) if c in order else 99, c)):
+        cat_btns.append('<button type="button" class="st-f" data-c="%s" aria-pressed="false">%s<em>%d</em></button>'
+                        % (esc(c), esc(cats.get(c, c.title())), catn[c]))
+
+    # ---- the investors: groups active in two nations or more ----
+    inv = {}
+    for s, j, r, dt in deals:
+        seen = set()
+        for b in r.get('by', []):
+            g = GROUPS.get(b, b)
+            if g in seen:
+                continue
+            seen.add(g)
+            e = inv.setdefault(g, {'deals': 0, 'nations': set()})
+            e['deals'] += 1
+            e['nations'].add(s)
+    league = sorted([(g, e['deals'], len(e['nations'])) for g, e in inv.items() if len(e['nations']) >= 2],
+                    key=lambda x: (-x[1], -x[2], x[0]))[:10]
+    top = league[0][1] if league else 1
+    inv_rows = []
+    for i, (g, d, n) in enumerate(league, 1):
+        inv_rows.append('<tr><td class="st-rk">%02d</td><td><span class="st-nm">%s</span></td>'
+                        '<td><span class="st-bar"><i style="width:%d%%"></i><b>%d<span class="st-u"> deals</span></b></span></td>'
+                        '<td class="n"><b>%d</b><span class="st-u"> %s</span></td></tr>'
+                        % (i, esc(g), max(4, round(100 * d / top)), d, n, 'nation' if n == 1 else 'nations'))
+
+    # ---- the nations, from each blueprint ----
+    rows = []
+    furthest = 0
+    for s, j in nations.items():
+        g = next((x for x in j.get('guarantees', []) if x.get('name') == name), None)
+        if j.get('coverage', {}).get('set_by') == name:
+            furthest += 1
+        if not g or g.get('value') is None:
+            continue
+        note = str(g.get('note', ''))
+        m = 'basic' if note.lower().startswith('basic') else 'safe'
+        rows.append((m, float(g['value']), s, j, g))
+    nrow_html = []
+    for m in ('safe', 'basic'):
+        sub = sorted([r for r in rows if r[0] == m], key=lambda r: (r[1], nation_name(r[3])))
+        for i, (m_, v, s, j, g) in enumerate(sub, 1):
+            nd = sum(1 for d in deals if d[0] == s)
+            flag = '<span class="st-flag">Furthest standard</span>' if j.get('coverage', {}).get('set_by') == name else ''
+            nrow_html.append(
+                '<tr data-m="%s"><td class="st-rk">%02d</td><td><a class="st-nat" href="%s">%s</a>%s</td>'
+                '<td><span class="st-cov"><span class="st-trk"><i style="width:%s%%"></i></span><b>%s</b></span>'
+                '<a class="st-src" href="%s" target="_blank" rel="noopener">%s</a></td>'
+                '<td class="n"><b>%d</b><span class="st-u"> %s</span></td>'
+                '<td><a class="st-go" href="%s">Open &#8594;</a></td></tr>'
+                % (m, i, esc(url_of(s)), esc(nation_name(j)), flag, ('%.1f' % max(1.5, min(100.0, v))).rstrip('0').rstrip('.'),
+                   esc(g.get('display', '')), esc(g.get('url', '')), esc(g.get('source', '')), nd,
+                   'deal' if nd == 1 else 'deals', esc(url_of(s))))
+    nsafe, nbasic = sum(1 for r in rows if r[0] == 'safe'), sum(1 for r in rows if r[0] == 'basic')
+    meas = ('<button type="button" class="st-f" data-m="safe" aria-pressed="true">Safely managed<em>%d</em></button>'
+            '<button type="button" class="st-f" data-m="basic" aria-pressed="false">Basic<em>%d</em></button>'
+            % (nsafe, nbasic))
+
+    # ---- the profile ----
+    built = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, 'data', 'standards', '*.json'))}
+    chips = []
+    for i, n in enumerate(STANDARDS, 1):
+        sl = n.lower()
+        if sl == slug:
+            chips.append('<span class="st-chip" aria-current="page"><i>%02d</i>%s</span>' % (i, n))
+        elif sl in built:
+            chips.append('<a class="st-chip" href="https://perfectnations.com/%s/"><i>%02d</i>%s</a>' % (sl, i, n))
+        else:
+            chips.append('<span class="st-chip" title="Opening soon"><i>%02d</i>%s</span>' % (i, n))
+    gap = std['gap']
+    kpis = ''.join([
+        '<div class="st-kpi"><b>%s</b><span>%s</span><a href="%s" target="_blank" rel="noopener">%s</a></div>'
+        % (esc(gap['figure']), esc(gap['label']), esc(gap['url']), esc(gap['source'])),
+        '<div class="st-kpi"><b>%d</b><span>%s deals on record, in %d nations</span></div>' % (len(deals), lower, len(dnat)),
+        '<div class="st-kpi"><b>%d</b><span>Solutions proven: %s</span></div>'
+        % (len(sols), ', '.join('%d %s' % (sum(1 for s in sols if s['kind'] == k), k.lower()) for k in kinds)),
+        '<div class="st-kpi"><b>%d</b><span>nations where %s is the standard furthest from reach</span></div>'
+        % (furthest, lower),
+    ])
+    tabs = ''.join('<a class="st-tab" href="#st-%s">%s<em>%d</em></a>' % (k, t, n) for k, t, n in [
+        ('solutions', 'Solutions', len(sols)), ('deals', 'Deals', len(deals)), ('investors', 'Investors', len(league)),
+        ('nations', 'Nations', len(rows))])
+
+    d = std['updated'].split('-')
+    asof = '%d %s %s' % (int(d[2]), MONTHS[int(d[1]) - 1], d[0])
+    with open(os.path.join(ROOT, 'src', 'standard.html'), encoding='utf-8') as f:
+        page = f.read()
+    rep = {
+        '__ROOTID__': 'pn-std-%s' % slug, '__SLUG__': slug, '__NAME__': esc(name), '__LOWER__': esc(lower),
+        '__NO__': '%02d' % std['no'], '__LINE__': esc(std['line']), '__LEAD__': esc(std['lead']),
+        '__VERSION__': VERSION, '__DATE__': std['updated'], '__ASOF__': asof, '__LIMIT__': str(LIMIT),
+    }
+    for k, v in rep.items():
+        page = page.replace(k, v)
+    slots = {
+        'chips': ''.join(chips), 'icon': ICONS.get(slug, DEFAULT_ICON), 'kpis': kpis, 'tabs': tabs,
+        'kinds': ''.join(kind_btns), 'solutions': ''.join(sol_rows), 'n-deals': str(len(deals)),
+        'n-dnat': str(len(dnat)), 'cats': ''.join(cat_btns), 'deals': ''.join(deal_rows), 'investors': ''.join(inv_rows),
+        'measures': meas, 'nations': ''.join(nrow_html), 'ncol': 'Safe water at home',
+        'nsub': ('Share of people with safe drinking water at home, from each nation&#8217;s blueprint. The two '
+                 'WHO/UNICEF measures are ranked apart: safely managed where it is published, basic where only '
+                 'that is.'),
+    }
+    for k, v in slots.items():
+        page = page.replace('<!--pn:%s-->' % k, v)
+    left = re.findall(r'<!--pn:[\w-]+-->|__[A-Z]+__', page)
+    if left:
+        sys.exit('unfilled: %s' % left)
+    bad = [c for c in page if ord(c) > 127]
+    if bad:
+        sys.exit('non-ASCII characters: %r' % sorted(set(bad))[:10])
+    first = re.search(r'\bid="(pn-[^"]+)"', page)
+    if not first or first.group(1) != 'pn-std-%s' % slug:
+        sys.exit('the first pn- id must be pn-std-%s' % slug)
+    out = os.path.join(ROOT, 'pages', 'standard-%s.html' % slug)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(page)
+    print('pages/standard-%s.html v%s: %d Solutions, %d deals in %d nations, %d investors, %d nations ranked, '
+          '%d characters' % (slug, VERSION, len(sols), len(deals), len(dnat), len(league), len(rows), len(page)))
+
+
+if __name__ == '__main__':
+    todo = sys.argv[1:] or sorted(os.path.splitext(os.path.basename(p))[0]
+                                  for p in glob.glob(os.path.join(ROOT, 'data', 'standards', '*.json')))
+    for s in todo:
+        build(s)
