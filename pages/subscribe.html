@@ -1,0 +1,316 @@
+<!-- ===========================================================================
+PERFECT NATIONS - SUBSCRIBE TO STATE OF NATIONS - v1.0 - 2026-11-29
+Served live from GitHub (pages/subscribe.html) by the Perfect Nations Live Pages plugin on /subscribe/ (page 18354),
+in place of the Custom HTML block whose root id is pn-subscribe. The Jetpack subscription block stays on the page,
+under this block: the script moves that form into the card here (.pnsb-slot), so the sign-up, its nonce and its
+confirmation email are Jetpack's own. If the form cannot be found, the card shows a link to /contact/ instead.
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "make this subscription form far more attractive and eye-catching".
+  The page: State of Nations, free every Monday; the headline; the form card with a gold button; what each issue holds
+  (one number, five deals, one Solution, one nation); a preview of this week's five deals, read live from the
+  Correspondent's wire (data/ticker.json, built in at build time and refreshed after load with cache 'no-cache');
+  who it is for; and the step up to Envoy (/membership/).
+Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the action and money figures. Phones: one
+  column, the form first, the input and the button across the full width.
+=========================================================================== -->
+<style>
+#pn-subscribe{
+  --bg:#082A30; --bg2:#0B3D45; --lg:#0F4C5C;
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.82); --dim:rgba(245,241,232,.60); --hair:rgba(245,241,232,.14);
+  --g:#E3C258; --gs:#F0D68F; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+  background:
+    linear-gradient(rgba(245,241,232,.03) 1px, transparent 1px) 0 0/100% 48px,
+    linear-gradient(90deg, rgba(245,241,232,.03) 1px, transparent 1px) 0 0/48px 100%,
+    radial-gradient(60% 70% at 78% 18%, rgba(227,194,88,.16) 0%, transparent 62%),
+    radial-gradient(50% 60% at 10% 90%, rgba(15,76,92,.9) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+#pn-subscribe *,#pn-subscribe *::before,#pn-subscribe *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-subscribe),
+.elementor-widget:has(#pn-subscribe),
+.e-con-inner:has(#pn-subscribe),
+.e-con:has(#pn-subscribe),
+.wp-block-html:has(#pn-subscribe),
+.entry-content:has(#pn-subscribe){
+  padding-top:0 !important; padding-bottom:0 !important; margin-top:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+/* the Jetpack block below the card is moved into the card; until then it is hidden, so the page never jumps */
+#pn-subscribe ~ .wp-block-jetpack-subscriptions:not(.pnsb-moved),
+.entry-content:has(#pn-subscribe) > .wp-block-jetpack-subscriptions:not(.pnsb-moved){ visibility:hidden; height:0; overflow:hidden; margin:0 !important; }
+#pn-subscribe h1,#pn-subscribe h2,#pn-subscribe h3,#pn-subscribe p{ text-shadow:none !important; margin:0; }
+#pn-subscribe a{ text-decoration:none; }
+#pn-subscribe .pnsb-in{ width:100%; max-width:1200px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+
+/* the opening and the card */
+#pn-subscribe .pnsb-top{ padding:clamp(40px,8vh,96px) 0 clamp(34px,6vh,64px); }
+#pn-subscribe .pnsb-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:28px clamp(30px,5vw,72px); align-items:center; }
+#pn-subscribe .pnsb-eb{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g);
+}
+#pn-subscribe .pnsb-free{
+  display:inline-flex; align-items:center; gap:7px; padding:4px 11px 3px; border-radius:999px;
+  border:1px solid rgba(var(--grgb),.6); color:var(--fg); letter-spacing:.2em;
+}
+#pn-subscribe .pnsb-free i{ width:7px; height:7px; border-radius:50%; background:var(--g); box-shadow:0 0 10px rgba(227,194,88,.9); }
+#pn-subscribe h1.pnsb-h{
+  margin-top:16px; font-family:var(--hd); font-weight:600; font-size:clamp(2.8rem,6.2vw,6rem); line-height:.9; letter-spacing:-.028em;
+  color:var(--fg) !important; text-transform:none; text-wrap:balance;
+}
+#pn-subscribe h1.pnsb-h span{ color:var(--g); }
+#pn-subscribe .pnsb-line{ margin-top:18px; max-width:40ch; font-size:clamp(1.08rem,1.45vw,1.3rem); line-height:1.45; color:var(--mut); }
+#pn-subscribe .pnsb-four{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+#pn-subscribe .pnsb-four li{
+  margin:0; padding:7px 14px 6px; border-radius:999px; border:1px solid var(--hair); background:rgba(245,241,232,.05);
+  font-family:var(--hd); font-size:.9rem; font-weight:600; letter-spacing:.06em; color:var(--fg);
+}
+#pn-subscribe .pnsb-four b{ color:var(--g); margin-right:5px; }
+
+#pn-subscribe .pnsb-card{
+  position:relative; padding:clamp(24px,3vw,38px); border-radius:22px;
+  background:linear-gradient(160deg, rgba(227,194,88,.18) 0%, rgba(245,241,232,.06) 38%, rgba(8,42,48,.55) 100%);
+  border:1px solid rgba(var(--grgb),.6);
+  box-shadow:0 40px 90px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+}
+#pn-subscribe .pnsb-card::before{
+  content:""; position:absolute; inset:-1px; border-radius:22px; padding:1px; pointer-events:none;
+  background:linear-gradient(115deg, rgba(251,231,166,0) 35%, rgba(251,231,166,.95) 50%, rgba(251,231,166,0) 65%) 0 0/300% 100% no-repeat;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+  animation:pnsbShine 6s linear infinite;
+}
+@keyframes pnsbShine{ 0%{ background-position:120% 0; } 100%{ background-position:-120% 0; } }
+#pn-subscribe .pnsb-ck{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--g); }
+#pn-subscribe h2.pnsb-ch{ margin-top:8px; font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,2.6vw,2.3rem); line-height:1.02; color:var(--fg) !important; text-transform:none; }
+#pn-subscribe .pnsb-slot{ margin-top:18px; }
+/* Jetpack's own form, restyled inside the card */
+#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions,
+#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions__container{ margin:0 !important; padding:0 !important; max-width:none !important; }
+#pn-subscribe .pnsb-slot form{ display:flex !important; flex-direction:column !important; gap:12px !important; margin:0 !important; padding:0 !important; }
+#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions__form-elements{ display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:12px !important; margin:0 !important; }
+#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions > div,#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions > div > div{ margin:0 !important; padding:0 !important; }
+#pn-subscribe .pnsb-slot form p{ margin:0 !important; padding:0 !important; width:100% !important; }
+#pn-subscribe .pnsb-slot label{ position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; }
+#pn-subscribe .pnsb-slot input[type="email"],
+#pn-subscribe .pnsb-slot input[type="text"]{
+  display:block !important; width:100% !important; min-height:58px !important; margin:0 !important; padding:16px 20px !important;
+  border:1px solid rgba(245,241,232,.35) !important; border-radius:14px !important; background:rgba(4,22,26,.72) !important;
+  color:#F5F1E8 !important; font-family:var(--bd) !important; font-size:1.1rem !important; line-height:1.2 !important; box-shadow:none !important;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+#pn-subscribe .pnsb-slot input::placeholder{ color:rgba(245,241,232,.55) !important; opacity:1 !important; }
+#pn-subscribe .pnsb-slot input[type="email"]:focus,
+#pn-subscribe .pnsb-slot input[type="text"]:focus{ outline:none !important; border-color:var(--g) !important; box-shadow:0 0 0 4px rgba(227,194,88,.22) !important; }
+#pn-subscribe .pnsb-slot button,
+#pn-subscribe .pnsb-slot input[type="submit"]{
+  display:flex !important; align-items:center !important; justify-content:center !important; gap:12px !important;
+  width:100% !important; min-height:58px !important; margin:0 !important; padding:16px 24px 14px !important; border:0 !important; border-radius:14px !important;
+  background:linear-gradient(180deg, #F0D68F 0%, #E3C258 55%, #C9A63E 100%) !important; color:#1A140C !important; cursor:pointer;
+  font-family:var(--hd) !important; font-size:1rem !important; font-weight:700 !important; letter-spacing:.22em !important; text-transform:uppercase !important;
+  box-shadow:0 16px 40px rgba(227,194,88,.35) !important; transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+#pn-subscribe .pnsb-slot button:hover,
+#pn-subscribe .pnsb-slot input[type="submit"]:hover{ transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 22px 50px rgba(227,194,88,.45) !important; }
+#pn-subscribe .pnsb-slot button:focus-visible,
+#pn-subscribe .pnsb-slot input[type="submit"]:focus-visible{ outline:2px solid #FBE7A6 !important; outline-offset:3px !important; }
+#pn-subscribe .pnsb-fall{ display:none; }
+#pn-subscribe.is-noform .pnsb-fall{
+  display:flex; align-items:center; justify-content:center; min-height:58px; border-radius:14px; background:var(--g); color:#1A140C;
+  font-family:var(--hd); font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+}
+#pn-subscribe .pnsb-fine{ margin-top:14px; font-size:.9rem; line-height:1.45; color:var(--dim); }
+#pn-subscribe .pnsb-first{
+  display:flex; align-items:center; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid var(--hair);
+  font-size:.95rem; line-height:1.4; color:var(--mut);
+}
+#pn-subscribe .pnsb-first b{ flex:none; font-family:var(--hd); font-size:2.1rem; font-weight:700; line-height:1; color:var(--g); }
+
+/* this week, live */
+#pn-subscribe .pnsb-week{ padding:clamp(30px,5vh,56px) 0 clamp(34px,6vh,64px); border-top:1px solid var(--hair); }
+#pn-subscribe .pnsb-wh{ display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:10px 20px; }
+#pn-subscribe h2.pnsb-h2{ margin-top:8px; font-family:var(--hd); font-weight:600; font-size:clamp(2rem,3.8vw,3.4rem); line-height:.96; color:var(--fg) !important; text-transform:none; }
+#pn-subscribe .pnsb-ed{ font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
+#pn-subscribe ol.pnsb-deals{ list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+#pn-subscribe .pnsb-d{
+  position:relative; margin:0; padding:18px 16px 16px; border-radius:14px; border:1px solid var(--hair); background:rgba(245,241,232,.04);
+  display:flex; flex-direction:column; gap:6px; min-height:100%;
+}
+#pn-subscribe .pnsb-d .n{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
+#pn-subscribe .pnsb-d .k{ font-family:var(--hd); font-size:.82rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); }
+#pn-subscribe .pnsb-d .f{ font-family:var(--hd); font-size:1.9rem; font-weight:700; line-height:1; color:var(--g); }
+#pn-subscribe .pnsb-d .t{ font-family:var(--hd); font-size:1.08rem; font-weight:600; line-height:1.15; color:var(--fg); }
+#pn-subscribe .pnsb-d .s{ margin-top:auto; font-size:.82rem; color:var(--dim); }
+#pn-subscribe .pnsb-d .s a{ color:var(--mut); border-bottom:1px solid rgba(245,241,232,.3); }
+
+/* for whom, and the step up */
+#pn-subscribe .pnsb-for{ padding:0 0 clamp(40px,7vh,72px); }
+#pn-subscribe .pnsb-fg{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; }
+#pn-subscribe .pnsb-who{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+#pn-subscribe .pnsb-who li{ margin:0; padding:18px; border-top:1px solid rgba(var(--grgb),.6); font-size:.98rem; line-height:1.4; color:var(--mut); }
+#pn-subscribe .pnsb-who b{ display:block; margin-bottom:4px; font-family:var(--hd); font-size:1.3rem; font-weight:600; color:var(--fg); }
+#pn-subscribe .pnsb-up{
+  display:flex; flex-direction:column; justify-content:center; gap:8px; padding:20px 22px; border-radius:16px;
+  background:rgba(227,194,88,.08); border:1px dashed rgba(var(--grgb),.55);
+}
+#pn-subscribe .pnsb-up p{ font-size:1rem; line-height:1.4; color:var(--mut); }
+#pn-subscribe .pnsb-up b{ font-family:var(--hd); font-size:1.4rem; font-weight:600; color:var(--fg); }
+#pn-subscribe .pnsb-up a{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 20px 8px; border-radius:999px;
+  border:1px solid rgba(227,194,88,.6); color:var(--g); font-family:var(--hd); font-size:.82rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+}
+#pn-subscribe .pnsb-up a::after{ content:"\2192"; letter-spacing:0; }
+#pn-subscribe .pnsb-up a:hover{ background:rgba(227,194,88,.12); border-color:var(--g); }
+#pn-subscribe a:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+
+@media (max-width:1000px){
+  #pn-subscribe ol.pnsb-deals{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pn-subscribe .pnsb-d:first-child{ grid-column:1 / -1; }
+}
+@media (max-width:900px){
+  #pn-subscribe .pnsb-grid,#pn-subscribe .pnsb-fg{ grid-template-columns:minmax(0,1fr); }
+  #pn-subscribe .pnsb-who{ grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:600px){
+  #pn-subscribe .pnsb-top{ padding-top:28px; }
+  #pn-subscribe h1.pnsb-h{ font-size:2.75rem; }
+  #pn-subscribe .pnsb-line{ font-size:1.04rem; }
+  #pn-subscribe .pnsb-four li{ font-size:.82rem; padding:6px 11px 5px; }
+  #pn-subscribe .pnsb-card{ padding:22px 18px; border-radius:18px; }
+  #pn-subscribe .pnsb-card::before{ border-radius:18px; }
+  #pn-subscribe ol.pnsb-deals{ display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-right:-20px; padding-right:20px; }
+  #pn-subscribe ol.pnsb-deals::-webkit-scrollbar{ display:none; }
+  #pn-subscribe .pnsb-d{ flex:0 0 78%; scroll-snap-align:start; }
+  #pn-subscribe .pnsb-d .f{ font-size:1.6rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-subscribe .pnsb-card::before{ animation:none; }
+  #pn-subscribe .pnsb-slot button,#pn-subscribe .pnsb-slot input[type="submit"]{ transition:none; }
+}
+</style>
+
+<div id="pn-subscribe" data-src="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/ticker.json" data-mirror="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/ticker.json">
+  <section class="pnsb-top" aria-labelledby="pnsb-h">
+    <div class="pnsb-in pnsb-grid">
+      <div>
+        <p class="pnsb-eb"><span class="pnsb-free"><i aria-hidden="true"></i>Free</span>State of Nations &#183; every Monday</p>
+        <h1 class="pnsb-h" id="pnsb-h">The week in development finance, <span>in five minutes.</span></h1>
+        <p class="pnsb-line">Who financed which nation, for what, and why it matters. For banks, funders and governments.</p>
+        <ul class="pnsb-four" aria-label="In every issue">
+          <li><b>1</b>number</li>
+          <li><b>5</b>deals</li>
+          <li><b>1</b>Solution</li>
+          <li><b>1</b>nation</li>
+        </ul>
+      </div>
+      <div class="pnsb-card">
+        <p class="pnsb-ck">Join as an Observer</p>
+        <h2 class="pnsb-ch">Get State of Nations every Monday.</h2>
+        <div class="pnsb-slot" id="pnsbSlot"></div>
+        <a class="pnsb-fall" href="https://perfectnations.com/contact/">Ask to join</a>
+        <p class="pnsb-fine">Free, one email a week, and you can unsubscribe at any time. We will send a short email to confirm: click its link and you are on the list.</p>
+        <p class="pnsb-first" data-until="2026-11-30"><b>30</b><span>The first issue arrives on Monday 30 November 2026, the 60th anniversary of Barbados&#8217;s Independence.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pnsb-week" aria-labelledby="pnsb-wh">
+    <div class="pnsb-in">
+      <div class="pnsb-wh">
+        <div>
+          <p class="pnsb-eb">A taste of this week</p>
+          <h2 class="pnsb-h2" id="pnsb-wh">Five deals to know</h2>
+        </div>
+        <!-- GENERATED:SUB-EDITION --><p class="pnsb-ed" data-k="edition">The wire, 28 Nov 2026, 8 am</p><!-- /GENERATED:SUB-EDITION -->
+      </div>
+      <ol class="pnsb-deals" aria-label="Five deals from the wire">
+<!-- GENERATED:SUB-DEALS -->
+<li class="pnsb-d"><span class="n">01</span><span class="k">Pakistan &#183; 27 Nov 2026</span><span class="f">US$468m</span><span class="t">ADB loans for irrigation and hill torrents</span><span class="s">Development bank loan &#183; Source: <a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener">Dawn</a></span></li>
+<li class="pnsb-d"><span class="n">02</span><span class="k">Nepal &#183; 27 Nov 2026</span><span class="f">US$50m</span><span class="t">ADB reform loan for valley water</span><span class="s">Development bank loan &#183; Source: <a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener">The Kathmandu Post</a></span></li>
+<li class="pnsb-d"><span class="n">03 &#183; Record</span><span class="k">Jordan &#183; 26 Nov 2026</span><span class="f">US$6bn+</span><span class="t">Desalination and conveyance for Amman</span><span class="s">Project finance &#183; Source: <a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener">IFC</a></span></li>
+<li class="pnsb-d"><span class="n">04 &#183; First</span><span class="k">Portugal &#183; 26 Nov 2026</span><span class="f">EUR 45m</span><span class="t">EIF guarantee opens SME credit fund</span><span class="s">Guarantee &#183; Source: <a href="https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720/" target="_blank" rel="noopener">EuropaWire</a></span></li>
+<li class="pnsb-d"><span class="n">05</span><span class="k">Uzbekistan &#183; 25 Nov 2026</span><span class="f">US$800m</span><span class="t">World Bank reform package for jobs</span><span class="s">Development bank loan &#183; Source: <a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector" target="_blank" rel="noopener">World Bank</a></span></li>
+<!-- /GENERATED:SUB-DEALS -->
+      </ol>
+    </div>
+  </section>
+
+  <section class="pnsb-for" aria-label="Who it is for">
+    <div class="pnsb-in pnsb-fg">
+      <ul class="pnsb-who">
+        <li><b>Banks</b>Where development capital is going, nation by nation.</li>
+        <li><b>Funders</b>The deals that work, and the gaps still open.</li>
+        <li><b>Governments</b>What peers are financing, and how.</li>
+      </ul>
+      <div class="pnsb-up">
+        <b>Want every line?</b>
+        <p>Envoys enter the Data Room of every nation: the Solutions, the capital already committed and the gap still open.</p>
+        <a href="https://perfectnations.com/membership/">See membership</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script><!--
+(function(){
+  var root = document.getElementById('pn-subscribe');
+  if (!root || root.getAttribute('data-on') === '1') { return; }
+  root.setAttribute('data-on', '1');
+  /* 1. Jetpack's own form goes into the card */
+  var slot = document.getElementById('pnsbSlot');
+  function move(){
+    var jp = document.querySelector('.wp-block-jetpack-subscriptions');
+    if (!jp || !slot) { return false; }
+    if (!slot.contains(jp)) { slot.appendChild(jp); }
+    jp.classList.add('pnsb-moved');
+    var b = jp.querySelector('button[type="submit"], input[type="submit"]');
+    if (b && b.tagName === 'BUTTON') { b.textContent = 'Subscribe free'; } else if (b) { b.value = 'Subscribe free'; }
+    var e = jp.querySelector('input[type="email"]');
+    if (e) { e.setAttribute('placeholder', 'Your work email'); e.setAttribute('autocomplete', 'email'); }
+    return true;
+  }
+  if (!move()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ if (!move()) { root.classList.add('is-noform'); } });
+    } else { root.classList.add('is-noform'); }
+  }
+  /* the line on the first issue shows until the day it arrives */
+  var fi = root.querySelector('[data-until]');
+  if (fi) { var u = fi.getAttribute('data-until'), now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2); if (iso > u) { fi.hidden = true; } }
+  /* 2. this week's five deals, live from the wire */
+  var list = root.querySelector('.pnsb-deals');
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function day(iso){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? parseInt(m[3], 10) + ' ' + MON[+m[2] - 1] + ' ' + m[1] : ''; }
+  function safe(u){ return /^https:\/\/[^\s"<>]+$/.test(String(u || '')) ? String(u) : ''; }
+  function el(t, c, x){ var e = document.createElement(t); if (c) { e.className = c; } if (x) { e.textContent = x; } return e; }
+  function draw(j){
+    var it = (j && j.items || []).filter(function(d){ return d && d.nation && (d.line || d.title); }).slice(0, 5);
+    if (it.length < 3 || !list) { return; }
+    list.textContent = '';
+    it.forEach(function(d, i){
+      var li = el('li', 'pnsb-d');
+      li.appendChild(el('span', 'n', '0' + (i + 1) + (d.signal ? ' \u00b7 ' + d.signal : '')));
+      li.appendChild(el('span', 'k', d.nation + (d.date ? ' \u00b7 ' + day(d.date) : '')));
+      if (d.figure) { li.appendChild(el('span', 'f', d.figure)); }
+      li.appendChild(el('span', 't', d.line || d.title));
+      var s = el('span', 's'), u = safe(d.url);
+      s.appendChild(document.createTextNode((d.type ? d.type + ' \u00b7 ' : '') + 'Source: '));
+      if (u) { var a = el('a', '', d.source || 'Source'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; s.appendChild(a); }
+      else { s.appendChild(document.createTextNode(d.source || '')); }
+      li.appendChild(s); list.appendChild(li);
+    });
+    var ed = root.querySelector('[data-k="edition"]');
+    if (ed && /^\d{4}-\d{2}-\d{2}$/.test(String(j.updated || ''))) { ed.textContent = 'The wire, ' + day(j.updated) + (j.edition ? ', ' + j.edition : ''); }
+  }
+  var urls = [root.getAttribute('data-src'), root.getAttribute('data-mirror')];
+  function load(n){
+    if (n >= urls.length || !window.fetch) { return; }
+    fetch(urls[n], { cache: 'no-cache' }).then(function(r){ if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(draw).catch(function(){ load(n + 1); });
+  }
+  if (document.readyState === 'complete') { load(0); } else { window.addEventListener('load', function(){ load(0); }); }
+})();
+//--></script>
