@@ -1,0 +1,154 @@
+<!-- ===========================================================================
+PERFECT NATIONS - HOMEPAGE - SECTION 04 - THE DATA ROOM - v1.0 - 2026-11-29
+v1.0 (homepage v14.2, 29 Nov 2026), Preeti Sinha, President and CEO: "the home page should not have the membership
+  details. Here describe what is in the data room." In place of the three levels (home-membership.html, kept in
+  pages/): the four rooms of every nation's Data Room, each with its count, and one action, Open the Data Room
+  (/membership/, where the levels are explained).
+  01 The Solutions: the number of Solutions Perfect Nations has designed (data/state-of-nations.json, kind design).
+  02 Capital already committed: the Perfect Nations record (data/capital-architecture.json, record: count, nations,
+     as_of), the same figures as the Capital Architecture page.
+  03 The Living Line: the seven standards.
+  04 The asset ledger: the number of open blueprints (data/blueprints.json, count).
+  tools/build_home.py writes the counts into the GENERATED blocks; nothing here is typed by hand.
+Ground: Lagoon to Depth, the rooms as four panes behind a gold keyline, with a lock on each. Gold only for the
+  figures and the action. Phones: two by two, the button across the full width.
+Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
+=========================================================================== -->
+<style>
+#pn-dataroom{
+  --bg:#0F4C5C; --bg2:#082A30;
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.82); --dim:rgba(245,241,232,.60); --hair:rgba(245,241,232,.14);
+  --g:#E3C258; --gs:#F0D68F; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; isolation:isolate;
+  width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:hidden; overflow-x:clip;
+  padding:clamp(34px,6vh,64px) 0 clamp(34px,6vh,60px);
+  color:var(--fg); font-family:var(--bd); line-height:1.5; box-sizing:border-box;
+  background:
+    radial-gradient(50% 80% at 15% 0%, rgba(227,194,88,.12) 0%, transparent 66%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+#pn-dataroom *,#pn-dataroom *::before,#pn-dataroom *::after{ box-sizing:border-box; }
+.elementor-widget-html:has(#pn-dataroom),
+.elementor-widget:has(#pn-dataroom),
+.e-con-inner:has(#pn-dataroom),
+.e-con:has(#pn-dataroom){
+  padding-top:0 !important; padding-bottom:0 !important;
+  --widgets-spacing:0px !important; row-gap:0 !important;
+}
+#pn-dataroom h2,#pn-dataroom h3,#pn-dataroom p{ text-shadow:none !important; margin:0; }
+#pn-dataroom a{ text-decoration:none; }
+#pn-dataroom .pndr-in{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+#pn-dataroom .pndr-top{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:10px clamp(28px,5vw,72px); align-items:end; }
+#pn-dataroom .pndr-eb{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--g);
+}
+#pn-dataroom .pndr-eb::before{ content:""; width:26px; height:1px; background:rgba(var(--grgb),.7); }
+#pn-dataroom h2.pndr-h{
+  margin-top:12px; font-family:var(--hd); font-weight:600; font-size:clamp(2.3rem,4.8vw,4.4rem); line-height:.94; letter-spacing:-.022em;
+  color:var(--fg) !important; text-transform:none; text-wrap:balance;
+}
+#pn-dataroom h2.pndr-h span{ color:var(--g); }
+#pn-dataroom .pndr-line{ max-width:44ch; font-size:clamp(1.02rem,1.25vw,1.18rem); line-height:1.45; color:var(--mut); }
+
+#pn-dataroom ol.pndr-rooms{
+  list-style:none; margin:clamp(20px,3.4vh,32px) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,16px);
+}
+#pn-dataroom .pndr-r{
+  position:relative; margin:0; padding:clamp(18px,2vw,24px); border-radius:16px; overflow:hidden;
+  border:1px solid rgba(var(--grgb),.38); background:linear-gradient(165deg, rgba(227,194,88,.10) 0%, rgba(245,241,232,.03) 50%, rgba(8,42,48,.25) 100%);
+  display:flex; flex-direction:column; gap:8px;
+  transition:transform .3s ease, border-color .3s ease;
+}
+#pn-dataroom .pndr-r:hover{ transform:translateY(-3px); border-color:rgba(var(--grgb),.75); }
+#pn-dataroom .pndr-k{ display:flex; align-items:center; justify-content:space-between; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.22em; color:var(--dim); }
+#pn-dataroom .pndr-k svg{ width:16px; height:16px; fill:none; stroke:var(--g); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#pn-dataroom .pndr-f{ margin-top:6px; font-family:var(--hd); font-weight:700; font-size:clamp(2.4rem,3.6vw,3.4rem); line-height:.9; letter-spacing:-.02em; color:var(--g); }
+#pn-dataroom .pndr-u{ font-family:var(--hd); font-size:.86rem; font-weight:600; letter-spacing:.06em; color:var(--mut); }
+#pn-dataroom h3.pndr-n{ margin-top:8px; padding-top:12px; border-top:1px solid var(--hair); font-family:var(--hd); font-weight:600; font-size:1.4rem; line-height:1.05; color:var(--fg) !important; text-transform:none; }
+#pn-dataroom .pndr-d{ font-size:.95rem; line-height:1.4; color:var(--mut); }
+
+#pn-dataroom .pndr-act{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:clamp(18px,3vh,28px); }
+#pn-dataroom .pndr-btn{
+  display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:13px 26px 11px; border-radius:999px;
+  background:var(--g); color:#1A140C; box-shadow:0 14px 36px rgba(227,194,88,.26);
+  font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:transform .25s ease, background .25s ease;
+}
+#pn-dataroom .pndr-btn::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-dataroom .pndr-btn:hover{ transform:translateY(-2px); background:var(--gs); }
+#pn-dataroom .pndr-btn:hover::after{ transform:translateX(5px); }
+#pn-dataroom .pndr-btn:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+#pn-dataroom .pndr-note{ font-size:.92rem; color:var(--dim); }
+
+@media (max-width:900px){
+  #pn-dataroom .pndr-top{ grid-template-columns:minmax(0,1fr); }
+  #pn-dataroom ol.pndr-rooms{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px){
+  #pn-dataroom h2.pndr-h{ font-size:2.3rem; }
+  #pn-dataroom .pndr-line{ font-size:1rem; }
+  #pn-dataroom .pndr-r{ padding:16px 14px; gap:6px; }
+  #pn-dataroom .pndr-f{ font-size:2.2rem; }
+  #pn-dataroom h3.pndr-n{ font-size:1.15rem; padding-top:10px; }
+  #pn-dataroom .pndr-d{ font-size:.86rem; }
+  #pn-dataroom .pndr-act{ flex-direction:column; align-items:stretch; }
+  #pn-dataroom .pndr-btn{ justify-content:center; }
+  #pn-dataroom .pndr-note{ text-align:center; }
+}
+@media (prefers-reduced-motion:reduce){
+  #pn-dataroom .pndr-r,#pn-dataroom .pndr-btn,#pn-dataroom .pndr-btn::after{ transition:none; }
+}
+</style>
+
+<section id="pn-dataroom" aria-labelledby="pndr-h">
+  <div class="pndr-in">
+    <div class="pndr-top">
+      <div>
+        <p class="pndr-eb">The Data Room</p>
+        <h2 class="pndr-h" id="pndr-h">Every nation, <span>in one room.</span></h2>
+      </div>
+      <p class="pndr-line">What each nation owns, who already finances it, the gap still open, and what Perfect Nations advises. Sourced, dated and ready to download.</p>
+    </div>
+
+    <ol class="pndr-rooms">
+      <li class="pndr-r">
+        <p class="pndr-k">01<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="pndr-f"><!-- GENERATED:DR-SOL -->52<!-- /GENERATED:DR-SOL --></p>
+        <p class="pndr-u">Solutions designed</p>
+        <h3 class="pndr-n">The Solutions</h3>
+        <p class="pndr-d">Each nation&#8217;s challenge, and what Perfect Nations advises to finance it.</p>
+      </li>
+      <li class="pndr-r">
+        <p class="pndr-k">02<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="pndr-f"><!-- GENERATED:DR-CAP -->2,696<!-- /GENERATED:DR-CAP --></p>
+        <p class="pndr-u"><!-- GENERATED:DR-CAPN -->lines in 194 nations<!-- /GENERATED:DR-CAPN --></p>
+        <h3 class="pndr-n">Capital already committed</h3>
+        <p class="pndr-d">Every loan, bond, grant and guarantee, line by line, as a spreadsheet.</p>
+      </li>
+      <li class="pndr-r">
+        <p class="pndr-k">03<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="pndr-f">7</p>
+        <p class="pndr-u">standards, measured</p>
+        <h3 class="pndr-n">The Living Line</h3>
+        <p class="pndr-d">Food, water, shelter, energy, education, health and livelihood: where each nation stands.</p>
+      </li>
+      <li class="pndr-r">
+        <p class="pndr-k">04<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="pndr-f"><!-- GENERATED:DR-BP -->195<!-- /GENERATED:DR-BP --></p>
+        <p class="pndr-u">nations recorded</p>
+        <h3 class="pndr-n">The asset ledger</h3>
+        <p class="pndr-d">What each nation owns, from land and water to people and institutions, with its source.</p>
+      </li>
+    </ol>
+
+    <div class="pndr-act">
+      <a class="pndr-btn" href="https://perfectnations.com/membership/">Open the Data Room</a>
+      <span class="pndr-note">See Albania&#8217;s Data Room before you join.</span>
+    </div>
+  </div>
+</section>
