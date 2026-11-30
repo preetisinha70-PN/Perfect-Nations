@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.0'  # the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.1'  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
@@ -79,6 +79,7 @@ def platform_counts():
     bp = json.loads((DATA / 'blueprints.json').read_text(encoding='utf-8'))
     return {
         'deals': len(deals), 'nations': len(bp.get('open', [])), 'funders': funders,
+        'innovators': len(json.loads((DATA / 'innovators.json').read_text(encoding='utf-8'))['innovators']),
         'proven': sum(len(s.get('solutions', [])) for s in stds),
         'wire': len(son.get('wire', [])),
         'designed': sum(1 for d in son.get('dispatches', []) if d.get('kind') == 'design'),
@@ -100,10 +101,11 @@ def platform_block(c):
         ('01', 'State of Nations', 'The newswire for development finance, every Monday.', '%d deals on the wire' % c['wire'], 'state-of-nations', ''),
         ('02', 'League Tables', 'Development finance, ranked by funder, standard, region and nation.', '%d funders ranked' % c['funders'], 'league-tables', ''),
         ('03', 'Funder Profiles', 'Every funder: its deals, the nations it reaches and the standards it finances.', '%d profiles' % c['funders'], 'funders', ''),
-        ('04', 'The seven standards', 'Food to livelihood: the Solutions proven, the deals and the nations furthest from reach.', '%d Solutions proven' % c['proven'], 'food', ''),
-        ('05', 'Blueprints of Nations', 'What each nation owns, who finances it, and the gap still open.', '%d nations' % c['nations'], 'blueprints', ''),
-        ('06', 'Capital Architecture', 'The instruments of innovative financing for development, each with a deal that proves it.', '%d instruments' % c['instruments'], 'capital-architecture', ''),
-        ('07', 'The Investor Portal', 'The Data Room of every nation: every deal on record and every Solution Perfect Nations designs.', '%d Solutions designed' % c['designed'], 'membership', ' is-portal'),
+        ('04', 'Innovator Profiles', 'AI, robotics and the enterprises already closing the gaps, each with its source.', '%d innovators' % c['innovators'], 'innovators', ''),
+        ('05', 'The seven standards', 'Food to livelihood: the Solutions proven, the deals and the nations furthest from reach.', '%d Solutions proven' % c['proven'], 'food', ''),
+        ('06', 'Blueprints of Nations', 'What each nation owns, who finances it, and the gap still open.', '%d nations' % c['nations'], 'blueprints', ''),
+        ('07', 'Capital Architecture', 'The instruments of innovative financing for development, each with a deal that proves it.', '%d instruments' % c['instruments'], 'capital-architecture', ''),
+        ('08', 'The Investor Portal', 'The Data Room of every nation: every deal on record and every Solution Perfect Nations designs.', '%d Solutions designed' % c['designed'], 'membership', ' is-portal'),
     ]
     cards = '\n'.join('        <a class="ab-pt%s" href="https://perfectnations.com/%s/"><i>%s</i><b>%s</b><span>%s</span><strong>%s</strong></a>'
                       % (cls, url, no, ascii_html(t), ascii_html(d), ascii_html(n)) for no, t, d, n, url, cls in tiles)
@@ -111,7 +113,7 @@ def platform_block(c):
             '    <div class="ab-in">\n'
             '      <div class="ab-plat__head"><div><p class="ab-eb">The platform</p>'
             '<h2 class="ab-h2" id="ab-plat-h">Development finance, in one place.</h2></div>'
-            '<p class="ab-lead">Seven products, one record: %s deals in %d nations, each with its source.</p></div>\n'
+            '<p class="ab-lead">Eight products, one record: %s deals in %d nations, each with its source.</p></div>\n'
             '      <div class="ab-plat__grid">\n%s\n      </div>\n'
             '    </div>\n'
             '  </section>' % ('{:,}'.format(c['deals']), c['nations'], cards))

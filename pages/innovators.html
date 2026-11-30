@@ -1,0 +1,480 @@
+<!-- ===========================================================================
+PERFECT NATIONS - INNOVATOR PROFILES - v1.0 - 2026-11-29
+Served live from GitHub (pages/innovators.html) by the Perfect Nations Live Pages plugin on /innovators/, in place of
+the Custom HTML block whose root id is pn-innovators. BUILT by tools/build_innovators.py from src/innovators.html,
+data/innovators.json, the design of src/standard.html and the deal index (tools/deals_index.py); do not edit the
+built file.
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "a section on homepage and page ... similar to the funders, but
+  how AI and robotics and any other tech and enterprises and social enterprises are solving these development
+  challenges to enable basic standards of living for all". Named Innovator Profiles (her choice, 29 Nov 2026) and
+  presented by Perfect Nations Intelligence. Only what is deployed or piloted, each figure dated and from a primary
+  source; no forecasts. The directory (search, kind and standard), then one profile at a time (/innovators/#<slug>):
+  what it does, the figure and its source, where it works, the standards it serves, and the funders already on
+  record for those standards in those nations (from the deal index; counts, not a claim that they fund it).
+=========================================================================== -->
+<style>
+
+#pn-innovators{
+  --e:#0B3D45; --e2:#093239; --d:#082A30; --lg:#0F4C5C;
+  --iv:#F4ECD8; --iv2:#FBF7EE; --ink:#13262A; --ink2:rgba(19,38,42,.74); --ink3:rgba(19,38,42,.56);
+  --rule:rgba(11,61,69,.14); --rule2:rgba(11,61,69,.08);
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.80); --dim:rgba(245,241,232,.58); --hair:rgba(245,241,232,.14);
+  --g:#E3C258; --gd:#7E5A0C; --tc:#8A3A22; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:clip; color:var(--ink); font-family:var(--bd); line-height:1.45; box-sizing:border-box;
+  background:var(--iv);
+}
+#pn-innovators *, #pn-innovators *::before, #pn-innovators *::after{ box-sizing:border-box; }
+#pn-innovators a{ color:inherit; }
+#pn-innovators h1, #pn-innovators h2, #pn-innovators h3{ text-shadow:none !important; margin:0; }
+#pn-innovators p{ margin:0; }
+#pn-innovators .st-in{ max-width:1240px; margin:0 auto; padding:0 clamp(16px,3.4vw,40px); }
+
+/* ---------- the profile (Earthrise) ---------- */
+#pn-innovators .st-top{
+  position:relative; isolation:isolate; color:var(--fg); overflow:hidden;
+  background:
+    radial-gradient(55% 80% at 85% 20%, rgba(var(--grgb),.13) 0%, transparent 60%),
+    linear-gradient(180deg, var(--e) 0%, var(--e2) 100%);
+  padding:clamp(18px,3vh,28px) 0 0;
+}
+#pn-innovators .st-wave{ position:absolute; z-index:-1; right:0; top:0; width:min(62vw,820px); height:100%; opacity:.9; pointer-events:none; }
+#pn-innovators .st-crumbs{ display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+#pn-innovators .st-crumbs::-webkit-scrollbar{ display:none; }
+#pn-innovators .st-crumbs b{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--g); margin-right:8px; white-space:nowrap; }
+#pn-innovators .st-chip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px;
+  border:1px solid var(--hair); font-family:var(--hd); font-size:.82rem; font-weight:600; letter-spacing:.04em;
+  color:var(--dim); text-decoration:none; white-space:nowrap;
+}
+#pn-innovators .st-chip i{ font-style:normal; font-size:.66rem; letter-spacing:.12em; opacity:.7; }
+#pn-innovators a.st-chip:hover{ color:var(--fg); border-color:rgba(var(--grgb),.5); }
+#pn-innovators .st-chip[aria-current="page"]{ color:#1A140C; background:var(--g); border-color:var(--g); }
+#pn-innovators .st-prof{ display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,2vw,24px); align-items:center; margin-top:clamp(18px,3vh,30px); }
+#pn-innovators .st-ico{
+  width:clamp(64px,7vw,92px); aspect-ratio:1; border-radius:18px; display:grid; place-items:center;
+  background:linear-gradient(145deg, rgba(var(--grgb),.22), rgba(var(--grgb),.04)); border:1px solid rgba(var(--grgb),.45);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+}
+#pn-innovators .st-ico svg{ width:58%; height:58%; }
+#pn-innovators .st-eb{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g); }
+#pn-innovators h1.st-h1{ font-family:var(--hd); font-weight:600; font-size:clamp(2.6rem,6vw,5.2rem); line-height:.92; letter-spacing:-.02em; color:var(--fg) !important; margin-top:4px; }
+#pn-innovators .st-line{ font-family:var(--hd); font-size:clamp(1.05rem,1.6vw,1.3rem); font-weight:600; color:var(--fg); margin-top:6px; }
+#pn-innovators .st-lead{ max-width:64ch; color:var(--mut); font-size:clamp(.95rem,1.1vw,1.04rem); margin-top:12px; }
+#pn-innovators .st-kpis{
+  display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(18px,3vh,28px);
+  border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+}
+#pn-innovators .st-kpi{ padding:14px clamp(10px,1.6vw,20px) 14px 0; }
+#pn-innovators .st-kpi + .st-kpi{ border-left:1px solid var(--hair); padding-left:clamp(10px,1.6vw,20px); }
+#pn-innovators .st-kpi b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,3.4vw,2.9rem); line-height:1; color:var(--fg); font-variant-numeric:tabular-nums; }
+#pn-innovators .st-kpi b.is-money{ color:var(--g); }
+#pn-innovators .st-kpi span{ display:block; font-size:.86rem; color:var(--mut); margin-top:5px; line-height:1.3; }
+#pn-innovators .st-kpi a{ display:inline-block; font-size:.72rem; color:var(--dim); margin-top:4px; text-decoration:underline; text-decoration-color:var(--hair); text-underline-offset:3px; }
+#pn-innovators .st-asof{ font-size:.74rem; color:var(--dim); padding:10px 0 12px; }
+
+/* ---------- the tab bar (sticky) ---------- */
+#pn-innovators .st-tabs{ position:sticky; top:0; z-index:20; background:rgba(9,50,57,.97); border-bottom:1px solid rgba(var(--grgb),.35); }
+body.admin-bar #pn-innovators .st-tabs{ top:32px; }
+#pn-innovators .st-tabs .st-in{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+#pn-innovators .st-tabs .st-in::-webkit-scrollbar{ display:none; }
+#pn-innovators .st-tab{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 14px;
+  font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mut); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px;
+}
+#pn-innovators .st-tab em{ font-style:normal; font-size:.72rem; letter-spacing:.04em; padding:2px 7px; border-radius:999px; background:rgba(245,241,232,.1); color:var(--fg); }
+#pn-innovators .st-tab:hover, #pn-innovators .st-tab.is-on{ color:var(--fg); border-bottom-color:var(--g); }
+
+/* ---------- the data bands (ivory) ---------- */
+#pn-innovators .st-band{ padding:clamp(26px,4.4vh,44px) 0; scroll-margin-top:52px; }
+#pn-innovators .st-band + .st-band{ border-top:1px solid var(--rule); }
+#pn-innovators .st-band.alt{ background:var(--iv2); }
+#pn-innovators .st-hrow{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 24px; margin-bottom:14px; }
+#pn-innovators .st-k{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--tc); }
+#pn-innovators h2.st-h2{ font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1; color:var(--e) !important; margin-top:4px; }
+#pn-innovators .st-sub{ color:var(--ink2); font-size:.95rem; max-width:70ch; margin-top:6px; }
+#pn-innovators .st-tools{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+#pn-innovators .st-f{
+  min-height:38px; padding:0 13px; border-radius:999px; border:1px solid var(--rule); background:#fff;
+  font-family:var(--hd); font-size:.82rem; font-weight:600; letter-spacing:.04em; color:var(--ink2); cursor:pointer;
+}
+#pn-innovators .st-f em{ font-style:normal; color:var(--ink3); margin-left:4px; }
+#pn-innovators .st-f:hover{ border-color:var(--e); color:var(--e); }
+#pn-innovators .st-f[aria-pressed="true"]{ background:var(--e); border-color:var(--e); color:var(--fg); }
+#pn-innovators .st-f[aria-pressed="true"] em{ color:var(--g); }
+#pn-innovators .st-q{
+  min-height:40px; width:min(100%,320px); padding:0 14px; border-radius:999px; border:1px solid var(--rule);
+  background:#fff; font-family:var(--bd); font-size:.95rem; color:var(--ink);
+}
+#pn-innovators .st-q:focus{ outline:2px solid var(--g); outline-offset:1px; }
+
+/* tables */
+#pn-innovators .st-tw{ background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; box-shadow:0 14px 34px -26px rgba(11,61,69,.45); }
+#pn-innovators table.st-t{ width:100%; border-collapse:collapse; font-size:.92rem; }
+#pn-innovators .st-t th{
+  text-align:left; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink3); background:var(--iv2); padding:10px 14px; border-bottom:1px solid var(--rule); white-space:nowrap;
+}
+#pn-innovators .st-t td{ padding:11px 14px; border-bottom:1px solid var(--rule2); vertical-align:top; }
+#pn-innovators .st-t tr:last-child td{ border-bottom:0; }
+#pn-innovators .st-t tbody tr:hover td{ background:rgba(244,236,216,.45); }
+#pn-innovators .st-t .n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#pn-innovators .st-t th.n{ text-align:right; }
+#pn-innovators .st-nm{ font-family:var(--hd); font-weight:600; font-size:1.06rem; color:var(--e); line-height:1.15; }
+#pn-innovators .st-dn{ font-family:var(--hd); font-weight:600; font-size:1rem; color:var(--e); line-height:1.15; }
+#pn-innovators .st-dn a{ text-decoration:none; }
+#pn-innovators .st-dn a:hover{ text-decoration:underline; text-decoration-color:var(--g); text-underline-offset:3px; }
+#pn-innovators .st-sm{ display:block; color:var(--ink3); font-size:.8rem; margin-top:2px; }
+#pn-innovators .st-how{ display:block; color:var(--ink2); font-size:.86rem; margin-top:4px; max-width:58ch; }
+#pn-innovators .st-pill{ display:inline-block; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+#pn-innovators .st-pill.k-finance{ background:rgba(11,61,69,.1); color:var(--e); }
+#pn-innovators .st-pill.k-technology{ background:rgba(126,90,12,.12); color:var(--gd); }
+#pn-innovators .st-pill.k-enterprise{ background:rgba(138,58,34,.1); color:var(--tc); }
+#pn-innovators .st-fig{ font-family:var(--hd); font-weight:600; font-size:1.3rem; line-height:1; color:var(--gd); white-space:nowrap; }
+#pn-innovators .st-fig.is-plain{ color:var(--e); }
+#pn-innovators .st-src{ font-size:.8rem; color:var(--ink3); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:3px; }
+#pn-innovators .st-src:hover{ color:var(--e); }
+#pn-innovators a.st-nat{ font-weight:600; color:var(--e); text-decoration:none; border-bottom:1px solid rgba(11,61,69,.25); }
+#pn-innovators a.st-nat:hover{ border-bottom-color:var(--g); }
+#pn-innovators .st-amt{ font-family:var(--hd); font-weight:600; font-size:1.08rem; color:var(--gd); }
+#pn-innovators .st-amt.is-plain{ color:var(--ink2); }
+#pn-innovators .st-stat{ display:inline-block; font-size:.76rem; color:var(--ink2); border:1px solid var(--rule); border-radius:999px; padding:1px 8px; white-space:nowrap; }
+#pn-innovators .st-by{ color:var(--ink2); font-size:.84rem; }
+#pn-innovators .st-rk{ font-family:var(--hd); font-weight:700; color:var(--ink3); width:44px; }
+#pn-innovators .st-bar{ display:flex; align-items:center; gap:10px; min-width:160px; }
+#pn-innovators .st-bar i{ display:block; height:8px; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
+#pn-innovators .st-bar.is-cov i{ background:linear-gradient(90deg, var(--tc), #B4664A); }
+#pn-innovators .st-bar b{ font-family:var(--hd); font-weight:600; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+#pn-innovators .st-u{ display:none; }
+#pn-innovators .st-bar i{ max-width:150px; }
+#pn-innovators #st-it .st-bar{ width:220px; }
+#pn-innovators #st-it .st-bar i{ flex:0 0 auto; }
+#pn-innovators .st-cov{ display:flex; align-items:center; gap:10px; }
+#pn-innovators .st-trk{ position:relative; display:block; width:150px; height:8px; border-radius:6px; background:rgba(138,58,34,.16); overflow:hidden; }
+#pn-innovators .st-trk i{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
+#pn-innovators .st-cov b{ font-family:var(--hd); font-weight:600; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums; min-width:46px; }
+#pn-innovators #st-dt td:first-child{ white-space:nowrap; }
+#pn-innovators .st-flag{ display:inline-block; margin-left:8px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--tc); border:1px solid rgba(138,58,34,.35); border-radius:999px; padding:1px 7px; vertical-align:2px; }
+#pn-innovators .st-go{ font-family:var(--hd); font-weight:700; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; color:var(--e); text-decoration:none; white-space:nowrap; }
+#pn-innovators .st-go:hover{ color:var(--gd); }
+#pn-innovators tr.st-lock td{ background:linear-gradient(90deg, rgba(11,61,69,.06), rgba(var(--grgb),.12)); padding:14px; }
+#pn-innovators .st-lockrow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }
+#pn-innovators .st-lockrow p{ color:var(--ink); font-size:.92rem; }
+#pn-innovators .st-lockrow p b{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gd); margin-right:8px; }
+#pn-innovators .st-foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; align-items:center; margin-top:10px; font-size:.8rem; color:var(--ink3); }
+#pn-innovators .st-more{ min-height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--e); background:transparent; color:var(--e); font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+#pn-innovators .st-more:hover{ background:var(--e); color:var(--fg); }
+#pn-innovators .st-t tr[hidden]{ display:none !important; }
+#pn-innovators .st-empty td{ color:var(--ink3); text-align:center; padding:22px; }
+
+/* buttons */
+#pn-innovators .st-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:0 22px; border-radius:999px;
+  font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; white-space:nowrap;
+  border:1px solid var(--g); color:var(--g);
+}
+#pn-innovators .st-btn.is-gold{ background:var(--g); color:#1A140C; box-shadow:0 14px 30px -14px rgba(var(--grgb),.7); }
+#pn-innovators .st-btn.is-gold:hover{ background:#F0D68F; }
+#pn-innovators .st-btn.is-line:hover{ background:rgba(var(--grgb),.12); }
+#pn-innovators .st-btn.is-ink{ border-color:var(--e); color:var(--e); min-height:40px; }
+#pn-innovators .st-btn.is-ink.is-gold{ border-color:var(--g); color:#1A140C; }
+
+/* ---------- the close (Depth) ---------- */
+#pn-innovators .st-close{ background:var(--d); color:var(--fg); padding:clamp(28px,5vh,48px) 0; }
+#pn-innovators .st-close .st-in{ display:grid; grid-template-columns:1.2fr 1fr; gap:18px 40px; align-items:center; }
+#pn-innovators .st-close h2{ font-family:var(--hd); font-weight:600; font-size:clamp(1.8rem,3.2vw,2.8rem); line-height:1; color:var(--fg) !important; margin-top:6px; }
+#pn-innovators .st-close p.st-cl{ color:var(--mut); margin-top:10px; max-width:56ch; }
+#pn-innovators .st-cta{ display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; }
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  #pn-innovators .st-kpis{ grid-template-columns:repeat(2,1fr); }
+  #pn-innovators .st-kpi:nth-child(3){ border-left:0; padding-left:0; }
+  #pn-innovators .st-kpi:nth-child(n+3){ border-top:1px solid var(--hair); }
+  #pn-innovators .st-close .st-in{ grid-template-columns:1fr; }
+  #pn-innovators .st-cta{ justify-content:flex-start; }
+}
+@media (max-width:720px){
+  #pn-innovators .st-prof{ grid-template-columns:1fr; }
+  #pn-innovators .st-ico{ width:56px; border-radius:14px; }
+  #pn-innovators .st-wave{ width:100%; opacity:.45; }
+  #pn-innovators .st-lead{ display:none; }
+  #pn-innovators .st-q{ width:100%; }
+  #pn-innovators .st-tools{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; width:100%; padding-bottom:2px; }
+  #pn-innovators .st-tools::-webkit-scrollbar{ display:none; }
+  #pn-innovators .st-f{ flex:0 0 auto; }
+  #pn-innovators .st-tw{ border-radius:12px; }
+  #pn-innovators table.st-t, #pn-innovators .st-t tbody{ display:block; }
+  #pn-innovators .st-t thead{ display:none; }
+  #pn-innovators .st-t tr{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; padding:12px 14px; border-bottom:1px solid var(--rule2); align-items:baseline; }
+  #pn-innovators .st-t td{ display:block; padding:0; border:0; min-width:0; }
+  #pn-innovators .st-t tbody tr:hover td{ background:transparent; }
+  #pn-innovators .st-u{ display:inline; font-family:var(--bd); font-weight:400; font-size:.82rem; color:var(--ink3); }
+  #pn-innovators #st-sol td:nth-child(1), #pn-innovators #st-sol td:nth-child(4), #pn-innovators #st-sol td:nth-child(5){ grid-column:1 / -1; }
+  #pn-innovators #st-sol td:nth-child(3){ text-align:right; }
+  #pn-innovators #st-sol td:nth-child(3) .st-sm{ display:inline; margin-left:6px; }
+  #pn-innovators #st-sol td:nth-child(4){ white-space:normal; text-align:left; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
+  #pn-innovators #st-sol td:nth-child(4) .st-sm{ margin:0; flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+  #pn-innovators #st-dt td:first-child{ white-space:normal; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(2) .st-sm{ display:none; }
+  #pn-innovators .st-t.is-rank tr{ grid-template-columns:30px minmax(0,1fr) auto; }
+  #pn-innovators .st-t.is-rank td:nth-child(1){ grid-row:1; grid-column:1; }
+  #pn-innovators .st-t.is-rank td:nth-child(2){ grid-row:1; grid-column:2; }
+  #pn-innovators .st-t.is-rank td:nth-child(4){ grid-row:1; grid-column:3; }
+  #pn-innovators .st-t.is-rank td:nth-child(3){ grid-row:2; grid-column:2 / -1; }
+  #pn-innovators #st-nt td:nth-child(3){ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  #pn-innovators #st-nt td:nth-child(5){ display:none; }
+  #pn-innovators #st-it .st-bar{ width:auto; }
+  #pn-innovators .st-trk{ width:120px; }
+  #pn-innovators .st-flag{ margin-left:6px; }
+  #pn-innovators tr.st-lock, #pn-innovators tr.st-empty{ display:block; padding:0; }
+  #pn-innovators tr.st-lock td, #pn-innovators tr.st-empty td{ display:block; padding:14px; }
+  #pn-innovators .st-rk{ width:auto; }
+  #pn-innovators .st-bar{ min-width:0; }
+  #pn-innovators .st-btn{ width:100%; }
+  #pn-innovators .st-lockrow .st-btn{ width:auto; }
+}
+@media (prefers-reduced-motion:reduce){ #pn-innovators *{ transition:none !important; animation:none !important; } }
+
+#pn-innovators .iv-card[hidden]{ display:none !important; }
+#pn-innovators .iv-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+#pn-innovators .iv-card{ display:grid; grid-template-rows:auto 1fr auto; gap:6px; background:#fff; border:1px solid var(--rule); border-radius:12px; padding:13px 14px; text-decoration:none; color:var(--ink); transition:border-color .2s, box-shadow .2s, transform .2s; }
+#pn-innovators .iv-card:hover, #pn-innovators .iv-card.is-on{ border-color:var(--e); box-shadow:0 14px 30px -22px rgba(11,61,69,.6); transform:translateY(-1px); }
+#pn-innovators .iv-card.is-on{ outline:2px solid var(--g); outline-offset:1px; }
+#pn-innovators .iv-card b{ display:block; font-family:var(--hd); font-weight:600; font-size:1.06rem; line-height:1.15; color:var(--e); }
+#pn-innovators .iv-card small{ display:block; font-size:.8rem; line-height:1.35; color:var(--ink3); }
+#pn-innovators .iv-fig{ display:flex; align-items:baseline; gap:8px; }
+#pn-innovators .iv-fig strong{ font-family:var(--hd); font-weight:600; font-size:1.5rem; line-height:1; color:var(--gd); font-variant-numeric:tabular-nums; white-space:nowrap; }
+#pn-innovators .iv-fig span{ font-size:.78rem; line-height:1.3; color:var(--ink3); }
+#pn-innovators .iv-tags{ display:flex; flex-wrap:wrap; gap:5px; }
+#pn-innovators .iv-tag{ display:inline-block; padding:2px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--e); }
+#pn-innovators .iv-tag.is-ai{ background:#0B3D45; border-color:#0B3D45; color:#F5F1E8; }
+#pn-innovators .iv-tag.is-rb{ background:#8A3A22; border-color:#8A3A22; color:#F5F1E8; }
+#pn-innovators .iv-rows{ display:grid; gap:8px; }
+#pn-innovators .fp{ background:#fff; border:1px solid var(--rule); border-radius:16px; box-shadow:0 18px 44px -30px rgba(11,61,69,.55); overflow:hidden; }
+#pn-innovators .fp-head{ background:linear-gradient(120deg, var(--e) 0%, var(--d) 100%); color:var(--fg); padding:18px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; }
+#pn-innovators .fp-head h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.6rem,3vw,2.4rem); line-height:1; color:var(--fg) !important; margin:6px 0 0; }
+#pn-innovators .fp-head p{ color:var(--mut); font-size:.9rem; margin-top:6px; }
+#pn-innovators .fp-head .st-pill{ background:rgba(var(--grgb),.18); color:var(--g); margin-right:6px; }
+#pn-innovators .iv-big{ display:grid; grid-template-columns:auto 1fr; gap:6px 18px; align-items:center; padding:16px 20px; border-bottom:1px solid var(--rule); }
+#pn-innovators .iv-big b{ font-family:var(--hd); font-weight:600; font-size:clamp(2.4rem,5vw,3.6rem); line-height:.95; color:var(--gd); font-variant-numeric:tabular-nums; }
+#pn-innovators .iv-big p{ font-size:1rem; line-height:1.4; color:var(--ink); margin:0; }
+#pn-innovators .iv-big .iv-src{ grid-column:1 / -1; font-size:.82rem; color:var(--ink3); }
+#pn-innovators .iv-src a{ color:var(--e); text-decoration:underline; text-underline-offset:2px; }
+#pn-innovators .fp-body{ display:grid; grid-template-columns:1fr 1fr; gap:0; }
+#pn-innovators .fp-col{ padding:16px 18px; }
+#pn-innovators .fp-col + .fp-col{ border-left:1px solid var(--rule); }
+#pn-innovators .fp-col h4, #pn-innovators .iv-also h4{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); margin:0 0 10px; }
+#pn-innovators .fp-col p{ font-size:.96rem; line-height:1.5; color:var(--ink); margin:0 0 12px; }
+#pn-innovators .fp-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+#pn-innovators .fp-chip{ display:inline-flex; gap:6px; align-items:center; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--rule); background:var(--iv2); font-size:.86rem; color:var(--e); text-decoration:none; }
+#pn-innovators .fp-chip em{ font-style:normal; font-family:var(--hd); font-weight:600; color:var(--gd); }
+#pn-innovators a.fp-chip:hover{ border-color:var(--e); }
+#pn-innovators .iv-note{ font-size:.8rem; line-height:1.4; color:var(--ink3); margin:-6px 0 0; }
+#pn-innovators .iv-also{ border-top:1px solid var(--rule); padding:14px 18px 16px; }
+#pn-innovators .iv-also ul{ margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+#pn-innovators .iv-also li{ font-size:.92rem; line-height:1.45; color:var(--ink); }
+#pn-innovators .iv-also li span{ display:block; font-size:.8rem; color:var(--ink3); }
+#pn-innovators .iv-also a{ color:var(--e); text-decoration:underline; text-underline-offset:2px; }
+@media (max-width:900px){
+  #pn-innovators .iv-grid{ grid-template-columns:repeat(2,1fr); }
+  #pn-innovators .fp-body{ grid-template-columns:1fr; }
+  #pn-innovators .fp-col + .fp-col{ border-left:0; border-top:1px solid var(--rule); }
+}
+@media (max-width:720px){
+  #pn-innovators .iv-grid{ grid-template-columns:1fr; gap:8px; }
+  #pn-innovators .iv-card{ padding:11px 12px; }
+  #pn-innovators .iv-big{ grid-template-columns:1fr; padding:14px 16px; }
+  #pn-innovators .fp-head{ padding:16px; }
+}
+</style>
+
+<div id="pn-innovators">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><a class="st-chip" href="https://perfectnations.com/league-tables/">League Tables</a><a class="st-chip" href="https://perfectnations.com/funders/">Funder Profiles</a><span class="st-chip" aria-current="page">Innovator Profiles</span><a class="st-chip" href="https://perfectnations.com/water/">The seven standards</a><a class="st-chip" href="https://perfectnations.com/state-of-nations/">State of Nations</a><a class="st-chip" href="https://perfectnations.com/blueprints/">Blueprints</a></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8a11 11 0 0 0-6.5 19.9c1.3 1 2 2.4 2 4V34h9v-2.1c0-1.6.7-3 2-4A11 11 0 0 0 24 8z"/><path d="M20 39h8M21.5 43h5"/><path d="M24 14v6l4 3"/></svg></div>
+        <div>
+          <p class="st-eb"><a href="https://perfectnations.com/intelligence/" style="color:inherit;text-decoration:none">Perfect Nations Intelligence</a></p>
+          <h1 class="st-h1">Innovator Profiles</h1>
+          <p class="st-line">The technology and enterprises already closing the gaps.</p>
+          <p class="st-lead">AI, robotics, clean energy and mobile money, and the enterprises, social enterprises and public programmes behind them: each one deployed or piloted, with a dated figure from a primary source, against the seven basic standards of living.</p>
+        </div>
+      </div>
+      <div class="st-kpis"><div class="st-kpi"><b>22</b><span>innovators, each deployed or piloted</span></div><div class="st-kpi"><b>7</b><span>using AI</span></div><div class="st-kpi"><b>3</b><span>using robotics</span></div><div class="st-kpi"><b>7 of 7</b><span>standards of living served</span></div></div>
+      <p class="st-asof">Record as of 29 November 2026. Only what is deployed or piloted; no forecasts.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="On this page">
+    <div class="st-in"><a class="st-tab" href="#iv-dir">Directory<em>22</em></a><a class="st-tab" href="#iv-profile">Profile</a></div>
+  </nav>
+
+  <section class="st-band" id="iv-dir" aria-labelledby="iv-dir-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Directory</p>
+          <h2 class="st-h2" id="iv-dir-h">Find an innovator.</h2>
+          <p class="st-sub">Choose one to open its profile: what it does, the figure and its source, and the funders already at work where it works.</p>
+        </div>
+        <input class="st-q" id="iv-q" type="search" placeholder="Search an innovator or a nation" aria-label="Search the innovators">
+      </div>
+      <div class="iv-rows">
+        <div class="st-tools" role="group" aria-label="Filter the innovators by kind"><button type="button" class="st-f" data-k="all" aria-pressed="true">All<em>22</em></button><button type="button" class="st-f" data-k="ai" aria-pressed="false">AI<em>7</em></button><button type="button" class="st-f" data-k="robotics" aria-pressed="false">Robotics<em>3</em></button><button type="button" class="st-f" data-k="solar" aria-pressed="false">Solar<em>4</em></button><button type="button" class="st-f" data-k="mobile-money" aria-pressed="false">Mobile money<em>4</em></button><button type="button" class="st-f" data-k="enterprise" aria-pressed="false">Enterprise<em>10</em></button><button type="button" class="st-f" data-k="social-enterprise" aria-pressed="false">Social enterprise<em>7</em></button><button type="button" class="st-f" data-k="public-programme" aria-pressed="false">Public programme<em>5</em></button></div>
+        <div class="st-tools" role="group" aria-label="Filter the innovators by standard"><button type="button" class="st-f" data-std="all" aria-pressed="true">Every standard</button><button type="button" class="st-f" data-std="food" aria-pressed="false">Food<em>4</em></button><button type="button" class="st-f" data-std="water" aria-pressed="false">Water<em>4</em></button><button type="button" class="st-f" data-std="shelter" aria-pressed="false">Shelter<em>2</em></button><button type="button" class="st-f" data-std="energy" aria-pressed="false">Energy<em>4</em></button><button type="button" class="st-f" data-std="education" aria-pressed="false">Education<em>3</em></button><button type="button" class="st-f" data-std="health" aria-pressed="false">Health<em>6</em></button><button type="button" class="st-f" data-std="livelihood" aria-pressed="false">Livelihood<em>9</em></button></div>
+      </div>
+      <div class="iv-grid" id="iv-grid" style="margin-top:12px"><a class="iv-card" href="#pula" data-k="enterprise satellite-data" data-std="food livelihood" data-s="pula africa  enterprise satellite data food livelihood"><div><b>Pula</b><small>Africa &#183; Food, Livelihood</small></div><div class="iv-fig"><strong>$2.8B</strong><span>of farming investment covered, for 24 million farmers; $136.5&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Satellite data</span></div></a><a class="iv-card" href="#one-acre-fund" data-k="social-enterprise" data-std="food livelihood" data-s="one acre fund 10 nations in africa, including rwanda, kenya, burundi, malawi and nigeria rwanda kenya burundi malawi nigeria social enterprise food livelihood"><div><b>One Acre Fund</b><small>10 nations in Africa, including Rwanda, Kenya, Burundi, Malawi and Nigeria &#183; Food, Livelihood</small></div><div class="iv-fig"><strong>5.9M</strong><span>farming households served in 2025, across 10 nations, with about&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span></div></a><a class="iv-card" href="#digital-green" data-k="social-enterprise ai" data-std="food livelihood" data-s="digital green, farmerchat india, kenya, ethiopia, nigeria and brazil india kenya ethiopia nigeria brazil social enterprise ai food livelihood"><div><b>Digital Green, FarmerChat</b><small>India, Kenya, Ethiopia, Nigeria and Brazil &#183; Food, Livelihood</small></div><div class="iv-fig"><strong>1M+</strong><span>users of FarmerChat across five nations</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span><span class="iv-tag is-ai">AI</span></div></a><a class="iv-card" href="#namo-drone-didi" data-k="public-programme robotics" data-std="food livelihood" data-s="namo drone didi, government of india india india public programme robotics food livelihood"><div><b>Namo Drone Didi, Government of India</b><small>India &#183; Food, Livelihood</small></div><div class="iv-fig"><strong>1,094</strong><span>drones with women&#8217;s self-help groups, 500+ under Namo Drone Didi</span></div><div class="iv-tags"><span class="iv-tag">Public programme</span><span class="iv-tag is-rb">Robotics</span></div></a><a class="iv-card" href="#water-org" data-k="social-enterprise" data-std="water health" data-s="water.org, watercredit 15 nations  social enterprise water health"><div><b>Water.org, WaterCredit</b><small>15 nations &#183; Water, Health</small></div><div class="iv-fig"><strong>$8.2B</strong><span>in 20.4 million loans, 98% repaid, for 92 million+ people</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span></div></a><a class="iv-card" href="#lixil-sato" data-k="enterprise product-design" data-std="water health" data-s="lixil, sato 59 nations and territories in asia and africa  enterprise product design water health"><div><b>LIXIL, SATO</b><small>59 nations and territories in Asia and Africa &#183; Water, Health</small></div><div class="iv-fig"><strong>103M</strong><span>people reached with improved sanitation and hygiene by December 2025</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Product design</span></div></a><a class="iv-card" href="#lusaka-water-ai" data-k="public-programme ai" data-std="water" data-s="lusaka water and undp, ai for lost water zambia zambia public programme ai water"><div><b>Lusaka Water and UNDP, AI for lost water</b><small>Zambia &#183; Water</small></div><div class="iv-fig"><strong>Pilot</strong><span>launched with Lusaka Water, on AI computing hosted in Zambia</span></div><div class="iv-tags"><span class="iv-tag">Public programme</span><span class="iv-tag is-ai">AI</span></div></a><a class="iv-card" href="#khartoum-pipe-robots" data-k="public-programme robotics" data-std="water" data-s="pipe-inspection robots, khartoum sudan sudan public programme robotics water"><div><b>Pipe-inspection robots, Khartoum</b><small>Sudan &#183; Water</small></div><div class="iv-fig"><strong>&lt; 1 hour</strong><span>to find a Khartoum leak residents had searched for over several days</span></div><div class="iv-tags"><span class="iv-tag">Public programme</span><span class="iv-tag is-rb">Robotics</span></div></a><a class="iv-card" href="#14trees" data-k="enterprise 3d-printing" data-std="shelter education" data-s="14trees (holcim and bii) kenya and malawi kenya malawi enterprise 3d printing shelter education"><div><b>14Trees (Holcim and BII)</b><small>Kenya and Malawi &#183; Shelter, Education</small></div><div class="iv-fig"><strong>52</strong><span>homes at Mvule Gardens, Kilifi, the largest 3D-printed affordable&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">3D printing</span></div></a><a class="iv-card" href="#habitat-microbuild" data-k="social-enterprise" data-std="shelter" data-s="habitat for humanity, microbuild fund worldwide  social enterprise shelter"><div><b>Habitat for Humanity, MicroBuild Fund</b><small>Worldwide &#183; Shelter</small></div><div class="iv-fig"><strong>236,870</strong><span>housing loans to low-income families, about 1.18 million people</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span></div></a><a class="iv-card" href="#sun-king" data-k="enterprise solar mobile-money" data-std="energy livelihood" data-s="sun king 11 nations in africa kenya nigeria enterprise solar mobile money energy livelihood"><div><b>Sun King</b><small>11 nations in Africa &#183; Energy, Livelihood</small></div><div class="iv-fig"><strong>50M</strong><span>people with light and power from Sun King; $1.4 billion in solar&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Solar</span><span class="iv-tag">Mobile money</span></div></a><a class="iv-card" href="#d-light" data-k="enterprise solar" data-std="energy" data-s="d.light africa and india india enterprise solar energy"><div><b>d.light</b><small>Africa and India &#183; Energy</small></div><div class="iv-fig"><strong>200M</strong><span>lives impacted by d.light&#8217;s solar products</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Solar</span></div></a><a class="iv-card" href="#husk-power" data-k="enterprise solar" data-std="energy livelihood" data-s="husk power systems india and nigeria india nigeria enterprise solar energy livelihood"><div><b>Husk Power Systems</b><small>India and Nigeria &#183; Energy, Livelihood</small></div><div class="iv-fig"><strong>1.5M+</strong><span>people and 30,000+ small businesses served in 400+ communities</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Solar</span></div></a><a class="iv-card" href="#m-kopa" data-k="enterprise mobile-money solar" data-std="livelihood energy" data-s="m-kopa kenya, uganda, nigeria, ghana and south africa kenya uganda nigeria ghana south africa enterprise mobile money solar livelihood energy"><div><b>M-KOPA</b><small>Kenya, Uganda, Nigeria, Ghana and South Africa &#183; Energy, Livelihood</small></div><div class="iv-fig"><strong>$2B+</strong><span>in credit to 7 million customers since 2011</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Mobile money</span><span class="iv-tag">Solar</span></div></a><a class="iv-card" href="#rising-academies-rori" data-k="social-enterprise ai" data-std="education" data-s="rising academies, rori ghana ghana social enterprise ai education"><div><b>Rising Academies, Rori</b><small>Ghana &#183; Education</small></div><div class="iv-fig"><strong>0.37</strong><span>effect size on maths growth, about 1,000 students in 11 schools,&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span><span class="iv-tag is-ai">AI</span></div></a><a class="iv-card" href="#edo-ai-tutors" data-k="public-programme ai" data-std="education" data-s="ai tutors in edo state (world bank) nigeria nigeria public programme ai education"><div><b>AI tutors in Edo State (World Bank)</b><small>Nigeria &#183; Education</small></div><div class="iv-fig"><strong>1.5 to 2 years</strong><span>of learning gained in six weeks, Edo State</span></div><div class="iv-tags"><span class="iv-tag">Public programme</span><span class="iv-tag is-ai">AI</span></div></a><a class="iv-card" href="#zipline" data-k="enterprise robotics" data-std="health" data-s="zipline rwanda and four more african nations, and the united states rwanda enterprise robotics health"><div><b>Zipline</b><small>Rwanda and four more African nations, and the United States &#183; Health</small></div><div class="iv-fig"><strong>2M+</strong><span>commercial deliveries by January 2026</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag is-rb">Robotics</span></div></a><a class="iv-card" href="#qure-ai" data-k="enterprise ai" data-std="health" data-s="qure.ai 100+ nations, 4,500+ health facilities india enterprise ai health"><div><b>Qure.ai</b><small>100+ nations, 4,500+ health facilities &#183; Health</small></div><div class="iv-fig"><strong>7M+</strong><span>people screened for TB in FY2024&#8211;25, 650,000+ flagged at risk</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag is-ai">AI</span></div></a><a class="iv-card" href="#jacaranda-health" data-k="social-enterprise ai" data-std="health" data-s="jacaranda health, prompts kenya kenya social enterprise ai health"><div><b>Jacaranda Health, PROMPTS</b><small>Kenya &#183; Health</small></div><div class="iv-fig"><strong>2M+</strong><span>mothers enrolled through 1,200+ public health facilities, as of&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span><span class="iv-tag is-ai">AI</span></div></a><a class="iv-card" href="#living-goods" data-k="social-enterprise mobile-health" data-std="health" data-s="living goods kenya, uganda and burkina faso kenya uganda burkina faso social enterprise mobile health health"><div><b>Living Goods</b><small>Kenya, Uganda and Burkina Faso &#183; Health</small></div><div class="iv-fig"><strong>4.24M</strong><span>people reached by 8,876 community health workers in 2025, at $1.97&#8230;</span></div><div class="iv-tags"><span class="iv-tag">Social enterprise</span><span class="iv-tag">Mobile health</span></div></a><a class="iv-card" href="#m-pesa" data-k="enterprise mobile-money" data-std="livelihood" data-s="safaricom, m-pesa kenya and ethiopia kenya ethiopia enterprise mobile money livelihood"><div><b>Safaricom, M-PESA</b><small>Kenya and Ethiopia &#183; Livelihood</small></div><div class="iv-fig"><strong>40.99M</strong><span>one-month active M-PESA customers in Kenya in the year to March 2026</span></div><div class="iv-tags"><span class="iv-tag">Enterprise</span><span class="iv-tag">Mobile money</span></div></a><a class="iv-card" href="#novissi-togo" data-k="public-programme ai mobile-money" data-std="livelihood" data-s="novissi, government of togo togo togo public programme ai mobile money livelihood"><div><b>Novissi, Government of Togo</b><small>Togo &#183; Livelihood</small></div><div class="iv-fig"><strong>138,500</strong><span>of the poorest people enrolled for cash transfers</span></div><div class="iv-tags"><span class="iv-tag">Public programme</span><span class="iv-tag is-ai">AI</span><span class="iv-tag">Mobile money</span></div></a></div>
+      <div class="st-foot"><span id="iv-note"></span><button type="button" class="st-more" id="iv-more">Show every innovator</button></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="iv-profile" aria-live="polite">
+    <div class="st-in">
+      <div class="fp" id="ivp"><div class="fp-head"><div><p class="st-eb">Profile</p><h3>Choose an innovator</h3></div></div></div>
+    </div>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For investors and nations</p>
+        <h2 id="st-close-h">Back what already works.</h2>
+        <p class="st-cl">Every innovator here is already at work. The Investor Portal opens the deals, the funders and the Solution Perfect Nations designs for each nation where they could grow.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/funders/">Funder Profiles</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/contact/?about=innovator">Suggest an innovator</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('pn-innovators');
+  if (!root) { return; }
+  var DB = {"p":[{"s":"pula","n":"Pula","org":"Enterprise","st":"At scale","tech":["Satellite data"],"w":"Africa","h":"Weather and satellite data trigger crop-insurance payouts with no claim to file; the cover is sold with seed, fertiliser or credit, so even the smallest farm is insured.","f":"$2.8B","l":"of farming investment covered, for 24 million farmers; $136.5 million paid out","src":"Pula, press release, 18 September 2026","u":"https://www.pula-advisors.com/blog","std":["Food","Livelihood"],"nat":[],"fun":[],"also":[]},{"s":"one-acre-fund","n":"One Acre Fund","org":"Social enterprise","st":"At scale","tech":["No single technology"],"w":"10 nations in Africa, including Rwanda, Kenya, Burundi, Malawi and Nigeria","h":"Seed, fertiliser, training and insurance on credit for smallholder farmers, repaid after harvest, delivered by field officers in every village it serves.","f":"5.9M","l":"farming households served in 2025, across 10 nations, with about $600 million in impact","src":"One Acre Fund, 2025 results","u":"https://oneacrefund.org/","std":["Food","Livelihood"],"nat":[["Rwanda","https://perfectnations.com/blueprints/rwanda/"],["Kenya","https://perfectnations.com/blueprints/kenya/"],["Burundi","https://perfectnations.com/blueprints/burundi/"],["Malawi","https://perfectnations.com/blueprints/malawi/"],["Nigeria","https://perfectnations.com/blueprints/nigeria/"]],"fun":[["World Bank Group","world-bank-group",17],["African Development Bank Group","african-development-bank-group",6],["European Investment Bank","european-investment-bank",2],["Afreximbank","afreximbank",1],["BADEA","badea",1],["Bank of Industry","",1]],"also":[]},{"s":"digital-green","n":"Digital Green, FarmerChat","org":"Social enterprise","st":"Deployed","tech":["AI"],"w":"India, Kenya, Ethiopia, Nigeria and Brazil","h":"An AI assistant on the phone answers farmers\u2019 questions in their own language, by voice, text or photo, drawing on vetted local advice.","f":"1M+","l":"users of FarmerChat across five nations","src":"Digital Green, 10 February 2026","u":"https://www.digitalgreen.org/insights/digital-green-openai-farmerchat","std":["Food","Livelihood"],"nat":[["India","https://perfectnations.com/blueprints/india/"],["Kenya","https://perfectnations.com/blueprints/kenya/"],["Ethiopia","https://perfectnations.com/blueprints/ethiopia/"],["Nigeria","https://perfectnations.com/blueprints/nigeria/"],["Brazil","https://perfectnations.com/blueprints/brazil/"]],"fun":[["World Bank Group","world-bank-group",22],["African Development Bank Group","african-development-bank-group",6],["European Investment Bank","european-investment-bank",4],["Asian Development Bank","asian-development-bank",2],["Climate Investment Funds","climate-investment-funds",2],["Dashen Bank","",2]],"also":[]},{"s":"namo-drone-didi","n":"Namo Drone Didi, Government of India","org":"Public programme","st":"Deployed","tech":["Robotics"],"w":"India","h":"Women\u2019s self-help groups own subsidised drones and rent spraying services to farmers, cutting input costs and earning a new income.","f":"1,094","l":"drones with women\u2019s self-help groups, 500+ under Namo Drone Didi","src":"Government of India, PIB, February 2026","u":"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf","std":["Food","Livelihood"],"nat":[["India","https://perfectnations.com/blueprints/india/"]],"fun":[["World Bank Group","world-bank-group",4],["Asian Development Bank","asian-development-bank",2],["Asian Infrastructure Investment Bank","asian-infrastructure-investment-bank",1],["NABARD","",1]],"also":[]},{"s":"water-org","n":"Water.org, WaterCredit","org":"Social enterprise","st":"At scale","tech":["No single technology"],"w":"15 nations","h":"Local lenders offer small loans that families repay in instalments to connect their homes to piped water or install a toilet; repaid loans are lent again.","f":"$8.2B","l":"in 20.4 million loans, 98% repaid, for 92 million+ people","src":"Water.org, press kit, June 2026","u":"https://water.org/documents/401/Water.org_press_kit_-_June_2026.pdf","std":["Water","Health"],"nat":[],"fun":[],"also":[]},{"s":"lixil-sato","n":"LIXIL, SATO","org":"Enterprise","st":"At scale","tech":["Product design"],"w":"59 nations and territories in Asia and Africa","h":"Low-cost toilet pans and handwashing stations, designed to seal out odour and insects, sold through local masons and shops.","f":"103M","l":"people reached with improved sanitation and hygiene by December 2025","src":"LIXIL, Sanitation and Hygiene Impact, FYE2026 Annual Report","u":"https://www.lixil.com/en/impact/sanitation/pdf/sanitation_and_hygiene_impact_fye2026_annual_report_en.pdf","std":["Water","Health"],"nat":[],"fun":[],"also":[]},{"s":"lusaka-water-ai","n":"Lusaka Water and UNDP, AI for lost water","org":"Public programme","st":"Pilot","tech":["AI"],"w":"Zambia","h":"AI reads a utility\u2019s production, meter and billing data together to find the leaks, illegal connections and faulty meters that lose water between the plant and the tap.","f":"Pilot","l":"launched with Lusaka Water, on AI computing hosted in Zambia","src":"UNDP Zambia, 14 October 2026","u":"https://www.undp.org/zambia/news/lusakas-water-about-get-smarter","std":["Water"],"nat":[["Zambia","https://perfectnations.com/blueprints/zambia/"]],"fun":[["European Union","european-union",1],["Germany (BMZ)","",1],["World Bank Group","world-bank-group",1]],"also":[]},{"s":"khartoum-pipe-robots","n":"Pipe-inspection robots, Khartoum","org":"Public programme","st":"Pilot","tech":["Robotics"],"w":"Sudan","h":"A camera robot, driven from the surface, travels inside the water main and shows engineers exactly where a pipe is cracked, so it is repaired without digging up the street.","f":"< 1 hour","l":"to find a Khartoum leak residents had searched for over several days","src":"UNICEF Sudan, 11 November 2026","u":"https://www.unicef.org/sudan/stories/finding-invisible-leaks","std":["Water"],"nat":[["Sudan","https://perfectnations.com/blueprints/sudan/"]],"fun":[["African Development Bank Group","african-development-bank-group",1],["UNICEF","unicef",1]],"also":[]},{"s":"14trees","n":"14Trees (Holcim and BII)","org":"Enterprise","st":"Deployed","tech":["3D printing"],"w":"Kenya and Malawi","h":"A concrete printer builds the walls of a home or a classroom in hours, on site, cutting cost, time and waste for affordable homes and schools.","f":"52","l":"homes at Mvule Gardens, Kilifi, the largest 3D-printed affordable housing project; the first 10 printed","src":"Holcim, the largest 3D-printed affordable housing project","u":"https://www.holcim.com/who-we-are/our-stories/largest-3D-printed-affordable-housing","std":["Shelter","Education"],"nat":[["Kenya","https://perfectnations.com/blueprints/kenya/"],["Malawi","https://perfectnations.com/blueprints/malawi/"]],"fun":[["World Bank Group","world-bank-group",5],["African Development Bank Group","african-development-bank-group",2],["Kenya Mortgage Refinance Company","",1]],"also":[["The world\u2019s first 3D-printed school opened in Salima district, Malawi, in June 2021.","British International Investment, 23 June 2021","https://www.bii.co.uk/en/news-insight/news/worlds-first-3d-printed-school-opens-in-malawi/"]]},{"s":"habitat-microbuild","n":"Habitat for Humanity, MicroBuild Fund","org":"Social enterprise","st":"At scale","tech":["No single technology"],"w":"Worldwide","h":"Microfinance lenders offer small housing loans to families who build in stages, room by room, without a mortgage.","f":"236,870","l":"housing loans to low-income families, about 1.18 million people","src":"Habitat for Humanity, MicroBuild Fund annual report","u":"https://www.habitat.org/our-work/terwilliger-center-innovation-in-shelter/microbuild/annual-report","std":["Shelter"],"nat":[],"fun":[],"also":[]},{"s":"sun-king","n":"Sun King","org":"Enterprise","st":"At scale","tech":["Solar","Mobile money"],"w":"11 nations in Africa","h":"Solar home systems sold on pay-as-you-go: families pay in small daily, weekly or monthly instalments by mobile money until the system is theirs.","f":"50M","l":"people with light and power from Sun King; $1.4 billion in solar financing extended to customers across Africa","src":"Sun King, 21 November 2025","u":"https://sunking.com/news-blog/sun-king-targets-clean-energy-for-200-million-people-by-2030/","std":["Energy","Livelihood"],"nat":[["Kenya","https://perfectnations.com/blueprints/kenya/"],["Nigeria","https://perfectnations.com/blueprints/nigeria/"]],"fun":[["World Bank Group","world-bank-group",7],["African Development Bank Group","african-development-bank-group",6],["Afreximbank","afreximbank",1],["Bank of Industry","",1],["British International Investment","british-international-investment",1],["Development Bank of Nigeria","",1]],"also":[["KES 20.1 billion ($156 million) securitisation of customer payments in Kenya, the largest in Sub-Saharan Africa outside South Africa.","Citi, July 2025","https://www.citigroup.com/global/news/press-release/2025/citi-sun-king-securitization-deliver-solar-million-kenyans"],["An $80 million naira-denominated facility in Nigeria, raised from IFC and Stanbic IBTC.","Sun King, 2026","https://sunking.com/?p=1835"]]},{"s":"d-light","n":"d.light","org":"Enterprise","st":"At scale","tech":["Solar"],"w":"Africa and India","h":"Solar lanterns, home systems and appliances, financed on pay-as-you-go for families without a grid connection or a bank account.","f":"200M","l":"lives impacted by d.light\u2019s solar products","src":"d.light, 15 July 2025","u":"https://d2a18w1f2socv6.cloudfront.net/d_light_Reaches_Historic_Milestone_200_Million_Lives_Impacted_20250715_01efa112eb.pdf","std":["Energy"],"nat":[["India","https://perfectnations.com/blueprints/india/"]],"fun":[["Asian Development Bank","asian-development-bank",2],["World Bank Group","world-bank-group",2],["Asian Infrastructure Investment Bank","asian-infrastructure-investment-bank",1]],"also":[]},{"s":"husk-power","n":"Husk Power Systems","org":"Enterprise","st":"At scale","tech":["Solar"],"w":"India and Nigeria","h":"Solar mini-grids power whole villages, homes and small businesses together, where the national grid does not reach.","f":"1.5M+","l":"people and 30,000+ small businesses served in 400+ communities","src":"Husk Power Systems, 7 January 2025","u":"https://www.huskpowersystems.com/news-insights-articles/husk-electrifies-200-new-communities-in-12-months-doubling-its-fleet-of-solar-minigrids-and-cementing-global-leadership-position","std":["Energy","Livelihood"],"nat":[["India","https://perfectnations.com/blueprints/india/"],["Nigeria","https://perfectnations.com/blueprints/nigeria/"]],"fun":[["World Bank Group","world-bank-group",9],["Asian Development Bank","asian-development-bank",4],["African Development Bank Group","african-development-bank-group",3],["Afreximbank","afreximbank",1],["Asian Infrastructure Investment Bank","asian-infrastructure-investment-bank",1],["Bank of Industry","",1]],"also":[]},{"s":"m-kopa","n":"M-KOPA","org":"Enterprise","st":"At scale","tech":["Mobile money","Solar"],"w":"Kenya, Uganda, Nigeria, Ghana and South Africa","h":"Smartphones, solar systems, electric motorbikes and loans on daily repayments, for earners the banks do not serve.","f":"$2B+","l":"in credit to 7 million customers since 2011","src":"M-KOPA, 22 September 2025","u":"https://www.m-kopa.com/newsroom/m-kopa-hits-3-million-active-customers-milestone-as-9-10-report-improved-quality-of-life","std":["Energy","Livelihood"],"nat":[["Kenya","https://perfectnations.com/blueprints/kenya/"],["Uganda","https://perfectnations.com/blueprints/uganda/"],["Nigeria","https://perfectnations.com/blueprints/nigeria/"],["Ghana","https://perfectnations.com/blueprints/ghana/"],["South Africa","https://perfectnations.com/blueprints/south-africa/"]],"fun":[["World Bank Group","world-bank-group",15],["African Development Bank Group","african-development-bank-group",12],["ESMAP","esmap",2],["European Investment Bank","european-investment-bank",2],["Government of the United Kingdom","government-of-the-united-kingdom",2],["Afreximbank","afreximbank",1]],"also":[]},{"s":"rising-academies-rori","n":"Rising Academies, Rori","org":"Social enterprise","st":"Deployed","tech":["AI"],"w":"Ghana","h":"A free AI maths tutor on WhatsApp, used for an hour a week on a basic phone, with hints and worked answers matched to each student.","f":"0.37","l":"effect size on maths growth, about 1,000 students in 11 schools, against students without the tutor","src":"Henkel and others, arXiv 2402.09809, May 2024","u":"https://arxiv.org/abs/2402.09809","std":["Education"],"nat":[["Ghana","https://perfectnations.com/blueprints/ghana/"]],"fun":[["World Bank Group","world-bank-group",1]],"also":[]},{"s":"edo-ai-tutors","n":"AI tutors in Edo State (World Bank)","org":"Public programme","st":"Pilot","tech":["AI"],"w":"Nigeria","h":"Students work with a free AI tutor after school, twice a week, while teachers set the topics and guide each session.","f":"1.5 to 2 years","l":"of learning gained in six weeks, Edo State","src":"World Bank, Policy Research Working Paper 11125, 2025","u":"https://hdl.handle.net/10986/43212","std":["Education"],"nat":[["Nigeria","https://perfectnations.com/blueprints/nigeria/"]],"fun":[["Global Partnership for Education","global-partnership-for-education",1],["World Bank Group","world-bank-group",1]],"also":[]},{"s":"zipline","n":"Zipline","org":"Enterprise","st":"At scale","tech":["Robotics"],"w":"Rwanda and four more African nations, and the United States","h":"Autonomous drones fly blood, vaccines and medicines from a hub to rural clinics in minutes; governments pay per delivery.","f":"2M+","l":"commercial deliveries by January 2026","src":"Zipline, 21 January 2026","u":"https://www.zipline.com/blog/zipline-surpasses-2-million-deliveries-raises-more-than-600m-to-power-next-phase-of-growth-and-expands-operations-to-houston-and-phoenix","std":["Health"],"nat":[["Rwanda","https://perfectnations.com/blueprints/rwanda/"]],"fun":[["World Bank Group","world-bank-group",1]],"also":[["Rwanda signed the first expansion under a $150 million pay-for-performance award for drone delivery in five African nations.","Zipline, 4 February 2026","https://www.zipline.com/newsroom/rwanda-expands-with-zipline-to-become-first-country-in-the-world-with-nationwide-autonomous-delivery-including-africa-s-first-urban-drone-delivery-network"]]},{"s":"qure-ai","n":"Qure.ai","org":"Enterprise","st":"At scale","tech":["AI"],"w":"100+ nations, 4,500+ health facilities","h":"AI reads a chest X-ray in under a minute and flags tuberculosis and other lung disease where there is no radiologist.","f":"7M+","l":"people screened for TB in FY2024\u201325, 650,000+ flagged at risk","src":"Qure.ai, FY 24\u201325 Impact Report, 15 January 2026","u":"https://qure.ai/impact_stories/qure-ai-fy-24-25-impact-report-global-ai-healthcare-innovations","std":["Health"],"nat":[["India","https://perfectnations.com/blueprints/india/"]],"fun":[["Asian Development Bank","asian-development-bank",1],["World Bank Group","world-bank-group",1]],"also":[]},{"s":"jacaranda-health","n":"Jacaranda Health, PROMPTS","org":"Social enterprise","st":"At scale","tech":["AI"],"w":"Kenya","h":"An AI-enabled text service guides mothers through pregnancy and the first year, and alerts nurses to danger signs so they can refer a mother to care within the hour.","f":"2M+","l":"mothers enrolled through 1,200+ public health facilities, as of November 2023","src":"medRxiv, 3 June 2024, evaluation of PROMPTS","u":"https://medrxiv.org/content/10.1101/2024.06.03.24308340v1.full-text","std":["Health"],"nat":[["Kenya","https://perfectnations.com/blueprints/kenya/"]],"fun":[["Global Financing Facility","global-financing-facility",1],["World Bank Group","world-bank-group",1]],"also":[]},{"s":"living-goods","n":"Living Goods","org":"Social enterprise","st":"At scale","tech":["Mobile health"],"w":"Kenya, Uganda and Burkina Faso","h":"Community health workers, equipped with a phone app and paid with governments, bring care, medicines and family planning to the door.","f":"4.24M","l":"people reached by 8,876 community health workers in 2025, at $1.97 a person","src":"Living Goods, 2025 Year End Report, February 2026","u":"https://livinggoods.org/wp-content/uploads/2026/02/Living-Goods_YER_Report_2025_EN_13022026-s.pdf","std":["Health"],"nat":[["Kenya","https://perfectnations.com/blueprints/kenya/"],["Uganda","https://perfectnations.com/blueprints/uganda/"],["Burkina Faso","https://perfectnations.com/blueprints/burkina-faso/"]],"fun":[["Global Financing Facility","global-financing-facility",2],["World Bank Group","world-bank-group",2],["United States Government","",1]],"also":[]},{"s":"m-pesa","n":"Safaricom, M-PESA","org":"Enterprise","st":"At scale","tech":["Mobile money"],"w":"Kenya and Ethiopia","h":"Phone-based money lets people without a bank account save, borrow, get paid and run a business.","f":"40.99M","l":"one-month active M-PESA customers in Kenya in the year to March 2026","src":"Safaricom, FY26 results, 7 May 2026","u":"https://www.safaricom.co.ke/images/Downloads/FY26-Press-Release-7th-May-2026.pdf","std":["Livelihood"],"nat":[["Kenya","https://perfectnations.com/blueprints/kenya/"],["Ethiopia","https://perfectnations.com/blueprints/ethiopia/"]],"fun":[["World Bank Group","world-bank-group",5],["European Investment Bank","european-investment-bank",3],["African Development Bank Group","african-development-bank-group",2],["Dashen Bank","",2],["Development Bank of Ethiopia","",1],["Equity Bank Kenya","",1]],"also":[]},{"s":"novissi-togo","n":"Novissi, Government of Togo","org":"Public programme","st":"Deployed","tech":["AI","Mobile money"],"w":"Togo","h":"Machine learning on satellite images and phone data finds the poorest households when no census exists; cash reaches them by mobile money within days.","f":"138,500","l":"of the poorest people enrolled for cash transfers","src":"J-PAL, with the Government of Togo","u":"https://www.povertyactionlab.org/case-study/using-machine-learning-and-mobile-phone-data-improve-speed-and-cost-effectiveness-social","std":["Livelihood"],"nat":[["Togo","https://perfectnations.com/blueprints/togo/"]],"fun":[["World Bank Group","world-bank-group",2]],"also":[]}]};
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#8217;' }[c]; }); }
+
+  /* the directory */
+  var q = document.getElementById('iv-q'), note = document.getElementById('iv-note');
+  var kinds = root.querySelector('[aria-label="Filter the innovators by kind"]'), stds = root.querySelector('[aria-label="Filter the innovators by standard"]');
+  var ki = 'all', sd = 'all', more = document.getElementById('iv-more'), open = false;
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches, LIM = PHONE ? 8 : 12;
+  function dir() {
+    var s = (q && q.value || '').toLowerCase().trim(), n = 0, shown = 0, any = s || ki !== 'all' || sd !== 'all';
+    all('#iv-grid .iv-card').forEach(function (a) {
+      var ok = (ki === 'all' || (' ' + a.getAttribute('data-k') + ' ').indexOf(' ' + ki + ' ') > -1) &&
+               (sd === 'all' || (' ' + a.getAttribute('data-std') + ' ').indexOf(' ' + sd + ' ') > -1) &&
+               (!s || a.getAttribute('data-s').indexOf(s) > -1);
+      if (ok) { n += 1; }
+      var vis = ok && (open || any || n <= LIM); a.hidden = !vis; if (vis) { shown += 1; }
+    });
+    if (more) { more.hidden = open || !!any || n <= LIM; }
+    if (note) { note.textContent = 'Showing ' + shown + ' of ' + n + ' innovators.'; }
+  }
+  if (more) { more.addEventListener('click', function () { open = true; dir(); }); }
+  if (q) { q.addEventListener('input', dir); }
+  if (kinds) { kinds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(kinds, b); ki = b.getAttribute('data-k'); dir(); }); }
+  if (stds) { stds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(stds, b); sd = b.getAttribute('data-std'); dir(); }); }
+  dir();
+
+  /* one profile at a time */
+  var box = document.getElementById('ivp');
+  function tag(t) { return '<span class="iv-tag' + (t === 'AI' ? ' is-ai' : (t === 'Robotics' ? ' is-rb' : '')) + '">' + esc(t) + '</span>'; }
+  function show(slug, scroll) {
+    if (!DB || !box) { return; }
+    var p = null;
+    for (var i = 0; i < DB.p.length; i++) { if (DB.p[i].s === slug) { p = DB.p[i]; break; } }
+    if (!p) { p = DB.p[0]; }
+    all('#iv-grid .iv-card').forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + p.s); });
+    var nats = p.nat.length ? p.nat.map(function (n) { return '<a class="fp-chip" href="' + esc(n[1]) + '">' + esc(n[0]) + '</a>'; }).join('') : '';
+    var st = p.std.map(function (s) { return '<a class="fp-chip" href="https://perfectnations.com/' + s.toLowerCase() + '/">' + esc(s) + '</a>'; }).join('');
+    var fu = p.fun.map(function (f) { return f[1] ? '<a class="fp-chip" href="https://perfectnations.com/funders/#' + f[1] + '">' + esc(f[0]) + '<em>' + f[2] + '</em></a>' : '<span class="fp-chip">' + esc(f[0]) + '<em>' + f[2] + '</em></span>'; }).join('');
+    var also = p.also.map(function (a) { return '<li>' + esc(a[0]) + '<span>Source: <a href="' + esc(a[2]) + '" target="_blank" rel="noopener">' + esc(a[1]) + '</a></span></li>'; }).join('');
+    box.innerHTML = '<div class="fp-head"><div><span class="st-pill">' + esc(p.org) + '</span><span class="st-pill">' + esc(p.st) + '</span><h3>' + esc(p.n) + '</h3><p>' +
+      esc(p.w) + '</p></div><a class="st-btn is-line" href="#iv-dir">Back to the directory</a></div>' +
+      '<div class="iv-big"><b>' + esc(p.f) + '</b><p>' + esc(p.l) + '</p><p class="iv-src">Source: <a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.src) + '</a></p></div>' +
+      '<div class="fp-body"><div class="fp-col"><h4>How it works</h4><p>' + esc(p.h) + '</p><div class="iv-tags" style="margin-bottom:14px">' + p.tech.map(tag).join('') + '</div>' +
+      (nats ? '<h4>Where it works</h4><div class="fp-chips">' + nats + '</div>' : '') +
+      '<h4>The standards it serves</h4><div class="fp-chips">' + st + '</div></div>' +
+      '<div class="fp-col"><h4>Funders on record for these standards where it works</h4>' +
+      (fu ? '<div class="fp-chips">' + fu + '</div><p class="iv-note">Development deals on record for ' + esc(p.std.join(', ')) + ' in ' + esc(p.nat.map(function (n) { return n[0]; }).join(', ')) +
+        ', by funder. They finance the standard in these nations; they are not named as funders of ' + esc(p.n) + '.</p>' :
+        '<p>No single nation is named in the source, so no funders are matched. The League Tables rank every funder by standard.</p><div class="fp-chips"><a class="fp-chip" href="https://perfectnations.com/league-tables/">See the League Tables</a></div>') +
+      '</div></div>' + (also ? '<div class="iv-also"><h4>Also on record</h4><ul>' + also + '</ul></div>' : '');
+    if (scroll) { var sec = document.getElementById('iv-profile'); if (sec && sec.scrollIntoView) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  }
+  function fromHash(scroll) { var h = (location.hash || '').replace('#', ''); if (h && h.indexOf('iv-') !== 0 && h.indexOf('st-') !== 0) { show(h, scroll); return true; } return false; }
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  if (!fromHash(true)) { show(DB && DB.p[0] ? DB.p[0].s : '', false); }
+  /* the tab bar follows the reader */
+  var tabs = all('.st-tab');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) {
+          var id = en.target.id;
+          tabs.forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('href') === '#' + id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    all('.st-band').forEach(function (s) { io.observe(s); });
+  }
+
+  /* the water line: slow contour waves behind the profile */
+  var cv = root.querySelector('.st-wave');
+  if (cv && cv.getContext) {
+    var cx = cv.getContext('2d'), w = 0, h = 0, t0 = 0, run = true, seen = true, raf = 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function size() {
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d); cx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function draw(t) {
+      cx.clearRect(0, 0, w, h);
+      var lines = 18;
+      for (var i = 0; i < lines; i++) {
+        var y0 = h * (0.12 + 0.82 * i / (lines - 1)), a = 6 + i * 0.9, f = 0.006 + i * 0.0003, ph = t * (0.00035 + i * 0.00002) + i * 0.6;
+        cx.beginPath();
+        for (var x = 0; x <= w; x += 8) {
+          var y = y0 + Math.sin(x * f + ph) * a + Math.sin(x * f * 2.3 - ph * 1.4) * a * 0.35;
+          if (x === 0) { cx.moveTo(x, y); } else { cx.lineTo(x, y); }
+        }
+        cx.strokeStyle = i % 4 === 0 ? 'rgba(227,194,88,' + (0.32 - i * 0.008) + ')' : 'rgba(245,241,232,' + (0.10 - i * 0.003) + ')';
+        cx.lineWidth = i % 4 === 0 ? 1.2 : 1;
+        cx.stroke();
+      }
+      var g = cx.createLinearGradient(0, 0, w * 0.45, 0);
+      g.addColorStop(0, 'rgba(11,61,69,1)'); g.addColorStop(1, 'rgba(11,61,69,0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, w * 0.45, h);
+    }
+    function loop(t) { if (!run || !seen) { raf = 0; return; } draw(t); raf = requestAnimationFrame(loop); }
+    function go() { if (!raf && run && seen && !still) { raf = requestAnimationFrame(loop); } }
+    size(); draw(0);
+    window.addEventListener('resize', function () { size(); draw(performance.now()); });
+    document.addEventListener('visibilitychange', function () { run = !document.hidden; go(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }).observe(cv);
+    }
+    go();
+  }
+})();
+//--></script>
+</div>
