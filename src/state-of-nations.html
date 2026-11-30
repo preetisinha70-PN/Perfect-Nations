@@ -5,6 +5,10 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v10.4 (30 Nov 2026), Preeti Sinha, President and CEO: the wire leads with the deals nations do themselves. Done by
+  nations themselves comes first (the field "sovereign": a government, its treasury, debt office or central bank
+  raised, restructured, swapped or committed the money itself), then With development banks and investors, each
+  newest first; the Deal Notes follow the wire.
 v10.0 (28 Nov 2026), Preeti Sinha, President and CEO: State of Nations becomes the newswire for development finance,
   for banks, funders and governments, and the Solutions move to the Data Room. The hero reads State of Nations, The
   newswire for development finance, with Get it every Monday (/subscribe/) and Read the wire. The wire and the Deal
@@ -303,6 +307,15 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 
 /* the Deal Notes: the landmark deals, read by Perfect Nations, in one line that scrolls */
 #pn-son .sn-dn{ margin:0 0 18px; }
+#pn-son .sn-wire .sn-dn{ margin:22px 0 0; }
+/* v10.4: the two groups of the wire, the deals nations do themselves first */
+#pn-son .sn-wg{ grid-column:1 / -1; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0; padding:16px 0 9px; border-bottom:1px solid var(--hair); font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tm); }
+#pn-son .sn-wg:first-child{ padding-top:12px; }
+#pn-son .sn-wg[hidden]{ display:none; }
+#pn-son .sn-wg b{ font-weight:700; color:var(--iv); }
+#pn-son .sn-wg span{ letter-spacing:.14em; color:var(--td); }
+#pn-son .sn-wg--sov b{ color:var(--gs); }
+#pn-son .sn-wg--sov::before{ content:""; width:22px; height:2px; align-self:center; background:var(--gs); }
 #pn-son .sn-dn__h{ margin:0 0 8px; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tm); }
 #pn-son .sn-dn__h span{ margin-left:6px; color:var(--g); }
 #pn-son .sn-dl{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(240px,calc((100% - 30px) / 4)); gap:10px; margin:0; padding:2px 0 8px; list-style:none; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:rgba(227,194,88,.4) transparent; }
@@ -643,22 +656,16 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
         <div>
           <p class="sn-eb">The wire</p>
           <h2 class="sn-h2" id="sn-wire-h">Every deal, as it is announced</h2>
-          <p class="sn-lead">Every new loan, bond, swap, guarantee and fund for every nation, linked to its source.</p>
+          <p class="sn-lead">The deals nations do themselves come first, then every development loan, bond, grant and guarantee, each linked to its source.</p>
           <details class="sn-rm">
             <summary>Read more<span class="sn-sr"> about the wire</span></summary>
-            <div class="sn-rm__b"><p>The Deal Notes read the landmark deals of the week. Each headline on the wire opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
+            <div class="sn-rm__b"><p>Done by nations themselves: the bonds, sukuk, swaps, buybacks and pledges that a government, its treasury, its debt office or its central bank raised or arranged on its own. The Deal Notes read the landmark deals of the week. Each headline on the wire opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
           </details>
         </div>
         <div class="sn-search">
           <svg aria-hidden="true" focusable="false"><use href="#pnso-q"></use></svg>
           <input id="snWQ" type="search" placeholder="A nation, an instrument, a writer" autocomplete="off" aria-label="Search the wire">
         </div>
-      </div>
-      <div class="sn-dn">
-        <p class="sn-dn__h">Deal Notes <span data-count-d><!--pn:n-deal--></span></p>
-        <ol class="sn-dl" id="snDList">
-<!--pn:deals-->
-        </ol>
       </div>
       <div class="sn-ctrl">
         <div class="sn-chips sn-scroll" id="snReg" role="group" aria-label="Filter the wire by region" hidden></div>
@@ -670,6 +677,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       </ol>
       <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
       <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
+      <div class="sn-dn">
+        <p class="sn-dn__h">Deal Notes <span data-count-d><!--pn:n-deal--></span></p>
+        <ol class="sn-dl" id="snDList">
+<!--pn:deals-->
+        </ol>
+      </div>
       <div class="sn-close">
         <div>
           <svg class="sn-cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
@@ -1036,6 +1049,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   function wireLi(w) {
     var li = el('li', 'sn-w'), d = w.date.split('-');
     li.setAttribute('data-type', w.type || ''); li.setAttribute('data-region', w.region || ''); li.setAttribute('data-nation', (w.nations || []).join(';'));
+    if (w.sovereign === true) { li.setAttribute('data-sov', '1'); }
     var tm = el('time'); tm.setAttribute('datetime', w.date); tm.appendChild(el('b', '', String(+d[2]))); tm.appendChild(document.createTextNode(MONTHS[(+d[1]) - 1].slice(0, 3) + ' ' + d[0])); li.appendChild(tm);
     var b = el('div'), m = el('p', 'sn-w__m');
     m.appendChild(el('span', 'sn-w__src', 'Via ' + (w.source || ''))); if (w.type) { m.appendChild(el('span', '', w.type)); } if (w.where) { m.appendChild(el('span', '', w.where)); }
@@ -1048,25 +1062,45 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return li;
   }
   function wApply() {
-    var n = 0, cut = 0, open = wState.all || wState.q || wState.region !== 'all' || wState.type !== 'all';
+    var n = 0, cut = 0, open = wState.all || wState.q || wState.region !== 'all' || wState.type !== 'all', gm = [0, 0], gs = [0, 0];
     wires.forEach(function (c) {
       var ok = (!wState.q || c._h.indexOf(wState.q) > -1) && (wState.region === 'all' || c.getAttribute('data-region') === wState.region) && (wState.type === 'all' || c.getAttribute('data-type') === wState.type);
-      if (ok) { n++; }
+      var g = c.getAttribute('data-sov') === '1' ? 0 : 1;
+      if (ok) { n++; gm[g]++; }
       var show = ok && (open || n <= WIRE_LIMIT);
       if (ok && !show) { cut++; }
+      if (show) { gs[g]++; }
       c.hidden = !show;
     });
+    /* v10.4: a group heading shows while its group has deals on screen, and only when the wire has deals done by nations */
+    var whole = !WIRE && GS0 && !wState.q && wState.region === 'all' && wState.type === 'all';
+    wGroups.forEach(function (h, g) { h.hidden = !SOV || !gs[g]; h.querySelector('span').textContent = String(whole ? GS0[g] : gm[g]); });
     dnotes.forEach(function (c) { c.hidden = !!wState.q && nrm(c.textContent).indexOf(wState.q) < 0; });
     if (wEmpty) { wEmpty.hidden = n !== 0; }
     if (wMore) { wMore.hidden = cut === 0; wMore.textContent = 'Show all ' + n + ' deals'; }
     if (wCount) { wCount.textContent = (n === WTOTAL ? WTOTAL + ' deals on the wire' : n + ' of ' + WTOTAL + ' deals') + (n === WTOTAL && WNATS ? ' ' + DOT + ' ' + WNATS + ' nations' : ''); }
   }
+  function wHead(sov) {
+    var li = el('li', 'sn-wg' + (sov ? ' sn-wg--sov' : ''));
+    li.appendChild(el('b', '', sov ? 'Done by nations themselves' : 'With development banks and investors')); li.appendChild(el('span', '', ''));
+    return li;
+  }
+  var wGroups = [], SOV = 0, GS0 = null;
   function wSetup() {
     if (!wl) { return; }
+    /* the group counts written into the page (the whole wire), kept until the live file is read */
+    if (!WIRE && !GS0) { var hs = wl.querySelectorAll('.sn-wg span'); if (hs.length === 2) { GS0 = [+hs[0].textContent || 0, +hs[1].textContent || 0]; } }
+    Array.prototype.forEach.call(wl.querySelectorAll('.sn-wg'), function (h) { h.parentNode.removeChild(h); });
     wires = Array.prototype.slice.call(wl.querySelectorAll('.sn-w'));
     var rt = {}, tt = {}, seen = {};
-    wires.sort(function (a, b) { var x = a.querySelector('time').getAttribute('datetime'), y = b.querySelector('time').getAttribute('datetime'); return x < y ? 1 : (x > y ? -1 : 0); });
+    /* v10.4: the deals nations do themselves first, then the rest, each newest first */
+    function sov(c) { return c.getAttribute('data-sov') === '1' ? 0 : 1; }
+    wires.sort(function (a, b) { var x = a.querySelector('time').getAttribute('datetime'), y = b.querySelector('time').getAttribute('datetime'); return sov(a) - sov(b) || (x < y ? 1 : (x > y ? -1 : 0)); });
+    SOV = wires.filter(function (c) { return !sov(c); }).length;
+    wGroups = [wHead(true), wHead(false)];
+    wl.appendChild(wGroups[0]);
     wires.forEach(function (w) {
+      if (sov(w) && wGroups[1].parentNode !== wl) { wl.appendChild(wGroups[1]); }
       wl.appendChild(w);
       var r = w.getAttribute('data-region'), t = w.getAttribute('data-type'), nat = w.getAttribute('data-nation');
       if (r) { rt[r] = (rt[r] || 0) + 1; } if (t) { tt[t] = (tt[t] || 0) + 1; }
@@ -1106,7 +1140,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   wSetup();
 
-  /* THE TICKER: three Solutions and five deals, read from the page */
+  /* THE TICKER: three Solutions and five deals, read from the page (the deals nations do themselves first) */
   function ticker() {
     var track = root.querySelector('.sn-tick__track'); if (!track) { return; }
     var items = [];

@@ -10,6 +10,8 @@ v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: a profile for every develop
 v1.1 (29 Nov 2026): Innovator Profiles (/innovators/) joins the Perfect Nations data menu at the top.
 v1.2 (29 Nov 2026): Energy counts by purpose and labels by fuel (Preeti Sinha, President and CEO): the funder counts for
   Energy follow the rule of the Energy page.
+v1.3 (29 Nov 2026): BASE and Enablers (Preeti Sinha, President and CEO): each profile counts the seven BASE standards
+  it finances, and its deals by standard add the Enablers.
 =========================================================================== -->
 <style>
 /*pn:base*/
@@ -188,8 +190,8 @@ v1.2 (29 Nov 2026): Energy counts by purpose and labels by fuel (Preeti Sinha, P
       ' of ' + DB.p.length + ' by deals on record &#183; latest deal ' + esc(p.l || 'undated') + '</p></div>' +
       '<a class="st-btn is-line" href="#fn-dir">Back to the directory</a></div>' +
       '<div class="fp-kpis"><div class="fp-kpi"><b>' + p.d + '</b><span>deals on record</span></div><div class="fp-kpi"><b>' + p.k +
-      '</b><span>nations reached</span></div><div class="fp-kpi"><b>' + p.std.filter(function (x) { return x > 0; }).length +
-      ' of 7</b><span>standards financed</span></div><div class="fp-kpi"><b>' + p.g + '</b><span>regions</span></div></div>' +
+      '</b><span>nations reached</span></div><div class="fp-kpi"><b>' + p.std.slice(0, 7).filter(function (x) { return x > 0; }).length +
+      ' of 7</b><span>BASE standards financed</span></div><div class="fp-kpi"><b>' + p.g + '</b><span>regions</span></div></div>' +
       '<div class="fp-body"><div class="fp-col"><h4>Deals by standard</h4>' + bars(p) + '</div><div class="fp-col"><h4>Top nations</h4><div class="fp-chips">' + top +
       '</div>' + (co ? '<h4 style="margin-top:16px">Funders alongside</h4><div class="fp-chips">' + co + '</div>' : '') + '</div></div>' +
       '<div class="fp-deals"><h4>Latest deals</h4><div class="fp-wide"><div class="st-tw"><table class="st-t" id="fp-dt"><thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>' +

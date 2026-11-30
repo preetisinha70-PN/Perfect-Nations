@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.2'  # 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.3'  # 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
@@ -92,7 +92,7 @@ def numbers_block(c):
             '<div><dt>%s</dt><dd>deals on record, each with its source</dd></div>'
             '<div><dt>%d</dt><dd>nations, each with a blueprint</dd></div>'
             '<div><dt>%d</dt><dd>funders profiled</dd></div>'
-            '<div><dt>%d</dt><dd>Solutions proven across seven standards</dd></div></dl>'
+            '<div><dt>%d</dt><dd>Solutions proven across the BASE standards</dd></div></dl>'
             % ('{:,}'.format(c['deals']), c['nations'], c['funders'], c['proven']))
 
 
@@ -102,7 +102,7 @@ def platform_block(c):
         ('02', 'League Tables', 'Development finance, ranked by funder, standard, region and nation.', '%d funders ranked' % c['funders'], 'league-tables', ''),
         ('03', 'Funder Profiles', 'Every funder: its deals, the nations it reaches and the standards it finances.', '%d profiles' % c['funders'], 'funders', ''),
         ('04', 'Innovator Profiles', 'AI, robotics and the enterprises already closing the gaps, each with its source.', '%d innovators' % c['innovators'], 'innovators', ''),
-        ('05', 'The seven standards', 'Food to livelihood: the Solutions proven, the deals and the nations furthest from reach.', '%d Solutions proven' % c['proven'], 'food', ''),
+        ('05', 'BASE: the seven standards', 'Basic Standards for Everyone, food to livelihood: the Solutions proven, the deals and the gaps.', '%d Solutions proven' % c['proven'], 'food', ''),
         ('06', 'Blueprints of Nations', 'What each nation owns, who finances it, and the gap still open.', '%d nations' % c['nations'], 'blueprints', ''),
         ('07', 'Capital Architecture', 'The instruments of innovative financing for development, each with a deal that proves it.', '%d instruments' % c['instruments'], 'capital-architecture', ''),
         ('08', 'The Investor Portal', 'The Data Room of every nation: every deal on record and every Solution Perfect Nations designs.', '%d Solutions designed' % c['designed'], 'membership', ' is-portal'),
