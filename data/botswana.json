@@ -1,18 +1,18 @@
 {
   "nation": "Botswana",
   "page_version": "9.0",
-  "updated": "2026-11-13",
+  "updated": "2026-11-30",
   "steward": {
     "name": "Kagiso Molefe",
     "role": "Nation Steward of Botswana"
   },
   "population": 2562122,
   "hero": {
-    "lead": "A nation of 2.56 million whose diamonds earn about four-fifths of its exports, and which has just written itself a larger share of every stone it sells.",
+    "lead": "A nation of 2.56 million whose diamonds earned about two thirds of its exports in 2024, and which has written itself a larger share of every stone it sells.",
     "stats": [
       {
-        "value": "80%",
-        "label": "Of exports from diamonds"
+        "value": "Two thirds",
+        "label": "Of exports from diamonds, 2024"
       },
       {
         "value": "30% to 40%",
@@ -25,7 +25,7 @@
     ]
   },
   "capital": {
-    "heading": "12 instruments. A repriced diamond deal, budget support from the AfDB and the OPEC Fund, a bank loan for water and power, and World Bank programmes for schools, water, power and health.",
+    "heading": "17 instruments. A repriced diamond deal, a larger domestic bond programme, budget support from the AfDB and the OPEC Fund, a bank loan for water and power, World Bank programmes for schools, water, power and health, and an IFAD loan for livestock.",
     "record": [
       {
         "value": "30% to 40%",
@@ -64,6 +64,22 @@
       }
     ],
     "register": [
+      {
+        "cat": "govt",
+        "status": "Authorised",
+        "tone": "active",
+        "name": "Government Bond Issuance Programme, ceiling raised",
+        "detail": "Motion adopted by Parliament, August 2026 · Ceiling raised from P55bn to P85bn · Domestic government bonds",
+        "amount": "P85bn",
+        "money": true,
+        "note": "The ceiling on domestic bond issuance, not the amount issued",
+        "text": "Parliament adopted a motion raising the ceiling of the Government Bond Issuance Programme from P55 billion to P85 billion, after the Government reported that the programme was nearing its limit and that the fall in diamond revenue had widened deficits. The ceiling has risen in steps from P5 billion to P55 billion in 2024. Domestic bonds help fund the public spending on which the seven standards depend.",
+        "by": [
+          "Government of Botswana",
+          "Parliament of Botswana"
+        ],
+        "url": "https://dailynews.gov.bw/news-detail/92907"
+      },
       {
         "cat": "govt",
         "status": "Authorised",
@@ -131,6 +147,57 @@
       },
       {
         "cat": "multi",
+        "status": "Signed",
+        "tone": "granted",
+        "name": "Botswana Debt Management and Fiscal Consolidation Technical Assistance",
+        "detail": "Approved 24 April 2026 · Signed 23 June 2026 · Grant",
+        "amount": "$0.78M",
+        "money": true,
+        "note": "OPEC Fund grant; the Ministry of Finance is the executing agency",
+        "text": "A technical assistance grant from the OPEC Fund to strengthen the Government’s capacity to address debt sustainability challenges, including work towards a better credit rating. It follows the OPEC Fund’s policy-based loans to Botswana of 2025 and 2026. Sound debt management keeps borrowing affordable for the public spending on which the seven standards depend.",
+        "by": [
+          "OPEC Fund for International Development",
+          "Ministry of Finance"
+        ],
+        "url": "https://opecfund.org/where-we-work/list/botswana-debt-management-and-fiscal-consolidation-technical-assistance"
+      },
+      {
+        "cat": "multi",
+        "status": "Approved",
+        "tone": "granted",
+        "name": "Cubango-Okavango River Basin: Financing Innovation in Transboundary Waters Project",
+        "detail": "Approval announced 7 May 2026 · GEF Trust Fund grant · Angola, Botswana and Namibia",
+        "amount": "$10M",
+        "money": true,
+        "note": "Shared by the three basin states; implemented by OKACOM",
+        "text": "A Global Environment Facility grant, approved by the World Bank Group, for the Cubango-Okavango river basin shared by Angola, Botswana and Namibia. It provides $4 million of seed capital towards a dedicated endowment fund with a $20 million capitalisation goal, and finances pre-feasibility and feasibility studies and the CORB Fund Secretariat, through which OKACOM implements the project. It bears on water, one of the seven standards.",
+        "by": [
+          "World Bank",
+          "Global Environment Facility",
+          "OKACOM"
+        ],
+        "url": "https://www.worldbank.org/en/news/press-release/2026/05/07/world-bank-group-approves-new-grant-to-unlock-sustainable-finance-for-the-cubango-okavango-river-basin"
+      },
+      {
+        "cat": "multi",
+        "status": "Pipeline",
+        "tone": "pipeline",
+        "name": "Botswana Livestock Commercialisation Project (BoLCoP)",
+        "detail": "Proposed to IFAD’s Executive Board, December 2025 · Loan Authorisation Bill, March 2026 · 5.4% interest",
+        "amount": "$31.52M",
+        "money": true,
+        "note": "IFAD loan, with US$26.75 million of grants including the Adaptation Fund and the GEF",
+        "text": "A loan from the International Fund for Agricultural Development to give rural households the resources to move into commercially viable, market-oriented livestock farming, augmented by grants from the Adaptation Fund (US$20 million), the Global Environment Facility (US$5 million) and South-South and Triangular Cooperation. The Government brought the Loan Authorisation Bill to Parliament in March 2026. It bears on food and livelihood among the seven standards.",
+        "by": [
+          "International Fund for Agricultural Development",
+          "Adaptation Fund",
+          "Global Environment Facility",
+          "Government of Botswana"
+        ],
+        "url": "https://dailynews.gov.bw/news-detail/90778"
+      },
+      {
+        "cat": "multi",
         "status": "Approved",
         "tone": "active",
         "name": "Health Emergency Preparedness, Response and Resilience Project",
@@ -192,6 +259,23 @@
           "ESMAP"
         ],
         "url": "https://www.worldbank.org/en/news/press-release/2024/07/12/world-bank-supports-botswana-to-enhance-renewable-energy-and-afe-electricity"
+      },
+      {
+        "cat": "multi",
+        "status": "Active",
+        "tone": "active",
+        "name": "MIGA guarantee for the Botswana Development Corporation",
+        "detail": "Board approval 25 June 2022 · Announced 6 December 2023 · Up to 10 years",
+        "amount": "€57M",
+        "money": true,
+        "note": "Guarantee to Commerzbank against non-honoring of BDC’s financial obligations",
+        "text": "A guarantee from the World Bank Group’s Multilateral Investment Guarantee Agency to Commerzbank of Germany for a loan to the Botswana Development Corporation, a state-owned enterprise. It lets BDC raise long-term financing from the private sector for key sectors, including manufacturing, agribusiness, tourism and health care, to support jobs and small and medium enterprises. It bears on livelihood, the weakest of the seven standards in Botswana.",
+        "by": [
+          "Multilateral Investment Guarantee Agency",
+          "Commerzbank",
+          "Botswana Development Corporation"
+        ],
+        "url": "https://miga.org/press-release/miga-supports-boosting-lending-botswana"
       },
       {
         "cat": "multi",
@@ -260,10 +344,10 @@
     "items": [
       {
         "name": "The Diamonds",
-        "figure": "80%",
+        "figure": "Two thirds",
         "money": false,
-        "label": "Of exports, IMF, 2025",
-        "text": "About a quarter of GDP. The 2025 agreement raises the state’s share of Debswana’s sales to 30%, then 40%.",
+        "label": "Of exports in 2024, IMF, 2025",
+        "text": "About 80% of exports from 2012 to 2023, then about two thirds in 2024. The 2025 agreement raises the state’s share of Debswana’s sales to 30%, then 40%.",
         "alt": "A diamond mine in the Kalahari, Botswana",
         "images": [
           "https://perfectnations.com/wp-content/uploads/2026/10/The-Diamonds-Botswana-768x560.png"
@@ -350,11 +434,32 @@
     "heading": "Already working in Botswana.",
     "items": [
       {
+        "standard": "Food",
+        "name": "Brastorne Enterprises",
+        "text": "A Botswana-based company that turns basic feature phones into internet-enabled devices; its mAgri service gives farmers market information, trading opportunities and farming advice, and it reports nearly six million users across Botswana, the Democratic Republic of the Congo, Cameroon, Guinea and Zambia.",
+        "source": "TechCabal, 2026",
+        "url": "https://techcabal.com/2026/02/06/brastorne-expands-to-cote-divoire"
+      },
+      {
         "standard": "Energy",
-        "name": "Mmadinare Solar Complex, Scatec",
-        "text": "Botswana’s first utility-scale renewable independent power producer, near Selebi-Phikwe, selling solar power to Botswana Power Corporation.",
-        "source": "IFC, 2023",
-        "url": "https://www.ifc.org/en/pressroom/2023/ifc-partners-with-scatec-to-finance-botswanas-first-utility-scal"
+        "name": "Scatec",
+        "text": "A Norwegian renewable energy company developing the Mmadinare Solar Complex near Selebi-Phikwe, which sells solar power to Botswana Power Corporation under a power purchase agreement; IFC has proposed a loan of up to $19 million for a second, 50 MWac phase.",
+        "source": "IFC, 2024",
+        "url": "https://disclosures.ifc.org/project-detail/ESRS/49569/botswana-solar-phase-2"
+      },
+      {
+        "standard": "Education",
+        "name": "Youth Impact",
+        "text": "Founded in Botswana in 2014, it teaches numeracy and literacy at each child’s level in primary schools under an agreement with the Ministry of Child Welfare and Basic Education, and runs ConnectEd tutoring on basic mobile phones; it reports 600,000 students reached.",
+        "source": "Youth Impact",
+        "url": "https://www.youth-impact.org/hubs/botswana"
+      },
+      {
+        "standard": "Education",
+        "name": "Maarifa",
+        "text": "An AI-powered edtech social enterprise offering affordable online learning to secondary school students in Botswana; the 2025 national winner of the Orange Social Venture Prize in Botswana, it also won the prize’s International Jury’s Special Award.",
+        "source": "Orange, 2025",
+        "url": "https://engageforchange.orange.com/news/983af24e-bcba-4d9d-a286-f33456460dfb"
       },
       {
         "standard": "Health",
@@ -505,5 +610,5 @@
   ],
   "dispatches": [],
   "checked": "2026-11-26T04:20Z",
-  "reviewed": "2026-11-13T07:35Z"
+  "reviewed": "2026-11-30T07:20Z"
 }
