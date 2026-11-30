@@ -1,0 +1,169 @@
+<!-- ===========================================================================
+PERFECT NATIONS - ENABLERS - v__VERSION__ - __DATE__
+Served live from GitHub (pages/enablers.html) by the Perfect Nations Live Pages plugin on /enablers/, in place of the
+Custom HTML block whose root id is pn-enablers. BUILT by tools/build_enablers.py from src/enablers.html,
+data/enablers.json, the design of src/standard.html and the deal index (tools/deals_index.py); do not edit the built
+file.
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "Ok go for it": the seven standards are BASE, and every development
+  deal that serves no BASE standard directly has a home here: governance and budget support, trade and business
+  finance, resilience and recovery, transport and digital. The deals, filtered by kind and searchable (the newest of each kind come with the page and the
+  full record, data/enablers-deals.json, follows from GitHub; only the rows in view are built), then the most active investors. Fossil-fuel production or export and defence spending are left out. Counts, never sums.
+=========================================================================== -->
+<style>
+/*pn:base*/
+#__ROOTID__ .st-sdg{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; border:1px solid rgba(var(--grgb),.5); color:var(--fg); font-size:.62rem; letter-spacing:.14em; vertical-align:1px; white-space:nowrap; }
+#__ROOTID__ .st-kind{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); color:var(--e); font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; white-space:nowrap; }
+#__ROOTID__ #st-dt td:first-child{ white-space:nowrap; }
+@media (max-width:720px){
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+  #__ROOTID__ #st-dt td:first-child{ white-space:normal; }
+  #__ROOTID__ #st-dt tr.st-d td:nth-child(2) .st-sm{ display:none; }
+}
+</style>
+
+<div id="__ROOTID__"
+  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/enablers-deals.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/enablers-deals.json">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="BASE, the seven standards"><b>BASE</b><!--pn:chips--></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
+        <div>
+          <p class="st-eb">Beyond BASE <span class="st-sdg">__SDG__</span></p>
+          <h1 class="st-h1">Enablers</h1>
+          <p class="st-line">__LINE__</p>
+          <p class="st-lead">__LEAD__</p>
+        </div>
+      </div>
+      <div class="st-kpis"><!--pn:kpis--></div>
+      <p class="st-asof">Record as of __ASOF__. Every line carries its source.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="On this page">
+    <div class="st-in"><!--pn:tabs--></div>
+  </nav>
+
+  <section class="st-band alt" id="st-deals" aria-labelledby="st-deals-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Deals</p>
+          <h2 class="st-h2" id="st-deals-h"><!--pn:n-deals--> enabler deals on record.</h2>
+          <p class="st-sub">Every development financing in the nation blueprints that serves no BASE standard directly, in <!--pn:n-dnat--> nations, with its kind, its status and the investors behind it.</p>
+        </div>
+        <input class="st-q" id="st-dq" type="search" placeholder="Search a nation, deal or investor" aria-label="Search the deals">
+      </div>
+      <div class="st-tools" role="group" aria-label="Filter the deals by kind" style="margin-bottom:12px"><!--pn:kinds--></div>
+      <div class="st-tw">
+        <table class="st-t" id="st-dt">
+          <thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th><th>Status</th><th>Investors</th></tr></thead>
+          <tbody><!--pn:deals--></tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span id="st-dnote"></span><span>Amounts as each source states them, in their own currencies.</span></div>
+    </div>
+    <script type="application/json" id="en-data"><!--pn:data--></script>
+  </section>
+
+  <section class="st-band" id="st-investors" aria-labelledby="st-investors-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Investors</p>
+          <h2 class="st-h2" id="st-investors-h">Most active in the enablers.</h2>
+          <p class="st-sub">Ranked by the number of enabler deals on record, and the nations they reach. Counts, never sums: the amounts are in many currencies.</p>
+        </div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t is-rank" id="st-it">
+          <thead><tr><th>#</th><th>Investor</th><th>Deals</th><th class="n">Nations</th></tr></thead>
+          <tbody><!--pn:investors--></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For investors and nations</p>
+        <h2 id="st-close-h">Build the ground BASE stands on.</h2>
+        <p class="st-cl">The Investor Portal opens every deal on record, with its source and the spreadsheet to download, across the seven BASE standards and the enablers.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/league-tables/">League Tables</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/food/">The BASE standards</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('__ROOTID__');
+  if (!root) { return; }
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
+  var LIMIT = PHONE ? 8 : __LIMIT__;
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+
+  /* the deals: the newest of each kind come with the page; the full record (data/enablers-deals.json) follows */
+  var D = null, full = false;
+  try { var dn = document.getElementById('en-data'); if (dn) { D = JSON.parse(dn.textContent); } } catch (e) { D = null; }
+  var dq = document.getElementById('st-dq'), kinds = root.querySelector('[aria-label="Filter the deals by kind"]');
+  var body = root.querySelector('#st-dt tbody'), lock = root.querySelector('#st-dt tr.st-lock'), empty = root.querySelector('#st-dt tr.st-empty');
+  var dnote = document.getElementById('st-dnote');
+  var kind = 'all';
+  function row(r) {
+    var n = D.n[r[0]];
+    return '<tr class="st-d"><td><a class="st-nat" href="' + n[1] + '">' + n[0] + '</a><span class="st-sm">' + r[2] + '</span></td>' +
+      '<td><span class="st-dn">' + r[3] + ' <span class="st-kind">' + D.k[r[1]] + '</span></span><span class="st-sm">' + r[4] + '</span></td>' +
+      '<td class="n"><span class="st-amt' + (r[6] ? '' : ' is-plain') + '">' + r[5] + '</span></td>' +
+      '<td><span class="st-stat">' + r[7] + '</span></td><td><span class="st-by">' + r[8] + '</span></td></tr>';
+  }
+  function deals() {
+    if (!D || !body) { return; }
+    var q = (dq && dq.value || '').toLowerCase().replace(/['\u2019"]/g, '').trim(), n = 0, out = [];
+    if (q.normalize) { q = q.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    D.r.forEach(function (r) {
+      if ((kind === 'all' || r[1] === kind) && (!q || r[9].indexOf(q) > -1)) {
+        n += 1; if (n <= LIMIT) { out.push(row(r)); }
+      }
+    });
+    if (!full && !q) { n = kind === 'all' ? D.t : (D.c[kind] || n); }
+    all('#st-dt tbody tr.st-d').forEach(function (tr) { tr.parentNode.removeChild(tr); });
+    body.insertAdjacentHTML('afterbegin', out.join(''));
+    if (empty) { empty.hidden = out.length > 0; }
+    if (lock) { lock.hidden = n <= LIMIT; var c = lock.querySelector('[data-n]'); if (c) { c.textContent = String(n); } }
+    if (dnote) { dnote.textContent = 'Showing ' + out.length + ' of ' + n + (n === 1 ? ' deal.' : ' deals.') + (full || !q ? '' : ' Searching the newest of each kind while the full record loads.'); }
+  }
+  if (dq) { dq.addEventListener('input', deals); }
+  if (kinds) {
+    kinds.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { return; }
+      press(kinds, b); kind = b.getAttribute('data-c'); deals();
+    });
+  }
+  function feed(list, i) {
+    if (i >= list.length) { return; }
+    fetch(list[i], { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error('feed ' + r.status); } return r.json(); })
+      .then(function (j) { if (j && j.r && j.r.length) { D = j; full = true; deals(); } })
+      .catch(function () { feed(list, i + 1); });
+  }
+  if (D && window.fetch) {
+    var go = function () { feed((root.getAttribute('data-feed') || '').split(/\s+/).filter(Boolean), 0); };
+    if (window.requestIdleCallback) { window.requestIdleCallback(go, { timeout: 2500 }); } else { setTimeout(go, 600); }
+  }
+  deals();
+/*pn:common*/
+})();
+//--></script>
+</div>

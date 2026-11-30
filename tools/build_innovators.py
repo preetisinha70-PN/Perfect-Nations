@@ -20,7 +20,7 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, nav, fill, MIN_NATIONS  # noqa: E402
 
-VERSION = '1.1'  # 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
+VERSION = '1.2'  # 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
 ASOF = '2026-11-29'
 STD = di.STANDARDS
 KINDS = ['AI', 'Robotics', 'Solar', 'Mobile money', 'Enterprise', 'Social enterprise', 'Public programme']
@@ -123,7 +123,7 @@ def main():
         '<div class="st-kpi"><b>%d</b><span>innovators, each deployed or piloted</span></div>' % len(inv),
         '<div class="st-kpi"><b>%d</b><span>using AI</span></div>' % kc['AI'],
         '<div class="st-kpi"><b>%d</b><span>using robotics</span></div>' % kc['Robotics'],
-        '<div class="st-kpi"><b>%d of 7</b><span>standards of living served</span></div>' % len([s for s in STD if sc[s]]),
+        '<div class="st-kpi"><b>%d of 7</b><span>BASE standards of living served</span></div>' % len([s for s in STD if sc[s]]),
     ])
     db = {'p': profiles}
     data = json.dumps(db, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')

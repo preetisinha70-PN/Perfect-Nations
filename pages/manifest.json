@@ -4,7 +4,7 @@
   "pages": {
     "pn-hd": {
       "file": "pages/header.html",
-      "version": "22.4",
+      "version": "22.5",
       "title": "Header (every page)",
       "url": "https://perfectnations.com/"
     },
@@ -40,7 +40,7 @@
     },
     "pn-about": {
       "file": "pages/about.html",
-      "version": "14.2",
+      "version": "14.3",
       "title": "About (Preeti Sinha, President and CEO, alone: the platform for development finance; the logo, the Vision and the Mission, the numbers, her Founder’s Vision, her band with the record and Education, Governance, the Vision, the platform in seven products, and the close; the homepage parts and the platform are written in by tools/build_about.py)",
       "url": "https://perfectnations.com/about/"
     },
@@ -658,7 +658,7 @@
     },
     "pn-home": {
       "file": "pages/home.html",
-      "version": "15.2",
+      "version": "15.3",
       "title": "Homepage, the whole page in one file (paste once into one Custom HTML widget; built by tools/build_home.py): the hero, the Capital Wire, State of Nations (the newswire for development finance), the Blueprints of Nations, the Data Room and Perfect Nations, the Convenor",
       "url": "https://perfectnations.com/"
     },
@@ -1828,61 +1828,67 @@
     },
     "pn-std-water": {
       "file": "pages/standard-water.html",
-      "version": "1.1",
-      "title": "Water, standard 02 of 7 (page 18722), in the PitchBook look: the Solutions proven (finance, technology, enterprise), the water deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Water, BASE 2 of 7 (page 18722), in the PitchBook look: the Solutions proven (finance, technology, enterprise), the water deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/water/"
     },
     "pn-std-food": {
       "file": "pages/standard-food.html",
-      "version": "1.1",
-      "title": "Food, standard 01 of 7 (page 18723), in the PitchBook look: the Solutions proven, the food deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Food, BASE 1 of 7 (page 18723), in the PitchBook look: the Solutions proven, the food deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/food/"
     },
     "pn-std-shelter": {
       "file": "pages/standard-shelter.html",
-      "version": "1.1",
-      "title": "Shelter, standard 03 of 7 (page 18724), in the PitchBook look: the Solutions proven, the shelter deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Shelter, BASE 3 of 7 (page 18724), in the PitchBook look: the Solutions proven, the shelter deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/shelter/"
     },
     "pn-std-energy": {
       "file": "pages/standard-energy.html",
-      "version": "1.1",
-      "title": "Energy, standard 04 of 7 (page 18725), in the PitchBook look: the Solutions proven, the energy deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Energy, BASE 4 of 7 (page 18725), in the PitchBook look: the Solutions proven, the energy deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/energy/"
     },
     "pn-std-education": {
       "file": "pages/standard-education.html",
-      "version": "1.1",
-      "title": "Education, standard 05 of 7 (page 18726), in the PitchBook look: the Solutions proven, the education deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Education, BASE 5 of 7 (page 18726), in the PitchBook look: the Solutions proven, the education deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/education/"
     },
     "pn-std-health": {
       "file": "pages/standard-health.html",
-      "version": "1.1",
-      "title": "Health, standard 06 of 7 (page 18727), in the PitchBook look: the Solutions proven, the health deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Health, BASE 6 of 7 (page 18727), in the PitchBook look: the Solutions proven, the health deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/health/"
     },
     "pn-std-livelihood": {
       "file": "pages/standard-livelihood.html",
-      "version": "1.1",
-      "title": "Livelihood, standard 07 of 7 (page 18728), in the PitchBook look: the Solutions proven, the livelihood deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
+      "version": "1.2",
+      "title": "Livelihood, BASE 7 of 7 (page 18728), in the PitchBook look: the Solutions proven, the livelihood deals on record, the most active investors and the nations furthest from reach. Built by tools/build_standards.py.",
       "url": "https://perfectnations.com/livelihood/"
+    },
+    "pn-enablers": {
+      "file": "pages/enablers.html",
+      "version": "1.0",
+      "title": "Enablers (page 18741), beyond BASE: every development deal that serves no BASE standard directly (governance and budget support, trade and business finance, resilience and recovery, transport and digital), filtered by kind and searchable, and the most active investors. The full record is data/enablers-deals.json. Built by tools/build_enablers.py from the deal index.",
+      "url": "https://perfectnations.com/enablers/"
     },
     "pn-league": {
       "file": "pages/league-tables.html",
-      "version": "1.2",
-      "title": "League Tables (page 18729): the most active funders, a heat map across the seven standards, the leaders in each region, the most financed nations and the deals by type of funder. Built by tools/build_league.py from the deal index.",
+      "version": "1.3",
+      "title": "League Tables (page 18729): the most active funders, a heat map across the seven BASE standards and the Enablers, the leaders in each region, the most financed nations and the deals by type of funder. Built by tools/build_league.py from the deal index.",
       "url": "https://perfectnations.com/league-tables/"
     },
     "pn-funders": {
       "file": "pages/funders.html",
-      "version": "1.2",
+      "version": "1.3",
       "title": "Funder Profiles (page 18730): a directory and a profile for every funder active in two nations or more (/funders/#<funder>). Built by tools/build_league.py from the deal index.",
       "url": "https://perfectnations.com/funders/"
     },
     "pn-innovators": {
       "file": "pages/innovators.html",
-      "version": "1.1",
+      "version": "1.2",
       "title": "Innovator Profiles (page 18737), presented by Perfect Nations Intelligence: AI, robotics, clean energy, mobile money and the enterprises, social enterprises and public programmes already closing the gaps, each deployed or piloted with a dated primary source (/innovators/#<slug>). Built by tools/build_innovators.py from data/innovators.json and the deal index.",
       "url": "https://perfectnations.com/innovators/"
     }

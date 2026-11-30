@@ -20,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
-VERSION = '1.1'  # 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
+VERSION = '1.2'  # 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -284,11 +284,12 @@ def build(slug):
     for i, n in enumerate(STANDARDS, 1):
         sl = n.lower()
         if sl == slug:
-            chips.append('<span class="st-chip" aria-current="page"><i>%02d</i>%s</span>' % (i, n))
+            chips.append('<span class="st-chip" aria-current="page"><i>%d</i>%s</span>' % (i, n))
         elif sl in built:
-            chips.append('<a class="st-chip" href="https://perfectnations.com/%s/"><i>%02d</i>%s</a>' % (sl, i, n))
+            chips.append('<a class="st-chip" href="https://perfectnations.com/%s/"><i>%d</i>%s</a>' % (sl, i, n))
         else:
-            chips.append('<span class="st-chip" title="Opening soon"><i>%02d</i>%s</span>' % (i, n))
+            chips.append('<span class="st-chip" title="Opening soon"><i>%d</i>%s</span>' % (i, n))
+    chips.append('<a class="st-chip" href="https://perfectnations.com/enablers/"><i>+</i>Enablers</a>')
     gap = std['gap']
     kpis = ''.join([
         '<div class="st-kpi"><b>%s</b><span>%s</span><a href="%s" target="_blank" rel="noopener">%s</a></div>'
@@ -309,7 +310,7 @@ def build(slug):
         page = f.read()
     rep = {
         '__ROOTID__': 'pn-std-%s' % slug, '__SLUG__': slug, '__NAME__': esc(name), '__LOWER__': esc(lower),
-        '__NO__': '%02d' % std['no'], '__LINE__': esc(std['line']), '__LEAD__': esc(std['lead']),
+        '__NO__': '%d' % std['no'], '__SDG__': esc(std.get('sdg', '')), '__LINE__': esc(std['line']), '__LEAD__': esc(std['lead']),
         '__VERSION__': VERSION, '__DATE__': std['updated'], '__ASOF__': asof, '__LIMIT__': str(LIMIT),
     }
     for k, v in rep.items():
