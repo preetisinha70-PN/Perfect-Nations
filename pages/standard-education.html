@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE SEVEN STANDARDS - Education - v1.0 - 2026-11-29
+PERFECT NATIONS - THE SEVEN STANDARDS - Education - v1.1 - 2026-11-29
 Served live from GitHub (pages/standard-education.html) by the Perfect Nations Live Pages plugin on /education/, in
 place of the Custom HTML block whose root id is pn-std-education. BUILT by tools/build_standards.py from
 src/standard.html and data/standards/education.json; do not edit the built file.
@@ -8,6 +8,10 @@ v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: one page for each of the se
   standard (finance, technology and enterprise, deployed or piloted, each with a dated primary source; no
   forecasts); the deals on record in every nation; the most active investors, by count of deals; and the nations
   furthest from reach, from each blueprint. The full deal record opens in the Investor Portal.
+v1.1 (29 Nov 2026), Preeti Sinha, President and CEO: count by purpose, label by fuel. Energy counts every deal for clean
+  power or clean cooking, a deal that adds gas or diesel beside them is labelled Mixed fuels, a deal that brings gas or
+  diesel alone to power stations is shown apart below the deals (labelled, not counted as clean power), and a deal that
+  produces or exports fossil fuels is left out of Energy. The other six standards are unchanged.
 Ground: Earthrise profile, ivory data, Earthrise Depth close. Gold only for actions and sourced money figures.
 =========================================================================== -->
 <style>
@@ -153,7 +157,12 @@ body.admin-bar #pn-std-education .st-tabs{ top:32px; }
 #pn-std-education .st-trk{ position:relative; display:block; width:150px; height:8px; border-radius:6px; background:rgba(138,58,34,.16); overflow:hidden; }
 #pn-std-education .st-trk i{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
 #pn-std-education .st-cov b{ font-family:var(--hd); font-weight:600; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums; min-width:46px; }
-#pn-std-education #st-dt td:first-child{ white-space:nowrap; }
+#pn-std-education #st-dt td:first-child, #pn-std-education #st-at td:first-child{ white-space:nowrap; }
+#pn-std-education .st-fuel{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(138,58,34,.1); border:1px solid rgba(138,58,34,.35); color:#8A3A22; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; white-space:nowrap; }
+#pn-std-education .st-apart{ margin-top:clamp(20px,3vh,30px); padding-top:clamp(16px,2.4vh,22px); border-top:1px solid var(--rule); }
+#pn-std-education .st-h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.1; color:var(--e); margin:4px 0 6px; display:flex; align-items:center; gap:10px; }
+#pn-std-education .st-h3 em{ font-style:normal; font-size:.8rem; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(138,58,34,.1); color:#8A3A22; }
+#pn-std-education .st-apart .st-sub{ margin-bottom:10px; }
 #pn-std-education .st-flag{ display:inline-block; margin-left:8px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--tc); border:1px solid rgba(138,58,34,.35); border-radius:999px; padding:1px 7px; vertical-align:2px; }
 #pn-std-education .st-go{ font-family:var(--hd); font-weight:700; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; color:var(--e); text-decoration:none; white-space:nowrap; }
 #pn-std-education .st-go:hover{ color:var(--gd); }
@@ -215,14 +224,14 @@ body.admin-bar #pn-std-education .st-tabs{ top:32px; }
   #pn-std-education #st-sol td:nth-child(3) .st-sm{ display:inline; margin-left:6px; }
   #pn-std-education #st-sol td:nth-child(4){ white-space:normal; text-align:left; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
   #pn-std-education #st-sol td:nth-child(4) .st-sm{ margin:0; flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
-  #pn-std-education #st-dt td:first-child{ white-space:normal; }
-  #pn-std-education #st-dt tr.st-d td:nth-child(2) .st-sm{ display:none; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(1), #pn-std-education #st-at tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(1) .st-sm, #pn-std-education #st-at tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(3), #pn-std-education #st-at tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(2), #pn-std-education #st-at tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(5), #pn-std-education #st-at tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(4), #pn-std-education #st-at tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+  #pn-std-education #st-dt td:first-child, #pn-std-education #st-at td:first-child{ white-space:normal; }
+  #pn-std-education #st-dt tr.st-d td:nth-child(2) .st-sm, #pn-std-education #st-at tr.st-d td:nth-child(2) .st-sm{ display:none; }
   #pn-std-education .st-t.is-rank tr{ grid-template-columns:30px minmax(0,1fr) auto; }
   #pn-std-education .st-t.is-rank td:nth-child(1){ grid-row:1; grid-column:1; }
   #pn-std-education .st-t.is-rank td:nth-child(2){ grid-row:1; grid-column:2; }
@@ -304,6 +313,7 @@ body.admin-bar #pn-std-education .st-tabs{ top:32px; }
         </table>
       </div>
       <div class="st-foot"><span id="st-dnote"></span><span>Amounts as each source states them, in their own currencies.</span></div>
+      
     </div>
   </section>
 

@@ -176,12 +176,29 @@ def nations():
     return out
 
 
+def fuel_rule(std):
+    """The fuel rule of a standard (Energy): compiled fossil and clean patterns, or None."""
+    f = std.get('fuel')
+    return (re.compile(f['fossil'], re.I), re.compile(f['clean'], re.I)) if f else None
+
+
+def fuel_class(text, rule):
+    """Count by purpose, label by fuel (29 Nov 2026): 'clean', 'mixed' (clean alongside gas or diesel) or
+    'apart' (gas or diesel alone for power: shown apart, not counted as clean power)."""
+    if not rule:
+        return 'clean'
+    fossil, clean = rule
+    if not fossil.search(text):
+        return 'clean'
+    return 'mixed' if clean.search(text) else 'apart'
+
+
 def standard_rules():
     rules = {}
     for p in glob.glob(os.path.join(ROOT, 'data', 'standards', '*.json')):
         std = load_json(os.path.relpath(p, ROOT))
         rules[std['name']] = (re.compile(std['match'], re.I), re.compile(std['not'], re.I) if std.get('not') else None,
-                              set(std.get('exclude', [])), tuple(std.get('exclude_prefix', [])))
+                              set(std.get('exclude', [])), tuple(std.get('exclude_prefix', [])), fuel_rule(std))
     return rules
 
 
@@ -191,8 +208,10 @@ def standards_of(r, rules):
     for name in STANDARDS:
         if name not in rules:
             continue
-        rx, rxn, excl, expre = rules[name]
+        rx, rxn, excl, expre, fuel = rules[name]
         if rx.search(t) and not (rxn and rxn.search(t)) and r['name'] not in excl and not r['name'].startswith(expre):
+            if fuel_class(t, fuel) == 'apart':
+                continue  # gas or diesel alone for power: shown apart on the standard page, not counted
             out.append(name)
     return out
 

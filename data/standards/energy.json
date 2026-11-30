@@ -14,13 +14,13 @@
   "url": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access"
  },
  "match": "\\b(energy|power|electri\\w*|solar|wind|grids?|renewables?|hydropower|hydroelectric|geothermal|clean cooking|cookstoves?|stoves?|mini-?grids?|photovoltaic|batter(y|ies))\\b",
- "not": "\\b(oil|gas|LNG|petrol\\w*|refiner\\w*|coal|diesel|crude|pipelines?)\\b",
+ "not": "\\b(monetis\\w*|monetiz\\w*|upstream|exploration|refiner\\w*|crude|LNG export\\w*|oil ?fields?|oil production|oil blocks?)\\b",
  "indicator": "Energy",
  "set_by": [
   "Energy"
  ],
  "ncol": "Clean cooking",
- "nsub": "Share of people who cook with clean fuels and technology, from each nation’s blueprint (WHO). Oil, gas and coal deals are not counted here.",
+ "nsub": "Share of people who cook with clean fuels and technology, from each nation’s blueprint (WHO).",
  "measures": [
   {
    "key": "cook",
@@ -110,5 +110,13 @@
    "source": "Citi, July 2025",
    "url": "https://www.citigroup.com/global/news/press-release/2025/citi-sun-king-securitization-deliver-solar-million-kenyans"
   }
- ]
+ ],
+ "fuel": {
+  "rule": "Count by purpose, label by fuel (Preeti Sinha, President and CEO, 29 Nov 2026). A deal for power or cooking counts toward Energy when it finances clean power or clean cooking, alone or alongside gas or diesel (labelled Mixed fuels). A deal that brings only gas or diesel to power stations is shown apart, labelled, and not counted as clean power. A deal that produces, refines or exports fossil fuels is left out of Energy (it stays on its nation record).",
+  "fossil": "\\b(oil|gas|LNG|diesel|crude|petrol\\w*)\\b|\\bcoal\\b(?![- ]mines?)",
+  "clean": "\\b(solar|wind|hydro\\w*|geotherm\\w*|mini-?grids?|photovoltaic|PV|renewables?|batter(y|ies)|clean cooking|cookstoves?)\\b",
+  "mixed": "Mixed fuels",
+  "apart": "Gas and diesel for power",
+  "apart_note": "Deals that bring gas or diesel to power stations so that people get electricity. They are shown here, labelled, and not counted as clean power above."
+ }
 }
