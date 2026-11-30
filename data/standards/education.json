@@ -1,0 +1,87 @@
+{
+ "page": "standard-education",
+ "updated": "2026-11-29",
+ "about": "The Education standard page (perfectnations.com/education/). Built by tools/build_standards.py with the deals, investors and nations read from each data/<nation>.json at build time. Solutions must be deployed or piloted, each with a dated primary source; no forecasts.",
+ "no": 5,
+ "name": "Education",
+ "slug": "education",
+ "line": "Every child learning.",
+ "lead": "Every financing, technology and enterprise already proven to keep children in school and learning, with the deals that prove it, the investors behind them and the nations furthest from reach.",
+ "gap": {
+  "figure": "273M",
+  "label": "children and young people out of school, up for the seventh year in a row",
+  "source": "UNESCO, Global Education Monitoring Report, March 2026",
+  "url": "https://news.un.org/en/story/2026/03/1167200"
+ },
+ "match": "\\b(educat\\w*|schools?|schooling|learning|universit(y|ies)|teachers?|students?|skills|TVET|literacy|classrooms?|pupils?|scholarships?)\\b",
+ "not": "",
+ "indicator": "Education",
+ "set_by": [
+  "Education"
+ ],
+ "ncol": "Learning",
+ "nsub": "Share of children who read a simple text by the end of primary school, or of young people who complete lower secondary, from each nation’s blueprint. The two measures are ranked apart.",
+ "measures": [
+  {
+   "key": "read",
+   "label": "Reading",
+   "match": "read a simple text"
+  },
+  {
+   "key": "comp",
+   "label": "School completion",
+   "match": "complet"
+  },
+  {
+   "key": "other",
+   "label": "Other measures",
+   "match": "."
+  }
+ ],
+ "exclude": [
+  "Climate-neutral investment programme of Tauragė",
+  "Development and Access to Finance for Micro, Small and Medium Enterprises Project",
+  "Development projects package, 28 projects",
+  "Energy efficiency in public buildings",
+  "Fiscal Investment and Loan Program, fiscal 2026",
+  "Government borrowing programme, 2026",
+  "Green investment programme of the City of Tartu",
+  "Social and affordable rental housing in Berlin (Gewobag)",
+  "Sri Lanka Digital Transformation Project"
+ ],
+ "exclude_prefix": [],
+ "solutions": [
+  {
+   "kind": "Finance",
+   "lib": "program-for-results",
+   "name": "Program-for-Results"
+  },
+  {
+   "kind": "Finance",
+   "lib": "debt-for-education",
+   "name": "Debt-for-education swap"
+  },
+  {
+   "kind": "Finance",
+   "lib": "debt-for-development",
+   "name": "Debt buy-back for schools"
+  },
+  {
+   "kind": "Finance",
+   "lib": "development-impact-bond",
+   "name": "Development impact bond"
+  },
+  {
+   "kind": "Technology",
+   "name": "AI tutors, guided by teachers",
+   "how": "Students work with a free AI tutor after school, twice a week, while teachers set the topics and guide each session.",
+   "where": "Nigeria",
+   "slug": "nigeria",
+   "year": "2025",
+   "figure": "1.5 to 2 years",
+   "label": "of learning gained in six weeks, Edo State",
+   "source": "World Bank, Policy Research Working Paper 11125, 2025",
+   "url": "https://hdl.handle.net/10986/43212"
+  }
+ ]
+}

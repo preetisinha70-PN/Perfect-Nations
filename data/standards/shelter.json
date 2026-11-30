@@ -1,0 +1,101 @@
+{
+ "page": "standard-shelter",
+ "updated": "2026-11-29",
+ "about": "The Shelter standard page (perfectnations.com/shelter/). Built by tools/build_standards.py with the deals, investors and nations read from each data/<nation>.json at build time. Solutions must be deployed or piloted, each with a dated primary source; no forecasts.",
+ "no": 3,
+ "name": "Shelter",
+ "slug": "shelter",
+ "line": "A safe home, with a toilet.",
+ "lead": "Every financing, technology and enterprise already proven to house families safely, with the deals that prove it, the investors behind them and the nations furthest from reach.",
+ "gap": {
+  "figure": "1.16B",
+  "label": "people in slums or informal settlements, nearly a quarter of city dwellers",
+  "source": "UN-Habitat, housing data, 2024",
+  "url": "https://unhabitat.org/housing-data"
+ },
+ "match": "\\b(housing|homes?|mortgages?|dwellings?|shelters?|slums?|informal settlements?|sanitation|toilets?|latrines?|resettlement|affordable hous\\w*)\\b",
+ "not": "\\bhome-grown\\b|\\bhomeland\\b",
+ "indicator": "Shelter",
+ "set_by": [
+  "Shelter"
+ ],
+ "ncol": "Housed safely",
+ "nsub": "Share of people with safely managed sanitation, or of city dwellers outside slums, from each nation’s blueprint. The two measures are ranked apart.",
+ "measures": [
+  {
+   "key": "san",
+   "label": "Safe sanitation",
+   "match": "^Safely managed sanitation"
+  },
+  {
+   "key": "slum",
+   "label": "Outside slums",
+   "match": "slums"
+  },
+  {
+   "key": "other",
+   "label": "Other measures",
+   "match": "."
+  }
+ ],
+ "exclude": [
+  "Climate-neutral investment programme of Tauragė",
+  "EIB Group package at the Ukraine Recovery Conference 2026",
+  "Economic stimulus financing package",
+  "Fiscal Investment and Loan Program, fiscal 2026",
+  "Government borrowing programme, 2026",
+  "KfW promotional business in Germany, 2025",
+  "Local-currency loan to Bank Arvand",
+  "Malahat Nation water and wastewater",
+  "Municipal infrastructure in Slovenia, SID Bank",
+  "Six concessional development loans",
+  "Sustainability bond, 15 years",
+  "USDA Rural Development loans and grants, fiscal year 2026"
+ ],
+ "exclude_prefix": [],
+ "solutions": [
+  {
+   "kind": "Finance",
+   "lib": "social-bond",
+   "name": "Social bond for affordable homes"
+  },
+  {
+   "kind": "Finance",
+   "lib": "mortgage-refinance-bond",
+   "name": "Mortgage refinance bond"
+  },
+  {
+   "kind": "Finance",
+   "lib": "concessional-loan",
+   "name": "Concessional home-loan finance"
+  },
+  {
+   "kind": "Finance",
+   "lib": "gender-finance",
+   "name": "Housing finance for women"
+  },
+  {
+   "kind": "Technology",
+   "name": "3D-printed affordable homes",
+   "how": "A concrete printer builds the walls of a home in hours, on site, cutting cost, time and waste for affordable housing.",
+   "where": "Kenya",
+   "slug": "kenya",
+   "year": "2023",
+   "figure": "52",
+   "label": "homes at Mvule Gardens, Kilifi, by a Holcim and BII venture; the first 10 printed",
+   "source": "Holcim, the largest 3D-printed affordable housing project",
+   "url": "https://www.holcim.com/who-we-are/our-stories/largest-3D-printed-affordable-housing"
+  },
+  {
+   "kind": "Enterprise",
+   "name": "Small loans to build a home step by step",
+   "how": "Microfinance lenders offer small housing loans to families who build in stages, room by room, without a mortgage.",
+   "where": "Worldwide",
+   "year": "2024",
+   "figure": "236,870",
+   "label": "housing loans to low-income families, about 1.18 million people",
+   "source": "Habitat for Humanity, MicroBuild Fund annual report",
+   "url": "https://www.habitat.org/our-work/terwilliger-center-innovation-in-shelter/microbuild/annual-report"
+  }
+ ]
+}

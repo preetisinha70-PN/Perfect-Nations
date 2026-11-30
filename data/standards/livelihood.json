@@ -1,0 +1,114 @@
+{
+ "page": "standard-livelihood",
+ "updated": "2026-11-29",
+ "about": "The Livelihood standard page (perfectnations.com/livelihood/). Built by tools/build_standards.py with the deals, investors and nations read from each data/<nation>.json at build time. Solutions must be deployed or piloted, each with a dated primary source; no forecasts.",
+ "no": 7,
+ "name": "Livelihood",
+ "slug": "livelihood",
+ "line": "Work that pays a decent living.",
+ "lead": "Every financing, technology and enterprise already proven to lift incomes above the poverty line, with the deals that prove it, the investors behind them and the nations furthest from reach.",
+ "gap": {
+  "figure": "824M",
+  "label": "people in extreme poverty, below $3.00 a day, 1 in 10 people on Earth",
+  "source": "World Bank, Poverty and Inequality Platform, September 2026",
+  "url": "https://blogs.worldbank.org/en/opendata/september-2026-global-poverty-update-from-the-world-bank--one-in"
+ },
+ "match": "\\b(SMEs?|MSMEs?|small business\\w*|small and medium|microfinance|microcredit|micro-?enterprises?|micro-?loans?|entrepreneur\\w*|jobs?|employment|livelihoods?|social protection|safety nets?|cash transfers?|credit lines?|women-owned|women-led|value chains?)\\b",
+ "not": "",
+ "indicator": "Livelihoods",
+ "set_by": [
+  "Livelihood",
+  "Livelihoods"
+ ],
+ "ncol": "Above the poverty line",
+ "nsub": "Share of people above the poverty line, from each nation’s blueprint (World Bank). Each line is ranked apart: the national line, US$3.00, US$4.20 or US$8.30 a day.",
+ "measures": [
+  {
+   "key": "nat",
+   "label": "National line",
+   "match": "national poverty line"
+  },
+  {
+   "key": "l3",
+   "label": "US$3.00 a day",
+   "match": "US\\$3\\.00"
+  },
+  {
+   "key": "l4",
+   "label": "US$4.20 a day",
+   "match": "US\\$4\\.20"
+  },
+  {
+   "key": "l8",
+   "label": "US$8.30 a day",
+   "match": "US\\$8\\.30"
+  }
+ ],
+ "exclude": [
+  "Bio-SWEET: water, energy and telecommunications for Indigenous villages",
+  "CADU, green housing",
+  "Climate-risk insurance for smallholder farmers, EIB Global grant to the World Food Programme",
+  "Commercial Bank Resolution Preparedness Project",
+  "EU funds co-financing loan 2021–2027 (structural programme loan)",
+  "Fiscal Investment and Loan Program, fiscal 2026",
+  "Four financing agreements, Multi-annual Indicative Programme 2021–2024",
+  "IENTC broadband network",
+  "KfW promotional business in Germany, 2025",
+  "Resilient Investments in Electric Power Transmission and Distribution in Ecuador",
+  "Sanitation programme for Panama City, Arraiján and La Chorrera",
+  "Support Program for Efficiency and Equity in Panama’s Health System",
+  "Support the improvement of the electricity service in The Bahamas (BH-L1057)",
+  "Water, sanitation and storm drainage for Juliaca"
+ ],
+ "exclude_prefix": [],
+ "solutions": [
+  {
+   "kind": "Finance",
+   "lib": "sme-credit-guarantee",
+   "name": "Small-business credit guarantee"
+  },
+  {
+   "kind": "Finance",
+   "lib": "local-currency-microfinance",
+   "name": "Local-currency microfinance"
+  },
+  {
+   "kind": "Finance",
+   "lib": "first-loss",
+   "name": "First-loss capital for local lenders"
+  },
+  {
+   "kind": "Finance",
+   "lib": "asset-backed-securities",
+   "name": "Bonds backed by micro-loans"
+  },
+  {
+   "kind": "Finance",
+   "lib": "social-impact-bond",
+   "name": "Paying for jobs found"
+  },
+  {
+   "kind": "Technology",
+   "name": "AI that finds the poorest, paid by phone",
+   "how": "Machine learning on satellite images and phone data finds the poorest households when no census exists; cash reaches them by mobile money within days.",
+   "where": "Togo",
+   "slug": "togo",
+   "year": "2020",
+   "figure": "138,500",
+   "label": "of the poorest people enrolled for cash transfers",
+   "source": "J-PAL, with the Government of Togo",
+   "url": "https://www.povertyactionlab.org/case-study/using-machine-learning-and-mobile-phone-data-improve-speed-and-cost-effectiveness-social"
+  },
+  {
+   "kind": "Enterprise",
+   "name": "Mobile money",
+   "how": "Phone-based wallets let people without a bank account save, borrow, get paid and run a business.",
+   "where": "Worldwide",
+   "year": "2025",
+   "figure": "$2T+",
+   "label": "moved through mobile money in 2025, on 2.3 billion accounts",
+   "source": "GSMA, State of the Industry Report on Mobile Money 2026",
+   "url": "https://www.gsma.com/newsroom/press-release/mobile-money-accounted-for-2-trillion-in-transactions-in-2025-doubling-since-2021-as-active-accounts-continue-to-grow/"
+  }
+ ]
+}

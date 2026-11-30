@@ -45,7 +45,16 @@ GROUPS = {
     'Islamic Development Bank': 'Islamic Development Bank', 'IsDB': 'Islamic Development Bank',
 }
 
+SVG = ('<svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4" stroke-linecap="round" '
+       'stroke-linejoin="round">%s</svg>')
 ICONS = {
+    'food': SVG % ('<path d="M24 42V14"/><path d="M24 20c-5-1-8-5-8-10 5 1 8 5 8 10Z"/><path d="M24 20c5-1 8-5 8-10-5 1-8 5-8 10Z"/>'
+                   '<path d="M24 30c-5-1-8-5-8-10 5 1 8 5 8 10Z"/><path d="M24 30c5-1 8-5 8-10-5 1-8 5-8 10Z"/>'),
+    'shelter': SVG % '<path d="M7 23 24 9l17 14"/><path d="M12 19v20h24V19"/><path d="M20 39V28h8v11"/>',
+    'energy': SVG % '<path d="M27 5 12 27h11l-3 16 16-23H25l2-15Z"/>',
+    'education': SVG % ('<path d="M24 13c-5-4-11-5-17-4v27c6-1 12 0 17 4 5-4 11-5 17-4V9c-6-1-12 0-17 4Z"/><path d="M24 13v27"/>'),
+    'health': SVG % '<path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22Z"/><path d="M24 20v10M19 25h10"/>',
+    'livelihood': SVG % '<path d="M8 40h32"/><path d="M13 40V28M21 40V21M29 40V25M37 40V13"/><path d="M11 22l9-8 8 4 10-9"/>',
     'water': ('<svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4" stroke-linecap="round" '
               'stroke-linejoin="round"><path d="M24 5C24 5 11 19.5 11 29a13 13 0 0 0 26 0C37 19.5 24 5 24 5Z"/>'
               '<path d="M17.5 30.5a7 7 0 0 0 6.5 6"/></svg>'),
@@ -159,7 +168,7 @@ def build(slug):
             t = ' '.join(str(r.get(k, '')) for k in ('name', 'detail'))
             if not rx.search(t) or (rxn and rxn.search(t)):
                 continue
-            if r['name'] in excl or r['name'].startswith(expre):
+            if r['name'] in excl or r['name'].startswith(expre) or r.get('cat') == 'humanitarian':
                 continue
             deals.append((s, j, r, deal_date(str(r.get('detail', '')), upto)))
     deals.sort(key=lambda d: (d[3], nation_name(d[1])), reverse=True)
@@ -222,21 +231,25 @@ def build(slug):
     # ---- the nations, from each blueprint ----
     rows = []
     furthest = 0
+    ind, setby = std.get('indicator', name), set(std.get('set_by', [name]))
+    measures = std['measures']
     for s, j in nations.items():
-        g = next((x for x in j.get('guarantees', []) if x.get('name') == name), None)
-        if j.get('coverage', {}).get('set_by') == name:
+        g = next((x for x in j.get('guarantees', []) if x.get('name') == ind), None)
+        if j.get('coverage', {}).get('set_by') in setby:
             furthest += 1
         if not g or g.get('value') is None:
             continue
         note = str(g.get('note', ''))
-        m = 'basic' if note.lower().startswith('basic') else 'safe'
-        rows.append((m, float(g['value']), s, j, g))
+        m = next((x['key'] for x in measures if re.search(x['match'], note, re.I)), None)
+        if m:
+            rows.append((m, float(g['value']), s, j, g))
+    labels = {x['key']: x['label'] for x in measures}
     nrow_html = []
-    for m in ('safe', 'basic'):
+    for m in [x['key'] for x in measures]:
         sub = sorted([r for r in rows if r[0] == m], key=lambda r: (r[1], nation_name(r[3])))
         for i, (m_, v, s, j, g) in enumerate(sub, 1):
             nd = sum(1 for d in deals if d[0] == s)
-            flag = '<span class="st-flag">Furthest standard</span>' if j.get('coverage', {}).get('set_by') == name else ''
+            flag = '<span class="st-flag">Furthest standard</span>' if j.get('coverage', {}).get('set_by') in setby else ''
             nrow_html.append(
                 '<tr data-m="%s"><td class="st-rk">%02d</td><td><a class="st-nat" href="%s">%s</a>%s</td>'
                 '<td><span class="st-cov"><span class="st-trk"><i style="width:%s%%"></i></span><b>%s</b></span>'
@@ -246,10 +259,9 @@ def build(slug):
                 % (m, i, esc(url_of(s)), esc(nation_name(j)), flag, ('%.1f' % max(1.5, min(100.0, v))).rstrip('0').rstrip('.'),
                    esc(g.get('display', '')), esc(g.get('url', '')), esc(g.get('source', '')), nd,
                    'deal' if nd == 1 else 'deals', esc(url_of(s))))
-    nsafe, nbasic = sum(1 for r in rows if r[0] == 'safe'), sum(1 for r in rows if r[0] == 'basic')
-    meas = ('<button type="button" class="st-f" data-m="safe" aria-pressed="true">Safely managed<em>%d</em></button>'
-            '<button type="button" class="st-f" data-m="basic" aria-pressed="false">Basic<em>%d</em></button>'
-            % (nsafe, nbasic))
+    meas = ''.join('<button type="button" class="st-f" data-m="%s" aria-pressed="%s">%s<em>%d</em></button>'
+                   % (x['key'], 'true' if i == 0 else 'false', esc(x['label']), sum(1 for r in rows if r[0] == x['key']))
+                   for i, x in enumerate(measures) if any(r[0] == x['key'] for r in rows))
 
     # ---- the profile ----
     built = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, 'data', 'standards', '*.json'))}
@@ -287,18 +299,17 @@ def build(slug):
     }
     for k, v in rep.items():
         page = page.replace(k, v)
+    if re.findall(r'__[A-Z]+__', page):
+        sys.exit('unfilled tokens: %s' % re.findall(r'__[A-Z]+__', page))
     slots = {
         'chips': ''.join(chips), 'icon': ICONS.get(slug, DEFAULT_ICON), 'kpis': kpis, 'tabs': tabs,
         'kinds': ''.join(kind_btns), 'solutions': ''.join(sol_rows), 'n-deals': str(len(deals)),
         'n-dnat': str(len(dnat)), 'cats': ''.join(cat_btns), 'deals': ''.join(deal_rows), 'investors': ''.join(inv_rows),
-        'measures': meas, 'nations': ''.join(nrow_html), 'ncol': 'Safe water at home',
-        'nsub': ('Share of people with safe drinking water at home, from each nation&#8217;s blueprint. The two '
-                 'WHO/UNICEF measures are ranked apart: safely managed where it is published, basic where only '
-                 'that is.'),
+        'measures': meas, 'nations': ''.join(nrow_html), 'ncol': esc(std['ncol']), 'nsub': esc(std['nsub']),
     }
     for k, v in slots.items():
         page = page.replace('<!--pn:%s-->' % k, v)
-    left = re.findall(r'<!--pn:[\w-]+-->|__[A-Z]+__', page)
+    left = re.findall(r'<!--pn:[\w-]+-->', page)
     if left:
         sys.exit('unfilled: %s' % left)
     bad = [c for c in page if ord(c) > 127]

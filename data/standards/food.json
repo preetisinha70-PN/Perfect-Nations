@@ -1,0 +1,103 @@
+{
+ "page": "standard-food",
+ "updated": "2026-11-29",
+ "about": "The Food standard page (perfectnations.com/food/). Built by tools/build_standards.py with the deals, investors and nations read from each data/<nation>.json at build time. Solutions must be deployed or piloted, each with a dated primary source; no forecasts.",
+ "no": 1,
+ "name": "Food",
+ "slug": "food",
+ "line": "Enough to eat, every season.",
+ "lead": "Every financing, technology and enterprise already proven to keep food on the table, with the deals that prove it, the investors behind them and the nations furthest from reach.",
+ "gap": {
+  "figure": "2.1B",
+  "label": "people moderately or severely food insecure in 2025, 1 in 4 people on Earth",
+  "source": "FAO, IFAD, UNICEF, WFP and WHO, SOFI 2026, July 2026",
+  "url": "https://data.unicef.org/resources/sofi-2026/"
+ },
+ "match": "\\b(food|agri\\w*|agro\\w*|farm\\w*|crops?|irrigat\\w*|fisher\\w*|fishing|aquaculture|livestock|seeds?|fertili[sz]\\w*|grains?|cocoa|coffee|rice|wheat|maize|harvests?|nutrition|cereals?|smallholders?|dairy)\\b",
+ "not": "\\bwind farm|\\bsolar farm|\\bfarmland\\b",
+ "indicator": "Food",
+ "set_by": [
+  "Food"
+ ],
+ "ncol": "Food secure",
+ "nsub": "Share of people who are not food insecure, from each nation’s blueprint (FAO). Nations measured another way are ranked apart.",
+ "measures": [
+  {
+   "key": "fies",
+   "label": "Food secure (FAO)",
+   "match": "^(Not food insecure|Fewer than)"
+  },
+  {
+   "key": "other",
+   "label": "Other measures",
+   "match": "."
+  }
+ ],
+ "exclude": [
+  "Australian humanitarian assistance after the earthquakes",
+  "CCRIF parametric insurance payouts after Hurricane Beryl",
+  "CMDT cotton campaign 2025–2026",
+  "Canadian humanitarian assistance after the earthquakes",
+  "China, aid for electrical equipment and urgent needs",
+  "Climate Resilience Flood Protection Dams Project",
+  "Economic stimulus financing package",
+  "Fiji Growth and Resilience Second Development Policy Financing",
+  "Fiji Growth and Resilience Second Development Policy Financing, AIIB co-financing",
+  "Four financing agreements, Multi-annual Indicative Programme 2021–2024",
+  "Global Gateway agreements for clean energy, digital inclusion and skills",
+  "Green and Resilient Growth Development Policy Loan",
+  "Loan to NOA",
+  "Paraná Water Security Project",
+  "RISE Program: AIIB cofinancing",
+  "Regional Emergency Solar Power Intervention Project (RESPITE), additional financing",
+  "Sustainable and Inclusive Belize (BL-L1041)",
+  "Three European Union financings for youth employment and eastern Chad",
+  "U.S.-Ukraine Reconstruction Investment Fund"
+ ],
+ "exclude_prefix": [],
+ "solutions": [
+  {
+   "kind": "Finance",
+   "lib": "drought-insurance",
+   "name": "Sovereign drought insurance"
+  },
+  {
+   "kind": "Finance",
+   "lib": "commodity-risk-participation",
+   "name": "Crop finance risk-sharing"
+  },
+  {
+   "kind": "Finance",
+   "lib": "trade-finance-facility",
+   "name": "Food import finance"
+  },
+  {
+   "kind": "Finance",
+   "lib": "import-finance-facility",
+   "name": "Import finance for fertiliser"
+  },
+  {
+   "kind": "Enterprise",
+   "name": "Satellite crop insurance, paid automatically",
+   "how": "Weather and satellite data trigger payouts to insured farmers with no claim to file; the cover is sold with seed, fertiliser or credit, so even the smallest farm is insured.",
+   "where": "Africa",
+   "year": "2026",
+   "figure": "$2.8B",
+   "label": "of farming investment covered, for 24 million farmers; $136.5 million paid out",
+   "source": "Pula, press release, 18 September 2026",
+   "url": "https://www.pula-advisors.com/blog"
+  },
+  {
+   "kind": "Technology",
+   "name": "Farm drones flown by women’s groups",
+   "how": "Women’s self-help groups own subsidised drones and rent spraying services to farmers, cutting input costs and earning a new income.",
+   "where": "India",
+   "slug": "india",
+   "year": "2026",
+   "figure": "1,094",
+   "label": "drones with women’s self-help groups, 500+ under Namo Drone Didi",
+   "source": "Government of India, PIB, February 2026",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf"
+  }
+ ]
+}

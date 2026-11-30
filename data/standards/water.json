@@ -111,5 +111,19 @@
    "source": "Water.org, press kit, June 2026",
    "url": "https://water.org/documents/401/Water.org_press_kit_-_June_2026.pdf"
   }
+ ],
+ "ncol": "Safe water at home",
+ "nsub": "Share of people with safe drinking water at home, from each nation’s blueprint. The two WHO/UNICEF measures are ranked apart: safely managed where it is published, basic where only that is.",
+ "measures": [
+  {
+   "key": "safe",
+   "label": "Safely managed",
+   "match": "^(?!basic)"
+  },
+  {
+   "key": "basic",
+   "label": "Basic",
+   "match": "^basic"
+  }
  ]
 }

@@ -1,0 +1,98 @@
+{
+ "page": "standard-health",
+ "updated": "2026-11-29",
+ "about": "The Health standard page (perfectnations.com/health/). Built by tools/build_standards.py with the deals, investors and nations read from each data/<nation>.json at build time. Solutions must be deployed or piloted, each with a dated primary source; no forecasts.",
+ "no": 6,
+ "name": "Health",
+ "slug": "health",
+ "line": "Essential care for every citizen.",
+ "lead": "Every financing, technology and enterprise already proven to bring essential care within reach, with the deals that prove it, the investors behind them and the nations furthest from reach.",
+ "gap": {
+  "figure": "4.6B",
+  "label": "people without full access to essential health services",
+  "source": "WHO and World Bank, UHC Global Monitoring Report, December 2025",
+  "url": "https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds"
+ },
+ "match": "\\b(health\\w*|hospitals?|clinics?|vaccin\\w*|immuni[sz]\\w*|medic\\w*|diseases?|malaria|HIV|AIDS|tubercul\\w*|maternal|pandemics?|cholera|polio|pharma\\w*|nurs(e|es|ing)|doctors?)\\b",
+ "not": "",
+ "indicator": "Health",
+ "set_by": [
+  "Health"
+ ],
+ "ncol": "Care covered (index)",
+ "nsub": "The WHO service coverage index, 0 to 100, from each nation’s blueprint: how many essential health services reach the people who need them.",
+ "measures": [
+  {
+   "key": "uhc",
+   "label": "Service coverage index",
+   "match": "^(WHO|UHC) service coverage index|medical training"
+  },
+  {
+   "key": "other",
+   "label": "Other measures",
+   "match": "."
+  }
+ ],
+ "exclude": [
+  "CAF approvals for Colombia’s sustainable development",
+  "Canadian humanitarian assistance after the earthquakes",
+  "Development projects package, 28 projects",
+  "Fiscal Investment and Loan Program, fiscal 2026",
+  "Six concessional development loans",
+  "Vanuatu Resilience Development Policy Financing with a Catastrophe Deferred Drawdown Option"
+ ],
+ "exclude_prefix": [],
+ "solutions": [
+  {
+   "kind": "Finance",
+   "name": "Debt-for-health guarantee",
+   "how": "A development bank guarantee lets the nation replace costly debt with cheaper debt; the savings are committed to health care.",
+   "where": "Barbados",
+   "slug": "barbados",
+   "year": "2026",
+   "figure": "$175M",
+   "label": "IDB guarantee, 20 years; about US$160 million of the savings for health care",
+   "source": "Inter-American Development Bank, project BA-U0003",
+   "url": "https://www.iadb.org/en/project/BA-U0003"
+  },
+  {
+   "kind": "Finance",
+   "name": "Vaccine bonds",
+   "how": "Bonds sold on capital markets turn long-term pledges from donor nations into cash today, so children are vaccinated now rather than over decades.",
+   "where": "Worldwide",
+   "year": "2026",
+   "figure": "$11.3B",
+   "label": "raised for immunisation since 2006, backed by pledges from 11 donor nations",
+   "source": "IFFIm, by the numbers, April 2026",
+   "url": "https://iffim.org/sites/default/files/2026-04/IFFIm-by-the-numbers-April-2026.pdf"
+  },
+  {
+   "kind": "Finance",
+   "lib": "import-finance-facility",
+   "name": "Import finance for medicines"
+  },
+  {
+   "kind": "Technology",
+   "name": "Drones that deliver medicine",
+   "how": "Autonomous drones fly blood, vaccines and medicines from a hub to rural clinics in minutes; governments pay per delivery.",
+   "where": "Rwanda",
+   "slug": "rwanda",
+   "year": "2026",
+   "figure": "$150M",
+   "label": "pay-for-performance award for drone delivery in five African nations; Rwanda signed the first expansion",
+   "source": "Zipline, 4 February 2026",
+   "url": "https://www.zipline.com/newsroom/rwanda-expands-with-zipline-to-become-first-country-in-the-world-with-nationwide-autonomous-delivery-including-africa-s-first-urban-drone-delivery-network"
+  },
+  {
+   "kind": "Technology",
+   "name": "AI that reads chest X-rays for TB",
+   "how": "Portable, battery-powered X-ray machines with AI software screen whole communities for tuberculosis where there is no radiologist.",
+   "where": "DR Congo, Kenya, the Philippines, Uganda and more",
+   "year": "2024",
+   "figure": "430,000+",
+   "label": "people screened, almost 14,000 with TB found",
+   "source": "Stop TB Partnership, October 2024",
+   "url": "https://www.stoptb.org/sites/default/files/documents/x-ray_and_cad_results_report.pdf"
+  }
+ ]
+}
