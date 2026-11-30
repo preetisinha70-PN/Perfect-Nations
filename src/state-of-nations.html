@@ -5,6 +5,15 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v11.1 (30 Nov 2026), Preeti Sinha, President and CEO: "solutions are deal ideas proposed by Perfect Nations. For them to
+  have any merit someone will have to implement them." The Solutions leave the Data Room. The ones she approves are
+  published, free, as Perfect Nations Concepts in the Concepts column, the opinion page of the newspaper, after The
+  Wire: A Perfect Nations Concept, where it stands (Concept, Taken up, In place), The challenge, What Perfect Nations
+  proposes, Who could take it forward, The first step and The deal that shows it can work, under the line "Open to
+  any nation or financier to take forward. Not investment advice." A Concept is a designed Solution with a "concept"
+  block (tools/concepts.py); the other Solutions stay drafts and are not shown. #concept-NN opens one, #concepts-water
+  (any standard) filters the column, and an old #solution-NN link opens its Concept or the column. The tape carries
+  the newest Concepts. The page no longer reads data/solutions-by-nation.json.
 v11.0 (30 Nov 2026), Preeti Sinha, President and CEO: State of Nations looks like a newspaper, a broadsheet on ivory:
   ears, the nameplate in serif, the dateline between rules, the ticker as the tape, then the front page: the lead
   story (the latest Nation-led deal) beside the Deal Notes, then The Wire in three newspaper columns, latest first,
@@ -630,15 +639,65 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son .sn-paper .sn-btn:hover{ background:#F0D68F; border-color:#F0D68F; }
 #pn-son .sn-paper .sn-btn--line{ background:transparent; border-color:#14110C; color:#14110C; }
 #pn-son .sn-paper .sn-btn--line:hover{ background:rgba(20,17,12,.06); }
-/* the Data Room keeps its cards and takes the newspaper's type */
-#pn-son .sn-sol h2.sn-h2{ font-family:var(--sf); font-weight:700; letter-spacing:-.015em; }
-#pn-son .sn-c h3{ font-family:var(--sf); font-weight:700; }
+/* v11.1 CONCEPTS: the opinion page. Each Concept is a column of the newspaper: the label, the name in serif, the
+   idea in italic, where it stands, then the five parts, the open line, the actions and the sources. Deep gold only
+   for money; gold only for the action. */
+#pn-son .sn-cc{ scroll-margin-top:84px; }
+#pn-son .sn-bar--cc{ margin-top:26px; }
+#pn-son .sn-cc__n{ margin:0; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--td); white-space:nowrap; }
+#pn-son .sn-cc__n b{ color:#14110C; font-variant-numeric:tabular-nums; }
+#pn-son .sn-cc .sn-chips{ margin:12px 0 0; }
+#pn-son .sn-ccl{ margin:12px 0 0; border-top:1px solid var(--rule); }
+#pn-son .sn-con{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:6px clamp(22px,3vw,42px); padding:16px 0 18px; border-bottom:1px solid var(--rule); scroll-margin-top:84px; }
+#pn-son .sn-con[hidden]{ display:none; }
+#pn-son .sn-con.is-hit{ box-shadow:-10px 0 0 #F6F0E2, -12px 0 0 #8A3A22; }
+#pn-son .sn-con__h{ min-width:0; }
+#pn-son .sn-con__k{ display:flex; flex-wrap:wrap; gap:2px 10px; margin:0 0 8px; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-con__k b{ flex-basis:100%; color:#8A3A22; letter-spacing:.24em; }
+#pn-son .sn-con h3{ margin:0; font-family:var(--sf); font-weight:700; font-size:clamp(1.7rem,2.9vw,2.6rem); line-height:1.04; letter-spacing:-.012em; color:#14110C !important; }
+#pn-son .sn-con__i{ margin:8px 0 0; font-family:var(--sf); font-style:italic; font-size:1.06rem; line-height:1.4; color:var(--tm); }
+#pn-son .sn-con__fig{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:12px 0 0; padding:8px 0 7px; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+#pn-son .sn-con__fig b{ font-family:var(--sf); font-weight:700; font-size:clamp(1.7rem,2.6vw,2.3rem); line-height:1; color:#14110C; }
+#pn-son .sn-con__fig b.is-money{ color:#7E5A0C; }
+#pn-son .sn-con__fig span{ font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-con__path{ display:flex; margin:12px 0 0; padding:0; list-style:none; counter-reset:cp; }
+#pn-son .sn-con__path li{ position:relative; flex:1 1 0; padding:7px 0 0; border-top:3px solid var(--hair); font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-con__path li + li{ padding-left:8px; }
+#pn-son .sn-con__path li.is-done{ border-top-color:#0B3D45; color:#0B3D45; }
+#pn-son .sn-con__path li.is-on{ border-top-color:#8A3A22; color:#14110C; }
+#pn-son .sn-con .sn-std{ display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 0; padding:0; list-style:none; }
+#pn-son .sn-con .sn-std li{ padding:3px 9px 2px; border:1px solid var(--hair); border-radius:0; background:none; color:var(--tm); font-family:var(--hd); font-size:.6rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+#pn-son .sn-con .sn-std li.is-lead{ border-color:#14110C; color:#14110C; }
+#pn-son .sn-con__x{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin:0; min-width:0; }
+#pn-son .sn-con__x div{ padding:8px 0 9px; border-bottom:1px solid var(--hair); }
+#pn-son .sn-con__x div:first-child{ padding-top:2px; }
+#pn-son .sn-con__x div:last-child{ border-bottom:0; }
+#pn-son .sn-con__x dt{ margin:0 0 3px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#8A3A22; }
+#pn-son .sn-con__x dd{ margin:0; font-family:var(--sf); font-size:1.02rem; line-height:1.5; color:#14110C; }
+#pn-son .sn-con__x dd a{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#0B3D45; text-decoration:none; border-bottom:1px solid rgba(11,61,69,.4); overflow-wrap:anywhere; }
+#pn-son .sn-con__x dd a:hover{ color:#8A3A22; border-bottom-color:currentColor; }
+#pn-son .sn-con__x dd b{ font-family:var(--sf); font-weight:700; color:#14110C; }
+#pn-son .sn-con__x dd b.is-money{ color:#7E5A0C; }
+#pn-son .sn-con__x .is-step dt{ color:#0B3D45; }
+#pn-son .sn-con__ft{ grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 24px; margin-top:8px; padding-top:12px; border-top:1px solid var(--hair); }
+#pn-son .sn-con__open{ margin:0; font-family:var(--sf); font-style:italic; font-size:.95rem; line-height:1.4; color:var(--tm); }
+#pn-son .sn-con__acts{ display:flex; flex-wrap:wrap; gap:8px 10px; justify-content:flex-end; }
+#pn-son .sn-con__acts .sn-btn{ min-height:44px; padding:11px 18px 9px; font-size:.72rem; }
+#pn-son .sn-con__src{ grid-column:1 / -1; margin:0; font-size:.78rem; line-height:1.5; color:var(--td); }
+#pn-son .sn-con__src a{ color:var(--tm); }
+#pn-son .sn-cc .sn-empty .sn-link{ margin-left:4px; padding:0; border:0; background:none; cursor:pointer; font:inherit; color:#0B3D45; text-decoration:underline; }
+#pn-son .sn-cc .sn-more{ min-height:40px; margin-top:12px; border-radius:0; border-color:#14110C; color:#14110C; }
 @media (max-width:899px){
   #pn-son .sn-front{ grid-template-columns:minmax(0,1fr); }
   #pn-son .sn-frontl{ padding-right:0; border-right:0; }
   #pn-son .sn-side{ margin-top:16px; padding-left:0; }
   #pn-son .sn-paper .sn-wl{ column-count:2; }
   #pn-son .sn-paper .sn-close{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-con{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-con__x{ margin-top:6px; padding-top:4px; border-top:1px solid var(--hair); }
+  #pn-son .sn-con__x div:first-child{ padding-top:8px; }
+  #pn-son .sn-con__ft{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-con__acts{ justify-content:flex-start; }
 }
 @media (max-width:640px){
   #pn-son .sn-ears{ grid-template-columns:auto minmax(0,1fr); gap:10px; }
@@ -658,6 +717,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-paper .sn-close{ padding:14px 14px; }
   #pn-son .sn-paper .sn-ctrl .sn-chips.sn-scroll{ gap:0 12px; }
   #pn-son .sn-paper .sn-ctrl{ margin:10px calc(-1 * var(--px)) 6px; }
+  #pn-son .sn-bar--cc{ margin-top:20px; }
+  #pn-son .sn-con h3{ font-size:clamp(1.55rem,7vw,2rem); }
+  #pn-son .sn-con__x dd{ font-size:.98rem; }
+  #pn-son .sn-con__acts{ flex-direction:column; align-items:stretch; }
+  #pn-son .sn-con__acts .sn-btn{ justify-content:center; }
+  #pn-son .sn-con.is-hit{ box-shadow:none; }
 }
 </style>
 <!--pn:rule-->
@@ -668,8 +733,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   </defs>
 </svg>
 <div id="pn-son" data-cat="dispatches"
-  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json"
-  data-nations="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/solutions-by-nation.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/solutions-by-nation.json">
+  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json">
 
   <section class="sn-band sn-paper" id="sn-wire" aria-labelledby="sn-h1">
     <div class="sn-in">
@@ -732,6 +796,21 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       </ol>
       <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
       <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
+      <section class="sn-cc" id="concepts" aria-labelledby="sn-cc-h">
+        <div class="sn-bar sn-bar--cc">
+          <div>
+            <h2 class="sn-sect sn-sect--big" id="sn-cc-h">Concepts</h2>
+            <p class="sn-lead">Ideas Perfect Nations proposes for nations, not yet in place. Each is open to any nation or financier to take forward. A new Concept every Monday.</p>
+          </div>
+          <p class="sn-cc__n"><b data-count-c><!--pn:n-con--></b> <span data-count-cw><!--pn:n-con-w--></span> &#183; free to read</p>
+        </div>
+        <div class="sn-chips sn-scroll" id="snCFil" role="group" aria-label="Filter the Concepts by standard" hidden></div>
+        <div class="sn-ccl" id="snCList" aria-live="polite">
+<!--pn:concepts-->
+        </div>
+        <p class="sn-empty" id="snCEmpty" hidden></p>
+        <button type="button" class="sn-more" id="snCMore" hidden>Show every Concept</button>
+      </section>
       <div class="sn-close">
         <div>
           <h2 class="sn-h2">Get it every Monday</h2>
@@ -742,29 +821,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <a class="sn-btn sn-btn--line" href="https://perfectnations.com/membership/">See membership</a>
         </div>
       </div>
-    </div>
-  </section>
-<div class="pn-rule" aria-hidden="true"></div>
-
-  <section class="sn-band sn-sol" id="sn-solutions" aria-labelledby="sn-sol-h">
-    <div class="sn-in">
-      <div class="sn-head">
-        <div>
-          <p class="sn-eb">The Investor Portal &#183; the Data Room</p>
-          <h2 class="sn-h2" id="sn-sol-h">A Solution for every nation</h2>
-          <p class="sn-lead">One for every open blueprint nation. Each card names the challenge; what Perfect Nations advises, the deal that proves it and the first move are in the Data Room. <span class="sn-swipe">Swipe for all <span data-count-s2><!--pn:n-sol--></span> &#8594;</span></p>
-        </div>
-        <div class="sn-search" id="sn-nations">
-          <svg aria-hidden="true" focusable="false"><use href="#pnso-q"></use></svg>
-          <input id="snQ" type="search" placeholder="Find your nation" autocomplete="off" aria-label="Find your nation&#8217;s Solution">
-        </div>
-      </div>
-      <div class="sn-chips sn-scroll" id="snSFil" role="group" aria-label="Filter the Solutions by standard" hidden></div>
-      <ol class="sn-clist" id="snCList" aria-live="polite">
-<!--pn:solutions-->
-      </ol>
-      <p class="sn-empty" id="snSEmpty" hidden>No Solution matches that yet. <a href="https://perfectnations.com/blueprints/">See every nation</a></p>
-      <div class="sn-cfoot"><span id="snSNote">Every challenge is sourced.</span><button type="button" class="sn-more" id="snSMore" hidden>Show all Solutions</button><a class="sn-pro" href="https://perfectnations.com/membership/">Open the Data Room</a></div>
     </div>
   </section>
 </div>
@@ -836,101 +892,139 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function rise(nodes) { if (!io) { return; } Array.prototype.forEach.call(nodes, function (n) { if (!n.classList.contains('sn-rv')) { n.classList.add('sn-rv'); io.observe(n); } }); }
 
-  /* ===== 2 THE SOLUTIONS: one Perfect Nations Solution for every nation ===== */
-  var cl = document.getElementById('snCList'), sFil = document.getElementById('snSFil'), sMore = document.getElementById('snSMore');
-  var sq = document.getElementById('snQ'), sEmpty = document.getElementById('snSEmpty');
-  var cards = [], solState = { std: 'all', q: '', all: false }, NAT = null;
-  function cardStd(c) { return (c.getAttribute('data-std') || '').split(';').filter(Boolean); }
-  /* the standard a Solution is designed for: the first in its list (the one its challenge names) */
-  function cardLead(c) { return cardStd(c)[0] || ''; }
+  /* ===== 2 CONCEPTS: the ideas Perfect Nations proposes, not yet in place (v11.1) =====
+     A Concept is a designed Solution that carries a "concept" block (tools/concepts.py); nothing else is drawn. */
+  var ccl = document.getElementById('snCList'), cFil = document.getElementById('snCFil'), cEmpty = document.getElementById('snCEmpty'),
+      cMore = document.getElementById('snCMore');
+  var concepts = [], cState = { std: 'all', all: false }, C_LIMIT = phone ? 2 : 4;
+  var STATUS = ['Concept', 'Taken up', 'In place'], LABEL = 'A Perfect Nations Concept';
+  var OPEN_LINE = 'Open to any nation or financier to take forward. Not investment advice.';
   function stdList(stds) {
     var ul = el('ul', 'sn-std');
     (stds || []).forEach(function (x, i) { var li = el('li', i ? '' : 'is-lead', x); if (!i) { li.title = 'Designed for ' + x; } ul.appendChild(li); });
     return ul;
   }
-  /* v10.0: What Perfect Nations advises is in the Data Room; the page never draws it */
-  var PRO = SITE + '/membership/';
-  function lockRow() {
-    var d = el('div', 'sn-lock'), dd = el('dd'), bar = el('span', 'sn-lockbar'), a = el('a', '', 'In the Data Room');
-    bar.setAttribute('aria-hidden', 'true'); a.href = PRO;
-    d.appendChild(el('dt', '', 'What Perfect Nations advises')); dd.appendChild(bar); dd.appendChild(a); d.appendChild(dd);
-    return d;
+  /* the same reading as tools/concepts.py: the Concept's own words first, then the Solution's */
+  function conOf(s) {
+    var c = s && s.concept;
+    if (!c || !isDesign(s) || !isDate(c.approved) || !(+c.no > 0)) { return null; }
+    var st = STATUS.indexOf(c.status) > -1 ? c.status : 'Concept';
+    var step = c.step && c.step.text && safe(c.step.url) && isDate(c.step.date) ? c.step : null;
+    if (st !== 'Concept' && !step) { st = 'Concept'; }
+    var x = { no: +c.no, solution: +s.no, approved: c.approved, status: st, step: step, nation: s.nation || '', blueprint: s.blueprint || '',
+      title: c.title || s.title || '', standards: (c.standards || s.standards || []).map(std), standfirst: c.standfirst || s.standfirst || '',
+      challenge: c.challenge || s.challenge || '', proposes: c.proposes || s.advises || '', who: c.who || '', first: c.first || s.first || '',
+      figure: c.figure || s.figure || '', caption: c.caption || s.caption || '', proof: c.proof || s.proof || null,
+      sources: (c.sources || s.sources || []).filter(function (y) { return y && safe(y.url); }) };
+    return x.title && x.challenge && x.proposes ? x : null;
   }
-  function solCard(s) {
-    var li = el('li', 'sn-c'), no = +s.no;
-    li._d = s; li.setAttribute('data-no', String(no)); li.setAttribute('data-std', (s.standards || []).join(';'));
-    if (safe(s.blueprint)) { li.setAttribute('data-bp', s.blueprint); }
-    li.setAttribute('data-q', nrm((s.nation || '') + ' ' + (s.title || '')));
-    var k = el('div', 'sn-c__k'); k.appendChild(el('b', '', s.nation || '')); k.appendChild(el('span', '', 'Solution No. ' + pad(no))); li.appendChild(k);
-    var h = el('h3'), a = el('a', '', s.title); a.href = '#solution-' + pad(no); h.appendChild(a); li.appendChild(h);
-    if (s.standfirst) { li.appendChild(el('p', 'sn-c__i', s.standfirst)); }
-    var dl = el('dl', 'sn-c__x');
-    if (s.challenge) { var cd = el('div'); cd.appendChild(el('dt', '', 'The challenge')); cd.appendChild(el('dd', '', s.challenge)); dl.appendChild(cd); }
-    dl.appendChild(lockRow());
-    li.appendChild(dl);
-    var ft = el('div', 'sn-c__ft');
-    ft.appendChild(stdList(s.standards)); ft.appendChild(el('span', 'sn-c__go', 'Read the Solution')); li.appendChild(ft);
-    return li;
+  function row(dl, title, nodes, cls) {
+    var w = el('div', cls || ''), dd = el('dd');
+    nodes.forEach(function (n) { dd.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); });
+    w.appendChild(el('dt', '', title)); w.appendChild(dd); dl.appendChild(w);
   }
-  function solFilters() {
-    if (!sFil) { return; }
-    var tally = {}; cards.forEach(function (c) { var x = cardLead(c); if (x) { tally[x] = (tally[x] || 0) + 1; } });
+  function conCard(c) {
+    var art = el('article', 'sn-con'); art.id = 'concept-' + pad(c.no);
+    art._d = c; art.setAttribute('data-no', String(c.no)); art.setAttribute('data-sol', String(c.solution)); art.setAttribute('data-std', c.standards.join(';'));
+    var h = el('header', 'sn-con__h'), k = el('p', 'sn-con__k');
+    k.appendChild(el('b', '', LABEL)); k.appendChild(el('span', '', 'No. ' + pad(c.no))); k.appendChild(el('span', '', c.nation));
+    var t = el('time', '', shortDate(c.approved)); t.setAttribute('datetime', c.approved); k.appendChild(t); h.appendChild(k);
+    h.appendChild(el('h3', '', c.title));
+    if (c.standfirst) { h.appendChild(el('p', 'sn-con__i', c.standfirst)); }
+    if (c.figure) { var f = el('p', 'sn-con__fig'); f.appendChild(el('b', money(c.figure) ? 'is-money' : '', c.figure)); if (c.caption) { f.appendChild(el('span', '', c.caption)); } h.appendChild(f); }
+    var path = el('ol', 'sn-con__path'), at = STATUS.indexOf(c.status); path.setAttribute('aria-label', 'Where this Concept stands');
+    STATUS.forEach(function (x, i) { var li = el('li', i === at ? 'is-on' : (i < at ? 'is-done' : ''), x); if (i === at) { li.setAttribute('aria-current', 'step'); } path.appendChild(li); });
+    h.appendChild(path); h.appendChild(stdList(c.standards)); art.appendChild(h);
+    var dl = el('dl', 'sn-con__x'), s0 = c.sources[0];
+    row(dl, 'The challenge', s0 ? [c.challenge + ' ', link(s0.label || 'Source', s0.url)] : [c.challenge]);
+    row(dl, 'What Perfect Nations proposes', [c.proposes]);
+    if (c.who) { row(dl, 'Who could take it forward', [c.who]); }
+    if (c.first) { row(dl, 'The first step', [c.first]); }
+    var pr = c.proof;
+    if (pr && pr.name && safe(pr.url)) {
+      var bits = [];
+      if (pr.figure) { bits.push(el('b', money(pr.figure) ? 'is-money' : '', pr.figure)); bits.push(' '); }
+      bits.push(pr.name + ', ' + (pr.where || '') + ', ' + (pr.year || '') + (pr.label ? ': ' + pr.label + '.' : '') + ' ');
+      bits.push(link(pr.source || 'Source', pr.url));
+      row(dl, 'The deal that shows it can work', bits);
+    }
+    if (c.step && c.status !== 'Concept') { row(dl, c.status, [shortDate(c.step.date) + ': ' + c.step.text + ' ', link(c.step.source || 'Source', c.step.url)], 'is-step'); }
+    art.appendChild(dl);
+    var ft = el('footer', 'sn-con__ft'), acts = el('div', 'sn-con__acts');
+    ft.appendChild(el('p', 'sn-con__open', OPEN_LINE));
+    var go = el('a', 'sn-btn', 'Discuss this Concept'); go.href = SITE + '/contact/?about=solution-' + c.solution + '&country=' + encodeURIComponent(c.nation); acts.appendChild(go);
+    if (safe(c.blueprint)) { var bp = el('a', 'sn-btn sn-btn--line', 'The ' + c.nation + ' blueprint'); bp.href = c.blueprint; acts.appendChild(bp); }
+    ft.appendChild(acts);
+    if (c.sources.length) {
+      var sp = el('p', 'sn-con__src'); sp.appendChild(document.createTextNode('Sources: '));
+      c.sources.forEach(function (y, i) { if (i) { sp.appendChild(document.createTextNode(' ' + DOT + ' ')); } sp.appendChild(link(y.label || y.url, y.url)); });
+      ft.appendChild(sp);
+    }
+    art.appendChild(ft);
+    return art;
+  }
+  function conLead(c) { return (c.getAttribute('data-std') || '').split(';')[0] || ''; }
+  function conFilters() {
+    if (!cFil) { return; }
+    var tally = {}; concepts.forEach(function (c) { var x = conLead(c); if (x) { tally[x] = (tally[x] || 0) + 1; } });
     var keys = ORDER.filter(function (x) { return tally[x]; });
-    sFil.textContent = ''; sFil.hidden = keys.length < 2; if (sFil.hidden) { return; }
-    [['all', 'All', cards.length]].concat(keys.map(function (x) { return [x, x, tally[x]]; })).forEach(function (e) {
-      var b = el('button', 'sn-chip' + (e[0] === solState.std ? ' is-on' : '')); b.type = 'button';
-      b.setAttribute('aria-pressed', e[0] === solState.std ? 'true' : 'false');
+    cFil.textContent = ''; cFil.hidden = keys.length < 2; if (cFil.hidden) { return; }
+    [['all', 'All', concepts.length]].concat(keys.map(function (x) { return [x, x, tally[x]]; })).forEach(function (e) {
+      var b = el('button', 'sn-chip' + (e[0] === cState.std ? ' is-on' : '')); b.type = 'button';
+      b.setAttribute('aria-pressed', e[0] === cState.std ? 'true' : 'false');
       b.appendChild(document.createTextNode(e[1] + ' ')); b.appendChild(el('span', '', e[2]));
-      b.addEventListener('click', function () { setStd(e[0]); });
-      sFil.appendChild(b);
+      b.addEventListener('click', function () { conStd(e[0]); });
+      cFil.appendChild(b);
     });
   }
-  function setStd(s) { solState.std = ORDER.indexOf(s) > -1 ? s : 'all'; solFilters(); solApply(); }
-  function solApply() {
-    var n = 0, cut = 0, first = null, open = phone || solState.all || solState.std !== 'all' || !!solState.q;
-    cards.forEach(function (c) {
-      var ok = (solState.std === 'all' || cardLead(c) === solState.std) && (!solState.q || (c.getAttribute('data-q') || '').indexOf(solState.q) > -1);
+  function conStd(x) { cState.std = ORDER.indexOf(x) > -1 ? x : 'all'; conFilters(); conApply(); }
+  function conApply() {
+    var n = 0, cut = 0;
+    concepts.forEach(function (c) {
+      var ok = cState.std === 'all' || conLead(c) === cState.std;
       if (ok) { n++; }
-      var show = ok && (open || n <= SOL_LIMIT);
+      var show = ok && (cState.all || cState.std !== 'all' || n <= C_LIMIT);
       if (ok && !show) { cut++; }
-      c.hidden = !show; c.classList.toggle('is-hit', !!solState.q && ok);
-      c.classList.remove('sn-c--lead');
-      if (show && !first) { first = c; }
+      c.hidden = !show;
     });
-    if (first && !solState.q && n > 2) { first.classList.add('sn-c--lead'); }
-    if (sMore) { sMore.hidden = cut === 0; sMore.textContent = 'Show all ' + n + ' Solutions'; }
-    if (sEmpty) { sEmpty.hidden = n !== 0; }
-    if (cl && phone) { cl.scrollLeft = 0; }
+    if (cMore) { cMore.hidden = cut === 0; cMore.textContent = 'Show all ' + n + ' Concepts'; }
+    if (cEmpty) {
+      cEmpty.textContent = '';
+      cEmpty.hidden = n !== 0;
+      if (n === 0) {
+        cEmpty.appendChild(document.createTextNode(concepts.length ? 'No Concept for ' + cState.std.toLowerCase() + ' yet. A new Concept every Monday. ' : 'The first Concept is in preparation. A new Concept every Monday.'));
+        if (concepts.length) { var b = el('button', 'sn-link', 'See every Concept'); b.type = 'button'; b.addEventListener('click', function () { conStd('all'); }); cEmpty.appendChild(b); }
+      }
+    }
     return n;
   }
-  function solArrange() {
-    if (!cl) { return; }
-    cards = Array.prototype.slice.call(cl.querySelectorAll('.sn-c'));
-    cards.sort(function (a, b) { return +b.getAttribute('data-no') - +a.getAttribute('data-no'); });
-    cards.forEach(function (c) { cl.appendChild(c); });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-count-s],[data-count-s2]'), function (x) { x.textContent = String(cards.length); });
-    solFilters(); solApply(); rise(cards);
+  function conArrange() {
+    if (!ccl) { return; }
+    concepts = Array.prototype.slice.call(ccl.querySelectorAll('.sn-con'));
+    concepts.sort(function (a, b) { return +b.getAttribute('data-no') - +a.getAttribute('data-no'); });
+    concepts.forEach(function (c) { ccl.appendChild(c); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-count-c]'), function (x) { x.textContent = String(concepts.length); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-count-cw]'), function (x) { x.textContent = concepts.length === 1 ? 'Concept' : 'Concepts'; });
+    conFilters(); conApply(); rise(concepts);
   }
-  if (sMore) { sMore.addEventListener('click', function () { solState.all = true; solApply(); }); }
-  if (sq) {
-    var qt = 0;
-    sq.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { solState.q = nrm(sq.value); solApply(); }, 110); });
-    sq.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { sq.value = ''; solState.q = ''; solApply(); }
-      if (e.key === 'Enter') {
-        e.preventDefault(); solState.q = nrm(sq.value); solApply();
-        var hits = cards.filter(function (c) { return !c.hidden; });
-        if (hits.length === 1) { openFor(hits[0], sq); }
-      }
-    });
+  function conFind(test) { var hit = null; concepts.forEach(function (c) { if (!hit && test(c)) { hit = c; } }); return hit; }
+  /* #concept-NN opens one; #concepts-water (any standard) filters the column; an old #solution-NN link opens its
+     Concept, or the column when that Solution is not a Concept */
+  function goConcept(h, quiet) {
+    var sec = document.getElementById('concepts'); if (!sec) { return false; }
+    var m, card = null, hash = '#concepts';
+    concepts.forEach(function (c) { c.classList.remove('is-hit'); });
+    if ((m = /^#concept-(\d+)$/.exec(h))) { card = conFind(function (c) { return +c.getAttribute('data-no') === +m[1]; }); }
+    else if ((m = /^#solution-(\d+)$/.exec(h))) { card = conFind(function (c) { return +c.getAttribute('data-sol') === +m[1]; }); }
+    else if ((m = /^#concepts-([a-z]+)$/.exec(h))) { var x = m[1].charAt(0).toUpperCase() + m[1].slice(1); if (ORDER.indexOf(x) > -1) { conStd(x); hash = h; } }
+    if (card) { cState.std = 'all'; cState.all = true; conFilters(); conApply(); card.classList.add('is-hit'); hash = '#' + card.id; }
+    try { history.replaceState(null, '', hash); } catch (e) {}
+    var to = card || sec;
+    try { to.scrollIntoView({ behavior: (still || quiet) ? 'auto' : 'smooth', block: 'start' }); } catch (e) { to.scrollIntoView(); }
+    return true;
   }
-  Array.prototype.forEach.call(root.querySelectorAll('[data-go]'), function (a) {
-    a.addEventListener('click', function () { if (sq) { sq.value = ''; solState.q = ''; } setStd(a.getAttribute('data-go')); });
-  });
-  Array.prototype.forEach.call(root.querySelectorAll('[data-find]'), function (a) {
-    a.addEventListener('click', function () { setTimeout(function () { if (sq) { try { sq.focus({ preventScroll: true }); } catch (e) { sq.focus(); } } }, still ? 0 : 450); });
-  });
-  solArrange();
+  if (cMore) { cMore.addEventListener('click', function () { cState.all = true; conApply(); }); }
+  conArrange();
 
   /* ===== THE DEAL NOTES ===== */
   var dlist = document.getElementById('snDList'), dnotes = [];
@@ -970,22 +1064,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return rd;
   }
   function sec(title, body) { var s = el('section', 'rd-sec'); s.appendChild(el('h3', '', title)); if (body) { s.appendChild(body); } return s; }
-  function natOf(name) { var n = null; ((NAT && NAT.nations) || []).forEach(function (x) { if (x && x.name === name) { n = x; } }); return n; }
-  function sevenBox(n) {
-    var box = el('div', 'rd-7');
-    (n.seven || []).forEach(function (s) {
-      var row = el('div', s[0] === n.standard ? 'is-far' : '');
-      row.appendChild(el('span', '', s[0] + (s[0] === n.standard ? ' ' + DOT + ' furthest' : '')));
-      var bar = el('i'); bar.setAttribute('aria-hidden', 'true');
-      if (typeof s[2] === 'number') { bar.style.setProperty('--v', Math.max(2, Math.min(100, s[2])) + '%'); }
-      row.appendChild(bar);
-      var v = s[1] || 'Not measured';
-      if (safe(s[5])) { var a = link(v, s[5]); a.title = (s[3] ? s[3] + '. ' : '') + (s[4] || ''); row.appendChild(a); }
-      else { row.appendChild(el('em', '', v)); }
-      box.appendChild(row);
-    });
-    return box;
-  }
   function show(d, from, hash) {
     var r = reader(), q = function (s) { return r.querySelector(s); };
     rdLast = from || null;
@@ -1002,35 +1080,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       ss.forEach(function (s, i) { if (i) { src.appendChild(document.createTextNode(' ' + DOT + ' ')); } src.appendChild(link(s.label || s.url, s.url)); });
     }
     src.hidden = !ss.length;
-  }
-  function openDesign(d, from) {
-    var r = reader(), q = function (s) { return r.querySelector(s); };
-    var k = q('.rd-k'); k.textContent = '';
-    k.appendChild(el('b', '', 'Perfect Nations Solution No. ' + pad(d.no))); k.appendChild(el('span', '', d.nation || ''));
-    if (isDate(d.date)) { k.appendChild(el('span', '', longDate(d.date))); }
-    q('#snRdH').textContent = d.title; q('.rd-s').textContent = d.standfirst || '';
-    var brief = q('.rd-brief'), dl = q('.rd-brief dl'); dl.textContent = ''; brief.hidden = false;
-    brief.querySelector('p').textContent = 'The Solution';
-    var src0 = (d.sources || [])[0];
-    [['The challenge', d.challenge, src0]].forEach(function (x) {
-      if (!x[1]) { return; } var w = el('div', x[3] || ''), dd = el('dd', '', x[1] + ' ');
-      if (x[2] && safe(x[2].url)) { var sa = link(x[2].label || 'Source', x[2].url); sa.style.color = '#E3C258'; dd.appendChild(sa); }
-      w.appendChild(el('dt', '', x[0])); w.appendChild(dd); dl.appendChild(w);
-    });
-    var more = q('.rd-more'); more.textContent = '';
-    if ((d.standards || []).length) { var su = el('ul', 'rd-std'); d.standards.forEach(function (s) { su.appendChild(el('li', '', s)); }); more.appendChild(su); }
-    var lk = el('div', 'rd-lock'), lp = el('p', '', 'What Perfect Nations advises, how it works, the deal that proves it and the first move are in the Data Room.'), la = el('a', 'rd-lock__go', 'Open the Data Room');
-    la.href = PRO; lk.appendChild(el('span', 'rd-lock__k', 'Investor Portal')); lk.appendChild(lp); lk.appendChild(la); more.appendChild(lk);
-    var n = natOf(d.nation);
-    if (n && (n.seven || []).length) { more.appendChild(sec('Where ' + d.nation + ' stands on the seven standards', sevenBox(n))); }
-    if (n && n.at_work && safe(n.at_work.url)) {
-      var w = el('p'); w.appendChild(document.createTextNode(n.at_work.name + (n.at_work.amount ? ', ' + n.at_work.amount : '') + (n.at_work.status ? ' (' + n.at_work.status.toLowerCase() + ')' : '') + '. '));
-      w.appendChild(link('Source', n.at_work.url)); more.appendChild(sec('Already at work in ' + d.nation, w));
-    }
-    sources(r, d.sources);
-    var bp = q('.rd-bp'); bp.hidden = !safe(d.blueprint); if (safe(d.blueprint)) { bp.href = d.blueprint; bp.textContent = 'Open the ' + d.nation + ' blueprint'; }
-    var cta = q('.rd-cta'); cta.href = SITE + '/contact/?about=solution-' + (+d.no) + (d.nation ? '&country=' + encodeURIComponent(d.nation) : ''); cta.textContent = 'Discuss this Solution';
-    show(d, from, '#solution-' + pad(d.no));
   }
   function openDeal(d, from) {
     var r = reader(), q = function (s) { return r.querySelector(s); };
@@ -1064,13 +1113,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
     if (rdLast && rdLast.focus) { rdLast.focus(); }
   }
-  /* a card written into the page (before the live file is read) opens from its own words */
-  function fromCard(c) {
-    var g = function (s) { var x = c.querySelector(s); return x ? x.textContent : ''; }, dd = c.querySelectorAll('.sn-c__x dd');
-    return { no: +c.getAttribute('data-no'), nation: g('.sn-c__k b'), title: g('h3'), standfirst: g('.sn-c__i'),
-      challenge: dd[0] ? dd[0].textContent : '', standards: cardStd(c), blueprint: c.getAttribute('data-bp') || '' };
-  }
-  function openFor(c, from) { if (c) { openDesign(c._d || fromCard(c), from || c.querySelector('h3 a')); } }
   function findCard(list, no) { var hit = null; list.forEach(function (c) { if (+c.getAttribute('data-no') === +no) { hit = c; } }); return hit; }
   function goDeal(no, from) {
     var c = findCard(dnotes, no); if (!c || !c._d) { return false; }
@@ -1079,14 +1121,15 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return false;
   }
   root.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#solution-"],a[href^="#deal-"],a[href^="#dispatch-"]') : null; if (!a) { return; }
-    var m = /^#(solution|deal|dispatch)-(\d+)$/.exec(a.getAttribute('href')); if (!m) { return; }
-    if (m[1] === 'solution') { var c = findCard(cards, m[2]); if (c) { e.preventDefault(); openFor(c, a); } }
-    else if (goDeal(m[2], a)) { e.preventDefault(); }
+    var a = e.target.closest ? e.target.closest('a[href^="#solution-"],a[href^="#deal-"],a[href^="#dispatch-"],a[href^="#concept"]') : null; if (!a) { return; }
+    var h = a.getAttribute('href');
+    if (/^#(concept|solution-)/.test(h)) { if (goConcept(h)) { e.preventDefault(); } return; }
+    var m = /^#(deal|dispatch)-(\d+)$/.exec(h); if (m && goDeal(m[2], a)) { e.preventDefault(); }
   });
   function deepLink() {
-    var m = /^#(solution|deal|dispatch)-(\d+)$/.exec(window.location.hash || ''); if (!m) { return; }
-    if (m[1] === 'solution') { var c = findCard(cards, m[2]); if (c) { openFor(c); } } else { goDeal(m[2]); }
+    var h = window.location.hash || '';
+    if (/^#(concept|solution-)/.test(h)) { goConcept(h, true); return; }
+    var m = /^#(deal|dispatch)-(\d+)$/.exec(h); if (m) { goDeal(m[2]); }
   }
 
   /* ===== 4 THE WIRE: newspaper briefs, latest first (v11.0) ===== */
@@ -1227,7 +1270,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   wSetup();
 
-  /* THE TICKER: the tape: the five latest deals, then three Solutions, read from the page */
+  /* THE TICKER: the tape: the five latest deals, then the three newest Concepts, read from the page */
   function ticker() {
     var track = root.querySelector('.sn-tick__track'); if (!track) { return; }
     var items = [];
@@ -1235,10 +1278,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       var a = w.querySelector('h3 a'), s = w.querySelector('.sn-w__src'); if (!a) { return; }
       var x = link(a.textContent, a.href); x.appendChild(el('span', '', s ? s.textContent.replace(/^Via\s+/, '') : '')); items.push(x);
     });
-    cards.slice(0, 3).forEach(function (c) {
-      var d = c._d || {}, a = c.querySelector('h3 a'); if (!a) { return; }
-      var x = el('a', '', 'Solution No. ' + pad(c.getAttribute('data-no')) + ': ' + a.textContent); x.href = a.getAttribute('href');
-      x.appendChild(el('span', '', d.nation || ((c.querySelector('.sn-c__k b') || {}).textContent || ''))); items.push(x);
+    concepts.slice(0, 3).forEach(function (c) {
+      var h3 = c.querySelector('h3'), nat = c.querySelectorAll('.sn-con__k span')[1]; if (!h3) { return; }
+      var x = el('a', '', 'Concept No. ' + pad(c.getAttribute('data-no')) + ': ' + h3.textContent); x.href = '#' + c.id;
+      x.appendChild(el('span', '', nat ? nat.textContent : '')); items.push(x);
     });
     if (!items.length) { return; }
     track.textContent = '';
@@ -1249,9 +1292,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
 
   /* ===== THE LIVE RECORD =====
-     On every visit the page reads data/state-of-nations.json (the Solutions, the Deal Notes and the wire)
-     and data/solutions-by-nation.json (the seven standards of each nation) from the Perfect Nations GitHub
-     repository; if a file cannot be read, the copy above stays. */
+     On every visit the page reads data/state-of-nations.json (the Concepts, the Deal Notes and the wire) from the
+     Perfect Nations GitHub repository; if it cannot be read, the copy above stays. */
   function feedsOf(attr) { return (root.getAttribute(attr) || '').split(/\s+/).filter(safe); }
   /* v9.0: every text from the data passes noSI() first; the rule is in tools/no_si.py (16 Nov 2026) */
   var NOSI_T = /super ?intelligence|\(SI\)|\bSI\b(?![.\-\/=])/i;
@@ -1278,10 +1320,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       topStory(ws);
     }
     var all = (d.dispatches || []).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date); });
-    var ds = all.filter(isDesign);
-    if (ds.length >= 3 && cl) {
-      var f2 = document.createDocumentFragment(); ds.forEach(function (x) { f2.appendChild(solCard(x)); });
-      cl.textContent = ''; cl.appendChild(f2); solArrange();
+    if (ccl && (d.dispatches || []).length) {
+      var f2 = document.createDocumentFragment();
+      all.map(conOf).filter(Boolean).forEach(function (c) { f2.appendChild(conCard(c)); });
+      ccl.textContent = ''; ccl.appendChild(f2); conArrange();
     }
     var deals = (d.deals || []).concat(all.filter(function (x) { return !isDesign(x); })).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date); });
     if (deals.length && dlist) {
@@ -1314,7 +1356,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function warn(m, e) { if (window.console) { console.warn('[pn-son] ' + m, e && e.message); } }
   var postsP = getPosts().catch(function (e) { warn('archive posts not read:', e); return null; });
-  getJSON(feedsOf('data-nations'), 0).then(function (d) { if (d && d.page === 'solutions-by-nation') { NAT = d; } }).catch(function (e) { warn('nation record not read; the Solutions show without the seven standards:', e); });
   getJSON(feedsOf('data-feed'), 0)
     .then(function (d) { try { useFeed(d); } catch (e) { warn('live record not used:', e); } })
     .catch(function (e) { warn('live record not read; the page shows its own copy:', e); })

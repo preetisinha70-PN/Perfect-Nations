@@ -47,6 +47,7 @@ runs --data after every watch. Plain ASCII out: every other character becomes an
 """
 import html
 import json
+import urllib.parse
 import re
 import sys
 import unicodedata
@@ -60,8 +61,9 @@ SRC = ROOT / 'src' / 'state-of-nations.html'
 OUT = PAGES / 'state-of-nations.html'
 NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
+import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
 
-VERSION = '11.0'  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '11.1'  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
@@ -380,6 +382,78 @@ def solution_cards(son):
     return '\n'.join(out), len(ds)
 
 
+CON_SHOWN = 4         # Concepts shown on a laptop before Show all (two on phones, set by the script)
+
+
+def concept_card(c):
+    """A Perfect Nations Concept (v11.1): an idea Perfect Nations proposes, not yet in place, in full and free.
+    The label, the number, the nation and the day it was approved; the name, the idea, the figure, where it stands
+    (Concept, Taken up, In place) and the standards; then The challenge, What Perfect Nations proposes, Who could take
+    it forward, The first step and The deal that shows it can work; the open line, the actions and the sources.
+    The page script draws the same card from the live file (conCard)."""
+    no, src0 = c['no'], (c['sources'] or [{}])[0]
+    stds = c['standards']
+    k = ('<p class="sn-con__k"><b>%s</b><span>No. %02d</span><span>%s</span><time datetime="%s">%s</time></p>'
+         % (CONCEPTS.LABEL, no, a(c['nation']), a(c['approved']), a(short_date(c['approved']))))
+    fig = ''
+    if c.get('figure'):
+        fig = '<p class="sn-con__fig"><b%s>%s</b>%s</p>' % (' class="is-money"' if MONEY.match(c['figure']) else '', a(c['figure']),
+                                                          '<span>%s</span>' % a(c['caption']) if c.get('caption') else '')
+    at = CONCEPTS.STATUS.index(c['status'])
+    path = '<ol class="sn-con__path" aria-label="Where this Concept stands">%s</ol>' % ''.join(
+        '<li%s>%s</li>' % (' class="is-on" aria-current="step"' if i == at else (' class="is-done"' if i < at else ''), a(x))
+        for i, x in enumerate(CONCEPTS.STATUS))
+    head = '<header class="sn-con__h">%s<h3>%s</h3>%s%s%s%s</header>' % (
+        k, a(c['title']), '<p class="sn-con__i">%s</p>' % a(c['standfirst']) if c.get('standfirst') else '', fig, path, std_chips(stds))
+    rows = []
+    ch = a(c['challenge'])
+    if CONCEPTS.https(src0.get('url')):
+        ch += ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(src0['url']), a(src0.get('label') or 'Source'))
+    rows.append(('The challenge', ch, ''))
+    rows.append(('What Perfect Nations proposes', a(c['proposes']), ''))
+    rows.append(('Who could take it forward', a(c['who']), ''))
+    rows.append(('The first step', a(c['first']), ''))
+    pr = c.get('proof') or {}
+    if pr.get('name') and CONCEPTS.https(pr.get('url')):
+        line = ''
+        if pr.get('figure'):
+            line += '<b%s>%s</b> ' % (' class="is-money"' if MONEY.match(pr['figure']) else '', a(pr['figure']))
+        line += a('%s, %s, %s' % (pr['name'], pr.get('where', ''), pr.get('year', '')))
+        if pr.get('label'):
+            line += a(': %s.' % pr['label'])
+        line += ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(pr['url']), a(pr.get('source') or 'Source'))
+        rows.append(('The deal that shows it can work', line, ''))
+    st = c.get('step') or {}
+    if c['status'] != 'Concept' and st.get('text'):
+        rows.append((c['status'], a('%s: %s ' % (short_date(st['date']), st['text'])) +
+                     '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(st['url']), a(st.get('source') or 'Source')), ' class="is-step"'))
+    dl = '<dl class="sn-con__x">%s</dl>' % ''.join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (cls, t, d) for t, d, cls in rows)
+    q = urllib.parse.quote(c['nation'])
+    acts = '<a class="sn-btn" href="%s/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a>' % (SITE, c['solution'], q)
+    if CONCEPTS.https(c.get('blueprint')):
+        acts += '<a class="sn-btn sn-btn--line" href="%s">The %s blueprint</a>' % (a(c['blueprint']), a(c['nation']))
+    srcs = [x for x in c['sources'] if CONCEPTS.https(x.get('url'))]
+    src = ''
+    if srcs:
+        src = '<p class="sn-con__src">Sources: %s</p>' % ' &#183; '.join(
+            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(x['url']), a(x.get('label') or x['url'])) for x in srcs)
+    ft = '<footer class="sn-con__ft"><p class="sn-con__open">%s</p><div class="sn-con__acts">%s</div>%s</footer>' % (
+        a(CONCEPTS.OPEN_LINE), acts, src)
+    return ('<article class="sn-con" id="%s" data-no="%d" data-sol="%d" data-std="%s">%s%s%s</article>'
+            % (CONCEPTS.anchor(no), no, c['solution'], a(';'.join(stds)), head, dl, ft))
+
+
+def concept_cards(son):
+    cs = CONCEPTS.approved(son)
+    out = []
+    for i, c in enumerate(cs):
+        card = concept_card(c)
+        if i >= CON_SHOWN:
+            card = card.replace('<article class="sn-con"', '<article class="sn-con" hidden', 1)
+        out.append(card)
+    return '\n'.join(out), len(cs)
+
+
 def deal_card(d):
     """A Deal Note: a landmark deal read by Perfect Nations (a Solution before v8.0)."""
     no = int(d['no'])
@@ -500,12 +574,12 @@ def wire(son, top_url=''):
 
 
 def ticker(son):
-    """The tape: the five latest deals, then the three newest Solutions (v11.0)."""
+    """The tape: the five latest deals, then the three newest Concepts (v11.1)."""
     items = []
     for w in wire_sorted(son)[:TICK_WIRE]:
         items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
-    for s in designs(son)[:3]:
-        items.append('<a href="#solution-%02d">Solution No. %02d: %s<span>%s</span></a>' % (s['no'], s['no'], a(s['title']), a(s.get('nation', ''))))
+    for c in CONCEPTS.approved(son)[:3]:
+        items.append('<a href="#%s">Concept No. %02d: %s<span>%s</span></a>' % (CONCEPTS.anchor(c['no']), c['no'], a(c['title']), a(c['nation'])))
     dup = ''.join(re.sub(r'^<a ', '<a tabindex="-1" ', x) for x in items)
     return ''.join(items) + '<span class="sn-tick__dup" aria-hidden="true">%s</span>' % dup
 
@@ -524,14 +598,17 @@ def put(page, slot, body):
 
 def build_page(nat, son):
     page = SRC.read_text(encoding='utf-8')
-    cards, n_sol = solution_cards(son)
+    cards, n_con = concept_cards(son)
+    n_sol = len(designs(son))
     dl, n_deal = deals(son)
     top, top_url = top_story(son)
     wl, briefs, n_wire, n_wnat = wire(son, top_url)
     today = date.today().isoformat()
     page = page.replace('/*pn:version*/', VERSION).replace('/*pn:built*/', today)
     page = put(page, 'rule', rule_block())
-    page = put(page, 'solutions', cards)
+    page = put(page, 'concepts', cards)
+    page = page.replace('<!--pn:n-con-->', str(n_con))
+    page = page.replace('<!--pn:n-con-w-->', 'Concept' if n_con == 1 else 'Concepts')
     page = put(page, 'deals', dl)
     page = put(page, 'wire', wl)
     page = put(page, 'top', top)
@@ -555,7 +632,7 @@ def build_page(nat, son):
     if left:
         sys.exit('unfilled slots: %s' % ', '.join(left))
     OUT.write_text(page, encoding='utf-8')
-    return {'solutions': n_sol, 'deals': n_deal, 'wire': n_wire, 'bytes': len(page.encode('ascii'))}
+    return {'solutions': n_sol, 'concepts': n_con, 'deals': n_deal, 'wire': n_wire, 'bytes': len(page.encode('ascii'))}
 
 
 def main():
@@ -566,8 +643,8 @@ def main():
     if '--data' in sys.argv:
         return
     info = build_page(nat, son)
-    print('pages/state-of-nations.html v%s: %d Solutions, %d Deal Notes, %d on the wire, %d bytes' % (
-        VERSION, info['solutions'], info['deals'], info['wire'], info['bytes']))
+    print('pages/state-of-nations.html v%s: %d Concepts published (of %d Solutions designed), %d Deal Notes, %d on the wire, %d bytes' % (
+        VERSION, info['concepts'], info['solutions'], info['deals'], info['wire'], info['bytes']))
 
 
 if __name__ == '__main__':

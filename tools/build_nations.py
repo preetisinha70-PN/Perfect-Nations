@@ -1463,7 +1463,7 @@ def open_slugs():
 # assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
 # Only the nations in FORMAL are built this way; every other blueprint keeps v15.
 FORMAL = {'albania'}
-FORMAL_VERSION = '16.2'  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.3'  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1557,8 +1557,8 @@ def dataroom_formal(d, p):
     n_assets = len([a for a in (d.get('assets') or {}).get('items') or [] if a])
     n_lines = len([x for x in (d.get('capital') or {}).get('register') or [] if x.get('name') and x.get('url')])
     lock = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
-    rooms = [('The Solutions', 'Each challenge, and what Perfect Nations advises', '%s first' % lab(bind) if bind else 'Designed'),
-             ('Capital already committed', 'Who already finances %s, line by line, as a spreadsheet' % name, '%d lines' % n_lines),
+    # v16.3: the Solutions leave the Data Room: the approved ones are Concepts, free (concepts_formal)
+    rooms = [('Capital already committed', 'Who already finances %s, line by line, as a spreadsheet' % name, '%d lines' % n_lines),
              ('The Living Line', 'Food, water, shelter, energy, education, health and livelihood', '7 standards'),
              ('The asset ledger', 'What %s owns, with its source' % name, '%d assets' % n_assets)]
     return (
@@ -1572,6 +1572,63 @@ def dataroom_formal(d, p):
         '</div></section>'
         % (gap, ent(name), ent(name),
            ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms)))
+
+
+def concepts_formal(d, son):
+    """v16.3 (Preeti Sinha, President and CEO, 30 Nov 2026): Concepts for <Nation>, the ideas Perfect Nations proposes for
+    the nation, not yet in place, free to read. Only the Concepts she has approved (tools/concepts.py); none, no band."""
+    import concepts as CONCEPTS
+    name = d['nation']
+    cs = CONCEPTS.for_nation(name, son)
+    if not cs:
+        return ''
+    cards = []
+    for c in cs:
+        at = CONCEPTS.STATUS.index(c['status'])
+        path = ''.join('<li%s>%s</li>' % (' class="is-on" aria-current="step"' if i == at else (' class="is-done"' if i < at else ''), ent(x))
+                       for i, x in enumerate(CONCEPTS.STATUS))
+        s0 = (c['sources'] or [{}])[0]
+        rows = []
+        ch = ent(c['challenge'])
+        if ok_https(s0.get('url')):
+            ch += ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(s0['url'])), ent(s0.get('label') or 'Source'))
+        rows.append(('The challenge', ch))
+        rows.append(('What Perfect Nations proposes', ent(c['proposes'])))
+        rows.append(('Who could take it forward', ent(c['who'])))
+        rows.append(('The first step', ent(c['first'])))
+        pr = c.get('proof') or {}
+        if pr.get('name') and ok_https(pr.get('url')):
+            fig = ''
+            if pr.get('figure'):
+                fig = '<span class="bpx-money">%s</span> ' % ent(pr['figure']) if re.match(r'^(?:~|Up to |About )?(?:[A-Z]{1,3}\s?)?[$]', pr['figure']) else '<b>%s</b> ' % ent(pr['figure'])
+            rows.append(('The deal that shows it can work', fig + ent('%s, %s, %s%s' % (pr['name'], pr.get('where', ''), pr.get('year', ''), (': %s.' % pr['label']) if pr.get('label') else ''))
+                         + ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(pr['url'])), ent(pr.get('source') or 'Source'))))
+        st = c.get('step') or {}
+        if c['status'] != 'Concept' and st.get('text'):
+            rows.append((c['status'], ent('%s: %s' % (short_date(st['date']), st['text']))
+                         + ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(st['url'])), ent(st.get('source') or 'Source'))))
+        q = urllib.parse.quote(name)
+        cards.append(
+            '<article class="bpf-con" id="concept-%02d"><div class="bpf-con__h">'
+            '<p class="bpf-con__k"><b>%s</b><span>No. %02d &#183; %s</span></p>'
+            '<h3>%s</h3>%s'
+            '<ol class="bpf-con__path" aria-label="Where this Concept stands">%s</ol></div>'
+            '<dl class="bpf-con__x">%s</dl>'
+            '<div class="bpf-con__ft"><p>%s</p><div class="bpx-btns">'
+            '<a class="bpx-btn" href="https://perfectnations.com/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a>'
+            '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/state-of-nations/#concept-%02d">All Concepts</a></div></div>'
+            '</article>'
+            % (c['no'], ent(CONCEPTS.LABEL), c['no'], ent(short_date(c['approved'])), ent(c['title']),
+               '<p class="bpf-con__i">%s</p>' % ent(c['standfirst']) if c.get('standfirst') else '', path,
+               ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (ent(t), v) for t, v in rows),
+               ent(CONCEPTS.OPEN_LINE), c['solution'], q, c['no']))
+    return (
+        '<section class="bpx-band bpx-iv bpf-cons" id="bp-concepts" aria-labelledby="bp-con-h"><div class="bpx-in">'
+        '<p class="bpx-eb">Concepts for %s</p>'
+        '<h2 class="bpx-h2" id="bp-con-h">An idea for %s, not yet in place.</h2>'
+        '<p class="bpx-lead">Proposed by Perfect Nations, free to read, and open to any nation or financier to take forward.</p>'
+        '%s</div></section>'
+        % (ent(name), ent(the_name(name)), ''.join(cards)))
 
 
 def accord_formal(d, p):
@@ -1609,12 +1666,12 @@ FORMAL_JS = r'''(function(){
 })();'''
 
 
-def build_formal(slug, d, p, rid, css, globe, script, today):
+def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
     extra = (HERE / 'formal.css').read_text(encoding='utf-8').replace('#R', '#' + rid)
     head = ('<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s FORMAL . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
             '<!-- v16.0 (29 November 2026), Preeti Sinha, President and CEO: the formal blueprint. The globe and the head of\n'
-            '     government; the Newswire first; the assets; the national symbols; the gap and the Data Room (the Solutions,\n'
-            '     the capital already committed, the Living Line and the asset ledger); the %s Accord, convened by Perfect\n'
+            '     government; the Newswire first; the assets; the national symbols; Concepts for the nation (v16.3, free); the gap\n'
+            '     and the Data Room (the capital already committed, the Living Line and the asset ledger); the %s Accord, convened by Perfect\n'
             '     Nations; the Letter; the previous and next blueprints. Built only for the nations in FORMAL. -->\n'
             '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>\n'
             '<link rel="preload" as="image" href="%s" media="(min-width:768px)" crossorigin>\n'
@@ -1631,6 +1688,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today):
         assets(d),
         symbols_formal(d),
         RULE,
+        concepts_formal(d, son),
         dataroom_formal(d, p),
         accord_formal(d, p),
         letter(d, p),
@@ -1656,7 +1714,7 @@ def build(slug, sbn, son, today):
     cfg = {'root': rid, 'slug': slug, 'name': d['nation'], 'nameIn': the_name(d['nation']), 'colours': COLOURS}
     script = (HERE / 'script.js').read_text(encoding='utf-8').replace('/*pn:cfg*/', 'var CFG = %s;' % js_str(cfg))
     if slug in FORMAL:
-        page = build_formal(slug, d, p, rid, css, globe, script, today)
+        page = build_formal(slug, d, p, rid, css, globe, script, today, son)
         return _finish(slug, rid, page)
     head = (
         '<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s . %s . Built by tools/build_nations.py: never edit by hand. -->\n'

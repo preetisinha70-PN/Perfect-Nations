@@ -59,12 +59,37 @@
 #R .bpf-gap span{ display:block; margin-top:8px; font-family:var(--hd); font-size:clamp(1.25rem,1.8vw,1.55rem); font-weight:600; line-height:1.12; color:var(--fg); }
 #R .bpf-gap small{ display:block; margin-top:10px; font-size:.84rem; color:var(--dim); }
 #R .bpf-gap small a{ color:var(--mut); }
-#R ul.bpf-rooms{ list-style:none; margin:18px 0 18px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#R ul.bpf-rooms{ list-style:none; margin:18px 0 18px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 #R .bpf-rooms li{ position:relative; margin:0; padding:16px 16px 14px; border-radius:14px; border:1px solid rgba(227,194,88,.35); background:rgba(245,241,232,.04); display:grid; gap:4px; }
 #R .bpf-rooms svg{ position:absolute; top:14px; right:14px; width:16px; height:16px; fill:none; stroke:var(--g); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 #R .bpf-rooms b{ padding-right:22px; font-family:var(--hd); font-size:1.25rem; font-weight:600; line-height:1.05; color:var(--fg); }
 #R .bpf-rooms span{ font-size:.92rem; line-height:1.35; color:var(--mut); }
 #R .bpf-rooms em{ font-style:normal; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--g); }
+
+/* v16.3 Concepts for the nation: the ideas Perfect Nations proposes, free to read (30 Nov 2026) */
+#R .bpf-con{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:10px clamp(22px,3.4vw,48px); margin-top:clamp(16px,2.6vh,26px); padding:clamp(18px,2.2vw,26px); border-radius:18px; border:1px solid var(--ihair); background:var(--paper); scroll-margin-top:84px; }
+#R .bpf-con__k{ display:grid; gap:2px; margin:0 0 8px; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--inkd); }
+#R .bpf-con__k b{ color:var(--tc); }
+#R .bpf-con h3{ margin:0; font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:.98; letter-spacing:-.02em; color:var(--er) !important; text-transform:none; }
+#R .bpf-con__i{ margin:10px 0 0; font-size:1.05rem; line-height:1.45; color:var(--inkm); }
+#R .bpf-con__path{ display:flex; margin:16px 0 0; padding:0; list-style:none; }
+#R .bpf-con__path li{ flex:1 1 0; padding:7px 0 0; border-top:3px solid var(--ihair); font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--inkd); }
+#R .bpf-con__path li + li{ padding-left:8px; }
+#R .bpf-con__path li.is-done{ border-top-color:var(--er); color:var(--er); }
+#R .bpf-con__path li.is-on{ border-top-color:var(--tc); color:var(--ink); }
+#R .bpf-con__x{ display:grid; grid-template-columns:minmax(0,1fr); margin:0; min-width:0; }
+#R .bpf-con__x div{ padding:9px 0 10px; border-bottom:1px solid var(--ihair); }
+#R .bpf-con__x div:first-child{ padding-top:0; }
+#R .bpf-con__x div:last-child{ border-bottom:0; }
+#R .bpf-con__x dt{ margin:0 0 3px; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--tc); }
+#R .bpf-con__x dd{ margin:0; font-size:1rem; line-height:1.5; color:var(--ink); }
+#R .bpf-con__x dd a{ font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--er); text-decoration:none; border-bottom:1px solid rgba(11,61,69,.4); overflow-wrap:anywhere; }
+#R .bpf-con__x .bpx-money{ font-family:var(--hd); font-weight:700; font-size:1.15rem; color:var(--gd); }
+#R .bpf-con__ft{ grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px 24px; padding-top:14px; border-top:1px solid var(--ihair); }
+#R .bpf-con__ft p{ margin:0; font-size:.95rem; font-style:italic; color:var(--inkm); }
+#R .bpf-con__ft .bpx-btns{ margin:0; justify-content:flex-end; }
+#R .bpf-cons .bpx-lead{ margin-top:10px; }
+#R .bpf-cons .bpx-btn--line{ color:var(--er) !important; border-color:rgba(11,61,69,.45) !important; background:transparent; }
 
 /* the Accord, convened by Perfect Nations */
 #R .bpf-accord__in{ text-align:center; }
@@ -87,6 +112,9 @@
   #R .bpf-hero .bpx-hero__grid{ grid-template-columns:minmax(0,1fr); }
   #R .bpf-nw__top,#R .bpf-dr__grid{ grid-template-columns:minmax(0,1fr); }
   #R ul.bpf-wire{ grid-template-columns:minmax(0,1fr); }
+  #R .bpf-con,#R .bpf-con__ft{ grid-template-columns:minmax(0,1fr); }
+  #R .bpf-con__x{ padding-top:12px; border-top:1px solid var(--ihair); }
+  #R .bpf-con__ft .bpx-btns{ justify-content:flex-start; }
 }
 @media (max-width:600px){
   #R.bpf h2.bpx-h2{ font-size:2.25rem; }
@@ -95,6 +123,7 @@
   #R .bpf-sym img,#R .bpf-sym__type{ width:56px; height:56px; }
   #R .bpf-sym b{ font-size:1.08rem; }
   #R ul.bpf-rooms{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #R .bpf-rooms li:nth-child(3):last-child{ grid-column:1 / -1; }
   #R .bpf-rooms li{ padding:14px 12px 12px; }
   #R .bpf-rooms b{ font-size:1.05rem; }
   #R .bpf-rooms span{ font-size:.82rem; }

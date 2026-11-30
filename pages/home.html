@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v15.5 - 2026-11-30
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v15.6 - 2026-11-30
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -4155,21 +4155,22 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, President and CEO: "start to b
 </section>
 <!-- ======== part: pages/home-dataroom.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 04 - THE DATA ROOM - v1.1 - 2026-11-29
+PERFECT NATIONS - HOMEPAGE - SECTION 04 - THE DATA ROOM - v1.2 - 2026-11-30
+v1.2 (30 Nov 2026), Preeti Sinha, President and CEO: the Solutions leave the Data Room; the approved ones are Perfect
+  Nations Concepts, free on State of Nations. Three rooms, and the line no longer says "what Perfect Nations advises".
 v1.1 (29 Nov 2026), Preeti Sinha, President and CEO: "use the word development": "Every development loan, bond, grant and
   guarantee, line by line, as a spreadsheet."
 v1.0 (homepage v14.2, 29 Nov 2026), Preeti Sinha, President and CEO: "the home page should not have the membership
   details. Here describe what is in the data room." In place of the three levels (home-membership.html, kept in
   pages/): the four rooms of every nation's Data Room, each with its count, and one action, Open the Data Room
   (/membership/, where the levels are explained).
-  01 The Solutions: the number of Solutions Perfect Nations has designed (data/state-of-nations.json, kind design).
-  02 Capital already committed: the Perfect Nations record (data/capital-architecture.json, record: count, nations,
+  01 Capital already committed: the Perfect Nations record (data/capital-architecture.json, record: count, nations,
      as_of), the same figures as the Capital Architecture page.
-  03 The Living Line: the seven standards.
-  04 The asset ledger: the number of open blueprints (data/blueprints.json, count).
+  02 The Living Line: the seven standards.
+  03 The asset ledger: the number of open blueprints (data/blueprints.json, count).
   tools/build_home.py writes the counts into the GENERATED blocks; nothing here is typed by hand.
-Ground: Lagoon to Depth, the rooms as four panes behind a gold keyline, with a lock on each. Gold only for the
-  figures and the action. Phones: two by two, the button across the full width.
+Ground: Lagoon to Depth, the rooms as three panes behind a gold keyline, with a lock on each. Gold only for the
+  figures and the action. Phones: two, then the third across the full width, and the button across the full width.
 Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 =========================================================================== -->
 <style>
@@ -4214,7 +4215,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 
 #pn-dataroom ol.pndr-rooms{
   list-style:none; margin:clamp(20px,3.4vh,32px) 0 0; padding:0;
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,16px);
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.4vw,16px);
 }
 #pn-dataroom .pndr-r{
   position:relative; margin:0; padding:clamp(18px,2vw,24px); border-radius:16px; overflow:hidden;
@@ -4246,6 +4247,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 @media (max-width:900px){
   #pn-dataroom .pndr-top{ grid-template-columns:minmax(0,1fr); }
   #pn-dataroom ol.pndr-rooms{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pn-dataroom .pndr-r:nth-child(3):last-child{ grid-column:1 / -1; }
 }
 @media (max-width:600px){
   #pn-dataroom h2.pndr-h{ font-size:2.3rem; }
@@ -4270,33 +4272,26 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
         <p class="pndr-eb">The Data Room</p>
         <h2 class="pndr-h" id="pndr-h">Every nation, <span>in one room.</span></h2>
       </div>
-      <p class="pndr-line">What each nation owns, who already finances it, the gap still open, and what Perfect Nations advises. Sourced, dated and ready to download.</p>
+      <p class="pndr-line">What each nation owns, who already finances it, and the gap still open. Sourced, dated and ready to download.</p>
     </div>
 
     <ol class="pndr-rooms">
       <li class="pndr-r">
         <p class="pndr-k">01<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
-        <p class="pndr-f"><!-- GENERATED:DR-SOL -->52<!-- /GENERATED:DR-SOL --></p>
-        <p class="pndr-u">Solutions designed</p>
-        <h3 class="pndr-n">The Solutions</h3>
-        <p class="pndr-d">Each nation&#8217;s challenge, and what Perfect Nations advises to finance it.</p>
-      </li>
-      <li class="pndr-r">
-        <p class="pndr-k">02<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
         <p class="pndr-f"><!-- GENERATED:DR-CAP -->2,861<!-- /GENERATED:DR-CAP --></p>
         <p class="pndr-u"><!-- GENERATED:DR-CAPN -->deals in 195 nations<!-- /GENERATED:DR-CAPN --></p>
         <h3 class="pndr-n">Capital already committed</h3>
         <p class="pndr-d">Every development loan, bond, grant and guarantee, line by line, as a spreadsheet.</p>
       </li>
       <li class="pndr-r">
-        <p class="pndr-k">03<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="pndr-k">02<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
         <p class="pndr-f">7</p>
         <p class="pndr-u">standards, measured</p>
         <h3 class="pndr-n">The Living Line</h3>
         <p class="pndr-d">Food, water, shelter, energy, education, health and livelihood: where each nation stands.</p>
       </li>
       <li class="pndr-r">
-        <p class="pndr-k">04<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
+        <p class="pndr-k">03<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></p>
         <p class="pndr-f"><!-- GENERATED:DR-BP -->195<!-- /GENERATED:DR-BP --></p>
         <p class="pndr-u">nations recorded</p>
         <h3 class="pndr-n">The asset ledger</h3>

@@ -154,7 +154,7 @@ perfectnations.com/contact/ (page 12711) is one file, `pages/contact.html` (root
 
 ## The State of Nations page (from 7 November 2026; v8.0 from 9 November 2026)
 
-perfectnations.com/state-of-nations/ (page 15051) is one file, `pages/state-of-nations.html` (root `pn-son`), kept by the State of Nations Steward. The page's one Elementor Custom HTML widget already contains `pn-son`, so the plugin serves the file in its place.
+perfectnations.com/state-of-nations/ (page 15051) is one file, `pages/state-of-nations.html` (root `pn-son`), kept by the State of Nations Steward. From v11.1 (30 Nov 2026) its Solutions are Perfect Nations Concepts (above); the description below of the Solutions band is history. The page's one Elementor Custom HTML widget already contains `pn-son`, so the plugin serves the file in its place.
 
 The page is about the Solutions Perfect Nations designs: one for each open blueprint nation, to end extreme poverty and secure the seven basic standards of living, through innovative finance. Bands: the hero (Earthrise); the Solutions (ivory), with a search by nation and filters by standard; the gold line; the Deal Notes, the wire and the close (Earthrise Depth).
 
@@ -164,6 +164,18 @@ The page is about the Solutions Perfect Nations designs: one for each open bluep
 - **`data/solutions-by-nation.json`** mirrors the nation files and adds no fact: for each open blueprint, the standard furthest from reach (`coverage.set_by`), the gap and its sentence with the source of that standard, the seven standards as published on the blueprint, the instrument already at work on that standard, the nation's designed Solution (`solutions`, `design`: no, title, idea, advice, url). Rebuild it with `python3 tools/build_state_of_nations.py --data`; it is data, so it may go straight to main. The Correspondent rebuilds it after every watch.
 - **It updates itself.** On every visit the page reads both files; a Solution, Deal Note or wire item merged into `data/state-of-nations.json` shows at once. If a file cannot be read, the copy built into the page shows.
 - **Page changes** go through a pull request "For approval: State of Nations vX.Y, ...", with `pn-son` raised in the manifest.
+
+## Perfect Nations Concepts (from 30 November 2026)
+
+Preeti Sinha, President and CEO, 30 Nov 2026: "solutions are deal ideas proposed by Perfect Nations. For them to have any merit someone will have to implement them." The designed Solutions leave the Data Room. The ones she approves are published, free to everyone, as **Perfect Nations Concepts**: ideas Perfect Nations proposes, not yet in place.
+
+- **The label** on each is "A Perfect Nations Concept", and the line under it reads "Open to any nation or financier to take forward. Not investment advice." Each has five parts: The challenge (with its source), What Perfect Nations proposes, Who could take it forward, The first step and The deal that shows it can work.
+- **Where it stands:** Concept, then Taken up, then In place. "Taken up" and "In place" need `step` (date, text, source, url): what a nation or financier did, from a primary source. Once a Concept is in place, it becomes a proven Solution on its BASE page.
+- **The data.** A Concept is a designed Solution in `data/state-of-nations.json` ("dispatches", kind "design") with a `concept` block: `no` (its own series), `approved` (YYYY-MM-DD), `status`, `step`, and its own words (`standfirst`, `challenge`, `proposes`, `who`, `first`, `figure`, `caption`, `proof`, `sources`); a word left out is read from the Solution. `python3 tools/concepts.py` lists and checks them; every build stops on a broken one.
+- **Approval.** A Concept is added only through a pull request "For approval: Concept No. NN"; it goes live when Preeti Sinha merges it. Every other designed Solution, and every card in `data/more-solutions.json`, stays a draft and is not shown on State of Nations or the formal blueprints. This repository is public, so the drafts can still be read on GitHub.
+- **Where Concepts show:** the Concepts column of State of Nations (v11.1; `#concept-NN` opens one, `#concepts-<standard>` filters, an old `#solution-NN` opens its Concept), Concepts for <Nation> on the formal blueprints (v16.3; no band when the nation has none), one line under the proven Solutions of each BASE page (v1.3), and the Observer Portal on Membership (v1.5). The Data Room keeps three rooms: capital already committed, the Living Line and the asset ledger.
+- **One a week:** a new Concept every Monday, in the State of Nations newsletter.
+- **Still to change:** the 194 blueprints on the v15 design still show their designed Solutions until they move to the formal design.
 
 ## The three mandates for a nation (from 24 November 2026; first: Barbados)
 
