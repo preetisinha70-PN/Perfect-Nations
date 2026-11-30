@@ -20,7 +20,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
-VERSION = '1.2'  # 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
+import concepts as CONCEPTS  # noqa: E402  (the Concepts Perfect Nations proposes, tools/concepts.py)
+VERSION = '1.3'  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -317,7 +318,17 @@ def build(slug):
         page = page.replace(k, v)
     if re.findall(r'__[A-Z]+__', page):
         sys.exit('unfilled tokens: %s' % re.findall(r'__[A-Z]+__', page))
+    # v1.3: the Concepts for this standard (the first standard of each Concept), on State of Nations
+    n_con = len(CONCEPTS.for_standard(name))
+    con_url = 'https://perfectnations.com/state-of-nations/#concepts' + ('-%s' % CONCEPTS.slug_of(name) if n_con else '')
+    if n_con:
+        con_line = ('<b>Not yet in place:</b> %d Perfect Nations Concept%s for %s, open to any nation or financier to take forward.'
+                    % (n_con, '' if n_con == 1 else 's', esc(lower)))
+    else:
+        con_line = ('<b>Not yet in place:</b> Perfect Nations Concepts are ideas for nations, open to any nation or financier to take forward.')
+    con_line += '<a href="%s">Read the Concepts</a>' % con_url
     slots = {
+        'concepts': con_line,
         'chips': ''.join(chips), 'icon': ICONS.get(slug, DEFAULT_ICON), 'kpis': kpis, 'tabs': tabs,
         'kinds': ''.join(kind_btns), 'solutions': ''.join(sol_rows), 'n-deals': str(len(deals)),
         'n-dnat': str(len(dnat)), 'cats': ''.join(cat_btns), 'deals': ''.join(deal_rows), 'investors': ''.join(inv_rows),

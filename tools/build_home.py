@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '15.5'  # 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
+VERSION = '15.6'  # 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
+# 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
 # 15.4: State of Nations and the Blueprints sit directly under the Capital Wire, before the platform; the hero line names Perfect Nations a new-age sovereign advisory firm (hero v8.4; Preeti Sinha, President and CEO, 30 Nov 2026)
 # 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
 # 14.1: Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
@@ -82,7 +83,7 @@ ORDER = [
     'home-blueprints.html',       # 03 Blueprints of Nations; directly after State of Nations
     'rule',
     'home-platform.html',         # 04 the platform: search, four numbers, the seven standards, the League Tables in brief (v15.0; written by tools/home_platform.py)
-    'home-dataroom.html',         # 05 The Data Room: the four rooms of every nation, with their counts (v14.2; home-membership.html is kept in pages/)
+    'home-dataroom.html',         # 05 The Data Room: the three rooms of every nation (v1.2, 30 Nov 2026; four before), with their counts (v14.2; home-membership.html is kept in pages/)
     'home-convenor.html',         # 06 Perfect Nations, the Convenor: the close (v14.0)
 ]
 
@@ -237,16 +238,16 @@ def write_newswire():
 
 
 def write_dataroom():
-    """The counts of the four rooms in pages/home-dataroom.html, from the data files (v14.2)."""
+    """The counts of the three rooms in pages/home-dataroom.html, from the data files (v14.2; three rooms from
+    home-dataroom v1.2, 30 Nov 2026: the Solutions leave the Data Room as Perfect Nations Concepts)."""
     part = PAGES / 'home-dataroom.html'
-    n_sol = len(solutions())
+    n_sol = len(solutions())  # still counted for the build report only
     rec = json.loads((DATA / 'capital-architecture.json').read_text(encoding='utf-8')).get('record') or {}
     bp = json.loads((DATA / 'blueprints.json').read_text(encoding='utf-8'))
     n_bp = bp.get('count') if isinstance(bp.get('count'), int) else len(bp.get('open') or [])
     if not (n_sol and rec.get('count') and rec.get('nations') and n_bp):
         sys.exit('home-dataroom: a count is missing')
     code = part.read_text(encoding='utf-8')
-    code = put(code, 'DR-SOL', str(n_sol), inline=True)
     # v15.0: the same deal index as the platform section and the League Tables, so the homepage shows one number
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import deals_index

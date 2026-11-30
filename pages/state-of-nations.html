@@ -1,10 +1,19 @@
 <!-- ===========================================================================
-PERFECT NATIONS - STATE OF NATIONS - v11.0 - built 2026-11-30 - ONE FILE, LIVE DATA
+PERFECT NATIONS - STATE OF NATIONS - v11.1 - built 2026-11-30 - ONE FILE, LIVE DATA
 perfectnations.com/state-of-nations/. Root id pn-son (manifest key pn-son): the Perfect Nations Live
 Pages plugin serves this file in place of the code pasted in the page's one Custom HTML widget.
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v11.1 (30 Nov 2026), Preeti Sinha, President and CEO: "solutions are deal ideas proposed by Perfect Nations. For them to
+  have any merit someone will have to implement them." The Solutions leave the Data Room. The ones she approves are
+  published, free, as Perfect Nations Concepts in the Concepts column, the opinion page of the newspaper, after The
+  Wire: A Perfect Nations Concept, where it stands (Concept, Taken up, In place), The challenge, What Perfect Nations
+  proposes, Who could take it forward, The first step and The deal that shows it can work, under the line "Open to
+  any nation or financier to take forward. Not investment advice." A Concept is a designed Solution with a "concept"
+  block (tools/concepts.py); the other Solutions stay drafts and are not shown. #concept-NN opens one, #concepts-water
+  (any standard) filters the column, and an old #solution-NN link opens its Concept or the column. The tape carries
+  the newest Concepts. The page no longer reads data/solutions-by-nation.json.
 v11.0 (30 Nov 2026), Preeti Sinha, President and CEO: State of Nations looks like a newspaper, a broadsheet on ivory:
   ears, the nameplate in serif, the dateline between rules, the ticker as the tape, then the front page: the lead
   story (the latest Nation-led deal) beside the Deal Notes, then The Wire in three newspaper columns, latest first,
@@ -630,15 +639,65 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son .sn-paper .sn-btn:hover{ background:#F0D68F; border-color:#F0D68F; }
 #pn-son .sn-paper .sn-btn--line{ background:transparent; border-color:#14110C; color:#14110C; }
 #pn-son .sn-paper .sn-btn--line:hover{ background:rgba(20,17,12,.06); }
-/* the Data Room keeps its cards and takes the newspaper's type */
-#pn-son .sn-sol h2.sn-h2{ font-family:var(--sf); font-weight:700; letter-spacing:-.015em; }
-#pn-son .sn-c h3{ font-family:var(--sf); font-weight:700; }
+/* v11.1 CONCEPTS: the opinion page. Each Concept is a column of the newspaper: the label, the name in serif, the
+   idea in italic, where it stands, then the five parts, the open line, the actions and the sources. Deep gold only
+   for money; gold only for the action. */
+#pn-son .sn-cc{ scroll-margin-top:84px; }
+#pn-son .sn-bar--cc{ margin-top:26px; }
+#pn-son .sn-cc__n{ margin:0; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--td); white-space:nowrap; }
+#pn-son .sn-cc__n b{ color:#14110C; font-variant-numeric:tabular-nums; }
+#pn-son .sn-cc .sn-chips{ margin:12px 0 0; }
+#pn-son .sn-ccl{ margin:12px 0 0; border-top:1px solid var(--rule); }
+#pn-son .sn-con{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:6px clamp(22px,3vw,42px); padding:16px 0 18px; border-bottom:1px solid var(--rule); scroll-margin-top:84px; }
+#pn-son .sn-con[hidden]{ display:none; }
+#pn-son .sn-con.is-hit{ box-shadow:-10px 0 0 #F6F0E2, -12px 0 0 #8A3A22; }
+#pn-son .sn-con__h{ min-width:0; }
+#pn-son .sn-con__k{ display:flex; flex-wrap:wrap; gap:2px 10px; margin:0 0 8px; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-con__k b{ flex-basis:100%; color:#8A3A22; letter-spacing:.24em; }
+#pn-son .sn-con h3{ margin:0; font-family:var(--sf); font-weight:700; font-size:clamp(1.7rem,2.9vw,2.6rem); line-height:1.04; letter-spacing:-.012em; color:#14110C !important; }
+#pn-son .sn-con__i{ margin:8px 0 0; font-family:var(--sf); font-style:italic; font-size:1.06rem; line-height:1.4; color:var(--tm); }
+#pn-son .sn-con__fig{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:12px 0 0; padding:8px 0 7px; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+#pn-son .sn-con__fig b{ font-family:var(--sf); font-weight:700; font-size:clamp(1.7rem,2.6vw,2.3rem); line-height:1; color:#14110C; }
+#pn-son .sn-con__fig b.is-money{ color:#7E5A0C; }
+#pn-son .sn-con__fig span{ font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-con__path{ display:flex; margin:12px 0 0; padding:0; list-style:none; counter-reset:cp; }
+#pn-son .sn-con__path li{ position:relative; flex:1 1 0; padding:7px 0 0; border-top:3px solid var(--hair); font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-con__path li + li{ padding-left:8px; }
+#pn-son .sn-con__path li.is-done{ border-top-color:#0B3D45; color:#0B3D45; }
+#pn-son .sn-con__path li.is-on{ border-top-color:#8A3A22; color:#14110C; }
+#pn-son .sn-con .sn-std{ display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 0; padding:0; list-style:none; }
+#pn-son .sn-con .sn-std li{ padding:3px 9px 2px; border:1px solid var(--hair); border-radius:0; background:none; color:var(--tm); font-family:var(--hd); font-size:.6rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+#pn-son .sn-con .sn-std li.is-lead{ border-color:#14110C; color:#14110C; }
+#pn-son .sn-con__x{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin:0; min-width:0; }
+#pn-son .sn-con__x div{ padding:8px 0 9px; border-bottom:1px solid var(--hair); }
+#pn-son .sn-con__x div:first-child{ padding-top:2px; }
+#pn-son .sn-con__x div:last-child{ border-bottom:0; }
+#pn-son .sn-con__x dt{ margin:0 0 3px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#8A3A22; }
+#pn-son .sn-con__x dd{ margin:0; font-family:var(--sf); font-size:1.02rem; line-height:1.5; color:#14110C; }
+#pn-son .sn-con__x dd a{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#0B3D45; text-decoration:none; border-bottom:1px solid rgba(11,61,69,.4); overflow-wrap:anywhere; }
+#pn-son .sn-con__x dd a:hover{ color:#8A3A22; border-bottom-color:currentColor; }
+#pn-son .sn-con__x dd b{ font-family:var(--sf); font-weight:700; color:#14110C; }
+#pn-son .sn-con__x dd b.is-money{ color:#7E5A0C; }
+#pn-son .sn-con__x .is-step dt{ color:#0B3D45; }
+#pn-son .sn-con__ft{ grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 24px; margin-top:8px; padding-top:12px; border-top:1px solid var(--hair); }
+#pn-son .sn-con__open{ margin:0; font-family:var(--sf); font-style:italic; font-size:.95rem; line-height:1.4; color:var(--tm); }
+#pn-son .sn-con__acts{ display:flex; flex-wrap:wrap; gap:8px 10px; justify-content:flex-end; }
+#pn-son .sn-con__acts .sn-btn{ min-height:44px; padding:11px 18px 9px; font-size:.72rem; }
+#pn-son .sn-con__src{ grid-column:1 / -1; margin:0; font-size:.78rem; line-height:1.5; color:var(--td); }
+#pn-son .sn-con__src a{ color:var(--tm); }
+#pn-son .sn-cc .sn-empty .sn-link{ margin-left:4px; padding:0; border:0; background:none; cursor:pointer; font:inherit; color:#0B3D45; text-decoration:underline; }
+#pn-son .sn-cc .sn-more{ min-height:40px; margin-top:12px; border-radius:0; border-color:#14110C; color:#14110C; }
 @media (max-width:899px){
   #pn-son .sn-front{ grid-template-columns:minmax(0,1fr); }
   #pn-son .sn-frontl{ padding-right:0; border-right:0; }
   #pn-son .sn-side{ margin-top:16px; padding-left:0; }
   #pn-son .sn-paper .sn-wl{ column-count:2; }
   #pn-son .sn-paper .sn-close{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-con{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-con__x{ margin-top:6px; padding-top:4px; border-top:1px solid var(--hair); }
+  #pn-son .sn-con__x div:first-child{ padding-top:8px; }
+  #pn-son .sn-con__ft{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-con__acts{ justify-content:flex-start; }
 }
 @media (max-width:640px){
   #pn-son .sn-ears{ grid-template-columns:auto minmax(0,1fr); gap:10px; }
@@ -658,6 +717,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-paper .sn-close{ padding:14px 14px; }
   #pn-son .sn-paper .sn-ctrl .sn-chips.sn-scroll{ gap:0 12px; }
   #pn-son .sn-paper .sn-ctrl{ margin:10px calc(-1 * var(--px)) 6px; }
+  #pn-son .sn-bar--cc{ margin-top:20px; }
+  #pn-son .sn-con h3{ font-size:clamp(1.55rem,7vw,2rem); }
+  #pn-son .sn-con__x dd{ font-size:.98rem; }
+  #pn-son .sn-con__acts{ flex-direction:column; align-items:stretch; }
+  #pn-son .sn-con__acts .sn-btn{ justify-content:center; }
+  #pn-son .sn-con.is-hit{ box-shadow:none; }
 }
 </style>
 <style>
@@ -691,8 +756,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   </defs>
 </svg>
 <div id="pn-son" data-cat="dispatches"
-  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json"
-  data-nations="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/solutions-by-nation.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/solutions-by-nation.json">
+  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json">
 
   <section class="sn-band sn-paper" id="sn-wire" aria-labelledby="sn-h1">
     <div class="sn-in">
@@ -709,7 +773,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       </div>
       <div class="sn-tick" aria-label="Latest from State of Nations">
         <span class="sn-tick__k"><i aria-hidden="true"></i>Latest</span>
-        <div class="sn-tick__track"><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><a href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><span class="sn-tick__dup" aria-hidden="true"><a tabindex="-1" href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a tabindex="-1" href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a tabindex="-1" href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a tabindex="-1" href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a tabindex="-1" href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><a tabindex="-1" href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a tabindex="-1" href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a tabindex="-1" href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a></span></div>
+        <div class="sn-tick__track"><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><a href="#concept-01">Concept No. 01: The Blue Food Swap<span>Barbados</span></a><span class="sn-tick__dup" aria-hidden="true"><a tabindex="-1" href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a tabindex="-1" href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a tabindex="-1" href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a tabindex="-1" href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a tabindex="-1" href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><a tabindex="-1" href="#concept-01">Concept No. 01: The Blue Food Swap<span>Barbados</span></a></span></div>
       </div>
       <div class="sn-front">
         <div class="sn-frontl">
@@ -789,6 +853,21 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       </ol>
       <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
       <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
+      <section class="sn-cc" id="concepts" aria-labelledby="sn-cc-h">
+        <div class="sn-bar sn-bar--cc">
+          <div>
+            <h2 class="sn-sect sn-sect--big" id="sn-cc-h">Concepts</h2>
+            <p class="sn-lead">Ideas Perfect Nations proposes for nations, not yet in place. Each is open to any nation or financier to take forward. A new Concept every Monday.</p>
+          </div>
+          <p class="sn-cc__n"><b data-count-c>1</b> <span data-count-cw>Concept</span> &#183; free to read</p>
+        </div>
+        <div class="sn-chips sn-scroll" id="snCFil" role="group" aria-label="Filter the Concepts by standard" hidden></div>
+        <div class="sn-ccl" id="snCList" aria-live="polite">
+<article class="sn-con" id="concept-01" data-no="1" data-sol="44" data-std="Food;Livelihood"><header class="sn-con__h"><p class="sn-con__k"><b>A Perfect Nations Concept</b><span>No. 01</span><span>Barbados</span><time datetime="2026-11-30">30 Nov 2026</time></p><h3>The Blue Food Swap</h3><p class="sn-con__i">Barbados has refinanced costly debt for its ocean, its water and its health. Food could be next.</p><p class="sn-con__fig"><b>31%</b><span>of Barbadians moderately or severely food insecure</span></p><ol class="sn-con__path" aria-label="Where this Concept stands"><li class="is-on" aria-current="step">Concept</li><li>Taken up</li><li>In place</li></ol><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Livelihood</li></ul></header><dl class="sn-con__x"><div><dt>The challenge</dt><dd>Three in ten Barbadians, 31 per cent, are moderately or severely food insecure. <a href="https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=BB" target="_blank" rel="noopener noreferrer">FAO, 2022</a></dd></div><div><dt>What Perfect Nations proposes</dt><dd>Barbados has already refinanced costly debt three times with guarantees from development banks and partners, and bound the savings to its ocean (2022), its water (2024) and its health (approved October 2026). Perfect Nations proposes that the next conversion be a blue food swap: guaranteed debt replaces costly debt, and the savings are bound by contract to local farms, fisheries and sea farming, so the island grows and catches more of what it eats.</dd></div><div><dt>Who could take it forward</dt><dd>The Government of Barbados, through its Ministry of Finance; the guarantors of its earlier conversions, among them the Inter-American Development Bank and The Nature Conservancy; and the Caribbean Multi-Guarantor Debt-for-Resilience Joint Initiative of the IDB, CAF and the Caribbean Development Bank.</dd></div><div><dt>The first step</dt><dd>Ask the guarantors of the three earlier conversions to price a blue food swap, and name the farms and fisheries the savings would reach.</dd></div><div><dt>The deal that shows it can work</dt><dd><b class="is-money">$175M</b> Health Services Resilience Program, Barbados, 2026: an IDB guarantee that lets Barbados refinance debt and commit the savings, about $160 million, to its health system. <a href="https://www.iadb.org/en/project/BA-U0003" target="_blank" rel="noopener noreferrer">Inter-American Development Bank, October 2026</a></dd></div></dl><footer class="sn-con__ft"><p class="sn-con__open">Open to any nation or financier to take forward. Not investment advice.</p><div class="sn-con__acts"><a class="sn-btn" href="https://perfectnations.com/contact/?about=solution-44&amp;country=Barbados">Discuss this Concept</a><a class="sn-btn sn-btn--line" href="https://perfectnations.com/blueprints/barbados/">The Barbados blueprint</a></div><p class="sn-con__src">Sources: <a href="https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=BB" target="_blank" rel="noopener noreferrer">FAO, 2022</a> &#183; <a href="https://www.nature.org/en-us/newsroom/tnc-announces-barbados-blue-bonds-debt-conversion/" target="_blank" rel="noopener noreferrer">The Nature Conservancy, September 2022</a> &#183; <a href="https://www.iadb.org/en/news/barbados-launched-worlds-first-debt-climate-resilience-operation" target="_blank" rel="noopener noreferrer">Inter-American Development Bank, December 2024</a> &#183; <a href="https://www.iadb.org/en/project/BA-U0003" target="_blank" rel="noopener noreferrer">Inter-American Development Bank, October 2026</a></p></footer></article>
+        </div>
+        <p class="sn-empty" id="snCEmpty" hidden></p>
+        <button type="button" class="sn-more" id="snCMore" hidden>Show every Concept</button>
+      </section>
       <div class="sn-close">
         <div>
           <h2 class="sn-h2">Get it every Monday</h2>
@@ -799,80 +878,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <a class="sn-btn sn-btn--line" href="https://perfectnations.com/membership/">See membership</a>
         </div>
       </div>
-    </div>
-  </section>
-<div class="pn-rule" aria-hidden="true"></div>
-
-  <section class="sn-band sn-sol" id="sn-solutions" aria-labelledby="sn-sol-h">
-    <div class="sn-in">
-      <div class="sn-head">
-        <div>
-          <p class="sn-eb">The Investor Portal &#183; the Data Room</p>
-          <h2 class="sn-h2" id="sn-sol-h">A Solution for every nation</h2>
-          <p class="sn-lead">One for every open blueprint nation. Each card names the challenge; what Perfect Nations advises, the deal that proves it and the first move are in the Data Room. <span class="sn-swipe">Swipe for all <span data-count-s2>52</span> &#8594;</span></p>
-        </div>
-        <div class="sn-search" id="sn-nations">
-          <svg aria-hidden="true" focusable="false"><use href="#pnso-q"></use></svg>
-          <input id="snQ" type="search" placeholder="Find your nation" autocomplete="off" aria-label="Find your nation&#8217;s Solution">
-        </div>
-      </div>
-      <div class="sn-chips sn-scroll" id="snSFil" role="group" aria-label="Filter the Solutions by standard" hidden></div>
-      <ol class="sn-clist" id="snCList" aria-live="polite">
-<li class="sn-c sn-c--lead" data-no="53" data-std="Livelihood" data-bp="https://perfectnations.com/blueprints/portugal/" data-q="portugal the people s jobs certificate"><div class="sn-c__k"><b>Portugal</b><span>Solution No. 53</span></div><h3><a href="#solution-53">The People&#8217;s Jobs Certificate</a></h3><p class="sn-c__i">Portuguese families already trust their state with their savings. A new certificate can turn those savings into jobs where poverty runs deepest.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>16.4% of people in Portugal, about 1.8 million, live below the national poverty line: of the seven standards, livelihood is the furthest from reach.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Livelihood">Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" data-no="51" data-std="Food;Health;Livelihood" data-bp="https://perfectnations.com/blueprints/united-states/" data-q="united states the american table fund"><div class="sn-c__k"><b>United States</b><span>Solution No. 51</span></div><h3><a href="#solution-51">The American Table Fund</a></h3><p class="sn-c__i">A fresh food fund in every state, seeded by the state and multiplied by community lenders, so the money a family has buys enough good food.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>The harvest is not the problem: 13.7% of American households went short of food at times in 2024 for lack of money or other resources. Since 1 October 2026 the states also carry 75% of the cost of running SNAP, the national food benefit.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Health</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" data-no="50" data-std="Energy;Livelihood" data-bp="https://perfectnations.com/blueprints/nigeria/" data-q="nigeria the solar market bond"><div class="sn-c__k"><b>Nigeria</b><span>Solution No. 50</span></div><h3><a href="#solution-50">The Solar Market Bond</a></h3><p class="sn-c__i">Nigeria&#8217;s next green bond brings solar power to its markets, clinics and homes, state by state.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Nigerians use about 165 kWh of electricity a person a year, against the Living Line of 1,000: 83.5% of the electricity a person needs is missing.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" data-no="49" data-std="Energy;Water;Health" data-bp="https://perfectnations.com/blueprints/state-of-palestine/" data-q="palestine sunlight for gaza"><div class="sn-c__k"><b>Palestine</b><span>Solution No. 49</span></div><h3><a href="#solution-49">Sunlight for Gaza</a></h3><p class="sn-c__i">Palestinians abroad and development partners finance solar power for Gaza&#8217;s hospitals, water plants, schools and homes.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Of all Palestinians, 38.3% live in Gaza, where the electricity grid has been down since October 2023.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Water</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" data-no="48" data-std="Energy" data-bp="https://perfectnations.com/blueprints/iraq/" data-q="iraq flares to power"><div class="sn-c__k"><b>Iraq</b><span>Solution No. 48</span></div><h3><a href="#solution-48">Flares to Power</a></h3><p class="sn-c__i">The gas Iraq burns at its oil fields is captured and turned into power for homes, repaid from the electricity sold.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Iraq&#8217;s grid produced 24,600 MW in September 2026, against at least 55,000 MW needed for power around the clock: 55.3% of the electricity Iraq needs is not supplied.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" data-no="47" data-std="Health" data-bp="https://perfectnations.com/blueprints/cuba/" data-q="cuba the medicine conversion"><div class="sn-c__k"><b>Cuba</b><span>Solution No. 47</span></div><h3><a href="#solution-47">The Medicine Conversion</a></h3><p class="sn-c__i">What Cuba owes its creditors becomes medicine on its pharmacy shelves.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Only 30% of the basic list of medicines is available to Cubans, the President of Cuba said in August 2026: 70% is not.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Health">Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" data-no="46" data-std="Energy" data-bp="https://perfectnations.com/blueprints/chad/" data-q="chad oil behind the sun"><div class="sn-c__k"><b>Chad</b><span>Solution No. 46</span></div><h3><a href="#solution-46">Oil Behind the Sun</a></h3><p class="sn-c__i">Oil revenue stands behind private solar plants, so they can be built for N&#8217;Djamena and every regional capital.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Chadians use about 18 kWh of electricity a person a year, against the Living Line of 1,000: 98.2% of the electricity a person needs is missing.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="45" data-std="Energy" data-bp="https://perfectnations.com/blueprints/cameroon/" data-q="cameroon river power for every home"><div class="sn-c__k"><b>Cameroon</b><span>Solution No. 45</span></div><h3><a href="#solution-45">River Power for Every Home</a></h3><p class="sn-c__i">Rivers already give Cameroon most of its power; guaranteed finance carries that clean power to every home.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Cameroonians use about 251 kWh of electricity a person a year, against the Living Line of 1,000: 74.9% of the electricity a person needs is missing.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="44" data-std="Food;Livelihood" data-bp="https://perfectnations.com/blueprints/barbados/" data-q="barbados the blue food swap"><div class="sn-c__k"><b>Barbados</b><span>Solution No. 44</span></div><h3><a href="#solution-44">The Blue Food Swap</a></h3><p class="sn-c__i">The next debt conversion is bound to local farms, fisheries and sea farming.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 88,000 Barbadians, three in ten, are moderately or severely food insecure.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="43" data-std="Education" data-bp="https://perfectnations.com/blueprints/kenya/" data-q="kenya the rift reading bond"><div class="sn-c__k"><b>Kenya</b><span>Solution No. 43</span></div><h3><a href="#solution-43">The Rift Reading Bond</a></h3><p class="sn-c__i">Kenyans buy a reading bond by phone, backed by the heat of the Rift.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Four in five Kenyan children reach the end of primary school unable to read a simple text.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="42" data-std="Education;Energy" data-bp="https://perfectnations.com/blueprints/india/" data-q="india solar schools reading children"><div class="sn-c__k"><b>India</b><span>Solution No. 42</span></div><h3><a href="#solution-42">Solar Schools, Reading Children</a></h3><p class="sn-c__i">Solar on every government school, and the power savings finance children learning to read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>56% of Indian children could not read a simple text by the end of primary school in 2017.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li><li>Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="41" data-std="Shelter;Water;Health" data-bp="https://perfectnations.com/blueprints/brazil/" data-q="brazil every street connected"><div class="sn-c__k"><b>Brazil</b><span>Solution No. 41</span></div><h3><a href="#solution-41">Every Street Connected</a></h3><p class="sn-c__i">A sanitation bond whose return rises with every home connected to a safe toilet and sewer.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 109 million Brazilians, about one in two, have no safely managed toilet at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Shelter">Shelter</li><li>Water</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="40" data-std="Energy;Health" data-bp="https://perfectnations.com/blueprints/rwanda/" data-q="rwanda standard tokens for clean kitchens"><div class="sn-c__k"><b>Rwanda</b><span>Solution No. 40</span></div><h3><a href="#solution-40">Standard Tokens for Clean Kitchens</a></h3><p class="sn-c__i">The first pilot of Standard Tokens, designed by Perfect Nations: one token, one clean kitchen.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 13 million Rwandans, nine in ten, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="39" data-std="Education" data-bp="https://perfectnations.com/blueprints/afghanistan/" data-q="afghanistan every child learns"><div class="sn-c__k"><b>Afghanistan</b><span>Solution No. 39</span></div><h3><a href="#solution-39">Every Child Learns</a></h3><p class="sn-c__i">Partners finance learning through community schools, released only when children can read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Nine in ten ten-year-olds in Afghanistan cannot read a simple text.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="38" data-std="Shelter;Health" data-bp="https://perfectnations.com/blueprints/zimbabwe/" data-q="zimbabwe lithium for living"><div class="sn-c__k"><b>Zimbabwe</b><span>Solution No. 38</span></div><h3><a href="#solution-38">Lithium for Living</a></h3><p class="sn-c__i">A share of rising lithium revenue backs a social bond for toilets, sewers and safe homes.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 13 million Zimbabweans, three in four, have no safely managed sanitation at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Shelter">Shelter</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="37" data-std="Education" data-bp="https://perfectnations.com/blueprints/zambia/" data-q="zambia the copper windfall for learning"><div class="sn-c__k"><b>Zambia</b><span>Solution No. 37</span></div><h3><a href="#solution-37">The Copper Windfall for Learning</a></h3><p class="sn-c__i">Every kwacha earned above the budgeted copper price goes to children learning to read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>98% of Zambian children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="36" data-std="Shelter;Water" data-bp="https://perfectnations.com/blueprints/vietnam/" data-q="vietnam the sanitation exchange"><div class="sn-c__k"><b>Vietnam</b><span>Solution No. 36</span></div><h3><a href="#solution-36">The Sanitation Exchange</a></h3><p class="sn-c__i">Citizens and investors own the sewers and treatment plants its cities need, on its own stock market.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 55 million Vietnamese, 55 in every hundred, have no safely managed toilet at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Shelter">Shelter</li><li>Water</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="35" data-std="Food;Livelihood" data-bp="https://perfectnations.com/blueprints/ukraine/" data-q="ukraine the breadbasket guarantee"><div class="sn-c__k"><b>Ukraine</b><span>Solution No. 35</span></div><h3><a href="#solution-35">The Breadbasket Guarantee</a></h3><p class="sn-c__i">War-risk cover and credit guarantees let farmers plant, so families can count on food at home.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 12 million Ukrainians, 32 in every hundred, cannot always count on enough good food.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="34" data-std="Energy;Health" data-bp="https://perfectnations.com/blueprints/uganda/" data-q="uganda cook as you go"><div class="sn-c__k"><b>Uganda</b><span>Solution No. 34</span></div><h3><a href="#solution-34">Cook-as-You-Go</a></h3><p class="sn-c__i">Clean power from the Nile comes with a clean kitchen, financed by carbon credits.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 50 million Ugandans, almost everyone, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="33" data-std="Energy;Health" data-bp="https://perfectnations.com/blueprints/tanzania/" data-q="tanzania nyerere power every kitchen"><div class="sn-c__k"><b>Tanzania</b><span>Solution No. 33</span></div><h3><a href="#solution-33">Nyerere Power, Every Kitchen</a></h3><p class="sn-c__i">The guarantee that brought nine banks to the railway now brings power and clean cooking home.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 63 million Tanzanians, almost nine in ten, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="32" data-std="Energy" data-bp="https://perfectnations.com/blueprints/sri-lanka/" data-q="sri lanka rooftop kitchens"><div class="sn-c__k"><b>Sri Lanka</b><span>Solution No. 32</span></div><h3><a href="#solution-32">Rooftop Kitchens</a></h3><p class="sn-c__i">Rooftop solar and electric cooking are financed together, by Sri Lankans at home and abroad.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 15 million Sri Lankans, 69 in every hundred, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="31" data-std="Energy" data-bp="https://perfectnations.com/blueprints/south-sudan/" data-q="south sudan oil to sunlight"><div class="sn-c__k"><b>South Sudan</b><span>Solution No. 31</span></div><h3><a href="#solution-31">Oil to Sunlight</a></h3><p class="sn-c__i">A published share of oil revenue becomes solar power and clean kitchens, state by state.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Almost every South Sudanese, 12.2 million people, cooks without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="30" data-std="Education" data-bp="https://perfectnations.com/blueprints/south-africa/" data-q="south africa a wildlife bond for reading"><div class="sn-c__k"><b>South Africa</b><span>Solution No. 30</span></div><h3><a href="#solution-30">A Wildlife Bond for Reading</a></h3><p class="sn-c__i">The design of the world&#8217;s first wildlife conservation bond, applied to children reading.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>82% of South African children could not read for meaning by the end of primary school in 2021.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="29" data-std="Energy;Livelihood" data-bp="https://perfectnations.com/blueprints/somalia/" data-q="somalia the clean ledger kitchen"><div class="sn-c__k"><b>Somalia</b><span>Solution No. 29</span></div><h3><a href="#solution-29">The Clean Ledger Kitchen</a></h3><p class="sn-c__i">Debt relief opens room to finance solar and clean cooking, delivered through the phone.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Almost every Somali, about 19 million people, cooks without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="28" data-std="Water;Health" data-bp="https://perfectnations.com/blueprints/senegal/" data-q="senegal water by results"><div class="sn-c__k"><b>Senegal</b><span>Solution No. 28</span></div><h3><a href="#solution-28">Water by Results</a></h3><p class="sn-c__i">Operators are rewarded for safe water delivered to homes, not for pipes laid.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 14 million Senegalese, 73 in every hundred, have no safely managed drinking water at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Water">Water</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="27" data-std="Education;Livelihood" data-bp="https://perfectnations.com/blueprints/republic-of-congo/" data-q="republic of the congo carbon for classrooms"><div class="sn-c__k"><b>Republic of the Congo</b><span>Solution No. 27</span></div><h3><a href="#solution-27">Carbon for Classrooms</a></h3><p class="sn-c__i">The forest that earns carbon revenue also educates the children who live beside it.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>70% of Congolese children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="26" data-std="Education" data-bp="https://perfectnations.com/blueprints/philippines/" data-q="philippines the archipelago reading bond"><div class="sn-c__k"><b>Philippines</b><span>Solution No. 26</span></div><h3><a href="#solution-26">The Archipelago Reading Bond</a></h3><p class="sn-c__i">Filipinos at home and abroad buy a reading bond by phone, in small amounts.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>91% of Filipino children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="25" data-std="Education" data-bp="https://perfectnations.com/blueprints/pakistan/" data-q="pakistan the education sukuk"><div class="sn-c__k"><b>Pakistan</b><span>Solution No. 25</span></div><h3><a href="#solution-25">The Education Sukuk</a></h3><p class="sn-c__i">A sukuk opens schools where most children are out of school, released as children read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>80% of Pakistani children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="24" data-std="Food;Livelihood" data-bp="https://perfectnations.com/blueprints/nigeria/" data-q="nigeria the diaspora harvest bond"><div class="sn-c__k"><b>Nigeria</b><span>Solution No. 24</span></div><h3><a href="#solution-24">The Diaspora Harvest Bond</a></h3><p class="sn-c__i">Nigerians abroad finance storage and warehouse receipts, so farmers sell when prices are fair.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 182 million Nigerians, 76 in every hundred, cannot always count on enough good food.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="23" data-std="Livelihood;Energy" data-bp="https://perfectnations.com/blueprints/namibia/" data-q="namibia the hydrogen skills bond"><div class="sn-c__k"><b>Namibia</b><span>Solution No. 23</span></div><h3><a href="#solution-23">The Hydrogen Skills Bond</a></h3><p class="sn-c__i">Investors finance training for the hydrogen, solar and wind economy, and are rewarded for every Namibian hired.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 1.9 million Namibians live below US$8.30 a day, on the 2015 survey.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Livelihood">Livelihood</li><li>Energy</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="22" data-std="Energy;Health" data-bp="https://perfectnations.com/blueprints/mozambique/" data-q="mozambique gas to kitchens"><div class="sn-c__k"><b>Mozambique</b><span>Solution No. 22</span></div><h3><a href="#solution-22">Gas to Kitchens</a></h3><p class="sn-c__i">Future gas revenue finances clean cooking now, rather than after first gas.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 33 million Mozambicans, more than nine in ten, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="21" data-std="Shelter;Water" data-bp="https://perfectnations.com/blueprints/morocco/" data-q="morocco sun to sanitation"><div class="sn-c__k"><b>Morocco</b><span>Solution No. 21</span></div><h3><a href="#solution-21">Sun to Sanitation</a></h3><p class="sn-c__i">Clean energy powers the treatment of every town&#8217;s wastewater, and the treated water is sold to farms.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 35 million Moroccans, 92 in every hundred, have no safely managed toilet at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Shelter">Shelter</li><li>Water</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="20" data-std="Water;Health" data-bp="https://perfectnations.com/blueprints/mexico/" data-q="mexico the water guarantee"><div class="sn-c__k"><b>Mexico</b><span>Solution No. 20</span></div><h3><a href="#solution-20">The Water Guarantee</a></h3><p class="sn-c__i">A guarantee that draws private capital into infrastructure is turned toward safe water at home.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 75 million Mexicans, 57 in every hundred, have no safely managed drinking water at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Water">Water</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="19" data-std="Energy;Livelihood" data-bp="https://perfectnations.com/blueprints/malawi/" data-q="malawi kwacha solar"><div class="sn-c__k"><b>Malawi</b><span>Solution No. 19</span></div><h3><a href="#solution-19">Kwacha Solar</a></h3><p class="sn-c__i">Solar and clean cooking firms borrow in kwacha, so families can light and cook on instalments.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Almost every Malawian, about 22 million people, cooks without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="18" data-std="Energy;Livelihood" data-bp="https://perfectnations.com/blueprints/madagascar/" data-q="madagascar the vanilla energy fund"><div class="sn-c__k"><b>Madagascar</b><span>Solution No. 18</span></div><h3><a href="#solution-18">The Vanilla Energy Fund</a></h3><p class="sn-c__i">Vanilla buyers and forest carbon finance clean cooking in the regions that grow the world&#8217;s vanilla.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Almost every Malagasy, about 32 million people, cooks without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="17" data-std="Education" data-bp="https://perfectnations.com/blueprints/lesotho/" data-q="lesotho water for learning"><div class="sn-c__k"><b>Lesotho</b><span>Solution No. 17</span></div><h3><a href="#solution-17">Water for Learning</a></h3><p class="sn-c__i">The water Lesotho sells to its neighbour returns as literacy in its mountain schools.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>97% of Basotho children could not read a simple text by the end of primary school, on 2016 data.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="16" data-std="Education" data-bp="https://perfectnations.com/blueprints/jordan/" data-q="jordan the reading compact"><div class="sn-c__k"><b>Jordan</b><span>Solution No. 16</span></div><h3><a href="#solution-16">The Reading Compact</a></h3><p class="sn-c__i">Partners and Jordanians abroad invest together in one fund that rewards schools as children read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>62% of Jordanian children could not read a simple text by the end of primary school in 2021.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="15" data-std="Food;Livelihood" data-bp="https://perfectnations.com/blueprints/jamaica/" data-q="jamaica hurricane proof harvests"><div class="sn-c__k"><b>Jamaica</b><span>Solution No. 15</span></div><h3><a href="#solution-15">Hurricane-Proof Harvests</a></h3><p class="sn-c__i">The protection of the catastrophe bond reaches every farmer and fisher, within days of a storm.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 1.6 million Jamaicans, 56 in every hundred, cannot always count on enough good food.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="14" data-std="Water;Health" data-bp="https://perfectnations.com/blueprints/indonesia/" data-q="indonesia the water sukuk"><div class="sn-c__k"><b>Indonesia</b><span>Solution No. 14</span></div><h3><a href="#solution-14">The Water Sukuk</a></h3><p class="sn-c__i">The nation that issued the world&#8217;s first green sukuk issues one for safe water on every island.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 199 million Indonesians, 70 in every hundred, have no safely managed drinking water at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Water">Water</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="13" data-std="Shelter;Health" data-bp="https://perfectnations.com/blueprints/ghana/" data-q="ghana pensions for sanitation"><div class="sn-c__k"><b>Ghana</b><span>Solution No. 13</span></div><h3><a href="#solution-13">Pensions for Sanitation</a></h3><p class="sn-c__i">Ghana&#8217;s own pension savings finance a cedi bond for safe toilets in every home.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 28 million Ghanaians, 81 in every hundred, have no safely managed toilet at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Shelter">Shelter</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="12" data-std="Livelihood;Food" data-bp="https://perfectnations.com/blueprints/fiji/" data-q="fiji the blue livelihood bond"><div class="sn-c__k"><b>Fiji</b><span>Solution No. 12</span></div><h3><a href="#solution-12">The Blue Livelihood Bond</a></h3><p class="sn-c__i">A second blue bond finances fishing, seaweed and coastal enterprise, with cyclone cover built in.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 572,000 Fijians, 61 in every hundred, lived below US$8.30 a day on the 2019 survey.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Livelihood">Livelihood</li><li>Food</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="11" data-std="Energy;Health" data-bp="https://perfectnations.com/blueprints/ethiopia/" data-q="ethiopia the highland electric kitchen"><div class="sn-c__k"><b>Ethiopia</b><span>Solution No. 11</span></div><h3><a href="#solution-11">The Highland Electric Kitchen</a></h3><p class="sn-c__i">Almost wholly renewable power becomes clean cooking, financed through the electricity bill.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 126 million Ethiopians, 93 in every hundred, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="10" data-std="Water;Health" data-bp="https://perfectnations.com/blueprints/eswatini/" data-q="eswatini safe water proven home by home"><div class="sn-c__k"><b>Eswatini</b><span>Solution No. 10</span></div><h3><a href="#solution-10">Safe Water, Proven Home by Home</a></h3><p class="sn-c__i">The nation that met its HIV targets early brings the same discipline to safe water at home.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 776,000 Emaswati have no safely managed drinking water at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Water">Water</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="9" data-std="Education" data-bp="https://perfectnations.com/blueprints/egypt/" data-q="egypt the nile reading bond"><div class="sn-c__k"><b>Egypt</b><span>Solution No. 09</span></div><h3><a href="#solution-09">The Nile Reading Bond</a></h3><p class="sn-c__i">A bond whose cost falls when Egypt&#8217;s children read, so investors share the gain.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>56% of Egyptian children could not read a simple text by the end of primary school in 2021.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="8" data-std="Education" data-bp="https://perfectnations.com/blueprints/ecuador/" data-q="ecuador the learning conversion"><div class="sn-c__k"><b>Ecuador</b><span>Solution No. 08</span></div><h3><a href="#solution-08">The Learning Conversion</a></h3><p class="sn-c__i">The debt conversions that protect the Galapagos and the Amazon now finance reading.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>66% of Ecuadorian children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="7" data-std="Education;Livelihood" data-bp="https://perfectnations.com/blueprints/dr-congo/" data-q="dr congo cobalt for classrooms"><div class="sn-c__k"><b>DR Congo</b><span>Solution No. 07</span></div><h3><a href="#solution-07">Cobalt for Classrooms</a></h3><p class="sn-c__i">A share of cobalt royalties is pledged to a learning trust, released as children read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>97% of Congolese children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="6" data-std="Education;Livelihood" data-bp="https://perfectnations.com/blueprints/cote-d-ivoire/" data-q="cote d ivoire the cocoa classroom fund"><div class="sn-c__k"><b>C&#244;te d&#8217;Ivoire</b><span>Solution No. 06</span></div><h3><a href="#solution-06">The Cocoa Classroom Fund</a></h3><p class="sn-c__i">The buyers of Ivorian cocoa help finance schools that are rewarded as children learn to read.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>80% of Ivorian children could not read a simple text by the end of primary school in 2019.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Education">Education</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="5" data-std="Shelter;Water" data-bp="https://perfectnations.com/blueprints/colombia/" data-q="colombia the barrio bonds"><div class="sn-c__k"><b>Colombia</b><span>Solution No. 05</span></div><h3><a href="#solution-05">The Barrio Bonds</a></h3><p class="sn-c__i">Cities issue bonds for toilets, sewers and safer homes, and new transit lines help finance them.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 43 million Colombians, 81 in every hundred, have no safely managed toilet at home.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Shelter">Shelter</li><li>Water</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="4" data-std="Energy;Livelihood" data-bp="https://perfectnations.com/blueprints/burundi/" data-q="burundi light for every hill"><div class="sn-c__k"><b>Burundi</b><span>Solution No. 04</span></div><h3><a href="#solution-04">Light for Every Hill</a></h3><p class="sn-c__i">Solar mini-grids and electric cooking reach the hill villages, financed connection by connection.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>Almost every Burundian, 14.4 million people, cooks without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="3" data-std="Livelihood" data-bp="https://perfectnations.com/blueprints/botswana/" data-q="botswana the diamond enterprise dividend"><div class="sn-c__k"><b>Botswana</b><span>Solution No. 03</span></div><h3><a href="#solution-03">The Diamond Enterprise Dividend</a></h3><p class="sn-c__i">A larger share of every diamond becomes equity and credit for Batswana firms that will outlast the mines.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 1.6 million Batswana live below US$8.30 a day, on the 2015 survey.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Livelihood">Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="2" data-std="Energy;Health" data-bp="https://perfectnations.com/blueprints/bangladesh/" data-q="bangladesh the clean kitchen fund"><div class="sn-c__k"><b>Bangladesh</b><span>Solution No. 02</span></div><h3><a href="#solution-02">The Clean Kitchen Fund</a></h3><p class="sn-c__i">Every family that leaves wood and dung behind earns a carbon credit that finances the next kitchen.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 125 million Bangladeshis, 71 in every hundred, cook without clean fuel or technology.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Energy">Energy</li><li>Health</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-<li class="sn-c" hidden data-no="1" data-std="Food;Livelihood" data-bp="https://perfectnations.com/blueprints/angola/" data-q="angola the lobito food corridor"><div class="sn-c__k"><b>Angola</b><span>Solution No. 01</span></div><h3><a href="#solution-01">The Lobito Food Corridor</a></h3><p class="sn-c__i">Oil revenue stands behind the loans that turn the Lobito railway into a corridor of farms, mills and markets.</p><dl class="sn-c__x"><div><dt>The challenge</dt><dd>About 29 million Angolans, three in four, are moderately or severely food insecure.</dd></div><div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span><a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div></dl><div class="sn-c__ft"><ul class="sn-std"><li class="is-lead" title="Designed for Food">Food</li><li>Livelihood</li></ul><span class="sn-c__go">Read the Solution</span></div></li>
-      </ol>
-      <p class="sn-empty" id="snSEmpty" hidden>No Solution matches that yet. <a href="https://perfectnations.com/blueprints/">See every nation</a></p>
-      <div class="sn-cfoot"><span id="snSNote">Every challenge is sourced.</span><button type="button" class="sn-more" id="snSMore" hidden>Show all Solutions</button><a class="sn-pro" href="https://perfectnations.com/membership/">Open the Data Room</a></div>
     </div>
   </section>
 </div>
@@ -944,101 +949,139 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function rise(nodes) { if (!io) { return; } Array.prototype.forEach.call(nodes, function (n) { if (!n.classList.contains('sn-rv')) { n.classList.add('sn-rv'); io.observe(n); } }); }
 
-  /* ===== 2 THE SOLUTIONS: one Perfect Nations Solution for every nation ===== */
-  var cl = document.getElementById('snCList'), sFil = document.getElementById('snSFil'), sMore = document.getElementById('snSMore');
-  var sq = document.getElementById('snQ'), sEmpty = document.getElementById('snSEmpty');
-  var cards = [], solState = { std: 'all', q: '', all: false }, NAT = null;
-  function cardStd(c) { return (c.getAttribute('data-std') || '').split(';').filter(Boolean); }
-  /* the standard a Solution is designed for: the first in its list (the one its challenge names) */
-  function cardLead(c) { return cardStd(c)[0] || ''; }
+  /* ===== 2 CONCEPTS: the ideas Perfect Nations proposes, not yet in place (v11.1) =====
+     A Concept is a designed Solution that carries a "concept" block (tools/concepts.py); nothing else is drawn. */
+  var ccl = document.getElementById('snCList'), cFil = document.getElementById('snCFil'), cEmpty = document.getElementById('snCEmpty'),
+      cMore = document.getElementById('snCMore');
+  var concepts = [], cState = { std: 'all', all: false }, C_LIMIT = phone ? 2 : 4;
+  var STATUS = ['Concept', 'Taken up', 'In place'], LABEL = 'A Perfect Nations Concept';
+  var OPEN_LINE = 'Open to any nation or financier to take forward. Not investment advice.';
   function stdList(stds) {
     var ul = el('ul', 'sn-std');
     (stds || []).forEach(function (x, i) { var li = el('li', i ? '' : 'is-lead', x); if (!i) { li.title = 'Designed for ' + x; } ul.appendChild(li); });
     return ul;
   }
-  /* v10.0: What Perfect Nations advises is in the Data Room; the page never draws it */
-  var PRO = SITE + '/membership/';
-  function lockRow() {
-    var d = el('div', 'sn-lock'), dd = el('dd'), bar = el('span', 'sn-lockbar'), a = el('a', '', 'In the Data Room');
-    bar.setAttribute('aria-hidden', 'true'); a.href = PRO;
-    d.appendChild(el('dt', '', 'What Perfect Nations advises')); dd.appendChild(bar); dd.appendChild(a); d.appendChild(dd);
-    return d;
+  /* the same reading as tools/concepts.py: the Concept's own words first, then the Solution's */
+  function conOf(s) {
+    var c = s && s.concept;
+    if (!c || !isDesign(s) || !isDate(c.approved) || !(+c.no > 0)) { return null; }
+    var st = STATUS.indexOf(c.status) > -1 ? c.status : 'Concept';
+    var step = c.step && c.step.text && safe(c.step.url) && isDate(c.step.date) ? c.step : null;
+    if (st !== 'Concept' && !step) { st = 'Concept'; }
+    var x = { no: +c.no, solution: +s.no, approved: c.approved, status: st, step: step, nation: s.nation || '', blueprint: s.blueprint || '',
+      title: c.title || s.title || '', standards: (c.standards || s.standards || []).map(std), standfirst: c.standfirst || s.standfirst || '',
+      challenge: c.challenge || s.challenge || '', proposes: c.proposes || s.advises || '', who: c.who || '', first: c.first || s.first || '',
+      figure: c.figure || s.figure || '', caption: c.caption || s.caption || '', proof: c.proof || s.proof || null,
+      sources: (c.sources || s.sources || []).filter(function (y) { return y && safe(y.url); }) };
+    return x.title && x.challenge && x.proposes ? x : null;
   }
-  function solCard(s) {
-    var li = el('li', 'sn-c'), no = +s.no;
-    li._d = s; li.setAttribute('data-no', String(no)); li.setAttribute('data-std', (s.standards || []).join(';'));
-    if (safe(s.blueprint)) { li.setAttribute('data-bp', s.blueprint); }
-    li.setAttribute('data-q', nrm((s.nation || '') + ' ' + (s.title || '')));
-    var k = el('div', 'sn-c__k'); k.appendChild(el('b', '', s.nation || '')); k.appendChild(el('span', '', 'Solution No. ' + pad(no))); li.appendChild(k);
-    var h = el('h3'), a = el('a', '', s.title); a.href = '#solution-' + pad(no); h.appendChild(a); li.appendChild(h);
-    if (s.standfirst) { li.appendChild(el('p', 'sn-c__i', s.standfirst)); }
-    var dl = el('dl', 'sn-c__x');
-    if (s.challenge) { var cd = el('div'); cd.appendChild(el('dt', '', 'The challenge')); cd.appendChild(el('dd', '', s.challenge)); dl.appendChild(cd); }
-    dl.appendChild(lockRow());
-    li.appendChild(dl);
-    var ft = el('div', 'sn-c__ft');
-    ft.appendChild(stdList(s.standards)); ft.appendChild(el('span', 'sn-c__go', 'Read the Solution')); li.appendChild(ft);
-    return li;
+  function row(dl, title, nodes, cls) {
+    var w = el('div', cls || ''), dd = el('dd');
+    nodes.forEach(function (n) { dd.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); });
+    w.appendChild(el('dt', '', title)); w.appendChild(dd); dl.appendChild(w);
   }
-  function solFilters() {
-    if (!sFil) { return; }
-    var tally = {}; cards.forEach(function (c) { var x = cardLead(c); if (x) { tally[x] = (tally[x] || 0) + 1; } });
+  function conCard(c) {
+    var art = el('article', 'sn-con'); art.id = 'concept-' + pad(c.no);
+    art._d = c; art.setAttribute('data-no', String(c.no)); art.setAttribute('data-sol', String(c.solution)); art.setAttribute('data-std', c.standards.join(';'));
+    var h = el('header', 'sn-con__h'), k = el('p', 'sn-con__k');
+    k.appendChild(el('b', '', LABEL)); k.appendChild(el('span', '', 'No. ' + pad(c.no))); k.appendChild(el('span', '', c.nation));
+    var t = el('time', '', shortDate(c.approved)); t.setAttribute('datetime', c.approved); k.appendChild(t); h.appendChild(k);
+    h.appendChild(el('h3', '', c.title));
+    if (c.standfirst) { h.appendChild(el('p', 'sn-con__i', c.standfirst)); }
+    if (c.figure) { var f = el('p', 'sn-con__fig'); f.appendChild(el('b', money(c.figure) ? 'is-money' : '', c.figure)); if (c.caption) { f.appendChild(el('span', '', c.caption)); } h.appendChild(f); }
+    var path = el('ol', 'sn-con__path'), at = STATUS.indexOf(c.status); path.setAttribute('aria-label', 'Where this Concept stands');
+    STATUS.forEach(function (x, i) { var li = el('li', i === at ? 'is-on' : (i < at ? 'is-done' : ''), x); if (i === at) { li.setAttribute('aria-current', 'step'); } path.appendChild(li); });
+    h.appendChild(path); h.appendChild(stdList(c.standards)); art.appendChild(h);
+    var dl = el('dl', 'sn-con__x'), s0 = c.sources[0];
+    row(dl, 'The challenge', s0 ? [c.challenge + ' ', link(s0.label || 'Source', s0.url)] : [c.challenge]);
+    row(dl, 'What Perfect Nations proposes', [c.proposes]);
+    if (c.who) { row(dl, 'Who could take it forward', [c.who]); }
+    if (c.first) { row(dl, 'The first step', [c.first]); }
+    var pr = c.proof;
+    if (pr && pr.name && safe(pr.url)) {
+      var bits = [];
+      if (pr.figure) { bits.push(el('b', money(pr.figure) ? 'is-money' : '', pr.figure)); bits.push(' '); }
+      bits.push(pr.name + ', ' + (pr.where || '') + ', ' + (pr.year || '') + (pr.label ? ': ' + pr.label + '.' : '') + ' ');
+      bits.push(link(pr.source || 'Source', pr.url));
+      row(dl, 'The deal that shows it can work', bits);
+    }
+    if (c.step && c.status !== 'Concept') { row(dl, c.status, [shortDate(c.step.date) + ': ' + c.step.text + ' ', link(c.step.source || 'Source', c.step.url)], 'is-step'); }
+    art.appendChild(dl);
+    var ft = el('footer', 'sn-con__ft'), acts = el('div', 'sn-con__acts');
+    ft.appendChild(el('p', 'sn-con__open', OPEN_LINE));
+    var go = el('a', 'sn-btn', 'Discuss this Concept'); go.href = SITE + '/contact/?about=solution-' + c.solution + '&country=' + encodeURIComponent(c.nation); acts.appendChild(go);
+    if (safe(c.blueprint)) { var bp = el('a', 'sn-btn sn-btn--line', 'The ' + c.nation + ' blueprint'); bp.href = c.blueprint; acts.appendChild(bp); }
+    ft.appendChild(acts);
+    if (c.sources.length) {
+      var sp = el('p', 'sn-con__src'); sp.appendChild(document.createTextNode('Sources: '));
+      c.sources.forEach(function (y, i) { if (i) { sp.appendChild(document.createTextNode(' ' + DOT + ' ')); } sp.appendChild(link(y.label || y.url, y.url)); });
+      ft.appendChild(sp);
+    }
+    art.appendChild(ft);
+    return art;
+  }
+  function conLead(c) { return (c.getAttribute('data-std') || '').split(';')[0] || ''; }
+  function conFilters() {
+    if (!cFil) { return; }
+    var tally = {}; concepts.forEach(function (c) { var x = conLead(c); if (x) { tally[x] = (tally[x] || 0) + 1; } });
     var keys = ORDER.filter(function (x) { return tally[x]; });
-    sFil.textContent = ''; sFil.hidden = keys.length < 2; if (sFil.hidden) { return; }
-    [['all', 'All', cards.length]].concat(keys.map(function (x) { return [x, x, tally[x]]; })).forEach(function (e) {
-      var b = el('button', 'sn-chip' + (e[0] === solState.std ? ' is-on' : '')); b.type = 'button';
-      b.setAttribute('aria-pressed', e[0] === solState.std ? 'true' : 'false');
+    cFil.textContent = ''; cFil.hidden = keys.length < 2; if (cFil.hidden) { return; }
+    [['all', 'All', concepts.length]].concat(keys.map(function (x) { return [x, x, tally[x]]; })).forEach(function (e) {
+      var b = el('button', 'sn-chip' + (e[0] === cState.std ? ' is-on' : '')); b.type = 'button';
+      b.setAttribute('aria-pressed', e[0] === cState.std ? 'true' : 'false');
       b.appendChild(document.createTextNode(e[1] + ' ')); b.appendChild(el('span', '', e[2]));
-      b.addEventListener('click', function () { setStd(e[0]); });
-      sFil.appendChild(b);
+      b.addEventListener('click', function () { conStd(e[0]); });
+      cFil.appendChild(b);
     });
   }
-  function setStd(s) { solState.std = ORDER.indexOf(s) > -1 ? s : 'all'; solFilters(); solApply(); }
-  function solApply() {
-    var n = 0, cut = 0, first = null, open = phone || solState.all || solState.std !== 'all' || !!solState.q;
-    cards.forEach(function (c) {
-      var ok = (solState.std === 'all' || cardLead(c) === solState.std) && (!solState.q || (c.getAttribute('data-q') || '').indexOf(solState.q) > -1);
+  function conStd(x) { cState.std = ORDER.indexOf(x) > -1 ? x : 'all'; conFilters(); conApply(); }
+  function conApply() {
+    var n = 0, cut = 0;
+    concepts.forEach(function (c) {
+      var ok = cState.std === 'all' || conLead(c) === cState.std;
       if (ok) { n++; }
-      var show = ok && (open || n <= SOL_LIMIT);
+      var show = ok && (cState.all || cState.std !== 'all' || n <= C_LIMIT);
       if (ok && !show) { cut++; }
-      c.hidden = !show; c.classList.toggle('is-hit', !!solState.q && ok);
-      c.classList.remove('sn-c--lead');
-      if (show && !first) { first = c; }
+      c.hidden = !show;
     });
-    if (first && !solState.q && n > 2) { first.classList.add('sn-c--lead'); }
-    if (sMore) { sMore.hidden = cut === 0; sMore.textContent = 'Show all ' + n + ' Solutions'; }
-    if (sEmpty) { sEmpty.hidden = n !== 0; }
-    if (cl && phone) { cl.scrollLeft = 0; }
+    if (cMore) { cMore.hidden = cut === 0; cMore.textContent = 'Show all ' + n + ' Concepts'; }
+    if (cEmpty) {
+      cEmpty.textContent = '';
+      cEmpty.hidden = n !== 0;
+      if (n === 0) {
+        cEmpty.appendChild(document.createTextNode(concepts.length ? 'No Concept for ' + cState.std.toLowerCase() + ' yet. A new Concept every Monday. ' : 'The first Concept is in preparation. A new Concept every Monday.'));
+        if (concepts.length) { var b = el('button', 'sn-link', 'See every Concept'); b.type = 'button'; b.addEventListener('click', function () { conStd('all'); }); cEmpty.appendChild(b); }
+      }
+    }
     return n;
   }
-  function solArrange() {
-    if (!cl) { return; }
-    cards = Array.prototype.slice.call(cl.querySelectorAll('.sn-c'));
-    cards.sort(function (a, b) { return +b.getAttribute('data-no') - +a.getAttribute('data-no'); });
-    cards.forEach(function (c) { cl.appendChild(c); });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-count-s],[data-count-s2]'), function (x) { x.textContent = String(cards.length); });
-    solFilters(); solApply(); rise(cards);
+  function conArrange() {
+    if (!ccl) { return; }
+    concepts = Array.prototype.slice.call(ccl.querySelectorAll('.sn-con'));
+    concepts.sort(function (a, b) { return +b.getAttribute('data-no') - +a.getAttribute('data-no'); });
+    concepts.forEach(function (c) { ccl.appendChild(c); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-count-c]'), function (x) { x.textContent = String(concepts.length); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-count-cw]'), function (x) { x.textContent = concepts.length === 1 ? 'Concept' : 'Concepts'; });
+    conFilters(); conApply(); rise(concepts);
   }
-  if (sMore) { sMore.addEventListener('click', function () { solState.all = true; solApply(); }); }
-  if (sq) {
-    var qt = 0;
-    sq.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { solState.q = nrm(sq.value); solApply(); }, 110); });
-    sq.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { sq.value = ''; solState.q = ''; solApply(); }
-      if (e.key === 'Enter') {
-        e.preventDefault(); solState.q = nrm(sq.value); solApply();
-        var hits = cards.filter(function (c) { return !c.hidden; });
-        if (hits.length === 1) { openFor(hits[0], sq); }
-      }
-    });
+  function conFind(test) { var hit = null; concepts.forEach(function (c) { if (!hit && test(c)) { hit = c; } }); return hit; }
+  /* #concept-NN opens one; #concepts-water (any standard) filters the column; an old #solution-NN link opens its
+     Concept, or the column when that Solution is not a Concept */
+  function goConcept(h, quiet) {
+    var sec = document.getElementById('concepts'); if (!sec) { return false; }
+    var m, card = null, hash = '#concepts';
+    concepts.forEach(function (c) { c.classList.remove('is-hit'); });
+    if ((m = /^#concept-(\d+)$/.exec(h))) { card = conFind(function (c) { return +c.getAttribute('data-no') === +m[1]; }); }
+    else if ((m = /^#solution-(\d+)$/.exec(h))) { card = conFind(function (c) { return +c.getAttribute('data-sol') === +m[1]; }); }
+    else if ((m = /^#concepts-([a-z]+)$/.exec(h))) { var x = m[1].charAt(0).toUpperCase() + m[1].slice(1); if (ORDER.indexOf(x) > -1) { conStd(x); hash = h; } }
+    if (card) { cState.std = 'all'; cState.all = true; conFilters(); conApply(); card.classList.add('is-hit'); hash = '#' + card.id; }
+    try { history.replaceState(null, '', hash); } catch (e) {}
+    var to = card || sec;
+    try { to.scrollIntoView({ behavior: (still || quiet) ? 'auto' : 'smooth', block: 'start' }); } catch (e) { to.scrollIntoView(); }
+    return true;
   }
-  Array.prototype.forEach.call(root.querySelectorAll('[data-go]'), function (a) {
-    a.addEventListener('click', function () { if (sq) { sq.value = ''; solState.q = ''; } setStd(a.getAttribute('data-go')); });
-  });
-  Array.prototype.forEach.call(root.querySelectorAll('[data-find]'), function (a) {
-    a.addEventListener('click', function () { setTimeout(function () { if (sq) { try { sq.focus({ preventScroll: true }); } catch (e) { sq.focus(); } } }, still ? 0 : 450); });
-  });
-  solArrange();
+  if (cMore) { cMore.addEventListener('click', function () { cState.all = true; conApply(); }); }
+  conArrange();
 
   /* ===== THE DEAL NOTES ===== */
   var dlist = document.getElementById('snDList'), dnotes = [];
@@ -1078,22 +1121,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return rd;
   }
   function sec(title, body) { var s = el('section', 'rd-sec'); s.appendChild(el('h3', '', title)); if (body) { s.appendChild(body); } return s; }
-  function natOf(name) { var n = null; ((NAT && NAT.nations) || []).forEach(function (x) { if (x && x.name === name) { n = x; } }); return n; }
-  function sevenBox(n) {
-    var box = el('div', 'rd-7');
-    (n.seven || []).forEach(function (s) {
-      var row = el('div', s[0] === n.standard ? 'is-far' : '');
-      row.appendChild(el('span', '', s[0] + (s[0] === n.standard ? ' ' + DOT + ' furthest' : '')));
-      var bar = el('i'); bar.setAttribute('aria-hidden', 'true');
-      if (typeof s[2] === 'number') { bar.style.setProperty('--v', Math.max(2, Math.min(100, s[2])) + '%'); }
-      row.appendChild(bar);
-      var v = s[1] || 'Not measured';
-      if (safe(s[5])) { var a = link(v, s[5]); a.title = (s[3] ? s[3] + '. ' : '') + (s[4] || ''); row.appendChild(a); }
-      else { row.appendChild(el('em', '', v)); }
-      box.appendChild(row);
-    });
-    return box;
-  }
   function show(d, from, hash) {
     var r = reader(), q = function (s) { return r.querySelector(s); };
     rdLast = from || null;
@@ -1110,35 +1137,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       ss.forEach(function (s, i) { if (i) { src.appendChild(document.createTextNode(' ' + DOT + ' ')); } src.appendChild(link(s.label || s.url, s.url)); });
     }
     src.hidden = !ss.length;
-  }
-  function openDesign(d, from) {
-    var r = reader(), q = function (s) { return r.querySelector(s); };
-    var k = q('.rd-k'); k.textContent = '';
-    k.appendChild(el('b', '', 'Perfect Nations Solution No. ' + pad(d.no))); k.appendChild(el('span', '', d.nation || ''));
-    if (isDate(d.date)) { k.appendChild(el('span', '', longDate(d.date))); }
-    q('#snRdH').textContent = d.title; q('.rd-s').textContent = d.standfirst || '';
-    var brief = q('.rd-brief'), dl = q('.rd-brief dl'); dl.textContent = ''; brief.hidden = false;
-    brief.querySelector('p').textContent = 'The Solution';
-    var src0 = (d.sources || [])[0];
-    [['The challenge', d.challenge, src0]].forEach(function (x) {
-      if (!x[1]) { return; } var w = el('div', x[3] || ''), dd = el('dd', '', x[1] + ' ');
-      if (x[2] && safe(x[2].url)) { var sa = link(x[2].label || 'Source', x[2].url); sa.style.color = '#E3C258'; dd.appendChild(sa); }
-      w.appendChild(el('dt', '', x[0])); w.appendChild(dd); dl.appendChild(w);
-    });
-    var more = q('.rd-more'); more.textContent = '';
-    if ((d.standards || []).length) { var su = el('ul', 'rd-std'); d.standards.forEach(function (s) { su.appendChild(el('li', '', s)); }); more.appendChild(su); }
-    var lk = el('div', 'rd-lock'), lp = el('p', '', 'What Perfect Nations advises, how it works, the deal that proves it and the first move are in the Data Room.'), la = el('a', 'rd-lock__go', 'Open the Data Room');
-    la.href = PRO; lk.appendChild(el('span', 'rd-lock__k', 'Investor Portal')); lk.appendChild(lp); lk.appendChild(la); more.appendChild(lk);
-    var n = natOf(d.nation);
-    if (n && (n.seven || []).length) { more.appendChild(sec('Where ' + d.nation + ' stands on the seven standards', sevenBox(n))); }
-    if (n && n.at_work && safe(n.at_work.url)) {
-      var w = el('p'); w.appendChild(document.createTextNode(n.at_work.name + (n.at_work.amount ? ', ' + n.at_work.amount : '') + (n.at_work.status ? ' (' + n.at_work.status.toLowerCase() + ')' : '') + '. '));
-      w.appendChild(link('Source', n.at_work.url)); more.appendChild(sec('Already at work in ' + d.nation, w));
-    }
-    sources(r, d.sources);
-    var bp = q('.rd-bp'); bp.hidden = !safe(d.blueprint); if (safe(d.blueprint)) { bp.href = d.blueprint; bp.textContent = 'Open the ' + d.nation + ' blueprint'; }
-    var cta = q('.rd-cta'); cta.href = SITE + '/contact/?about=solution-' + (+d.no) + (d.nation ? '&country=' + encodeURIComponent(d.nation) : ''); cta.textContent = 'Discuss this Solution';
-    show(d, from, '#solution-' + pad(d.no));
   }
   function openDeal(d, from) {
     var r = reader(), q = function (s) { return r.querySelector(s); };
@@ -1172,13 +1170,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
     if (rdLast && rdLast.focus) { rdLast.focus(); }
   }
-  /* a card written into the page (before the live file is read) opens from its own words */
-  function fromCard(c) {
-    var g = function (s) { var x = c.querySelector(s); return x ? x.textContent : ''; }, dd = c.querySelectorAll('.sn-c__x dd');
-    return { no: +c.getAttribute('data-no'), nation: g('.sn-c__k b'), title: g('h3'), standfirst: g('.sn-c__i'),
-      challenge: dd[0] ? dd[0].textContent : '', standards: cardStd(c), blueprint: c.getAttribute('data-bp') || '' };
-  }
-  function openFor(c, from) { if (c) { openDesign(c._d || fromCard(c), from || c.querySelector('h3 a')); } }
   function findCard(list, no) { var hit = null; list.forEach(function (c) { if (+c.getAttribute('data-no') === +no) { hit = c; } }); return hit; }
   function goDeal(no, from) {
     var c = findCard(dnotes, no); if (!c || !c._d) { return false; }
@@ -1187,14 +1178,15 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return false;
   }
   root.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#solution-"],a[href^="#deal-"],a[href^="#dispatch-"]') : null; if (!a) { return; }
-    var m = /^#(solution|deal|dispatch)-(\d+)$/.exec(a.getAttribute('href')); if (!m) { return; }
-    if (m[1] === 'solution') { var c = findCard(cards, m[2]); if (c) { e.preventDefault(); openFor(c, a); } }
-    else if (goDeal(m[2], a)) { e.preventDefault(); }
+    var a = e.target.closest ? e.target.closest('a[href^="#solution-"],a[href^="#deal-"],a[href^="#dispatch-"],a[href^="#concept"]') : null; if (!a) { return; }
+    var h = a.getAttribute('href');
+    if (/^#(concept|solution-)/.test(h)) { if (goConcept(h)) { e.preventDefault(); } return; }
+    var m = /^#(deal|dispatch)-(\d+)$/.exec(h); if (m && goDeal(m[2], a)) { e.preventDefault(); }
   });
   function deepLink() {
-    var m = /^#(solution|deal|dispatch)-(\d+)$/.exec(window.location.hash || ''); if (!m) { return; }
-    if (m[1] === 'solution') { var c = findCard(cards, m[2]); if (c) { openFor(c); } } else { goDeal(m[2]); }
+    var h = window.location.hash || '';
+    if (/^#(concept|solution-)/.test(h)) { goConcept(h, true); return; }
+    var m = /^#(deal|dispatch)-(\d+)$/.exec(h); if (m) { goDeal(m[2]); }
   }
 
   /* ===== 4 THE WIRE: newspaper briefs, latest first (v11.0) ===== */
@@ -1335,7 +1327,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   wSetup();
 
-  /* THE TICKER: the tape: the five latest deals, then three Solutions, read from the page */
+  /* THE TICKER: the tape: the five latest deals, then the three newest Concepts, read from the page */
   function ticker() {
     var track = root.querySelector('.sn-tick__track'); if (!track) { return; }
     var items = [];
@@ -1343,10 +1335,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       var a = w.querySelector('h3 a'), s = w.querySelector('.sn-w__src'); if (!a) { return; }
       var x = link(a.textContent, a.href); x.appendChild(el('span', '', s ? s.textContent.replace(/^Via\s+/, '') : '')); items.push(x);
     });
-    cards.slice(0, 3).forEach(function (c) {
-      var d = c._d || {}, a = c.querySelector('h3 a'); if (!a) { return; }
-      var x = el('a', '', 'Solution No. ' + pad(c.getAttribute('data-no')) + ': ' + a.textContent); x.href = a.getAttribute('href');
-      x.appendChild(el('span', '', d.nation || ((c.querySelector('.sn-c__k b') || {}).textContent || ''))); items.push(x);
+    concepts.slice(0, 3).forEach(function (c) {
+      var h3 = c.querySelector('h3'), nat = c.querySelectorAll('.sn-con__k span')[1]; if (!h3) { return; }
+      var x = el('a', '', 'Concept No. ' + pad(c.getAttribute('data-no')) + ': ' + h3.textContent); x.href = '#' + c.id;
+      x.appendChild(el('span', '', nat ? nat.textContent : '')); items.push(x);
     });
     if (!items.length) { return; }
     track.textContent = '';
@@ -1357,9 +1349,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
 
   /* ===== THE LIVE RECORD =====
-     On every visit the page reads data/state-of-nations.json (the Solutions, the Deal Notes and the wire)
-     and data/solutions-by-nation.json (the seven standards of each nation) from the Perfect Nations GitHub
-     repository; if a file cannot be read, the copy above stays. */
+     On every visit the page reads data/state-of-nations.json (the Concepts, the Deal Notes and the wire) from the
+     Perfect Nations GitHub repository; if it cannot be read, the copy above stays. */
   function feedsOf(attr) { return (root.getAttribute(attr) || '').split(/\s+/).filter(safe); }
   /* v9.0: every text from the data passes noSI() first; the rule is in tools/no_si.py (16 Nov 2026) */
   var NOSI_T = /super ?intelligence|\(SI\)|\bSI\b(?![.\-\/=])/i;
@@ -1386,10 +1377,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       topStory(ws);
     }
     var all = (d.dispatches || []).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date); });
-    var ds = all.filter(isDesign);
-    if (ds.length >= 3 && cl) {
-      var f2 = document.createDocumentFragment(); ds.forEach(function (x) { f2.appendChild(solCard(x)); });
-      cl.textContent = ''; cl.appendChild(f2); solArrange();
+    if (ccl && (d.dispatches || []).length) {
+      var f2 = document.createDocumentFragment();
+      all.map(conOf).filter(Boolean).forEach(function (c) { f2.appendChild(conCard(c)); });
+      ccl.textContent = ''; ccl.appendChild(f2); conArrange();
     }
     var deals = (d.deals || []).concat(all.filter(function (x) { return !isDesign(x); })).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date); });
     if (deals.length && dlist) {
@@ -1422,7 +1413,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function warn(m, e) { if (window.console) { console.warn('[pn-son] ' + m, e && e.message); } }
   var postsP = getPosts().catch(function (e) { warn('archive posts not read:', e); return null; });
-  getJSON(feedsOf('data-nations'), 0).then(function (d) { if (d && d.page === 'solutions-by-nation') { NAT = d; } }).catch(function (e) { warn('nation record not read; the Solutions show without the seven standards:', e); });
   getJSON(feedsOf('data-feed'), 0)
     .then(function (d) { try { useFeed(d); } catch (e) { warn('live record not used:', e); } })
     .catch(function (e) { warn('live record not read; the page shows its own copy:', e); })
