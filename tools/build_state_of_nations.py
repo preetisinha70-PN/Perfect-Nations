@@ -61,7 +61,7 @@ OUT = PAGES / 'state-of-nations.html'
 NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 
-VERSION = '10.3'  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '10.4'  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
@@ -421,29 +421,52 @@ def wire_item(w):
     if w.get('where'):
         meta += '<span>%s</span>' % a(w['where'])
     return ''.join([
-        '<li class="sn-w" data-type="%s" data-region="%s" data-nation="%s">' % (
-            a(w.get('type', '')), a(w.get('region', '')), a(';'.join(w.get('nations') or []))),
+        '<li class="sn-w" data-type="%s" data-region="%s" data-nation="%s"%s>' % (
+            a(w.get('type', '')), a(w.get('region', '')), a(';'.join(w.get('nations') or [])),
+            ' data-sov="1"' if w.get('sovereign') is True else ''),
         '<time datetime="%s"><b>%d</b>%s %s</time>' % (a(w['date']), int(d[2]), MONTHS[int(d[1]) - 1][:3], d[0]),
         '<div><p class="sn-w__m">%s</p>' % meta,
         '<h3><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h3>' % (a(w['url']), a(w['title'])),
         '<p class="sn-w__by">%s</p></div></li>' % names])
 
 
+def sov_first(ws):
+    """v10.4: the deals nations do themselves ("sovereign": true) first, then the rest, each newest first."""
+    ws = sorted(ws, key=lambda w: w.get('date', ''), reverse=True)
+    return [w for w in ws if w.get('sovereign') is True] + [w for w in ws if w.get('sovereign') is not True]
+
+
+def wire_head(sov, count):
+    return '<li class="sn-wg%s"><b>%s</b><span>%d</span></li>' % (
+        ' sn-wg--sov' if sov else '', 'Done by nations themselves' if sov else 'With development banks and investors', count)
+
+
 def wire(son):
     ws = [w for w in son.get('wire', []) if re.match(r'^\d{4}-\d{2}-\d{2}$', str(w.get('date', ''))) and str(w.get('url', '')).startswith('https://')]
-    ws.sort(key=lambda w: w['date'], reverse=True)
+    ws = sov_first(ws)
     nats = set()
     for w in ws:
         for n in w.get('nations') or []:
             nats.add(n.strip().lower())
-    return '\n'.join(wire_item(w) for w in ws[:WIRE_STATIC]), len(ws), len(nats)
+    n_sov = sum(1 for w in ws if w.get('sovereign') is True)
+    out, head = [], False
+    for w in ws[:WIRE_STATIC]:
+        if n_sov and w.get('sovereign') is True and not out:
+            out.append(wire_head(True, n_sov))
+        if n_sov and w.get('sovereign') is not True and not head:
+            out.append(wire_head(False, len(ws) - n_sov)); head = True
+        out.append(wire_item(w))
+    if n_sov and not head:
+        # the second heading carries its count for the page script, hidden while none of its deals is written in
+        out.append(wire_head(False, len(ws) - n_sov).replace('<li class="sn-wg"', '<li class="sn-wg" hidden', 1))
+    return '\n'.join(out), len(ws), len(nats)
 
 
 def ticker(son):
     items = []
     for s in designs(son)[:3]:
         items.append('<a href="#solution-%02d">Solution No. %02d: %s<span>%s</span></a>' % (s['no'], s['no'], a(s['title']), a(s.get('nation', ''))))
-    ws = sorted(son.get('wire', []), key=lambda w: w.get('date', ''), reverse=True)[:TICK_WIRE]
+    ws = sov_first(son.get('wire', []))[:TICK_WIRE]
     for w in ws:
         items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
     dup = ''.join(re.sub(r'^<a ', '<a tabindex="-1" ', x) for x in items)
