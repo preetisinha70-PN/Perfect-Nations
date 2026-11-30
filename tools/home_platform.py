@@ -219,6 +219,7 @@ def build():
                    'Innovator &#183; %s' % ', '.join(s for s in di.STANDARDS if s in x['standards']), 2,
                    ' '.join([x.get('where', '')] + list(x.get('tech', [])) + [x['org']]).lower()])
     for label, url, words in [('BASE: the seven standards', 'food', 'base basic standards for everyone seven standards sdgs pillars'),
+                              ('The Pipeline', 'pipeline', 'pipeline coming to market issuance eurobonds refinancing maturities swaps guarantees comparable deals'),
                               ('League Tables', 'league-tables', 'rankings ranked league funders investors'),
                               ('Funder Profiles', 'funders', 'funders investors directory profiles'),
                               ('Innovator Profiles', 'innovators', 'innovators technology ai robotics enterprises social enterprises solar mobile money'),
@@ -262,7 +263,8 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.2 - 2026-11-29\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.3 - 2026-11-30\n'
+        'v1.3 (homepage v15.5, 30 Nov 2026): The Pipeline (/pipeline/) joins the quick links and the search.\n'
         'v1.2 (homepage v15.3, 29 Nov 2026), Preeti Sinha, President and CEO: BASE, Basic Standards for Everyone: the seven\n'
         '  standards carry their BASE numbers, and the Enablers (every development deal that serves no BASE standard\n'
         '  directly) follow the tiles and join the search.\n'
@@ -283,6 +285,7 @@ def build():
         'placeholder="Search a nation, a funder or a standard" aria-label="Search nations, funders and standards" '
         'aria-controls="pp-res"><ul class="pp-res" id="pp-res" hidden></ul></div>\n'
         '    <div class="pp-quick"><a class="pp-chip" href="https://perfectnations.com/league-tables/">League Tables</a>'
+        '<a class="pp-chip" href="https://perfectnations.com/pipeline/">The Pipeline</a>'
         '<a class="pp-chip" href="https://perfectnations.com/funders/">Funder Profiles</a>'
         '<a class="pp-chip" href="https://perfectnations.com/innovators/">Innovator Profiles</a>'
         '<a class="pp-chip" href="https://perfectnations.com/state-of-nations/">State of Nations</a>'

@@ -1,0 +1,89 @@
+{
+  "page": "pipeline-rules",
+  "updated": "2026-11-30",
+  "about": "The rules of the PN Pipeline (Preeti Sinha, President and CEO, 29 Nov 2026: \"build the PN Pipeline of most interest to investment banks to earn fees and those announced by sovereigns from all the 195 open blueprints\"). A deal joins the Pipeline when it is a product an investment bank arranges, and it is coming to market when its status says it has not closed. Read by tools/build_pn_pipeline.py; kept by the Pipeline Steward.",
+  "products": [
+    {
+      "key": "lm",
+      "label": "Liability management and swaps",
+      "short": "Buybacks, exchanges and debt swaps",
+      "match": "\\b(buy-?backs?|bought back|tender offers?|exchange offers?|debt[- ]for[- ][a-z]+|debt swaps?|debt conversions?|liability management|consent solicitations?|(debt|bond|eurobond) restructuring|restructuring of (its|the) (debt|bonds|eurobonds?))\\b"
+    },
+    {
+      "key": "labelled",
+      "label": "Green, social and sustainability bonds",
+      "short": "Labelled bonds, loans and frameworks",
+      "match": "\\b(green|social|sustainab[a-z]*|blue|SDG|transition|sustainability-linked|climate|gender) (bonds?|sukuk|notes|gilts?|loans?|bond programme|bond framework|financing framework|finance framework)\\b"
+    },
+    {
+      "key": "bonds",
+      "label": "Bonds and funding plans",
+      "short": "Eurobonds, sukuk, agency bonds and sovereign borrowing plans",
+      "match": "\\b(eurobonds?|bonds?|sukuk|notes due|global notes|gilts?|samurai|panda|schuldschein|medium-term notes|debentures?|funding plan|borrowing plan|financing programme|financing remit|issuance programme|issuance calendar|borrowing programme)\\b"
+    },
+    {
+      "key": "loans",
+      "label": "Guaranteed and commercial loans",
+      "short": "Loans that banks arrange behind a guarantee",
+      "match": "\\b(syndicated|commercial (bank )?loans?|term loans?|club loans?|bridge loans?|policy-based guarantees?|PBG|partial (credit|risk) guarantees?|MIGA|political risk insurance|export credit|ECA-backed|DFC|(debt-for-[a-z]+|bond) guarantees?|[0-9]+-year guarantees?|guaranteed (loan|facility))\\b"
+    },
+    {
+      "key": "ppp",
+      "label": "Project finance and PPPs",
+      "short": "Concessions, power projects, privatisations and listings",
+      "match": "\\b(PPPs?|public-private partnerships?|concessions?|project finance|independent power|IPPs?|financial close|privati[sz][a-z]+|IPO|initial public offering|stake sale|build-operate-transfer)\\b"
+    }
+  ],
+  "exclude": "\\b(treasury bills?|T-bills?|UMOA-Titres|savings bonds?|retail bonds?|humanitarian|grants? for)\\b",
+  "coming": [
+    "Pipeline",
+    "Plan",
+    "Planned",
+    "Proposed",
+    "Budgeted",
+    "Announced",
+    "Loan announced",
+    "Issuing",
+    "Launched",
+    "Mandated",
+    "Scheduled",
+    "Agreed at staff level",
+    "Under negotiation",
+    "Expected",
+    "Under preparation",
+    "Concept",
+    "Concept approved",
+    "Tender",
+    "Tendering",
+    "Bidding",
+    "Preferred bidder",
+    "In preparation",
+    "Negotiating",
+    "Under appraisal",
+    "Projected",
+    "Procurement notice",
+    "Framework",
+    "Restructuring",
+    "Offered",
+    "In contracting",
+    "Investment decision",
+    "Authorised",
+    "Authorized"
+  ],
+  "coming_since": "2025-07",
+  "approved_since": "2025-12",
+  "wall_from": 2027,
+  "wall_to": 2030,
+  "wall_skip_status": [
+    "Bought back",
+    "Closed",
+    "Expired",
+    "Paid",
+    "Completed",
+    "Ended 2025",
+    "Waived"
+  ],
+  "min_usd_m": 20,
+  "short_term": "\\b(364|273|182|91)[- ]days?\\b|\\btreasury bills?\\b",
+  "not_due": "(repurchas|buy[- ]?back|bought back|tender|exchange|over (US )?Treasur|UST|swap)[^·]{0,40}$"
+}
