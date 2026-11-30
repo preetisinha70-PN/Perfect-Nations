@@ -24,7 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '15.4'  # 15.4: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026). 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
+VERSION = '15.5'  # 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
+# 15.4: State of Nations and the Blueprints sit directly under the Capital Wire, before the platform; the hero line names Perfect Nations a new-age sovereign advisory firm (hero v8.4; Preeti Sinha, President and CEO, 30 Nov 2026)
+# 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
 # 14.1: Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
 # 14.0: for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
 # move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
@@ -74,14 +76,14 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 # v9.0 (8 Nov 2026): Assets. Capital. Solutions. (the gold, the laurels, the seven stars).
 ORDER = [
     'nations-menu.html',          # the moving list of 195 nations (also on other pages)
-    'home-hero.html',             # 01 Civilization Re-Defined / Designing the Prosperity of Nations; Subscribe free (v8.3)
+    'home-hero.html',             # 01 Civilization Re-Defined / Designing the Prosperity of Nations; the sovereign advisory line (v8.4)
     'home-capital-wire.html',     # 01b the Capital Wire, the deal tape (kept by the Correspondent)
-    'home-platform.html',         # 01c the platform: search, four numbers, the seven standards, the League Tables in brief (v15.0; written by tools/home_platform.py)
-    'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know (v14.0)
-    'home-blueprints.html',       # 03 Blueprints of Nations
+    'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know (v14.0); directly under the tape since v15.3
+    'home-blueprints.html',       # 03 Blueprints of Nations; directly after State of Nations
     'rule',
-    'home-dataroom.html',         # 04 The Data Room: the four rooms of every nation, with their counts (v14.2; home-membership.html is kept in pages/)
-    'home-convenor.html',         # 05 Perfect Nations, the Convenor: the close (v14.0)
+    'home-platform.html',         # 04 the platform: search, four numbers, the seven standards, the League Tables in brief (v15.0; written by tools/home_platform.py)
+    'home-dataroom.html',         # 05 The Data Room: the four rooms of every nation, with their counts (v14.2; home-membership.html is kept in pages/)
+    'home-convenor.html',         # 06 Perfect Nations, the Convenor: the close (v14.0)
 ]
 
 def ascii_html(text):

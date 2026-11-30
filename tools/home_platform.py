@@ -264,7 +264,7 @@ def build():
     html = (
         '<!-- ===========================================================================\n'
         'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.3 - 2026-11-30\n'
-        'v1.3 (homepage v15.4, 30 Nov 2026): The Pipeline (/pipeline/) joins the quick links and the search.\n'
+        'v1.3 (homepage v15.5, 30 Nov 2026): The Pipeline (/pipeline/) joins the quick links and the search.\n'
         'v1.2 (homepage v15.3, 29 Nov 2026), Preeti Sinha, President and CEO: BASE, Basic Standards for Everyone: the seven\n'
         '  standards carry their BASE numbers, and the Enablers (every development deal that serves no BASE standard\n'
         '  directly) follow the tiles and join the search.\n'

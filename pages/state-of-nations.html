@@ -1,10 +1,14 @@
 <!-- ===========================================================================
-PERFECT NATIONS - STATE OF NATIONS - v10.3 - built 2026-11-29 - ONE FILE, LIVE DATA
+PERFECT NATIONS - STATE OF NATIONS - v10.4 - built 2026-11-30 - ONE FILE, LIVE DATA
 perfectnations.com/state-of-nations/. Root id pn-son (manifest key pn-son): the Perfect Nations Live
 Pages plugin serves this file in place of the code pasted in the page's one Custom HTML widget.
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v10.4 (30 Nov 2026), Preeti Sinha, President and CEO: the wire leads with the deals nations do themselves. Done by
+  nations themselves comes first (the field "sovereign": a government, its treasury, debt office or central bank
+  raised, restructured, swapped or committed the money itself), then With development banks and investors, each
+  newest first; the Deal Notes follow the wire.
 v10.0 (28 Nov 2026), Preeti Sinha, President and CEO: State of Nations becomes the newswire for development finance,
   for banks, funders and governments, and the Solutions move to the Data Room. The hero reads State of Nations, The
   newswire for development finance, with Get it every Monday (/subscribe/) and Read the wire. The wire and the Deal
@@ -303,6 +307,15 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 
 /* the Deal Notes: the landmark deals, read by Perfect Nations, in one line that scrolls */
 #pn-son .sn-dn{ margin:0 0 18px; }
+#pn-son .sn-wire .sn-dn{ margin:22px 0 0; }
+/* v10.4: the two groups of the wire, the deals nations do themselves first */
+#pn-son .sn-wg{ grid-column:1 / -1; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0; padding:16px 0 9px; border-bottom:1px solid var(--hair); font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tm); }
+#pn-son .sn-wg:first-child{ padding-top:12px; }
+#pn-son .sn-wg[hidden]{ display:none; }
+#pn-son .sn-wg b{ font-weight:700; color:var(--iv); }
+#pn-son .sn-wg span{ letter-spacing:.14em; color:var(--td); }
+#pn-son .sn-wg--sov b{ color:var(--gs); }
+#pn-son .sn-wg--sov::before{ content:""; width:22px; height:2px; align-self:center; background:var(--gs); }
 #pn-son .sn-dn__h{ margin:0 0 8px; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tm); }
 #pn-son .sn-dn__h span{ margin-left:6px; color:var(--g); }
 #pn-son .sn-dl{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(240px,calc((100% - 30px) / 4)); gap:10px; margin:0; padding:2px 0 8px; list-style:none; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:rgba(227,194,88,.4) transparent; }
@@ -656,7 +669,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     </div>
     <div class="sn-tick" aria-label="Latest from State of Nations">
       <span class="sn-tick__k"><i aria-hidden="true"></i>Latest</span>
-      <div class="sn-tick__track"><a href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><span class="sn-tick__dup" aria-hidden="true"><a tabindex="-1" href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a tabindex="-1" href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a tabindex="-1" href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><a tabindex="-1" href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a tabindex="-1" href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a tabindex="-1" href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a tabindex="-1" href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a tabindex="-1" href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a></span></div>
+      <div class="sn-tick__track"><a href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><a href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries<span>Thailand Business News</span></a><a href="https://www.interest.co.nz/bonds/141146/nz-govt-bond-tender-1018-tender-date-19-nov-2026" target="_blank" rel="noopener noreferrer">NZ Govt Bond tender number 1018 results<span>interest.co.nz</span></a><a href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance<span>H&#252;rriyet Daily News</span></a><a href="https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r" target="_blank" rel="noopener noreferrer">Barbados Secures US$600 Million in Guarantees in Landmark Collaborative Debt-for-Resilience Initiative<span>World Bank</span></a><a href="https://www.centralbank.go.ke//uploads/historical_treasury_bond_results/897831540_RESULTS%20FXD1-2019-015%20AND%20SDB1-2011-030%20DATED%2023-11-2026.pdf" target="_blank" rel="noopener noreferrer">RESULTS FOR REOPENED FIFTEEN AND THIRTY YEAR TREASURY BOND ISSUE NOs. FXD1/2019/015 AND SDB1/2011/030 DATED 23/11/2026<span>Central Bank of Kenya</span></a><span class="sn-tick__dup" aria-hidden="true"><a tabindex="-1" href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a tabindex="-1" href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a tabindex="-1" href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><a tabindex="-1" href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries<span>Thailand Business News</span></a><a tabindex="-1" href="https://www.interest.co.nz/bonds/141146/nz-govt-bond-tender-1018-tender-date-19-nov-2026" target="_blank" rel="noopener noreferrer">NZ Govt Bond tender number 1018 results<span>interest.co.nz</span></a><a tabindex="-1" href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance<span>H&#252;rriyet Daily News</span></a><a tabindex="-1" href="https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r" target="_blank" rel="noopener noreferrer">Barbados Secures US$600 Million in Guarantees in Landmark Collaborative Debt-for-Resilience Initiative<span>World Bank</span></a><a tabindex="-1" href="https://www.centralbank.go.ke//uploads/historical_treasury_bond_results/897831540_RESULTS%20FXD1-2019-015%20AND%20SDB1-2011-030%20DATED%2023-11-2026.pdf" target="_blank" rel="noopener noreferrer">RESULTS FOR REOPENED FIFTEEN AND THIRTY YEAR TREASURY BOND ISSUE NOs. FXD1/2019/015 AND SDB1/2011/030 DATED 23/11/2026<span>Central Bank of Kenya</span></a></span></div>
     </div>
   </section>
 
@@ -666,10 +679,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
         <div>
           <p class="sn-eb">The wire</p>
           <h2 class="sn-h2" id="sn-wire-h">Every deal, as it is announced</h2>
-          <p class="sn-lead">Every new loan, bond, swap, guarantee and fund for every nation, linked to its source.</p>
+          <p class="sn-lead">The deals nations do themselves come first, then every development loan, bond, grant and guarantee, each linked to its source.</p>
           <details class="sn-rm">
             <summary>Read more<span class="sn-sr"> about the wire</span></summary>
-            <div class="sn-rm__b"><p>The Deal Notes read the landmark deals of the week. Each headline on the wire opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
+            <div class="sn-rm__b"><p>Done by nations themselves: the bonds, sukuk, swaps, buybacks and pledges that a government, its treasury, its debt office or its central bank raised or arranged on its own. The Deal Notes read the landmark deals of the week. Each headline on the wire opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
           </details>
         </div>
         <div class="sn-search">
@@ -677,6 +690,29 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <input id="snWQ" type="search" placeholder="A nation, an instrument, a writer" autocomplete="off" aria-label="Search the wire">
         </div>
       </div>
+      <div class="sn-ctrl">
+        <div class="sn-chips sn-scroll" id="snReg" role="group" aria-label="Filter the wire by region" hidden></div>
+        <label class="sn-sel" hidden id="snTypeBox"><span class="sn-sr">Filter the wire by instrument</span><select id="snType"></select></label>
+      </div>
+      <p class="sn-count" id="snWCount" aria-live="polite">197 deals on the wire &middot; 87 nations</p>
+      <ol class="sn-wl" id="snWList">
+<li class="sn-wg sn-wg--sov"><b>Done by nations themselves</b><span>58</span></li>
+<li class="sn-w" data-type="Eurobond" data-region="Asia-Pacific" data-nation="China" data-sov="1"><time datetime="2026-11-21"><b>21</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Thailand Business News</span><span>Eurobond</span><span>China</span></p><h3><a href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries</a></h3><p class="sn-w__by"><b>Abhishek Prakash</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Asia-Pacific" data-nation="New Zealand" data-sov="1"><time datetime="2026-11-19"><b>19</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via interest.co.nz</span><span>Local-currency bond</span><span>New Zealand</span></p><h3><a href="https://www.interest.co.nz/bonds/141146/nz-govt-bond-tender-1018-tender-date-19-nov-2026" target="_blank" rel="noopener noreferrer">NZ Govt Bond tender number 1018 results</a></h3><p class="sn-w__by"><b>Suhaimi Mohamad</b></p></div></li>
+<li class="sn-w" data-type="Green bond" data-region="Europe" data-nation="T&#252;rkiye" data-sov="1"><time datetime="2026-11-19"><b>19</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via H&#252;rriyet Daily News</span><span>Green bond</span><span>T&#252;rkiye</span></p><h3><a href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
+<li class="sn-w" data-type="Guarantee" data-region="Americas" data-nation="Barbados" data-sov="1"><time datetime="2026-11-18"><b>18</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via World Bank</span><span>Guarantee</span><span>Barbados</span></p><h3><a href="https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r" target="_blank" rel="noopener noreferrer">Barbados Secures US$600 Million in Guarantees in Landmark Collaborative Debt-for-Resilience Initiative</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Kenya" data-sov="1"><time datetime="2026-11-18"><b>18</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Central Bank of Kenya</span><span>Local-currency bond</span><span>Kenya</span></p><h3><a href="https://www.centralbank.go.ke//uploads/historical_treasury_bond_results/897831540_RESULTS%20FXD1-2019-015%20AND%20SDB1-2011-030%20DATED%2023-11-2026.pdf" target="_blank" rel="noopener noreferrer">RESULTS FOR REOPENED FIFTEEN AND THIRTY YEAR TREASURY BOND ISSUE NOs. FXD1/2019/015 AND SDB1/2011/030 DATED 23/11/2026</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Asia-Pacific" data-nation="Australia" data-sov="1"><time datetime="2026-11-18"><b>18</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Fixed Income News Australia</span><span>Local-currency bond</span><span>Australia</span></p><h3><a href="https://www.fixedincomenews.com.au/aofm-raises-6bn-with-new-2057-bond-as-long-end-demand-holds-up/" target="_blank" rel="noopener noreferrer">AOFM Raises $6bn With New 2057 Bond as Long-End Demand Holds Up</a></h3><p class="sn-w__by"><b>Staff Writer</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Senegal" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Financial Afrik</span><span>Local-currency bond</span><span>Senegal</span></p><h3><a href="https://www.financialafrik.com/2026/11/17/le-senegal-leve-52056-milliards-de-fcfa-de-bons-du-tresor-sur-le-marche-financier-de-lumoa/" target="_blank" rel="noopener noreferrer">Le S&#233;n&#233;gal l&#232;ve 52,056 milliards de FCFA de bons du tr&#233;sor sur le march&#233; financier de l&#8217;UMOA</a></h3><p class="sn-w__by"><b>Albert Savana</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Guinea-Bissau" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Financial Afrik</span><span>Local-currency bond</span><span>Guinea-Bissau</span></p><h3><a href="https://www.financialafrik.com/2026/11/17/la-guinee-bissau-leve-7500-milliards-de-fcfa-sur-le-marche-financier-de-lumoa/" target="_blank" rel="noopener noreferrer">La Guin&#233;e Bissau l&#232;ve 7,500 milliards de FCFA sur le march&#233; financier de l&#8217;UMOA</a></h3><p class="sn-w__by"><b>Albert Savana</b></p></div></li>
+<li class="sn-w" data-type="Sukuk" data-region="Asia-Pacific" data-nation="Indonesia" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Fortune IDN</span><span>Sukuk</span><span>Indonesia</span></p><h3><a href="https://www.fortuneidn.com/news/pemerintah-menyerap-dana-sebesar-rp10-triliun-melalui-lelang-sbsn-00-6cmtl-wf7gsn" target="_blank" rel="noopener noreferrer">Pemerintah Raup Rp10 Triliun dari Lelang 8 Surat Berharga Syariah Negara Hari Ini</a></h3><p class="sn-w__by"><b>Yuswialdyth Ardelia Almira</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Middle East" data-nation="Qatar" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Qatar News Agency</span><span>Local-currency bond</span><span>Qatar</span></p><h3><a href="https://qna.org.qa/en/News-Area/News/2026-11/17/qatar-central-bank-issues-qr1bn-in-government-bonds" target="_blank" rel="noopener noreferrer">Qatar Central Bank Issues QR1bn in Government Bonds</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
+<li class="sn-w" data-type="Sukuk" data-region="Middle East" data-nation="Saudi Arabia" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Ministry of Finance, Saudi Arabia</span><span>Sukuk</span><span>Saudi Arabia</span></p><h3><a href="https://www.mof.gov.sa/w/ndmc-closes-the-november-2026-issuance-under-the-saudi-arabian-government-sar-denominated-sukuk-program" target="_blank" rel="noopener noreferrer">NDMC closes the November 2026 Issuance under the Saudi Arabian Government SAR-denominated Sukuk Program</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
+<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Nigeria" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Nairametrics</span><span>Local-currency bond</span><span>Nigeria</span></p><h3><a href="https://nairametrics.com/2026/11/17/dmo-allots-n1-42-trillion-at-november-fgn-bond-auction-lowers-rates/" target="_blank" rel="noopener noreferrer">DMO allots N1.42 trillion at November FGN bond auction, lowers rates</a></h3><p class="sn-w__by"><b>Kelechi Mgboji</b></p></div></li>
+<li class="sn-wg" hidden><b>With development banks and investors</b><span>139</span></li>
+      </ol>
+      <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
+      <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
       <div class="sn-dn">
         <p class="sn-dn__h">Deal Notes <span data-count-d>12</span></p>
         <ol class="sn-dl" id="snDList">
@@ -694,27 +730,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 <li class="sn-d" data-no="1"><p class="sn-d__k"><b>Deal Note No. 01</b><span>Developing nations</span><time datetime="2026-10-11">11 Oct 2026</time></p><h3><a href="https://perfectnations.com/five_instruments_bangkok_should_put_on_the_table/">Five instruments Bangkok should put on the table</a></h3><p class="sn-d__f"><b class="is-money">$741bn</b><span>more paid on external debt than received in new financing, 2022 to 2024</span></p></li>
         </ol>
       </div>
-      <div class="sn-ctrl">
-        <div class="sn-chips sn-scroll" id="snReg" role="group" aria-label="Filter the wire by region" hidden></div>
-        <label class="sn-sel" hidden id="snTypeBox"><span class="sn-sr">Filter the wire by instrument</span><select id="snType"></select></label>
-      </div>
-      <p class="sn-count" id="snWCount" aria-live="polite">197 deals on the wire &middot; 87 nations</p>
-      <ol class="sn-wl" id="snWList">
-<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Papua New Guinea"><time datetime="2026-11-27"><b>27</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via The National</span><span>Development bank loan</span><span>Papua New Guinea</span></p><h3><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Pakistan"><time datetime="2026-11-27"><b>27</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Dawn</span><span>Development bank loan</span><span>Pakistan</span></p><h3><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab</a></h3><p class="sn-w__by"><b>Khaleeq Kiani</b></p></div></li>
-<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Nepal"><time datetime="2026-11-27"><b>27</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via The Kathmandu Post</span><span>Development bank loan</span><span>Nepal</span></p><h3><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Solomon Islands"><time datetime="2026-11-26"><b>26</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Tavuli News</span><span>Development bank loan</span><span>Solomon Islands</span></p><h3><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Project finance" data-region="Middle East" data-nation="Jordan"><time datetime="2026-11-26"><b>26</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via IFC</span><span>Project finance</span><span>Jordan</span></p><h3><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Guarantee" data-region="Europe" data-nation="Portugal"><time datetime="2026-11-26"><b>26</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via EuropaWire</span><span>Guarantee</span><span>Portugal</span></p><h3><a href="https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720/" target="_blank" rel="noopener noreferrer">EIF and Five Credit Open New Financing Channel for Portuguese SMEs with &#8364;45 Million Guarantee</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Guarantee" data-region="Asia-Pacific" data-nation="India"><time datetime="2026-11-25"><b>25</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via World Bank</span><span>Guarantee</span><span>India</span></p><h3><a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-india-s-efforts-to-strengthen-its-bond-markets-to-finance-infrastructure-and-create-more-jobs" target="_blank" rel="noopener noreferrer">World Bank Group Supports India&#8217;s Efforts to Strengthen its Bond Markets to Finance Infrastructure and Create More Jobs</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Uzbekistan"><time datetime="2026-11-25"><b>25</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via World Bank</span><span>Development bank loan</span><span>Uzbekistan</span></p><h3><a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector" target="_blank" rel="noopener noreferrer">World Bank Group Supports Uzbekistan&#8217;s Reforms for Jobs and Greener, Private Sector-led Growth</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Pakistan"><time datetime="2026-11-25"><b>25</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Asian Development Bank</span><span>Development bank loan</span><span>Pakistan</span></p><h3><a href="https://www.adb.org/news/adb-approves-250-million-loan-strengthen-pakistans-public-private-partnerships-and-attract" target="_blank" rel="noopener noreferrer">ADB Approves $250 Million Loan to Strengthen Pakistan&#8217;s Public&#8211;Private Partnerships and Attract Private Investment</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Development bank loan" data-region="Europe" data-nation="Ireland"><time datetime="2026-11-25"><b>25</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Dublin City Council</span><span>Development bank loan</span><span>Ireland</span></p><h3><a href="https://www.dublincity.ie/news/dublin-city-council-and-eib-announce-eu119-million-housing-partnership" target="_blank" rel="noopener noreferrer">Dublin City Council and EIB announce &#8364;119 million housing partnership</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Guarantee" data-region="Africa" data-nation="Cote d Ivoire"><time datetime="2026-11-24"><b>24</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Ecofin Agency</span><span>Guarantee</span><span>C&#244;te d&#8217;Ivoire</span></p><h3><a href="https://www.ecofinagency.com/news-finances/2411-61138-ebrd-introduces-growth-guarantee-in-africa-with-250-million-financing-package-for-societe-generale-cote-d-ivoire" target="_blank" rel="noopener noreferrer">EBRD Introduces Growth Guarantee in Africa With &#8364;250 Million Financing Package for Soci&#233;t&#233; G&#233;n&#233;rale C&#244;te d&#8217;Ivoire</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Results-based finance" data-region="Americas" data-nation="Argentina"><time datetime="2026-11-24"><b>24</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via &#193;mbito</span><span>Results-based finance</span><span>Argentina</span></p><h3><a href="https://www.ambito.com/economia/el-bid-aprobo-un-prestamo-us400-millones-la-argentina-reforzar-la-ensenanza-matematica-n6348499" target="_blank" rel="noopener noreferrer">El BID aprob&#243; un pr&#233;stamo de u$s400 millones a la Argentina para reforzar la ense&#241;anza de matem&#225;tica</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-      </ol>
-      <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
-      <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
       <div class="sn-close">
         <div>
           <svg class="sn-cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
@@ -1132,6 +1147,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   function wireLi(w) {
     var li = el('li', 'sn-w'), d = w.date.split('-');
     li.setAttribute('data-type', w.type || ''); li.setAttribute('data-region', w.region || ''); li.setAttribute('data-nation', (w.nations || []).join(';'));
+    if (w.sovereign === true) { li.setAttribute('data-sov', '1'); }
     var tm = el('time'); tm.setAttribute('datetime', w.date); tm.appendChild(el('b', '', String(+d[2]))); tm.appendChild(document.createTextNode(MONTHS[(+d[1]) - 1].slice(0, 3) + ' ' + d[0])); li.appendChild(tm);
     var b = el('div'), m = el('p', 'sn-w__m');
     m.appendChild(el('span', 'sn-w__src', 'Via ' + (w.source || ''))); if (w.type) { m.appendChild(el('span', '', w.type)); } if (w.where) { m.appendChild(el('span', '', w.where)); }
@@ -1144,25 +1160,45 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return li;
   }
   function wApply() {
-    var n = 0, cut = 0, open = wState.all || wState.q || wState.region !== 'all' || wState.type !== 'all';
+    var n = 0, cut = 0, open = wState.all || wState.q || wState.region !== 'all' || wState.type !== 'all', gm = [0, 0], gs = [0, 0];
     wires.forEach(function (c) {
       var ok = (!wState.q || c._h.indexOf(wState.q) > -1) && (wState.region === 'all' || c.getAttribute('data-region') === wState.region) && (wState.type === 'all' || c.getAttribute('data-type') === wState.type);
-      if (ok) { n++; }
+      var g = c.getAttribute('data-sov') === '1' ? 0 : 1;
+      if (ok) { n++; gm[g]++; }
       var show = ok && (open || n <= WIRE_LIMIT);
       if (ok && !show) { cut++; }
+      if (show) { gs[g]++; }
       c.hidden = !show;
     });
+    /* v10.4: a group heading shows while its group has deals on screen, and only when the wire has deals done by nations */
+    var whole = !WIRE && GS0 && !wState.q && wState.region === 'all' && wState.type === 'all';
+    wGroups.forEach(function (h, g) { h.hidden = !SOV || !gs[g]; h.querySelector('span').textContent = String(whole ? GS0[g] : gm[g]); });
     dnotes.forEach(function (c) { c.hidden = !!wState.q && nrm(c.textContent).indexOf(wState.q) < 0; });
     if (wEmpty) { wEmpty.hidden = n !== 0; }
     if (wMore) { wMore.hidden = cut === 0; wMore.textContent = 'Show all ' + n + ' deals'; }
     if (wCount) { wCount.textContent = (n === WTOTAL ? WTOTAL + ' deals on the wire' : n + ' of ' + WTOTAL + ' deals') + (n === WTOTAL && WNATS ? ' ' + DOT + ' ' + WNATS + ' nations' : ''); }
   }
+  function wHead(sov) {
+    var li = el('li', 'sn-wg' + (sov ? ' sn-wg--sov' : ''));
+    li.appendChild(el('b', '', sov ? 'Done by nations themselves' : 'With development banks and investors')); li.appendChild(el('span', '', ''));
+    return li;
+  }
+  var wGroups = [], SOV = 0, GS0 = null;
   function wSetup() {
     if (!wl) { return; }
+    /* the group counts written into the page (the whole wire), kept until the live file is read */
+    if (!WIRE && !GS0) { var hs = wl.querySelectorAll('.sn-wg span'); if (hs.length === 2) { GS0 = [+hs[0].textContent || 0, +hs[1].textContent || 0]; } }
+    Array.prototype.forEach.call(wl.querySelectorAll('.sn-wg'), function (h) { h.parentNode.removeChild(h); });
     wires = Array.prototype.slice.call(wl.querySelectorAll('.sn-w'));
     var rt = {}, tt = {}, seen = {};
-    wires.sort(function (a, b) { var x = a.querySelector('time').getAttribute('datetime'), y = b.querySelector('time').getAttribute('datetime'); return x < y ? 1 : (x > y ? -1 : 0); });
+    /* v10.4: the deals nations do themselves first, then the rest, each newest first */
+    function sov(c) { return c.getAttribute('data-sov') === '1' ? 0 : 1; }
+    wires.sort(function (a, b) { var x = a.querySelector('time').getAttribute('datetime'), y = b.querySelector('time').getAttribute('datetime'); return sov(a) - sov(b) || (x < y ? 1 : (x > y ? -1 : 0)); });
+    SOV = wires.filter(function (c) { return !sov(c); }).length;
+    wGroups = [wHead(true), wHead(false)];
+    wl.appendChild(wGroups[0]);
     wires.forEach(function (w) {
+      if (sov(w) && wGroups[1].parentNode !== wl) { wl.appendChild(wGroups[1]); }
       wl.appendChild(w);
       var r = w.getAttribute('data-region'), t = w.getAttribute('data-type'), nat = w.getAttribute('data-nation');
       if (r) { rt[r] = (rt[r] || 0) + 1; } if (t) { tt[t] = (tt[t] || 0) + 1; }
@@ -1202,7 +1238,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   wSetup();
 
-  /* THE TICKER: three Solutions and five deals, read from the page */
+  /* THE TICKER: three Solutions and five deals, read from the page (the deals nations do themselves first) */
   function ticker() {
     var track = root.querySelector('.sn-tick__track'); if (!track) { return; }
     var items = [];
