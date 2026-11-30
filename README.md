@@ -3,7 +3,7 @@
 This repository holds the live data that the Perfect Nations blueprints on perfectnations.com read each time a visitor opens a page.
 
 - `data/<nation>.json`: each nation blueprint (barbados, kenya, ...). Kept current by its Nation Steward in the Nations Newswire Stewards rotation; Barbados (Nia Carrington) at least once a day.
-- `data/state-of-nations.json`: the State of Nations page (the wire of instruments and the Solutions, called dispatches until 7 November 2026). Kept current at 8 am, 12 noon and 8 pm New York time by the Correspondent, Steward of the Wire.
+- `data/state-of-nations.json`: the State of Nations page (the wire of instruments and the Solutions, called dispatches until 7 November 2026). Kept current at 6:37 am and 6:37 pm New York time (the 7 am and 7 pm editions) by the Correspondent, Steward of the Wire.
 - `data/solutions-by-nation.json`: Solutions for every nation on the State of Nations page, built from the nation files by `tools/build_state_of_nations.py --data` (see The State of Nations page).
 - `archive/`: older Newswire items and dispatches, moved out of the nation files and never deleted (see The archive).
 - `figures/perfect-capita.json`: the live figures on the Perfect Capita page (perfectnations.com/perfect-capita/). Kept by the Perfect Capita Steward (see The Perfect Capita page). It is not a nation file, which is why it sits outside `data/`.
@@ -199,7 +199,7 @@ Each live blueprint reads its own file: `data/<nation>.json` (barbados, kenya, .
 - `checked` records the last Newswire check and `reviewed` the last weekly review (both YYYY-MM-DDTHH:MMZ, UTC). When the Newswire Stewards report a landmark instrument for a nation, they set its `reviewed` to "" so that its Nation Steward reviews the whole page at the next run.
 - `stewards/<nation>.md`: each Nation Steward's notes, public like the rest of this repository: the primary source of every figure on the page that has no link of its own (the hero and asset figures), the watch items and the open gaps.
 - No limit on the number of Newswire items or dispatches (Steward-General, 6 November 2026). A Newswire item names an instrument, approval, debt operation or investment, with an issuer and terms, verified on the article page, one item per announcement. A dispatch is written only for a landmark: an instrument approved, priced, signed or closed, or a watched item resolved.
-- The Correspondent (8 am and 8 pm) also adds every instrument it verifies for a nation to that nation's `newswire`, and sets that file's `updated`. It never edits `barbados.json` and changes nothing else in a nation file.
+- The Correspondent (6:37 am and 6:37 pm) also adds every instrument it verifies for a nation to that nation's `newswire`, and sets that file's `updated`. It never edits `barbados.json` and changes nothing else in a nation file.
 - Deal Notes (the `dispatches` in a nation file and `deals` in `data/state-of-nations.json`) share one numbered series across every file in `data/` and `archive/` and every open pull request. The Solutions Perfect Nations designs (`dispatches` in `data/state-of-nations.json`, kind "design") have their own series.
 
 ## The whole blueprint page (from 6 November 2026)
@@ -262,7 +262,7 @@ The page itself is built, never edited by hand: `pages/sovereign-assets-src.html
 {
  "page": "ticker",                      // must be exactly this
  "updated": "YYYY-MM-DD",               // the run that last changed the wire
- "edition": "8 am",                     // "8 am" or "8 pm" (New York)
+ "edition": "7 am",                     // "7 am" or "7 pm" (New York): the edition of the run
  "count": { "deals": 64, "nations": 44 },  // wire entries in state-of-nations.json; distinct names in their nations lists
  "items": [ ... ]                       // 8 to 12, in the order shown
 }
