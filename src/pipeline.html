@@ -1,0 +1,230 @@
+<!-- ===========================================================================
+PERFECT NATIONS - THE PN PIPELINE - v__VERSION__ - __DATE__
+Served live from GitHub (pages/pipeline.html) by the Perfect Nations Live Pages plugin on /pipeline/, in place of the
+Custom HTML block whose root id is pn-pipeline. BUILT by tools/build_pn_pipeline.py from src/pipeline.html,
+data/pipeline-rules.json, the design of src/standard.html and the deal index (tools/deals_index.py); do not edit the
+built file.
+v1.0 (30 Nov 2026), Preeti Sinha, President and CEO: "build the PN Pipeline of most interest to investment banks to earn
+  fees and those announced by sovereigns from all the 195 open blueprints". For public-sector and ESG bankers: the deals
+  coming to market (sovereign bonds and funding plans; green, social and sustainability bonds; liability management and
+  debt swaps; guaranteed and commercial loans; project finance and PPPs), filtered by product and by who announced
+  them; the bonds on record falling due from 2027 to 2030; and the comparable deals, closed, with the terms each source
+  publishes. Observers see 12 lines of each; the Deal Maker Portal opens all. The newest comparable deals come with the
+  page and the full record, data/pn-pipeline.json, follows from GitHub. Counts, never sums. Kept by the Pipeline Steward.
+=========================================================================== -->
+<style>
+/*pn:base*/
+#__ROOTID__ .st-kind{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); color:var(--e); font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; white-space:nowrap; }
+#__ROOTID__ .st-kind.is-sov{ background:var(--e); border-color:var(--e); color:#F5F1E8; }
+#__ROOTID__ .st-kind.is-appr{ background:#fff; border-color:var(--g2, #7E5A0C); color:var(--g2, #7E5A0C); }
+#__ROOTID__ .pl-due{ font-family:var(--hd); font-weight:600; font-size:1.25rem; color:var(--e); font-variant-numeric:tabular-nums; }
+#__ROOTID__ .pl-t td:first-child{ white-space:nowrap; }
+#__ROOTID__ .pl-t .st-dn + .st-sm{ max-width:62ch; }
+#__ROOTID__ .pl-tools{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:12px; }
+#__ROOTID__ .pl-tools .st-tools{ margin:0; }
+@media (max-width:720px){
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; white-space:normal; }
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+  #__ROOTID__ .pl-t tr.st-d td:nth-child(2) .st-sm{ display:block; }
+  #__ROOTID__ .pl-tools{ gap:8px; }
+  #__ROOTID__ .pl-tools .st-tools{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; max-width:100%; }
+}
+</style>
+
+<div id="__ROOTID__"
+  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/pn-pipeline.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/pn-pipeline.json">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><!--pn:nav--></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
+        <div>
+          <p class="st-eb">The PN Pipeline &#183; For deal makers</p>
+          <h1 class="st-h1">The Pipeline</h1>
+          <p class="st-line">The sovereign deals coming to market, and the debt falling due.</p>
+          <p class="st-lead">Bond issues and funding plans, green and social bonds, debt swaps and buybacks, guaranteed loans and project finance, read from the capital instruments registers of 195 nations. Each line carries its source.</p>
+        </div>
+      </div>
+      <div class="st-kpis"><!--pn:kpis--></div>
+      <p class="st-asof">Record as of __ASOF__. Counts, never sums: the amounts are in many currencies. Not investment advice.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="On this page">
+    <div class="st-in"><!--pn:tabs--></div>
+  </nav>
+
+  <section class="st-band alt" id="pl-coming" aria-labelledby="pl-coming-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Coming to market</p>
+          <h2 class="st-h2" id="pl-coming-h"><!--pn:n-coming--> deals before they close.</h2>
+          <p class="st-sub">Announced, planned or approved in the last twelve months, in <!--pn:n-cnat--> nations. <!--pn:n-sov--> were announced by the sovereign itself.</p>
+        </div>
+        <input class="st-q" id="pl-cq" type="search" placeholder="Search a nation, deal or institution" aria-label="Search the deals coming to market">
+      </div>
+      <div class="pl-tools">
+        <div class="st-tools" role="group" aria-label="Filter the deals coming to market by product"><!--pn:cbtn--></div>
+        <div class="st-tools" role="group" aria-label="Filter the deals coming to market by who announced them"><!--pn:obtn--></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t pl-t" id="pl-ct">
+          <thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th><th>Status</th><th>Issuer or funders</th></tr></thead>
+          <tbody>
+            <tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> deals coming to market, with an alert the day each one moves.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/contact/?about=deal-maker">Join the Deal Maker Portal</a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span data-note="c"></span><span>Amounts as each source states them, in their own currencies.</span></div>
+    </div>
+  </section>
+
+  <section class="st-band" id="pl-wall" aria-labelledby="pl-wall-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Falling due</p>
+          <h2 class="st-h2" id="pl-wall-h">The refinancing wall.</h2>
+          <p class="st-sub"><!--pn:n-wall--> bonds on record that mature from 2027 to 2030, in <!--pn:n-wnat--> nations: each one a refinancing, a buyback or a swap to come.</p>
+        </div>
+      </div>
+      <div class="pl-tools">
+        <div class="st-tools" role="group" aria-label="Filter the bonds falling due by year"><!--pn:wbtn--></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t pl-t" id="pl-wt">
+          <thead><tr><th>Nation</th><th>Bond</th><th class="n">Amount</th><th>Due</th><th>Issuer</th></tr></thead>
+          <tbody>
+            <tr class="st-empty" hidden><td colspan="5">No bond falls due that year on record.</td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> bonds falling due, nation by nation, with their terms.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/contact/?about=deal-maker">Join the Deal Maker Portal</a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span data-note="w"></span><span>Read from the bonds in each capital instruments register.</span></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="pl-comps" aria-labelledby="pl-comps-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Comparable deals</p>
+          <h2 class="st-h2" id="pl-comps-h"><!--pn:n-comps--> deals, closed, with their terms.</h2>
+          <p class="st-sub">The coupon, tenor, spread and guarantee wherever the source publishes them: the terms to price the next deal against.</p>
+        </div>
+        <input class="st-q" id="pl-xq" type="search" placeholder="Search a nation, deal or term" aria-label="Search the comparable deals">
+      </div>
+      <div class="pl-tools">
+        <div class="st-tools" role="group" aria-label="Filter the comparable deals by product"><!--pn:xbtn--></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t pl-t" id="pl-xt">
+          <thead><tr><th>Nation</th><th>Deal and terms</th><th class="n">Amount</th><th>Status</th><th>Issuer or funders</th></tr></thead>
+          <tbody>
+            <tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> comparable deals with their terms, and the spreadsheet to download.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/contact/?about=deal-maker">Join the Deal Maker Portal</a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span data-note="x"></span><span>Not investment advice.</span></div>
+    </div>
+    <script type="application/json" id="pl-data"><!--pn:data--></script>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For banks, funds, ministries and missions</p>
+        <h2 id="st-close-h">See the deal before it closes.</h2>
+        <p class="st-cl">The Deal Maker Portal opens the whole Pipeline, the refinancing wall and the comparable deals, with an alert the day a deal moves in the nations you follow.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/contact/?about=deal-maker">Join the Deal Maker Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/membership/">Compare the portals</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/league-tables/">League Tables</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('__ROOTID__');
+  if (!root) { return; }
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
+  var LIMIT = PHONE ? 8 : __LIMIT__;
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  var D = null, full = false;
+  try { var dn = document.getElementById('pl-data'); if (dn) { D = JSON.parse(dn.textContent); } } catch (e) { D = null; }
+  if (!D) { return; }
+  function fold(s) {
+    s = (s || '').toLowerCase().replace(/['\u2019"]/g, '').trim();
+    return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
+  }
+  /* one row: [nation, product, when, deal, detail, amount, money, status, who, search, extra] */
+  function row(r, wall) {
+    var n = D.n[r[0]];
+    var tag = (!wall && r[10] === 's') ? ' <span class="st-kind is-sov">Sovereign</span>' : '';
+    return '<tr class="st-d"><td><a class="st-nat" href="' + n[1] + '">' + n[0] + '</a><span class="st-sm">' + r[2] + '</span></td>' +
+      '<td><span class="st-dn">' + r[3] + ' <span class="st-kind">' + D.k[r[1]] + '</span>' + tag + '</span><span class="st-sm">' + r[4] + '</span></td>' +
+      '<td class="n"><span class="st-amt' + (r[6] ? '' : ' is-plain') + '">' + r[5] + '</span></td>' +
+      (wall ? '<td><span class="pl-due">' + r[10] + '</span></td>' : '<td><span class="st-stat">' + r[7] + '</span></td>') +
+      '<td><span class="st-by">' + r[8] + '</span></td></tr>';
+  }
+  /* a table: its rows, its filters and its search */
+  function Table(id, key, q, groups, wall, total) {
+    var t = document.getElementById(id); if (!t) { return null; }
+    var body = t.querySelector('tbody'), lock = t.querySelector('tr.st-lock'), empty = t.querySelector('tr.st-empty');
+    var note = root.querySelector('[data-note="' + key + '"]'), input = q ? document.getElementById(q) : null, f = {};
+    function draw() {
+      var s = fold(input && input.value), n = 0, out = [];
+      D[key].forEach(function (r) {
+        if (f.p && f.p !== 'all' && r[1] !== f.p) { return; }
+        if (f.o && f.o !== 'all' && r[10] !== f.o) { return; }
+        if (f.y && f.y !== 'all' && String(r[10]) !== f.y) { return; }
+        if (s && r[9].indexOf(s) < 0) { return; }
+        n += 1; if (n <= LIMIT) { out.push(row(r, wall)); }
+      });
+      if (total && !full && !s) { n = (!f.p || f.p === 'all') ? D.xt : (D.xc[f.p] || n); }
+      all('tr.st-d', t).forEach(function (tr) { tr.parentNode.removeChild(tr); });
+      body.insertAdjacentHTML('afterbegin', out.join(''));
+      if (empty) { empty.hidden = out.length > 0; }
+      if (lock) { lock.hidden = n <= LIMIT; var c = lock.querySelector('[data-n]'); if (c) { c.textContent = String(n); } }
+      if (note) { note.textContent = 'Showing ' + out.length + ' of ' + n + (n === 1 ? ' line.' : ' lines.') + (total && !full && s ? ' Searching the newest of each product while the full record loads.' : ''); }
+    }
+    groups.forEach(function (g) {
+      var el = root.querySelector('[aria-label="' + g[1] + '"]'); if (!el) { return; }
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) { return; }
+        press(el, b); f[g[0]] = b.getAttribute('data-' + g[0]); draw();
+      });
+    });
+    if (input) { input.addEventListener('input', draw); }
+    draw();
+    return draw;
+  }
+  Table('pl-ct', 'c', 'pl-cq', [['p', 'Filter the deals coming to market by product'], ['o', 'Filter the deals coming to market by who announced them']], false, false);
+  Table('pl-wt', 'w', null, [['y', 'Filter the bonds falling due by year']], true, false);
+  var comps = Table('pl-xt', 'x', 'pl-xq', [['p', 'Filter the comparable deals by product']], false, true);
+  function feed(list, i) {
+    if (i >= list.length) { return; }
+    fetch(list[i], { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error('feed ' + r.status); } return r.json(); })
+      .then(function (j) { if (j && j.x && j.x.length) { D.x = j.x; D.n = j.n; full = true; if (comps) { comps(); } } })
+      .catch(function () { feed(list, i + 1); });
+  }
+  if (window.fetch) {
+    var go = function () { feed((root.getAttribute('data-feed') || '').split(/\s+/).filter(Boolean), 0); };
+    if (window.requestIdleCallback) { window.requestIdleCallback(go, { timeout: 2500 }); } else { setTimeout(go, 600); }
+  }
+/*pn:common*/
+})();
+//--></script>
+</div>
