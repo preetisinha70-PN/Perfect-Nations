@@ -1,4 +1,4 @@
-# Temporary checks of the live site from GitHub's servers (19 Nov 2026, the wp-*.php 403). Runs only on the site-checks branch.
+# Temporary checks of the live site from GitHub's servers (29 Nov 2026, canonical and indexing report). Runs only on the site-checks branch.
 name: site-checks
 on:
   push:
@@ -10,9 +10,32 @@ jobs:
       - run: |
           set +e
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-          for u in 'https://perfectnations.com/wp-*.php' 'https://perfectnations.com/wp-%2A.php' 'https://perfectnations.com/wp-nothing-here.php' 'https://perfectnations.com/'; do
-            curl -s -g -A "$UA" -o /tmp/b -D /tmp/h -m 30 -w "$u -> %{http_code}\n" "$u"; grep -i -E '^(server|x-hcdn-cache-status|x-litespeed|x-powered-by):' /tmp/h | sed 's/^/   /'
-          done
-          echo "== where wp-*.php appears in the homepage"
-          curl -s -A "$UA" -m 30 https://perfectnations.com/ | grep -o '.\{160\}wp-\*\.php.\{80\}' | head -3
-          echo "== robots.txt"; curl -s -A "$UA" -m 30 https://perfectnations.com/robots.txt
+          curl -s -A "$UA" -m 30 https://perfectnations.com/sitemap_index.xml -o idx.xml -w "index %{http_code}\n"
+          grep -o '<loc>[^<]*</loc>' idx.xml | sed 's/<[^>]*>//g' > children.txt; cat children.txt
+          : > urls.txt
+          while read s; do curl -s -A "$UA" -m 30 "$s" -o c.xml; grep -o '<loc>[^<]*</loc>' c.xml | sed 's/<[^>]*>//g' | grep -v -E '\.(jpg|jpeg|png|webp|gif|svg)$' >> urls.txt; done < children.txt
+          sort -u urls.txt -o urls.txt; echo "page urls: $(wc -l < urls.txt)"
+          cat > chk.py <<'PY'
+          import sys, re, subprocess, concurrent.futures as cf
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          def one(u):
+              r=subprocess.run(['curl','-s','-A',UA,'-m','40','-w','\n%{http_code}',u],capture_output=True,text=True)
+              body,_,code=r.stdout.rpartition('\n')
+              can=re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>',body,re.I)
+              hrefs=[re.search(r'href=["\']([^"\']+)',c).group(1) for c in can if re.search(r'href=["\']([^"\']+)',c)]
+              rob=re.findall(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)',body,re.I)
+              return u,code,hrefs,rob
+          urls=[l.strip() for l in open('urls.txt') if l.strip()]
+          res=list(cf.ThreadPoolExecutor(4).map(one,urls))
+          mism=[r for r in res if r[1]=='200' and (len(r[2])!=1 or r[2][0].rstrip('/')!=r[0].rstrip('/'))]
+          noidx=[r for r in res if any('noindex' in x for x in r[3])]
+          non200=[r for r in res if r[1]!='200']
+          print('checked',len(res),'| canonical not self:',len(mism),'| noindex:',len(noidx),'| not 200:',len(non200))
+          print('== canonical not pointing to itself (url -> canonical)')
+          for u,c,h,_ in mism[:80]: print(' ',u,'->',h)
+          print('== noindex pages'); [print(' ',u,rb) for u,c,h,rb in noidx[:40]]
+          print('== not 200'); [print(' ',c,u) for u,c,h,_ in non200[:40]]
+          PY
+          sed -i 's/^          //' chk.py; python3 chk.py
+          echo "== common variants"
+          for u in "https://perfectnations.com/?s=kenya" "https://perfectnations.com/blueprints/kenya/?utm_source=x" "https://perfectnations.com/feed/" "https://perfectnations.com/category/uncategorized/" "https://perfectnations.com/page/2/"; do curl -s -A "$UA" -m 30 "$u" -o b.html -w "%{http_code} $u -> " ; grep -o '<link[^>]*rel=.canonical.[^>]*>' b.html | head -1; echo; done
