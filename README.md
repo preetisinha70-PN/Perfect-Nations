@@ -345,7 +345,7 @@ Outline (the comments are notes, not part of the file):
 - The reader shows the term sheet with the line "Terms as reported by the sources below. Not an offer or investment advice. Perfect Nations is not a party to this deal."
 
 
-Wire items are committed straight to main. A new Solution or Deal Note is proposed only as a pull request titled "For approval: Solution No. NN" or "For approval: Deal Note No. NN" and goes live when Preeti Sinha, President and CEO, merges it.
+Wire items are committed straight to main. Short Deal Notes (kind "note") are also committed straight to main by the Correspondent once the Auditor has checked every term against its source (Preeti Sinha, President and CEO, 30 Nov 2026: "publish on their own once the auditor checks them"). A new Solution or full Deal Note (kind "deal") is proposed only as a pull request titled "For approval: Solution No. NN" or "For approval: Deal Note No. NN" and goes live when Preeti Sinha, President and CEO, merges it.
 
 ## The three more Solutions for every nation (from 15 November 2026)
 
