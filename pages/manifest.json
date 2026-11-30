@@ -4,7 +4,7 @@
   "pages": {
     "pn-hd": {
       "file": "pages/header.html",
-      "version": "22.3",
+      "version": "22.4",
       "title": "Header (every page)",
       "url": "https://perfectnations.com/"
     },
@@ -16,7 +16,7 @@
     },
     "pn-son": {
       "file": "pages/state-of-nations.html",
-      "version": "10.2",
+      "version": "10.3",
       "title": "State of Nations, the newswire for development finance (kept by the State of Nations Steward): the wire and the Deal Notes from data/state-of-nations.json, then the Solutions as the Data Room (The challenge open, the advice locked)",
       "url": "https://perfectnations.com/state-of-nations/"
     },
@@ -40,7 +40,7 @@
     },
     "pn-about": {
       "file": "pages/about.html",
-      "version": "14.0",
+      "version": "14.1",
       "title": "About (Preeti Sinha, President and CEO, alone: the platform for development finance; the logo, the Vision and the Mission, the numbers, her Founder’s Vision, her band with the record and Education, Governance, the Vision, the platform in seven products, and the close; the homepage parts and the platform are written in by tools/build_about.py)",
       "url": "https://perfectnations.com/about/"
     },
@@ -658,7 +658,7 @@
     },
     "pn-home": {
       "file": "pages/home.html",
-      "version": "15.0",
+      "version": "15.1",
       "title": "Homepage, the whole page in one file (paste once into one Custom HTML widget; built by tools/build_home.py): the hero, the Capital Wire, State of Nations (the newswire for development finance), the Blueprints of Nations, the Data Room and Perfect Nations, the Convenor",
       "url": "https://perfectnations.com/"
     },
@@ -736,7 +736,7 @@
     },
     "pn-contact": {
       "file": "pages/contact.html",
-      "version": "8.1",
+      "version": "8.2",
       "title": "Contact page, the whole page in one file (root pn-contact, page 12711; five routes for the platform: Membership, For nations, Fund a nation, The data, Press and more; generated block by tools/build_contact.py; kept by the Contact Steward)",
       "url": "https://perfectnations.com/contact/"
     },
@@ -1534,7 +1534,7 @@
     },
     "pn-bp-albania": {
       "file": "pages/blueprint-albania.html",
-      "version": "16.1",
+      "version": "16.2",
       "title": "Albania blueprint, the formal design (v16): the Newswire, the assets, the national symbols, the gap and the Data Room, the Albania Accord",
       "url": "https://perfectnations.com/blueprints/albania/"
     },
@@ -1870,15 +1870,21 @@
     },
     "pn-league": {
       "file": "pages/league-tables.html",
-      "version": "1.0",
+      "version": "1.1",
       "title": "League Tables (page 18729): the most active funders, a heat map across the seven standards, the leaders in each region, the most financed nations and the deals by type of funder. Built by tools/build_league.py from the deal index.",
       "url": "https://perfectnations.com/league-tables/"
     },
     "pn-funders": {
       "file": "pages/funders.html",
-      "version": "1.0",
+      "version": "1.1",
       "title": "Funder Profiles (page 18730): a directory and a profile for every funder active in two nations or more (/funders/#<funder>). Built by tools/build_league.py from the deal index.",
       "url": "https://perfectnations.com/funders/"
+    },
+    "pn-innovators": {
+      "file": "pages/innovators.html",
+      "version": "1.0",
+      "title": "Innovator Profiles (page 18737), presented by Perfect Nations Intelligence: AI, robotics, clean energy, mobile money and the enterprises, social enterprises and public programmes already closing the gaps, each deployed or piloted with a dated primary source (/innovators/#<slug>). Built by tools/build_innovators.py from data/innovators.json and the deal index.",
+      "url": "https://perfectnations.com/innovators/"
     }
   },
   "redirects": {

@@ -1,0 +1,198 @@
+<!-- ===========================================================================
+PERFECT NATIONS - INNOVATOR PROFILES - v__VERSION__ - __DATE__
+Served live from GitHub (pages/innovators.html) by the Perfect Nations Live Pages plugin on /innovators/, in place of
+the Custom HTML block whose root id is pn-innovators. BUILT by tools/build_innovators.py from src/innovators.html,
+data/innovators.json, the design of src/standard.html and the deal index (tools/deals_index.py); do not edit the
+built file.
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "a section on homepage and page ... similar to the funders, but
+  how AI and robotics and any other tech and enterprises and social enterprises are solving these development
+  challenges to enable basic standards of living for all". Named Innovator Profiles (her choice, 29 Nov 2026) and
+  presented by Perfect Nations Intelligence. Only what is deployed or piloted, each figure dated and from a primary
+  source; no forecasts. The directory (search, kind and standard), then one profile at a time (/innovators/#<slug>):
+  what it does, the figure and its source, where it works, the standards it serves, and the funders already on
+  record for those standards in those nations (from the deal index; counts, not a claim that they fund it).
+=========================================================================== -->
+<style>
+/*pn:base*/
+#__ROOTID__ .iv-card[hidden]{ display:none !important; }
+#__ROOTID__ .iv-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+#__ROOTID__ .iv-card{ display:grid; grid-template-rows:auto 1fr auto; gap:6px; background:#fff; border:1px solid var(--rule); border-radius:12px; padding:13px 14px; text-decoration:none; color:var(--ink); transition:border-color .2s, box-shadow .2s, transform .2s; }
+#__ROOTID__ .iv-card:hover, #__ROOTID__ .iv-card.is-on{ border-color:var(--e); box-shadow:0 14px 30px -22px rgba(11,61,69,.6); transform:translateY(-1px); }
+#__ROOTID__ .iv-card.is-on{ outline:2px solid var(--g); outline-offset:1px; }
+#__ROOTID__ .iv-card b{ display:block; font-family:var(--hd); font-weight:600; font-size:1.06rem; line-height:1.15; color:var(--e); }
+#__ROOTID__ .iv-card small{ display:block; font-size:.8rem; line-height:1.35; color:var(--ink3); }
+#__ROOTID__ .iv-fig{ display:flex; align-items:baseline; gap:8px; }
+#__ROOTID__ .iv-fig strong{ font-family:var(--hd); font-weight:600; font-size:1.5rem; line-height:1; color:var(--gd); font-variant-numeric:tabular-nums; white-space:nowrap; }
+#__ROOTID__ .iv-fig span{ font-size:.78rem; line-height:1.3; color:var(--ink3); }
+#__ROOTID__ .iv-tags{ display:flex; flex-wrap:wrap; gap:5px; }
+#__ROOTID__ .iv-tag{ display:inline-block; padding:2px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--e); }
+#__ROOTID__ .iv-tag.is-ai{ background:#0B3D45; border-color:#0B3D45; color:#F5F1E8; }
+#__ROOTID__ .iv-tag.is-rb{ background:#8A3A22; border-color:#8A3A22; color:#F5F1E8; }
+#__ROOTID__ .iv-rows{ display:grid; gap:8px; }
+#__ROOTID__ .fp{ background:#fff; border:1px solid var(--rule); border-radius:16px; box-shadow:0 18px 44px -30px rgba(11,61,69,.55); overflow:hidden; }
+#__ROOTID__ .fp-head{ background:linear-gradient(120deg, var(--e) 0%, var(--d) 100%); color:var(--fg); padding:18px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; }
+#__ROOTID__ .fp-head h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.6rem,3vw,2.4rem); line-height:1; color:var(--fg) !important; margin:6px 0 0; }
+#__ROOTID__ .fp-head p{ color:var(--mut); font-size:.9rem; margin-top:6px; }
+#__ROOTID__ .fp-head .st-pill{ background:rgba(var(--grgb),.18); color:var(--g); margin-right:6px; }
+#__ROOTID__ .iv-big{ display:grid; grid-template-columns:auto 1fr; gap:6px 18px; align-items:center; padding:16px 20px; border-bottom:1px solid var(--rule); }
+#__ROOTID__ .iv-big b{ font-family:var(--hd); font-weight:600; font-size:clamp(2.4rem,5vw,3.6rem); line-height:.95; color:var(--gd); font-variant-numeric:tabular-nums; }
+#__ROOTID__ .iv-big p{ font-size:1rem; line-height:1.4; color:var(--ink); margin:0; }
+#__ROOTID__ .iv-big .iv-src{ grid-column:1 / -1; font-size:.82rem; color:var(--ink3); }
+#__ROOTID__ .iv-src a{ color:var(--e); text-decoration:underline; text-underline-offset:2px; }
+#__ROOTID__ .fp-body{ display:grid; grid-template-columns:1fr 1fr; gap:0; }
+#__ROOTID__ .fp-col{ padding:16px 18px; }
+#__ROOTID__ .fp-col + .fp-col{ border-left:1px solid var(--rule); }
+#__ROOTID__ .fp-col h4, #__ROOTID__ .iv-also h4{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); margin:0 0 10px; }
+#__ROOTID__ .fp-col p{ font-size:.96rem; line-height:1.5; color:var(--ink); margin:0 0 12px; }
+#__ROOTID__ .fp-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+#__ROOTID__ .fp-chip{ display:inline-flex; gap:6px; align-items:center; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--rule); background:var(--iv2); font-size:.86rem; color:var(--e); text-decoration:none; }
+#__ROOTID__ .fp-chip em{ font-style:normal; font-family:var(--hd); font-weight:600; color:var(--gd); }
+#__ROOTID__ a.fp-chip:hover{ border-color:var(--e); }
+#__ROOTID__ .iv-note{ font-size:.8rem; line-height:1.4; color:var(--ink3); margin:-6px 0 0; }
+#__ROOTID__ .iv-also{ border-top:1px solid var(--rule); padding:14px 18px 16px; }
+#__ROOTID__ .iv-also ul{ margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+#__ROOTID__ .iv-also li{ font-size:.92rem; line-height:1.45; color:var(--ink); }
+#__ROOTID__ .iv-also li span{ display:block; font-size:.8rem; color:var(--ink3); }
+#__ROOTID__ .iv-also a{ color:var(--e); text-decoration:underline; text-underline-offset:2px; }
+@media (max-width:900px){
+  #__ROOTID__ .iv-grid{ grid-template-columns:repeat(2,1fr); }
+  #__ROOTID__ .fp-body{ grid-template-columns:1fr; }
+  #__ROOTID__ .fp-col + .fp-col{ border-left:0; border-top:1px solid var(--rule); }
+}
+@media (max-width:720px){
+  #__ROOTID__ .iv-grid{ grid-template-columns:1fr; gap:8px; }
+  #__ROOTID__ .iv-card{ padding:11px 12px; }
+  #__ROOTID__ .iv-big{ grid-template-columns:1fr; padding:14px 16px; }
+  #__ROOTID__ .fp-head{ padding:16px; }
+}
+</style>
+
+<div id="__ROOTID__">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><!--pn:nav--></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
+        <div>
+          <p class="st-eb"><a href="https://perfectnations.com/intelligence/" style="color:inherit;text-decoration:none">Perfect Nations Intelligence</a></p>
+          <h1 class="st-h1">Innovator Profiles</h1>
+          <p class="st-line">The technology and enterprises already closing the gaps.</p>
+          <p class="st-lead">AI, robotics, clean energy and mobile money, and the enterprises, social enterprises and public programmes behind them: each one deployed or piloted, with a dated figure from a primary source, against the seven basic standards of living.</p>
+        </div>
+      </div>
+      <div class="st-kpis"><!--pn:kpis--></div>
+      <p class="st-asof">Record as of __ASOF__. Only what is deployed or piloted; no forecasts.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="On this page">
+    <div class="st-in"><a class="st-tab" href="#iv-dir">Directory<em><!--pn:n-innovators--></em></a><a class="st-tab" href="#iv-profile">Profile</a></div>
+  </nav>
+
+  <section class="st-band" id="iv-dir" aria-labelledby="iv-dir-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Directory</p>
+          <h2 class="st-h2" id="iv-dir-h">Find an innovator.</h2>
+          <p class="st-sub">Choose one to open its profile: what it does, the figure and its source, and the funders already at work where it works.</p>
+        </div>
+        <input class="st-q" id="iv-q" type="search" placeholder="Search an innovator or a nation" aria-label="Search the innovators">
+      </div>
+      <div class="iv-rows">
+        <div class="st-tools" role="group" aria-label="Filter the innovators by kind"><!--pn:kinds--></div>
+        <div class="st-tools" role="group" aria-label="Filter the innovators by standard"><!--pn:stds--></div>
+      </div>
+      <div class="iv-grid" id="iv-grid" style="margin-top:12px"><!--pn:cards--></div>
+      <div class="st-foot"><span id="iv-note"></span><button type="button" class="st-more" id="iv-more">Show every innovator</button></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="iv-profile" aria-live="polite">
+    <div class="st-in">
+      <div class="fp" id="ivp"><div class="fp-head"><div><p class="st-eb">Profile</p><h3>Choose an innovator</h3></div></div></div>
+    </div>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For investors and nations</p>
+        <h2 id="st-close-h">Back what already works.</h2>
+        <p class="st-cl">Every innovator here is already at work. The Investor Portal opens the deals, the funders and the Solution Perfect Nations designs for each nation where they could grow.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/funders/">Funder Profiles</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/contact/?about=innovator">Suggest an innovator</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('__ROOTID__');
+  if (!root) { return; }
+  var DB = /*pn:data*/null;
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#8217;' }[c]; }); }
+
+  /* the directory */
+  var q = document.getElementById('iv-q'), note = document.getElementById('iv-note');
+  var kinds = root.querySelector('[aria-label="Filter the innovators by kind"]'), stds = root.querySelector('[aria-label="Filter the innovators by standard"]');
+  var ki = 'all', sd = 'all', more = document.getElementById('iv-more'), open = false;
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches, LIM = PHONE ? 8 : 12;
+  function dir() {
+    var s = (q && q.value || '').toLowerCase().trim(), n = 0, shown = 0, any = s || ki !== 'all' || sd !== 'all';
+    all('#iv-grid .iv-card').forEach(function (a) {
+      var ok = (ki === 'all' || (' ' + a.getAttribute('data-k') + ' ').indexOf(' ' + ki + ' ') > -1) &&
+               (sd === 'all' || (' ' + a.getAttribute('data-std') + ' ').indexOf(' ' + sd + ' ') > -1) &&
+               (!s || a.getAttribute('data-s').indexOf(s) > -1);
+      if (ok) { n += 1; }
+      var vis = ok && (open || any || n <= LIM); a.hidden = !vis; if (vis) { shown += 1; }
+    });
+    if (more) { more.hidden = open || !!any || n <= LIM; }
+    if (note) { note.textContent = 'Showing ' + shown + ' of ' + n + ' innovators.'; }
+  }
+  if (more) { more.addEventListener('click', function () { open = true; dir(); }); }
+  if (q) { q.addEventListener('input', dir); }
+  if (kinds) { kinds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(kinds, b); ki = b.getAttribute('data-k'); dir(); }); }
+  if (stds) { stds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(stds, b); sd = b.getAttribute('data-std'); dir(); }); }
+  dir();
+
+  /* one profile at a time */
+  var box = document.getElementById('ivp');
+  function tag(t) { return '<span class="iv-tag' + (t === 'AI' ? ' is-ai' : (t === 'Robotics' ? ' is-rb' : '')) + '">' + esc(t) + '</span>'; }
+  function show(slug, scroll) {
+    if (!DB || !box) { return; }
+    var p = null;
+    for (var i = 0; i < DB.p.length; i++) { if (DB.p[i].s === slug) { p = DB.p[i]; break; } }
+    if (!p) { p = DB.p[0]; }
+    all('#iv-grid .iv-card').forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + p.s); });
+    var nats = p.nat.length ? p.nat.map(function (n) { return '<a class="fp-chip" href="' + esc(n[1]) + '">' + esc(n[0]) + '</a>'; }).join('') : '';
+    var st = p.std.map(function (s) { return '<a class="fp-chip" href="https://perfectnations.com/' + s.toLowerCase() + '/">' + esc(s) + '</a>'; }).join('');
+    var fu = p.fun.map(function (f) { return f[1] ? '<a class="fp-chip" href="https://perfectnations.com/funders/#' + f[1] + '">' + esc(f[0]) + '<em>' + f[2] + '</em></a>' : '<span class="fp-chip">' + esc(f[0]) + '<em>' + f[2] + '</em></span>'; }).join('');
+    var also = p.also.map(function (a) { return '<li>' + esc(a[0]) + '<span>Source: <a href="' + esc(a[2]) + '" target="_blank" rel="noopener">' + esc(a[1]) + '</a></span></li>'; }).join('');
+    box.innerHTML = '<div class="fp-head"><div><span class="st-pill">' + esc(p.org) + '</span><span class="st-pill">' + esc(p.st) + '</span><h3>' + esc(p.n) + '</h3><p>' +
+      esc(p.w) + '</p></div><a class="st-btn is-line" href="#iv-dir">Back to the directory</a></div>' +
+      '<div class="iv-big"><b>' + esc(p.f) + '</b><p>' + esc(p.l) + '</p><p class="iv-src">Source: <a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.src) + '</a></p></div>' +
+      '<div class="fp-body"><div class="fp-col"><h4>How it works</h4><p>' + esc(p.h) + '</p><div class="iv-tags" style="margin-bottom:14px">' + p.tech.map(tag).join('') + '</div>' +
+      (nats ? '<h4>Where it works</h4><div class="fp-chips">' + nats + '</div>' : '') +
+      '<h4>The standards it serves</h4><div class="fp-chips">' + st + '</div></div>' +
+      '<div class="fp-col"><h4>Funders on record for these standards where it works</h4>' +
+      (fu ? '<div class="fp-chips">' + fu + '</div><p class="iv-note">Development deals on record for ' + esc(p.std.join(', ')) + ' in ' + esc(p.nat.map(function (n) { return n[0]; }).join(', ')) +
+        ', by funder. They finance the standard in these nations; they are not named as funders of ' + esc(p.n) + '.</p>' :
+        '<p>No single nation is named in the source, so no funders are matched. The League Tables rank every funder by standard.</p><div class="fp-chips"><a class="fp-chip" href="https://perfectnations.com/league-tables/">See the League Tables</a></div>') +
+      '</div></div>' + (also ? '<div class="iv-also"><h4>Also on record</h4><ul>' + also + '</ul></div>' : '');
+    if (scroll) { var sec = document.getElementById('iv-profile'); if (sec && sec.scrollIntoView) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  }
+  function fromHash(scroll) { var h = (location.hash || '').replace('#', ''); if (h && h.indexOf('iv-') !== 0 && h.indexOf('st-') !== 0) { show(h, scroll); return true; } return false; }
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  if (!fromHash(true)) { show(DB && DB.p[0] ? DB.p[0].s : '', false); }
+/*pn:common*/
+})();
+//--></script>
+</div>

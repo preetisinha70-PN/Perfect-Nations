@@ -84,6 +84,19 @@ CSS = r"""
 #pn-platform .pp-li em{ font-style:normal; text-align:right; font-family:var(--hd); font-weight:600; color:var(--ink2); font-variant-numeric:tabular-nums; }
 #pn-platform .pp-li.pp-hd{ min-height:0; padding-top:7px; padding-bottom:7px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ink3); }
 #pn-platform .pp-li.pp-hd:hover{ background:transparent; }
+#pn-platform .pp-inv{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+#pn-platform .pp-iv{ display:flex; flex-direction:column; gap:6px; background:#fff; border:1px solid var(--rule); border-radius:14px; padding:14px; text-decoration:none; color:var(--ink); transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+#pn-platform .pp-iv:hover{ transform:translateY(-2px); border-color:var(--e); box-shadow:0 16px 34px -24px rgba(11,61,69,.7); }
+#pn-platform .pp-iv em{ font-style:normal; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ink3); }
+#pn-platform .pp-iv strong{ font-family:var(--hd); font-weight:600; font-size:1.2rem; line-height:1.05; color:var(--e); }
+#pn-platform .pp-iv b{ font-family:var(--hd); font-weight:600; font-size:1.7rem; line-height:1; color:var(--gd, #7E5A0C); margin-top:2px; }
+#pn-platform .pp-iv small{ font-size:.78rem; color:var(--ink2); line-height:1.3; }
+#pn-platform .pp-iv span{ display:flex; flex-wrap:wrap; gap:5px; margin-top:auto; padding-top:8px; border-top:1px solid var(--rule2); }
+#pn-platform .pp-iv span i{ font-style:normal; display:inline-block; padding:2px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--e); }
+#pn-platform .pp-iv span i.ai{ background:#0B3D45; border-color:#0B3D45; color:#F5F1E8; }
+#pn-platform .pp-iv span i.rb{ background:#8A3A22; border-color:#8A3A22; color:#F5F1E8; }
+#pn-platform .pp-invrow{ margin-top:clamp(22px,3.4vh,34px); }
+@media (max-width:900px){ #pn-platform .pp-inv{ grid-template-columns:repeat(2,1fr); } }
 #pn-platform .pp-note{ font-size:.78rem; color:var(--ink3); margin-top:10px; }
 @media (max-width:1100px){ #pn-platform .pp-std{ grid-template-columns:repeat(4,1fr); } }
 @media (max-width:900px){
@@ -191,8 +204,14 @@ def build():
         ix.append([o['name'], o['url'], 'Nation &#183; %d deals' % N[o['slug']]['d'], 1, o['slug'].replace('-', ' ')])
     for g in funders:
         ix.append([g, 'https://perfectnations.com/funders/#%s' % di.slug(g), 'Funder &#183; %d deals' % F[g]['d'], 2, ''])
+    inv = di.load_json('data/innovators.json')['innovators']
+    for x in inv:
+        ix.append([x['name'], 'https://perfectnations.com/innovators/#%s' % x['slug'],
+                   'Innovator &#183; %s' % ', '.join(s for s in di.STANDARDS if s in x['standards']), 2,
+                   ' '.join([x.get('where', '')] + list(x.get('tech', [])) + [x['org']]).lower()])
     for label, url, words in [('League Tables', 'league-tables', 'rankings ranked league funders investors'),
                               ('Funder Profiles', 'funders', 'funders investors directory profiles'),
+                              ('Innovator Profiles', 'innovators', 'innovators technology ai robotics enterprises social enterprises solar mobile money'),
                               ('State of Nations', 'state-of-nations', 'newswire news deals wire'),
                               ('Capital Architecture', 'capital-architecture', 'instruments bonds swaps guarantees finance'),
                               ('Membership', 'membership', 'investor portal observer deal maker data room join'),
@@ -208,6 +227,18 @@ def build():
                      % (s.lower(), ICONS.get(s.lower(), ''), v['no'], s, esc(v['gap']['figure']), esc(v['gap']['label']),
                         std_deals[s], len(v['solutions'])))
 
+    feat = ['zipline', 'digital-green', 'sun-king', 'water-org']
+    byslug = {x['slug']: x for x in inv}
+    def ivtag(t):
+        return '<i%s>%s</i>' % (' class="ai"' if t == 'AI' else (' class="rb"' if t == 'Robotics' else ''), esc(t))
+    def short(t, n=64):
+        return t if len(t) <= n else t[:t.rfind(' ', 0, n - 2)] + '\u2026'
+    ivcards = ''.join('<a class="pp-iv" href="https://perfectnations.com/innovators/#%s"><em>%s</em><strong>%s</strong><b>%s</b>'
+                      '<small>%s</small><span>%s</span></a>'
+                      % (x['slug'], esc(' &#183; '.join(s for s in di.STANDARDS if s in x['standards'])).replace('&amp;#183;', '&#183;'),
+                         esc(x['name']), esc(x['figure']), esc(short(x['label'])),
+                         ''.join(ivtag(t) for t in list(x.get('tech', [])) + [x['org']]))
+                      for x in (byslug[k] for k in feat if k in byslug))
     ftop = F[funders[0]]['d']
     flist = ''.join('<a class="pp-li" href="https://perfectnations.com/funders/#%s"><u>%02d</u><strong>%s</strong>'
                     '<s><i style="width:%dpx"></i><b>%d</b></s><em>%d</em></a>'
@@ -221,7 +252,10 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.0 - 2026-11-29\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.1 - 2026-11-29\n'
+        'v1.1 (homepage v15.1, 29 Nov 2026), Preeti Sinha, President and CEO: Innovator Profiles, presented by Perfect Nations\n'
+        '  Intelligence: four innovators already at work (Zipline, Digital Green, Sun King, Water.org), a quick link, and every\n'
+        '  innovator in the search.\n'
         'v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, President and CEO: "start to build the home page and the overall\n'
         '  website in the model of PitchBook". One search across every nation, funder and standard; the platform in four\n'
         '  numbers; the seven standards as data tiles; and the League Tables in brief. WRITTEN by tools/home_platform.py\n'
@@ -237,6 +271,7 @@ def build():
         'aria-controls="pp-res"><ul class="pp-res" id="pp-res" hidden></ul></div>\n'
         '    <div class="pp-quick"><a class="pp-chip" href="https://perfectnations.com/league-tables/">League Tables</a>'
         '<a class="pp-chip" href="https://perfectnations.com/funders/">Funder Profiles</a>'
+        '<a class="pp-chip" href="https://perfectnations.com/innovators/">Innovator Profiles</a>'
         '<a class="pp-chip" href="https://perfectnations.com/state-of-nations/">State of Nations</a>'
         '<a class="pp-chip" href="https://perfectnations.com/blueprints/">Blueprints</a></div>\n'
         '    <div class="pp-kpis"><div class="pp-kpi"><b>%s</b><span>deals on record, each with its source</span></div>'
@@ -253,11 +288,14 @@ def build():
         '      <div class="pp-card"><header><p>Most financed nations</p><a class="pp-more" href="https://perfectnations.com/league-tables/#lt-nations">All 195 &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Funders</em></div>%s</div>\n'
         '    </div>\n'
         '    <p class="pp-note">Deals on record, then funders or nations reached. Counts, never sums: the amounts are in many currencies.</p>\n'
+        '    <div class="pp-row pp-invrow"><div><p class="pp-k">Innovator Profiles &#183; Perfect Nations Intelligence</p><h3 class="pp-h3">The technology already closing the gaps.</h3></div>'
+        '<a class="pp-more" href="https://perfectnations.com/innovators/">All %d innovators &#8594;</a></div>\n'
+        '    <div class="pp-inv">%s</div>\n'
         '  </div></div>\n'
         '<script><!--%s//--></script>\n'
         '</section>\n'
     ) % (CSS, len(bp), len(funders), '{:,}'.format(len(deals)), SEARCH_ICON, '{:,}'.format(len(deals)), len(bp), len(funders),
-         n_sol, ''.join(tiles), flist, nlist, JS.replace('/*pn:index*/null', index))
+         n_sol, ''.join(tiles), flist, nlist, len(inv), ivcards, JS.replace('/*pn:index*/null', index))
     bad = [c for c in html if ord(c) > 127]
     if bad:
         sys.exit('home-platform: non-ASCII characters %r' % sorted(set(bad))[:8])

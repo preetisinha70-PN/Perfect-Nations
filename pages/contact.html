@@ -1,5 +1,7 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.1 LIGHT - 2026-11-29
+PERFECT NATIONS - THE CONTACT PAGE - v8.2 LIGHT - 2026-11-29
+v8.2 (29 Nov 2026): The data gains Suggest an innovator, for the new Innovator Profiles (/innovators/). Its button
+opens ?about=innovator (also innovators, innovator-profiles); the letter asks for a dated primary source.
 v8.1 (29 Nov 2026, Preeti Sinha, President and CEO: "The contact page still has the Art of Nations and other old
 material"): the page now serves the platform alone. Five routes: Membership (the Investor, Observer and Deal Maker
 Portals), For nations (Discuss a Solution, Bring a project to funders), Fund a nation (the deal pipeline, a Match of
@@ -459,7 +461,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
               <li><button class="ct-route" type="button" data-fam="mem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M7 14h4M7 16.5h6"/><circle cx="16.5" cy="15" r="1.6"/></svg><b>Membership</b><small>The three Portals</small></button></li>
               <li><button class="ct-route" type="button" data-fam="nat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><b>For nations</b><small>Solutions &middot; Projects</small></button></li>
               <li><button class="ct-route" type="button" data-fam="fund" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20v-6M10 20V10M14 20v-8M18 20V6"/><path d="M4 9l5-4 4 3 7-5"/></svg><b>Fund a nation</b><small>Deal pipeline &middot; Matches</small></button></li>
-              <li><button class="ct-route" type="button" data-fam="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b>The data</b><small>Deals &middot; Funders &middot; Corrections</small></button></li>
+              <li><button class="ct-route" type="button" data-fam="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b>The data</b><small>Deals &middot; Innovators &middot; Corrections</small></button></li>
               <li><button class="ct-route" type="button" data-fam="more" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b>Press and more</b><small>Speaking &middot; Media &middot; Other</small></button></li>
             </ul>
             <div class="ct-chips" id="ct-kinds" role="group" aria-label="Topic"></div>
@@ -591,6 +593,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     { id:'data',      fam:'data', label:'A question about the data',  small:'Deals \u00b7 Funders', subject:'A question about the data', ask:'the deal, funder or nation, and what you would like to know.' },
     { id:'add',       fam:'data', label:'Add a deal to the record',   small:'With its source',  subject:'A deal for the record',   ask:'the deal, the nation, the funders, the amount and date, and a link to its primary source.' },
     { id:'correct',   fam:'data', label:'Correct a figure',           small:'',                 subject:'A correction',            ask:'the page, the figure as shown, the figure as it should be, and its primary source.' },
+    { id:'innovator', fam:'data', label:'Suggest an innovator',       small:'Deployed or piloted', subject:'An innovator for Innovator Profiles', ask:'the innovator, what it does, where it works, and a link to a dated primary source for its results.' },
     { id:'speaking',  fam:'more', label:'Speaking or media',          small:'',                 subject:'Speaking and media',      ask:'the event or publication, the date, and the audience.' },
     { id:'other',     fam:'more', label:'Something else',             small:'',                 subject:'Enquiry',                 ask:'tell us what you have in mind.' }
   ];
@@ -600,6 +603,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     solution:'solution', solutions:'solution', project:'project', projects:'project', convening:'project',
     data:'data', 'league-tables':'data', league:'data', 'funder-profile':'data', 'funder-profiles':'data',
     add:'add', 'add-deal':'add', correct:'correct', correction:'correct', corrections:'correct',
+    innovator:'innovator', innovators:'innovator', 'innovator-profiles':'innovator',
     funders:'pipeline', funder:'pipeline', fund:'pipeline', pipeline:'pipeline', 'deal-pipeline':'pipeline', investor:'pipeline', investors:'pipeline', match:'match',
     speaking:'speaking', media:'speaking', press:'speaking', podcast:'speaking', other:'other',
     /* v8.1: retired topics still land. The mandates and the blueprint requests open Discuss a Solution, with the
