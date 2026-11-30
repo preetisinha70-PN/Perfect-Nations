@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '14.2'  # the Data Room in place of the membership levels (home-dataroom), and the Convenor compact with the logo in Earthrise (home-convenor v1.1); Preeti Sinha, 29 Nov 2026
+VERSION = '15.0'  # the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
 # 14.1: Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
 # 14.0: for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
 # move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
@@ -76,6 +76,7 @@ ORDER = [
     'nations-menu.html',          # the moving list of 195 nations (also on other pages)
     'home-hero.html',             # 01 Civilization Re-Defined / Designing the Prosperity of Nations; Subscribe free (v8.3)
     'home-capital-wire.html',     # 01b the Capital Wire, the deal tape (kept by the Correspondent)
+    'home-platform.html',         # 01c the platform: search, four numbers, the seven standards, the League Tables in brief (v15.0; written by tools/home_platform.py)
     'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know (v14.0)
     'home-blueprints.html',       # 03 Blueprints of Nations
     'rule',
@@ -244,8 +245,13 @@ def write_dataroom():
         sys.exit('home-dataroom: a count is missing')
     code = part.read_text(encoding='utf-8')
     code = put(code, 'DR-SOL', str(n_sol), inline=True)
+    # v15.0: the same deal index as the platform section and the League Tables, so the homepage shows one number
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import deals_index
+    idx = deals_index.build()
+    rec = {'count': len(idx), 'nations': len({x['nation'] for x in idx})}
     code = put(code, 'DR-CAP', '{:,}'.format(int(rec['count'])), inline=True)
-    code = put(code, 'DR-CAPN', 'lines in %d nations' % int(rec['nations']), inline=True)
+    code = put(code, 'DR-CAPN', 'deals in %d nations' % int(rec['nations']), inline=True)
     code = put(code, 'DR-BP', str(int(n_bp)), inline=True)
     part.write_text(code, encoding='utf-8')
     return n_sol, rec['count'], rec['nations'], n_bp
@@ -253,6 +259,10 @@ def write_dataroom():
 
 def main():
     today = date.today().isoformat()
+    if 'home-platform.html' in ORDER:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import home_platform
+        print('pages/home-platform.html: %s deals, %d nations, %d funders, %d Solutions' % home_platform.build())
     if 'home-dataroom.html' in ORDER:
         print('pages/home-dataroom.html: %d Solutions, %s lines in %s nations, %d nations recorded' % write_dataroom())
     if 'home-newswire.html' in ORDER:
