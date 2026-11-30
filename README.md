@@ -301,7 +301,7 @@ Outline (the comments are notes, not part of the file):
 | `where` | label shown on the item: the nation, or the region for a regional item ("West Africa") |
 | `nations` | list of nations counted on the page; empty for a regional item |
 | `region` | one of: Africa, Americas, Asia-Pacific, Europe, Middle East |
-| `sovereign` | `true` only when the nation did the deal itself: its government, treasury, debt office or central bank raised, restructured, swapped or committed the money (a sovereign bond, sukuk, treasury auction, buyback or exchange, debt conversion, currency swap, a government's loan, deposit or pledge to another nation). Left out for a deal announced by a development bank, the IMF, a company, a city or a state-owned company. These deals lead the wire under Done by nations themselves (v10.4) |
+| `sovereign` | `true` only for a Nation-led deal for development (Preeti Sinha, 30 Nov 2026): a government, its treasury or its debt office raised or committed the money itself, and the money is earmarked for development: a green, social, sustainability or transition bond, a debt conversion for health, nature or resilience, a named programme or project, a disaster-risk instrument, or a pledge to a development fund. Routine treasury auctions and budget bonds are left out, and so is any deal announced by a development bank, the IMF, a company, a city or a state-owned company. The latest of them is the lead story of State of Nations (v11.0); the wire marks each as Nation-led |
 
 **Solution entry** (`dispatches`; the list keeps its name so the homepage and the blueprints keep reading it). From 9 November 2026 each entry is a Solution that Perfect Nations designs, `kind` "design", one for each open blueprint nation.
 

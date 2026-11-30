@@ -61,7 +61,7 @@ OUT = PAGES / 'state-of-nations.html'
 NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 
-VERSION = '10.4'  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '11.0'  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
@@ -73,7 +73,7 @@ VERSION = '10.4'  # v10.4: the wire leads with the deals nations do themselves (
 ORDER = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
           'October', 'November', 'December']
-WIRE_STATIC = 12     # wire items written into the page (the live file replaces them)
+WIRE_STATIC = 12     # wire items written into the page besides the lead story (the live file replaces them)
 SOL_SHOWN = 7        # Solutions shown on a laptop before Show all (the lead and six)
 TICK_WIRE = 5        # deals in the moving list, after the three newest Solutions
 SITE = 'https://perfectnations.com'
@@ -409,66 +409,103 @@ def deals(son):
     return '\n'.join(out), len(out)
 
 
-def wire_item(w):
-    d = w['date'].split('-')
+EURO, POUND = '\u20ac', '\u00a3'
+MONEY_RX = re.compile(r'(?:US\$|USD ?|R\$|\$|' + EURO + r'|EUR ?|' + POUND + r'|KSh ?|Rs\.? ?)\d[\d.,]*(?: ?(?:billion|million|trillion|bn|mn|tn|m|b)\b)?'
+                      r'|\d[\d.,]*(?: ?(?:billion|million|trillion|bn|mn)) (?:euros?|dollars?|yuan|pounds?)\b', re.I)
+
+
+def figure_of(title):
+    """As the page script's figureOf(): the first sum of money in a headline, for the lead story."""
+    m = MONEY_RX.search(str(title or ''))
+    return re.sub(r'\s+', ' ', m.group(0)) if m and re.search(r'\d', m.group(0)) else ''
+
+
+def name_line(w):
     by = w.get('by') or []
-    names = ' and '.join('<b>%s</b>' % a(x) for x in by) if by else '<b>Press release</b>'
+    out = ('By ' + ' and '.join('<b>%s</b>' % a(x) for x in by) + ', ') if by else 'Press release, '
+    out += '<span class="sn-w__src">%s</span>' % a(w.get('source', ''))
     if w.get('agency'):
-        names += ', ' + a(w['agency'])
-    meta = '<span class="sn-w__src">Via %s</span>' % a(w.get('source', ''))
+        out += ' (%s)' % a(w['agency'])
+    return out
+
+
+def wire_item(w, top_url=''):
+    """v11.0: a newspaper brief: Nation-led, the instrument and the place; the headline; the date, writer and paper."""
+    nl = w.get('sovereign') is True
+    k = ('<b class="sn-nl">Nation-led</b>' if nl else '')
     if w.get('type'):
-        meta += '<span>%s</span>' % a(w['type'])
+        k += '<span>%s</span>' % a(w['type'])
     if w.get('where'):
-        meta += '<span>%s</span>' % a(w['where'])
+        k += '<span>%s</span>' % a(w['where'])
     return ''.join([
-        '<li class="sn-w" data-type="%s" data-region="%s" data-nation="%s"%s>' % (
-            a(w.get('type', '')), a(w.get('region', '')), a(';'.join(w.get('nations') or [])),
-            ' data-sov="1"' if w.get('sovereign') is True else ''),
-        '<time datetime="%s"><b>%d</b>%s %s</time>' % (a(w['date']), int(d[2]), MONTHS[int(d[1]) - 1][:3], d[0]),
-        '<div><p class="sn-w__m">%s</p>' % meta,
+        '<li class="sn-w%s" data-type="%s" data-region="%s" data-nation="%s"%s%s>' % (
+            ' is-nl' if nl else '', a(w.get('type', '')), a(w.get('region', '')), a(';'.join(w.get('nations') or [])),
+            ' data-sov="1"' if nl else '', ' hidden' if top_url and w['url'] == top_url else ''),
+        '<p class="sn-w__k">%s</p>' % k,
         '<h3><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h3>' % (a(w['url']), a(w['title'])),
-        '<p class="sn-w__by">%s</p></div></li>' % names])
+        '<p class="sn-w__by"><time datetime="%s">%s</time>%s</p></li>' % (a(w['date']), a(short_date(w['date'])), name_line(w))])
 
 
-def sov_first(ws):
-    """v10.4: the deals nations do themselves ("sovereign": true) first, then the rest, each newest first."""
-    ws = sorted(ws, key=lambda w: w.get('date', ''), reverse=True)
-    return [w for w in ws if w.get('sovereign') is True] + [w for w in ws if w.get('sovereign') is not True]
-
-
-def wire_head(sov, count):
-    return '<li class="sn-wg%s"><b>%s</b><span>%d</span></li>' % (
-        ' sn-wg--sov' if sov else '', 'Done by nations themselves' if sov else 'With development banks and investors', count)
-
-
-def wire(son):
+def wire_sorted(son):
+    """The wire, latest first; deals of the same day keep the order of the file."""
     ws = [w for w in son.get('wire', []) if re.match(r'^\d{4}-\d{2}-\d{2}$', str(w.get('date', ''))) and str(w.get('url', '')).startswith('https://')]
-    ws = sov_first(ws)
+    return sorted(ws, key=lambda w: w['date'], reverse=True)
+
+
+def top_story(son):
+    """v11.0: the front page leads with the latest Nation-led deal ("sovereign": true)."""
+    ws = [w for w in wire_sorted(son) if w.get('sovereign') is True]
+    if not ws:
+        return '', ''
+    w = ws[0]
+    k = '<b class="sn-nl">Nation-led</b>'
+    if w.get('type'):
+        k += '<span>%s</span>' % a(w['type'])
+    if w.get('where'):
+        k += '<span>%s</span>' % a(w['where'])
+    out = ['<p class="sn-top__k">%s</p>' % k,
+           '<h2><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h2>' % (a(w['url']), a(w['title']))]
+    f = figure_of(w['title'])
+    if f:
+        out.append('<p class="sn-top__fig"><b>%s</b><span>%s</span></p>' % (a(f), a((w.get('type') or 'The deal') + (', ' + w['where'] if w.get('where') else ''))))
+    out.append('<p class="sn-top__by">%s &middot; %s</p>' % (name_line(w), a(long_date(w['date']))))
+    ar = [x for x in (w.get('arrangers') or []) if x and 'not published' not in x.lower()]
+    if ar:
+        out.append('<p class="sn-top__by">Arranged by %s.</p>' % a(', '.join(ar)))
+    out.append('<a class="sn-top__go" href="%s" target="_blank" rel="noopener noreferrer">Read it at %s</a>' % (a(w['url']), a(w.get('source') or 'the source')))
+    return '\n'.join(out), w['url']
+
+
+BRIEF_N = 4          # the latest briefs under the lead story
+
+
+def wire(son, top_url=''):
+    """The wire, latest first, and the latest briefs under the lead story (the wire hides both until a filter is on)."""
+    ws = wire_sorted(son)
     nats = set()
     for w in ws:
         for n in w.get('nations') or []:
             nats.add(n.strip().lower())
-    n_sov = sum(1 for w in ws if w.get('sovereign') is True)
-    out, head = [], False
-    for w in ws[:WIRE_STATIC]:
-        if n_sov and w.get('sovereign') is True and not out:
-            out.append(wire_head(True, n_sov))
-        if n_sov and w.get('sovereign') is not True and not head:
-            out.append(wire_head(False, len(ws) - n_sov)); head = True
-        out.append(wire_item(w))
-    if n_sov and not head:
-        # the second heading carries its count for the page script, hidden while none of its deals is written in
-        out.append(wire_head(False, len(ws) - n_sov).replace('<li class="sn-wg"', '<li class="sn-wg" hidden', 1))
-    return '\n'.join(out), len(ws), len(nats)
+    brief = [w for w in ws if w['url'] != top_url][:BRIEF_N]
+    skip = {w['url'] for w in brief}
+    if top_url:
+        skip.add(top_url)
+    items = []
+    for w in ws[:WIRE_STATIC + 1 + BRIEF_N]:
+        li = wire_item(w)
+        if w['url'] in skip:
+            li = li.replace('<li class="sn-w', '<li hidden class="sn-w', 1)
+        items.append(li)
+    return '\n'.join(items), '\n'.join(wire_item(w) for w in brief), len(ws), len(nats)
 
 
 def ticker(son):
+    """The tape: the five latest deals, then the three newest Solutions (v11.0)."""
     items = []
+    for w in wire_sorted(son)[:TICK_WIRE]:
+        items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
     for s in designs(son)[:3]:
         items.append('<a href="#solution-%02d">Solution No. %02d: %s<span>%s</span></a>' % (s['no'], s['no'], a(s['title']), a(s.get('nation', ''))))
-    ws = sov_first(son.get('wire', []))[:TICK_WIRE]
-    for w in ws:
-        items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
     dup = ''.join(re.sub(r'^<a ', '<a tabindex="-1" ', x) for x in items)
     return ''.join(items) + '<span class="sn-tick__dup" aria-hidden="true">%s</span>' % dup
 
@@ -489,13 +526,16 @@ def build_page(nat, son):
     page = SRC.read_text(encoding='utf-8')
     cards, n_sol = solution_cards(son)
     dl, n_deal = deals(son)
-    wl, n_wire, n_wnat = wire(son)
+    top, top_url = top_story(son)
+    wl, briefs, n_wire, n_wnat = wire(son, top_url)
     today = date.today().isoformat()
     page = page.replace('/*pn:version*/', VERSION).replace('/*pn:built*/', today)
     page = put(page, 'rule', rule_block())
     page = put(page, 'solutions', cards)
     page = put(page, 'deals', dl)
     page = put(page, 'wire', wl)
+    page = put(page, 'top', top)
+    page = put(page, 'brief', briefs)
     page = put(page, 'tick', ticker(son))
     page = page.replace('<!--pn:n-sol-->', str(n_sol))
     page = put(page, 'n-deal', str(n_deal))
