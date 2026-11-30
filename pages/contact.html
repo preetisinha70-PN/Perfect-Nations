@@ -1,5 +1,14 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.0 LIGHT - 2026-11-29
+PERFECT NATIONS - THE CONTACT PAGE - v8.1 LIGHT - 2026-11-29
+v8.1 (29 Nov 2026, Preeti Sinha, President and CEO: "The contact page still has the Art of Nations and other old
+material"): the page now serves the platform alone. Five routes: Membership (the Investor, Observer and Deal Maker
+Portals), For nations (Discuss a Solution, Bring a project to funders), Fund a nation (the deal pipeline, a Match of
+the week), The data (a question, a deal to add, a figure to correct) and Press and more. Retired: Advise a nation
+and its three mandates, Join the ReDesign Studio, Art of Nations (and the gallery@ address), Ask for a blueprint
+(every blueprint is open). Their old links still land: the mandates and blueprint links on Discuss a Solution, with
+the nation and its Solution chosen; the Studio and art links on Something else, with the nation filled in. With no
+intent the page opens The Investor Portal. What happens next: read in full, an honest answer, an introduction to
+the funders on the record; See the League Tables and Compare the Portals.
 v8.0 (29 Nov 2026, Preeti Sinha, President and CEO: the site is now the platform for development finance, and Contact
 should add a membership option): a sixth route, Membership, holds the Observer Portal (free), the Investor Portal
 (the Data Room), the Deal Maker Portal (for institutions) and A question about the data (a deal, a funder, a League
@@ -59,14 +68,14 @@ the GENERATED blocks with: python3 tools/build_contact.py
 Three bands, one palette (Earthrise, one ivory band for writing, Earthrise Depth; gold only for
 what a visitor can act on and for the logo, drawn in one gold on the letterhead):
   1 Hero (Earthrise): "Start a conversation", who Perfect Nations is, and who reads every letter.
-  2 Your letter (ivory): four routes (Advise a nation, Join the ReDesign Studio, Art of Nations,
-    Press and more), the topics of the chosen route and the fields. Beside them, the hero object:
+  2 Your letter (ivory): five routes (Membership, For nations, Fund a nation, The data, Press and
+    more), the topics of the chosen route and the fields. Beside them, the hero object:
     the letter itself, on Perfect Nations stationery, rising into the hero on laptops. The
     visitor writes the message on the letter; the topic and the signature fill in as they choose
     and type. Send opens the visitor's own email, addressed to contact@perfectnations.com, with
     Gmail, Outlook and Copy as fallbacks. Nothing is stored on the site.
-  3 What happens next (Earthrise Depth): three steps, the address for own email, Find your nation
-    and See the Solutions.
+  3 What happens next: three steps, the address for own email, See the League Tables and Compare
+    the Portals.
 v6.3 (10 Nov 2026): light reading sections, Earthrise accents (the Steward-General, 10 Nov 2026).
 v6.7 (11 Nov 2026, the Steward-General): Submit your art: ?about=artist opens an artist submission (name, nation, works, images) for Art of Nations.
 v6.6 (11 Nov 2026, the Steward-General): every nation portrait is also an original: ?about=original-<nation> names the nation; the print message names the 24 x 24 in size, paper or canvas.
@@ -207,10 +216,11 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
 #pn-contact .ct-col2{ min-width:0; }
 #pn-contact .ct-step2{ margin:0 0 10px; }
 
-/* the six routes: two a row on phones, three over three on laptops (v8.0) */
+/* the five routes: two a row on phones (Press and more across the width), three over two on laptops (v8.1) */
 #pn-contact .ct-routes{ display:grid; gap:8px; margin:0 0 12px; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
 #pn-contact .ct-routes{ grid-auto-flow:row dense; }
-@media (min-width:700px){ #pn-contact .ct-routes{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+#pn-contact .ct-routes li:last-child{ grid-column:1 / -1; }
+@media (min-width:700px){ #pn-contact .ct-routes{ grid-template-columns:repeat(6,minmax(0,1fr)); } #pn-contact .ct-routes li,#pn-contact .ct-routes li:last-child{ grid-column:span 2; } #pn-contact .ct-routes li:nth-child(n+4){ grid-column:span 3; } }
 #pn-contact .ct-routes li{ margin:0; padding:0; min-width:0; }
 #pn-contact .ct-route{
   display:grid; grid-template-columns:22px minmax(0,1fr); align-items:center; align-content:center; gap:3px 10px; width:100%; height:100%; min-height:44px; margin:0; padding:11px 12px 10px;
@@ -253,8 +263,6 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
 #pn-contact .ct-form input:-webkit-autofill,#pn-contact .ct-form input:-webkit-autofill:hover,#pn-contact .ct-form input:-webkit-autofill:focus{ -webkit-text-fill-color:var(--ink) !important; transition:background-color 100000s ease-in-out 0s; }
 #pn-contact .ct-form .is-bad{ border-color:var(--bad) !important; }
 #pn-contact .ct-err{ margin:5px 0 0; font-size:.84rem; color:var(--bad); }
-#pn-contact .ct-check{ display:flex; gap:10px; align-items:flex-start; font-size:.92rem; line-height:1.4; color:var(--im); cursor:pointer; }
-#pn-contact .ct-check input{ width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:#7E5A0C; }
 
 /* the letter: the hero object, and the place the message is written */
 #pn-contact .ct-letter{
@@ -300,7 +308,6 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
 #pn-contact .ct-form .ct-sign .ct-sf input:focus{ border-bottom-color:#0B3D45 !important; box-shadow:0 1.5px 0 0 #0B3D45 !important; }
 #pn-contact .ct-form .ct-sign .ct-sf input.is-bad{ border-bottom-color:var(--bad) !important; box-shadow:0 1.5px 0 0 var(--bad) !important; }
 #pn-contact .ct-form .ct-sign .ct-sf--name input{ font-family:var(--hd); font-size:1.2rem; font-weight:600; letter-spacing:.01em; }
-#pn-contact .ct-sign #ct-perm-wrap{ margin:4px 0 6px; }
 #pn-contact .ct-letter__foot{ margin:0; padding:12px 22px 16px; border-top:1px solid var(--ihair); }
 #pn-contact .ct-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 #pn-contact .ct-priv{ margin:9px 0 0; font-size:.8rem; line-height:1.4; color:var(--idm); }
@@ -400,7 +407,6 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
 #pn-contact .ct-form select{ background:#FFFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230B3D45' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center / 12px 8px !important; }
 #pn-contact .ct-form input::placeholder,#pn-contact .ct-form textarea::placeholder{ color:#6B777A !important; -webkit-text-fill-color:#6B777A !important; }
 #pn-contact .ct-form input:focus,#pn-contact .ct-form select:focus{ border-color:#0B3D45 !important; box-shadow:0 0 0 3px rgba(11,61,69,.14) !important; }
-#pn-contact .ct-check input{ accent-color:#0B3D45; }
 /* the letter: stationery on the ivory band, with its Earthrise letterhead */
 #pn-contact .ct-letter{ background:#FFFDF8; box-shadow:0 30px 70px rgba(8,42,48,.26), 0 0 0 1px rgba(16,38,43,.07); }
 @media (min-width:1000px){
@@ -450,15 +456,14 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
           <fieldset class="ct-field">
             <legend class="ct-eb ct-eb--n"><span class="ct-num" aria-hidden="true">1</span>What brings you here?</legend>
             <ul class="ct-routes">
-              <li><button class="ct-route" type="button" data-fam="adv" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><b>Advise a nation</b><small>Mandates &middot; Solutions</small></button></li>
-              <li><button class="ct-route" type="button" data-fam="mem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M7 14h4M7 16.5h6"/><circle cx="16.5" cy="15" r="1.6"/></svg><b>Membership</b><small>Portals &middot; Data</small></button></li>
+              <li><button class="ct-route" type="button" data-fam="mem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M7 14h4M7 16.5h6"/><circle cx="16.5" cy="15" r="1.6"/></svg><b>Membership</b><small>The three Portals</small></button></li>
+              <li><button class="ct-route" type="button" data-fam="nat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><b>For nations</b><small>Solutions &middot; Projects</small></button></li>
               <li><button class="ct-route" type="button" data-fam="fund" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20v-6M10 20V10M14 20v-8M18 20V6"/><path d="M4 9l5-4 4 3 7-5"/></svg><b>Fund a nation</b><small>Deal pipeline &middot; Matches</small></button></li>
-              <li><button class="ct-route" type="button" data-fam="join" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.8-3.6 3-5.4 5.5-5.4s4.7 1.8 5.5 5.4M14.6 14.6c2.6-.6 5 .9 5.8 4.4"/></svg><b>Join the ReDesign Studio</b><small>Co-design &middot; Write &middot; Speak</small></button></li>
-              <li><button class="ct-route" type="button" data-fam="art" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M6.5 16.5l4-5 3 3.5 2-2.5 2.5 4"/><circle cx="15.5" cy="8.5" r="1.4"/></svg><b>Art of Nations</b><small>Paintings &middot; Prints</small></button></li>
+              <li><button class="ct-route" type="button" data-fam="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b>The data</b><small>Deals &middot; Funders &middot; Corrections</small></button></li>
               <li><button class="ct-route" type="button" data-fam="more" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b>Press and more</b><small>Speaking &middot; Media &middot; Other</small></button></li>
             </ul>
             <div class="ct-chips" id="ct-kinds" role="group" aria-label="Topic"></div>
-            <a class="ct-compare" id="ct-compare" href="https://perfectnations.com/design-studio/#ds-mandates" target="_blank" rel="noopener" hidden>Compare the three</a>
+            <a class="ct-compare" id="ct-compare" href="https://perfectnations.com/membership/" target="_blank" rel="noopener" hidden>Compare the three</a>
           </fieldset>
 
           <div class="ct-pair">
@@ -470,7 +475,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
               </select>
             </div>
             <div class="ct-field" id="ct-work-wrap" hidden>
-              <label for="ct-work" id="ct-work-lab">Which painting?</label>
+              <label for="ct-work" id="ct-work-lab">Which Solution?</label>
               <select id="ct-work" name="work"></select>
             </div>
           </div>
@@ -490,10 +495,10 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
             </div>
             <div class="pn-rule" aria-hidden="true"></div>
             <div class="ct-paper">
-              <p class="ct-l-meta"><span id="ct-l-date">Today</span><b id="ct-l-about">The Nation Briefing</b></p>
+              <p class="ct-l-meta"><span id="ct-l-date">Today</span><b id="ct-l-about">The Investor Portal</b></p>
               <p class="ct-l-dear" aria-hidden="true">Dear Perfect Nations,</p>
               <label class="ct-sr" for="ct-msg">Your message</label>
-              <textarea id="ct-msg" name="message" rows="9" required placeholder="Write your letter here: the nation, the question you want answered, and who will be in the room."></textarea>
+              <textarea id="ct-msg" name="message" rows="9" required placeholder="Write your letter here: the nations and standards you cover, and who on your team needs the Data Room."></textarea>
               <p class="ct-err" id="ct-msg-err" hidden>Please write a few words about what you need.</p>
               <div class="ct-sign">
                 <p class="ct-l-close">With best regards,</p>
@@ -514,9 +519,6 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
                   </div>
                 </div>
                 <div class="ct-hp" aria-hidden="true"><label for="ct-extra">Leave this field empty</label><input id="ct-extra" name="extra" type="text" tabindex="-1" autocomplete="off"></div>
-              <div class="ct-field" id="ct-perm-wrap" hidden>
-                  <label class="ct-check"><input type="checkbox" id="ct-perm"> This is my own original work, and Perfect Nations may publish it with credit to me.</label>
-                </div>
               </div>
             </div>
             <div class="ct-letter__foot">
@@ -552,19 +554,19 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
         <ol class="ct-steps">
           <li><b>Read in full</b><span>Every letter is read by a Nation Steward.</span></li>
           <li><b>An honest answer</b><span>Including when another institution is better placed to help.</span></li>
-          <li><b>Scope in writing</b><span>For a mandate: a short call, then scope and fee in writing before work begins.</span></li>
+          <li><b>The right introduction</b><span>When a funder on the record finances what you need, Perfect Nations can introduce you.</span></li>
         </ol>
       </div>
       <div class="ct-ctas">
         <p class="ct-direct">Prefer your own email? Write to <a href="mailto:contact@perfectnations.com">contact@perfectnations.com</a></p>
-        <a class="ct-btn ct-btn--gl ct-btn--sm" href="https://perfectnations.com/blueprints/">Find your nation</a>
-        <a class="ct-btn ct-btn--gl ct-btn--sm" href="https://perfectnations.com/state-of-nations/">See the Solutions</a>
+        <a class="ct-btn ct-btn--gl ct-btn--sm" href="https://perfectnations.com/league-tables/">See the League Tables</a>
+        <a class="ct-btn ct-btn--gl ct-btn--sm" href="https://perfectnations.com/membership/">Compare the Portals</a>
       </div>
     </div>
   </section>
 
-<!-- GENERATED:DATA (open blueprints from pages/manifest.json, works from art/catalogue.json; do not edit here) -->
-<script type="application/json" id="ct-data">{"open":["afghanistan","albania","algeria","andorra","angola","antigua-and-barbuda","argentina","armenia","australia","austria","azerbaijan","bahamas","bahrain","bangladesh","barbados","belarus","belgium","belize","benin","bhutan","bolivia","bosnia-and-herzegovina","botswana","brazil","brunei","bulgaria","burkina-faso","burundi","cabo-verde","cambodia","cameroon","canada","central-african-republic","chad","chile","china","colombia","comoros","costa-rica","cote-d-ivoire","croatia","cuba","cyprus","czechia","denmark","djibouti","dominica","dominican-republic","dr-congo","ecuador","egypt","el-salvador","equatorial-guinea","eritrea","estonia","eswatini","ethiopia","fiji","finland","france","gabon","gambia","georgia","germany","ghana","greece","grenada","guatemala","guinea","guinea-bissau","guyana","haiti","holy-see","honduras","hungary","iceland","india","indonesia","iran","iraq","ireland","israel","italy","jamaica","japan","jordan","kazakhstan","kenya","kiribati","kuwait","kyrgyzstan","laos","latvia","lebanon","lesotho","liberia","libya","liechtenstein","lithuania","luxembourg","madagascar","malawi","malaysia","maldives","mali","malta","marshall-islands","mauritania","mauritius","mexico","micronesia","moldova","monaco","mongolia","montenegro","morocco","mozambique","myanmar","namibia","nauru","nepal","netherlands","new-zealand","nicaragua","niger","nigeria","north-korea","north-macedonia","norway","oman","pakistan","palau","panama","papua-new-guinea","paraguay","peru","philippines","poland","portugal","qatar","republic-of-congo","romania","russia","rwanda","saint-kitts-and-nevis","saint-lucia","saint-vincent-and-the-grenadines","samoa","san-marino","sao-tome-and-principe","saudi-arabia","senegal","serbia","seychelles","sierra-leone","singapore","slovakia","slovenia","solomon-islands","somalia","south-africa","south-korea","south-sudan","spain","sri-lanka","state-of-palestine","sudan","suriname","sweden","switzerland","syria","tajikistan","tanzania","thailand","timor-leste","togo","tonga","trinidad-and-tobago","tunisia","turkiye","turkmenistan","tuvalu","uganda","ukraine","united-arab-emirates","united-kingdom","united-states","uruguay","uzbekistan","vanuatu","venezuela","vietnam","yemen","zambia","zimbabwe"],"paintings":[{"id":"original-afghanistan","title":"Hindu Kush in Bloom","nation":"Afghanistan"},{"id":"original-barbados","title":"The Trident in Bloom","nation":"Barbados"},{"id":"original-kenya","title":"Mount Kenya in Bloom","nation":"Kenya"},{"id":"original-rwanda","title":"The Thousand Hills in Bloom","nation":"Rwanda"}],"books":[],"solutions":[{"id":"solution-39","no":39,"title":"Every Child Learns","nation":"Afghanistan"},{"id":"solution-1","no":1,"title":"The Lobito Food Corridor","nation":"Angola"},{"id":"solution-2","no":2,"title":"The Clean Kitchen Fund","nation":"Bangladesh"},{"id":"solution-44","no":44,"title":"The Blue Food Swap","nation":"Barbados"},{"id":"solution-3","no":3,"title":"The Diamond Enterprise Dividend","nation":"Botswana"},{"id":"solution-41","no":41,"title":"Every Street Connected","nation":"Brazil"},{"id":"solution-4","no":4,"title":"Light for Every Hill","nation":"Burundi"},{"id":"solution-45","no":45,"title":"River Power for Every Home","nation":"Cameroon"},{"id":"solution-46","no":46,"title":"Oil Behind the Sun","nation":"Chad"},{"id":"solution-5","no":5,"title":"The Barrio Bonds","nation":"Colombia"},{"id":"solution-47","no":47,"title":"The Medicine Conversion","nation":"Cuba"},{"id":"solution-6","no":6,"title":"The Cocoa Classroom Fund","nation":"C\u00f4te d\u2019Ivoire"},{"id":"solution-7","no":7,"title":"Cobalt for Classrooms","nation":"DR Congo"},{"id":"solution-8","no":8,"title":"The Learning Conversion","nation":"Ecuador"},{"id":"solution-9","no":9,"title":"The Nile Reading Bond","nation":"Egypt"},{"id":"solution-10","no":10,"title":"Safe Water, Proven Home by Home","nation":"Eswatini"},{"id":"solution-11","no":11,"title":"The Highland Electric Kitchen","nation":"Ethiopia"},{"id":"solution-12","no":12,"title":"The Blue Livelihood Bond","nation":"Fiji"},{"id":"solution-13","no":13,"title":"Pensions for Sanitation","nation":"Ghana"},{"id":"solution-42","no":42,"title":"Solar Schools, Reading Children","nation":"India"},{"id":"solution-14","no":14,"title":"The Water Sukuk","nation":"Indonesia"},{"id":"solution-48","no":48,"title":"Flares to Power","nation":"Iraq"},{"id":"solution-15","no":15,"title":"Hurricane-Proof Harvests","nation":"Jamaica"},{"id":"solution-16","no":16,"title":"The Reading Compact","nation":"Jordan"},{"id":"solution-43","no":43,"title":"The Rift Reading Bond","nation":"Kenya"},{"id":"solution-17","no":17,"title":"Water for Learning","nation":"Lesotho"},{"id":"solution-18","no":18,"title":"The Vanilla Energy Fund","nation":"Madagascar"},{"id":"solution-19","no":19,"title":"Kwacha Solar","nation":"Malawi"},{"id":"solution-20","no":20,"title":"The Water Guarantee","nation":"Mexico"},{"id":"solution-21","no":21,"title":"Sun to Sanitation","nation":"Morocco"},{"id":"solution-22","no":22,"title":"Gas to Kitchens","nation":"Mozambique"},{"id":"solution-23","no":23,"title":"The Hydrogen Skills Bond","nation":"Namibia"},{"id":"solution-50","no":50,"title":"The Solar Market Bond","nation":"Nigeria"},{"id":"solution-24","no":24,"title":"The Diaspora Harvest Bond","nation":"Nigeria"},{"id":"solution-25","no":25,"title":"The Education Sukuk","nation":"Pakistan"},{"id":"solution-49","no":49,"title":"Sunlight for Gaza","nation":"Palestine"},{"id":"solution-26","no":26,"title":"The Archipelago Reading Bond","nation":"Philippines"},{"id":"solution-53","no":53,"title":"The People\u2019s Jobs Certificate","nation":"Portugal"},{"id":"solution-27","no":27,"title":"Carbon for Classrooms","nation":"Republic of the Congo"},{"id":"solution-40","no":40,"title":"Standard Tokens for Clean Kitchens","nation":"Rwanda"},{"id":"solution-28","no":28,"title":"Water by Results","nation":"Senegal"},{"id":"solution-29","no":29,"title":"The Clean Ledger Kitchen","nation":"Somalia"},{"id":"solution-30","no":30,"title":"A Wildlife Bond for Reading","nation":"South Africa"},{"id":"solution-31","no":31,"title":"Oil to Sunlight","nation":"South Sudan"},{"id":"solution-32","no":32,"title":"Rooftop Kitchens","nation":"Sri Lanka"},{"id":"solution-33","no":33,"title":"Nyerere Power, Every Kitchen","nation":"Tanzania"},{"id":"solution-34","no":34,"title":"Cook-as-You-Go","nation":"Uganda"},{"id":"solution-35","no":35,"title":"The Breadbasket Guarantee","nation":"Ukraine"},{"id":"solution-51","no":51,"title":"The American Table Fund","nation":"United States"},{"id":"solution-36","no":36,"title":"The Sanitation Exchange","nation":"Vietnam"},{"id":"solution-37","no":37,"title":"The Copper Windfall for Learning","nation":"Zambia"},{"id":"solution-38","no":38,"title":"Lithium for Living","nation":"Zimbabwe"}]}</script>
+<!-- GENERATED:DATA (the published Solutions from data/state-of-nations.json; do not edit here) -->
+<script type="application/json" id="ct-data">{"solutions":[{"id":"solution-39","no":39,"title":"Every Child Learns","nation":"Afghanistan"},{"id":"solution-1","no":1,"title":"The Lobito Food Corridor","nation":"Angola"},{"id":"solution-2","no":2,"title":"The Clean Kitchen Fund","nation":"Bangladesh"},{"id":"solution-44","no":44,"title":"The Blue Food Swap","nation":"Barbados"},{"id":"solution-3","no":3,"title":"The Diamond Enterprise Dividend","nation":"Botswana"},{"id":"solution-41","no":41,"title":"Every Street Connected","nation":"Brazil"},{"id":"solution-4","no":4,"title":"Light for Every Hill","nation":"Burundi"},{"id":"solution-45","no":45,"title":"River Power for Every Home","nation":"Cameroon"},{"id":"solution-46","no":46,"title":"Oil Behind the Sun","nation":"Chad"},{"id":"solution-5","no":5,"title":"The Barrio Bonds","nation":"Colombia"},{"id":"solution-47","no":47,"title":"The Medicine Conversion","nation":"Cuba"},{"id":"solution-6","no":6,"title":"The Cocoa Classroom Fund","nation":"C\u00f4te d\u2019Ivoire"},{"id":"solution-7","no":7,"title":"Cobalt for Classrooms","nation":"DR Congo"},{"id":"solution-8","no":8,"title":"The Learning Conversion","nation":"Ecuador"},{"id":"solution-9","no":9,"title":"The Nile Reading Bond","nation":"Egypt"},{"id":"solution-10","no":10,"title":"Safe Water, Proven Home by Home","nation":"Eswatini"},{"id":"solution-11","no":11,"title":"The Highland Electric Kitchen","nation":"Ethiopia"},{"id":"solution-12","no":12,"title":"The Blue Livelihood Bond","nation":"Fiji"},{"id":"solution-13","no":13,"title":"Pensions for Sanitation","nation":"Ghana"},{"id":"solution-42","no":42,"title":"Solar Schools, Reading Children","nation":"India"},{"id":"solution-14","no":14,"title":"The Water Sukuk","nation":"Indonesia"},{"id":"solution-48","no":48,"title":"Flares to Power","nation":"Iraq"},{"id":"solution-15","no":15,"title":"Hurricane-Proof Harvests","nation":"Jamaica"},{"id":"solution-16","no":16,"title":"The Reading Compact","nation":"Jordan"},{"id":"solution-43","no":43,"title":"The Rift Reading Bond","nation":"Kenya"},{"id":"solution-17","no":17,"title":"Water for Learning","nation":"Lesotho"},{"id":"solution-18","no":18,"title":"The Vanilla Energy Fund","nation":"Madagascar"},{"id":"solution-19","no":19,"title":"Kwacha Solar","nation":"Malawi"},{"id":"solution-20","no":20,"title":"The Water Guarantee","nation":"Mexico"},{"id":"solution-21","no":21,"title":"Sun to Sanitation","nation":"Morocco"},{"id":"solution-22","no":22,"title":"Gas to Kitchens","nation":"Mozambique"},{"id":"solution-23","no":23,"title":"The Hydrogen Skills Bond","nation":"Namibia"},{"id":"solution-50","no":50,"title":"The Solar Market Bond","nation":"Nigeria"},{"id":"solution-24","no":24,"title":"The Diaspora Harvest Bond","nation":"Nigeria"},{"id":"solution-25","no":25,"title":"The Education Sukuk","nation":"Pakistan"},{"id":"solution-49","no":49,"title":"Sunlight for Gaza","nation":"Palestine"},{"id":"solution-26","no":26,"title":"The Archipelago Reading Bond","nation":"Philippines"},{"id":"solution-53","no":53,"title":"The People\u2019s Jobs Certificate","nation":"Portugal"},{"id":"solution-27","no":27,"title":"Carbon for Classrooms","nation":"Republic of the Congo"},{"id":"solution-40","no":40,"title":"Standard Tokens for Clean Kitchens","nation":"Rwanda"},{"id":"solution-28","no":28,"title":"Water by Results","nation":"Senegal"},{"id":"solution-29","no":29,"title":"The Clean Ledger Kitchen","nation":"Somalia"},{"id":"solution-30","no":30,"title":"A Wildlife Bond for Reading","nation":"South Africa"},{"id":"solution-31","no":31,"title":"Oil to Sunlight","nation":"South Sudan"},{"id":"solution-32","no":32,"title":"Rooftop Kitchens","nation":"Sri Lanka"},{"id":"solution-33","no":33,"title":"Nyerere Power, Every Kitchen","nation":"Tanzania"},{"id":"solution-34","no":34,"title":"Cook-as-You-Go","nation":"Uganda"},{"id":"solution-35","no":35,"title":"The Breadbasket Guarantee","nation":"Ukraine"},{"id":"solution-51","no":51,"title":"The American Table Fund","nation":"United States"},{"id":"solution-36","no":36,"title":"The Sanitation Exchange","nation":"Vietnam"},{"id":"solution-37","no":37,"title":"The Copper Windfall for Learning","nation":"Zambia"},{"id":"solution-38","no":38,"title":"Lithium for Living","nation":"Zimbabwe"}]}</script>
 <!-- /GENERATED:DATA -->
 <script><!--
 (function(){
@@ -573,68 +575,49 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   root.setAttribute('data-ct', '1');
 
   var TO = 'contact@perfectnations.com';
-  var TO_MAIN = 'contact@perfectnations.com', TO_ART = 'gallery@perfectnations.com';
-  var DATA = { open:[], paintings:[], books:[] };
+  var DATA = { solutions:[] };
   try { var dn = document.getElementById('ct-data'); if (dn) { DATA = JSON.parse(dn.textContent) || DATA; } } catch (e) {}
   var COUNTRIES = ["Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Costa Rica", "C\u00f4te d\u2019Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "DR Congo", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Holy See", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Republic of the Congo", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "S\u00e3o Tom\u00e9 and Pr\u00edncipe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "T\u00fcrkiye", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"];
 
-  /* the routes and their topics; every button on the site arrives carrying its intent */
+  /* the routes and their topics (v8.1: the platform alone); every button on the site arrives carrying its intent */
   var KINDS = [
-    { id:'briefing',   fam:'adv',  label:'The Nation Briefing',     small:'3 hours',     subject:'The Nation Briefing',   ask:'the nation, the question you want answered, and who will be in the room.' },
-    { id:'lab',        fam:'adv',  label:'The Blueprint Lab',       small:'3 days',      subject:'The Blueprint Lab',     ask:'the nation, your team, and what three days should produce.' },
-    { id:'sovereign',  fam:'adv',  label:'The Sovereign Mandate',   small:'End to end',  subject:'The Sovereign Mandate', ask:'the nation, the mandate you hold, and the outcome you need.' },
-    { id:'solution',   fam:'adv',  label:'Discuss a Solution',      small:'',            subject:'Solution',              ask:'the nation, the Solution, and what your government would need to act on it.' },
-    { id:'blueprint',  fam:'adv',  label:'Ask for a blueprint',     small:'195 nations', subject:'Blueprint request',     ask:'the nation, and what its blueprint would help you decide.' },
-    { id:'investor',   fam:'mem',  label:'The Investor Portal',     small:'The Data Room', subject:'The Investor Portal', ask:'the nations and standards you cover, and who on your team needs the Data Room.' },
-    { id:'observer',   fam:'mem',  label:'The Observer Portal',     small:'Free',        subject:'The Observer Portal',   ask:'what you follow (nations, standards or funders), and any question about the weekly newswire.' },
-    { id:'dealmaker',  fam:'mem',  label:'The Deal Maker Portal',   small:'For institutions', subject:'The Deal Maker Portal', ask:'your institution, the deals you want to originate or close, and how many seats your team needs.' },
-    { id:'data',       fam:'mem',  label:'A question about the data', small:'Deals \u00b7 Funders', subject:'A question about the data', ask:'the deal, funder or nation, the figure in question, and its primary source if you have one.' },
-    { id:'pipeline',   fam:'fund', label:'Request the deal pipeline', small:'For funders', subject:'Deal pipeline request', ask:'what you finance (the instruments and the living standards), where, and at what ticket size.' },
-    { id:'match',      fam:'fund', label:'Answer a Match of the week', small:'State of Nations', subject:'Match of the week', ask:'which Match of the week, the nation, and how your institution could finance it.' },
-    { id:'codesigner', fam:'join', label:'Become a Co-designer',    subject:'Becoming a Co-designer',  ask:'where you live, your nation, and how you would like to contribute.' },
-    { id:'writing',    fam:'join', label:'Share a vision or story', subject:'A vision or story for the ReDesign Studio', ask:'your story or vision, or a short description to attach it to once your email opens.' },
-    { id:'voices',     fam:'join', label:'Speak on Voices',         subject:'Voices of Perfect Nations, self-nomination', ask:'your nation, your work as a local leader, and the story you would tell on Voices of Perfect Nations.' },
-    { id:'guest',      fam:'join', label:'Suggest a guest',         subject:'Voices of Perfect Nations, guest suggestion', ask:'which great local leader should speak on Voices of Perfect Nations (honest, dedicated and committed to basic standards of living for every citizen), how to reach them, and why.' },
-    { id:'nominate',   fam:'join', label:'Nominate a Co-designer',  subject:'Co-designer nomination',  ask:'who you are nominating, how to reach them, and why they belong in the ReDesign Studio.' },
-    { id:'enterprise', fam:'join', label:'Suggest an enterprise',   subject:'Enterprise suggestion',   ask:'the firm or social enterprise already at work, the nation, and the basic living standard it serves.' },
-    { id:'original',   fam:'art',  label:'An original painting',    subject:'Original painting',       ask:'which painting, and where it would hang.' },
-    { id:'print',      fam:'art',  label:'A print of a nation portrait', subject:'Print enquiry',        ask:'which nation, the size you have in mind, and how many.' },
-    { id:'book',       fam:'art',  label:'A Perfect Nations book',  subject:'Book reservation',        ask:'which book, and how many copies.' },
-    { id:'artist',     fam:'art',  label:'Submit your art',         subject:'Artist submission',       ask:'your name, your nation, the works you would offer (originals, prints or both), and a link to images of them.' },
-    { id:'portrait',   fam:'art',  label:'Commission a portrait',   subject:'Portrait commission',     ask:'the nation, the occasion, and when you would need it.' },
-    { id:'speaking',   fam:'more', label:'Speaking or media',       subject:'Speaking and media',      ask:'the event or publication, the date, and the audience.' },
-    { id:'other',      fam:'more', label:'Something else',          subject:'Enquiry',                 ask:'tell us what you have in mind.' }
+    { id:'investor',  fam:'mem',  label:'The Investor Portal',        small:'The Data Room',    subject:'The Investor Portal',     ask:'the nations and standards you cover, and who on your team needs the Data Room.' },
+    { id:'observer',  fam:'mem',  label:'The Observer Portal',        small:'Free',             subject:'The Observer Portal',     ask:'what you follow (nations, standards or funders), and any question about the weekly newswire.' },
+    { id:'dealmaker', fam:'mem',  label:'The Deal Maker Portal',      small:'For institutions', subject:'The Deal Maker Portal',   ask:'your institution, the deals you want to originate or close, and how many seats your team needs.' },
+    { id:'solution',  fam:'nat',  label:'Discuss a Solution',         small:'',                 subject:'Solution',                ask:'the nation, the Solution, and what your government would need to act on it.' },
+    { id:'project',   fam:'nat',  label:'Bring a project to funders', small:'Convening',        subject:'A project for funders',   ask:'the nation, the project, the living standard it serves, what it costs, and how far it has come.' },
+    { id:'pipeline',  fam:'fund', label:'Request the deal pipeline',  small:'For funders',      subject:'Deal pipeline request',   ask:'what you finance (the instruments and the living standards), where, and at what ticket size.' },
+    { id:'match',     fam:'fund', label:'Answer a Match of the week', small:'State of Nations', subject:'Match of the week',       ask:'which Match of the week, the nation, and how your institution could finance it.' },
+    { id:'data',      fam:'data', label:'A question about the data',  small:'Deals \u00b7 Funders', subject:'A question about the data', ask:'the deal, funder or nation, and what you would like to know.' },
+    { id:'add',       fam:'data', label:'Add a deal to the record',   small:'With its source',  subject:'A deal for the record',   ask:'the deal, the nation, the funders, the amount and date, and a link to its primary source.' },
+    { id:'correct',   fam:'data', label:'Correct a figure',           small:'',                 subject:'A correction',            ask:'the page, the figure as shown, the figure as it should be, and its primary source.' },
+    { id:'speaking',  fam:'more', label:'Speaking or media',          small:'',                 subject:'Speaking and media',      ask:'the event or publication, the date, and the audience.' },
+    { id:'other',     fam:'more', label:'Something else',             small:'',                 subject:'Enquiry',                 ask:'tell us what you have in mind.' }
   ];
   var ALIAS = {
-    studio:'briefing', session:'briefing', briefing:'briefing', 'nation-briefing':'briefing',
-    lab:'lab', 'blueprint-lab':'lab', engagement:'lab',
-    commission:'sovereign', mandate:'sovereign', advisory:'sovereign', sovereign:'sovereign', 'sovereign-mandate':'sovereign',
-    blueprint:'blueprint', request:'blueprint', solution:'solution', solutions:'solution',
-    codesigner:'codesigner', 'co-designer':'codesigner', join:'codesigner',
-    writing:'writing', story:'writing', vision:'writing', stories:'writing',
-    voices:'voices', 'nominate-self':'voices', guest:'guest', nominate:'nominate', enterprise:'enterprise',
-    gallery:'original', artist:'artist', artists:'artist', submit:'artist', print:'print', prints:'print', original:'original', painting:'original', book:'book', books:'book', portrait:'portrait',
-    speaking:'speaking', media:'speaking', press:'speaking', podcast:'speaking',
-    masterclass:'other', dispatches:'other', other:'other',
     membership:'investor', member:'investor', members:'investor', portal:'investor', 'investor-portal':'investor', 'data-room':'investor', dataroom:'investor',
     observer:'observer', 'observer-portal':'observer', 'deal-maker':'dealmaker', dealmaker:'dealmaker', 'deal-maker-portal':'dealmaker',
-    data:'data', correction:'data', corrections:'data', 'league-tables':'data', league:'data', 'funder-profile':'data', 'funder-profiles':'data',
-    funders:'pipeline', funder:'pipeline', fund:'pipeline', pipeline:'pipeline', 'deal-pipeline':'pipeline', investor:'pipeline', investors:'pipeline', match:'match'
+    solution:'solution', solutions:'solution', project:'project', projects:'project', convening:'project',
+    data:'data', 'league-tables':'data', league:'data', 'funder-profile':'data', 'funder-profiles':'data',
+    add:'add', 'add-deal':'add', correct:'correct', correction:'correct', corrections:'correct',
+    funders:'pipeline', funder:'pipeline', fund:'pipeline', pipeline:'pipeline', 'deal-pipeline':'pipeline', investor:'pipeline', investors:'pipeline', match:'match',
+    speaking:'speaking', media:'speaking', press:'speaking', podcast:'speaking', other:'other',
+    /* v8.1: retired topics still land. The mandates and the blueprint requests open Discuss a Solution, with the
+       nation and its Solution chosen; the ReDesign Studio and Art of Nations open Something else */
+    studio:'solution', session:'solution', briefing:'solution', 'nation-briefing':'solution', lab:'solution', 'blueprint-lab':'solution', engagement:'solution',
+    commission:'solution', mandate:'solution', advisory:'solution', sovereign:'solution', 'sovereign-mandate':'solution', blueprint:'solution', request:'solution',
+    codesigner:'other', 'co-designer':'other', join:'other', writing:'other', story:'other', vision:'other', stories:'other',
+    voices:'other', 'nominate-self':'other', guest:'other', nominate:'other', enterprise:'other',
+    gallery:'other', artist:'other', artists:'other', submit:'other', print:'other', prints:'other', original:'other', painting:'other',
+    book:'other', books:'other', portrait:'other', masterclass:'other', dispatches:'other'
   };
-  /* v7.5: the books are taken out for now (24 Nov 2026). With no book in the data, the book topic is hidden and an
-     old book link opens Something else; the topic returns by itself when the catalogue offers books again */
-  var BOOKS_ON = (DATA.books || []).length > 0;
-  if (!BOOKS_ON) {
-    KINDS = KINDS.filter(function(k){ return k.id !== 'book'; });
-    ALIAS.book = ALIAS.books = 'other';
-  }
   var WHENS = ['Now', 'Next quarter', 'This year', 'Exploring'];
 
   function $(id){ return document.getElementById(id); }
   var el = {
     form:$('ct-form'), kinds:$('ct-kinds'), compare:$('ct-compare'), workWrap:$('ct-work-wrap'), work:$('ct-work'), workLab:$('ct-work-lab'),
     name:$('ct-name'), email:$('ct-email'), country:$('ct-country'), org:$('ct-org'),
-    whenWrap:$('ct-when-wrap'), whens:$('ct-whens'), msg:$('ct-msg'), permWrap:$('ct-perm-wrap'), perm:$('ct-perm'),
+    whenWrap:$('ct-when-wrap'), whens:$('ct-whens'), msg:$('ct-msg'),
     send:$('ct-send'), copy:$('ct-copy'), copy2:$('ct-copy2'), extra:$('ct-extra'),
     result:$('ct-result'), resultH:$('ct-result-h'), resultP:$('ct-result-p'), gmail:$('ct-gmail'), outlook:$('ct-outlook'),
     lDate:$('ct-l-date'), lAbout:$('ct-l-about')
@@ -660,9 +643,6 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
                 'drc':'DR Congo', 'democratic-republic-of-the-congo':'DR Congo', 'the-gambia':'Gambia', 'turkey':'T\u00fcrkiye', 'usa':'United States', 'uk':'United Kingdom' };
   COUNTRIES.forEach(function(c){ SLUGS[slugify(c)] = c; });
   function nameOf(slug){ return SLUGS[slugify(slug)] || ''; }
-  var OPEN = {};
-  (DATA.open || []).forEach(function(s){ OPEN[slugify(nameOf(s) || s)] = true; });
-  function isOpen(slug){ return !!OPEN[slugify(nameOf(slug) || slug)]; }
   var MANY = 'Several nations';
   function setNation(c){
     c = String(c || '').trim();
@@ -671,7 +651,8 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     if (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; el.country.insertBefore(o, ops[2] || null); el.country.value = c; }
   }
   function cn(){ var c = el.country.value.trim(); return c === MANY ? '' : c; }
-  function hasWork(){ return kind.id === 'original' || kind.id === 'book' || kind.id === 'solution'; }
+  function hasWork(){ return kind.id === 'solution'; }
+  function timed(){ return kind.fam === 'fund' || kind.id === 'project'; }
   function solFor(c){
     var t = slugify(c), list = DATA.solutions || [];
     for (var i = 0; i < list.length; i++) { if (t && slugify(list[i].nation) === t) { return list[i]; } }
@@ -679,7 +660,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   }
   function kindOf(id){ for (var i = 0; i < KINDS.length; i++) { if (KINDS[i].id === id) { return KINDS[i]; } } return KINDS[0]; }
   function workOf(id){
-    var all = (DATA.paintings || []).concat(DATA.books || [], DATA.solutions || []);
+    var all = DATA.solutions || [];
     for (var i = 0; i < all.length; i++) { if (id && all[i].id === id) { return all[i]; } }
     return null;
   }
@@ -690,18 +671,18 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   /* v7.0: ?idea= names one of the more Solutions on a blueprint, for the message (plain text, at most 90 characters) */
   var idea = (param('idea') || '').replace(/\s+/g, ' ').trim().slice(0, 90);
   var want = '', wantWork = '';
-  if (/^original-/.test(about)) { want = 'original'; wantWork = about; if (!nslug) { nslug = about.slice(9); } }
-  else if (/^print-/.test(about)) { want = 'print'; if (!nslug) { nslug = about.slice(6); } }
-  else if (/-book$/.test(about)) { if (BOOKS_ON) { want = 'book'; wantWork = about; } else { want = 'other'; } }
-  else if (/^mandate-\d+$/.test(about)) { want = 'sovereign'; }
+  if (/^original-/.test(about)) { want = 'other'; if (!nslug) { nslug = about.slice(9); } }
+  else if (/^print-/.test(about)) { want = 'other'; if (!nslug) { nslug = about.slice(6); } }
+  else if (/-book$/.test(about)) { want = 'other'; if (!nslug) { nslug = about.replace(/^perfect-/, '').replace(/-book$/, ''); } }
+  else if (/^mandate-\d+$/.test(about)) { want = 'solution'; }
   else if (/^solution-\d+$/.test(about)) { want = 'solution'; wantWork = about; }
   else if (ALIAS[about]) { want = ALIAS[about]; }
   if (!want && ALIAS[topic]) { want = ALIAS[topic]; }
   if (!want && /^\d+$/.test(param('solution') || '')) { want = 'solution'; wantWork = 'solution-' + param('solution'); }
   if (!country && nslug) { country = nameOf(nslug); }
   if (country && nameOf(country)) { country = nameOf(country); }
-  if (!want && nslug) { want = isOpen(nslug) ? 'writing' : 'blueprint'; }
-  if (!want) { want = 'briefing'; }
+  if (!want && country) { want = 'solution'; }
+  if (!want) { want = 'investor'; }
 
   var kind = kindOf(want), when = '', auto = '';
   if ((DATA.solutions || []).length) { kindOf('solution').small = DATA.solutions.length + ' published'; }
@@ -721,23 +702,20 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     el.kinds.appendChild(el.compare);
   }
   function fillWorks(){
-    var keep = el.work.value;
+    var keep = el.work.value, list = DATA.solutions || [];
     el.work.textContent = '';
-    var sol = kind.id === 'solution', book = kind.id === 'book';
-    var list = sol ? (DATA.solutions || []) : (book ? (DATA.books || []) : (DATA.paintings || []));
-    el.workLab.textContent = sol ? 'Which Solution?' : (book ? 'Which book?' : 'Which painting?');
     list.forEach(function(w){
       var o = document.createElement('option'); o.value = w.id;
-      o.textContent = sol ? w.nation + ' \u00b7 No. ' + w.no + ', ' + w.title : w.title + (book ? (w.status ? ' \u00b7 ' + w.status : '') : (w.nation ? ' \u00b7 ' + w.nation : ''));
+      o.textContent = w.nation + ' \u00b7 No. ' + w.no + ', ' + w.title;
       el.work.appendChild(o);
     });
     var o2 = document.createElement('option'); o2.value = '';
-    o2.textContent = sol ? 'Another Solution, or a new one for my nation' : (book ? 'A future Perfect Nations book' : 'Another painting, or a future portrait');
+    o2.textContent = 'Another Solution, or a new one for my nation';
     el.work.appendChild(o2);
-    var match = sol ? solFor(cn()) : null;
+    var match = solFor(cn());
     if (wantWork && workOf(wantWork)) { el.work.value = wantWork; wantWork = ''; }
-    else if (keep && workOf(keep) && list.indexOf(workOf(keep)) > -1) { el.work.value = keep; }
-    else if (sol && idea) { el.work.value = ''; }
+    else if (keep && workOf(keep)) { el.work.value = keep; }
+    else if (idea) { el.work.value = ''; }
     else if (match) { el.work.value = match.id; }
     else { el.work.value = ''; }
   }
@@ -745,11 +723,6 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     var w = hasWork() ? workOf(el.work.value) : null;
     if (!w && kind.id === 'solution' && idea) { var c0 = cn(); return 'I would like to discuss ' + idea + (c0 ? ', a Perfect Nations Solution for ' + c0 : '') + '.'; }
     if (w && kind.id === 'solution') { return 'I would like to discuss Solution No. ' + w.no + ', ' + w.title + ', for ' + w.nation + '.'; }
-    if (!w && kind.id === 'original' && cn()) { return 'I would like to enquire about the original painting of ' + cn() + ', 24 x 24 in, acrylic on canvas.'; }
-    if (w && kind.id === 'original') { return 'I would like to enquire about ' + w.title + ', the original painting of ' + w.nation + '.'; }
-    if (kind.id === 'print' && cn()) { return 'I would like to ask about a 24 x 24 in print of the portrait of ' + cn() + ', on paper or on canvas.'; }
-    if (w && kind.id === 'book') { return 'I would like to reserve a copy of ' + w.title + '.'; }
-    if (kind.id === 'blueprint' && cn()) { return 'I would like to ask for the National Blueprint of ' + cn() + '.'; }
     return '';
   }
   function grow(){
@@ -763,19 +736,14 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   }
   function pick(id){
     kind = kindOf(id);
-    TO = kind && kind.fam === 'art' ? TO_ART : TO_MAIN;
-    var lto = document.getElementById('ct-l-to');
-    if (lto) { lto.innerHTML = 'To ' + TO.split('@')[0] + '@<br>' + TO.split('@')[1]; }
     Array.prototype.forEach.call(routes, function(r){ press(r, r.getAttribute('data-fam') === kind.fam); });
     renderKinds();
-    /* v8.0: Compare the three opens the three mandates, or the three Portals on /membership/ */
-    el.compare.href = kind.fam === 'mem' ? 'https://perfectnations.com/membership/' : 'https://perfectnations.com/design-studio/#ds-mandates';
-    el.compare.hidden = !((kind.fam === 'adv' && kind.id !== 'blueprint') || (kind.fam === 'mem' && kind.id !== 'data'));
-    el.whenWrap.hidden = kind.fam !== 'adv' && kind.fam !== 'fund';
-    el.permWrap.hidden = kind.id !== 'writing';
-    var art = hasWork();
-    el.workWrap.hidden = !art;
-    if (art) {
+    /* Compare the three opens the three Portals on /membership/ */
+    el.compare.hidden = kind.fam !== 'mem';
+    el.whenWrap.hidden = !timed();
+    var sol = hasWork();
+    el.workWrap.hidden = !sol;
+    if (sol) {
       fillWorks();
       var w = workOf(el.work.value);
       if (w && w.nation && !el.country.value.trim()) { setNation(w.nation); }
@@ -814,7 +782,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     var w = hasWork() ? workOf(el.work.value) : null;
     var s = w ? (kind.id === 'solution' ? 'Solution No. ' + w.no + ' \u00b7 ' + w.title : w.title) : kind.label, c = el.country.value.trim();
     if (c && (!w || (w.nation && w.nation !== c))) { s += ' \u00b7 ' + c; }
-    if (when && (kind.fam === 'adv' || kind.fam === 'fund')) { s += ' \u00b7 ' + when; }
+    if (when && timed()) { s += ' \u00b7 ' + when; }
     return s;
   }
   function render(){ el.lAbout.textContent = aboutLine(); }
@@ -837,8 +805,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     if (el.org.value.trim()) { L.push(el.org.value.trim()); }
     L.push(el.email.value.trim(), '', '\u2014', pad('About:') + kind.label + (w ? ' (' + wt + ')' : ''));
     if (c) { L.push(pad('Nation:') + c); }
-    if (when && (kind.fam === 'adv' || kind.fam === 'fund')) { L.push(pad('Timeframe:') + when); }
-    if (kind.id === 'writing') { L.push(pad('Permission:') + (el.perm.checked ? 'Original work; Perfect Nations may publish it with credit' : 'Not yet given')); }
+    if (when && timed()) { L.push(pad('Timeframe:') + when); }
     L.push('Sent from perfectnations.com/contact/');
     var subject = kind.subject + (w ? (kind.id === 'solution' ? ' No. ' + w.no + ': ' + w.title : ': ' + w.title) : '');
     if (c) { subject += ' \u2014 ' + c; }
@@ -901,7 +868,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     sending(true);
     fetch(ENDPOINT, {
       method:'POST', credentials:'omit', headers:{ 'Content-Type':'application/json' }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ to: kind.fam === 'art' ? 'art' : 'main', subject:m.subject, body:m.body, name:el.name.value.trim(),
+      body: JSON.stringify({ to: 'main', subject:m.subject, body:m.body, name:el.name.value.trim(),
         email:el.email.value.trim(), extra:el.extra.value, t: Date.now() - OPENED })
     }).then(function(r){
       return r.json().then(function(d){ return { ok:r.ok, status:r.status, d:d || {} }; }, function(){ return { ok:r.ok, status:r.status, d:{} }; });
