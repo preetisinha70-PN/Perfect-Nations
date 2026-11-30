@@ -1,0 +1,224 @@
+<!-- ===========================================================================
+PERFECT NATIONS - LEAGUE TABLES - v__VERSION__ - __DATE__
+Served live from GitHub (pages/league-tables.html) by the Perfect Nations Live Pages plugin on /league-tables/, in
+place of the Custom HTML block whose root id is pn-league. BUILT by tools/build_league.py from src/league.html,
+the design of src/standard.html and the deal index (tools/deals_index.py); do not edit the built file.
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: League Tables for development finance, in the PitchBook look.
+  The most active funders, overall and by type; where each funder works across the seven standards (a heat map);
+  the leaders in each region; the most financed nations; and the deals by type of funder. Counts, never sums.
+=========================================================================== -->
+<style>
+/*pn:base*/
+#__ROOTID__ .st-dots{ display:inline-flex; gap:3px; }
+#__ROOTID__ .st-dots i{ width:9px; height:9px; border-radius:50%; background:rgba(11,61,69,.12); display:block; }
+#__ROOTID__ .st-dots i.on{ background:var(--e); }
+#__ROOTID__ .st-heat td.h, #__ROOTID__ .st-heat th.h{ text-align:center; padding:8px 4px; }
+#__ROOTID__ .st-heat td.h b{ display:inline-grid; place-items:center; min-width:42px; height:30px; border-radius:7px; font-family:var(--hd); font-weight:600; font-size:.96rem; font-variant-numeric:tabular-nums; }
+#__ROOTID__ .st-heat th.h a{ color:inherit; text-decoration:none; }
+#__ROOTID__ .st-heat th.h a:hover{ color:var(--e); }
+#__ROOTID__ .lt-types{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+#__ROOTID__ .lt-type{ background:#fff; border:1px solid var(--rule); border-radius:12px; padding:14px 16px; }
+#__ROOTID__ .lt-type b{ display:block; font-family:var(--hd); font-weight:600; font-size:2rem; line-height:1; color:var(--e); font-variant-numeric:tabular-nums; }
+#__ROOTID__ .lt-type span{ display:block; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--ink3); margin-top:6px; }
+#__ROOTID__ .lt-type em{ display:block; font-style:normal; font-size:.84rem; color:var(--ink2); margin-top:2px; }
+#__ROOTID__ .lt-type i{ display:block; height:6px; border-radius:6px; margin-top:10px; background:linear-gradient(90deg, var(--e), var(--lg)); }
+#__ROOTID__ .st-heat-wrap{ overflow-x:auto; }
+@media (max-width:720px){
+  #__ROOTID__ .lt-types{ grid-template-columns:repeat(2,1fr); }
+  #__ROOTID__ #lt-ft tr{ grid-template-columns:30px minmax(0,1fr) auto; }
+  #__ROOTID__ #lt-ft td:nth-child(1){ grid-row:1; grid-column:1; }
+  #__ROOTID__ #lt-ft td:nth-child(2){ grid-row:1; grid-column:2; }
+  #__ROOTID__ #lt-ft td:nth-child(4){ grid-row:1; grid-column:3; }
+  #__ROOTID__ #lt-ft td:nth-child(3){ grid-row:2; grid-column:2 / -1; }
+  #__ROOTID__ #lt-ft td:nth-child(5){ grid-row:3; grid-column:2; }
+  #__ROOTID__ #lt-ft td:nth-child(6){ grid-row:3; grid-column:3; text-align:right; }
+  #__ROOTID__ #lt-rt tr, #__ROOTID__ #lt-nt tr{ grid-template-columns:30px minmax(0,1fr) auto; }
+  #__ROOTID__ #lt-rt td:nth-child(1), #__ROOTID__ #lt-nt td:nth-child(1){ grid-row:1; grid-column:1; }
+  #__ROOTID__ #lt-rt td:nth-child(2), #__ROOTID__ #lt-nt td:nth-child(2){ grid-row:1; grid-column:2; }
+  #__ROOTID__ #lt-rt td:nth-child(4), #__ROOTID__ #lt-nt td:nth-child(4){ grid-row:1; grid-column:3; }
+  #__ROOTID__ #lt-rt td:nth-child(3), #__ROOTID__ #lt-nt td:nth-child(3){ grid-row:2; grid-column:2 / -1; }
+  #__ROOTID__ #lt-nt td:nth-child(5){ grid-row:3; grid-column:2; }
+  #__ROOTID__ #lt-nt td:nth-child(6){ display:none; }
+  #__ROOTID__ .st-heat-wrap table.st-t, #__ROOTID__ .st-heat-wrap .st-t tbody{ display:table; }
+  #__ROOTID__ .st-heat-wrap .st-t thead{ display:table-header-group; }
+  #__ROOTID__ .st-heat-wrap .st-t tbody{ display:table-row-group; }
+  #__ROOTID__ .st-heat-wrap .st-t tr{ display:table-row; padding:0; }
+  #__ROOTID__ .st-heat-wrap .st-t td, #__ROOTID__ .st-heat-wrap .st-t th{ display:table-cell; padding:7px 4px; border-bottom:1px solid var(--rule2); }
+  #__ROOTID__ .st-heat-wrap .st-t th{ font-size:.58rem; letter-spacing:.08em; }
+  #__ROOTID__ .st-heat td.h b{ min-width:30px; height:26px; font-size:.86rem; }
+  #__ROOTID__ .st-heat td.nm .st-nm{ font-size:.9rem; }
+}
+</style>
+
+<div id="__ROOTID__">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><!--pn:nav--></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
+        <div>
+          <p class="st-eb">Development finance, ranked</p>
+          <h1 class="st-h1">League Tables</h1>
+          <p class="st-line">Who finances the Living Line, and where.</p>
+          <p class="st-lead">Every funder in the capital instruments registers of 195 nations, ranked by the deals on record: overall, across the seven standards, in each region, and nation by nation. Counts, never sums: the amounts are in many currencies.</p>
+        </div>
+      </div>
+      <div class="st-kpis"><!--pn:kpis--></div>
+      <p class="st-asof">Record as of __ASOF__. Every deal carries its source on its nation&#8217;s blueprint.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="On this page">
+    <div class="st-in"><!--pn:tabs--></div>
+  </nav>
+
+  <section class="st-band" id="lt-funders" aria-labelledby="lt-funders-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Funders</p>
+          <h2 class="st-h2" id="lt-funders-h">The most active funders.</h2>
+          <p class="st-sub">Ranked by deals on record, then by nations reached. The dots mark the seven standards each funder finances. Open a funder for its profile.</p>
+        </div>
+        <div class="st-tools" role="group" aria-label="Filter the funders by type"><!--pn:types--></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t" id="lt-ft">
+          <thead><tr><th>Rank</th><th>Funder</th><th>Deals</th><th class="n">Nations</th><th>Standards</th><th class="n">Latest</th></tr></thead>
+          <tbody><!--pn:funders--></tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span id="lt-fnote"></span><a class="st-btn is-ink" href="https://perfectnations.com/funders/">All funder profiles</a></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="lt-standards" aria-labelledby="lt-standards-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">By standard</p>
+          <h2 class="st-h2" id="lt-standards-h">Where each funder works.</h2>
+          <p class="st-sub">Deals on record for each of the seven standards; the darker the cell, the more deals. A deal can serve more than one standard.</p>
+        </div>
+      </div>
+      <div class="st-tw st-heat-wrap">
+        <table class="st-t st-heat">
+          <thead><tr><th>Funder</th><!--pn:heathead--></tr></thead>
+          <tbody><!--pn:heat--></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-band" id="lt-regions" aria-labelledby="lt-regions-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">By region</p>
+          <h2 class="st-h2" id="lt-regions-h">The leaders in each region.</h2>
+          <p class="st-sub">The ten most active funders in each region, by deals on record there.</p>
+        </div>
+        <div class="st-tools" role="group" aria-label="Choose the region"><!--pn:regions--></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t is-rank" id="lt-rt">
+          <thead><tr><th>Rank</th><th>Funder</th><th>Deals in the region</th><th class="n">Nations</th></tr></thead>
+          <tbody><!--pn:regionrows--></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="lt-nations" aria-labelledby="lt-nations-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Nations</p>
+          <h2 class="st-h2" id="lt-nations-h">The most financed nations.</h2>
+          <p class="st-sub">Ranked by deals on record, with the funders behind them and the standards they serve.</p>
+        </div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t" id="lt-nt">
+          <thead><tr><th>Rank</th><th>Nation</th><th>Deals</th><th class="n">Funders</th><th>Standards</th><th>Blueprint</th></tr></thead>
+          <tbody><!--pn:nations--></tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span id="lt-nnote"></span><button type="button" class="st-more" id="lt-nmore">Show every nation</button></div>
+    </div>
+  </section>
+
+  <section class="st-band" id="lt-types" aria-labelledby="lt-types-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Types</p>
+          <h2 class="st-h2" id="lt-types-h">Deals by type of funder.</h2>
+        </div>
+      </div>
+      <div class="lt-types"><!--pn:typecards--></div>
+    </div>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For investors and nations</p>
+        <h2 id="st-close-h">See every deal behind the tables.</h2>
+        <p class="st-cl">The Investor Portal opens every deal on record, with its source and the spreadsheet to download, and the Solution Perfect Nations designs for each nation.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/funders/">Funder Profiles</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/state-of-nations/">Read the newswire</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('__ROOTID__');
+  if (!root) { return; }
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+
+  /* funders by type */
+  var types = root.querySelector('[aria-label="Filter the funders by type"]'), fnote = document.getElementById('lt-fnote');
+  var FLIM = PHONE ? 10 : 25, ft = 'all';
+  function funders() {
+    var n = 0;
+    all('#lt-ft tbody tr').forEach(function (tr) {
+      var ok = ft === 'all' || tr.getAttribute('data-t') === ft;
+      if (ok) { n += 1; }
+      tr.hidden = !(ok && n <= FLIM);
+    });
+    if (fnote) { fnote.textContent = 'Showing ' + Math.min(n, FLIM) + ' of ' + n + ' funders active in two nations or more.'; }
+  }
+  if (types) { types.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(types, b); ft = b.getAttribute('data-t'); funders(); }); }
+  funders();
+
+  /* region */
+  var regs = root.querySelector('[aria-label="Choose the region"]');
+  function region(r) { all('#lt-rt tbody tr').forEach(function (tr) { tr.hidden = tr.getAttribute('data-r') !== r; }); }
+  if (regs) {
+    regs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(regs, b); region(b.getAttribute('data-r')); });
+    var first = regs.querySelector('[aria-pressed="true"]'); if (first) { region(first.getAttribute('data-r')); }
+  }
+
+  /* nations */
+  var nmore = document.getElementById('lt-nmore'), nnote = document.getElementById('lt-nnote'), open = false, NLIM = PHONE ? 10 : 15;
+  function nations() {
+    var rows = all('#lt-nt tbody tr');
+    rows.forEach(function (tr, i) { tr.hidden = !(open || i < NLIM); });
+    if (nmore) { nmore.hidden = open; }
+    if (nnote) { nnote.textContent = 'Showing ' + (open ? rows.length : Math.min(NLIM, rows.length)) + ' of ' + rows.length + ' nations.'; }
+  }
+  if (nmore) { nmore.addEventListener('click', function () { open = true; nations(); }); }
+  nations();
+/*pn:common*/
+})();
+//--></script>
+</div>

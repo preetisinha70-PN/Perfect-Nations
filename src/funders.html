@@ -1,0 +1,202 @@
+<!-- ===========================================================================
+PERFECT NATIONS - FUNDER PROFILES - v__VERSION__ - __DATE__
+Served live from GitHub (pages/funders.html) by the Perfect Nations Live Pages plugin on /funders/, in place of the
+Custom HTML block whose root id is pn-funders. BUILT by tools/build_league.py from src/funders.html, the design of
+src/standard.html and the deal index (tools/deals_index.py); do not edit the built file.
+v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: a profile for every development funder on record, in the
+  PitchBook look. The directory (search and type), then one profile at a time (/funders/#<funder>): the deals,
+  nations, standards and regions, the deals by standard, the top nations, the co-funders and the latest deals.
+  The full deal list opens in the Investor Portal. Counts, never sums.
+=========================================================================== -->
+<style>
+/*pn:base*/
+#__ROOTID__ .fn-card[hidden]{ display:none !important; }
+#__ROOTID__ .fn-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+#__ROOTID__ .fn-card{ display:block; background:#fff; border:1px solid var(--rule); border-radius:12px; padding:13px 14px; text-decoration:none; color:var(--ink); transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+#__ROOTID__ .fn-card:hover, #__ROOTID__ .fn-card.is-on{ border-color:var(--e); box-shadow:0 14px 30px -22px rgba(11,61,69,.6); transform:translateY(-1px); }
+#__ROOTID__ .fn-card.is-on{ outline:2px solid var(--g); outline-offset:1px; }
+#__ROOTID__ .fn-card b{ display:block; font-family:var(--hd); font-weight:600; font-size:1.04rem; line-height:1.15; color:var(--e); }
+#__ROOTID__ .fn-card span{ display:block; font-size:.8rem; color:var(--ink3); margin-top:4px; }
+#__ROOTID__ .fn-card em{ font-style:normal; font-family:var(--hd); font-weight:600; color:var(--gd); }
+#__ROOTID__ .fp{ background:#fff; border:1px solid var(--rule); border-radius:16px; box-shadow:0 18px 44px -30px rgba(11,61,69,.55); overflow:hidden; }
+#__ROOTID__ .fp-head{ background:linear-gradient(120deg, var(--e) 0%, var(--d) 100%); color:var(--fg); padding:18px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; align-items:flex-end; }
+#__ROOTID__ .fp-head h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.6rem,3vw,2.4rem); line-height:1; color:var(--fg) !important; margin:6px 0 0; }
+#__ROOTID__ .fp-head p{ color:var(--mut); font-size:.9rem; margin-top:6px; }
+#__ROOTID__ .fp-head .st-pill{ background:rgba(var(--grgb),.18); color:var(--g); }
+#__ROOTID__ .fp-kpis{ display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--rule); }
+#__ROOTID__ .fp-kpi{ padding:12px 18px; }
+#__ROOTID__ .fp-kpi + .fp-kpi{ border-left:1px solid var(--rule); }
+#__ROOTID__ .fp-kpi b{ display:block; font-family:var(--hd); font-weight:600; font-size:1.9rem; line-height:1; color:var(--e); font-variant-numeric:tabular-nums; }
+#__ROOTID__ .fp-kpi span{ display:block; font-size:.8rem; color:var(--ink3); margin-top:4px; }
+#__ROOTID__ .fp-body{ display:grid; grid-template-columns:1fr 1fr; gap:0; }
+#__ROOTID__ .fp-col{ padding:16px 18px; }
+#__ROOTID__ .fp-col + .fp-col{ border-left:1px solid var(--rule); }
+#__ROOTID__ .fp-col h4{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); margin:0 0 10px; }
+#__ROOTID__ .fp-bar{ display:grid; grid-template-columns:92px 1fr 34px; gap:10px; align-items:center; padding:4px 0; text-decoration:none; color:var(--ink); font-size:.9rem; }
+#__ROOTID__ .fp-bar s{ text-decoration:none; display:block; height:8px; border-radius:6px; background:rgba(11,61,69,.08); position:relative; overflow:hidden; }
+#__ROOTID__ .fp-bar s i{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
+#__ROOTID__ .fp-bar b{ font-family:var(--hd); font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+#__ROOTID__ a.fp-bar:hover{ color:var(--e); }
+#__ROOTID__ .fp-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+#__ROOTID__ .fp-chip{ display:inline-flex; gap:6px; align-items:center; min-height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--rule); background:var(--iv2); font-size:.86rem; color:var(--e); text-decoration:none; }
+#__ROOTID__ .fp-chip em{ font-style:normal; font-family:var(--hd); font-weight:600; color:var(--gd); }
+#__ROOTID__ .fp-chip:hover{ border-color:var(--e); }
+#__ROOTID__ .fp-deals{ border-top:1px solid var(--rule); }
+#__ROOTID__ .fp-deals h4{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); margin:0; padding:14px 18px 6px; }
+#__ROOTID__ .fp-deals table.st-t{ font-size:.9rem; }
+#__ROOTID__ .fp-wide{ padding:0 18px 16px; }
+@media (max-width:900px){
+  #__ROOTID__ .fn-grid{ grid-template-columns:repeat(2,1fr); }
+  #__ROOTID__ .fp-kpis{ grid-template-columns:repeat(2,1fr); }
+  #__ROOTID__ .fp-kpi:nth-child(3){ border-left:0; }
+  #__ROOTID__ .fp-kpi:nth-child(n+3){ border-top:1px solid var(--rule); }
+  #__ROOTID__ .fp-body{ grid-template-columns:1fr; }
+  #__ROOTID__ .fp-col + .fp-col{ border-left:0; border-top:1px solid var(--rule); }
+}
+@media (max-width:720px){
+  #__ROOTID__ .fn-card{ padding:11px 12px; }
+  #__ROOTID__ .fn-card b{ font-size:.96rem; }
+  #__ROOTID__ .fp-bar{ grid-template-columns:84px 1fr 30px; }
+  #__ROOTID__ #fp-dt tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
+  #__ROOTID__ #fp-dt tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #__ROOTID__ #fp-dt tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #__ROOTID__ #fp-dt tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #__ROOTID__ #fp-dt tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+}
+</style>
+
+<div id="__ROOTID__">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><!--pn:nav--></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
+        <div>
+          <p class="st-eb">Every funder on record</p>
+          <h1 class="st-h1">Funder Profiles</h1>
+          <p class="st-line">Who finances which nations, for which standards.</p>
+          <p class="st-lead">A profile for every development funder active in two nations or more: its deals, the nations and regions it reaches, the standards it finances, the funders beside it and its latest deals, each with its source.</p>
+        </div>
+      </div>
+      <div class="st-kpis"><!--pn:kpis--></div>
+      <p class="st-asof">Record as of __ASOF__. Counts, never sums: the amounts are in many currencies.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="On this page">
+    <div class="st-in"><a class="st-tab" href="#fn-dir">Directory<em><!--pn:n-funders--></em></a><a class="st-tab" href="#fn-profile">Profile</a></div>
+  </nav>
+
+  <section class="st-band" id="fn-dir" aria-labelledby="fn-dir-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Directory</p>
+          <h2 class="st-h2" id="fn-dir-h">Find a funder.</h2>
+          <p class="st-sub">Ranked by deals on record. Choose a funder to open its profile.</p>
+        </div>
+        <input class="st-q" id="fn-q" type="search" placeholder="Search a funder" aria-label="Search the funders">
+      </div>
+      <div class="st-tools" role="group" aria-label="Filter the funders by type" style="margin-bottom:12px"><!--pn:types--></div>
+      <div class="fn-grid" id="fn-grid"><!--pn:cards--></div>
+      <div class="st-foot"><span id="fn-note"></span><button type="button" class="st-more" id="fn-more">Show every funder</button></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="fn-profile" aria-live="polite">
+    <div class="st-in">
+      <div class="fp" id="fp"><div class="fp-head"><div><p class="st-eb">Profile</p><h3>Choose a funder</h3></div></div></div>
+    </div>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For investors and nations</p>
+        <h2 id="st-close-h">Every deal, every funder, one portal.</h2>
+        <p class="st-cl">The Investor Portal opens each funder&#8217;s full deal list, with sources and the spreadsheet to download, and the Solution Perfect Nations designs for each nation.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/league-tables/">League Tables</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/contact/">Request a Nation Briefing</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('__ROOTID__');
+  if (!root) { return; }
+  var DB = /*pn:data*/null;
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#8217;' }[c]; }); }
+
+  /* the directory */
+  var q = document.getElementById('fn-q'), types = root.querySelector('[aria-label="Filter the funders by type"]');
+  var more = document.getElementById('fn-more'), note = document.getElementById('fn-note');
+  var LIM = PHONE ? 12 : 24, open = false, ty = 'all';
+  function dir() {
+    var s = (q && q.value || '').toLowerCase().trim(), n = 0, shown = 0;
+    all('#fn-grid .fn-card').forEach(function (a) {
+      var ok = (ty === 'all' || a.getAttribute('data-t') === ty) && (!s || a.getAttribute('data-s').indexOf(s) > -1);
+      if (ok) { n += 1; }
+      var vis = ok && (open || s || n <= LIM); a.hidden = !vis; if (vis) { shown += 1; }
+    });
+    if (more) { more.hidden = open || !!s || n <= LIM; }
+    if (note) { note.textContent = 'Showing ' + shown + ' of ' + n + ' funders.'; }
+  }
+  if (q) { q.addEventListener('input', dir); }
+  if (types) { types.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(types, b); ty = b.getAttribute('data-t'); dir(); }); }
+  if (more) { more.addEventListener('click', function () { open = true; dir(); }); }
+  dir();
+
+  /* one profile at a time */
+  var box = document.getElementById('fp');
+  function bars(p) {
+    var mx = Math.max.apply(null, p.std.concat([1]));
+    return DB.std.map(function (s, i) {
+      return '<a class="fp-bar" href="https://perfectnations.com/' + s.toLowerCase() + '/"><span>' + s + '</span><s><i style="width:' +
+        Math.round(100 * p.std[i] / mx) + '%"></i></s><b>' + p.std[i] + '</b></a>';
+    }).join('');
+  }
+  function show(slug, scroll) {
+    if (!DB || !box) { return; }
+    var p = null;
+    for (var i = 0; i < DB.p.length; i++) { if (DB.p[i].s === slug) { p = DB.p[i]; break; } }
+    if (!p) { p = DB.p[0]; }
+    all('#fn-grid .fn-card').forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + p.s); });
+    var top = p.top.map(function (t) { var n = DB.n[t[0]]; return '<a class="fp-chip" href="' + esc(n[2]) + '">' + esc(n[1]) + '<em>' + t[1] + '</em></a>'; }).join('');
+    var co = p.co.map(function (c) { var o = DB.p[c[0]]; return '<a class="fp-chip" href="#' + o.s + '">' + esc(o.n) + '<em>' + c[1] + '</em></a>'; }).join('');
+    var rows = p.last.map(function (k) {
+      var d = DB.d[k], n = DB.n[d[1]];
+      var nm = d[5] ? '<a href="' + esc(d[5]) + '" target="_blank" rel="noopener">' + esc(d[2]) + '</a>' : esc(d[2]);
+      return '<tr class="st-d"><td><a class="st-nat" href="' + esc(n[2]) + '">' + esc(n[1]) + '</a><span class="st-sm">' + esc(d[0]) +
+        '</span></td><td><span class="st-dn">' + nm + '</span></td><td class="n"><span class="st-amt' + (d[6] ? '' : ' is-plain') + '">' +
+        esc(d[3]) + '</span></td><td><span class="st-stat">' + esc(d[4]) + '</span></td></tr>';
+    }).join('');
+    var lock = p.d > p.last.length ? '<tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Investor Portal</b>All ' + p.d +
+      ' deals by ' + esc(p.n) + ', each with its source, and the spreadsheet to download.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a></div></td></tr>' : '';
+    box.innerHTML = '<div class="fp-head"><div><span class="st-pill">' + esc(p.t) + '</span><h3>' + esc(p.n) + '</h3><p>Rank ' + p.r +
+      ' of ' + DB.p.length + ' by deals on record &#183; latest deal ' + esc(p.l || 'undated') + '</p></div>' +
+      '<a class="st-btn is-line" href="#fn-dir">Back to the directory</a></div>' +
+      '<div class="fp-kpis"><div class="fp-kpi"><b>' + p.d + '</b><span>deals on record</span></div><div class="fp-kpi"><b>' + p.k +
+      '</b><span>nations reached</span></div><div class="fp-kpi"><b>' + p.std.filter(function (x) { return x > 0; }).length +
+      ' of 7</b><span>standards financed</span></div><div class="fp-kpi"><b>' + p.g + '</b><span>regions</span></div></div>' +
+      '<div class="fp-body"><div class="fp-col"><h4>Deals by standard</h4>' + bars(p) + '</div><div class="fp-col"><h4>Top nations</h4><div class="fp-chips">' + top +
+      '</div>' + (co ? '<h4 style="margin-top:16px">Funders alongside</h4><div class="fp-chips">' + co + '</div>' : '') + '</div></div>' +
+      '<div class="fp-deals"><h4>Latest deals</h4><div class="fp-wide"><div class="st-tw"><table class="st-t" id="fp-dt"><thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>' +
+      rows + lock + '</tbody></table></div></div></div>';
+    if (scroll) { var sec = document.getElementById('fn-profile'); if (sec && sec.scrollIntoView) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  }
+  function fromHash(scroll) { var h = (location.hash || '').replace('#', ''); if (h && h.indexOf('fn-') !== 0 && h.indexOf('st-') !== 0) { show(h, scroll); return true; } return false; }
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  if (!fromHash(true)) { show(DB && DB.p[0] ? DB.p[0].s : '', false); }
+/*pn:common*/
+})();
+//--></script>
+</div>
