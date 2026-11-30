@@ -1,0 +1,43 @@
+{
+ "page": "enablers",
+ "updated": "2026-11-29",
+ "name": "Enablers",
+ "slug": "enablers",
+ "about": "Every development deal on record that does not serve one of the seven BASE standards directly: the governance, budget support, trade and business finance, climate resilience, transport and digital that make BASE possible (Preeti Sinha, President and CEO, 29 Nov 2026). Built by tools/build_enablers.py from the deal index.",
+ "line": "The roads, reforms and finance that make BASE possible.",
+ "lead": "Every development deal that does not serve one of the seven BASE standards directly: governance and budget support, trade and business finance, resilience and recovery, transport and digital. They are the ground the seven stand on.",
+ "sdg": "SDG 9, 16 and 17",
+ "not": "\\b(monetis\\w*|monetiz\\w*|upstream|exploration|refiner\\w*|crude|LNG export\\w*|oil ?fields?|oil production|oil blocks?|military|(?<!civil )defen[cs]e)\\b",
+ "kinds": [
+  {
+   "key": "transport",
+   "label": "Transport and ports",
+   "match": "\\b(roads?|highways?|transport\\w*|rail\\w*|ports?|airports?|bridges?|corridors?|transit|logistics|aviation)\\b"
+  },
+  {
+   "key": "digital",
+   "label": "Digital",
+   "match": "\\b(digital\\w*|broadband|internet|ICT|data cent\\w*|connectivity|e-government)\\b"
+  },
+  {
+   "key": "climate",
+   "label": "Resilience and recovery",
+   "match": "\\b(climate|resilien\\w*|disaster\\w*|adaptation|flood\\w*|drought\\w*|catastrophe|emergency|recovery|reconstruction|forest\\w*|biodiversity)\\b"
+  },
+  {
+   "key": "trade",
+   "label": "Trade and business finance",
+   "match": "\\b(trade|SMEs?|MSMEs?|small business\\w*|enterprise\\w*|credit lines?|lines? of credit|financial sector|private sector|banks?|guarantee facility|export\\w*|industr\\w*|investment climate)\\b"
+  },
+  {
+   "key": "governance",
+   "label": "Governance and budget support",
+   "match": "\\b(budget|governance|reform\\w*|policy|fiscal|debt|public financial|public sector|institution\\w*|statistic\\w*|tax\\w*|revenue)\\b"
+  },
+  {
+   "key": "other",
+   "label": "Other development",
+   "match": "."
+  }
+ ]
+}

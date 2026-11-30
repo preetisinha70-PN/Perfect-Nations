@@ -69,6 +69,11 @@ CSS = r"""
 #pn-platform .pp-tile b{ font-family:var(--hd); font-weight:600; font-size:1.5rem; line-height:1; color:var(--tc); margin-top:4px; }
 #pn-platform .pp-tile small{ font-size:.76rem; color:var(--ink2); line-height:1.3; }
 #pn-platform .pp-tile span{ font-size:.78rem; color:var(--ink3); margin-top:auto; padding-top:6px; border-top:1px solid var(--rule2); }
+#pn-platform .pp-enb{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; margin-top:10px; padding:11px 14px; background:#fff; border:1px dashed var(--rule); border-radius:12px; text-decoration:none; color:var(--ink2); font-size:.86rem; line-height:1.35; transition:border-color .2s ease; }
+#pn-platform .pp-enb:hover{ border-color:var(--e); }
+#pn-platform .pp-enb em{ font-style:normal; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ink3); }
+#pn-platform .pp-enb b{ font-family:var(--hd); font-weight:600; font-size:1.2rem; line-height:1; color:var(--e); }
+#pn-platform .pp-enb u{ text-decoration:none; margin-left:auto; color:var(--e); font-family:var(--hd); font-weight:600; white-space:nowrap; }
 #pn-platform .pp-lead{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:clamp(22px,3.4vh,34px); }
 #pn-platform .pp-card{ background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
 #pn-platform .pp-card header{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:12px 16px; background:var(--iv2); border-bottom:1px solid var(--rule); }
@@ -198,8 +203,12 @@ def build():
     # the search index: [label, url, kind, order, extra words]
     ix = []
     for s, v in stds.items():
-        ix.append([s, 'https://perfectnations.com/%s/' % s.lower(), 'Standard %02d &#183; %d deals' % (v['no'], std_deals[s]), 0,
-                   v['line']])
+        ix.append([s, 'https://perfectnations.com/%s/' % s.lower(), 'BASE %d &#183; %d deals' % (v['no'], std_deals[s]), 0,
+                   v['line'] + ' base ' + v.get('sdg', '').lower()])
+    enb = di.load_json('data/enablers.json')
+    n_enb = sum(1 for x in deals if x['enabler'])
+    ix.append(['Enablers', 'https://perfectnations.com/enablers/', 'Beyond BASE &#183; {:,} deals'.format(n_enb), 0,
+               enb['line'] + ' ' + ' '.join(k['label'] for k in enb['kinds']).lower()])
     for o in sorted(bp, key=lambda o: o['name']):
         ix.append([o['name'], o['url'], 'Nation &#183; %d deals' % N[o['slug']]['d'], 1, o['slug'].replace('-', ' ')])
     for g in funders:
@@ -209,7 +218,8 @@ def build():
         ix.append([x['name'], 'https://perfectnations.com/innovators/#%s' % x['slug'],
                    'Innovator &#183; %s' % ', '.join(s for s in di.STANDARDS if s in x['standards']), 2,
                    ' '.join([x.get('where', '')] + list(x.get('tech', [])) + [x['org']]).lower()])
-    for label, url, words in [('League Tables', 'league-tables', 'rankings ranked league funders investors'),
+    for label, url, words in [('BASE: the seven standards', 'food', 'base basic standards for everyone seven standards sdgs pillars'),
+                              ('League Tables', 'league-tables', 'rankings ranked league funders investors'),
                               ('Funder Profiles', 'funders', 'funders investors directory profiles'),
                               ('Innovator Profiles', 'innovators', 'innovators technology ai robotics enterprises social enterprises solar mobile money'),
                               ('State of Nations', 'state-of-nations', 'newswire news deals wire'),
@@ -222,7 +232,7 @@ def build():
 
     tiles = []
     for s, v in stds.items():
-        tiles.append('<a class="pp-tile" href="https://perfectnations.com/%s/"><i>%s</i><em>Standard %02d</em><strong>%s</strong>'
+        tiles.append('<a class="pp-tile" href="https://perfectnations.com/%s/"><i>%s</i><em>BASE %d</em><strong>%s</strong>'
                      '<b>%s</b><small>%s</small><span>%d deals &#183; %d Solutions</span></a>'
                      % (s.lower(), ICONS.get(s.lower(), ''), v['no'], s, esc(v['gap']['figure']), esc(v['gap']['label']),
                         std_deals[s], len(v['solutions'])))
@@ -252,7 +262,10 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.1 - 2026-11-29\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.2 - 2026-11-29\n'
+        'v1.2 (homepage v15.3, 29 Nov 2026), Preeti Sinha, President and CEO: BASE, Basic Standards for Everyone: the seven\n'
+        '  standards carry their BASE numbers, and the Enablers (every development deal that serves no BASE standard\n'
+        '  directly) follow the tiles and join the search.\n'
         'v1.1 (homepage v15.1, 29 Nov 2026), Preeti Sinha, President and CEO: Innovator Profiles, presented by Perfect Nations\n'
         '  Intelligence: four innovators already at work (Zipline, Digital Green, Sun King, Water.org), a quick link, and every\n'
         '  innovator in the search.\n'
@@ -277,12 +290,14 @@ def build():
         '    <div class="pp-kpis"><div class="pp-kpi"><b>%s</b><span>deals on record, each with its source</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>nations, each with a blueprint</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>funders profiled</span></div>'
-        '<div class="pp-kpi"><b>%d</b><span>Solutions proven across seven standards</span></div></div>\n'
+        '<div class="pp-kpi"><b>%d</b><span>Solutions proven across the BASE standards</span></div></div>\n'
         '  </div></div>\n'
         '  <div class="pp-body"><div class="pp-in">\n'
-        '    <div class="pp-row"><div><p class="pp-k">The seven standards</p><h3 class="pp-h3">Seven standards of living. Seven markets.</h3></div>'
-        '<a class="pp-more" href="https://perfectnations.com/food/">Open the seven standards &#8594;</a></div>\n'
+        '    <div class="pp-row"><div><p class="pp-k">BASE &#183; Basic Standards for Everyone</p><h3 class="pp-h3">Seven standards of living. Seven markets.</h3></div>'
+        '<a class="pp-more" href="https://perfectnations.com/food/">Open BASE &#8594;</a></div>\n'
         '    <div class="pp-std">%s</div>\n'
+        '    <a class="pp-enb" href="https://perfectnations.com/enablers/"><em>+ Enablers</em><b>%s</b><span>development deals that build the '
+        'ground BASE stands on: governance, trade, resilience, transport and digital</span><u>Open &#8594;</u></a>\n'
         '    <div class="pp-lead">\n'
         '      <div class="pp-card"><header><p>Most active funders</p><a class="pp-more" href="https://perfectnations.com/league-tables/">League Tables &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Nations</em></div>%s</div>\n'
         '      <div class="pp-card"><header><p>Most financed nations</p><a class="pp-more" href="https://perfectnations.com/league-tables/#lt-nations">All 195 &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Funders</em></div>%s</div>\n'
@@ -295,7 +310,7 @@ def build():
         '<script><!--%s//--></script>\n'
         '</section>\n'
     ) % (CSS, len(bp), len(funders), '{:,}'.format(len(deals)), SEARCH_ICON, '{:,}'.format(len(deals)), len(bp), len(funders),
-         n_sol, ''.join(tiles), flist, nlist, len(inv), ivcards, JS.replace('/*pn:index*/null', index))
+         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, len(inv), ivcards, JS.replace('/*pn:index*/null', index))
     bad = [c for c in html if ord(c) > 127]
     if bad:
         sys.exit('home-platform: non-ASCII characters %r' % sorted(set(bad))[:8])

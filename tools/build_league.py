@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 from build_standards import esc, ICONS, SVG  # noqa: E402
 
-VERSION = '1.2'  # 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
+VERSION = '1.3'  # 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
 ASOF = '2026-11-29'
 STD = di.STANDARDS
 MIN_NATIONS = 2
@@ -38,7 +38,7 @@ def base_parts():
 
 def nav(current):
     items = [('League Tables', 'league-tables'), ('Funder Profiles', 'funders'), ('Innovator Profiles', 'innovators'),
-             ('The seven standards', 'water'),
+             ('BASE standards', 'food'), ('Enablers', 'enablers'),
              ('State of Nations', 'state-of-nations'), ('Blueprints', 'blueprints')]
     out = []
     for label, s in items:
@@ -94,6 +94,8 @@ def main():
                 e['regions'][x['region']] += 1
             for s in x['standards']:
                 e['std'][s] += 1
+            if x['enabler']:
+                e['std'][di.ENABLERS] += 1
             e['types'][x['type']] += 1
     names = sorted([g for g in F if len(F[g]['nations']) >= MIN_NATIONS],
                    key=lambda g: (-len(F[g]['deals']), -len(F[g]['nations']), g))
@@ -125,14 +127,17 @@ def main():
                          % (esc(c), esc(cats.get(c, c.title())), tcount[c]))
 
     heat_names = names[:15]
+    HEAT = STD + [di.ENABLERS]
     hmax = max([F[g]['std'][s] for g in heat_names for s in STD] + [1])
-    heathead = ''.join('<th class="h"><a href="https://perfectnations.com/%s/">%s</a></th>' % (s.lower(), s) for s in STD)
+    emax = max([F[g]['std'][di.ENABLERS] for g in heat_names] + [1])  # the Enablers column is shaded on its own scale
+    heathead = ''.join('<th class="h"><a href="https://perfectnations.com/%s/">%s</a></th>' % (s.lower(), s) for s in HEAT)
     heat = []
     for g in heat_names:
         cells = []
-        for s in STD:
+        for s in HEAT:
             v = F[g]['std'][s]
-            a = 0.06 + 0.86 * (v / hmax) ** 0.6 if v else 0
+            m = emax if s == di.ENABLERS else hmax
+            a = 0.06 + 0.86 * (v / m) ** 0.6 if v else 0
             fg = '#F5F1E8' if a > 0.45 else '#13262A'
             cells.append('<td class="h"><b style="background:rgba(11,61,69,%.2f);color:%s">%s</b></td>' % (a, fg, v if v else '&#183;'))
         heat.append('<tr><td class="nm"><a class="st-nat" href="https://perfectnations.com/funders/#%s">%s</a></td>%s</tr>'
@@ -189,11 +194,11 @@ def main():
         '<div class="st-kpi"><b>%s</b><span>deals on record, newest first</span></div>' % '{:,}'.format(len(deals)),
         '<div class="st-kpi"><b>%d</b><span>nations with deals on record</span></div>' % len(N),
         '<div class="st-kpi"><b>%d</b><span>funders active in two nations or more</span></div>' % len(names),
-        '<div class="st-kpi"><b>%s</b><span>deals that serve one of the seven standards</span></div>'
+        '<div class="st-kpi"><b>%s</b><span>deals that serve a BASE standard directly</span></div>'
         % '{:,}'.format(sum(1 for x in deals if x['standards'])),
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (a, t, n) for a, t, n in [
-        ('lt-funders', 'Funders', len(names)), ('lt-standards', 'By standard', 7), ('lt-regions', 'By region', len(regions)),
+        ('lt-funders', 'Funders', len(names)), ('lt-standards', 'By standard', 8), ('lt-regions', 'By region', len(regions)),
         ('lt-nations', 'Nations', len(N)), ('lt-types', 'Types', len(dtype))])
     icon_league = SVG % '<path d="M15 9h18v9a9 9 0 0 1-18 0V9Z"/><path d="M15 12H9v3a6 6 0 0 0 6 6M33 12h6v3a6 6 0 0 1-6 6"/><path d="M24 27v7M17 40h14M20 34h8"/>'
     icon_fund = SVG % '<path d="M8 19 24 9l16 10"/><path d="M11 19v16M19 19v16M29 19v16M37 19v16"/><path d="M8 39h32"/>'
@@ -240,11 +245,11 @@ def main():
         last = sorted(e['deals'], key=lambda i: (deals[i]['date'], deals[i]['name_of_nation']), reverse=True)[:6]
         profiles.append({
             's': slug(g), 'n': g, 't': cats.get(ftype[g], ftype[g].title()), 'r': rank[g], 'd': len(e['deals']),
-            'k': len(e['nations']), 'g': len(e['regions']), 'l': when(latest[g]), 'std': [e['std'][s] for s in STD],
+            'k': len(e['nations']), 'g': len(e['regions']), 'l': when(latest[g]), 'std': [e['std'][s] for s in STD + [di.ENABLERS]],
             'top': [[nidx(s), c] for s, c in sorted(e['nations'].items(), key=lambda t: (-t[1], nat_names[t[0]][0]))[:8]],
             'co': [[pidx[h], c] for h, c in co.most_common(8)], 'last': [didx(i) for i in last],
         })
-    db = {'std': STD, 'n': used_n, 'd': used_d, 'p': profiles}
+    db = {'std': STD + [di.ENABLERS], 'n': used_n, 'd': used_d, 'p': profiles}
     data = json.dumps(db, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
 
     cards = []

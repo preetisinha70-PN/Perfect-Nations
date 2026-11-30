@@ -193,6 +193,28 @@ def fuel_class(text, rule):
     return 'mixed' if clean.search(text) else 'apart'
 
 
+ENABLERS = 'Enablers'
+
+
+def enabler_rules():
+    """Enablers (29 Nov 2026): every development deal that serves no BASE standard directly, sorted by kind;
+    fossil-fuel production or export, and military spending, are left out."""
+    e = load_json('data/enablers.json')
+    return (re.compile(e['not'], re.I), [(k['key'], k['label'], re.compile(k['match'], re.I)) for k in e['kinds']])
+
+
+def enabler_kind(r, erules):
+    """The kind of an Enabler deal, as (key, label), or None when the deal is left out."""
+    t = ' '.join(str(r.get(k, '')) for k in ('name', 'detail'))
+    rxn, kinds = erules
+    if rxn.search(t):
+        return None
+    for key, label, rx in kinds:
+        if rx.search(t):
+            return key, label
+    return None
+
+
 def standard_rules():
     rules = {}
     for p in glob.glob(os.path.join(ROOT, 'data', 'standards', '*.json')):
@@ -220,6 +242,7 @@ def build(asof='2026-11-29'):
     upto = tuple(int(x) for x in asof.split('-')[:2])
     bp = {o['slug']: o for o in load_json('data/blueprints.json')['open']}
     rules = standard_rules()
+    erules = enabler_rules()
     deals = []
     for s, j in nations().items():
         nm = nation_name(j)
@@ -235,6 +258,9 @@ def build(asof='2026-11-29'):
                 'funders': funders(r, nm), 'by': r.get('by', []), 'date': '%04d-%02d' % dt if dt[0] else '',
                 'standards': standards_of(r, rules), 'url': r.get('url', ''),
             })
+            x = deals[-1]
+            ek = None if x['standards'] else enabler_kind(r, erules)
+            x['enabler'] = ek[0] if ek else ''
     deals.sort(key=lambda d: (d['date'], d['name_of_nation']), reverse=True)
     return deals
 
@@ -243,7 +269,8 @@ if __name__ == '__main__':
     d = build()
     out = {'page': 'deals', 'updated': '2026-11-29',
            'about': ('The Perfect Nations deal index: every deal in the 195 capital instruments registers, newest '
-                     'first, with its funders named once and the standards whose page counts it. Built by '
+                     'first, with its funders named once, the BASE standards whose page counts it, and, for a '
+                     'deal that serves none directly, its Enabler kind. Built by '
                      'tools/deals_index.py from data/<nation>.json; do not edit by hand. Humanitarian appeals are '
                      'left out. Counts, never sums: the amounts are in many currencies.'),
            'count': len(d), 'deals': d}
@@ -252,5 +279,6 @@ if __name__ == '__main__':
         f.write(json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n "deals": [\n')
         f.write(',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in d))
         f.write('\n ]\n}\n')
-    print('data/deals.json: %d deals, %d with a funder, %d tagged to a standard'
-          % (len(d), sum(1 for x in d if x['funders']), sum(1 for x in d if x['standards'])))
+    print('data/deals.json: %d deals, %d with a funder, %d tagged to a BASE standard, %d Enablers'
+          % (len(d), sum(1 for x in d if x['funders']), sum(1 for x in d if x['standards']),
+             sum(1 for x in d if x['enabler'])))

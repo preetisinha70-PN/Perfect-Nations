@@ -12,6 +12,8 @@ v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "a section on homepage and 
   what it does, the figure and its source, where it works, the standards it serves, and the funders already on
   record for those standards in those nations (from the deal index; counts, not a claim that they fund it).
 v1.1 (29 Nov 2026): the funders on record for Energy follow the Energy rule (count by purpose, label by fuel).
+v1.2 (29 Nov 2026): BASE, Basic Standards for Everyone (Preeti Sinha, President and CEO): each profile names the BASE
+  standards it serves.
 =========================================================================== -->
 <style>
 /*pn:base*/
@@ -80,7 +82,7 @@ v1.1 (29 Nov 2026): the funders on record for Energy follow the Energy rule (cou
           <p class="st-eb"><a href="https://perfectnations.com/intelligence/" style="color:inherit;text-decoration:none">Perfect Nations Intelligence</a></p>
           <h1 class="st-h1">Innovator Profiles</h1>
           <p class="st-line">The technology and enterprises already closing the gaps.</p>
-          <p class="st-lead">AI, robotics, clean energy and mobile money, and the enterprises, social enterprises and public programmes behind them: each one deployed or piloted, with a dated figure from a primary source, against the seven basic standards of living.</p>
+          <p class="st-lead">AI, robotics, clean energy and mobile money, and the enterprises, social enterprises and public programmes behind them: each one deployed or piloted, with a dated figure from a primary source, against BASE, the seven basic standards of living.</p>
         </div>
       </div>
       <div class="st-kpis"><!--pn:kpis--></div>
@@ -182,7 +184,7 @@ v1.1 (29 Nov 2026): the funders on record for Energy follow the Energy rule (cou
       '<div class="iv-big"><b>' + esc(p.f) + '</b><p>' + esc(p.l) + '</p><p class="iv-src">Source: <a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.src) + '</a></p></div>' +
       '<div class="fp-body"><div class="fp-col"><h4>How it works</h4><p>' + esc(p.h) + '</p><div class="iv-tags" style="margin-bottom:14px">' + p.tech.map(tag).join('') + '</div>' +
       (nats ? '<h4>Where it works</h4><div class="fp-chips">' + nats + '</div>' : '') +
-      '<h4>The standards it serves</h4><div class="fp-chips">' + st + '</div></div>' +
+      '<h4>The BASE standards it serves</h4><div class="fp-chips">' + st + '</div></div>' +
       '<div class="fp-col"><h4>Funders on record for these standards where it works</h4>' +
       (fu ? '<div class="fp-chips">' + fu + '</div><p class="iv-note">Development deals on record for ' + esc(p.std.join(', ')) + ' in ' + esc(p.nat.map(function (n) { return n[0]; }).join(', ')) +
         ', by funder. They finance the standard in these nations; they are not named as funders of ' + esc(p.n) + '.</p>' :
