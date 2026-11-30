@@ -1,10 +1,17 @@
 <!-- ===========================================================================
-PERFECT NATIONS - STATE OF NATIONS - v10.4 - built 2026-11-30 - ONE FILE, LIVE DATA
+PERFECT NATIONS - STATE OF NATIONS - v11.0 - built 2026-11-30 - ONE FILE, LIVE DATA
 perfectnations.com/state-of-nations/. Root id pn-son (manifest key pn-son): the Perfect Nations Live
 Pages plugin serves this file in place of the code pasted in the page's one Custom HTML widget.
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v11.0 (30 Nov 2026), Preeti Sinha, President and CEO: State of Nations looks like a newspaper, a broadsheet on ivory:
+  ears, the nameplate in serif, the dateline between rules, the ticker as the tape, then the front page: the lead
+  story (the latest Nation-led deal) beside the Deal Notes, then The Wire in three newspaper columns, latest first,
+  and a subscription box. A deal is Nation-led (the field "sovereign") when a government, its treasury or its debt
+  office raised or committed the money itself for a development purpose (green, social or sustainability bond,
+  a debt conversion for health or resilience, a named programme or a pledge to one). The Earthrise hero and its
+  contour field (WebGL) leave: a newspaper needs no moving background, and the page is lighter.
 v10.4 (30 Nov 2026), Preeti Sinha, President and CEO: the wire leads with the deals nations do themselves. Done by
   nations themselves comes first (the field "sovereign": a government, its treasury, debt office or central bank
   raised, restructured, swapped or committed the money itself), then With development banks and investors, each
@@ -144,26 +151,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son .sn-search input::placeholder{ color:var(--td); }
 
 /* 1 THE HERO: Earthrise, with the contour field drawn behind it */
-#pn-son .sn-hero{ overflow:hidden; padding-bottom:0; background:linear-gradient(180deg,var(--er) 0%,var(--er2) 100%); }
-#pn-son .sn-gl{ position:absolute; inset:0; z-index:-1; width:100%; height:100%; display:block; opacity:0; transition:opacity 1.2s ease; }
-#pn-son .sn-gl.is-on{ opacity:1; }
-#pn-son .sn-mast{ display:flex; justify-content:space-between; gap:12px; padding:0 0 10px; border-bottom:1px solid var(--hair); font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--td); }
-#pn-son .sn-mast b{ color:var(--iv); font-weight:700; }
-#pn-son .sn-hgrid{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(20px,4vw,64px); align-items:end; padding:clamp(18px,3.4vh,34px) 0 clamp(16px,2.6vh,26px); }
 #pn-son .sn-cup{ display:block; width:clamp(66px,5.2vw,94px); height:auto; aspect-ratio:2/1; margin:0 0 12px; color:var(--g); }
-#pn-son h1.sn-h1{ margin:0; font-family:var(--hd); font-weight:600; font-size:clamp(2.5rem,6.2vw,6rem); line-height:.92; letter-spacing:-.025em; color:var(--iv) !important; }
-#pn-son .sn-caps{ margin:12px 0 0; font-family:var(--hd); font-weight:600; font-size:clamp(1.05rem,2vw,1.75rem); line-height:1.15; letter-spacing:.16em; text-transform:uppercase; color:var(--tm); }
-#pn-son .sn-rot{ display:inline-block; min-width:6.2em; color:var(--iv); font-weight:700; border-bottom:2px solid rgba(244,236,216,.5); transition:opacity .35s ease, transform .35s ease; }
-#pn-son .sn-rot.is-out{ opacity:0; transform:translateY(-.25em); }
-#pn-son .sn-hero .sn-lead{ max-width:56ch; }
 #pn-son .sn-ctas{ display:flex; flex-wrap:wrap; gap:10px 12px; margin:18px 0 0; }
-#pn-son .sn-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; border-top:1px solid var(--hair); }
-#pn-son .sn-stats a{ display:block; padding:10px 0 0; text-decoration:none; }
-#pn-son .sn-stats b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,2.6vw,2.4rem); line-height:1; color:var(--iv); font-variant-numeric:tabular-nums; }
-#pn-son .sn-stats span{ display:block; margin-top:3px; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--td); }
-#pn-son .sn-seven{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:14px 0 0; }
-#pn-son .sn-seven > span{ margin-right:6px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--td); }
-#pn-son .sn-seven a{ text-decoration:none; border-color:rgba(227,194,88,.45); color:var(--iv); }
 #pn-son .sn-tick{ position:relative; display:flex; align-items:stretch; margin:0 calc(-1 * var(--px)); border-top:1px solid var(--hair); background:rgba(8,42,48,.85); overflow:hidden; }
 #pn-son .sn-tick__k{ position:relative; z-index:1; display:flex; align-items:center; gap:8px; padding:0 14px 0 var(--px); background:var(--dp); font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--g); white-space:nowrap; }
 #pn-son .sn-tick__k i{ width:6px; height:6px; border-radius:50%; background:var(--g); animation:sn-pulse 2s ease-in-out infinite; }
@@ -255,7 +244,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son .sn-swipe{ display:none; }
 
 /* 4 THE WIRE AND THE CLOSE: Earthrise Depth (paper since v8.4: see LIGHT at the end) */
-#pn-son .sn-wire{ background:var(--dp); }
 #pn-son .sn-ctrl{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 10px; }
 #pn-son .sn-sel{ position:relative; }
 #pn-son .sn-sel select{ min-height:38px; max-width:100%; padding:7px 34px 6px 14px; border-radius:999px; border:1px solid var(--hair); background:rgba(0,0,0,.2); color:var(--iv); font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; -webkit-appearance:none; appearance:none; cursor:pointer; }
@@ -275,7 +263,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son .sn-w h3 a::after{ content:" \2197"; font-family:Arial,sans-serif; font-size:.78rem; color:var(--g); }
 #pn-son .sn-w__by{ margin:3px 0 0; font-size:.76rem; color:var(--td); }
 #pn-son .sn-w__by b{ font-weight:600; color:var(--tm); }
-#pn-son .sn-wire .sn-more{ color:var(--iv); }
 #pn-son .sn-close{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px 40px; margin-top:clamp(20px,3.4vh,34px); padding-top:clamp(18px,3vh,28px); border-top:1px solid var(--hair); }
 #pn-son .sn-close .sn-cup{ width:64px; margin-bottom:8px; }
 #pn-son .sn-close .sn-h2{ font-size:clamp(1.7rem,2.6vw,2.4rem); }
@@ -307,15 +294,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 
 /* the Deal Notes: the landmark deals, read by Perfect Nations, in one line that scrolls */
 #pn-son .sn-dn{ margin:0 0 18px; }
-#pn-son .sn-wire .sn-dn{ margin:22px 0 0; }
-/* v10.4: the two groups of the wire, the deals nations do themselves first */
-#pn-son .sn-wg{ grid-column:1 / -1; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0; padding:16px 0 9px; border-bottom:1px solid var(--hair); font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tm); }
-#pn-son .sn-wg:first-child{ padding-top:12px; }
-#pn-son .sn-wg[hidden]{ display:none; }
-#pn-son .sn-wg b{ font-weight:700; color:var(--iv); }
-#pn-son .sn-wg span{ letter-spacing:.14em; color:var(--td); }
-#pn-son .sn-wg--sov b{ color:var(--gs); }
-#pn-son .sn-wg--sov::before{ content:""; width:22px; height:2px; align-self:center; background:var(--gs); }
 #pn-son .sn-dn__h{ margin:0 0 8px; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tm); }
 #pn-son .sn-dn__h span{ margin-left:6px; color:var(--g); }
 #pn-son .sn-dl{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(240px,calc((100% - 30px) / 4)); gap:10px; margin:0; padding:2px 0 8px; list-style:none; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:rgba(227,194,88,.4) transparent; }
@@ -359,7 +337,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 
 /* tablets */
 @media (max-width:899px){
-  #pn-son .sn-hgrid{ grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
   #pn-son .sn-clist{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   #pn-son .sn-c--lead{ display:flex; }
   #pn-son .sn-wl{ grid-template-columns:1fr; }
@@ -373,16 +350,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-head{ margin-bottom:12px; }
   #pn-son .sn-head > div:first-child{ flex-basis:100%; }
   #pn-son .sn-search{ flex:1 1 100%; min-width:0; }
-  #pn-son h1.sn-h1{ font-size:clamp(2.3rem,11.2vw,3rem); }
-  #pn-son .sn-caps{ font-size:clamp(.92rem,4.4vw,1.15rem); letter-spacing:.12em; }
-  #pn-son .sn-rot{ display:block; width:max-content; min-width:0; margin-top:2px; }
   #pn-son .sn-ctas .sn-btn{ flex:1 1 0; min-height:44px; padding:10px 10px 9px; font-size:.68rem; letter-spacing:.12em; white-space:nowrap; gap:8px; }
-  #pn-son .sn-hero .sn-lead{ font-size:.98rem; }
-  #pn-son .sn-hgrid{ padding-top:14px; gap:14px; }
   #pn-son .sn-cup{ width:56px; margin-bottom:8px; }
-  #pn-son .sn-stats{ display:none; }
-  #pn-son .sn-hero .sn-ctas{ display:none; }
-  #pn-son .sn-seven{ padding-top:12px; }
   #pn-son .sn-lead{ margin-top:8px; font-size:.98rem; line-height:1.45; }
   #pn-son .sn-cfoot{ display:flex; justify-content:flex-end; margin-top:6px; }
   #pn-son .sn-how{ gap:8px; }
@@ -392,9 +361,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-how strong{ display:block; margin:2px 0 3px; font-size:.64rem; letter-spacing:.12em; }
   #pn-son .sn-how span{ display:block; font-size:.78rem; line-height:1.3; }
   #pn-son .sn-rm__b{ font-size:.86rem; }
-  #pn-son .sn-seven{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * var(--px)); padding-left:var(--px); padding-right:var(--px); }
-  #pn-son .sn-seven::-webkit-scrollbar{ display:none; }
-  #pn-son .sn-seven a{ flex:0 0 auto; }
   #pn-son .sn-chips.sn-scroll{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 calc(-1 * var(--px)); padding:0 var(--px); }
   #pn-son .sn-chips.sn-scroll::-webkit-scrollbar{ display:none; }
   #pn-son .sn-clist{ display:grid; grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:86%; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--px); scrollbar-width:none; margin:12px calc(-1 * var(--px)) 0; padding:2px var(--px) 8px; }
@@ -557,56 +523,141 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-c.sn-c--lead .sn-c__x{ background:none; box-shadow:none; }
 }
 
-/* the wire and the close: paper */
-#pn-son .sn-wire{
-  --iv:#10262B; --tm:#34464A; --td:#5C696C; --hair:rgba(16,38,43,.13); --g:#0B3D45; --gs:#0B3D45;
-  color:#10262B;
-  background:
-    radial-gradient(760px 460px at 94% 0%, rgba(227,194,88,.14) 0%, rgba(227,194,88,0) 70%),
-    radial-gradient(640px 420px at 0% 100%, rgba(138,58,34,.06) 0%, rgba(138,58,34,0) 70%),
-    linear-gradient(180deg,#FBF8F1 0%,#F6EFE0 100%);
-}
-#pn-son .sn-wire .sn-eb{ color:#8A3A22; }
-#pn-son .sn-wire .sn-eb::before{ background:rgba(138,58,34,.55); }
-#pn-son .sn-wire h2.sn-h2{ color:#0B3D45 !important; }
-#pn-son .sn-wire .sn-rm > summary:hover::after{ background:rgba(11,61,69,.08); }
-#pn-son .sn-wire .sn-search input,#pn-son .sn-wire .sn-sel select{ background:#FFFDF8; border-color:rgba(16,38,43,.16); color:#10262B; }
-#pn-son .sn-wire .sn-search input::placeholder{ color:#5C696C; }
-#pn-son .sn-wire .sn-search svg{ color:#0B3D45; }
-#pn-son .sn-wire .sn-chip span{ opacity:1; color:#5C696C; }
-#pn-son .sn-wire .sn-chip.is-on{ background:#0B3D45; border-color:#0B3D45; color:#F5F1E8; }
-#pn-son .sn-wire .sn-chip.is-on span{ color:rgba(245,241,232,.8); }
-#pn-son .sn-wire .sn-more{ color:#0B3D45; border-color:rgba(11,61,69,.45); }
-#pn-son .sn-wire .sn-more:hover{ background:rgba(11,61,69,.07); }
-#pn-son .sn-w time b{ color:#0B3D45; }
-#pn-son .sn-w__m .sn-w__src{ color:#8A3A22; }
-#pn-son .sn-w h3{ color:#0B3D45 !important; }
-#pn-son .sn-w h3 a:hover{ color:#8A3A22; }
+/* the wire items outside the newspaper rules (kept for the colours of the Deal Notes reader) */
 #pn-son .sn-dl{ scrollbar-color:rgba(11,61,69,.35) transparent; }
-/* the Deal Notes: Earthrise key figure panels, ivory type, gold numbers and money */
-#pn-son .sn-wire .sn-d{
-  --iv:#F5F1E8; --tm:rgba(245,241,232,.86); --td:rgba(245,241,232,.74); --hair:rgba(245,241,232,.16); --g:#E3C258; --gs:#F0D68F;
-  color:#F5F1E8; border-color:rgba(227,194,88,.28);
-  background:
-    radial-gradient(90% 80% at 0% 0%, rgba(227,194,88,.12) 0%, rgba(227,194,88,0) 60%),
-    linear-gradient(165deg,#10505F 0%,#0B3D45 52%,#09313A 100%);
-  box-shadow:0 3px 8px rgba(11,61,69,.16);
+/* ---------- v11.0 THE NEWSPAPER (Preeti Sinha, President and CEO, 30 Nov 2026: "make State of Nations look like a
+   newspaper"). A broadsheet on ivory: ink type, serif headlines, black rules, terracotta for Nation-led and the
+   kickers, deep gold for money and the cup, gold only for the subscription buttons. */
+#pn-son{ --sf:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif; background:#F6F0E2; }
+#pn-son .sn-paper{
+  --iv:#14110C; --tm:#3A3328; --td:#6B6152; --hair:rgba(20,17,12,.16); --rule:#14110C; --g:#0B3D45; --gs:#8A3A22;
+  color:#14110C; background:#F6F0E2; padding-top:clamp(12px,2vh,22px);
 }
-#pn-son .sn-wire .sn-d:hover{
-  border-color:rgba(227,194,88,.6);
-  background:
-    radial-gradient(90% 80% at 0% 0%, rgba(227,194,88,.18) 0%, rgba(227,194,88,0) 60%),
-    linear-gradient(165deg,#10505F 0%,#0B3D45 52%,#09313A 100%);
+/* the ears and the nameplate */
+#pn-son .sn-ears{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:16px; padding:0 0 6px; }
+#pn-son .sn-ear{ display:flex; flex-direction:column; gap:2px; justify-self:start; max-width:280px; margin:0; padding:6px 10px 7px; border:1px solid var(--hair); text-decoration:none; }
+#pn-son .sn-ear b{ font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#14110C; }
+#pn-son .sn-ear span{ font-family:var(--sf); font-size:.8rem; font-style:italic; line-height:1.3; color:var(--tm); }
+#pn-son .sn-ear--r{ justify-self:end; text-align:right; border-color:#E3C258; background:rgba(227,194,88,.16); transition:background .2s ease; }
+#pn-son .sn-ear--r:hover{ background:#E3C258; }
+#pn-son .sn-ears .sn-cup{ width:72px; margin:0; color:#7E5A0C; }
+#pn-son h1.sn-flag{ margin:0; padding:2px 0 0; text-align:center; font-family:var(--sf); font-weight:700; font-size:clamp(2.3rem,8.4vw,6.4rem); line-height:.98; letter-spacing:-.025em; color:#14110C !important; white-space:nowrap; }
+#pn-son .sn-dateline{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 18px; margin-top:8px; padding:6px 0 5px; border-top:1px solid var(--rule); border-bottom:3px double var(--rule); font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#14110C; }
+#pn-son .sn-dateline b{ font-weight:700; font-variant-numeric:tabular-nums; }
+/* the tape: the ticker, ink on paper */
+#pn-son .sn-paper .sn-tick{ margin:0; border-top:0; border-bottom:1px solid var(--hair); background:transparent; }
+#pn-son .sn-paper .sn-tick__k{ padding:0 12px 0 0; background:#F6F0E2; color:#8A3A22; }
+#pn-son .sn-paper .sn-tick__k i{ background:#8A3A22; }
+#pn-son .sn-paper .sn-tick__track a,#pn-son .sn-paper .sn-tick__dup a{ padding:8px 18px 7px; font-family:var(--sf); font-size:.9rem; font-weight:600; color:#14110C; border-right-color:var(--hair); }
+#pn-son .sn-paper .sn-tick__track a span{ font-family:var(--hd); color:var(--td); }
+#pn-son .sn-paper .sn-tick__track a:hover{ color:#8A3A22; }
+/* the front page: the lead story beside the Deal Notes */
+#pn-son .sn-front{ display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); margin-top:14px; padding-bottom:14px; border-bottom:1px solid var(--rule); }
+#pn-son .sn-frontl{ padding-right:clamp(18px,2.4vw,32px); border-right:1px solid var(--hair); }
+#pn-son .sn-brief{ margin-top:16px; }
+#pn-son .sn-bl{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:26px; margin:0; padding:0; list-style:none; }
+#pn-son .sn-paper .sn-d[hidden]{ display:none; }
+#pn-son .sn-side{ padding-left:clamp(18px,2.4vw,32px); }
+#pn-son .sn-top__k,#pn-son .sn-w__k{ display:flex; flex-wrap:wrap; gap:2px 10px; margin:0; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-top__k{ margin-bottom:8px; font-size:.7rem; }
+#pn-son .sn-nl{ font-family:var(--hd); font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#8A3A22; }
+#pn-son .sn-lead .sn-nl{ font-size:.82em; }
+#pn-son .sn-top h2{ margin:0; font-family:var(--sf); font-weight:700; font-size:clamp(1.9rem,3.5vw,3.2rem); line-height:1.05; letter-spacing:-.012em; color:#14110C !important; }
+#pn-son .sn-top h2 a{ text-decoration:none; }
+#pn-son .sn-top h2 a:hover{ color:#0B3D45; }
+#pn-son .sn-top__fig{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin:14px 0 0; padding:9px 0 8px; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+#pn-son .sn-top__fig b{ font-family:var(--sf); font-weight:700; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:1; color:#7E5A0C; }
+#pn-son .sn-top__fig span{ font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-top__by{ margin:10px 0 0; font-family:var(--sf); font-style:italic; font-size:.95rem; line-height:1.4; color:var(--tm); }
+#pn-son .sn-top__by b{ font-style:normal; font-weight:700; color:#14110C; }
+#pn-son .sn-top__go{ display:inline-flex; align-items:center; min-height:40px; margin-top:6px; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#0B3D45; text-decoration:none; }
+#pn-son .sn-top__go::after{ content:"\00a0\2197"; font-family:Arial,sans-serif; }
+#pn-son .sn-top__go:hover{ color:#8A3A22; }
+#pn-son .sn-sect{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 10px; margin:0; padding:0 0 6px; border-bottom:2px solid var(--rule); font-family:var(--sf); font-weight:700; font-size:1.3rem; line-height:1.1; color:#14110C !important; }
+#pn-son .sn-sect span{ font-family:var(--hd); font-size:.6rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--td); }
+#pn-son .sn-sect span b{ color:#14110C; }
+#pn-son .sn-sect--big{ padding:0; border-bottom:0; font-size:clamp(1.8rem,2.8vw,2.5rem); }
+/* the Deal Notes in the side column: a list of short reads */
+#pn-son .sn-paper .sn-dl{ display:block; margin:0; padding:0; overflow:visible; }
+#pn-son .sn-paper .sn-d{ display:block; padding:10px 0 9px; border:0; border-bottom:1px solid var(--hair); border-radius:0; background:none; box-shadow:none; }
+#pn-son .sn-paper .sn-d:hover{ background:none; }
+#pn-son .sn-paper .sn-d__k{ font-size:.58rem; color:var(--td); }
+#pn-son .sn-paper .sn-d__k b{ color:#8A3A22; }
+#pn-son .sn-paper .sn-d h3{ margin:4px 0 0; font-family:var(--sf); font-weight:700; font-size:1.08rem; line-height:1.2; color:#14110C !important; }
+#pn-son .sn-paper .sn-d h3 a::after{ border-radius:0; }
+#pn-son .sn-paper .sn-d:hover h3{ color:#0B3D45 !important; }
+#pn-son .sn-paper .sn-d__f{ margin:5px 0 0; padding:0; border:0; color:var(--td); }
+#pn-son .sn-paper .sn-d__f b{ font-family:var(--sf); font-size:1.05rem; color:#14110C; }
+#pn-son .sn-paper .sn-d__f b.is-money{ color:#7E5A0C; }
+#pn-son .sn-paper .sn-more{ min-height:40px; margin-top:12px; border-radius:0; border-color:#14110C; color:#14110C; }
+#pn-son .sn-paper .sn-more:hover{ background:rgba(20,17,12,.06); }
+#pn-son .sn-paper .sn-more--line{ width:100%; justify-content:center; }
+/* The Wire: the section bar, the tabs, three columns, latest first */
+#pn-son .sn-bar{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 36px; margin-top:18px; padding-top:10px; border-top:3px solid var(--rule); }
+#pn-son .sn-bar > div:first-child{ flex:1 1 520px; }
+#pn-son .sn-bar .sn-lead{ margin-top:4px; max-width:70ch; font-family:var(--sf); font-size:1rem; color:var(--tm); }
+#pn-son .sn-paper .sn-rm{ margin:0 0 -6px; }
+#pn-son .sn-paper .sn-rm > summary{ color:#0B3D45; }
+#pn-son .sn-paper .sn-rm > summary:hover::after{ background:rgba(11,61,69,.08); }
+#pn-son .sn-paper .sn-rm__b{ font-family:var(--sf); color:var(--tm); }
+#pn-son .sn-paper .sn-search input{ border-radius:0; background:#FFFDF6; border-color:var(--hair); color:#14110C; }
+#pn-son .sn-paper .sn-search input::placeholder{ color:var(--td); }
+#pn-son .sn-paper .sn-search svg{ color:#14110C; }
+#pn-son .sn-paper .sn-ctrl{ margin:12px 0 6px; }
+#pn-son .sn-paper .sn-chips{ gap:0 14px; }
+#pn-son .sn-paper .sn-chip{ min-height:36px; padding:7px 0 5px; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:var(--tm); }
+#pn-son .sn-paper .sn-chip span{ opacity:1; color:var(--td); }
+#pn-son .sn-paper .sn-chip:hover{ color:#14110C; border-bottom-color:var(--hair); }
+#pn-son .sn-paper .sn-chip.is-on{ background:none; color:#14110C; border-bottom-color:#14110C; }
+#pn-son .sn-paper .sn-sel select{ border-radius:0; background:#FFFDF6; border-color:var(--hair); color:#14110C; }
+#pn-son .sn-paper .sn-sel::after{ color:#14110C; }
+#pn-son .sn-paper .sn-count{ margin:0 0 6px; color:var(--td); }
+#pn-son .sn-paper .sn-wl{ display:block; column-count:3; column-gap:30px; column-rule:1px solid var(--hair); margin:0; padding:0; border-top:1px solid var(--rule); }
+#pn-son .sn-paper .sn-w{ display:block; padding:10px 0 11px; border-bottom:1px solid var(--hair); break-inside:avoid; -webkit-column-break-inside:avoid; page-break-inside:avoid; }
+#pn-son .sn-paper .sn-w[hidden]{ display:none; }
+#pn-son .sn-paper .sn-w h3{ margin:3px 0 0; font-family:var(--sf); font-weight:700; font-size:1.06rem; line-height:1.22; color:#14110C !important; }
+#pn-son .sn-paper .sn-w h3 a:hover{ color:#0B3D45; }
+#pn-son .sn-paper .sn-w h3 a::after{ color:var(--td); }
+#pn-son .sn-paper .sn-w__by{ margin:4px 0 0; font-family:var(--sf); font-style:italic; font-size:.84rem; line-height:1.35; color:var(--td); }
+#pn-son .sn-paper .sn-w__by b{ font-style:normal; font-weight:600; color:var(--tm); }
+#pn-son .sn-paper .sn-w__by time{ margin-right:8px; font-family:var(--hd); font-style:normal; font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#14110C; }
+#pn-son .sn-paper .sn-empty{ margin:12px 0 0; font-family:var(--sf); color:var(--tm); }
+/* the close: a subscription box, ruled twice */
+#pn-son .sn-paper .sn-close{ grid-template-columns:minmax(0,1fr) auto; margin-top:22px; padding:16px 20px; border:1px solid var(--rule); outline:1px solid var(--rule); outline-offset:3px; }
+#pn-son .sn-paper .sn-close .sn-h2{ font-family:var(--sf); font-weight:700; font-size:clamp(1.5rem,2.4vw,2rem); letter-spacing:-.01em; color:#14110C !important; }
+#pn-son .sn-paper .sn-close .sn-lead{ font-family:var(--sf); color:var(--tm); }
+#pn-son .sn-paper .sn-btn{ border-radius:0; background:#E3C258; border-color:#E3C258; color:#14110C; box-shadow:none; }
+#pn-son .sn-paper .sn-btn:hover{ background:#F0D68F; border-color:#F0D68F; }
+#pn-son .sn-paper .sn-btn--line{ background:transparent; border-color:#14110C; color:#14110C; }
+#pn-son .sn-paper .sn-btn--line:hover{ background:rgba(20,17,12,.06); }
+/* the Data Room keeps its cards and takes the newspaper's type */
+#pn-son .sn-sol h2.sn-h2{ font-family:var(--sf); font-weight:700; letter-spacing:-.015em; }
+#pn-son .sn-c h3{ font-family:var(--sf); font-weight:700; }
+@media (max-width:899px){
+  #pn-son .sn-front{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-frontl{ padding-right:0; border-right:0; }
+  #pn-son .sn-side{ margin-top:16px; padding-left:0; }
+  #pn-son .sn-paper .sn-wl{ column-count:2; }
+  #pn-son .sn-paper .sn-close{ grid-template-columns:minmax(0,1fr); }
 }
-/* the close: gold buttons with ink type, Earthrise outlines; the cup on an Earthrise tile with a gold rim */
-#pn-son .sn-wire .sn-btn{ background:#E3C258; border-color:#E3C258; color:#1A140C; box-shadow:0 10px 24px rgba(140,106,18,.22); }
-#pn-son .sn-wire .sn-btn:hover{ background:#F0D68F; border-color:#F0D68F; }
-#pn-son .sn-wire .sn-btn--line{ background:transparent; color:#0B3D45; border-color:rgba(11,61,69,.45); box-shadow:none; }
-#pn-son .sn-wire .sn-btn--line:hover{ background:rgba(11,61,69,.07); }
-#pn-son .sn-close .sn-cup{
-  box-sizing:content-box; width:56px; padding:7px 12px; border-radius:999px; color:#E3C258;
-  background:linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%);
-  box-shadow:inset 0 0 0 1px rgba(227,194,88,.45), 0 8px 18px rgba(11,61,69,.2);
+@media (max-width:640px){
+  #pn-son .sn-ears{ grid-template-columns:auto minmax(0,1fr); gap:10px; }
+  #pn-son .sn-ears > .sn-ear:first-child{ display:none; }
+  #pn-son .sn-ears .sn-cup{ width:52px; }
+  #pn-son .sn-ear span{ display:none; }
+  #pn-son .sn-ear--r{ padding:8px 10px; }
+  #pn-son h1.sn-flag{ font-size:clamp(2rem,11.2vw,3.2rem); }
+  #pn-son .sn-dateline{ justify-content:center; font-size:.56rem; letter-spacing:.14em; }
+  #pn-son .sn-dateline > span:first-child{ display:none; }
+  #pn-son .sn-top h2{ font-size:clamp(1.6rem,7.4vw,2.1rem); }
+  #pn-son .sn-top__fig b{ font-size:1.8rem; }
+  #pn-son .sn-bar{ margin-top:14px; }
+  #pn-son .sn-paper .sn-wl{ column-count:1; }
+  #pn-son .sn-bl{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-paper .sn-w h3{ font-size:1.02rem; }
+  #pn-son .sn-paper .sn-close{ padding:14px 14px; }
+  #pn-son .sn-paper .sn-ctrl .sn-chips.sn-scroll{ gap:0 12px; }
+  #pn-son .sn-paper .sn-ctrl{ margin:10px calc(-1 * var(--px)) 6px; }
 }
 </style>
 <style>
@@ -643,46 +694,68 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json"
   data-nations="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/solutions-by-nation.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/solutions-by-nation.json">
 
-  <section class="sn-band sn-hero" aria-labelledby="sn-h1">
-    <canvas class="sn-gl" aria-hidden="true"></canvas>
+  <section class="sn-band sn-paper" id="sn-wire" aria-labelledby="sn-h1">
     <div class="sn-in">
-      <div class="sn-mast"><span><b>Perfect Nations</b></span><span class="sn-ed">Edition of 29 November 2026</span></div>
-      <div class="sn-hgrid">
-        <div>
-          <svg class="sn-cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
-          <h1 class="sn-h1" id="sn-h1">State of Nations</h1>
-          <p class="sn-caps">The newswire for development finance</p>
-          <p class="sn-lead">Every development loan, bond, grant and guarantee for every nation, as it is announced: who financed it, for what, and why it matters.</p>
-          <div class="sn-ctas">
-            <a class="sn-btn" href="https://perfectnations.com/subscribe/">Get it every Monday</a>
-            <a class="sn-btn sn-btn--line" href="#sn-wire">Read the wire</a>
+      <div class="sn-ears">
+        <p class="sn-ear"><b>The newswire for development finance</b><span>Every development loan, bond, grant and guarantee, for every nation, as it is announced</span></p>
+        <svg class="sn-cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
+        <a class="sn-ear sn-ear--r" href="https://perfectnations.com/subscribe/"><b>Get it every Monday</b><span>The week in development finance, free by email</span></a>
+      </div>
+      <h1 class="sn-flag" id="sn-h1">State of Nations</h1>
+      <div class="sn-dateline">
+        <span>Perfect Nations</span>
+        <span class="sn-ed">Edition of 29 November 2026</span>
+        <span><b data-count-w>197</b> deals &middot; <b data-count-wn>87</b> nations</span>
+      </div>
+      <div class="sn-tick" aria-label="Latest from State of Nations">
+        <span class="sn-tick__k"><i aria-hidden="true"></i>Latest</span>
+        <div class="sn-tick__track"><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><a href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><span class="sn-tick__dup" aria-hidden="true"><a tabindex="-1" href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector<span>The National</span></a><a tabindex="-1" href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab<span>Dawn</span></a><a tabindex="-1" href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms<span>The Kathmandu Post</span></a><a tabindex="-1" href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project<span>Tavuli News</span></a><a tabindex="-1" href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security<span>IFC</span></a><a tabindex="-1" href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a tabindex="-1" href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a tabindex="-1" href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a></span></div>
+      </div>
+      <div class="sn-front">
+        <div class="sn-frontl">
+          <article class="sn-top" id="snTop" aria-label="The lead story">
+<p class="sn-top__k"><b class="sn-nl">Nation-led</b><span>Green bond</span><span>T&#252;rkiye</span></p>
+<h2><a href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance</a></h2>
+<p class="sn-top__fig"><b>1.25 billion euros</b><span>Green bond, T&#252;rkiye</span></p>
+<p class="sn-top__by">Press release, <span class="sn-w__src">H&#252;rriyet Daily News</span> &middot; 19 November 2026</p>
+<a class="sn-top__go" href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Read it at H&#252;rriyet Daily News</a>
+          </article>
+          <div class="sn-brief">
+            <h2 class="sn-sect" id="sn-brief-h">Latest on the wire <span>Latest first</span></h2>
+            <ol class="sn-bl" id="snBList" aria-labelledby="sn-brief-h">
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Papua New Guinea"><p class="sn-w__k"><span>Development bank loan</span><span>Papua New Guinea</span></p><h3><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector</a></h3><p class="sn-w__by"><time datetime="2026-11-27">27 Nov 2026</time>Press release, <span class="sn-w__src">The National</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Pakistan"><p class="sn-w__k"><span>Development bank loan</span><span>Pakistan</span></p><h3><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab</a></h3><p class="sn-w__by"><time datetime="2026-11-27">27 Nov 2026</time>By <b>Khaleeq Kiani</b>, <span class="sn-w__src">Dawn</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Nepal"><p class="sn-w__k"><span>Development bank loan</span><span>Nepal</span></p><h3><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms</a></h3><p class="sn-w__by"><time datetime="2026-11-27">27 Nov 2026</time>Press release, <span class="sn-w__src">The Kathmandu Post</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Solomon Islands"><p class="sn-w__k"><span>Development bank loan</span><span>Solomon Islands</span></p><h3><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project</a></h3><p class="sn-w__by"><time datetime="2026-11-26">26 Nov 2026</time>Press release, <span class="sn-w__src">Tavuli News</span></p></li>
+            </ol>
           </div>
         </div>
-        <div>
-          <nav class="sn-stats" aria-label="On this page">
-            <a href="#sn-wire"><b data-count-w>197</b><span>Deals on the wire</span></a>
-            <a href="#sn-wire"><b data-count-wn>87</b><span>Nations</span></a>
-            <a href="#sn-solutions"><b data-count-s>52</b><span>Solutions, for Investors</span></a>
-          </nav>
-        </div>
+        <aside class="sn-side" aria-labelledby="sn-dn-h">
+          <h2 class="sn-sect" id="sn-dn-h">Deal Notes <span>Read by Perfect Nations &middot; <b data-count-d>12</b></span></h2>
+          <ol class="sn-dl" id="snDList">
+<li class="sn-d" data-no="58"><p class="sn-d__k"><b>Deal Note No. 58</b><span>Jordan</span><time datetime="2026-11-26">26 Nov 2026</time></p><h3><a href="#deal-58">Jordan raises more than $6 billion to carry the Red Sea to Amman</a></h3><p class="sn-d__f"><b class="is-money">$6bn+</b><span>financing secured for the Aqaba-Amman project</span></p></li>
+<li class="sn-d" data-no="12"><p class="sn-d__k"><b>Deal Note No. 12</b><span>Peru</span><time datetime="2026-11-11">11 Nov 2026</time></p><h3><a href="#deal-12">Peru sells its largest dollar bond to build against El Ni&#241;o</a></h3><p class="sn-d__f"><b class="is-money">$4.5bn</b><span>sustainable global bonds, 12 and 30 years</span></p></li>
+<li class="sn-d" data-no="11"><p class="sn-d__k"><b>Deal Note No. 11</b><span>Tanzania</span><time datetime="2026-11-06">6 Nov 2026</time></p><h3><a href="#deal-11">Tanzania brings nine banks to its railway with one guarantee</a></h3><p class="sn-d__f"><b class="is-money">$1.2bn</b><span>commercial facility for the Tabora&#8211;Kigoma railway</span></p></li>
+<li class="sn-d" data-no="10"><p class="sn-d__k"><b>Deal Note No. 10</b><span>Barbados</span><time datetime="2026-11-04">4 Nov 2026</time></p><h3><a href="#deal-10">Barbados turns cheaper debt into health care</a></h3><p class="sn-d__f"><b class="is-money">$175m</b><span>IDB guarantee for Barbados, 20-year term</span></p></li>
+<li class="sn-d" data-no="9"><p class="sn-d__k"><b>Deal Note No. 09</b><span>Zambia</span><time datetime="2026-11-02">2 Nov 2026</time></p><h3><a href="#deal-09">Zambia turns a bond discount into power lines</a></h3><p class="sn-d__f"><b class="is-money">$275m</b><span>earmarked for Zambia&#8217;s energy sector over 15 years</span></p></li>
+<li class="sn-d" data-no="7"><p class="sn-d__k"><b>Deal Note No. 07</b><span>Ghana</span><time datetime="2026-10-19">19 Oct 2026</time></p><h3><a href="#deal-07">Ghana turns its pensions into venture capital</a></h3><p class="sn-d__f"><b class="is-money">GHS 383m</b><span>first close of the Ci Gaba Fund of Funds, March 2026</span></p></li>
+<li class="sn-d" data-no="6"><p class="sn-d__k"><b>Deal Note No. 06</b><span>Ethiopia</span><time datetime="2026-10-19">19 Oct 2026</time></p><h3><a href="#deal-06">Ethiopia trades a haircut for a seat at its next bond</a></h3><p class="sn-d__f"><b class="is-money">$880m</b><span>new bond offered for the US$1 billion 6.625% Notes due 2024</span></p></li>
+<li class="sn-d" data-no="5"><p class="sn-d__k"><b>Deal Note No. 05</b><span>Suriname</span><time datetime="2026-10-14">14 Oct 2026</time></p><h3><a href="https://perfectnations.com/suriname-now-owes-in-the-currency-it-earns/">Suriname now owes in the currency it earns</a></h3><p class="sn-d__f"><b class="is-money">$150m</b><span>IDB loan converted into fixed-rate Surinamese dollars</span></p></li>
+<li class="sn-d" data-no="4"><p class="sn-d__k"><b>Deal Note No. 04</b><span>Five nations</span><time datetime="2026-10-12">12 Oct 2026</time></p><h3><a href="https://perfectnations.com/how-to-finance-a-nations-future/">How to finance a nation&#8217;s future: five instruments, five countries</a></h3><p class="sn-d__f"><b class="is-money">$2bn</b><span>Chile&#8217;s 20-year sustainability-linked bond, the first by a sovereign, 2022</span></p></li>
+<li class="sn-d" data-no="3"><p class="sn-d__k"><b>Deal Note No. 03</b><span>Kenya</span><time datetime="2026-10-12">12 Oct 2026</time></p><h3><a href="https://perfectnations.com/kenya-has-bought-time/">Kenya has bought time. Now it should buy down the price.</a></h3><p class="sn-d__f"><b>9.5%</b><span>coupon on the US$1.5 billion bond sold in February 2025</span></p></li>
+<li class="sn-d" data-no="2"><p class="sn-d__k"><b>Deal Note No. 02</b><span>Barbados</span><time datetime="2026-10-12">12 Oct 2026</time></p><h3><a href="https://perfectnations.com/barbados-has-priced-its-future/">The Caribbean&#8217;s first pooled sustainability bond needs a pipeline</a></h3><p class="sn-d__f"><b class="is-money">$250m</b><span>the most the Caribbean Sustainability Bond seeks to raise</span></p></li>
+<li class="sn-d" data-no="1"><p class="sn-d__k"><b>Deal Note No. 01</b><span>Developing nations</span><time datetime="2026-10-11">11 Oct 2026</time></p><h3><a href="https://perfectnations.com/five_instruments_bangkok_should_put_on_the_table/">Five instruments Bangkok should put on the table</a></h3><p class="sn-d__f"><b class="is-money">$741bn</b><span>more paid on external debt than received in new financing, 2022 to 2024</span></p></li>
+          </ol>
+          <button type="button" class="sn-more sn-more--line" id="snDMore" hidden>All the Deal Notes</button>
+        </aside>
       </div>
-    </div>
-    <div class="sn-tick" aria-label="Latest from State of Nations">
-      <span class="sn-tick__k"><i aria-hidden="true"></i>Latest</span>
-      <div class="sn-tick__track"><a href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><a href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries<span>Thailand Business News</span></a><a href="https://www.interest.co.nz/bonds/141146/nz-govt-bond-tender-1018-tender-date-19-nov-2026" target="_blank" rel="noopener noreferrer">NZ Govt Bond tender number 1018 results<span>interest.co.nz</span></a><a href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance<span>H&#252;rriyet Daily News</span></a><a href="https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r" target="_blank" rel="noopener noreferrer">Barbados Secures US$600 Million in Guarantees in Landmark Collaborative Debt-for-Resilience Initiative<span>World Bank</span></a><a href="https://www.centralbank.go.ke//uploads/historical_treasury_bond_results/897831540_RESULTS%20FXD1-2019-015%20AND%20SDB1-2011-030%20DATED%2023-11-2026.pdf" target="_blank" rel="noopener noreferrer">RESULTS FOR REOPENED FIFTEEN AND THIRTY YEAR TREASURY BOND ISSUE NOs. FXD1/2019/015 AND SDB1/2011/030 DATED 23/11/2026<span>Central Bank of Kenya</span></a><span class="sn-tick__dup" aria-hidden="true"><a tabindex="-1" href="#solution-53">Solution No. 53: The People&#8217;s Jobs Certificate<span>Portugal</span></a><a tabindex="-1" href="#solution-51">Solution No. 51: The American Table Fund<span>United States</span></a><a tabindex="-1" href="#solution-50">Solution No. 50: The Solar Market Bond<span>Nigeria</span></a><a tabindex="-1" href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries<span>Thailand Business News</span></a><a tabindex="-1" href="https://www.interest.co.nz/bonds/141146/nz-govt-bond-tender-1018-tender-date-19-nov-2026" target="_blank" rel="noopener noreferrer">NZ Govt Bond tender number 1018 results<span>interest.co.nz</span></a><a tabindex="-1" href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance<span>H&#252;rriyet Daily News</span></a><a tabindex="-1" href="https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r" target="_blank" rel="noopener noreferrer">Barbados Secures US$600 Million in Guarantees in Landmark Collaborative Debt-for-Resilience Initiative<span>World Bank</span></a><a tabindex="-1" href="https://www.centralbank.go.ke//uploads/historical_treasury_bond_results/897831540_RESULTS%20FXD1-2019-015%20AND%20SDB1-2011-030%20DATED%2023-11-2026.pdf" target="_blank" rel="noopener noreferrer">RESULTS FOR REOPENED FIFTEEN AND THIRTY YEAR TREASURY BOND ISSUE NOs. FXD1/2019/015 AND SDB1/2011/030 DATED 23/11/2026<span>Central Bank of Kenya</span></a></span></div>
-    </div>
-  </section>
-
-  <section class="sn-band sn-wire" id="sn-wire" aria-labelledby="sn-wire-h">
-    <div class="sn-in">
-      <div class="sn-head">
+      <div class="sn-bar">
         <div>
-          <p class="sn-eb">The wire</p>
-          <h2 class="sn-h2" id="sn-wire-h">Every deal, as it is announced</h2>
-          <p class="sn-lead">The deals nations do themselves come first, then every development loan, bond, grant and guarantee, each linked to its source.</p>
+          <h2 class="sn-sect sn-sect--big" id="sn-wire-h">The Wire</h2>
+          <p class="sn-lead">Every development loan, bond, grant and guarantee, latest first, each linked to its source. <b class="sn-nl">Nation-led</b> marks a deal a nation did itself for development.</p>
           <details class="sn-rm">
             <summary>Read more<span class="sn-sr"> about the wire</span></summary>
-            <div class="sn-rm__b"><p>Done by nations themselves: the bonds, sukuk, swaps, buybacks and pledges that a government, its treasury, its debt office or its central bank raised or arranged on its own. The Deal Notes read the landmark deals of the week. Each headline on the wire opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
+            <div class="sn-rm__b"><p>Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose: a green, social or sustainability bond, a debt conversion for health or resilience, a named programme or a pledge to one. The lead story is the latest of them. Each headline opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
           </details>
         </div>
         <div class="sn-search">
@@ -696,43 +769,28 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       </div>
       <p class="sn-count" id="snWCount" aria-live="polite">197 deals on the wire &middot; 87 nations</p>
       <ol class="sn-wl" id="snWList">
-<li class="sn-wg sn-wg--sov"><b>Done by nations themselves</b><span>58</span></li>
-<li class="sn-w" data-type="Eurobond" data-region="Asia-Pacific" data-nation="China" data-sov="1"><time datetime="2026-11-21"><b>21</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Thailand Business News</span><span>Eurobond</span><span>China</span></p><h3><a href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries</a></h3><p class="sn-w__by"><b>Abhishek Prakash</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Asia-Pacific" data-nation="New Zealand" data-sov="1"><time datetime="2026-11-19"><b>19</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via interest.co.nz</span><span>Local-currency bond</span><span>New Zealand</span></p><h3><a href="https://www.interest.co.nz/bonds/141146/nz-govt-bond-tender-1018-tender-date-19-nov-2026" target="_blank" rel="noopener noreferrer">NZ Govt Bond tender number 1018 results</a></h3><p class="sn-w__by"><b>Suhaimi Mohamad</b></p></div></li>
-<li class="sn-w" data-type="Green bond" data-region="Europe" data-nation="T&#252;rkiye" data-sov="1"><time datetime="2026-11-19"><b>19</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via H&#252;rriyet Daily News</span><span>Green bond</span><span>T&#252;rkiye</span></p><h3><a href="https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600" target="_blank" rel="noopener noreferrer">Treasury raises 1.25 billion euros through green bond issuance</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Guarantee" data-region="Americas" data-nation="Barbados" data-sov="1"><time datetime="2026-11-18"><b>18</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via World Bank</span><span>Guarantee</span><span>Barbados</span></p><h3><a href="https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r" target="_blank" rel="noopener noreferrer">Barbados Secures US$600 Million in Guarantees in Landmark Collaborative Debt-for-Resilience Initiative</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Kenya" data-sov="1"><time datetime="2026-11-18"><b>18</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Central Bank of Kenya</span><span>Local-currency bond</span><span>Kenya</span></p><h3><a href="https://www.centralbank.go.ke//uploads/historical_treasury_bond_results/897831540_RESULTS%20FXD1-2019-015%20AND%20SDB1-2011-030%20DATED%2023-11-2026.pdf" target="_blank" rel="noopener noreferrer">RESULTS FOR REOPENED FIFTEEN AND THIRTY YEAR TREASURY BOND ISSUE NOs. FXD1/2019/015 AND SDB1/2011/030 DATED 23/11/2026</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Asia-Pacific" data-nation="Australia" data-sov="1"><time datetime="2026-11-18"><b>18</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Fixed Income News Australia</span><span>Local-currency bond</span><span>Australia</span></p><h3><a href="https://www.fixedincomenews.com.au/aofm-raises-6bn-with-new-2057-bond-as-long-end-demand-holds-up/" target="_blank" rel="noopener noreferrer">AOFM Raises $6bn With New 2057 Bond as Long-End Demand Holds Up</a></h3><p class="sn-w__by"><b>Staff Writer</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Senegal" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Financial Afrik</span><span>Local-currency bond</span><span>Senegal</span></p><h3><a href="https://www.financialafrik.com/2026/11/17/le-senegal-leve-52056-milliards-de-fcfa-de-bons-du-tresor-sur-le-marche-financier-de-lumoa/" target="_blank" rel="noopener noreferrer">Le S&#233;n&#233;gal l&#232;ve 52,056 milliards de FCFA de bons du tr&#233;sor sur le march&#233; financier de l&#8217;UMOA</a></h3><p class="sn-w__by"><b>Albert Savana</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Guinea-Bissau" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Financial Afrik</span><span>Local-currency bond</span><span>Guinea-Bissau</span></p><h3><a href="https://www.financialafrik.com/2026/11/17/la-guinee-bissau-leve-7500-milliards-de-fcfa-sur-le-marche-financier-de-lumoa/" target="_blank" rel="noopener noreferrer">La Guin&#233;e Bissau l&#232;ve 7,500 milliards de FCFA sur le march&#233; financier de l&#8217;UMOA</a></h3><p class="sn-w__by"><b>Albert Savana</b></p></div></li>
-<li class="sn-w" data-type="Sukuk" data-region="Asia-Pacific" data-nation="Indonesia" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Fortune IDN</span><span>Sukuk</span><span>Indonesia</span></p><h3><a href="https://www.fortuneidn.com/news/pemerintah-menyerap-dana-sebesar-rp10-triliun-melalui-lelang-sbsn-00-6cmtl-wf7gsn" target="_blank" rel="noopener noreferrer">Pemerintah Raup Rp10 Triliun dari Lelang 8 Surat Berharga Syariah Negara Hari Ini</a></h3><p class="sn-w__by"><b>Yuswialdyth Ardelia Almira</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Middle East" data-nation="Qatar" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Qatar News Agency</span><span>Local-currency bond</span><span>Qatar</span></p><h3><a href="https://qna.org.qa/en/News-Area/News/2026-11/17/qatar-central-bank-issues-qr1bn-in-government-bonds" target="_blank" rel="noopener noreferrer">Qatar Central Bank Issues QR1bn in Government Bonds</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Sukuk" data-region="Middle East" data-nation="Saudi Arabia" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Ministry of Finance, Saudi Arabia</span><span>Sukuk</span><span>Saudi Arabia</span></p><h3><a href="https://www.mof.gov.sa/w/ndmc-closes-the-november-2026-issuance-under-the-saudi-arabian-government-sar-denominated-sukuk-program" target="_blank" rel="noopener noreferrer">NDMC closes the November 2026 Issuance under the Saudi Arabian Government SAR-denominated Sukuk Program</a></h3><p class="sn-w__by"><b>Press release</b></p></div></li>
-<li class="sn-w" data-type="Local-currency bond" data-region="Africa" data-nation="Nigeria" data-sov="1"><time datetime="2026-11-17"><b>17</b>Nov 2026</time><div><p class="sn-w__m"><span class="sn-w__src">Via Nairametrics</span><span>Local-currency bond</span><span>Nigeria</span></p><h3><a href="https://nairametrics.com/2026/11/17/dmo-allots-n1-42-trillion-at-november-fgn-bond-auction-lowers-rates/" target="_blank" rel="noopener noreferrer">DMO allots N1.42 trillion at November FGN bond auction, lowers rates</a></h3><p class="sn-w__by"><b>Kelechi Mgboji</b></p></div></li>
-<li class="sn-wg" hidden><b>With development banks and investors</b><span>139</span></li>
+<li hidden class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Papua New Guinea"><p class="sn-w__k"><span>Development bank loan</span><span>Papua New Guinea</span></p><h3><a href="https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector/" target="_blank" rel="noopener noreferrer">ADB Approves K675 million Loan to Support Improved Governance, Accountability for PNG&#8217;s Public Sector</a></h3><p class="sn-w__by"><time datetime="2026-11-27">27 Nov 2026</time>Press release, <span class="sn-w__src">The National</span></p></li>
+<li hidden class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Pakistan"><p class="sn-w__k"><span>Development bank loan</span><span>Pakistan</span></p><h3><a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener noreferrer">ADB approves $468m in loans to boost water, agriculture management in KP and Punjab</a></h3><p class="sn-w__by"><time datetime="2026-11-27">27 Nov 2026</time>By <b>Khaleeq Kiani</b>, <span class="sn-w__src">Dawn</span></p></li>
+<li hidden class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Nepal"><p class="sn-w__k"><span>Development bank loan</span><span>Nepal</span></p><h3><a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener noreferrer">ADB approves $50 million loan for Kathmandu Valley water sector reforms</a></h3><p class="sn-w__by"><time datetime="2026-11-27">27 Nov 2026</time>Press release, <span class="sn-w__src">The Kathmandu Post</span></p></li>
+<li hidden class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Solomon Islands"><p class="sn-w__k"><span>Development bank loan</span><span>Solomon Islands</span></p><h3><a href="https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project/" target="_blank" rel="noopener noreferrer">World Bank approves US$38 million expansion of Solomon Islands roads project</a></h3><p class="sn-w__by"><time datetime="2026-11-26">26 Nov 2026</time>Press release, <span class="sn-w__src">Tavuli News</span></p></li>
+<li class="sn-w" data-type="Project finance" data-region="Middle East" data-nation="Jordan"><p class="sn-w__k"><span>Project finance</span><span>Jordan</span></p><h3><a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener noreferrer">Global Financing Coalition Finances a Water Project Worth Over $6 Billion to Transform Jordan&#8217;s Water Security</a></h3><p class="sn-w__by"><time datetime="2026-11-26">26 Nov 2026</time>Press release, <span class="sn-w__src">IFC</span></p></li>
+<li class="sn-w" data-type="Guarantee" data-region="Europe" data-nation="Portugal"><p class="sn-w__k"><span>Guarantee</span><span>Portugal</span></p><h3><a href="https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720/" target="_blank" rel="noopener noreferrer">EIF and Five Credit Open New Financing Channel for Portuguese SMEs with &#8364;45 Million Guarantee</a></h3><p class="sn-w__by"><time datetime="2026-11-26">26 Nov 2026</time>Press release, <span class="sn-w__src">EuropaWire</span></p></li>
+<li class="sn-w" data-type="Guarantee" data-region="Asia-Pacific" data-nation="India"><p class="sn-w__k"><span>Guarantee</span><span>India</span></p><h3><a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-india-s-efforts-to-strengthen-its-bond-markets-to-finance-infrastructure-and-create-more-jobs" target="_blank" rel="noopener noreferrer">World Bank Group Supports India&#8217;s Efforts to Strengthen its Bond Markets to Finance Infrastructure and Create More Jobs</a></h3><p class="sn-w__by"><time datetime="2026-11-25">25 Nov 2026</time>Press release, <span class="sn-w__src">World Bank</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Uzbekistan"><p class="sn-w__k"><span>Development bank loan</span><span>Uzbekistan</span></p><h3><a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector" target="_blank" rel="noopener noreferrer">World Bank Group Supports Uzbekistan&#8217;s Reforms for Jobs and Greener, Private Sector-led Growth</a></h3><p class="sn-w__by"><time datetime="2026-11-25">25 Nov 2026</time>Press release, <span class="sn-w__src">World Bank</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Pakistan"><p class="sn-w__k"><span>Development bank loan</span><span>Pakistan</span></p><h3><a href="https://www.adb.org/news/adb-approves-250-million-loan-strengthen-pakistans-public-private-partnerships-and-attract" target="_blank" rel="noopener noreferrer">ADB Approves $250 Million Loan to Strengthen Pakistan&#8217;s Public&#8211;Private Partnerships and Attract Private Investment</a></h3><p class="sn-w__by"><time datetime="2026-11-25">25 Nov 2026</time>Press release, <span class="sn-w__src">Asian Development Bank</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Europe" data-nation="Ireland"><p class="sn-w__k"><span>Development bank loan</span><span>Ireland</span></p><h3><a href="https://www.dublincity.ie/news/dublin-city-council-and-eib-announce-eu119-million-housing-partnership" target="_blank" rel="noopener noreferrer">Dublin City Council and EIB announce &#8364;119 million housing partnership</a></h3><p class="sn-w__by"><time datetime="2026-11-25">25 Nov 2026</time>Press release, <span class="sn-w__src">Dublin City Council</span></p></li>
+<li class="sn-w" data-type="Guarantee" data-region="Africa" data-nation="Cote d Ivoire"><p class="sn-w__k"><span>Guarantee</span><span>C&#244;te d&#8217;Ivoire</span></p><h3><a href="https://www.ecofinagency.com/news-finances/2411-61138-ebrd-introduces-growth-guarantee-in-africa-with-250-million-financing-package-for-societe-generale-cote-d-ivoire" target="_blank" rel="noopener noreferrer">EBRD Introduces Growth Guarantee in Africa With &#8364;250 Million Financing Package for Soci&#233;t&#233; G&#233;n&#233;rale C&#244;te d&#8217;Ivoire</a></h3><p class="sn-w__by"><time datetime="2026-11-24">24 Nov 2026</time>Press release, <span class="sn-w__src">Ecofin Agency</span></p></li>
+<li class="sn-w" data-type="Results-based finance" data-region="Americas" data-nation="Argentina"><p class="sn-w__k"><span>Results-based finance</span><span>Argentina</span></p><h3><a href="https://www.ambito.com/economia/el-bid-aprobo-un-prestamo-us400-millones-la-argentina-reforzar-la-ensenanza-matematica-n6348499" target="_blank" rel="noopener noreferrer">El BID aprob&#243; un pr&#233;stamo de u$s400 millones a la Argentina para reforzar la ense&#241;anza de matem&#225;tica</a></h3><p class="sn-w__by"><time datetime="2026-11-24">24 Nov 2026</time>Press release, <span class="sn-w__src">&#193;mbito</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Americas" data-nation="Honduras"><p class="sn-w__k"><span>Development bank loan</span><span>Honduras</span></p><h3><a href="https://centroamerica360.com/economia/honduras-obtiene-prestamo-de-150-millones-del-caf-para-financiar-viviendas-sociales" target="_blank" rel="noopener noreferrer">Honduras obtiene pr&#233;stamo de $150 millones del CAF para financiar viviendas sociales</a></h3><p class="sn-w__by"><time datetime="2026-11-24">24 Nov 2026</time>Press release, <span class="sn-w__src">Centroam&#233;rica 360</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Asia-Pacific" data-nation="Indonesia"><p class="sn-w__k"><span>Development bank loan</span><span>Indonesia</span></p><h3><a href="https://www.adb.org/news/adb-indonesia-accelerate-shift-affordable-and-sustainable-energy" target="_blank" rel="noopener noreferrer">ADB, Indonesia to Accelerate the Shift to Affordable and Sustainable Energy</a></h3><p class="sn-w__by"><time datetime="2026-11-23">23 Nov 2026</time>Press release, <span class="sn-w__src">Asian Development Bank</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Europe" data-nation="T&#252;rkiye"><p class="sn-w__k"><span>Development bank loan</span><span>T&#252;rkiye</span></p><h3><a href="https://www.ebrd.com/home/news-and-events/news/2026/ebrd-and-isbank-expand-green-and-youth-finance-in-turkiye.html" target="_blank" rel="noopener noreferrer">EBRD and &#304;&#351;bank expand green and youth finance in T&#252;rkiye</a></h3><p class="sn-w__by"><time datetime="2026-11-23">23 Nov 2026</time>Press release, <span class="sn-w__src">EBRD</span></p></li>
+<li class="sn-w" data-type="Eurobond" data-region="Asia-Pacific" data-nation="China"><p class="sn-w__k"><span>Eurobond</span><span>China</span></p><h3><a href="https://www.thailand-business-news.com/china/341596-chinas-us2-billion-bond-was-36-times-oversubscribed-with-yields-matching-us-treasuries" target="_blank" rel="noopener noreferrer">China&#8217;s US$2 billion bond was 36 times oversubscribed, with yields matching US Treasuries</a></h3><p class="sn-w__by"><time datetime="2026-11-21">21 Nov 2026</time>By <b>Abhishek Prakash</b>, <span class="sn-w__src">Thailand Business News</span></p></li>
+<li class="sn-w" data-type="Development bank loan" data-region="Americas" data-nation="Colombia"><p class="sn-w__k"><span>Development bank loan</span><span>Colombia</span></p><h3><a href="https://www.proparco.fr/en/news/colombia-faces-unprecedented-el-nino-episode-davivienda-and-proparco-mobilise-us125-million" target="_blank" rel="noopener noreferrer">As Colombia faces an unprecedented El Ni&#241;o episode, Davivienda and Proparco mobilise US$125 million through a green loan</a></h3><p class="sn-w__by"><time datetime="2026-11-20">20 Nov 2026</time>Press release, <span class="sn-w__src">Proparco</span></p></li>
       </ol>
       <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
       <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
-      <div class="sn-dn">
-        <p class="sn-dn__h">Deal Notes <span data-count-d>12</span></p>
-        <ol class="sn-dl" id="snDList">
-<li class="sn-d" data-no="58"><p class="sn-d__k"><b>Deal Note No. 58</b><span>Jordan</span><time datetime="2026-11-26">26 Nov 2026</time></p><h3><a href="#deal-58">Jordan raises more than $6 billion to carry the Red Sea to Amman</a></h3><p class="sn-d__f"><b class="is-money">$6bn+</b><span>financing secured for the Aqaba-Amman project</span></p></li>
-<li class="sn-d" data-no="12"><p class="sn-d__k"><b>Deal Note No. 12</b><span>Peru</span><time datetime="2026-11-11">11 Nov 2026</time></p><h3><a href="#deal-12">Peru sells its largest dollar bond to build against El Ni&#241;o</a></h3><p class="sn-d__f"><b class="is-money">$4.5bn</b><span>sustainable global bonds, 12 and 30 years</span></p></li>
-<li class="sn-d" data-no="11"><p class="sn-d__k"><b>Deal Note No. 11</b><span>Tanzania</span><time datetime="2026-11-06">6 Nov 2026</time></p><h3><a href="#deal-11">Tanzania brings nine banks to its railway with one guarantee</a></h3><p class="sn-d__f"><b class="is-money">$1.2bn</b><span>commercial facility for the Tabora&#8211;Kigoma railway</span></p></li>
-<li class="sn-d" data-no="10"><p class="sn-d__k"><b>Deal Note No. 10</b><span>Barbados</span><time datetime="2026-11-04">4 Nov 2026</time></p><h3><a href="#deal-10">Barbados turns cheaper debt into health care</a></h3><p class="sn-d__f"><b class="is-money">$175m</b><span>IDB guarantee for Barbados, 20-year term</span></p></li>
-<li class="sn-d" data-no="9"><p class="sn-d__k"><b>Deal Note No. 09</b><span>Zambia</span><time datetime="2026-11-02">2 Nov 2026</time></p><h3><a href="#deal-09">Zambia turns a bond discount into power lines</a></h3><p class="sn-d__f"><b class="is-money">$275m</b><span>earmarked for Zambia&#8217;s energy sector over 15 years</span></p></li>
-<li class="sn-d" data-no="7"><p class="sn-d__k"><b>Deal Note No. 07</b><span>Ghana</span><time datetime="2026-10-19">19 Oct 2026</time></p><h3><a href="#deal-07">Ghana turns its pensions into venture capital</a></h3><p class="sn-d__f"><b class="is-money">GHS 383m</b><span>first close of the Ci Gaba Fund of Funds, March 2026</span></p></li>
-<li class="sn-d" data-no="6"><p class="sn-d__k"><b>Deal Note No. 06</b><span>Ethiopia</span><time datetime="2026-10-19">19 Oct 2026</time></p><h3><a href="#deal-06">Ethiopia trades a haircut for a seat at its next bond</a></h3><p class="sn-d__f"><b class="is-money">$880m</b><span>new bond offered for the US$1 billion 6.625% Notes due 2024</span></p></li>
-<li class="sn-d" data-no="5"><p class="sn-d__k"><b>Deal Note No. 05</b><span>Suriname</span><time datetime="2026-10-14">14 Oct 2026</time></p><h3><a href="https://perfectnations.com/suriname-now-owes-in-the-currency-it-earns/">Suriname now owes in the currency it earns</a></h3><p class="sn-d__f"><b class="is-money">$150m</b><span>IDB loan converted into fixed-rate Surinamese dollars</span></p></li>
-<li class="sn-d" data-no="4"><p class="sn-d__k"><b>Deal Note No. 04</b><span>Five nations</span><time datetime="2026-10-12">12 Oct 2026</time></p><h3><a href="https://perfectnations.com/how-to-finance-a-nations-future/">How to finance a nation&#8217;s future: five instruments, five countries</a></h3><p class="sn-d__f"><b class="is-money">$2bn</b><span>Chile&#8217;s 20-year sustainability-linked bond, the first by a sovereign, 2022</span></p></li>
-<li class="sn-d" data-no="3"><p class="sn-d__k"><b>Deal Note No. 03</b><span>Kenya</span><time datetime="2026-10-12">12 Oct 2026</time></p><h3><a href="https://perfectnations.com/kenya-has-bought-time/">Kenya has bought time. Now it should buy down the price.</a></h3><p class="sn-d__f"><b>9.5%</b><span>coupon on the US$1.5 billion bond sold in February 2025</span></p></li>
-<li class="sn-d" data-no="2"><p class="sn-d__k"><b>Deal Note No. 02</b><span>Barbados</span><time datetime="2026-10-12">12 Oct 2026</time></p><h3><a href="https://perfectnations.com/barbados-has-priced-its-future/">The Caribbean&#8217;s first pooled sustainability bond needs a pipeline</a></h3><p class="sn-d__f"><b class="is-money">$250m</b><span>the most the Caribbean Sustainability Bond seeks to raise</span></p></li>
-<li class="sn-d" data-no="1"><p class="sn-d__k"><b>Deal Note No. 01</b><span>Developing nations</span><time datetime="2026-10-11">11 Oct 2026</time></p><h3><a href="https://perfectnations.com/five_instruments_bangkok_should_put_on_the_table/">Five instruments Bangkok should put on the table</a></h3><p class="sn-d__f"><b class="is-money">$741bn</b><span>more paid on external debt than received in new financing, 2022 to 2024</span></p></li>
-        </ol>
-      </div>
       <div class="sn-close">
         <div>
-          <svg class="sn-cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
           <h2 class="sn-h2">Get it every Monday</h2>
           <p class="sn-lead">State of Nations, free: the week in development finance, in five minutes.</p>
         </div>
@@ -830,7 +888,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   var MARKS = new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g');
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var phone = mq('(max-width: 640px)'), still = mq('(prefers-reduced-motion: reduce)');
-  var SOL_LIMIT = 7, WIRE_LIMIT = phone ? 3 : 6;
+  var SOL_LIMIT = 7, WIRE_LIMIT = phone ? 4 : 12, D_LIMIT = phone ? 3 : 4;
   var SITE = 'https://perfectnations.com';
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
   function pad(n) { n = +n; return n < 10 ? '0' + n : String(n); }
@@ -861,7 +919,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   window.addEventListener('load', bleed);
 
   var ed = root.querySelector('.sn-ed');
-  if (ed) { var now = new Date(); ed.textContent = 'Edition of ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear(); }
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  if (ed) { var now = new Date(); ed.textContent = DAYS[now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear(); }
 
   /* the turning word: economic solutions for food, water, shelter... and all */
   (function () {
@@ -1002,6 +1061,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     dnotes.sort(function (a, b) { var x = when(a), y = when(b); return x < y ? 1 : (x > y ? -1 : +b.getAttribute('data-no') - +a.getAttribute('data-no')); });
     dnotes.forEach(function (c) { dlist.appendChild(c); });
     var cd = root.querySelector('[data-count-d]'); if (cd) { cd.textContent = String(dnotes.length); }
+    if (typeof dApply === 'function' && wState) { dApply(); }
   }
   dealArrange();
 
@@ -1137,78 +1197,115 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     if (m[1] === 'solution') { var c = findCard(cards, m[2]); if (c) { openFor(c); } } else { goDeal(m[2]); }
   }
 
-  /* ===== 4 THE WIRE: the deals that prove it ===== */
+  /* ===== 4 THE WIRE: newspaper briefs, latest first (v11.0) ===== */
   var wl = document.getElementById('snWList'), wq = document.getElementById('snWQ'), wCount = document.getElementById('snWCount'),
       wEmpty = document.getElementById('snWEmpty'), wMore = document.getElementById('snWMore'), reg = document.getElementById('snReg'),
-      typeSel = document.getElementById('snType'), typeBox = document.getElementById('snTypeBox');
+      typeSel = document.getElementById('snType'), typeBox = document.getElementById('snTypeBox'), topEl = document.getElementById('snTop');
   /* the counts written into the page (the whole wire), kept until the live file is read */
   var W0 = +((root.querySelector('[data-count-w]') || {}).textContent || 0) || 0, N0 = +((/(\d+) nations/.exec(wCount ? wCount.textContent : '') || [])[1] || 0);
   var wires = [], WTOTAL = 0, WNATS = 0, wState = { q: '', region: 'all', type: 'all', all: false }, WIRE = null;
+  var TOPURL = '', BRIEF_N = phone ? 3 : 4, bl = document.getElementById('snBList');
+  (function () { var a = topEl && topEl.querySelector('h2 a'); if (a) { TOPURL = a.getAttribute('href') || ''; } })();
+  var EURO = String.fromCharCode(8364), POUND = String.fromCharCode(163);
+  var MONEY_RX = new RegExp('(?:US\\$|USD ?|R\\$|\\$|' + EURO + '|EUR ?|' + POUND + '|KSh ?|Rs\\.? ?)\\d[\\d.,]*(?: ?(?:billion|million|trillion|bn|mn|tn|m|b)\\b)?|\\d[\\d.,]*(?: ?(?:billion|million|trillion|bn|mn)) (?:euros?|dollars?|yuan|pounds?)\\b', 'i');
+  function figureOf(t) { var m = MONEY_RX.exec(String(t || '')); return m && /\d/.test(m[0]) ? m[0].replace(/\s+/g, ' ') : ''; }
+  function nameLine(p, w) {
+    var names = (w.by && w.by.length) ? w.by : [];
+    if (names.length) { p.appendChild(document.createTextNode('By ')); names.forEach(function (n, i) { if (i) { p.appendChild(document.createTextNode(' and ')); } p.appendChild(el('b', '', n)); }); p.appendChild(document.createTextNode(', ')); }
+    else { p.appendChild(document.createTextNode('Press release, ')); }
+    p.appendChild(el('span', 'sn-w__src', w.source || ''));
+    if (w.agency) { p.appendChild(document.createTextNode(' (' + w.agency + ')')); }
+  }
+  /* the lead story: the latest Nation-led deal (the list is newest first) */
+  function topStory(list) {
+    if (!topEl) { return; }
+    var w = null; list.forEach(function (x) { if (!w && x.sovereign === true) { w = x; } });
+    if (!w) { return; }
+    TOPURL = w.url; topEl.textContent = '';
+    var k = el('p', 'sn-top__k'); k.appendChild(el('b', 'sn-nl', 'Nation-led'));
+    if (w.type) { k.appendChild(el('span', '', w.type)); } if (w.where) { k.appendChild(el('span', '', w.where)); }
+    topEl.appendChild(k);
+    var h = el('h2'); h.appendChild(link(w.title, w.url)); topEl.appendChild(h);
+    var f = figureOf(w.title);
+    if (f) { var fp = el('p', 'sn-top__fig'); fp.appendChild(el('b', '', f)); fp.appendChild(el('span', '', (w.type || 'The deal') + (w.where ? ', ' + w.where : ''))); topEl.appendChild(fp); }
+    var by = el('p', 'sn-top__by'); nameLine(by, w); by.appendChild(document.createTextNode(' ' + DOT + ' ' + longDate(w.date))); topEl.appendChild(by);
+    var ar = (w.arrangers || []).filter(function (x) { return x && !/not published/i.test(x); });
+    if (ar.length) { topEl.appendChild(el('p', 'sn-top__by', 'Arranged by ' + ar.join(', ') + '.')); }
+    topEl.appendChild(link('Read it at ' + (w.source || 'the source'), w.url, 'sn-top__go'));
+  }
   function wireLi(w) {
-    var li = el('li', 'sn-w'), d = w.date.split('-');
+    var nl = w.sovereign === true, li = el('li', 'sn-w' + (nl ? ' is-nl' : ''));
     li.setAttribute('data-type', w.type || ''); li.setAttribute('data-region', w.region || ''); li.setAttribute('data-nation', (w.nations || []).join(';'));
-    if (w.sovereign === true) { li.setAttribute('data-sov', '1'); }
-    var tm = el('time'); tm.setAttribute('datetime', w.date); tm.appendChild(el('b', '', String(+d[2]))); tm.appendChild(document.createTextNode(MONTHS[(+d[1]) - 1].slice(0, 3) + ' ' + d[0])); li.appendChild(tm);
-    var b = el('div'), m = el('p', 'sn-w__m');
-    m.appendChild(el('span', 'sn-w__src', 'Via ' + (w.source || ''))); if (w.type) { m.appendChild(el('span', '', w.type)); } if (w.where) { m.appendChild(el('span', '', w.where)); }
-    b.appendChild(m);
-    var h = el('h3'); h.appendChild(link(w.title, w.url)); b.appendChild(h);
-    var by = el('p', 'sn-w__by'), names = (w.by && w.by.length) ? w.by : ['Press release'];
-    names.forEach(function (n, i) { if (i) { by.appendChild(document.createTextNode(' and ')); } by.appendChild(el('b', '', n)); });
-    if (w.agency) { by.appendChild(document.createTextNode(', ' + w.agency)); }
-    b.appendChild(by); li.appendChild(b);
+    if (nl) { li.setAttribute('data-sov', '1'); }
+    var k = el('p', 'sn-w__k'); if (nl) { k.appendChild(el('b', 'sn-nl', 'Nation-led')); }
+    if (w.type) { k.appendChild(el('span', '', w.type)); } if (w.where) { k.appendChild(el('span', '', w.where)); }
+    li.appendChild(k);
+    var h = el('h3'); h.appendChild(link(w.title, w.url)); li.appendChild(h);
+    var by = el('p', 'sn-w__by'), tm = el('time', '', shortDate(w.date)); tm.setAttribute('datetime', w.date); by.appendChild(tm);
+    nameLine(by, w); li.appendChild(by);
     return li;
   }
-  function wApply() {
-    var n = 0, cut = 0, open = wState.all || wState.q || wState.region !== 'all' || wState.type !== 'all', gm = [0, 0], gs = [0, 0];
-    wires.forEach(function (c) {
-      var ok = (!wState.q || c._h.indexOf(wState.q) > -1) && (wState.region === 'all' || c.getAttribute('data-region') === wState.region) && (wState.type === 'all' || c.getAttribute('data-type') === wState.type);
-      var g = c.getAttribute('data-sov') === '1' ? 0 : 1;
-      if (ok) { n++; gm[g]++; }
-      var show = ok && (open || n <= WIRE_LIMIT);
+  /* the Deal Notes in the side column: the latest four, then all */
+  var dMore = document.getElementById('snDMore'), dAll = false;
+  function dApply() {
+    var i = 0, cut = 0;
+    dnotes.forEach(function (c) {
+      var ok = !wState.q || nrm(c.textContent).indexOf(wState.q) > -1;
+      if (ok) { i++; }
+      var show = ok && (dAll || !!wState.q || i <= D_LIMIT);
       if (ok && !show) { cut++; }
-      if (show) { gs[g]++; }
       c.hidden = !show;
     });
-    /* v10.4: a group heading shows while its group has deals on screen, and only when the wire has deals done by nations */
-    var whole = !WIRE && GS0 && !wState.q && wState.region === 'all' && wState.type === 'all';
-    wGroups.forEach(function (h, g) { h.hidden = !SOV || !gs[g]; h.querySelector('span').textContent = String(whole ? GS0[g] : gm[g]); });
-    dnotes.forEach(function (c) { c.hidden = !!wState.q && nrm(c.textContent).indexOf(wState.q) < 0; });
+    if (dMore) { dMore.hidden = cut === 0; dMore.textContent = 'All ' + i + ' Deal Notes'; }
+  }
+  if (dMore) { dMore.addEventListener('click', function () { dAll = true; dApply(); }); }
+  function wApply() {
+    var n = 0, vis = 0, cut = 0, lone = !wState.q && wState.region === 'all' && wState.type === 'all', open = wState.all || !lone;
+    wires.forEach(function (c) {
+      var ok = (!wState.q || c._h.indexOf(wState.q) > -1) && (wState.region === 'all' || c.getAttribute('data-region') === wState.region) && (wState.type === 'all' || c.getAttribute('data-type') === wState.type);
+      if (ok) { n++; }
+      /* the lead story is on the front page: the wire leaves it out until a search or a filter is on */
+      if (lone && (c._top || c._brief)) { c.hidden = true; return; }
+      var show = ok && (open || vis < WIRE_LIMIT);
+      if (show) { vis++; }
+      if (ok && !show) { cut++; }
+      c.hidden = !show;
+    });
+    dApply();
     if (wEmpty) { wEmpty.hidden = n !== 0; }
     if (wMore) { wMore.hidden = cut === 0; wMore.textContent = 'Show all ' + n + ' deals'; }
-    if (wCount) { wCount.textContent = (n === WTOTAL ? WTOTAL + ' deals on the wire' : n + ' of ' + WTOTAL + ' deals') + (n === WTOTAL && WNATS ? ' ' + DOT + ' ' + WNATS + ' nations' : ''); }
+    var whole = n === WTOTAL || (!WIRE && lone);
+    if (wCount) { wCount.textContent = (whole ? WTOTAL + ' deals on the wire' : n + ' of ' + WTOTAL + ' deals') + (whole && WNATS ? ' ' + DOT + ' ' + WNATS + ' nations' : ''); }
   }
-  function wHead(sov) {
-    var li = el('li', 'sn-wg' + (sov ? ' sn-wg--sov' : ''));
-    li.appendChild(el('b', '', sov ? 'Done by nations themselves' : 'With development banks and investors')); li.appendChild(el('span', '', ''));
-    return li;
-  }
-  var wGroups = [], SOV = 0, GS0 = null;
   function wSetup() {
     if (!wl) { return; }
-    /* the group counts written into the page (the whole wire), kept until the live file is read */
-    if (!WIRE && !GS0) { var hs = wl.querySelectorAll('.sn-wg span'); if (hs.length === 2) { GS0 = [+hs[0].textContent || 0, +hs[1].textContent || 0]; } }
-    Array.prototype.forEach.call(wl.querySelectorAll('.sn-wg'), function (h) { h.parentNode.removeChild(h); });
     wires = Array.prototype.slice.call(wl.querySelectorAll('.sn-w'));
     var rt = {}, tt = {}, seen = {};
-    /* v10.4: the deals nations do themselves first, then the rest, each newest first */
-    function sov(c) { return c.getAttribute('data-sov') === '1' ? 0 : 1; }
-    wires.sort(function (a, b) { var x = a.querySelector('time').getAttribute('datetime'), y = b.querySelector('time').getAttribute('datetime'); return sov(a) - sov(b) || (x < y ? 1 : (x > y ? -1 : 0)); });
-    SOV = wires.filter(function (c) { return !sov(c); }).length;
-    wGroups = [wHead(true), wHead(false)];
-    wl.appendChild(wGroups[0]);
+    function when(c) { var t = c.querySelector('time'); return t ? t.getAttribute('datetime') || '' : ''; }
+    wires.forEach(function (c, i) { c._i = i; });
+    wires.sort(function (a, b) { var x = when(a), y = when(b); return x < y ? 1 : (x > y ? -1 : a._i - b._i); });
     wires.forEach(function (w) {
-      if (sov(w) && wGroups[1].parentNode !== wl) { wl.appendChild(wGroups[1]); }
       wl.appendChild(w);
-      var r = w.getAttribute('data-region'), t = w.getAttribute('data-type'), nat = w.getAttribute('data-nation');
+      var r = w.getAttribute('data-region'), t = w.getAttribute('data-type'), nat = w.getAttribute('data-nation'), a = w.querySelector('h3 a');
       if (r) { rt[r] = (rt[r] || 0) + 1; } if (t) { tt[t] = (tt[t] || 0) + 1; }
       String(nat || '').split(';').forEach(function (x) { x = x.trim().toLowerCase(); if (x) { seen[x] = 1; } });
       w._h = nrm(w.textContent + ' ' + (nat || '') + ' ' + (r || ''));
+      w._top = !!TOPURL && !!a && a.getAttribute('href') === TOPURL;
+    });
+    /* the latest briefs sit under the lead story; the wire leaves them out until a search or a filter is on */
+    var nb = 0;
+    if (bl) { bl.textContent = ''; }
+    wires.forEach(function (c) {
+      c._brief = false;
+      if (c._top || nb >= BRIEF_N) { return; }
+      c._brief = true; nb++;
+      if (bl) { var x = c.cloneNode(true); x.hidden = false; x.removeAttribute('hidden'); bl.appendChild(x); }
     });
     WTOTAL = WIRE ? WIRE.length : (W0 || wires.length);
     if (WIRE) { WIRE.forEach(function (w) { (w.nations || []).forEach(function (x) { x = String(x).trim().toLowerCase(); if (x) { seen[x] = 1; } }); }); }
     WNATS = WIRE ? Object.keys(seen).length : (N0 || Object.keys(seen).length);
     var cw = root.querySelector('[data-count-w]'); if (cw) { cw.textContent = String(WTOTAL); }
+    var cwn = root.querySelector('[data-count-wn]'); if (cwn && WIRE) { cwn.textContent = String(WNATS); }
     if (reg) {
       reg.textContent = ''; var keys = REGIONS.filter(function (x) { return rt[x]; });
       reg.hidden = keys.length < 2;
@@ -1238,18 +1335,18 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   wSetup();
 
-  /* THE TICKER: three Solutions and five deals, read from the page (the deals nations do themselves first) */
+  /* THE TICKER: the tape: the five latest deals, then three Solutions, read from the page */
   function ticker() {
     var track = root.querySelector('.sn-tick__track'); if (!track) { return; }
     var items = [];
+    wires.slice(0, 5).forEach(function (w) {
+      var a = w.querySelector('h3 a'), s = w.querySelector('.sn-w__src'); if (!a) { return; }
+      var x = link(a.textContent, a.href); x.appendChild(el('span', '', s ? s.textContent.replace(/^Via\s+/, '') : '')); items.push(x);
+    });
     cards.slice(0, 3).forEach(function (c) {
       var d = c._d || {}, a = c.querySelector('h3 a'); if (!a) { return; }
       var x = el('a', '', 'Solution No. ' + pad(c.getAttribute('data-no')) + ': ' + a.textContent); x.href = a.getAttribute('href');
       x.appendChild(el('span', '', d.nation || ((c.querySelector('.sn-c__k b') || {}).textContent || ''))); items.push(x);
-    });
-    wires.slice(0, 5).forEach(function (w) {
-      var a = w.querySelector('h3 a'), s = w.querySelector('.sn-w__src'); if (!a) { return; }
-      var x = link(a.textContent, a.href); x.appendChild(el('span', '', s ? s.textContent.replace(/^Via\s+/, '') : '')); items.push(x);
     });
     if (!items.length) { return; }
     track.textContent = '';
@@ -1281,10 +1378,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     if (!d || d.page !== 'state-of-nations') { return; }
     var ws = (d.wire || []).filter(function (w) { return w && isDate(w.date) && w.title && safe(w.url); });
     if (ws.length && wl) {
-      ws.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+      ws.forEach(function (w, i) { w._i = i; });
+      ws.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : a._i - b._i); });
       WIRE = ws;
       var frag = document.createDocumentFragment(); ws.forEach(function (w) { frag.appendChild(wireLi(w)); });
       wl.textContent = ''; wl.appendChild(frag);
+      topStory(ws);
     }
     var all = (d.dispatches || []).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date); });
     var ds = all.filter(isDesign);
@@ -1330,93 +1429,5 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     .then(function () { return postsP; })
     .then(function (posts) { if (posts) { mergePosts(posts); } ticker(); deepLink(); });
   ticker();
-})();
-//--></script>
-<script><!--
-(function () {
-  /* The contour field behind the masthead: one WebGL shader, no library, in the Earthrise palette.
-     It draws only while the hero is on screen and the tab is visible, at a capped resolution, and
-     stays still for reduced motion. Without WebGL the Earthrise gradient is the hero. */
-  var root = document.getElementById('pn-son');
-  var hero = root && root.querySelector('.sn-hero'), cv = root && root.querySelector('.sn-gl');
-  if (!hero || !cv || cv.getAttribute('data-ready') === '1') { return; }
-  cv.setAttribute('data-ready', '1');
-  var gl = null;
-  try { gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }) || cv.getContext('experimental-webgl'); } catch (e) { gl = null; }
-  if (!gl) { return; }
-  var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
-  var FS = [
-    'precision mediump float;',
-    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float a;',
-    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-    'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
-    ' return mix(mix(h(i),h(i+vec2(1.0,0.0)),u.x),mix(h(i+vec2(0.0,1.0)),h(i+vec2(1.0,1.0)),u.x),u.y);}',
-    'float fb(vec2 p){float v=0.0,w=0.5;for(int i=0;i<5;i++){v+=w*n(p);p=p*2.02+vec2(3.1,1.7);w*=0.5;}return v;}',
-    'void main(){',
-    ' vec2 s=gl_FragCoord.xy/r;vec2 q=gl_FragCoord.xy/r.y*1.2;',
-    ' float w=fb(q+vec2(t*0.015,-t*0.009));',
-    ' float f=fb(q*1.08+vec2(w*1.7,w*0.9)+vec2(-t*0.010,t*0.016));',
-    ' vec2 d=(s-m)*vec2(r.x/r.y,1.0);float g=exp(-dot(d,d)*7.0);',
-    ' f+=0.10*g*a;',
-    ' float k=f*22.0;float e=abs(fract(k)-0.5);',
-    ' float ln=1.0-smoothstep(0.035,0.11,e);',
-    ' float mj=1.0-step(0.5,mod(floor(k+0.5),6.0));',
-    ' vec3 c=mix(vec3(0.035,0.196,0.224),vec3(0.043,0.239,0.271),smoothstep(0.0,1.0,s.y));',
-    ' c+=vec3(0.36,0.66,0.64)*0.10*exp(-dot((s-vec2(0.72,1.05))*vec2(1.0,1.7),(s-vec2(0.72,1.05))*vec2(1.0,1.7))*3.0);',
-    ' vec3 lc=mix(vec3(0.42,0.70,0.68),vec3(0.957,0.925,0.847),mj);',
-    ' float al=ln*(0.08+0.20*mj)*(0.55+0.6*f)*(1.0+1.6*g*a);',
-    ' c=mix(c,lc,clamp(al,0.0,1.0));',
-    ' c*=0.82+0.18*smoothstep(1.25,0.15,length((s-vec2(0.5,0.55))*vec2(1.0,1.3)));',
-    ' gl_FragColor=vec4(c,1.0);',
-    '}'
-  ].join('\n');
-  var uR, uT, uM, uA;
-  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-  function init() {
-    var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) { return false; }
-    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { return false; }
-    gl.useProgram(pr);
-    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    uR = gl.getUniformLocation(pr, 'r'); uT = gl.getUniformLocation(pr, 't'); uM = gl.getUniformLocation(pr, 'm'); uA = gl.getUniformLocation(pr, 'a');
-    return true;
-  }
-  if (!init()) { return; }
-  var phone = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scale = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.5) * (phone ? 0.6 : 0.8);
-  var mx = 0.5, my = 0.6, tx = 0.5, ty = 0.6, act = 0, tact = 0, lost = false;
-  function size() {
-    var w = hero.clientWidth, h = hero.clientHeight; if (!w || !h) { return; }
-    cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale));
-    gl.viewport(0, 0, cv.width, cv.height);
-  }
-  var t0 = performance.now(), last = 0, on = true, raf = 0, drawn = false, vis = true;
-  function draw(now) {
-    if (lost) { return; }
-    mx += (tx - mx) * 0.06; my += (ty - my) * 0.06; act += (tact - act) * 0.05;
-    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, still ? 14.0 : (now - t0) / 1000 + 14.0);
-    gl.uniform2f(uM, mx, my); gl.uniform1f(uA, act);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (!drawn) { drawn = true; cv.classList.add('is-on'); }
-  }
-  function loop(now) {
-    raf = 0; if (!on || lost) { return; }
-    if (!phone || now - last > 30) { last = now; draw(now); }
-    raf = requestAnimationFrame(loop);
-  }
-  function go() { var want = vis && !document.hidden && !still; if (want && !raf) { on = true; raf = requestAnimationFrame(loop); } else if (!want) { on = false; } }
-  size(); draw(performance.now());
-  window.addEventListener('resize', function () { size(); if (still || !on) { draw(performance.now()); } });
-  hero.addEventListener('pointermove', function (e) { var b = hero.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width; ty = 1 - (e.clientY - b.top) / b.height; tact = 1; });
-  hero.addEventListener('pointerleave', function () { tact = 0; });
-  if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(hero); }
-  document.addEventListener('visibilitychange', go);
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; cv.classList.remove('is-on'); }, false);
-  cv.addEventListener('webglcontextrestored', function () { if (init()) { lost = false; size(); draw(performance.now()); go(); } }, false);
-  go();
 })();
 //--></script>
