@@ -20,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
-VERSION = '1.0'
+VERSION = '1.1'  # 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -164,7 +164,8 @@ def build(slug):
     rx, rxn = re.compile(std['match'], re.I), re.compile(std['not'], re.I) if std.get('not') else None
     excl, expre = set(std.get('exclude', [])), tuple(std.get('exclude_prefix', []))
     upto = tuple(int(x) for x in std['updated'].split('-')[:2])
-    deals = []
+    fuel = deals_index.fuel_rule(std)
+    deals, apart, fuels = [], [], {}
     for s, j in nations.items():
         for r in j['capital'].get('register', []):
             t = ' '.join(str(r.get(k, '')) for k in ('name', 'detail'))
@@ -172,23 +173,28 @@ def build(slug):
                 continue
             if r['name'] in excl or r['name'].startswith(expre) or r.get('cat') == 'humanitarian':
                 continue
-            deals.append((s, j, r, deal_date(str(r.get('detail', '')), upto)))
+            fc = deals_index.fuel_class(t, fuel)
+            fuels[id(r)] = fc
+            (apart if fc == 'apart' else deals).append((s, j, r, deal_date(str(r.get('detail', '')), upto)))
     deals.sort(key=lambda d: (d[3], nation_name(d[1])), reverse=True)
+    apart.sort(key=lambda d: (d[3], nation_name(d[1])), reverse=True)
     dnat = sorted({d[0] for d in deals})
     deal_rows, catn = [], {}
-    for s, j, r, dt in deals:
+
+    def row(s, j, r, dt):
         nm = nation_name(j)
         by = [b for b in r.get('by', []) if b]
         byt = ' &#183; '.join(esc(b) for b in by[:3]) + (' +%d' % (len(by) - 3) if len(by) > 3 else '')
         when = ('%s %d' % (SHORT[dt[1] - 1], dt[0]) if dt[1] else str(dt[0])) if dt[0] else ''
         cat = r.get('cat', 'other')
-        catn[cat] = catn.get(cat, 0) + 1
         amt_cls = 'st-amt' if r.get('money') else 'st-amt is-plain'
         detail = str(r.get('detail', ''))
         detail = detail if len(detail) <= 96 else detail[:93].rsplit(' ', 1)[0] + '...'
         link = ('<a href="%s" target="_blank" rel="noopener">%s</a>'
                 % (esc(r['url']), esc(r['name']))) if r.get('url') else esc(r['name'])
-        deal_rows.append(
+        if fuel and fuels.get(id(r)) == 'mixed':
+            link += ' <span class="st-fuel">%s</span>' % esc(std['fuel']['mixed'])
+        return (
             '<tr class="st-d" data-c="%s" data-s="%s"><td><a class="st-nat" href="%s">%s</a>'
             '<span class="st-sm">%s</span></td><td><span class="st-dn">%s</span>'
             '<span class="st-sm">%s</span></td><td class="n"><span class="%s">%s</span></td>'
@@ -196,6 +202,18 @@ def build(slug):
             '<td><span class="st-by">%s</span></td></tr>'
             % (esc(cat), esc(plain(' '.join([nm, r['name']] + by))), esc(url_of(s)), esc(nm), esc(when), link,
                esc(detail), amt_cls, esc(r.get('amount', '')), esc(r.get('status', '')), byt))
+
+    for s, j, r, dt in deals:
+        cat = r.get('cat', 'other')
+        catn[cat] = catn.get(cat, 0) + 1
+        deal_rows.append(row(s, j, r, dt))
+    apart_html = ''
+    if apart:
+        apart_html = (
+            '<div class="st-apart"><p class="st-k">Shown apart</p><h3 class="st-h3">%s<em>%d</em></h3><p class="st-sub">%s</p>'
+            '<div class="st-tw"><table class="st-t" id="st-at"><thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th>'
+            '<th>Status</th><th>Investors</th></tr></thead><tbody>%s</tbody></table></div></div>'
+            % (esc(std['fuel']['apart']), len(apart), esc(std['fuel']['apart_note']), ''.join(row(*a) for a in apart)))
     deal_rows.append('<tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>')
     deal_rows.append(
         '<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Investor Portal</b>All <span data-n>%d'
@@ -302,6 +320,7 @@ def build(slug):
         'chips': ''.join(chips), 'icon': ICONS.get(slug, DEFAULT_ICON), 'kpis': kpis, 'tabs': tabs,
         'kinds': ''.join(kind_btns), 'solutions': ''.join(sol_rows), 'n-deals': str(len(deals)),
         'n-dnat': str(len(dnat)), 'cats': ''.join(cat_btns), 'deals': ''.join(deal_rows), 'investors': ''.join(inv_rows),
+        'apart': apart_html,
         'measures': meas, 'nations': ''.join(nrow_html), 'ncol': esc(std['ncol']), 'nsub': esc(std['nsub']),
     }
     for k, v in slots.items():

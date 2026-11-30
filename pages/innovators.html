@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - INNOVATOR PROFILES - v1.0 - 2026-11-29
+PERFECT NATIONS - INNOVATOR PROFILES - v1.1 - 2026-11-29
 Served live from GitHub (pages/innovators.html) by the Perfect Nations Live Pages plugin on /innovators/, in place of
 the Custom HTML block whose root id is pn-innovators. BUILT by tools/build_innovators.py from src/innovators.html,
 data/innovators.json, the design of src/standard.html and the deal index (tools/deals_index.py); do not edit the
@@ -11,6 +11,7 @@ v1.0 (29 Nov 2026), Preeti Sinha, President and CEO: "a section on homepage and 
   source; no forecasts. The directory (search, kind and standard), then one profile at a time (/innovators/#<slug>):
   what it does, the figure and its source, where it works, the standards it serves, and the funders already on
   record for those standards in those nations (from the deal index; counts, not a claim that they fund it).
+v1.1 (29 Nov 2026): the funders on record for Energy follow the Energy rule (count by purpose, label by fuel).
 =========================================================================== -->
 <style>
 
@@ -156,7 +157,12 @@ body.admin-bar #pn-innovators .st-tabs{ top:32px; }
 #pn-innovators .st-trk{ position:relative; display:block; width:150px; height:8px; border-radius:6px; background:rgba(138,58,34,.16); overflow:hidden; }
 #pn-innovators .st-trk i{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
 #pn-innovators .st-cov b{ font-family:var(--hd); font-weight:600; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums; min-width:46px; }
-#pn-innovators #st-dt td:first-child{ white-space:nowrap; }
+#pn-innovators #st-dt td:first-child, #pn-innovators #st-at td:first-child{ white-space:nowrap; }
+#pn-innovators .st-fuel{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(138,58,34,.1); border:1px solid rgba(138,58,34,.35); color:#8A3A22; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; white-space:nowrap; }
+#pn-innovators .st-apart{ margin-top:clamp(20px,3vh,30px); padding-top:clamp(16px,2.4vh,22px); border-top:1px solid var(--rule); }
+#pn-innovators .st-h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.1; color:var(--e); margin:4px 0 6px; display:flex; align-items:center; gap:10px; }
+#pn-innovators .st-h3 em{ font-style:normal; font-size:.8rem; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(138,58,34,.1); color:#8A3A22; }
+#pn-innovators .st-apart .st-sub{ margin-bottom:10px; }
 #pn-innovators .st-flag{ display:inline-block; margin-left:8px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--tc); border:1px solid rgba(138,58,34,.35); border-radius:999px; padding:1px 7px; vertical-align:2px; }
 #pn-innovators .st-go{ font-family:var(--hd); font-weight:700; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; color:var(--e); text-decoration:none; white-space:nowrap; }
 #pn-innovators .st-go:hover{ color:var(--gd); }
@@ -218,14 +224,14 @@ body.admin-bar #pn-innovators .st-tabs{ top:32px; }
   #pn-innovators #st-sol td:nth-child(3) .st-sm{ display:inline; margin-left:6px; }
   #pn-innovators #st-sol td:nth-child(4){ white-space:normal; text-align:left; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
   #pn-innovators #st-sol td:nth-child(4) .st-sm{ margin:0; flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
-  #pn-innovators #st-dt td:first-child{ white-space:normal; }
-  #pn-innovators #st-dt tr.st-d td:nth-child(2) .st-sm{ display:none; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(1), #pn-innovators #st-at tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(1) .st-sm, #pn-innovators #st-at tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(3), #pn-innovators #st-at tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(2), #pn-innovators #st-at tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(5), #pn-innovators #st-at tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(4), #pn-innovators #st-at tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+  #pn-innovators #st-dt td:first-child, #pn-innovators #st-at td:first-child{ white-space:normal; }
+  #pn-innovators #st-dt tr.st-d td:nth-child(2) .st-sm, #pn-innovators #st-at tr.st-d td:nth-child(2) .st-sm{ display:none; }
   #pn-innovators .st-t.is-rank tr{ grid-template-columns:30px minmax(0,1fr) auto; }
   #pn-innovators .st-t.is-rank td:nth-child(1){ grid-row:1; grid-column:1; }
   #pn-innovators .st-t.is-rank td:nth-child(2){ grid-row:1; grid-column:2; }

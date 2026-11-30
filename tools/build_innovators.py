@@ -20,7 +20,7 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, nav, fill, MIN_NATIONS  # noqa: E402
 
-VERSION = '1.0'
+VERSION = '1.1'  # 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
 ASOF = '2026-11-29'
 STD = di.STANDARDS
 KINDS = ['AI', 'Robotics', 'Solar', 'Mobile money', 'Enterprise', 'Social enterprise', 'Public programme']
