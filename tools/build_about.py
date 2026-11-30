@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.3'  # 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.4'  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
@@ -106,6 +106,7 @@ def platform_block(c):
         ('06', 'Blueprints of Nations', 'What each nation owns, who finances it, and the gap still open.', '%d nations' % c['nations'], 'blueprints', ''),
         ('07', 'Capital Architecture', 'The instruments of innovative financing for development, each with a deal that proves it.', '%d instruments' % c['instruments'], 'capital-architecture', ''),
         ('08', 'The Investor Portal', 'The Data Room of every nation: every deal on record and every Solution Perfect Nations designs.', '%d Solutions designed' % c['designed'], 'membership', ' is-portal'),
+        ('09', 'The Deal Maker Portal', 'For banks, funds, ministries and missions: a Data Room seat for the whole team, and a nation briefing.', 'For institutions', 'membership', ' is-portal'),
     ]
     cards = '\n'.join('        <a class="ab-pt%s" href="https://perfectnations.com/%s/"><i>%s</i><b>%s</b><span>%s</span><strong>%s</strong></a>'
                       % (cls, url, no, ascii_html(t), ascii_html(d), ascii_html(n)) for no, t, d, n, url, cls in tiles)
@@ -113,7 +114,7 @@ def platform_block(c):
             '    <div class="ab-in">\n'
             '      <div class="ab-plat__head"><div><p class="ab-eb">The platform</p>'
             '<h2 class="ab-h2" id="ab-plat-h">Development finance, in one place.</h2></div>'
-            '<p class="ab-lead">Eight products, one record: %s deals in %d nations, each with its source.</p></div>\n'
+            '<p class="ab-lead">Nine products, one record: %s deals in %d nations, each with its source.</p></div>\n'
             '      <div class="ab-plat__grid">\n%s\n      </div>\n'
             '    </div>\n'
             '  </section>' % ('{:,}'.format(c['deals']), c['nations'], cards))
