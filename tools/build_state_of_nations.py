@@ -63,7 +63,7 @@ NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
 
-VERSION = '11.2'  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '11.3'  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
@@ -471,9 +471,10 @@ def deal_card(d):
 
 
 def deals(son):
-    """The Deal Notes, newest first: "deals", and any Solution in "dispatches" that is not a design."""
+    """The Perfect Nations Analysis column, newest first: the full Deal Notes in "deals" (not the short ones, kind
+    "note"), and any Solution in "dispatches" that is not a design."""
     seen, out = set(), []
-    pool = list(son.get('deals', [])) + [s for s in son.get('dispatches', []) if not is_design(s)]
+    pool = [d for d in son.get('deals', []) if d.get('kind') != 'note'] + [s for s in son.get('dispatches', []) if not is_design(s)]
     pool.sort(key=lambda d: (str(d.get('date', '')), d.get('no', 0)), reverse=True)
     for d in pool:
         if not d.get('no') or not d.get('title') or d['no'] in seen:
@@ -503,21 +504,51 @@ def name_line(w):
     return out
 
 
-def wire_item(w, top_url=''):
-    """v11.0: a newspaper brief: Nation-led, the instrument and the place; the headline; the date, writer and paper."""
+def notes_by_url(son):
+    """v11.3: the Deal Note of each wire item, by the url of the article it reads ("wire")."""
+    urls = {w.get('url') for w in son.get('wire', [])}
+    return {d['wire']: d for d in son.get('deals', []) if d.get('no') and d.get('title') and d.get('wire') in urls}
+
+
+def ext_link(w, cls=''):
+    """v11.3: every link to another publisher says External article."""
+    src = w.get('source') or 'the publisher'
+    return ('<a class="sn-ext%s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="External article at %s, opens in a new tab">'
+            '<b>External article</b> %s</a>') % ((' ' + cls) if cls else '', a(w['url']), a(src), a(src))
+
+
+def term_sheet(d, n=0):
+    t = [x for x in (d.get('terms') or []) if x and len(x) > 1 and x[0] and x[1]]
+    if not t:
+        return ''
+    t = t[:n] if n else t
+    return '<dl class="sn-ts%s">%s</dl>' % (' sn-ts--top' if n else '', ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (a(x[0]), a(x[1])) for x in t))
+
+
+def wire_item(w, note=None):
+    """v11.0: a newspaper brief: Nation-led, the instrument and the place; the headline; the date, writer and paper.
+    v11.3: a deal with a Deal Note opens it, under the Perfect Nations headline, and links the article as External."""
     nl = w.get('sovereign') is True
     k = ('<b class="sn-nl">Nation-led</b>' if nl else '')
     if w.get('type'):
         k += '<span>%s</span>' % a(w['type'])
     if w.get('where'):
         k += '<span>%s</span>' % a(w['where'])
-    return ''.join([
-        '<li class="sn-w%s" data-type="%s" data-region="%s" data-nation="%s"%s%s>' % (
-            ' is-nl' if nl else '', a(w.get('type', '')), a(w.get('region', '')), a(';'.join(w.get('nations') or [])),
-            ' data-sov="1"' if nl else '', ' hidden' if top_url and w['url'] == top_url else ''),
-        '<p class="sn-w__k">%s</p>' % k,
-        '<h3><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h3>' % (a(w['url']), a(w['title'])),
-        '<p class="sn-w__by"><time datetime="%s">%s</time>%s</p></li>' % (a(w['date']), a(short_date(w['date'])), name_line(w))])
+    head = '<li class="sn-w%s%s" data-type="%s" data-region="%s" data-nation="%s" data-url="%s" data-q="%s"%s>' % (
+        ' is-nl' if nl else '', ' has-dn' if note else '', a(w.get('type', '')), a(w.get('region', '')),
+        a(';'.join(w.get('nations') or [])), a(w['url']), a(w.get('title', '')), ' data-sov="1"' if nl else '')
+    tm = '<time datetime="%s">%s</time>' % (a(w['date']), a(short_date(w['date'])))
+    if note:
+        fig = ''
+        if note.get('figure'):
+            fig = '<b class="sn-w__fig%s">%s</b>' % (' is-money' if MONEY.match(note['figure']) else '', a(note['figure']))
+        return ''.join([head, '<p class="sn-w__k">%s</p>' % k,
+                        '<h3><a href="#deal-%02d">%s</a></h3>' % (int(note['no']), a(note['title'])),
+                        '<p class="sn-w__by">%s<span class="sn-w__dn">Deal Note No. %02d</span>%s</p>' % (tm, int(note['no']), fig),
+                        '<p class="sn-w__x">%s</p></li>' % ext_link(w)])
+    return ''.join([head, '<p class="sn-w__k">%s</p>' % k,
+                    '<h3><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h3>' % (a(w['url']), a(w['title'])),
+                    '<p class="sn-w__by">%s<span class="sn-xl">External</span>%s</p></li>' % (tm, name_line(w))])
 
 
 def wire_sorted(son):
@@ -534,13 +565,25 @@ def top_story(son):
         return '', ''
     same = [x for x in ws if x['date'] == ws[0]['date']]
     w = next((x for x in same if x.get('sovereign') is True), same[0])
-    k = '<b class="sn-nl">Nation-led</b>' if w.get('sovereign') is True else ''
+    n = notes_by_url(son).get(w['url'])
+    k = ('<b class="sn-dn">Deal Note No. %02d</b>' % int(n['no'])) if n else ''
+    k += '<b class="sn-nl">Nation-led</b>' if w.get('sovereign') is True else ''
     if w.get('type'):
         k += '<span>%s</span>' % a(w['type'])
     if w.get('where'):
         k += '<span>%s</span>' % a(w['where'])
-    out = ['<p class="sn-top__k">%s</p>' % k,
-           '<h2><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h2>' % (a(w['url']), a(w['title']))]
+    out = ['<p class="sn-top__k">%s</p>' % k]
+    if n:
+        href = '#deal-%02d' % int(n['no'])
+        out.append('<h2><a href="%s">%s</a></h2>' % (href, a(n['title'])))
+        if n.get('standfirst'):
+            out.append('<p class="sn-top__s">%s</p>' % a(n['standfirst']))
+        if n.get('figure'):
+            out.append('<p class="sn-top__fig"><b>%s</b>%s</p>' % (a(n['figure']), '<span>%s</span>' % a(n['caption']) if n.get('caption') else ''))
+        out.append(term_sheet(n, 4))
+        out.append('<p class="sn-top__acts"><a class="sn-btn" href="%s">Read the Deal Note and term sheet</a>%s</p>' % (href, ext_link(w)))
+        return '\n'.join(x for x in out if x), w['url']
+    out.append('<h2><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h2>' % (a(w['url']), a(w['title'])))
     f = figure_of(w['title'])
     if f:
         out.append('<p class="sn-top__fig"><b>%s</b><span>%s</span></p>' % (a(f), a((w.get('type') or 'The deal') + (', ' + w['where'] if w.get('where') else ''))))
@@ -548,7 +591,7 @@ def top_story(son):
     ar = [x for x in (w.get('arrangers') or []) if x and 'not published' not in x.lower()]
     if ar:
         out.append('<p class="sn-top__by">Arranged by %s.</p>' % a(', '.join(ar)))
-    out.append('<a class="sn-top__go" href="%s" target="_blank" rel="noopener noreferrer">Read it at %s</a>' % (a(w['url']), a(w.get('source') or 'the source')))
+    out.append('<p class="sn-top__acts">%s</p>' % ext_link(w))
     return '\n'.join(out), w['url']
 
 
@@ -562,24 +605,29 @@ def wire(son, top_url=''):
     for w in ws:
         for n in w.get('nations') or []:
             nats.add(n.strip().lower())
+    notes = notes_by_url(son)
     brief = [w for w in ws if w['url'] != top_url][:BRIEF_N]
     skip = {w['url'] for w in brief}
     if top_url:
         skip.add(top_url)
     items = []
     for w in ws[:WIRE_STATIC + 1 + BRIEF_N]:
-        li = wire_item(w)
+        li = wire_item(w, notes.get(w['url']))
         if w['url'] in skip:
             li = li.replace('<li class="sn-w', '<li hidden class="sn-w', 1)
         items.append(li)
-    return '\n'.join(items), '\n'.join(wire_item(w) for w in brief), len(ws), len(nats)
+    return '\n'.join(items), '\n'.join(wire_item(w, notes.get(w['url'])) for w in brief), len(ws), len(nats)
 
 
 def ticker(son):
     """The tape: the five latest deals, then the three newest Concepts (v11.1)."""
-    items = []
+    items, notes = [], notes_by_url(son)
     for w in wire_sorted(son)[:TICK_WIRE]:
-        items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
+        n = notes.get(w['url'])
+        if n:
+            items.append('<a href="#deal-%02d">%s<span>Deal Note No. %02d</span></a>' % (int(n['no']), a(n['title']), int(n['no'])))
+        else:
+            items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
     for c in CONCEPTS.approved(son)[:3]:
         items.append('<a href="#%s">Concept No. %02d: %s<span>%s</span></a>' % (CONCEPTS.anchor(c['no']), c['no'], a(c['title']), a(c['nation'])))
     dup = ''.join(re.sub(r'^<a ', '<a tabindex="-1" ', x) for x in items)
@@ -614,6 +662,7 @@ def build_page(nat, son):
     page = put(page, 'deals', dl)
     page = put(page, 'wire', wl)
     page = put(page, 'top', top)
+    page = put(page, 'top-url', a(top_url))
     page = put(page, 'brief', briefs)
     page = put(page, 'tick', ticker(son))
     page = page.replace('<!--pn:n-sol-->', str(n_sol))
