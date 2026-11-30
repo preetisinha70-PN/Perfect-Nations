@@ -63,7 +63,7 @@ NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
 
-VERSION = '11.1'  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '11.2'  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
@@ -527,12 +527,14 @@ def wire_sorted(son):
 
 
 def top_story(son):
-    """v11.0: the front page leads with the latest Nation-led deal ("sovereign": true)."""
-    ws = [w for w in wire_sorted(son) if w.get('sovereign') is True]
+    """v11.2: the front page leads with the latest deal on the wire, of any kind; on a day with several
+    deals, a Nation-led deal ("sovereign": true) leads, then the order of the file."""
+    ws = wire_sorted(son)
     if not ws:
         return '', ''
-    w = ws[0]
-    k = '<b class="sn-nl">Nation-led</b>'
+    same = [x for x in ws if x['date'] == ws[0]['date']]
+    w = next((x for x in same if x.get('sovereign') is True), same[0])
+    k = '<b class="sn-nl">Nation-led</b>' if w.get('sovereign') is True else ''
     if w.get('type'):
         k += '<span>%s</span>' % a(w['type'])
     if w.get('where'):
