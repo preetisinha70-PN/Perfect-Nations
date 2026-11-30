@@ -5,6 +5,9 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v11.2 (30 Nov 2026), Preeti Sinha, President and CEO: the lead story is the latest deal on the wire, of any kind,
+  so the front page is refreshed with every new deal; on a day with several deals, a Nation-led deal leads. The
+  Nation-led label shows only when the lead is Nation-led.
 v11.1 (30 Nov 2026), Preeti Sinha, President and CEO: "solutions are deal ideas proposed by Perfect Nations. For them to
   have any merit someone will have to implement them." The Solutions leave the Data Room. The ones she approves are
   published, free, as Perfect Nations Concepts in the Concepts column, the opinion page of the newspaper, after The
@@ -778,7 +781,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <p class="sn-lead">Every development loan, bond, grant and guarantee, latest first, each linked to its source. <b class="sn-nl">Nation-led</b> marks a deal a nation did itself for development.</p>
           <details class="sn-rm">
             <summary>Read more<span class="sn-sr"> about the wire</span></summary>
-            <div class="sn-rm__b"><p>Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose: a green, social or sustainability bond, a debt conversion for health or resilience, a named programme or a pledge to one. The lead story is the latest of them. Each headline opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
+            <div class="sn-rm__b"><p>Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose: a green, social or sustainability bond, a debt conversion for health or resilience, a named programme or a pledge to one. The lead story is the latest deal on the wire, so the front page changes with every new deal. Each headline opens the original at its publisher, and credit belongs to the writer. The wire covers all 195 nations.</p></div>
           </details>
         </div>
         <div class="sn-search">
@@ -1151,13 +1154,13 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     p.appendChild(el('span', 'sn-w__src', w.source || ''));
     if (w.agency) { p.appendChild(document.createTextNode(' (' + w.agency + ')')); }
   }
-  /* the lead story: the latest Nation-led deal (the list is newest first) */
+  /* the lead story: the latest deal on the wire; on a day with several, a Nation-led deal leads (the list is newest first) */
   function topStory(list) {
     if (!topEl) { return; }
-    var w = null; list.forEach(function (x) { if (!w && x.sovereign === true) { w = x; } });
-    if (!w) { return; }
+    var w = list[0]; if (!w) { return; }
+    for (var i = 0; i < list.length && list[i].date === w.date; i++) { if (list[i].sovereign === true) { w = list[i]; break; } }
     TOPURL = w.url; topEl.textContent = '';
-    var k = el('p', 'sn-top__k'); k.appendChild(el('b', 'sn-nl', 'Nation-led'));
+    var k = el('p', 'sn-top__k'); if (w.sovereign === true) { k.appendChild(el('b', 'sn-nl', 'Nation-led')); }
     if (w.type) { k.appendChild(el('span', '', w.type)); } if (w.where) { k.appendChild(el('span', '', w.where)); }
     topEl.appendChild(k);
     var h = el('h2'); h.appendChild(link(w.title, w.url)); topEl.appendChild(h);
