@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.4'  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.5'  # 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
