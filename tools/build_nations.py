@@ -1463,7 +1463,7 @@ def open_slugs():
 # assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
 # Only the nations in FORMAL are built this way; every other blueprint keeps v15.
 FORMAL = {'albania'}
-FORMAL_VERSION = '16.1'  # 16.1: the Data Room names the Observer and Investor Portals (29 Nov 2026)
+FORMAL_VERSION = '16.2'  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1515,7 +1515,7 @@ def newswire_formal(d, p):
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
         '<div class="bpf-nw__top"><div><p class="bpx-eb">The %s Newswire</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
-        '<p class="bpx-lead">Every loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>'
+        '<p class="bpx-lead">Every development loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>'
         '<ul class="bpf-wire">%s</ul>'
         '<div class="bpf-nw__foot">%s<a class="bpx-btn" href="https://perfectnations.com/subscribe/">Follow %s &#183; free</a></div>%s'
         '</div></section>'
