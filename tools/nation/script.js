@@ -331,12 +331,34 @@
 
   /* ---------- the Newswire: five lines in the page, three in view (v11.3), then All news ---------- */
   var SHOW = 5, VIEW = 3;
+  /* v15.4 (Preeti Sinha, President and CEO, 30 Nov 2026): a deal with a Deal Note shows the Perfect Nations headline
+     and opens the Deal Note on State of Nations; every link to another publisher says External article. */
+  var SON_URL = 'https://perfectnations.com/state-of-nations/';
+  function titleB(t, hl) {
+    var b = el('b'), at = hl ? t.indexOf(hl) : -1;
+    if (at >= 0) { b.appendChild(document.createTextNode(t.slice(0, at))); b.appendChild(el('span', 'bpx-money', hl)); b.appendChild(document.createTextNode(t.slice(at + hl.length))); } else b.textContent = t;
+    return b;
+  }
+  function extA(w) {
+    var src = w.source || 'the publisher', a = link(el('a', 'bpx-ext'), w.url);
+    a.appendChild(el('i', '', 'External article')); a.appendChild(document.createTextNode(' ' + src));
+    a.setAttribute('aria-label', 'External article at ' + src + ', opens in a new tab'); return a;
+  }
   function wireLi(w) {
     if (!w || !w.title || !okUrl(w.url)) return null;
     var li = el('li'), tm = el('time', '', w.label || shortDate(w.date) || w.date); tm.setAttribute('datetime', w.date || ''); li.appendChild(tm);
-    var a = link(el('a'), w.url), b = el('b'), t = w.title, hl = w.highlight, at = hl ? t.indexOf(hl) : -1;
-    if (at >= 0) { b.appendChild(document.createTextNode(t.slice(0, at))); b.appendChild(el('span', 'bpx-money', hl)); b.appendChild(document.createTextNode(t.slice(at + hl.length))); } else b.textContent = t;
-    a.appendChild(b); li.appendChild(a); li.appendChild(el('span', 'bpx-src', w.source || '')); return li;
+    var n = +w.dn > 0 && T(w.dn_title) ? +w.dn : 0, x = el('p', 'bpx-wx'), a;
+    if (n) {
+      li.className = 'has-dn';
+      a = el('a'); a.href = SON_URL + '#deal-' + pad(n); a.appendChild(titleB(w.dn_title, w.dn_figure)); li.appendChild(a);
+      li.appendChild(el('span', 'bpx-src', ''));
+      x.appendChild(el('b', 'bpx-dn', 'Deal Note No. ' + pad(n))); x.appendChild(extA(w));
+    } else {
+      a = link(el('a'), w.url); a.appendChild(titleB(w.title, w.highlight)); li.appendChild(a);
+      li.appendChild(el('span', 'bpx-src', w.source || ''));
+      x.appendChild(el('i', 'bpx-xl', 'External article'));
+    }
+    li.appendChild(x); return li;
   }
   function newswire(d) {
     var wire = q('#bp-newswire .bpx-wire');
@@ -471,8 +493,10 @@
       var mine = (x.kind === 'design' ? false : nos.indexOf(x.no) >= 0) || x.nation === CFG.name || (x.nations && x.nations.indexOf && x.nations.indexOf(CFG.name) >= 0);
       if (mine) pool.push({ x: x, who: 'preeti' });
     });
+    /* v15.4: the short Deal Notes (kind "note") show on the Newswire, not among the Solutions; a Deal Note is signed
+       Perfect Nations Intelligence (Preeti Sinha, 30 Nov 2026) */
     if (son && son.deals) son.deals.forEach(function (x) {
-      if (x && x.title && x.no && x.nation === CFG.name) pool.push({ x: asDeal(x), who: 'preeti' });
+      if (x && x.title && x.no && x.nation === CFG.name && x.kind !== 'note') pool.push({ x: asDeal(x), who: 'steward' });
     });
     if (nationFile && nationFile.dispatches) nationFile.dispatches.forEach(function (x) { if (x && x.title && x.no) pool.push({ x: asDeal(x), who: x.author === 'steward' || x.author === 'nia' ? 'steward' : 'preeti' }); });
     pool.sort(function (a, b) { return ((b.x.kind === 'design') - (a.x.kind === 'design')) || String(b.x.date || '').localeCompare(String(a.x.date || '')) || (b.x.no - a.x.no); });
@@ -481,7 +505,7 @@
       if (seen[key]) return; seen[key] = 1;
       /* v14.0: a Solution or Deal Note from the research desk is signed by the firm; no Steward is named (16 Nov 2026) */
       var st = p.who === 'steward';
-      cards.push(solCard(p.x, st ? 'Perfect Nations' : 'Preeti Sinha', st ? '' : 'President and CEO, Perfect Nations'));
+      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'President and CEO, Perfect Nations'));
     });
     if (!lead && !cards.length) return;
     ul.textContent = ''; ul.classList.remove('is-all');

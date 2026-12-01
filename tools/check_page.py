@@ -10,14 +10,12 @@ unique; no backdrop-filter; no static <script src>; every script survives the Wo
 Mexico blueprint scripts); and, in the copy a visitor reads (text, title, alt, placeholder, aria-label), no
 straight apostrophes, no contractions, no super intelligence (or SI) and no Steward (Preeti Sinha, 16 Nov 2026:
 the Stewards stay internal and the site never names super intelligence; tools/no_si.py checks the whole file).
-One exception: the Nation Steward card above a blueprint's Newswire (class bpx-stew), which Preeti Sinha brought
-back on the evening of 16 Nov 2026 ("Add the SI nations Stewards back in every blueprint above the newswire").
-And on the Contact page only, the unnamed phrase "a Nation Steward" (Preeti Sinha, 21 Nov 2026: "Change every letter
-is read by Preeti to Every Letter is read by a Nation Steward").
+From 30 Nov 2026 (Preeti Sinha, President and CEO: replace the Nation Stewards with the seal of the logo and Perfect
+Nations Intelligence) there is no exception: the Nation Steward card and the Contact page's "a Nation Steward" are gone.
 From 24 Nov 2026 (Preeti Sinha, President and CEO: "I would like to bring SI back into Perfect Nations"): the
 Solutions say AI, which the copy may always name, and the vision says super intelligence, written in full, only inside
 an element with the class pn-vision (for example "Built for the age of super intelligence"). The abbreviation SI is
-still refused in the copy everywhere but the Nation Steward card: a visitor reads the words in full.
+still refused in the copy everywhere: a visitor reads the words in full.
 Exit status 1 if anything fails. Needs: pip install tinycss2, and node.
 """
 import re
@@ -170,12 +168,8 @@ def check(path):
         c = CONTRACTION.search(text)
         if c:
             bad.append('line %d: a contraction in the copy: %r' % (line, c.group(0)))
-        if card:   # the Nation Steward card above a blueprint's Newswire may name its Steward (16 Nov 2026)
-            continue
         if NO_SI.search(VISION_WORDS.sub('', text) if vision else text):
             bad.append('line %d: super intelligence in the copy: %r' % (line, text.strip()[:80]))
-        if path.replace('\\', '/').endswith('pages/contact.html'):
-            text = CONTACT_STEWARD.sub('', text)
         if STEWARD.search(text):
             bad.append('line %d: a Steward in the copy: %r' % (line, text.strip()[:80]))
     return bad

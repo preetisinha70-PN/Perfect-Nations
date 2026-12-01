@@ -100,7 +100,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.3'  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, President and CEO, 24 Nov 2026)
+VERSION = '15.4'  # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, President and CEO, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 15.0: the seven stars fill with gold to each standard's coverage; the furthest still pulses (Preeti Sinha, President and CEO, 24 Nov 2026)
@@ -739,6 +739,39 @@ def stew_face(photo, steward):
     return '<i class="bpx-stew__ini" aria-hidden="true">%s</i>' % ent(ini or 'PN')
 
 
+SON_URL = 'https://perfectnations.com/state-of-nations/'
+HOW_URL = 'https://perfectnations.com/about/#ab-intelligence'
+
+
+def pni_seal(cls=''):
+    """v15.4 (Preeti Sinha, President and CEO, 30 Nov 2026: "replace all the nation stewards with the seal or logo seal of
+    Perfect Nations and say produced by Perfect Nations Intelligence"): the logo in a gold ring."""
+    return '<i class="bpx-seal%s" aria-hidden="true">%s</i>' % ((' ' + cls) if cls else '', cup())
+
+
+def ext_link(w):
+    """v15.4: every link to another publisher says External article."""
+    src = curl(w.get('source') or 'the publisher')
+    return ('<a class="bpx-ext" href="%s" target="_blank" rel="noopener noreferrer" aria-label="External article at %s, opens in a new tab">'
+            '<i>External article</i> %s</a>') % (ent(https(w['url'])), ent(src), ent(src))
+
+
+def wire_title(t, hl):
+    t, hl = curl(t), curl(hl) if hl else None
+    if hl and hl in t:
+        i = t.index(hl)
+        return ent(t[:i]) + '<span class="bpx-money">%s</span>' % ent(hl) + ent(t[i + len(hl):])
+    return ent(t)
+
+
+def has_dn(w):
+    """v15.4: a Newswire item with its Deal Note (dn: the number; dn_title: the Perfect Nations headline; dn_figure)."""
+    try:
+        return int(w.get('dn') or 0) > 0 and bool(plain(w.get('dn_title')))
+    except (TypeError, ValueError):
+        return False
+
+
 def capital(d, p):
     name = d['nation']
     c = d.get('capital') or {}
@@ -774,13 +807,16 @@ def capital(d, p):
     for w in (d.get('newswire') or [])[:5]:
         if not (w.get('title') and plain(w.get('url')).startswith('https://')):
             continue
-        t, hl = curl(w['title']), curl(w.get('highlight')) if w.get('highlight') else None
-        b = ent(t)
-        if hl and hl in t:
-            i = t.index(hl)
-            b = ent(t[:i]) + '<span class="bpx-money">%s</span>' % ent(hl) + ent(t[i + len(hl):])
-        wire.append('<li><time datetime="%s">%s</time><a href="%s" target="_blank" rel="noopener noreferrer"><b>%s</b></a><span class="bpx-src">%s</span></li>'
-                    % (ent(w.get('date', '')), ent(w.get('label') or short_date(w.get('date'))), ent(https(w['url'])), b, ent(w.get('source', ''))))
+        tm = '<time datetime="%s">%s</time>' % (ent(w.get('date', '')), ent(w.get('label') or short_date(w.get('date'))))
+        if has_dn(w):
+            n = int(w['dn'])
+            wire.append('<li class="has-dn">%s<a href="%s#deal-%02d"><b>%s</b></a><span class="bpx-src"></span>'
+                        '<p class="bpx-wx"><b class="bpx-dn">Deal Note No. %02d</b>%s</p></li>'
+                        % (tm, SON_URL, n, wire_title(w['dn_title'], w.get('dn_figure')), n, ext_link(w)))
+        else:
+            wire.append('<li>%s<a href="%s" target="_blank" rel="noopener noreferrer"><b>%s</b></a><span class="bpx-src">%s</span>'
+                        '<p class="bpx-wx"><i class="bpx-xl">External article</i></p></li>'
+                        % (tm, ent(https(w['url'])), wire_title(w['title'], w.get('highlight')), ent(w.get('source', ''))))
     if not wire:
         wire = ['<li class="bpx-wire__none"><b>The first sourced news for %s is in review.</b></li>' % ent(name)]
     return (
@@ -794,18 +830,18 @@ def capital(d, p):
         '<ul class="bpx-irs" id="bp-irs">%s</ul><button type="button" class="bpx-showall" id="bp-showall"%s>Show all %d lines</button></div>'
         '<div class="bpx-nw" id="bp-newswire"><div class="bpx-nw__h"><h3>The %s Newswire</h3>'
         '<a class="bpx-link" href="https://perfectnations.com/state-of-nations/#sn-wire" target="_blank" rel="noopener noreferrer">The Solutions Wire</a></div>'
-        # v14.1 (Preeti Sinha, 16 Nov 2026, evening: "Add the SI nations Stewards back in every blueprint above the
-        # newswire like it used to be"): the Nation Steward card is back, between the Newswire's heading and its news
-        '<div class="bpx-stew">%s'
-        '<p><b>%s</b><span>%s &#183; SI Researcher</span><time datetime="%s">Last updated %s</time></p></div>'
+        # v15.4 (Preeti Sinha, President and CEO, 30 Nov 2026): Perfect Nations Intelligence, the seal of the logo, in
+        # place of the Nation Steward card; How we research opens the About page
+        '<div class="bpx-stew bpx-pni">%s'
+        '<p><b>Perfect Nations Intelligence</b><span>Every figure sourced and audited &#183; <a href="%s">How we research</a></span>'
+        '<time datetime="%s">Last updated %s</time></p></div>'
         '<ul class="bpx-wire">%s</ul><button type="button" class="bpx-showall bpx-allnews" hidden>All news</button></div></div>'
         '</div></section>'
         % (ART['wreath'].replace('bpx-art bpx-art--wreath', 'bpx-art bpx-art--wreath bpx-mark'),
            step_eb('02', 'Capital', 'The laurels', 'Capital Architecture'), ent(c.get('heading') or 'Capital tied to human outcomes.'), ent(name),
            ('<p class="bpx-k">The record in figures</p><ul class="bpx-recs bpx-rail">%s</ul>' % recs) if recs else '',
            filters, ''.join(irs), '' if len(lines) > 4 else ' hidden', len(lines),
-           ent(name), stew_face(p.get('steward_photo'), steward),
-           ent(steward.get('name', '')), ent(steward.get('role', '')), ent(d.get('updated', '')), ent(long_date(d.get('updated'))),
+           ent(name), pni_seal(), HOW_URL, ent(d.get('updated', '')), ent(long_date(d.get('updated'))),
            ''.join(wire)))
 
 
@@ -1023,8 +1059,10 @@ def solution_cards(d, p, sbn, son):
         if x.get('no') and x.get('title') and ((x['no'] in nos and x.get('kind') != 'design') or x.get('nation') == name):
             pool.append((x, 'preeti'))
     for x in (son or {}).get('deals', []):
-        if x.get('no') and x.get('title') and x.get('nation') == name:
-            pool.append((as_deal(x), 'preeti'))
+        # v15.4: the short Deal Notes (kind "note") show on the Newswire, not among the Solutions; a Deal Note is signed
+        # Perfect Nations Intelligence (Preeti Sinha, 30 Nov 2026)
+        if x.get('no') and x.get('title') and x.get('nation') == name and x.get('kind') != 'note':
+            pool.append((as_deal(x), 'steward'))
     for x in d.get('dispatches') or []:
         if x.get('no') and x.get('title'):
             pool.append((as_deal(x), 'steward' if x.get('author') in ('steward', 'nia') else 'preeti'))
@@ -1037,7 +1075,8 @@ def solution_cards(d, p, sbn, son):
         seen.add(key)
         if who == 'steward':
             # v14.0: from the research desk, signed by the firm; no Steward is named on the site (16 Nov 2026)
-            cards.append(solution_card(x, 'Perfect Nations', ''))
+            # v15.4: signed Perfect Nations Intelligence (Preeti Sinha, 30 Nov 2026)
+            cards.append(solution_card(x, 'Perfect Nations Intelligence', ''))
         else:
             cards.append(solution_card(x, 'Preeti Sinha', 'President and CEO, Perfect Nations'))
     lead = solution_brief(name, sbn, slug) if sbn and not designed else ''
@@ -1463,7 +1502,7 @@ def open_slugs():
 # assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
 # Only the nations in FORMAL are built this way; every other blueprint keeps v15.
 FORMAL = {'albania'}
-FORMAL_VERSION = '16.3'  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.4'  # 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1496,22 +1535,22 @@ def newswire_formal(d, p):
     for w in d.get('newswire') or []:
         if not (w.get('title') and ok_https(w.get('url'))):
             continue
-        t, hl = curl(w['title']), curl(w.get('highlight')) if w.get('highlight') else None
-        b = ent(t)
-        if hl and hl in t:
-            i = t.index(hl)
-            b = ent(t[:i]) + '<span class="bpx-money">%s</span>' % ent(hl) + ent(t[i + len(hl):])
-        rows.append('<li%s><time datetime="%s">%s</time><a href="%s" target="_blank" rel="noopener noreferrer">%s</a><span class="bpf-src">%s</span></li>'
-                    % (' class="bpf-more" hidden' if len(rows) >= 4 else '', ent(w.get('date', '')),
-                       ent(w.get('label') or short_date(w.get('date'))), ent(https(w['url'])), b, ent(w.get('source', ''))))
+        cls = ' class="bpf-more" hidden' if len(rows) >= 4 else ''
+        tm = '<time datetime="%s">%s</time>' % (ent(w.get('date', '')), ent(w.get('label') or short_date(w.get('date'))))
+        if has_dn(w):
+            n = int(w['dn'])
+            rows.append('<li%s>%s<a href="%s#deal-%02d">%s</a><span class="bpf-src"><b class="bpx-dn">Deal Note No. %02d</b>%s</span></li>'
+                        % (cls, tm, SON_URL, n, wire_title(w['dn_title'], w.get('dn_figure')), n, ext_link(w)))
+        else:
+            rows.append('<li%s>%s<a href="%s" target="_blank" rel="noopener noreferrer">%s</a><span class="bpf-src"><i class="bpx-xl">External article</i> %s</span></li>'
+                        % (cls, tm, ent(https(w['url'])), wire_title(w['title'], w.get('highlight')), ent(w.get('source', ''))))
     if not rows:
         rows = ['<li><b>The first sourced news for %s is in review.</b></li>' % ent(name)]
     more = ('<button type="button" class="bpf-all" data-more="%d">All %d stories</button>' % (len(rows), len(rows))) if len(rows) > 4 else ''
-    stew = ''
-    if steward.get('name'):
-        stew = ('<div class="bpx-stew bpf-stew">%s<p><b>%s</b><span>%s &#183; updated %s</span></p></div>'
-                % (stew_face(p.get('steward_photo'), steward), ent(steward['name']), ent(steward.get('role', '')), ent(long_date(d.get('updated')))))
-    disclose = ('<p class="bpf-disc">%s is a character created by Perfect Nations.</p>' % ent(steward['name'])) if steward.get('name') else ''
+    # v16.4 (Preeti Sinha, 30 Nov 2026): Perfect Nations Intelligence, the seal of the logo, in place of the Nation Steward
+    stew = ('<div class="bpx-stew bpf-stew bpx-pni">%s<p><b>Perfect Nations Intelligence</b><span>Every figure sourced and audited '
+            '&#183; updated %s &#183; <a href="%s">How we research</a></span></p></div>' % (pni_seal(), ent(long_date(d.get('updated'))), HOW_URL))
+    disclose = ''
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
         '<div class="bpf-nw__top"><div><p class="bpx-eb">The %s Newswire</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
