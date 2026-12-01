@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'capital'
-VERSION = '6.5.1'  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
+VERSION = '6.5.2'  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
 # 6.2: each family pairs the finance with the AI that makes it work, its "ai" line under the family line (Preeti Sinha, President and CEO, 24 Nov 2026)
 NOT_NATIONS = {'state-of-nations', 'ticker', 'blueprints', 'capital-architecture'}
 
@@ -404,6 +404,9 @@ corporate partners) and catalytic and community capital (impact investors, blend
 diaspora), each with one sourced figure (the Steward-General, 24 Nov 2026).
 v6.5.1: rebuilt so the nations on record include Myanmar, the 195th open blueprint with capital already committed
 (Capital Architecture Steward, 1 Dec 2026, record refresh).
+v6.5.2: Who finances the Living Line: investment banks and bond markets now $7.3 trillion of cumulative aligned GSS+
+debt to the end of June 2026 (Climate Bonds Initiative, H1 2026), and impact investors $1.76 trillion in impact assets
+(GIIN, 2026), each from a newer edition of its source (Capital Architecture Steward, 1 Dec 2026, monthly source check).
 =========================================================================== -->
 ''' % (VERSION, today)
     body = '\n'.join([

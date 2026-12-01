@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'funders'
-VERSION = '2.1'
+VERSION = '2.1.2'  # v2.1.2: Matches No. 5 and 6 (Pakistan, Colombia); two sources newer (Capital Architecture Steward, 1 Dec 2026)
 REPO = 'preetisinha70-PN/perfect-nations'
 RAW = 'https://raw.githubusercontent.com/%s/main/data/' % REPO
 CDN = 'https://cdn.jsdelivr.net/gh/%s@main/data/' % REPO
@@ -362,6 +362,9 @@ the reader has scrolled. The heat map numbers sit in the centre of their cells a
 for every standard; the filter labels never break (fixes from the Steward-General's phone, 24 Nov 2026). The Match
 card shows the Solution, the funder that fits and why, and the proof in one line; the pipeline cards show the title
 only; How it works is three steps and four checks; Who it serves is two marquees, each source linked to its source.
+v2.1.2: Matches No. 5 (Pakistan, The Education Sukuk, week of 21 Dec 2026) and No. 6 (Colombia, The Barrio
+Bonds, week of 28 Dec 2026); Who it serves carries the newer Climate Bonds (H1 2026) and GIIN (2026) figures
+(Capital Architecture Steward, 1 Dec 2026).
 =========================================================================== -->
 ''' % (VERSION, today)
     body = '\n'.join([
