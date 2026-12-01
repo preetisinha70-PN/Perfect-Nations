@@ -26,8 +26,8 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, plain, SVG, LIMIT  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 
-VERSION = '1.1'
-ASOF = '2026-11-30'
+VERSION = '1.2'
+ASOF = '2026-12-01'
 ICON = SVG % ('<path d="M6 34h8l6-12 7 16 6-22 5 10h4"/><path d="M6 40h36"/>')
 MONTH = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?'
 DUE = [
