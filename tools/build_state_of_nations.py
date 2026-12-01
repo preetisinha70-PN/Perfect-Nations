@@ -63,7 +63,7 @@ NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
 
-VERSION = '11.3'  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '11.4'  # v11.4: the Concepts become their own tight page inside the paper; vintage ears; the close becomes a subscription coupon (Preeti Sinha, 1 Dec 2026)  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
@@ -405,14 +405,17 @@ def concept_card(c):
         for i, x in enumerate(CONCEPTS.STATUS))
     head = '<header class="sn-con__h">%s<h3>%s</h3>%s%s%s%s</header>' % (
         k, a(c['title']), '<p class="sn-con__i">%s</p>' % a(c['standfirst']) if c.get('standfirst') else '', fig, path, std_chips(stds))
-    rows = []
+    def dl(rows, cls='sn-con__x'):
+        return '<dl class="%s">%s</dl>' % (cls, ''.join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (k, t, d) for t, d, k in rows))
+    # v11.4: three columns on a laptop (the idea; the challenge and the proposal; the first step and the proof), with
+    # Who could take it forward and the sources behind Read the whole Concept (the page script opens it).
     ch = a(c['challenge'])
     if CONCEPTS.https(src0.get('url')):
         ch += ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(src0['url']), a(src0.get('label') or 'Source'))
-    rows.append(('The challenge', ch, ''))
-    rows.append(('What Perfect Nations proposes', a(c['proposes']), ''))
-    rows.append(('Who could take it forward', a(c['who']), ''))
-    rows.append(('The first step', a(c['first']), ''))
+    main = dl([('The challenge', ch, ''), ('What Perfect Nations proposes', a(c['proposes']), ' class="is-pro"')])
+    side = []
+    if c.get('first'):
+        side.append(('The first step', a(c['first']), ''))
     pr = c.get('proof') or {}
     if pr.get('name') and CONCEPTS.https(pr.get('url')):
         line = ''
@@ -422,25 +425,28 @@ def concept_card(c):
         if pr.get('label'):
             line += a(': %s.' % pr['label'])
         line += ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(pr['url']), a(pr.get('source') or 'Source'))
-        rows.append(('The deal that shows it can work', line, ''))
+        side.append(('The deal that shows it can work', line, ''))
     st = c.get('step') or {}
     if c['status'] != 'Concept' and st.get('text'):
-        rows.append((c['status'], a('%s: %s ' % (short_date(st['date']), st['text'])) +
+        side.append((c['status'], a('%s: %s ' % (short_date(st['date']), st['text'])) +
                      '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(st['url']), a(st.get('source') or 'Source')), ' class="is-step"'))
-    dl = '<dl class="sn-con__x">%s</dl>' % ''.join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (cls, t, d) for t, d, cls in rows)
-    q = urllib.parse.quote(c['nation'])
-    acts = '<a class="sn-btn" href="%s/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a>' % (SITE, c['solution'], q)
-    if CONCEPTS.https(c.get('blueprint')):
-        acts += '<a class="sn-btn sn-btn--line" href="%s">The %s blueprint</a>' % (a(c['blueprint']), a(c['nation']))
+    side = dl(side, 'sn-con__x sn-con__y') if side else ''
     srcs = [x for x in c['sources'] if CONCEPTS.https(x.get('url'))]
     src = ''
     if srcs:
         src = '<p class="sn-con__src">Sources: %s</p>' % ' &#183; '.join(
             '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (a(x['url']), a(x.get('label') or x['url'])) for x in srcs)
-    ft = '<footer class="sn-con__ft"><p class="sn-con__open">%s</p><div class="sn-con__acts">%s</div>%s</footer>' % (
-        a(CONCEPTS.OPEN_LINE), acts, src)
-    return ('<article class="sn-con" id="%s" data-no="%d" data-sol="%d" data-std="%s">%s%s%s</article>'
-            % (CONCEPTS.anchor(no), no, c['solution'], a(';'.join(stds)), head, dl, ft))
+    more_id = CONCEPTS.anchor(no) + '-more'
+    more = '<div class="sn-con__w" id="%s">%s%s</div>' % (more_id, dl([('Who could take it forward', a(c['who']), '')]) if c.get('who') else '', src)
+    q = urllib.parse.quote(c['nation'])
+    acts = '<a class="sn-btn" href="%s/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a>' % (SITE, c['solution'], q)
+    if CONCEPTS.https(c.get('blueprint')):
+        acts += '<a class="sn-btn sn-btn--line" href="%s">The %s blueprint</a>' % (a(c['blueprint']), a(c['nation']))
+    tg = '<button type="button" class="sn-con__tg" aria-expanded="false" aria-controls="%s">Read the whole Concept</button>' % more_id
+    ft = '<footer class="sn-con__ft"><p class="sn-con__open">%s</p>%s<div class="sn-con__acts">%s</div></footer>' % (
+        a(CONCEPTS.OPEN_LINE), tg, acts)
+    return ('<article class="sn-con" id="%s" data-no="%d" data-sol="%d" data-std="%s">%s%s%s%s%s</article>'
+            % (CONCEPTS.anchor(no), no, c['solution'], a(';'.join(stds)), head, main, side, more, ft))
 
 
 def concept_cards(son):
