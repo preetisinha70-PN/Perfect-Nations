@@ -6,8 +6,9 @@ BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
 v11.4 (1 Dec 2026), Preeti Sinha, President and CEO: "make the concept a much tighter and differentiated part of the
-  page", and a "more elaborate vintage masthead on left and right of the top and the get it Monday box". The ears are
-  framed boxes ruled three times, with their labels set in the frame (left: the newswire for Development Finance, the
+  page", a "more elaborate vintage masthead on left and right of the top and the get it Monday box", and "more curvy
+  masthead like old styled heavy frames". The ears sit in heavy frames with scooped corners, corner balls, scrolls and
+  a terracotta diamond, with their labels set in the frame (left: the newswire for Development Finance, the
   7 am and 7 pm editions; right: Get it every Monday, with Subscribe free on the frame); phones show both. The
   Concepts are their own page inside the paper: an ink nameplate, deeper newsprint, three tight columns (the idea; the
   challenge and the proposal; the first step and the proof), with Who could take it forward and the sources behind
@@ -816,20 +817,23 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
    The ears become framed boxes, ruled three times, with their labels set in the frame; the Concepts become their own
    page inside the paper, under an ink nameplate, on deeper newsprint, in three tight columns; the close becomes a
    vintage subscription coupon. Gold stays for the actions; terracotta for the ornaments and the seal. */
-/* the ears */
-#pn-son .sn-ears{ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:22px; padding:12px 0 22px; }
-#pn-son .sn-ear{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; justify-self:start; width:100%; max-width:300px; margin:0; padding:17px 16px 19px; border:3px double #14110C; background:#FBF6EA; text-align:center; text-decoration:none; color:#14110C; }
-#pn-son .sn-ear::before{ content:""; position:absolute; inset:3px; border:1px solid rgba(20,17,12,.24); pointer-events:none; }
-#pn-son .sn-ear--r{ justify-self:end; border-color:#14110C; background:#FBF6EA; transition:background .2s ease; }
-#pn-son .sn-ear--r:hover{ background:#FFF7DF; }
-#pn-son .sn-ear .sn-ear__k,#pn-son .sn-ear .sn-ear__f{ position:absolute; left:50%; z-index:1; display:block; padding:0 9px; background:#F6F0E2; transform:translateX(-50%); white-space:nowrap; font-family:var(--hd); font-style:normal; font-size:.58rem; font-weight:700; line-height:1; letter-spacing:.24em; text-transform:uppercase; color:#8A3A22; }
-#pn-son .sn-ear .sn-ear__k{ top:-.62em; }
-#pn-son .sn-ear .sn-ear__f{ bottom:-.62em; color:#14110C; letter-spacing:.2em; }
+/* the ears: a heavy frame with scooped corners, corner balls, scrolls and a terracotta diamond in each corner (Preeti
+   Sinha, 1 Dec 2026: "more curvy masthead like old styled heavy frames"). Drawn once as an SVG and used as the border
+   image, so the corners keep their shape at any size; the labels sit on the frame. */
+#pn-son .sn-ears{ --fw:36px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:22px; padding:12px 0 22px; }
+#pn-son .sn-ear,#pn-son .sn-ear--r{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:100%; max-width:316px; margin:0; padding:0 2px 4px; border:var(--fw) solid transparent; border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M17 4H103A13 13 0 0 0 116 17V103A13 13 0 0 0 103 116H17A13 13 0 0 0 4 103V17A13 13 0 0 0 17 4Z' fill='%23FBF6EA'/%3E%3Cpath d='M36 4H84M36 116H84M4 36V84M116 36V84' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H84M36 109.5H84M10.5 36V84M109.5 36V84' stroke='%2314110C' stroke-width='1.1'/%3E%3Cg%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3Cg transform='matrix(-1 0 0 1 120 0)'%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3Cg transform='matrix(1 0 0 -1 0 120)'%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3Cg transform='matrix(-1 0 0 -1 120 120)'%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3C/svg%3E") 36 fill / var(--fw) stretch; background:none; text-align:center; text-decoration:none; color:#14110C; }
+#pn-son .sn-ear{ justify-self:start; }
+#pn-son .sn-ear--r{ justify-self:end; transition:transform .2s ease; }
+#pn-son .sn-ear::before{ content:none; }
+#pn-son .sn-ear--r:hover{ background:none; transform:translateY(-1px); }
+#pn-son .sn-ear .sn-ear__k,#pn-son .sn-ear .sn-ear__f{ position:absolute; left:50%; z-index:1; display:block; padding:0 9px; background:#FBF6EA; transform:translateX(-50%); white-space:nowrap; font-family:var(--hd); font-style:normal; font-size:.58rem; font-weight:700; line-height:1; letter-spacing:.24em; text-transform:uppercase; color:#8A3A22; }
+#pn-son .sn-ear .sn-ear__k{ top:calc(var(--fw) * -.8 - .5em); }
+#pn-son .sn-ear .sn-ear__f{ bottom:calc(var(--fw) * -.8 - .5em); color:#14110C; letter-spacing:.2em; }
 #pn-son .sn-ear .sn-ear__t{ font-family:var(--sf); font-weight:700; font-size:1.3rem; line-height:1.04; letter-spacing:.02em; font-variant:small-caps; text-transform:none; color:#14110C; }
 #pn-son .sn-ear__o{ position:relative; display:block; width:78%; height:9px; background:linear-gradient(#14110C,#14110C) left center/calc(50% - 12px) 1px no-repeat, linear-gradient(#14110C,#14110C) right center/calc(50% - 12px) 1px no-repeat; }
 #pn-son .sn-ear__o::before{ content:""; position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; background:#8A3A22; transform:rotate(45deg); }
 #pn-son .sn-ear .sn-ear__q{ display:block; max-width:26ch; font-family:var(--sf); font-style:italic; font-size:.86rem; line-height:1.32; color:var(--tm); }
-#pn-son .sn-ear .sn-ear__go{ position:absolute; left:50%; bottom:-14px; z-index:1; display:inline-flex; align-items:center; gap:8px; padding:7px 14px 6px; background:#E3C258; box-shadow:0 0 0 4px #F6F0E2; transform:translateX(-50%); white-space:nowrap; font-family:var(--hd); font-style:normal; font-size:.62rem; font-weight:700; line-height:1; letter-spacing:.2em; text-transform:uppercase; color:#14110C; transition:background .2s ease; }
+#pn-son .sn-ear .sn-ear__go{ position:absolute; left:50%; bottom:calc(var(--fw) * -.8 - 11px); z-index:1; display:inline-flex; align-items:center; gap:8px; padding:7px 14px 6px; background:#E3C258; transform:translateX(-50%); white-space:nowrap; font-family:var(--hd); font-style:normal; font-size:.62rem; font-weight:700; line-height:1; letter-spacing:.2em; text-transform:uppercase; color:#14110C; transition:background .2s ease; }
 #pn-son .sn-ear .sn-ear__go::after{ content:"\2192"; font-family:Arial,sans-serif; letter-spacing:0; }
 #pn-son .sn-ear--r:hover .sn-ear__go{ background:#F0D68F; }
 #pn-son .sn-ears .sn-cup{ align-self:center; width:96px; }
@@ -908,15 +912,15 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-paper .sn-coupon .sn-ctas{ grid-column:1 / -1; flex-direction:row; justify-content:flex-start; }
 }
 @media (max-width:640px){
-  #pn-son .sn-ears{ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; padding:10px 0 20px; }
+  #pn-son .sn-ears{ --fw:22px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; padding:10px 0 18px; }
   #pn-son .sn-ears > .sn-ear:first-child{ display:flex; }
-  #pn-son .sn-ears .sn-cup{ width:40px; }
-  #pn-son .sn-ear,#pn-son .sn-ear--r{ max-width:none; padding:14px 6px 16px; gap:4px; }
+  #pn-son .sn-ears .sn-cup{ width:34px; }
+  #pn-son .sn-ear,#pn-son .sn-ear--r{ max-width:none; padding:2px 0 4px; gap:4px; }
   #pn-son .sn-ear .sn-ear__q{ display:none; }
-  #pn-son .sn-ear .sn-ear__t{ font-size:.98rem; }
-  #pn-son .sn-ear .sn-ear__k,#pn-son .sn-ear .sn-ear__f{ padding:0 5px; font-size:.5rem; letter-spacing:.14em; }
-  #pn-son .sn-ear__o{ width:88%; }
-  #pn-son .sn-ear .sn-ear__go{ bottom:-12px; padding:6px 9px 5px; font-size:.54rem; letter-spacing:.14em; gap:6px; }
+  #pn-son .sn-ear .sn-ear__t{ font-size:.9rem; }
+  #pn-son .sn-ear .sn-ear__k,#pn-son .sn-ear .sn-ear__f{ padding:0 5px; font-size:.48rem; letter-spacing:.13em; }
+  #pn-son .sn-ear__o{ width:92%; }
+  #pn-son .sn-ear .sn-ear__go{ bottom:calc(var(--fw) * -.8 - 10px); padding:6px 9px 5px; font-size:.52rem; letter-spacing:.13em; gap:6px; }
   #pn-son .sn-cc{ margin:22px calc(-1 * var(--px)) 0; padding:0 var(--px) 2px; border-left:0; border-right:0; outline:0; border-top:3px double #14110C; border-bottom:3px double #14110C; }
   #pn-son .sn-cc__mast{ grid-template-columns:minmax(0,1fr) auto; margin:0 calc(-1 * var(--px)); padding:9px var(--px) 8px; }
   #pn-son .sn-cc__k{ display:none; }
