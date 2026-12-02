@@ -1,0 +1,296 @@
+{
+  "slug": "south-dakota",
+  "name": "South Dakota",
+  "abbr": "SD",
+  "fips": "46",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of South Dakota (perfectstates.com/south-dakota/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/south-dakota/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect South Dakota, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect South Dakota · Perfect States",
+    "line": "A computed:gdp_words economy where computed:reading of fourth graders read at the NAEP Proficient level in 2024.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of South Dakota to have the seven basic standards of living, and how South Dakota can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$16.4bn",
+        "label": "The South Dakota Retirement System, 30 June 2026",
+        "money": true,
+        "src": "sdic"
+      },
+      {
+        "value": "computed:reading",
+        "label": "Fourth graders reading at NAEP Proficient, 2024",
+        "money": false,
+        "src": "naep"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths South Dakota already owns.",
+    "line": "Each belongs to South Dakotans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$16.4bn",
+        "money": true,
+        "name": "The public retirement fund",
+        "line": "The South Dakota Retirement System, invested by the South Dakota Investment Council for teachers and public employees across the State.",
+        "src": "sdic",
+        "lead": true
+      },
+      {
+        "figure": "$842.5m",
+        "money": true,
+        "name": "The Education Enhancement Trust",
+        "line": "A permanent trust fund held for South Dakota’s students, invested by the South Dakota Investment Council.",
+        "src": "sdic"
+      },
+      {
+        "figure": "$457.8m",
+        "money": true,
+        "name": "The school and public lands fund",
+        "line": "The permanent fund of the State’s school and public lands, invested for South Dakota’s public schools.",
+        "src": "sdic"
+      },
+      {
+        "figure": "$392.3m",
+        "money": true,
+        "name": "The Dakota Cement Trust",
+        "line": "A permanent State trust invested by the South Dakota Investment Council, earning for the State every year.",
+        "src": "sdic"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "South Dakotans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect South Dakota, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "1,450",
+        "label": "people without a home on one night, January 2025, up 45.7% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "binding",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "risk",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of South Dakota’s 66 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect South Dakota, in order.",
+    "line": "Education first: fewer South Dakota fourth graders read at the Proficient level than the national average.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Education",
+        "status": "binding",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Use the earnings of the Education Enhancement Trust for a reading outcome contract, paid only for measured gains in fourth-grade reading, starting in Oglala Lakota County.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "risk",
+        "challenge": "computed:uninsured of South Dakotans had no health insurance in 2025, above the national computed:uninsured_us.",
+        "advises": "Enrol every eligible family when they apply for food help, with one check for SNAP and health coverage, starting in the counties with the most people uninsured.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of South Dakotans lived below the poverty line in 2025, level with the national computed:poverty_us: holding, but 57.6% of the people of Oglala Lakota County live below it.",
+        "advises": "Put the Dakota Cement Trust’s yearly earnings behind a jobs outcome contract, paid only for each resident moved into a steady job above the poverty line, starting in Oglala Lakota County.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, 2022–2024) and shelter (1,450 without a home on one night, January 2025, up 45.7% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "South Dakota already invests in its people.",
+    "line": "Programs on record that Perfect South Dakota can build on.",
+    "items": [
+      {
+        "figure": "$189.5m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "Awarded to the State for rural care in fiscal 2026.",
+        "year": "2026",
+        "src": "rht"
+      },
+      {
+        "figure": "$59.4m",
+        "prefix": "",
+        "money": true,
+        "name": "Homes to rent",
+        "line": "Awarded by South Dakota Housing in December 2025 to build and repair rental homes, from Sioux Falls to Pine Ridge.",
+        "year": "2025",
+        "src": "sdh"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A SNAP bill held at zero, and how to keep it there.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$0",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "2.47%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "0%",
+        "label": "share of benefits the State pays while the rate stays under 6%",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Hold the error rate under 6%: at 6% or above the State would pay about $10m a year. South Dakota paid only 2.47% of SNAP dollars in error in 2025, so the State can keep its share of benefits at zero by checking every case before it is paid and auditing every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect South Dakota with us.",
+    "line": "State leaders, the South Dakota Investment Council and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, South Dakota counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, South Dakota 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/SD-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "sdic": {
+      "label": "South Dakota Investment Council, Assets Managed as of 30 June 2026: South Dakota Retirement System $16,384.6 million, Education Enhancement Trust $842.5 million, School and Public Lands $457.8 million, Dakota Cement Trust $392.3 million, total $21,615.8 million",
+      "url": "https://sdic.sd.gov/docs/Assets-Managed-asof_09-14-26.pdf",
+      "short": "SD Investment Council, 2026"
+    },
+    "rht": {
+      "label": "Centers for Medicare & Medicaid Services, CMS Announces $50 Billion in Awards to Strengthen Rural Health in All 50 States (29 December 2025): South Dakota, $189,477,607 for fiscal 2026",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    },
+    "sdh": {
+      "label": "South Dakota Housing, Awarding More Than $60 Million for Affordable Housing (10 December 2025): $59.4 million awarded for rental housing construction and rehabilitation, plus $742,500 to nine assistance programs",
+      "url": "https://www.sdhousing.org/news-blog/affordable-housing-awards-2025",
+      "short": "South Dakota Housing, 2025"
+    }
+  }
+}

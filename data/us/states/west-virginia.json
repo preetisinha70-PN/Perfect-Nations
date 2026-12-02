@@ -1,0 +1,294 @@
+{
+  "slug": "west-virginia",
+  "name": "West Virginia",
+  "abbr": "WV",
+  "fips": "54",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of West Virginia (perfectstates.com/west-virginia/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/west-virginia/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect West Virginia, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect West Virginia · Perfect States",
+    "line": "A computed:gdp_words economy where computed:poverty of West Virginians live below the poverty line, against computed:poverty_us nationally.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of West Virginia to have the seven basic standards of living, and how West Virginia can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$32.0bn",
+        "label": "The Investment Management Board, 30 June 2026",
+        "money": true,
+        "src": "wvimb"
+      },
+      {
+        "value": "computed:poverty",
+        "label": "Below the poverty line, 2025",
+        "money": false,
+        "src": "acs_pov"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths West Virginia already owns.",
+    "line": "Each belongs to West Virginians today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$32.0bn",
+        "money": true,
+        "name": "The State’s invested funds",
+        "line": "Assets managed by the West Virginia Investment Management Board, $26.1bn of them for public pension plans.",
+        "src": "wvimb",
+        "lead": true
+      },
+      {
+        "figure": "$1.48bn",
+        "money": true,
+        "name": "The rainy day funds",
+        "line": "The Revenue Shortfall Reserve Fund and its Part B at 30 June 2026.",
+        "src": "rsrf"
+      },
+      {
+        "figure": "$534.9m",
+        "money": true,
+        "name": "The minerals",
+        "line": "Severance taxes on coal, gas and oil paid to the General Revenue Fund in fiscal 2026.",
+        "src": "sev"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "West Virginians on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect West Virginia, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "risk",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "1,925",
+        "label": "people without a home on one night, January 2025, up 37.8% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "binding",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of West Virginia’s 55 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect West Virginia, in order.",
+    "line": "Livelihood first: about one West Virginian in six lives below the poverty line, and income lifts every other standard.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Livelihood",
+        "status": "binding",
+        "challenge": "computed:poverty of West Virginians lived below the poverty line in 2025; 34.2% in McDowell County (2020–2024).",
+        "advises": "Put a share of severance tax income into an enterprise fund for the coalfield counties, starting in McDowell County, investing in jobs and training and paid back from the growth it creates.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Fund an outcome contract for early reading, paid only for measured gains, from the interest the rainy day funds earn.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "risk",
+        "challenge": "computed:food of households were food insecure in 2022–2024, above the national computed:food_us.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into a food fund with West Virginia food banks and grocers, starting in McDowell County.",
+        "src": "usda"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance) and shelter (1,925 without a home on one night, January 2025), with water and energy measured next."
+  },
+  "capital": {
+    "title": "West Virginia already shares its mineral wealth.",
+    "line": "Programs on record that Perfect West Virginia can build on.",
+    "items": [
+      {
+        "figure": "$51.5m",
+        "prefix": "about",
+        "money": true,
+        "name": "Severance tax for local governments",
+        "line": "Distributed to counties and municipalities in fiscal 2026.",
+        "year": "2026",
+        "src": "sev"
+      },
+      {
+        "figure": "$199.5m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "The State’s first-year federal award for rural health care, $199,476,099 for fiscal 2026.",
+        "year": "2026",
+        "src": "rhtp"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $30m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$30m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "6.69%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "5%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 6% and the State pays nothing, about $30m a year saved. Build AI checks into case review in all 55 counties to bring the error rate under 6%, where the State pays no share, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect West Virginia with us.",
+    "line": "State leaders, the Investment Management Board and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, West Virginia counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, West Virginia 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/WV-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "wvimb": {
+      "label": "West Virginia Investment Management Board, Participant Plan Performance Report, 30 June 2026: total assets of $32.04 billion, of which $26.07 billion in defined benefit pension plans",
+      "url": "https://wvimb.org/wp-content/uploads/2026/06/2026-06-Participant-Plan-Performance-Report-Final.pdf",
+      "short": "WVIMB, 2026"
+    },
+    "rsrf": {
+      "label": "West Virginia State Budget Office, Revenue Shortfall Reserve Funds, fiscal year ended 30 June 2026: Revenue Shortfall Reserve Fund $814.9 million and Part B $665.9 million, total $1.48 billion",
+      "url": "https://www.wvlegislature.gov/legisdocs/reports/agency/B02_FY_2026_27069.pdf",
+      "short": "State Budget Office, 2026"
+    },
+    "sev": {
+      "label": "West Virginia State Treasurer, Treasurer Pack releases severance tax impact report (10 November 2026): $534.9 million in severance taxes to the General Revenue Fund and nearly $51.5 million to counties and municipalities in fiscal 2026",
+      "url": "https://wvtreasury.gov/About/Press-Releases/details/treasurer-pack-releases-severance-tax-impact-report",
+      "short": "WV Treasurer, 2026"
+    },
+    "rhtp": {
+      "label": "Centers for Medicare & Medicaid Services, CMS announces $50 billion in awards to strengthen rural health in all 50 states (29 December 2025): fiscal 2026 Rural Health Transformation Program awards by state",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}

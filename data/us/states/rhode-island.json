@@ -1,0 +1,294 @@
+{
+  "slug": "rhode-island",
+  "name": "Rhode Island",
+  "abbr": "RI",
+  "fips": "44",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Rhode Island (perfectstates.com/rhode-island/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/rhode-island/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Rhode Island, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Rhode Island · Perfect States",
+    "line": "A computed:gdp_words economy where 2,373 Rhode Islanders had no home on one night in January 2025, more than twice as many as in 2019.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Rhode Island to have the seven basic standards of living, and how Rhode Island can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$13.5bn",
+        "label": "The Employees’ Retirement System, 30 June 2026",
+        "money": true,
+        "src": "ersri"
+      },
+      {
+        "value": "2,373",
+        "label": "People without a home on one night, January 2025",
+        "money": false,
+        "src": "hud"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Rhode Island already owns.",
+    "line": "Each belongs to Rhode Islanders today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$13.5bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The Employees’ Retirement System of Rhode Island, invested for teachers, state and municipal workers, at a record high after a 14.02% return in fiscal 2026.",
+        "src": "ersri",
+        "lead": true
+      },
+      {
+        "figure": "$839m",
+        "money": true,
+        "name": "The retiree health trust",
+        "line": "The State’s trust for retiree health care, invested alongside the pension fund, 30 June 2026.",
+        "src": "ersri"
+      },
+      {
+        "figure": "$310.7m",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Budget Stabilization and Cash Reserve Account at the close of fiscal 2026, set aside for hard years.",
+        "src": "ri_bsf"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Rhode Islanders on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Rhode Island, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "2,373",
+        "label": "people without a home on one night, January 2025, up 124.9% since 2019",
+        "status": "binding",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Rhode Island’s 5 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Rhode Island, in order.",
+    "line": "Shelter first: the number of Rhode Islanders without a home has more than doubled since 2019.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Shelter",
+        "status": "binding",
+        "challenge": "2,373 Rhode Islanders had no home on one night in January 2025, up 124.9% since 2019.",
+        "advises": "Put general obligation bond proceeds for housing into supportive homes, with an outcome contract that pays providers only when people stay housed.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "hold",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, above the national computed:reading_us.",
+        "advises": "Use an outcome contract for early reading in Providence County, paid only for measured gains.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Rhode Islanders lived below the poverty line in 2025, below the national computed:poverty_us; 13.4% in Providence County (2020–2024).",
+        "advises": "Invest in jobs and training in Providence County, paid on measured gains in earnings.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure) and health (computed:uninsured without health insurance), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Rhode Island already invests in housing.",
+    "line": "Programs on record that Perfect Rhode Island can build on.",
+    "items": [
+      {
+        "figure": "$221.4m",
+        "prefix": "",
+        "money": true,
+        "name": "Housing and infrastructure bonds",
+        "line": "General obligation bonds sold on 7 April 2026 for housing, infrastructure and communities, rated AA+, Aa2 and AA.",
+        "year": "2026",
+        "src": "ri_go"
+      },
+      {
+        "figure": "$156.2m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "Federal funding awarded to Rhode Island for rural and community care in fiscal 2026.",
+        "year": "2026",
+        "src": "rht"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $50m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$50m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "12.42%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "15%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 10% and the share falls to 10%; under 8%, to 5%, about $33m a year saved. Build AI checks into the State’s eligibility system, starting in Providence County, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Rhode Island with us.",
+    "line": "State leaders, the General Treasurer, the Employees’ Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Rhode Island counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Rhode Island 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/RI-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "ri_go": {
+      "label": "Rhode Island Office of the General Treasurer, RI general obligation bond sale success (6 May 2026): $221.36 million sold on 7 April 2026 ($149.06 million tax-exempt, $72.3 million taxable), rated Fitch AA+, Moody’s Aa2, S&P AA",
+      "url": "https://treasury.ri.gov/press-releases/ri-general-obligation-bond-sale-success-reflecting-states-strong-credit-and-outlook",
+      "short": "RI Treasury, 2026"
+    },
+    "ersri": {
+      "label": "Rhode Island Office of the General Treasurer, RI pension and OPEB funds deliver strong performance in FY26 (6 August 2026): pension fund at an all-time high of $13.5 billion in assets at 30 June 2026, a 14.02% return; OPEB fund of $839 million",
+      "url": "https://treasury.ri.gov/press-releases/ri-pension-and-opeb-funds-deliver-strong-performance-fy26",
+      "short": "RI Treasury, 2026"
+    },
+    "ri_bsf": {
+      "label": "Rhode Island House Fiscal Advisory Staff, FY 2027 Budget as Enacted and FY 2026 Final Summary (2026): Budget Stabilization and Cash Reserve Account, final fiscal 2026 balance of $310,731,720",
+      "url": "https://rilegislature.gov/housefiscalreport/2020/FY%202027%20Budget%20as%20Enacted%20-%20FY%202026%20Final%20Summary.pdf",
+      "short": "RI House Fiscal Staff, 2026"
+    },
+    "rht": {
+      "label": "Centers for Medicare & Medicaid Services, CMS announces $50 billion in awards to strengthen rural health in all 50 states (29 December 2025): Rhode Island fiscal 2026 award of $156,169,931",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}

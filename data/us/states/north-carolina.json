@@ -1,0 +1,289 @@
+{
+  "slug": "north-carolina",
+  "name": "North Carolina",
+  "abbr": "NC",
+  "fips": "37",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of North Carolina (perfectstates.com/north-carolina/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/north-carolina/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect North Carolina, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect North Carolina · Perfect States",
+    "line": "A computed:gdp_words economy where computed:poverty of North Carolinians lived below the poverty line in 2025.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of North Carolina to have the seven basic standards of living, and how North Carolina can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$150bn",
+        "label": "The North Carolina Retirement Systems, 18 August 2026",
+        "money": true,
+        "src": "ncia"
+      },
+      {
+        "value": "computed:poverty",
+        "label": "Below the poverty line, 2025",
+        "money": false,
+        "src": "acs_pov"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths North Carolina already owns.",
+    "line": "Each belongs to North Carolinians today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$150bn",
+        "money": true,
+        "name": "The public pension fund",
+        "line": "The North Carolina Retirement Systems, held for the State’s teachers, public employees and local government workers, reached $150bn on 18 August 2026.",
+        "src": "ncia",
+        "lead": true
+      },
+      {
+        "figure": "$45.6bn",
+        "money": true,
+        "name": "The State’s cash",
+        "line": "Cash management assets invested by the North Carolina Investment Authority, within more than $219bn managed in all in June 2026.",
+        "src": "ncia"
+      },
+      {
+        "figure": "$21.5bn",
+        "money": true,
+        "name": "The supplemental retirement plans",
+        "line": "The State’s 401(k), 457 and 403(b) savings plans for public workers.",
+        "src": "ncia"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "North Carolinians on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect North Carolina, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "15,512",
+        "label": "people without a home on one night, January 2025, up 66.5% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "binding",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of North Carolina’s 100 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect North Carolina, in order.",
+    "line": "Livelihood first: 1,316,451 North Carolinians lived below the poverty line in 2025, more than the national share.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Livelihood",
+        "status": "binding",
+        "challenge": "computed:poverty of North Carolinians lived below the poverty line in 2025, above the national computed:poverty_us.",
+        "advises": "Set up a jobs outcome contract, paid from the State’s cash returns only for each resident moved into a steady job above the poverty line, starting in Robeson County.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "hold",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, level with the national computed:reading_us: holding, not yet ahead.",
+        "advises": "Fund a reading outcome contract with school districts and partners, paid only for measured gains in fourth-grade reading, county by county.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "hold",
+        "challenge": "computed:uninsured of North Carolinians had no health insurance in 2025, level with the national computed:uninsured_us.",
+        "advises": "Enrol every eligible family when they apply for food help, with one check for SNAP and health coverage, paid for by the savings from SNAP accuracy.",
+        "src": "acs_hi"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, 2022–2024) and shelter (15,512 without a home on one night, January 2025, up 66.5% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "North Carolina already invests in its people.",
+    "line": "Programs on record that Perfect North Carolina can build on.",
+    "items": [
+      {
+        "figure": "$8.3m",
+        "prefix": "up to",
+        "money": true,
+        "name": "Affordable housing bonds",
+        "line": "Conduit revenue bonds approved by the Local Government Commission on 1 December 2026 for 85 affordable homes in Mecklenburg County.",
+        "year": "2026",
+        "src": "lgc_housing"
+      },
+      {
+        "figure": "$213.0m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "The State’s first-year federal award for rural health care, $213,008,356 for fiscal 2026.",
+        "year": "2026",
+        "src": "rhtp"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $140m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$140m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "7.36%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "5%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 6% and the State pays nothing, about $140m a year saved. North Carolina runs SNAP through its 100 county social services departments, so one AI check across every county can review cases before they are paid, audited every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect North Carolina with us.",
+    "line": "State leaders, the North Carolina Investment Authority and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, North Carolina counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, North Carolina 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/NC-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "ncia": {
+      "label": "North Carolina Department of State Treasurer, North Carolina Investment Authority Hits Assets Milestone (28 August 2026): over $219 billion under management in June 2026; the North Carolina Retirement Systems reached $150 billion on 18 August 2026; $45.6 billion in cash management; $21.5 billion in Supplemental Retirement Plans",
+      "url": "https://www.nctreasurer.gov/news/press-releases/2026/08/28/north-carolina-investment-authority-hits-assets-milestone",
+      "short": "NC Treasurer, 2026"
+    },
+    "lgc_housing": {
+      "label": "North Carolina Department of State Treasurer, LGC Approves Financing for Affordable Housing, Technology and Municipal Equipment (1 December 2026): up to $8.3 million in conduit revenue bonds for the 85-unit Weddington Road Apartments",
+      "url": "https://www.nctreasurer.gov/news/press-releases/2026/12/01/lgc-approves-financing-affordable-housing-technology-and-municipal-equipment",
+      "short": "NC Treasurer, 2026"
+    },
+    "rhtp": {
+      "label": "Centers for Medicare & Medicaid Services, CMS announces $50 billion in awards to strengthen rural health in all 50 states (29 December 2025): fiscal 2026 Rural Health Transformation Program awards by state",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}

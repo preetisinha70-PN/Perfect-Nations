@@ -1,0 +1,320 @@
+{
+  "slug": "michigan",
+  "name": "Michigan",
+  "abbr": "MI",
+  "fips": "26",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Michigan (perfectstates.com/michigan/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/michigan/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Michigan, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Michigan · Perfect States",
+    "line": "A computed:gdp_words economy where only computed:reading of fourth graders read at the NAEP Proficient level in 2024.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Michigan to have the seven basic standards of living, and how Michigan can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$94.4bn",
+        "label": "The Michigan Public School Employees’ Retirement System, 30 September 2025",
+        "money": true,
+        "src": "mpsers"
+      },
+      {
+        "value": "computed:reading",
+        "label": "Fourth graders reading at NAEP Proficient, 2024",
+        "money": false,
+        "src": "naep"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths Michigan already owns.",
+    "line": "Each belongs to Michiganders today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$94.4bn",
+        "money": true,
+        "name": "The school employees’ pension fund",
+        "line": "The Michigan Public School Employees’ Retirement System, with pension and retiree health assets held for 401,481 members at 30 September 2025.",
+        "src": "mpsers",
+        "lead": true
+      },
+      {
+        "figure": "$2.2bn",
+        "money": true,
+        "name": "The Rainy Day Fund",
+        "line": "The Budget Stabilization Fund, projected at the close of fiscal 2026, a historic high.",
+        "src": "bsf"
+      },
+      {
+        "figure": "4 million acres",
+        "money": false,
+        "name": "The state forests",
+        "line": "Nearly 4 million acres of state forest land managed by the Department of Natural Resources.",
+        "src": "mi_forest"
+      },
+      {
+        "figure": "$1.4bn",
+        "money": true,
+        "name": "The Natural Resources Trust Fund",
+        "line": "Granted across more than 3,000 projects since 1976, paid for by royalties on state-owned oil, gas and minerals.",
+        "src": "mnrtf"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Michiganders on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Michigan, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "risk",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "10,155",
+        "label": "people without a home on one night, January 2025, up 18.4% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "binding",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "risk",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Michigan’s 83 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Michigan, in order.",
+    "line": "Education first: one fourth grader in four reads at the Proficient level, below the nation.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Education",
+        "status": "binding",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Turn part of the $502m literacy plan into an outcome contract, paid to districts and tutoring partners only for measured gains in fourth-grade reading.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "risk",
+        "challenge": "computed:food of households were food insecure in 2022–2024, above the national computed:food_us.",
+        "advises": "Build on free school meals: put the savings from SNAP accuracy into a summer and weekend food fund with Michigan food banks, county by county.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "risk",
+        "challenge": "computed:poverty of Michiganders lived below the poverty line in 2025, above the national computed:poverty_us.",
+        "advises": "Link the Michigan Achievement Scholarship to employers in an outcome contract, paid only when a graduate holds a job above the poverty line a year later.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance, 2025) and shelter (10,155 without a home on one night, January 2025), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Michigan already invests in its children.",
+    "line": "Programs on record that Perfect Michigan can build on.",
+    "items": [
+      {
+        "figure": "$502m",
+        "prefix": "",
+        "money": true,
+        "name": "The literacy plan",
+        "line": "Fiscal 2027 funding for pre-K, science-of-reading training for teachers, tutoring and summer learning.",
+        "year": "2027",
+        "src": "mi_edu"
+      },
+      {
+        "figure": "$200m",
+        "prefix": "",
+        "money": true,
+        "name": "Free school meals",
+        "line": "Breakfast and lunch for about 1.4 million public school students in fiscal 2027.",
+        "year": "2027",
+        "src": "mi_edu"
+      },
+      {
+        "figure": "$532m",
+        "prefix": "",
+        "money": true,
+        "name": "The Michigan Achievement Scholarship",
+        "line": "Help with college and training costs for Michigan students in fiscal 2027.",
+        "year": "2027",
+        "src": "mi_edu"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $300m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$300m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "9.89%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $150m a year saved. Michigan already reviews SNAP payments with AI before they are issued, so the next step is to publish how the tool performs and audit it every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Michigan with us.",
+    "line": "State leaders, the Department of Treasury and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Michigan counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Michigan 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/MI-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "mpsers": {
+      "label": "Michigan Public School Employees’ Retirement System, Annual Comprehensive Financial Report, fiscal year ended 30 September 2025: total plan net position $94.4 billion (pension $78.7 billion), 401,481 members",
+      "url": "https://audgen.michigan.gov/wp-content/uploads/2026/03/9-30-25-MPSERS-ACFR.pdf",
+      "short": "MPSERS, 2026"
+    },
+    "bsf": {
+      "label": "Michigan House Fiscal Agency, Budget Stabilization Fund (June 2026): balance projected at $2,236.9 million at the close of fiscal 2025–26",
+      "url": "https://www.house.mi.gov/HFA/PDF/FiscalSnapshot/Budget_Stabilization_Fund.pdf",
+      "short": "House Fiscal Agency, 2026"
+    },
+    "mi_forest": {
+      "label": "Michigan Department of Natural Resources, Forestry: nearly 4 million acres of state forest lands",
+      "url": "https://www.michigan.gov/dnr/managing-resources/forestry",
+      "short": "Michigan DNR"
+    },
+    "mnrtf": {
+      "label": "Michigan Department of Natural Resources, 50 years and counting: Michigan Natural Resources Trust Fund (3 March 2026): nearly $1.4 billion across more than 3,000 allocations",
+      "url": "https://www.michigan.gov/dnr/about/newsroom/releases/2026/03/03/50-years-and-counting-michigan-natural-resources-trust-fund",
+      "short": "Michigan DNR, 2026"
+    },
+    "mi_edu": {
+      "label": "Office of the Governor of Michigan, Whitmer signs education budget to help every kid read, eat and succeed (21 July 2026): $502 million for literacy, $200 million for free school meals, $532 million for the Michigan Achievement Scholarship, fiscal 2027",
+      "url": "https://michigan.gov/whitmer/news/press-releases/2026/07/21/whitmer-signs-education-budget-to-help-every-kid-read-eat-and-succeed",
+      "short": "Governor of Michigan, 2026"
+    },
+    "mi_ai": {
+      "label": "Michigan Public, ACLU of Michigan questions use of AI in assessing SNAP payments across the state (2 August 2026)",
+      "url": "https://www.michiganpublic.org/health/2026-08-02/aclu-of-michigan-questions-use-of-ai-in-assessing-snap-payments-across-the-state",
+      "short": "Michigan Public, 2026"
+    }
+  }
+}

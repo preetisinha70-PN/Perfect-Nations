@@ -1,0 +1,312 @@
+{
+  "slug": "tennessee",
+  "name": "Tennessee",
+  "abbr": "TN",
+  "fips": "47",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Tennessee (perfectstates.com/tennessee/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/tennessee/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Tennessee, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Tennessee · Perfect States",
+    "line": "A computed:gdp_words economy where computed:uninsured of Tennesseans had no health insurance in 2025, above the national computed:uninsured_us.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Tennessee to have the seven basic standards of living, and how Tennessee can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$74.9bn",
+        "label": "The Tennessee Consolidated Retirement System, 30 June 2025",
+        "money": true,
+        "src": "tcrs"
+      },
+      {
+        "value": "computed:uninsured",
+        "label": "Without health insurance, 2025",
+        "money": false,
+        "src": "acs_hi"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Tennessee already owns.",
+    "line": "Each belongs to Tennesseans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$74.9bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The Tennessee Consolidated Retirement System, invested for teachers, state and local workers, with a 10.2% return in fiscal 2025.",
+        "src": "tcrs",
+        "lead": true
+      },
+      {
+        "figure": "$2.2bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The State’s reserve for hard years, raised above $2.2bn by a further $20m in the 2026 session.",
+        "src": "tn_session"
+      },
+      {
+        "figure": "16 forests",
+        "money": false,
+        "name": "The state forests",
+        "line": "Sixteen state forests, from the mountain coves of East Tennessee to the Mississippi bottomlands, managed by the Division of Forestry.",
+        "src": "tn_forests"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Tennesseans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Tennessee, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "8,850",
+        "label": "people without a home on one night, January 2025, up 18.5% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "binding",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "risk",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Tennessee’s 95 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Tennessee, in order.",
+    "line": "Health first: Tennessee has more people without health insurance than the nation, and the rural health award gives the State a way to close the gap.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Health",
+        "status": "binding",
+        "challenge": "computed:uninsured of Tennesseans had no health insurance in 2025, above the national computed:uninsured_us.",
+        "advises": "Join the $206.9m rural health award to the $125m in capital projects and pay rural clinics on an outcome contract for every uninsured adult they enrol and keep in care, starting in Hancock County.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "risk",
+        "challenge": "computed:poverty of Tennesseans lived below the poverty line in 2025, above the national computed:poverty_us; 32.2% in Hancock County (2020–2024).",
+        "advises": "Invest part of the Rural Development Fund in jobs and training in Hancock County and its neighbours, paid only when residents hold work above the poverty line for a full year.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "hold",
+        "challenge": "computed:food of households were food insecure in 2022–2024, level with the national computed:food_us: a level to hold.",
+        "advises": "Put the savings from SNAP accuracy into a food fund with Tennessee food banks and grocers, paid for meals delivered in all 95 counties.",
+        "src": "usda"
+      }
+    ],
+    "hold": "Phase 3, hold the line: education (computed:reading of fourth graders reading at NAEP Proficient, above the nation) and shelter (8,850 without a home on one night, January 2025, up 18.5% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Tennessee already invests in rural health.",
+    "line": "Programs on record that Perfect Tennessee can build on.",
+    "items": [
+      {
+        "figure": "$206.9m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "Federal funding awarded to Tennessee for rural care in fiscal 2026.",
+        "year": "2026",
+        "src": "rht"
+      },
+      {
+        "figure": "$125m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health capital projects",
+        "line": "Targeted capital projects to expand the rural health models of the Rural Health Transformation Program.",
+        "year": "2026",
+        "src": "tn_session"
+      },
+      {
+        "figure": "$20.5m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health clinics",
+        "line": "State support for rural health clinics paid on cost-based reimbursement.",
+        "year": "2026",
+        "src": "tn_session"
+      },
+      {
+        "figure": "$20m",
+        "prefix": "",
+        "money": true,
+        "name": "Workforce housing",
+        "line": "Funding for the Tennessee Housing Development Agency to build workforce homes with private partners.",
+        "year": "2026",
+        "src": "tn_session"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $160m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$160m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "9.44%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $80m a year saved. Build AI checks into the State’s eligibility system across all 95 counties, starting where error rates run highest, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Tennessee with us.",
+    "line": "State leaders, the Tennessee Consolidated Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Tennessee counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Tennessee 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/TN-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "tcrs": {
+      "label": "Tennessee Department of Treasury, Tennessee Consolidated Retirement System reports strong 10.2% investment return for FY25: total assets of $74.9 billion at 30 June 2025",
+      "url": "https://treasury.tn.gov/tennessee-consolidated-retirement-system-reports-strong-102-investment-return-for-fy25",
+      "short": "Tennessee Treasury, 2025"
+    },
+    "tn_session": {
+      "label": "Office of the Governor of Tennessee, Gov. Lee marks the close of the 2026 legislative session (23 April 2026): $20 million to the Rainy Day Fund, bringing reserves to more than $2.2 billion; $125 million for targeted capital projects expanding Rural Health Transformation Program models; $20.5 million for Rural Health Clinics; $20 million to the Tennessee Housing Development Agency for workforce housing; $15 million for the Rural Development Fund",
+      "url": "https://www.tn.gov/governor/news/2026/4/23/gov--lee-marks-the-close-of-the-2026-legislative-session.html",
+      "short": "Office of the Governor, 2026"
+    },
+    "tn_forests": {
+      "label": "Tennessee Department of Agriculture, Tennessee state forests meet high bar for sustainable management (4 March 2026): Tennessee’s 16 state forests",
+      "url": "https://www.tn.gov/agriculture/news/2026/3/4/tennessee-state-forests-meet-high-bar-for-sustainable-management.html",
+      "short": "Tennessee Department of Agriculture, 2026"
+    },
+    "rht": {
+      "label": "Centers for Medicare & Medicaid Services, CMS announces $50 billion in awards to strengthen rural health in all 50 states (29 December 2025): Tennessee fiscal 2026 award of $206,888,882",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}
