@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Build perfectstates.com, the website of Perfect States, v1.0 (2 Dec 2026).
+
+Preeti Sinha, President and CEO, 2 Dec 2026: "We are now going to move the state files over to perfectstates.com."
+
+  python3 tools/build_perfect_states_site.py      writes sites/perfectstates/ (also run by build_us_state.py and
+                                                  build_us_states.py after every build)
+
+Reads the one-file pages the Perfect States builders write:
+  pages/us-states.html        the home page (the golden map of the 50 states, every state in one line)
+  pages/us-<slug>.html        each open state blueprint: every pn-us-<slug> key in pages/manifest.json
+and wraps each in a whole web page: the head (title, description, canonical address, sharing tags), the Barlow type
+served from the site itself (assets/fonts, SIL Open Font License), the Perfect States header and footer.
+
+Writes sites/perfectstates/: index.html, <slug>/index.html, 404.html, sitemap.xml, robots.txt, favicon.svg and
+.htaccess. The fonts in assets/fonts are kept in the repository. The perfectstates-site workflow copies the folder to
+the branch perfectstates-site, which the perfectstates.com website on Hostinger deploys. No WordPress, no plugin:
+plain pages, so the site is fast and a merged pull request is the only way to change it.
+"""
+import html
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import us_extras  # noqa: E402
+
+PAGES = ROOT / 'pages'
+OUT = ROOT / 'sites' / 'perfectstates'
+SITE = us_extras.SITE
+PN = 'https://perfectnations.com'
+FONTS = [('Barlow Condensed', 'barlow-condensed', (400, 500, 600, 700, 800)),
+         ('Barlow Semi Condensed', 'barlow-semi-condensed', (400, 500, 600, 700))]
+STAR = 'M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z'
+
+
+def ent(s):
+    return us_extras.ent(s)
+
+
+def text_of(fragment):
+    t = re.sub(r'<[^>]+>', ' ', fragment)
+    t = html.unescape(t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def open_states():
+    man = json.loads((PAGES / 'manifest.json').read_text(encoding='utf-8'))
+    names = {s['slug']: s['name'] for s in json.loads((ROOT / 'data' / 'us-states.json').read_text(encoding='utf-8'))['states']}
+    out = []
+    for k in sorted(man.get('pages', {})):
+        m = re.match(r'^pn-us-([a-z0-9-]+)$', k)
+        if m and (PAGES / ('us-%s.html' % m.group(1))).exists():
+            out.append((m.group(1), names[m.group(1)]))
+    return out
+
+
+def mark(cls='ps-mark'):
+    return ('<svg class="%s" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0B3D45"/>'
+            '<circle cx="16" cy="16" r="11.2" fill="none" stroke="#E3C258" stroke-width="1.2" opacity=".7"/>'
+            '<path transform="translate(4 4)" d="%s" fill="#E3C258"/></svg>') % (cls, STAR)
+
+
+CHROME = r'''
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Condensed",Arial,sans-serif; overflow-x:hidden; overflow-x:clip; }
+:root{ --pn-font-heading:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --pn-font-body:"Barlow Semi Condensed",Arial,sans-serif; }
+.ps-skip{ position:absolute; left:-9999px; top:0; z-index:99; padding:10px 16px; background:#E3C258; color:#1A140C; font-weight:700; }
+.ps-skip:focus{ left:12px; top:12px; }
+.ps-hd{ position:sticky; top:0; z-index:50; background:#0B3D45; color:#F4ECD8; border-bottom:1px solid rgba(227,194,88,.35); font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; }
+.ps-hd__in{ display:flex; align-items:center; gap:18px; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px); height:64px; }
+.ps-brand{ display:flex; align-items:center; gap:11px; color:#F4ECD8; text-decoration:none; margin-right:auto; min-width:0; }
+.ps-mark{ width:34px; height:34px; flex:none; display:block; }
+.ps-brand__w{ display:flex; flex-direction:column; line-height:1; min-width:0; }
+.ps-brand__t{ font-size:1.42rem; font-weight:700; letter-spacing:.01em; white-space:nowrap; }
+.ps-brand__s{ margin-top:4px; font-size:.6rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.66); white-space:nowrap; }
+.ps-nav{ display:flex; align-items:center; gap:4px; }
+.ps-nav > a,.ps-drop > summary{ display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; color:#F4ECD8; text-decoration:none; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; list-style:none; }
+.ps-drop > summary::-webkit-details-marker{ display:none; }
+.ps-drop > summary::after{ content:""; width:6px; height:6px; margin-left:9px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); }
+.ps-nav > a:hover,.ps-drop > summary:hover,.ps-drop[open] > summary{ background:rgba(244,236,216,.08); }
+.ps-nav > a.ps-cta{ margin-left:6px; background:#E3C258; color:#1A140C; }
+.ps-nav > a.ps-cta:hover{ background:#F0D68F; }
+.ps-drop{ position:relative; }
+.ps-drop__p{ position:absolute; right:0; top:calc(100% + 8px); width:min(320px,86vw); margin:0; padding:10px; list-style:none; background:#082A30; border:1px solid rgba(227,194,88,.3); border-radius:14px; box-shadow:0 24px 48px -16px rgba(0,0,0,.6); }
+.ps-drop__p a{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; color:#F4ECD8; text-decoration:none; font-size:1rem; font-weight:600; letter-spacing:.02em; }
+.ps-drop__p a:hover{ background:rgba(244,236,216,.07); }
+.ps-drop__p img{ width:auto; height:18px; border-radius:2px; box-shadow:0 0 0 1px rgba(244,236,216,.25); }
+.ps-drop__p .ps-drop__all{ margin-top:6px; border-top:1px solid rgba(244,236,216,.12); border-radius:0 0 9px 9px; color:#E3C258; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.ps-drop__p .ps-drop__k{ padding:4px 10px 6px; font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.6); }
+.ps-hd a:focus-visible,.ps-hd summary:focus-visible,.ps-ft a:focus-visible{ outline:2px solid #E3C258; outline-offset:2px; }
+.ps-only-phone{ display:none; }
+@media (max-width:760px){
+  .ps-hd__in{ height:56px; gap:8px; }
+  .ps-mark{ width:30px; height:30px; }
+  .ps-brand__t{ font-size:1.22rem; }
+  .ps-brand__s{ font-size:.52rem; letter-spacing:.16em; }
+  .ps-only-laptop{ display:none !important; }
+  .ps-only-phone{ display:block; }
+  .ps-nav > a,.ps-drop > summary{ padding:0 10px; font-size:.72rem; letter-spacing:.12em; }
+  .ps-nav > a.ps-cta{ margin-left:2px; }
+  .ps-drop{ position:static; }
+  .ps-drop__p{ position:fixed; left:12px; right:12px; top:62px; width:auto; max-height:calc(100vh - 80px); overflow:auto; }
+}
+.ps-ft{ background:#082A30; color:rgba(244,236,216,.84); font-size:.95rem; line-height:1.5; }
+.ps-ft__in{ display:grid; gap:24px 40px; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); max-width:1336px; margin:0 auto; padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 18px; }
+.ps-ft__b p{ margin:10px 0 0; max-width:46ch; }
+.ps-ft__brand{ display:flex; align-items:center; gap:10px; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.4rem; font-weight:700; text-decoration:none; }
+.ps-ft__k{ margin:0 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#E3C258; }
+.ps-ft ul{ margin:0; padding:0; list-style:none; display:grid; gap:4px; }
+.ps-ft ul a{ color:#F4ECD8; text-decoration:none; }
+.ps-ft ul a:hover{ text-decoration:underline; text-decoration-color:#E3C258; text-underline-offset:3px; }
+.ps-ft__legal{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:4px 18px; padding-top:16px; border-top:1px solid rgba(244,236,216,.12); font-size:.78rem; color:rgba(244,236,216,.6); }
+@media (max-width:760px){
+  .ps-ft__in{ grid-template-columns:1fr 1fr; gap:20px; }
+  .ps-ft__b{ grid-column:1 / -1; }
+}
+.ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
+.ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8A3A22; }
+.ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0B3D45; }
+.ps-404 a.ps-404__b{ display:inline-flex; margin-top:18px; padding:14px 26px 12px; border-radius:999px; background:#E3C258; color:#1A140C; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; }
+'''
+
+SCRIPT = r'''
+(function(){
+  /* other websites open in a new tab; the menus close on a click outside or Escape */
+  var host = window.location.hostname;
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="http"]'), function (a) {
+    var h = '';
+    try { h = new URL(a.href).hostname; } catch (e) { return; }
+    if (h !== host) {
+      if (!a.target) { a.target = '_blank'; }
+      if (!/noopener/.test(a.rel || '')) { a.rel = ((a.rel || '') + ' noopener').trim(); }
+    }
+  });
+  var drops = document.querySelectorAll('.ps-drop');
+  function closeAll(except) {
+    Array.prototype.forEach.call(drops, function (d) { if (d !== except) { d.removeAttribute('open'); } });
+  }
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest ? e.target.closest('.ps-drop') : null;
+    closeAll(d);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(null); } });
+})();
+'''
+
+
+DEPLOY = r"""#!/bin/sh
+# perfectstates.com: bring the website up to date with the branch perfectstates-site of the Perfect Nations repository.
+# Written by tools/build_perfect_states_site.py; never edit by hand. The website keeps a clone of the branch in
+# public_html/_deploy; a cron job of the hosting account runs this file every 10 minutes:
+#   /bin/sh <public_html>/_deploy/.deploy.sh
+# It fetches the branch, writes its files over the website with Git itself (a separate index, so the clone stays as it
+# is), and removes any file the branch no longer has. The clone and .well-known are never touched.
+set -e
+DIR=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$DIR/.." && pwd)
+cd "$DIR"
+git fetch -q origin perfectstates-site
+git reset -q --hard FETCH_HEAD
+GIT_INDEX_FILE="$DIR/.git/website-index"
+export GIT_INDEX_FILE
+cd "$ROOT"
+git --git-dir="$DIR/.git" --work-tree="$ROOT" read-tree FETCH_HEAD
+git --git-dir="$DIR/.git" --work-tree="$ROOT" checkout-index -a -f
+git --git-dir="$DIR/.git" --work-tree="$ROOT" clean -fdq -e /_deploy/ -e /.well-known/
+"""
+
+
+def font_css():
+    out = []
+    for fam, folder, weights in FONTS:
+        for w in weights:
+            f = '%s-latin-%d-normal.woff2' % (folder, w)
+            if not (OUT / 'assets' / 'fonts' / f).exists():
+                sys.exit('missing font sites/perfectstates/assets/fonts/%s' % f)
+            out.append("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url('/assets/fonts/%s') format('woff2')}" % (fam, w, f))
+    return '\n'.join(out)
+
+
+def header(states):
+    items = ''.join('<li><a href="/%s/"><img src="%s" alt="" width="27" height="18" loading="lazy" decoding="async">%s</a></li>' % (
+        s, us_extras.FLAGCDN % us_extras.symbols()['states'][s]['flag'], ent(n)) for s, n in states)
+    return '''<a class="ps-skip" href="#main">Skip to the page</a>
+<header class="ps-hd">
+  <div class="ps-hd__in">
+    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A Perfect Nations&reg; platform</span></span></a>
+    <nav class="ps-nav" aria-label="Perfect States">
+      <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
+      <details class="ps-drop">
+        <summary>Blueprints</summary>
+        <ul class="ps-drop__p">
+          <li class="ps-drop__k">Open now</li>
+          %s
+          <li><a class="ps-drop__all" href="/#pnus-list">All 50 states</a></li>
+          <li class="ps-only-phone"><a class="ps-drop__all" href="%s/">Perfect Nations</a></li>
+        </ul>
+      </details>
+      <a class="ps-only-laptop" href="%s/">Perfect Nations</a>
+      <a class="ps-cta" href="%s/contact/?about=blueprint&amp;country=United%%20States">Contact</a>
+    </nav>
+  </div>
+</header>''' % (mark(), items, PN, PN, PN)
+
+
+def footer(states):
+    links = ''.join('<li><a href="/%s/">Perfect %s</a></li>' % (s, ent(n)) for s, n in states)
+    return '''<footer class="ps-ft">
+  <div class="ps-ft__in">
+    <div class="ps-ft__b">
+      <a class="ps-ft__brand" href="/">%s Perfect States</a>
+      <p>Designing the prosperity of all 50 American states: what each state owns, what seven basic standards of living cost for every resident, and the capital that closes the gap.</p>
+    </div>
+    <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li></ul></div>
+    <div><p class="ps-ft__k">Perfect Nations</p><ul>
+      <li><a href="%s/">The development finance platform</a></li>
+      <li><a href="%s/blueprints/united-states/">The United States blueprint</a></li>
+      <li><a href="%s/blueprints/">Blueprints of Nations</a></li>
+      <li><a href="%s/contact/">Contact</a></li>
+    </ul></div>
+    <p class="ps-ft__legal"><span>&copy; %d Perfect Nations LLC</span><span>Perfect States is a Perfect Nations&reg; platform</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
+  </div>
+</footer>''' % (mark('ps-mark'), links, PN, PN, PN, PN, date.today().year)
+
+
+def document(path, title, desc, body, states):
+    url = SITE + path
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url, 'description': desc,
+                     'isPartOf': {'@type': 'WebSite', 'name': 'Perfect States', 'url': SITE + '/'},
+                     'publisher': {'@type': 'Organization', 'name': 'Perfect Nations', 'url': PN + '/'}}, ensure_ascii=True)
+    return '''<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s</title>
+<meta name="description" content="%s">
+<link rel="canonical" href="%s">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perfect States">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:url" content="%s">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B3D45">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://flagcdn.com">
+<style>
+%s
+%s
+</style>
+<script type="application/ld+json">%s</script>
+</head>
+<body>
+%s
+<main id="main">
+%s
+</main>
+%s
+<script>%s</script>
+</body>
+</html>
+''' % (ent(title), ent(desc), url, ent(title), ent(desc), url, font_css(), CHROME.strip(), ld, header(states), body, footer(states), SCRIPT.strip())
+
+
+def strip_banner(page):
+    return re.sub(r'^\s*<!--.*?-->\s*', '', page, count=1, flags=re.S)
+
+
+def write(rel, text):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    bad = [c for c in text if ord(c) > 126]
+    if bad:
+        sys.exit('%s: non-ASCII characters %r' % (rel, bad[:5]))
+    p.write_text(text, encoding='utf-8')
+
+
+def main():
+    states = open_states()
+    if not states:
+        sys.exit('no open state blueprint (pn-us-<slug> in pages/manifest.json)')
+    urls = ['/']
+    home = strip_banner((PAGES / 'us-states.html').read_text(encoding='utf-8'))
+    write('index.html', document('/', 'Perfect States | Designing the prosperity of all 50 American states',
+                                 'What each of the 50 American states owns, what seven basic standards of living cost for every resident, '
+                                 'and the capital that closes the gap. A Perfect Nations platform.', home, states))
+    for slug, name in states:
+        page = strip_banner((PAGES / ('us-%s.html' % slug)).read_text(encoding='utf-8'))
+        m = re.search(r'<p class="pnst-line">(.*?)</p>', page, re.S)
+        line = text_of(m.group(1)) if m else ''
+        desc = ('%s Perfect %s: what the state owns, what seven basic standards of living cost for every resident, '
+                'and the capital that closes the gap.' % (line, name)).strip()
+        write('%s/index.html' % slug, document('/%s/' % slug, 'Perfect %s | Perfect States' % name, desc, page, states))
+        urls.append('/%s/' % slug)
+    write('404.html', document('/404.html', 'Page not found | Perfect States', 'This page is not on Perfect States.', '''<section class="ps-404">
+  <p class="ps-404__k">Perfect States</p>
+  <h1>This page is not here.</h1>
+  <p>The address may have changed. Every open state blueprint is on the map of the 50 states.</p>
+  <a class="ps-404__b" href="/">See all 50 states</a>
+</section>''', states))
+    today = date.today().isoformat()
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join(
+        '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, today) for u in urls))
+    write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
+    write('favicon.svg', mark('').replace(' class=""', '').replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"') + '\n')
+    write('.htaccess', '''# perfectstates.com (built by tools/build_perfect_states_site.py; never edit by hand)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RedirectMatch 404 /\\.git
+RedirectMatch 404 ^/_deploy(/|$)
+RedirectMatch 404 /\\.deploy\\.sh$
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\\.perfectstates\\.com$ [NC]
+RewriteRule ^ https://perfectstates.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\\.(woff2|svg)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\\.html$">
+Header set Cache-Control "public, max-age=300, must-revalidate"
+</FilesMatch>
+</IfModule>
+''')
+    write('.deploy.sh', DEPLOY)
+    print('sites/perfectstates: %d pages (%s), 404, sitemap, robots, favicon, .htaccess' % (len(urls), ', '.join(urls)))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the Perfect States page (perfectnations.com/perfect-states/; The 50 States until v1.1) and its data file.
+"""Build the Perfect States page (perfectstates.com, its own website since v1.4 of 2 Dec 2026; perfectnations.com/perfect-states/
+until then; The 50 States until v1.1) and its data file.
 
 Writes two files:
   data/us-states.json     the 50 states: name, postal code, Census region, and three official figures each
@@ -45,7 +46,7 @@ PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 RAW = DATA / 'us' / 'raw'
 HERE = Path(__file__).resolve().parent / 'us'
-VERSION = '1.3'
+VERSION = '1.4'
 
 # Postal codes by FIPS (the Census Bureau's state codes). DC (11) is not a state and is not listed.
 ABBR = {
@@ -433,10 +434,12 @@ def build_page(doc):
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     head = '''<!-- ===========================================================================
 PERFECT NATIONS - PERFECT STATES - THE WHOLE PAGE IN ONE FILE - v%s - %s
-perfectnations.com/perfect-states/ holds ONE Elementor Custom HTML widget (or Custom HTML block) whose root is
-pn-us. The Perfect Nations Live Pages plugin serves this file from GitHub in its place. Never edit this file
-by hand: edit tools/us/ (design and words) or rebuild data/us-states.json, run
-python3 tools/build_us_states.py, and open a pull request.
+The home page of perfectstates.com (root pn-us): tools/build_perfect_states_site.py wraps this file in the page
+sites/perfectstates/index.html, and the perfectstates-site workflow publishes it. Never edit this file by hand: edit
+tools/us/ (design and words) or rebuild data/us-states.json, run python3 tools/build_us_states.py, and open a pull request.
+v1.4: Perfect States moves to its own website, perfectstates.com (Preeti Sinha, President and CEO, 2 Dec 2026: "We are
+now going to move the state files over to perfectstates.com"). Every link to a state blueprint reads
+https://perfectstates.com/<slug>/; perfectnations.com/perfect-states/ and its state pages answer with a 301 to it.
 v1.3: the insignia of the United States: its flag and the motto of its Great Seal, E pluribus unum (Out of many, one),
 over the hero; the open state blueprints as flag chips; and a financing wire of the open states (their bonds, ratings
 and grants, each linked to its source; tools/us_extras.py, data/us/state-wire.json). Preeti Sinha, President and CEO,
@@ -467,6 +470,8 @@ line; 04 the close (ivory). Figures: Census Bureau (population, Vintage 2025; po
         sys.exit('non-ASCII characters in the page: %r' % bad[:5])
     (PAGES / 'us-states.html').write_text(page, encoding='utf-8')
     print('pages/us-states.html: %d characters (%d of them the map)' % (len(page), len(fill['map'])))
+    import build_perfect_states_site  # v1.4: perfectstates.com is rebuilt with the page
+    build_perfect_states_site.main()
 
 
 def main():

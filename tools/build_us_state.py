@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build a Perfect Nations STATE blueprint: perfectnations.com/perfect-states/<slug>/ (first: New York, 10 Nov 2026;
-Connecticut, Alaska, New Mexico, Texas and Mississippi, 25 Nov 2026).
+"""Build a Perfect Nations STATE blueprint: perfectstates.com/<slug>/ (first: New York, 10 Nov 2026;
+Connecticut, Alaska, New Mexico, Texas and Mississippi, 25 Nov 2026; at perfectnations.com/perfect-states/<slug>/ until
+2 Dec 2026, when Perfect States moved to its own website).
 
   python3 tools/build_us_state.py new-york      writes pages/us-<slug>.html (root pn-us-<slug>)
 
@@ -16,9 +17,11 @@ Reads:
                                and the state financing wire (data/us/state-wire.json), shared with /perfect-states/
 A figure written "computed:<name>" in the blueprint file is filled here from those files; nothing is estimated.
 
-The page goes live when pages/manifest.json carries the key pn-us-<slug> with its url; the Perfect States page and the
-header search then turn the state bright gold by themselves. The WordPress page /perfect-states/<slug>/ holds ONE Custom HTML
-block with <div id="pn-us-<slug>"> and a fallback line. Never edit the built page by hand.
+The page goes live when pages/manifest.json carries the key pn-us-<slug> with its url (https://perfectstates.com/<slug>/);
+the Perfect States page and the perfectnations.com header search then turn the state bright gold by themselves. Each build
+also rebuilds the perfectstates.com site (tools/build_perfect_states_site.py, sites/perfectstates/), which the
+perfectstates-site workflow publishes. The old address /perfect-states/<slug>/ on perfectnations.com answers with a 301 to
+the new one. Never edit the built page by hand.
 """
 import csv
 import html
@@ -299,7 +302,7 @@ def build(slug):
   <div class="pnst-in pnst-top">
     <div class="pnst-intro">
       %s
-      <p class="pnst-eb"><a href="https://perfectnations.com/perfect-states/" data-pn-same-tab="1">%s</a></p>
+      <p class="pnst-eb"><a href="https://perfectstates.com/" data-pn-same-tab="1">%s</a></p>
       <h1 class="pnst-h1" id="pnst-h1">%s</h1>
       <p class="pnst-line">%s</p>
       <p class="pnst-sub">%s</p>
@@ -309,7 +312,7 @@ def build(slug):
       <ul class="pnst-figs">%s</ul>
       <div class="pnst-ctas">
         <a class="pnst-btn" href="#pnst-solutions" data-pn-same-tab="1">The solutions</a>
-        <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/perfect-states/">All 50 states</a>
+        <a class="pnst-btn pnst-btn--line" href="https://perfectstates.com/">All 50 states</a>
       </div>
     </div>
   </div>
@@ -432,7 +435,7 @@ def build(slug):
       <div class="pnst-ctas">
         <a class="pnst-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">Request a briefing</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/design-studio/">The ReDesign Studio</a>
-        <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/perfect-states/">All 50 states</a>
+        <a class="pnst-btn pnst-btn--line" href="https://perfectstates.com/">All 50 states</a>
       </div>
     </div>
     <details class="pnst-srcs"><summary>Sources (%d)</summary><ol>%s</ol></details>
@@ -447,16 +450,17 @@ def build(slug):
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     head = '''<!-- ===========================================================================
 PERFECT NATIONS - PERFECT %s (PERFECT STATES) - THE WHOLE PAGE IN ONE FILE - v%s - %s
-perfectnations.com/perfect-states/%s/ holds ONE Custom HTML block whose root is %s. The Perfect Nations Live Pages
-plugin serves this file from GitHub in its place. Never edit this file by hand: edit data/us/states/%s.json (words,
-figures, sources), data/us/intelligence.json (shared) or tools/us/state/ (design), run
-python3 tools/build_us_state.py %s, and open a pull request.
+perfectstates.com/%s/ (root %s). tools/build_perfect_states_site.py wraps this file in the perfectstates.com page
+(sites/perfectstates/%s/index.html). Never edit this file by hand: edit data/us/states/%s.json (words, figures,
+sources), data/us/intelligence.json (shared) or tools/us/state/ (design), run python3 tools/build_us_state.py %s,
+and open a pull request.
 %s
-Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); 01 Assets (ivory); 02 the seven standards and the county map (paper); 03 Solutions,
-in order (ivory); 04 Capital already committed (paper); 05 Perfect Nations Intelligence (Earthrise); the gold line;
-Work with us and Sources (ivory). A standard with no primary state figure is shown as not yet measured.
+Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); 01 Assets (ivory);
+02 the seven standards and the county map (paper); 03 Solutions, in order (ivory); 04 Capital already committed (paper);
+05 Perfect Nations Intelligence (Earthrise); the gold line; Work with us and Sources (ivory). A standard with no primary
+state figure is shown as not yet measured.
 =========================================================================== -->
-''' % (ent(st['name'].upper()), st['version'], today, slug, root, slug, slug, ent('\n'.join(st.get('notes', []))))
+''' % (ent(st['name'].upper()), st['version'], today, slug, root, slug, slug, slug, ent('\n'.join(st.get('notes', []))))
     body = '<div id="%s" data-version="%s">\n%s\n%s%s%s%s%s%s%s%s%s%s\n</div>\n' % (root, st['version'], rule, logo_parts(), hero, wire, symbols, assets, pc, solutions, capital, intel, close)
     page = head + '<style>\n%s\n</style>\n' % css + body + '<script>\n%s\n</script>\n' % js
     ids = re.findall(r'\bid\s*=\s*["\'](pn-[a-z0-9-]+)["\']', page)
@@ -469,6 +473,8 @@ Work with us and Sources (ivory). A standard with no primary state figure is sho
     out.write_text(page, encoding='utf-8')
     print('%s: %d characters; %d counties; %d sources; computed %s' % (out.relative_to(ROOT), len(page), len(cty), len(order),
           ', '.join('%s=%s' % kv for kv in sorted(c.items()))))
+    import build_perfect_states_site  # v1.4 of New York: perfectstates.com is rebuilt with every state
+    build_perfect_states_site.main()
 
 
 if __name__ == '__main__':

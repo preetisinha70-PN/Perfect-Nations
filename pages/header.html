@@ -1,5 +1,8 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v22.7 EARTHRISE - 2026-12-02
+PERFECT NATIONS - CUSTOM HEADER - v22.8 EARTHRISE - 2026-12-02
+v22.8 (Preeti Sinha, President and CEO, 2 Dec 2026: "We are now going to move the state files over to perfectstates.com"):
+  Perfect States (08) opens its own website, https://perfectstates.com/; the search sends Perfect States and every
+  American state there (an open state to its blueprint, perfectstates.com/<slug>/, any other to perfectstates.com/?state=).
 v22.7 (Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States"): Perfect States
   (/perfect-states/) returns to The platform as 08, after Blueprints of Nations; Capital Architecture becomes 09. The
   search already finds Perfect States and every state.
@@ -556,7 +559,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
             <li><a href="https://perfectnations.com/innovators/"><span class="pn-hd__gn">05</span><span class="pn-hd__gt">Innovator Profiles<small>AI, robotics and enterprises already closing the gaps</small></span></a></li>
             <li><a href="https://perfectnations.com/food/"><span class="pn-hd__gn">06</span><span class="pn-hd__gt">BASE: the seven standards<small>Basic Standards for Everyone, from food to livelihood</small></span></a></li>
             <li><a href="https://perfectnations.com/blueprints/"><span class="pn-hd__gn">07</span><span class="pn-hd__gt">Blueprints of Nations<small>What each nation owns, who finances it, and the gap still open</small></span></a></li>
-            <li><a href="https://perfectnations.com/perfect-states/"><span class="pn-hd__gn">08</span><span class="pn-hd__gt">Perfect States<small>A blueprint for each American state</small></span></a></li>
+            <li><a href="https://perfectstates.com/"><span class="pn-hd__gn">08</span><span class="pn-hd__gt">Perfect States<small>perfectstates.com: a blueprint for each American state</small></span></a></li>
             <li><a href="https://perfectnations.com/capital-architecture/"><span class="pn-hd__gn">09</span><span class="pn-hd__gt">Capital Architecture<small>The instruments of innovative financing for development</small></span></a></li>
           </ul>
         </div>
@@ -658,7 +661,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     var liveUS = {};       /* slug: url of an open state blueprint (pn-us-<slug> in the manifest) */
     var PAGES = [
       ['Blueprints', '/blueprints/', 'all nations national blueprints map'],
-      ['Perfect States', '/perfect-states/', 'perfect states 50 states fifty united states usa us america american states state blueprints governors'],
+      ['Perfect States', 'https://perfectstates.com/', 'perfect states 50 states fifty united states usa us america american states state blueprints governors'],
       ['Sovereign Assets', '/sovereign-assets/', 'assets land water forest minerals coast energy wealth'],
       ['Perfect Capita', '/perfect-capita/', 'living line seven standards food water shelter energy education health livelihood cost per person'],
       ['Capital Architecture', '/capital-architecture/', 'finance financing bonds debt swaps guarantees instruments capital investors'],
@@ -712,7 +715,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
             hit = /^pn-bp-([a-z0-9-]+)$/.exec(k);
             if(hit){ live[hit[1]] = true; continue; }
             hit = /^pn-us-([a-z0-9-]+)$/.exec(k);
-            if(hit){ if(p && /^https:\/\/perfectnations\.(?:org|com)\//.test(p.url || '')) liveUS[hit[1]] = p.url; continue; }
+            if(hit){ if(p && /^https:\/\/(?:perfectnations\.(?:org|com)|perfectstates\.com)\//.test(p.url || '')) liveUS[hit[1]] = p.url; continue; }
             if(!p || !p.url || !p.title || seen[p.url]) continue;
             if(/^pn-letter-/.test(k)){ seen[p.url] = 1; EXTRA.push([p.title.replace(/^Letter:\s*/, ''), p.url, 'letter', 'Letter']); }
             else if(/^pn-disp/.test(k)){ seen[p.url] = 1; EXTRA.push([p.title.replace(/^Dispatch No\.\s*\d+:\s*/, ''), p.url, 'dispatch', 'Dispatch']); }
@@ -747,7 +750,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         r = score(STATES[i][1], 'us state usa', q);
         if(r < 0 || r > 1) continue;
         s = liveUS[slug];
-        out.push({ t: STATES[i][1], u: s || SITE + '/perfect-states/?state=' + slug, k: s ? 'State blueprint' : 'U.S. state', g: !!s, r: r, o: 0.5, nw: !!s });
+        out.push({ t: STATES[i][1], u: s || 'https://perfectstates.com/?state=' + slug, k: s ? 'State blueprint' : 'U.S. state', g: !!s, r: r, o: 0.5, nw: !!s });
       }
       for(i = 0; i < PAGES.length; i++){
         r = score(PAGES[i][0], PAGES[i][2], q);
