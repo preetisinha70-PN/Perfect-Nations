@@ -118,6 +118,11 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
   .ps-ft__in{ grid-template-columns:1fr 1fr; gap:20px; }
   .ps-ft__b{ grid-column:1 / -1; }
 }
+.ps-about h2{ margin:34px 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.05; color:#0B3D45; }
+.ps-about p,.ps-about li{ font-size:1.08rem; line-height:1.6; color:#34464A; max-width:66ch; }
+.ps-about ol{ padding-left:1.2em; }
+.ps-about li{ margin:0 0 8px; }
+.ps-about p.ps-about__t{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.15; color:#8C6A12; margin:0 0 14px; }
 .ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
 .ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8A3A22; }
 .ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0B3D45; }
@@ -197,9 +202,11 @@ def header(states):
           <li class="ps-drop__k">Open now</li>
           %s
           <li><a class="ps-drop__all" href="/#pnus-list">All 50 states</a></li>
+          <li class="ps-only-phone"><a class="ps-drop__all" href="/about/">About Perfect States</a></li>
           <li class="ps-only-phone"><a class="ps-drop__all" href="%s/">Perfect Nations</a></li>
         </ul>
       </details>
+      <a class="ps-only-laptop" href="/about/">About</a>
       <a class="ps-only-laptop" href="%s/">Perfect Nations</a>
       <a class="ps-cta" href="%s/contact/?about=blueprint&amp;country=United%%20States">Contact</a>
     </nav>
@@ -215,7 +222,7 @@ def footer(states):
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
       <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
-    <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li></ul></div>
+    <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li><li><a href="/about/">About Perfect States</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
       <li><a href="%s/">Perfect Nations</a></li>
       <li><a href="%s/blueprints/united-states/">The United States blueprint</a></li>
@@ -282,6 +289,27 @@ def write(rel, text):
     p.write_text(text, encoding='utf-8')
 
 
+def about():
+    """The About page (Preeti Sinha, President and CEO, 2 Dec 2026: keep the live site and add the About page)."""
+    return '''<section class="ps-404 ps-about">
+  <p class="ps-404__k">About Perfect States</p>
+  <h1>Perfect States</h1>
+  <p class="ps-about__t">Seven basic standards of living for every American.</p>
+  <p>The United States is the wealthiest nation on earth and its largest economy. Perfect States asks a simple question of each of the fifty states: what would it take for every resident to have food, water, shelter, energy, education, health and a livelihood?</p>
+  <h2>A blueprint for each state.</h2>
+  <ol>
+    <li><b>Strengths.</b> What the state already owns: its land, water, funds, universities and, above all, its people.</li>
+    <li><b>The seven standards.</b> Where residents stand on each one, measured from official sources. Where no official measure is published, the page says so.</li>
+    <li><b>Proposals.</b> The steps, in order, that would secure every standard for everyone, built on what the state already invests.</li>
+  </ol>
+  <h2>Every figure sourced.</h2>
+  <p>Each figure comes from a primary publisher, such as the Census Bureau, the Bureau of Economic Analysis or the state itself, and carries its year and a link. Nothing is estimated.</p>
+  <h2>Part of Perfect Nations.</h2>
+  <p>Perfect States is a platform of <a href="%s/">Perfect Nations</a>, which works with nations around the world on the same seven standards.</p>
+  <a class="ps-404__b" href="/">See all 50 states</a>
+</section>''' % PN
+
+
 def main():
     states = open_states()
     if not states:
@@ -299,6 +327,10 @@ def main():
                 'and the steps that secure them.' % (line, name)).strip()
         write('%s/index.html' % slug, document('/%s/' % slug, 'Perfect %s | Perfect States' % name, desc, page, states))
         urls.append('/%s/' % slug)
+    write('about/index.html', document('/about/', 'About Perfect States | Seven basic standards of living for every American',
+                                       'Perfect States asks what it would take for every resident of each of the fifty states to have seven basic standards of living.',
+                                       about(), states))
+    urls.append('/about/')
     write('404.html', document('/404.html', 'Page not found | Perfect States', 'This page is not on Perfect States.', '''<section class="ps-404">
   <p class="ps-404__k">Perfect States</p>
   <h1>This page is not here.</h1>
