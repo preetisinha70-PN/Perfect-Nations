@@ -1,0 +1,23 @@
+# PERFECT STATES - perfectstates.com on Hostinger (LiteSpeed / Apache). Built by tools/perfect_states/build_site.py.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# one address: https://perfectstates.com (perfectstates.org and www lead here)
+RewriteCond %{HTTP_HOST} !^perfectstates\.com$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://perfectstates.com/$1 [R=301,L]
+# the old Perfect Nations addresses: /perfect-states/<slug>/ and /50-states/<slug>/ lead to /<slug>/
+RewriteRule ^(?:perfect-states|50-states)/?(.*)$ https://perfectstates.com/$1 [R=301,L]
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
