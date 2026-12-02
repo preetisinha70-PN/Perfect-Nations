@@ -621,6 +621,7 @@ body.pmpro-levels .pmpro{max-width: 1180px;}
 .pmpro :is(.pmpro_form_field,#loginform p,.pmpro_form_fields > div){margin: 0 0 16px !important;}
 .pmpro .pmpro_cols-2{display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px;}
 .pmpro .pmpro_cols-2 > *{margin-left: 0 !important; margin-right: 0 !important; width: auto !important;}
+.pmpro .pmpro_form_fields > .pmpro_cols-2{margin: 0 !important;}
 .pmpro .pmpro_form_field-password{position: relative; display: block !important;}
 .pmpro .pmpro_form_field-password > .pmpro_form_field-password-toggle{position: absolute; top: -6px; right: 0; margin: 0 !important;}
 .pmpro .pmpro_login_wrap > .pmpro_card_content{position: relative;}
@@ -662,7 +663,10 @@ body:has(.entry-content > .pmpro) :is(.pmpro_message,.pmpro_message *){color: va
 .pmpro_message.pmpro_error{border-left-color: #8A3A22 !important; background: #FBEDE7 !important;}
 .pmpro_message.pmpro_success{border-left-color: #1D5B33 !important; background: #EEF6EE !important;}
 .pmpro_message.pmpro_alert{border-left-color: #6E4A14 !important; background: #FBF3DF !important;}
-.pmpro :is(.pmpro_actions_nav){display: flex; flex-wrap: wrap; flex-direction: row-reverse; justify-content: space-between; gap: 10px 20px; margin: 6px 0 0 !important;}
+.pmpro .pmpro_actions_nav{display: flex !important; flex-wrap: wrap; flex-direction: row !important; justify-content: space-between !important;
+  align-items: center; gap: 10px 20px; margin: 6px 0 0 !important;}
+.pmpro .pmpro_actions_nav-left{order: 1;}
+.pmpro .pmpro_actions_nav-right{order: 2; margin-left: auto;}
 
 /* Log In: one card, the button across it */
 body.pmpro-login .pmpro .pmpro_card_actions{justify-content: center;}
@@ -711,7 +715,9 @@ body.pmpro-confirmation .pmpro section[id^="pmpro_confirmation"] p{margin: 0 0 1
 body.pmpro-confirmation .pmpro section[id^="pmpro_confirmation"] p:last-child{margin: 0 !important;}
 .pmpro #pmpro_order_single .pmpro_card > .pmpro_card_actions{position: absolute; top: 0; right: 0; justify-content: flex-end; padding: 16px 22px !important;
   border: 0 !important; background: transparent !important;}
-.pmpro #pmpro_order_single .pmpro_card_title{padding-right: 190px !important;}
+.pmpro #pmpro_order_single .pmpro_card_title{display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important;
+  gap: 8px 12px; padding-right: 210px !important;}
+.pmpro #pmpro_order_single .pmpro_card_title .pmpro_tag{margin: 0 !important;}
 .pmpro #pmpro_order_single-items > h3{margin: 6px 0 4px !important; font-size: clamp(1.25rem,1.8vw,1.45rem) !important;}
 
 /* Account: the welcome with the photo */
@@ -731,7 +737,8 @@ body:has(.entry-content > .pmpro) .entry-content{padding: 20px 14px 56px !import
 .pmpro :is(.pmpro_form_submit,.login-submit){justify-content: stretch;}
 .pmpro #pmpro_order_single .pmpro_card > .pmpro_card_actions{position: static; justify-content: flex-start; padding: 14px 20px 0 !important;}
 .pmpro #pmpro_order_single .pmpro_card_title{padding-right: 20px !important;}
-.pmpro .pmpro_actions_nav{flex-direction: column-reverse;}
+.pmpro .pmpro_actions_nav{flex-direction: column !important; align-items: flex-start;}
+.pmpro .pmpro_actions_nav-right{margin-left: 0;}
 body.pmpro-levels .pmpro .pmpro_levels_table tbody{gap: 12px;}
 }
 @media (prefers-reduced-motion: reduce){
