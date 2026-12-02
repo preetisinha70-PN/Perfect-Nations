@@ -618,7 +618,8 @@ body.pmpro-levels .pmpro{max-width: 1180px;}
 .pmpro :is(input,textarea)::placeholder{color: rgba(22,37,42,0.42) !important; -webkit-text-fill-color: rgba(22,37,42,0.42) !important;}
 .pmpro input[type="checkbox"],
 .pmpro input[type="radio"]{width: 18px !important; height: 18px !important; min-height: 0 !important; margin: 0 !important; accent-color: var(--pm-er);}
-.pmpro :is(.pmpro_form_field,#loginform p,.pmpro_form_fields > div){margin: 0 0 16px !important;}
+.pmpro .pmpro_form_field,
+.pmpro #loginform p{margin: 0 0 16px !important;}
 .pmpro .pmpro_cols-2{display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px;}
 .pmpro .pmpro_cols-2 > *{margin-left: 0 !important; margin-right: 0 !important; width: auto !important;}
 .pmpro .pmpro_form_fields > .pmpro_cols-2{margin: 0 !important;}
@@ -736,6 +737,7 @@ body:has(.entry-content > .pmpro) .entry-content{padding: 20px 14px 56px !import
 .pmpro :is(.pmpro_form_submit,.login-submit) :is(input[type="submit"],button[type="submit"]),
 .pmpro .pmpro_btn:not(.pmpro_btn-plain):not(.pmpro_btn-print){width: 100% !important;}
 .pmpro :is(.pmpro_form_submit,.login-submit){justify-content: stretch;}
+.pmpro #pmpro_submit_span{display: block; flex: 1 1 100%;}
 .pmpro #pmpro_order_single .pmpro_card > .pmpro_card_actions{position: static; justify-content: flex-start; padding: 14px 20px 0 !important;}
 .pmpro #pmpro_order_single .pmpro_card_title{padding-right: 20px !important;}
 .pmpro .pmpro_actions_nav{flex-direction: column !important; align-items: flex-start;}
