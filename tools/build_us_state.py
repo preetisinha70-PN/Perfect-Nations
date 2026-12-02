@@ -433,13 +433,13 @@ def build(slug):
     <div class="pnst-close__in">
       <div><p class="pnst-eb">Work with us</p><h2 class="pnst-h2" id="pnst-h2e">%s</h2><p class="pnst-lead">%s</p></div>
       <div class="pnst-ctas">
-        <a class="pnst-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">Request a briefing</a>
+        <a class="pnst-btn" href="https://perfectstates.com/contact/?about=briefing&amp;country=%s">Request a briefing</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/">Perfect Nations</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectstates.com/">All 50 states</a>
       </div>
     </div>
     <details class="pnst-srcs"><summary>Sources (%d)</summary><ol>%s</ol></details>
-    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect States is an independent platform of Perfect Nations&reg;; the institutions named are cited for reference and do not endorse this blueprint.</p>
+    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect States is a subsidiary of Perfect Nations LLC; the institutions named are cited for reference and do not endorse this blueprint.</p>
   </div>
 </section>''' % (T(st['close']['title']), T(st['close']['line']), name_q, len(order), srcs)
 

@@ -85,6 +85,19 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-about ol{ padding-left:1.2em; }
 .ps-about li{ margin:0 0 8px; }
 .ps-about p.ps-about__t{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.15; color:#8C6A12; margin:0 0 14px; }
+.ps-about a:not(.ps-404__b){ color:#0B3D45; }
+.ps-about__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; }
+.ps-404 a.ps-404__b--line{ background:transparent; box-shadow:inset 0 0 0 2px #0B3D45; color:#0B3D45; }
+.ps-ct form{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin:22px 0 0; }
+.ps-ct label{ display:flex; flex-direction:column; gap:6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#0B3D45; }
+.ps-ct .ps-ct__w{ grid-column:1 / -1; }
+.ps-ct input,.ps-ct select,.ps-ct textarea{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.02rem; letter-spacing:0; text-transform:none; color:#10262B; background:#fff; border:1px solid rgba(16,38,43,.25); border-radius:8px; padding:11px 12px; width:100%; box-sizing:border-box; }
+.ps-ct textarea{ min-height:150px; resize:vertical; }
+.ps-ct input:focus,.ps-ct select:focus,.ps-ct textarea:focus{ outline:2px solid #E3C258; outline-offset:1px; }
+.ps-ct button{ justify-self:start; border:0; cursor:pointer; padding:14px 26px 12px; border-radius:999px; background:#E3C258; color:#1A140C; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.ps-ct .ps-ct__err{ color:#8A3A22; font-size:.95rem; margin:0; }
+.ps-ct .ps-ct__ok{ margin:18px 0 0; padding:14px 16px; background:#fff; border-left:4px solid #E3C258; border-radius:6px; }
+@media (max-width:640px){ .ps-ct form{ grid-template-columns:1fr; } }
 .ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
 .ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8A3A22; }
 .ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0B3D45; }
@@ -96,7 +109,7 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 <a class="ps-skip" href="#main">Skip to the page</a>
 <header class="ps-hd">
   <div class="ps-hd__in">
-    <a class="ps-brand" href="/" aria-label="Perfect States, home"><svg class="ps-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0B3D45"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="#E3C258" stroke-width="1.2" opacity=".7"/><path transform="translate(4 4)" d="M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z" fill="#E3C258"/></svg><span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A Perfect Nations&reg; platform</span></span></a>
+    <a class="ps-brand" href="/" aria-label="Perfect States, home"><svg class="ps-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0B3D45"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="#E3C258" stroke-width="1.2" opacity=".7"/><path transform="translate(4 4)" d="M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z" fill="#E3C258"/></svg><span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A subsidiary of Perfect Nations LLC</span></span></a>
     <nav class="ps-nav" aria-label="Perfect States">
       <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
       <details class="ps-drop">
@@ -111,7 +124,7 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
       </details>
       <a class="ps-only-laptop" href="/about/">About</a>
       <a class="ps-only-laptop" href="https://perfectnations.com/">Perfect Nations</a>
-      <a class="ps-cta" href="https://perfectnations.com/contact/?about=blueprint&amp;country=United%20States">Contact</a>
+      <a class="ps-cta" href="/contact/">Contact</a>
     </nav>
   </div>
 </header>
@@ -590,13 +603,13 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
     <div class="pnst-close__in">
       <div><p class="pnst-eb">Work with us</p><h2 class="pnst-h2" id="pnst-h2e">Build Perfect Mississippi with us.</h2><p class="pnst-lead">State leaders, treasurers and partners: start with a briefing.</p></div>
       <div class="pnst-ctas">
-        <a class="pnst-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=Mississippi">Request a briefing</a>
+        <a class="pnst-btn" href="https://perfectstates.com/contact/?about=briefing&amp;country=Mississippi">Request a briefing</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/">Perfect Nations</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectstates.com/">All 50 states</a>
       </div>
     </div>
     <details class="pnst-srcs"><summary>Sources (18)</summary><ol><li>U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026). <a href="https://www.bea.gov/data/gdp/gdp-state" rel="noopener">bea.gov</a></li><li>Public Employees&#8217; Retirement System of Mississippi, Investment Committee, 23 June 2026: total fund assets of $40.4 billion at the end of May 2026. <a href="https://www.pers.ms.gov/sites/default/files/Content/Board_Materials/2026/June/Materials/Investment%20Committee%20Meeting_June%202026.pdf" rel="noopener">pers.ms.gov</a></li><li>U.S. Census Bureau, American Community Survey 2025 1-year, table B17001. <a href="https://data.census.gov/table/ACSDT1Y2025.B17001" rel="noopener">data.census.gov</a></li><li>U.S. Forest Service, Forest Inventory and Analysis, Mississippi 2024 (forest land 19,094,744 acres; 64% of sampled land area). <a href="https://research.fs.usda.gov/download/treesearch/80336.pdf" rel="noopener">research.fs.usda.gov</a></li><li>Mississippi Secretary of State, 16th Section Lands (more than 640,000 acres of public school trust lands, managed by 101 school districts). <a href="https://sos.ms.gov/public-Lands/16th-section-lands" rel="noopener">sos.ms.gov</a></li><li>Mississippi Legislative Budget Office, Joint Legislative Budget Committee FY2027 recommendation: unallocated Working Cash Stabilization Reserve Fund $704.2 million and Capital Expense Fund $1,540.6 million. <a href="https://www.lbo.ms.gov/pdfs/fy27_jlbc_rec.pdf" rel="noopener">lbo.ms.gov</a></li><li>U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025. <a href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html" rel="noopener">census.gov</a></li><li>U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022&#8211;2024. <a href="https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf" rel="noopener">ers.usda.gov</a></li><li>U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Mississippi 2025 PIT data fact sheet. <a href="https://endhomelessness.org/wp-content/uploads/2026/06/MS-2025-PIT-Data-Fact-Sheet.pdf" rel="noopener">endhomelessness.org</a></li><li>National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service). <a href="https://www.nationsreportcard.gov/reports/reading/2024/g4_8/" rel="noopener">nationsreportcard.gov</a></li><li>U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population). <a href="https://data.census.gov/table/ACSDT1Y2025.B27001" rel="noopener">data.census.gov</a></li><li>U.S. Census Bureau, American Community Survey 2020&#8211;2024 5-year, table B17001, Mississippi counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m. <a href="https://data.census.gov/table/ACSDT5Y2024.B17001" rel="noopener">data.census.gov</a></li><li>WLOX, Mississippi opens applications for Gulf Coast Restoration Fund grants (1 June 2026): the $750 million BP settlement of 2016 and the $30 million a year for the Gulf Coast Restoration Fund. <a href="https://www.wlox.com/2026/06/02/mississippi-opens-applications-gulf-coast-restoration-fund-grants/" rel="noopener">wlox.com</a></li><li>Mississippi Department of Environmental Quality, Gulf Environmental Benefit Fund ($356 million for natural resource projects in Mississippi). <a href="https://mdeq.ms.gov/restoration/nfwf/nfwf-projects" rel="noopener">mdeq.ms.gov</a></li><li>U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026). <a href="https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf" rel="noopener">fna.usda.gov</a></li><li>Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift&#8217;s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026). <a href="https://www.cbpp.org/sites/default/files/7-23-26fa.pdf" rel="noopener">cbpp.org</a></li><li>SAS, Nevada selects SAS to help reduce SNAP error rates with AI (June 2026). <a href="https://www.sas.com/en_us/news/press-releases/2026/june/nevada-snap-payment-integrity.html" rel="noopener">sas.com</a></li><li>Michigan Public, ACLU of Michigan questions use of AI in assessing SNAP payments across the state (2 August 2026). <a href="https://www.michiganpublic.org/health/2026-08-02/aclu-of-michigan-questions-use-of-ai-in-assessing-snap-payments-across-the-state" rel="noopener">michiganpublic.org</a></li></ol></details>
-    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect States is an independent platform of Perfect Nations&reg;; the institutions named are cited for reference and do not endorse this blueprint.</p>
+    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect States is a subsidiary of Perfect Nations LLC; the institutions named are cited for reference and do not endorse this blueprint.</p>
   </div>
 </section>
 </div>
@@ -682,14 +695,14 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
       <a class="ps-ft__brand" href="/"><svg class="ps-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0B3D45"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="#E3C258" stroke-width="1.2" opacity=".7"/><path transform="translate(4 4)" d="M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z" fill="#E3C258"/></svg> Perfect States</a>
       <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
-    <div><p class="ps-ft__k">State blueprints</p><ul><li><a href="/alaska/">Perfect Alaska</a></li><li><a href="/connecticut/">Perfect Connecticut</a></li><li><a href="/mississippi/">Perfect Mississippi</a></li><li><a href="/new-mexico/">Perfect New Mexico</a></li><li><a href="/new-york/">Perfect New York</a></li><li><a href="/texas/">Perfect Texas</a></li><li><a href="/#pnus-list">All 50 states</a></li><li><a href="/about/">About Perfect States</a></li></ul></div>
+    <div><p class="ps-ft__k">State blueprints</p><ul><li><a href="/alaska/">Perfect Alaska</a></li><li><a href="/connecticut/">Perfect Connecticut</a></li><li><a href="/mississippi/">Perfect Mississippi</a></li><li><a href="/new-mexico/">Perfect New Mexico</a></li><li><a href="/new-york/">Perfect New York</a></li><li><a href="/texas/">Perfect Texas</a></li><li><a href="/#pnus-list">All 50 states</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
       <li><a href="https://perfectnations.com/">Perfect Nations</a></li>
       <li><a href="https://perfectnations.com/blueprints/united-states/">The United States blueprint</a></li>
       <li><a href="https://perfectnations.com/blueprints/">Blueprints of Nations</a></li>
       <li><a href="https://perfectnations.com/contact/">Contact</a></li>
     </ul></div>
-    <p class="ps-ft__legal"><span>&copy; 2026 Perfect Nations LLC</span><span>Perfect States is a Perfect Nations&reg; platform</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
+    <p class="ps-ft__legal"><span>&copy; 2026 Perfect Nations LLC</span><span>Perfect States is a subsidiary of Perfect Nations LLC</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
   </div>
 </footer>
 <script>(function(){

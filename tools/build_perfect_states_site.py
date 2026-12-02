@@ -123,6 +123,19 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-about ol{ padding-left:1.2em; }
 .ps-about li{ margin:0 0 8px; }
 .ps-about p.ps-about__t{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.15; color:#8C6A12; margin:0 0 14px; }
+.ps-about a:not(.ps-404__b){ color:#0B3D45; }
+.ps-about__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; }
+.ps-404 a.ps-404__b--line{ background:transparent; box-shadow:inset 0 0 0 2px #0B3D45; color:#0B3D45; }
+.ps-ct form{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin:22px 0 0; }
+.ps-ct label{ display:flex; flex-direction:column; gap:6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#0B3D45; }
+.ps-ct .ps-ct__w{ grid-column:1 / -1; }
+.ps-ct input,.ps-ct select,.ps-ct textarea{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.02rem; letter-spacing:0; text-transform:none; color:#10262B; background:#fff; border:1px solid rgba(16,38,43,.25); border-radius:8px; padding:11px 12px; width:100%; box-sizing:border-box; }
+.ps-ct textarea{ min-height:150px; resize:vertical; }
+.ps-ct input:focus,.ps-ct select:focus,.ps-ct textarea:focus{ outline:2px solid #E3C258; outline-offset:1px; }
+.ps-ct button{ justify-self:start; border:0; cursor:pointer; padding:14px 26px 12px; border-radius:999px; background:#E3C258; color:#1A140C; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.ps-ct .ps-ct__err{ color:#8A3A22; font-size:.95rem; margin:0; }
+.ps-ct .ps-ct__ok{ margin:18px 0 0; padding:14px 16px; background:#fff; border-left:4px solid #E3C258; border-radius:6px; }
+@media (max-width:640px){ .ps-ct form{ grid-template-columns:1fr; } }
 .ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
 .ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8A3A22; }
 .ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0B3D45; }
@@ -193,7 +206,7 @@ def header(states):
     return '''<a class="ps-skip" href="#main">Skip to the page</a>
 <header class="ps-hd">
   <div class="ps-hd__in">
-    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A Perfect Nations&reg; platform</span></span></a>
+    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A subsidiary of Perfect Nations LLC</span></span></a>
     <nav class="ps-nav" aria-label="Perfect States">
       <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
       <details class="ps-drop">
@@ -208,10 +221,10 @@ def header(states):
       </details>
       <a class="ps-only-laptop" href="/about/">About</a>
       <a class="ps-only-laptop" href="%s/">Perfect Nations</a>
-      <a class="ps-cta" href="%s/contact/?about=blueprint&amp;country=United%%20States">Contact</a>
+      <a class="ps-cta" href="/contact/">Contact</a>
     </nav>
   </div>
-</header>''' % (mark(), items, PN, PN, PN)
+</header>''' % (mark(), items, PN, PN)
 
 
 def footer(states):
@@ -222,14 +235,14 @@ def footer(states):
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
       <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
-    <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li><li><a href="/about/">About Perfect States</a></li></ul></div>
+    <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
       <li><a href="%s/">Perfect Nations</a></li>
       <li><a href="%s/blueprints/united-states/">The United States blueprint</a></li>
       <li><a href="%s/blueprints/">Blueprints of Nations</a></li>
       <li><a href="%s/contact/">Contact</a></li>
     </ul></div>
-    <p class="ps-ft__legal"><span>&copy; %d Perfect Nations LLC</span><span>Perfect States is a Perfect Nations&reg; platform</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
+    <p class="ps-ft__legal"><span>&copy; %d Perfect Nations LLC</span><span>Perfect States is a subsidiary of Perfect Nations LLC</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
   </div>
 </footer>''' % (mark('ps-mark'), links, PN, PN, PN, PN, date.today().year)
 
@@ -304,10 +317,63 @@ def about():
   </ol>
   <h2>Every figure sourced.</h2>
   <p>Each figure comes from a primary publisher, such as the Census Bureau, the Bureau of Economic Analysis or the state itself, and carries its year and a link. Nothing is estimated.</p>
-  <h2>Part of Perfect Nations.</h2>
-  <p>Perfect States is a platform of <a href="%s/">Perfect Nations</a>, which works with nations around the world on the same seven standards.</p>
-  <a class="ps-404__b" href="/">See all 50 states</a>
+  <h2>A subsidiary of Perfect Nations LLC.</h2>
+  <p>Perfect States is a subsidiary of Perfect Nations LLC. <a href="%s/">Perfect Nations</a> works with nations around the world on the same seven standards.</p>
+  <div class="ps-about__ctas"><a class="ps-404__b" href="/">See all 50 states</a> <a class="ps-404__b ps-404__b--line" href="/contact/">Contact Perfect States</a></div>
 </section>''' % PN
+
+
+CONTACT_TO = 'contact@perfectnations.com'
+TOPICS = ['A state blueprint', 'A briefing for my state', 'A partnership', 'Press', 'Something else']
+
+
+def contact():
+    """The Contact page of Perfect States (Preeti Sinha, President and CEO, 2 Dec 2026: "develop its own about and contact
+    page"). A static site sends no mail itself: the form writes the letter and opens the visitor's own email, addressed to
+    CONTACT_TO, with the state and the subject filled in. ?about=blueprint|briefing and ?country=<State> preset the form."""
+    names = [s['name'] for s in json.loads((ROOT / 'data' / 'us-states.json').read_text(encoding='utf-8'))['states']]
+    opts = ''.join('<option>%s</option>' % ent(n) for n in ['All of the United States'] + names)
+    tops = ''.join('<option>%s</option>' % t for t in TOPICS)
+    return '''<section class="ps-404 ps-about ps-ct">
+  <p class="ps-404__k">Contact Perfect States</p>
+  <h1>Write to Perfect States</h1>
+  <p class="ps-about__t">State leaders, agencies, foundations and partners: tell us which state, and what you would like to do.</p>
+  <form id="ps-ct" novalidate>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Organization<input name="org" autocomplete="organization"></label>
+    <label>State<select name="state">%s</select></label>
+    <label class="ps-ct__w">About<select name="topic">%s</select></label>
+    <label class="ps-ct__w">Your message<textarea name="msg" required></textarea></label>
+    <p class="ps-ct__err ps-ct__w" id="ps-ct-err" role="alert" hidden>Please add your name, a valid email and a message.</p>
+    <button type="submit">Write the email</button>
+  </form>
+  <p class="ps-ct__ok" id="ps-ct-ok" role="status" hidden>Your email is opening, addressed to Perfect States. If nothing opens, write to <a href="mailto:%s">%s</a>.</p>
+  <h2>Prefer your own email?</h2>
+  <p>Write to <a href="mailto:%s?subject=Perfect%%20States">%s</a> with Perfect States in the subject. Every letter is read in full.</p>
+  <p>Perfect States is a subsidiary of Perfect Nations LLC.</p>
+</section>
+<script>
+(function(){
+  var f = document.getElementById('ps-ct'); if (!f) { return; }
+  var q = {}; try { new URLSearchParams(location.search).forEach(function(v, k){ q[k] = v; }); } catch (e) {}
+  var st = q.state || q.country || '';
+  if (st === 'United States') { st = 'All of the United States'; }
+  Array.prototype.forEach.call(f.state.options, function(o){ if (o.text === st) { f.state.value = o.text; } });
+  if (q.about === 'blueprint') { f.topic.value = 'A state blueprint'; }
+  if (q.about === 'briefing') { f.topic.value = 'A briefing for my state'; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = f.name.value.trim() && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(f.email.value.trim()) && f.msg.value.trim();
+    document.getElementById('ps-ct-err').hidden = !!ok;
+    if (!ok) { return; }
+    var subj = 'Perfect States: ' + f.topic.value + ' (' + f.state.value + ')';
+    var body = f.msg.value.trim() + '\\n\\n' + f.name.value.trim() + (f.org.value.trim() ? ', ' + f.org.value.trim() : '') + '\\n' + f.email.value.trim() + '\\nState: ' + f.state.value;
+    document.getElementById('ps-ct-ok').hidden = false;
+    location.href = 'mailto:%s?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>''' % (opts, tops, CONTACT_TO, CONTACT_TO, CONTACT_TO, CONTACT_TO, CONTACT_TO)
 
 
 def main():
@@ -331,6 +397,8 @@ def main():
                                        'Perfect States asks what it would take for every resident of each of the fifty states to have seven basic standards of living.',
                                        about(), states))
     urls.append('/about/')
+    write('contact/index.html', document('/contact/', 'Contact Perfect States', 'Write to Perfect States about a state blueprint, a briefing or a partnership.', contact(), states))
+    urls.append('/contact/')
     write('404.html', document('/404.html', 'Page not found | Perfect States', 'This page is not on Perfect States.', '''<section class="ps-404">
   <p class="ps-404__k">Perfect States</p>
   <h1>This page is not here.</h1>

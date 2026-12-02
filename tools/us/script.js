@@ -19,7 +19,7 @@
   var pinned = '', shown = '', region = '', query = '', sortBy = 'n', showAll = false;
 
   function byS(list, s){ return list.filter(function(el){ return el.getAttribute('data-s') === s; }); }
-  function ask(name){ return SITE + '/contact/?about=blueprint&country=' + encodeURIComponent(name); }
+  function ask(name){ return 'https://perfectstates.com/contact/?about=blueprint&country=' + encodeURIComponent(name); }
 
   /* ---- the card ---- */
   function fillCard(s){

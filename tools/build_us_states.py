@@ -357,7 +357,7 @@ def state_rows(doc):
             '<span class="pnus-row__f pnus-row__f--g"><b>%s</b><small>GDP</small></span>'
             '<span class="pnus-row__f"><b>%s</b><small>People</small></span>'
             '<span class="pnus-row__f"><b>%s%%</b><small>Below the poverty line</small></span>'
-            '<a class="pnus-row__go" href="https://perfectnations.com/contact/?country=%s" data-ask="1">'
+            '<a class="pnus-row__go" href="https://perfectstates.com/contact/?country=%s" data-ask="1">'
             '<span class="pnus-row__st">In preparation</span><span class="pnus-row__ac">Ask for it</span></a>'
             '</li>' % (
                 s['slug'], s['slug'], s['region'], ent(s['name']), s['population'], s['gdp_musd'], p['share'],
