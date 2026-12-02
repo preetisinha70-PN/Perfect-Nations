@@ -1,5 +1,11 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.0 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.1 - 2026-12-02
+v9.1 (homepage v16.4, 2 Dec 2026), Preeti Sinha, President and CEO: "I would like to add the key, but when I press on the
+  circle, it still jumps to the blueprint." A key under the planet explains the circles ("Latest deals: tap a circle for
+  the amount"), shown only while the planet carries deals. The fix: globe.gl reports every press on the planet as a
+  click on the nation beneath it, from its own listener on the planet's frame (pointerup, capture phase), so stopping
+  the circle's click did not stop the blueprint opening. The nation's click now ignores a press that began on a circle
+  (fromSeal), and the circle alone turns the planet and pins the amount.
 v9.0 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO: "make a bold statement that this is a development
   finance platform like PitchBook makes the statement that it is a private capital platform"; keep the globe "big on
   both laptop and mobile". The statement leads, the planet shows the product:
@@ -507,6 +513,19 @@ If the address differs, change it in the two places it appears (search for pn-ho
   #pn-hero .pnhg-say .pnhg-obj{ margin:0; max-width:44ch; }
   #pn-hero .pnhg-find{ margin:clamp(16px,2.2vh,22px) 0 0; }
 }
+/* v9.1: the key to the deal circles, under the planet */
+#pn-hero .pnhg-key{
+  position:absolute; z-index:5; left:50%; bottom:clamp(4px,1.2vh,14px); transform:translateX(-50%);
+  display:flex; align-items:center; gap:8px; margin:0; padding:5px 13px 4px; white-space:nowrap; pointer-events:none;
+  border-radius:999px; border:1px solid rgba(227,194,88,.38); background:rgba(8,42,48,.78);
+  font-family:var(--bd); font-size:.8rem; line-height:1.3; letter-spacing:.02em; color:var(--tm);
+}
+#pn-hero .pnhg-key[hidden]{ display:none; }
+#pn-hero .pnhg-key i{
+  flex:0 0 auto; width:13px; height:13px; border-radius:50%; box-sizing:border-box;
+  background:radial-gradient(circle, #FFE9A3 0 2.4px, #0B3D45 3px); border:2px solid #FFF6D8;
+}
+@media (max-width:760px){ #pn-hero .pnhg-key{ font-size:.76rem; bottom:2px; } }
 /* v5.4: the pin the Capital Wire sets on the planet */
 #pn-hero .pnhg-pin{ position:relative; width:0; height:0; pointer-events:none; }
 #pn-hero .pnhg-pin i{ position:absolute; left:-32px; top:-32px; width:64px; height:64px; border-radius:50%; border:2px solid #F0D68F; opacity:0; animation:pnhgPin 2.2s ease-out infinite; }
@@ -531,6 +550,7 @@ If the address differs, change it in the two places it appears (search for pn-ho
   <h1 class="pnhg-h1" id="pnhg-h">The <b>development finance platform</b> for every nation</h1>
 
   <div class="pnhg-globe" id="pnhgGlobe">
+    <p class="pnhg-key" id="pnhgKey" hidden><i aria-hidden="true"></i>Latest deals: tap a circle for the amount</p>
     <div class="pnhg-well" aria-hidden="true"></div>
     <div class="pnhg-rose" aria-hidden="true"><svg viewBox="-500 -500 1000 1000" focusable="false"><g fill="none" stroke="#E9DDB8" stroke-opacity=".11" stroke-width="1" vector-effect="non-scaling-stroke"><ellipse rx="490" ry="200" transform="rotate(0)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(5)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(10)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(15)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(20)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(25)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(30)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(35)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(40)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(45)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(50)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(55)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(60)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(65)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(70)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(75)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(80)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(85)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(90)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(95)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(100)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(105)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(110)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(115)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(120)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(125)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(130)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(135)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(140)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(145)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(150)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(155)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(160)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(165)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(170)" vector-effect="non-scaling-stroke"/><ellipse rx="490" ry="200" transform="rotate(175)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(0)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(7.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(15)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(22.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(30)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(37.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(45)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(52.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(60)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(67.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(75)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(82.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(90)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(97.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(105)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(112.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(120)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(127.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(135)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(142.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(150)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(157.5)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(165)" vector-effect="non-scaling-stroke"/><ellipse rx="330" ry="120" transform="rotate(172.5)" vector-effect="non-scaling-stroke"/><circle r="497" stroke="#E3C258" stroke-opacity=".28" vector-effect="non-scaling-stroke"/><circle r="430" stroke="#E3C258" stroke-opacity=".16" vector-effect="non-scaling-stroke"/></g></svg></div>
     <div class="pnhg-stage" id="pnhgStage" role="img" aria-label="A golden globe of every nation on Earth, set in deep blue oceans. Choose a nation to open its blueprint."></div>
@@ -848,6 +868,12 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
       if (plateT) { window.clearTimeout(plateT); }
       plateT = window.setTimeout(function(){ plate.classList.remove('is-on'); }, hold ? 7000 : 2600);
     }
+    /* v9.1: a press on a deal circle belongs to the circle, not to the nation beneath it */
+    function fromSeal(ev){
+      var t = ev ? ev.target : null;
+      if (!t || !t.closest) { return false; }
+      return !!t.closest('.pnhg-deal');
+    }
     function enter(d){
       if (!d || !d.slug) { return; }
       var nrec = NAT[d.slug];
@@ -901,7 +927,7 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
         stage.style.cursor = hovered ? 'pointer' : 'grab';
         if (hovered && NAT[hovered.slug] && NAT[hovered.slug][1] === 'live') { warm(hovered.slug); }
       })
-      .onPolygonClick(function(d){ enter(d); })
+      .onPolygonClick(function(d, ev){ if (!fromSeal(ev)) { enter(d); } })
       .pointsData(islands)
       .pointLat('lat').pointLng('lng')
       .pointColor(function(d){ return (MARK[d.state] || MARK.soon).color; })
@@ -911,7 +937,7 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
       .pointLabel(function(d){
         return '<span class="pnhg-tip"><b>' + d.name + '</b><i>' + (LABEL[d.state] || LABEL.soon) + '</i></span>';
       })
-      .onPointClick(function(d){ enter(d); });
+      .onPointClick(function(d, ev){ if (!fromSeal(ev)) { enter(d); } });
 
     try {
       globe.onGlobeReady(function(){
@@ -1301,6 +1327,8 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
       });
       deals = out;
       syncMarks();
+      var key = document.getElementById('pnhgKey');
+      if (key) { key.hidden = !out.length; }
     }
     if (window.pnCwDeals) { lightDeals(window.pnCwDeals); }
     document.addEventListener('pncw:deals', function(ev){ lightDeals(ev.detail); });
