@@ -620,7 +620,9 @@ body.pmpro-levels .pmpro{max-width: 1180px;}
 .pmpro input[type="radio"]{width: 18px !important; height: 18px !important; min-height: 0 !important; margin: 0 !important; accent-color: var(--pm-er);}
 .pmpro .pmpro_form_field,
 .pmpro #loginform p{margin: 0 0 16px !important;}
-.pmpro .pmpro_cols-2{display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px;}
+.pmpro .pmpro_form_fields{display: flex !important; flex-direction: column; gap: 16px !important;}
+.pmpro .pmpro_form_fields .pmpro_form_field{margin: 0 !important;}
+.pmpro .pmpro_cols-2{display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px !important;}
 .pmpro .pmpro_cols-2 > *{margin-left: 0 !important; margin-right: 0 !important; width: auto !important;}
 .pmpro .pmpro_form_fields > .pmpro_cols-2{margin: 0 !important;}
 .pmpro .pmpro_form_field-password{position: relative; display: block !important;}
@@ -639,7 +641,7 @@ body.pmpro-levels .pmpro{max-width: 1180px;}
 /* lists and tables */
 .pmpro :is(ul,ol).pmpro_list{margin: 0 !important; padding: 0 !important; list-style: none !important;}
 .pmpro .pmpro_list_item{margin: 0 !important; padding: 0 0 12px !important;}
-.pmpro .pmpro_list-with-labels.pmpro_cols-2{gap: 4px 28px;}
+.pmpro .pmpro_list-with-labels.pmpro_cols-2{gap: 4px 28px !important;}
 .pmpro .pmpro_list_item_label{display: block; margin: 0 0 4px; font-family: var(--pm-hd) !important; font-size: 0.74rem !important; font-weight: 700 !important;
   letter-spacing: 0.16em !important; text-transform: uppercase !important; line-height: 1.2;}
 .pmpro table{width: 100% !important; margin: 0 !important; border: 0 !important; border-collapse: collapse !important; background: transparent !important;}
@@ -733,7 +735,7 @@ body:has(.entry-content > .pmpro) .entry-header::before{font-size: 0.66rem; lett
 body:has(.entry-content > .pmpro) .entry-content{padding: 20px 14px 56px !important;}
 .pmpro{font-size: 1rem;}
 .pmpro .pmpro_cols-2,
-.pmpro .pmpro_list-with-labels.pmpro_cols-2{grid-template-columns: minmax(0,1fr); gap: 0;}
+.pmpro .pmpro_list-with-labels.pmpro_cols-2{grid-template-columns: minmax(0,1fr);}
 .pmpro :is(.pmpro_form_submit,.login-submit) :is(input[type="submit"],button[type="submit"]),
 .pmpro .pmpro_btn:not(.pmpro_btn-plain):not(.pmpro_btn-print){width: 100% !important;}
 .pmpro :is(.pmpro_form_submit,.login-submit){justify-content: stretch;}
