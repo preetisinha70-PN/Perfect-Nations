@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.6'  # 16.6: the Perfect States plate opens perfectstates.com, its own website (blueprints v7.4; 2 Dec 2026). 16.5: 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, President and CEO, 2 Dec 2026). 16.4: 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, President and CEO, 2 Dec 2026)
+VERSION = '16.7'  # 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, President and CEO, 2 Dec 2026)
+# 16.6: the Perfect States plate opens perfectstates.com, its own website (blueprints v7.4; 2 Dec 2026). 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, President and CEO, 2 Dec 2026). 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.3: Perfect States returns: one slim row closes Blueprints of Nations, with the states open (home-blueprints v7.2; Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States")
 # 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")

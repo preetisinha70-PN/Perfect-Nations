@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE NEWSWIRE FOR DEVELOPMENT FINANCE - v1.3 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE NEWSWIRE FOR DEVELOPMENT FINANCE - v1.4 - 2026-12-02
+v1.4 (homepage v16.7, 2 Dec 2026): the section shares its Deal Notes with the planet's deal card (Section 01 v9.2):
+  window.pnDealNote(address, then) returns [number, headline, link] for a deal's article, or null; if the map does
+  not know the deal, it reads the Deal Notes once (the same single read as before) and calls then with what it found.
+  Every caller waiting on that read is answered when it ends, so the section still redraws as before. Nothing the
+  visitor sees in this section changes.
 v1.3 (homepage v16.2, 2 Dec 2026), Preeti Sinha, President and CEO: "can these have the deal note format like the State
   of the Nations instead of just the external links?" and "make that section a bit more compact". Each deal with a
   Deal Note now reads as on State of Nations: the Perfect Nations headline opens the Deal Note
@@ -333,7 +338,13 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   /* a deal the map does not know: read the Deal Notes once, after the page has loaded, and keep them 30 minutes */
   var SON = ['https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json',
              'https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json'];
-  var KEEP = 'pnnwNotes:v1', asked = false;
+  var KEEP = 'pnnwNotes:v1', asked = false, got = false, waits = [];
+  /* v1.4: everyone waiting on the one read of the Deal Notes is answered when it ends */
+  function settle(){
+    got = true;
+    var w = waits; waits = [];
+    for (var i = 0; i < w.length; i++) { try { w[i](); } catch (e) {} }
+  }
   function addNotes(deals){
     var list = Array.isArray(deals) ? deals : [], i, x;
     for (i = 0; i < list.length; i++) {
@@ -344,24 +355,32 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   }
   function missing(items){ for (var i = 0; i < items.length; i++) { if (safe(items[i].url) && !note(items[i])) { return true; } } return false; }
   function askNotes(then){
+    if (got) { return; }
+    if (typeof then === 'function') { waits.push(then); }
     if (asked) { return; }
     asked = true;
     try {
       var k = JSON.parse(window.sessionStorage.getItem(KEEP) || 'null');
-      if (k && k.at && (Date.now() - k.at) < 1800000 && k.m) { for (var m in k.m) { if (!NOTES[m]) { NOTES[m] = k.m[m]; } } then(); return; }
+      if (k && k.at && (Date.now() - k.at) < 1800000 && k.m) { for (var m in k.m) { if (!NOTES[m]) { NOTES[m] = k.m[m]; } } settle(); return; }
     } catch (e) {}
     (function get(n){
-      if (n >= SON.length) { return; }
+      if (n >= SON.length) { settle(); return; }
       fetch(SON[n], { cache: 'no-cache' }).then(function(r){
         if (!r.ok) { throw new Error('status ' + r.status); }
         return r.json();
       }).then(function(j){
         addNotes(j && j.deals);
         try { window.sessionStorage.setItem(KEEP, JSON.stringify({ at: Date.now(), m: NOTES })); } catch (e) {}
-        then();
+        settle();
       }).catch(function(){ get(n + 1); });
     })(0);
   }
+  /* v1.4: the planet's deal card (Section 01) asks for a deal's Deal Note by its article's address */
+  window.pnDealNote = function(u, then){
+    var n = note({ url: u });
+    if (!n && typeof then === 'function' && safe(u) && !got) { askNotes(function(){ then(note({ url: u })); }); }
+    return n;
+  };
   function draw(j){
     var items = (j && j.items || []).filter(function(d){ return d && d.nation && (d.line || d.title); }).slice(0, 5);
     if (items.length < 3) { return; }
