@@ -553,10 +553,13 @@ def hero(d, p):
         '%s<canvas class="bpx-globe__still"></canvas><canvas class="bpx-globe__gl"></canvas></div></div>'
         '<div class="bpx-glance"><p class="bpx-k">%s at a glance</p><ul class="bpx-stats" data-n="%d">%s</ul></div>'
         '<div class="bpx-btns bpx-hero__ctas"><a class="bpx-btn" href="#bp-studio">Work with us</a>'
-        '<a class="bpx-btn bpx-btn--line" href="#bp-letter">Read the Letter to %s</a></div>'
+        '<a class="bpx-btn bpx-btn--line" href="#bp-letter">Read the Letter to %s</a>%s</div>'
         '</div></section>'
         % (cup(), ent(p['eyebrow']), long_name, ent(name), ent(h.get('lead', '')), ent(name), p['slug'], ent(name),
-           globe_svg(p['slug'], p['globe']), ent(name), len(cells), ''.join(cells), ent(name)))
+           globe_svg(p['slug'], p['globe']), ent(name), len(cells), ''.join(cells), ent(name),
+           # v15.5.1: the United States opens Perfect States, a blueprint for each American state (Preeti Sinha, 2 Dec 2026)
+           '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/perfect-states/">Perfect States: the 50 states</a>'
+           if p['slug'] == 'united-states' else ''))
 
 
 PROTOCOL_FILE = ROOT / 'data' / 'nation-protocol.json'

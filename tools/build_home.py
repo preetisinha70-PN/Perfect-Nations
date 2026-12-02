@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.2'  # 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
+VERSION = '16.3'  # 16.3: Perfect States returns: one slim row closes Blueprints of Nations, with the states open (home-blueprints v7.2; Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States")
+# 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 16.0: the PitchBook order (Preeti Sinha, President and CEO, 2 Dec 2026: "make it live"): the hero states "The development finance platform for every nation" over the golden planet, lit with the Capital Wire deals, with the search on the first screen (hero v9.0); then the Capital Wire, State of Nations, the platform, the Blueprints, the Concept of the week (home-concept), Membership (the portals open the Data Room) and the close, which now carries "Designing the Prosperity of Nations". One count on the page, the platform's: the tape and the newswire show the deal index.
 # 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
@@ -366,6 +367,17 @@ def write_concept():
     return no, c['title']
 
 
+def write_states():
+    """v16.3: the number of American states with an open blueprint (pn-us-<state> in pages/manifest.json)."""
+    part = PAGES / 'home-blueprints.html'
+    man = json.loads((PAGES / 'manifest.json').read_text(encoding='utf-8'))
+    n = len([k for k in man.get('pages', {}) if re.match(r'^pn-us-[a-z0-9-]+$', k)])
+    if not n:
+        sys.exit('home-blueprints: no open state blueprint in pages/manifest.json')
+    part.write_text(put(part.read_text(encoding='utf-8'), 'US-OPEN', str(n), inline=True), encoding='utf-8')
+    return n
+
+
 def main():
     today = date.today().isoformat()
     if 'home-platform.html' in ORDER:
@@ -378,6 +390,8 @@ def main():
         print('pages/home-newswire.html: %d deals written in' % write_newswire())
     if 'home-capital-wire.html' in ORDER:
         print('pages/home-capital-wire.html: the tape shows %s' % write_tape())
+    if 'home-blueprints.html' in ORDER:
+        print('pages/home-blueprints.html: %d American states open' % write_states())
     if 'home-concept.html' in ORDER:
         print('pages/home-concept.html: Concept No. %02d, %s' % write_concept())
     if 'home-solutions.html' in ORDER:
