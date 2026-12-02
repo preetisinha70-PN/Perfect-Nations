@@ -264,7 +264,8 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.4 - 2026-12-02\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.5 - 2026-12-02\n'
+        'v1.5 (homepage v16.1, 2 Dec 2026): the eyebrow reads "The development finance platform", the words of the hero.\n'
         'v1.4 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO: the platform now follows State of Nations and\n'
         '  comes before the Blueprints; its search index is shared with the search on the first screen\n'
         '  (window.pnPlatformFind).\n'
@@ -283,7 +284,7 @@ def build():
         '<style>%s</style>\n'
         '<section id="pn-platform" aria-labelledby="pp-h">\n'
         '  <div class="pp-top"><div class="pp-in">\n'
-        '    <p class="pp-eb">The platform for development finance</p>\n'
+        '    <p class="pp-eb">The development finance platform</p>\n'
         '    <h2 class="pp-h2" id="pp-h">Search %d nations, %d funders and <span>%s deals.</span></h2>\n'
         '    <div class="pp-search" role="search">%s<input class="pp-q" id="pp-q" type="search" autocomplete="off" '
         'placeholder="Search a nation, a funder or a standard" aria-label="Search nations, funders and standards" '

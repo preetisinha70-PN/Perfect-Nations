@@ -428,7 +428,7 @@ def build(slug):
       </div>
     </div>
     <details class="pnst-srcs"><summary>Sources (%d)</summary><ol>%s</ol></details>
-    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect Nations&reg; is an independent advisory firm; the institutions named are cited for reference and do not endorse this blueprint.</p>
+    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect Nations&reg; is an independent development finance platform; the institutions named are cited for reference and do not endorse this blueprint.</p>
   </div>
 </section>''' % (T(st['close']['title']), T(st['close']['line']), name_q, len(order), srcs)
 

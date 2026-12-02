@@ -100,7 +100,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.4'  # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, President and CEO, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, President and CEO, 24 Nov 2026)
+VERSION = '15.5'  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
+# 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, President and CEO, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
 # 15.0: the seven stars fill with gold to each standard's coverage; the furthest still pulses (Preeti Sinha, President and CEO, 24 Nov 2026)
@@ -677,7 +678,7 @@ def what_we_do(d):
         '<section class="bpx-band bpx-iv bpx-do" id="bp-do" aria-labelledby="bp-do-h"><div class="bpx-in">'
         '<div class="bpx-do__head"><div><p class="bpx-eb">What we do for %s</p>'
         '<h2 class="bpx-h2 bpx-do__h" id="bp-do-h"><span>Assets.</span> <span>Capital.</span> <span>Solutions.</span></h2></div>'
-        '<p class="bpx-lead">Perfect Nations is a new-age sovereign advisory firm.</p></div>'
+        '<p class="bpx-lead">Perfect Nations is a development finance platform.</p></div>'
         '<ol class="bpx-map" aria-label="The three steps for %s, one for each part of the logo">%s</ol>'
         '<div class="bpx-all">%s<p><b>The whole logo:</b> a Perfect Nation, where every citizen has all seven basic standards '
         'of living, led by good governance.</p></div>'
@@ -1757,6 +1758,8 @@ def build(slug, sbn, son, today):
         return _finish(slug, rid, page)
     head = (
         '<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
+        '<!-- v15.5 (2 December 2026): What we do reads "Perfect Nations is a development finance platform.", as the homepage\n'
+        '     states it (Preeti Sinha, President and CEO: "development finance platform across, like PitchBook"). -->\n'
         '<!-- v15.2 (24 November 2026): the three mandates, each with its own outcome (Preeti Sinha, President and CEO):\n'
         '     See the gap (The Nation Briefing), Build one solution (The Blueprint Lab), Close every gap (The Sovereign Mandate).\n'
         '     The seven stars of the logo replace the depth dots; figures only from an audited Floor (floors/<slug>.md). -->\n'
