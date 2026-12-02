@@ -5,6 +5,15 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v11.4 (1 Dec 2026), Preeti Sinha, President and CEO: "make the concept a much tighter and differentiated part of the
+  page", a "more elaborate vintage masthead on left and right of the top and the get it Monday box", and "more curvy
+  masthead like old styled heavy frames". The ears sit in heavy frames with scooped corners, corner balls, scrolls and
+  a terracotta diamond, with their labels set in the frame (left: the newswire for Development Finance, the
+  7 am and 7 pm editions; right: Get it every Monday, with Subscribe free on the frame); phones show both. The
+  Concepts are their own page inside the paper: an ink nameplate, deeper newsprint, three tight columns (the idea; the
+  challenge and the proposal; the first step and the proof), with Who could take it forward and the sources behind
+  Read the whole Concept; on phones the proposal is cut to five lines until it is opened. The close is a vintage
+  subscription coupon with a Free seal and what is in each Monday edition.
 v11.3 (30 Nov 2026), Preeti Sinha, President and CEO: "I would like all of them to be deal notes, with term sheets", and
   "when we link to others, I need to add some kind of a disclaimer that this is an external article". Every deal opens
   its own Deal Note by Perfect Nations (the deal in brief, its term sheet, the Perfect Nations Analysis); the lead story
@@ -803,6 +812,133 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-top__acts .sn-btn{ width:100%; justify-content:center; }
   #pn-son-rd .sn-ts > div{ grid-template-columns:1fr; gap:2px; }
 }
+/* ---------- v11.4 (Preeti Sinha, President and CEO, 1 Dec 2026: "make the concept a much tighter and differentiated
+   part of the page", and a "more elaborate vintage masthead on left and right of the top and the get it Monday box").
+   The ears become framed boxes, ruled three times, with their labels set in the frame; the Concepts become their own
+   page inside the paper, under an ink nameplate, on deeper newsprint, in three tight columns; the close becomes a
+   vintage subscription coupon. Gold stays for the actions; terracotta for the ornaments and the seal. */
+/* the ears: a heavy frame with scooped corners, corner balls, scrolls and a terracotta diamond in each corner (Preeti
+   Sinha, 1 Dec 2026: "more curvy masthead like old styled heavy frames"). Drawn once as an SVG and used as the border
+   image, so the corners keep their shape at any size; the labels sit on the frame. */
+#pn-son .sn-ears{ --fw:36px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:22px; padding:12px 0 22px; }
+#pn-son .sn-ear,#pn-son .sn-ear--r{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:100%; max-width:316px; margin:0; padding:0 2px 4px; border:var(--fw) solid transparent; border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M17 4H103A13 13 0 0 0 116 17V103A13 13 0 0 0 103 116H17A13 13 0 0 0 4 103V17A13 13 0 0 0 17 4Z' fill='%23FBF6EA'/%3E%3Cpath d='M36 4H84M36 116H84M4 36V84M116 36V84' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H84M36 109.5H84M10.5 36V84M109.5 36V84' stroke='%2314110C' stroke-width='1.1'/%3E%3Cg%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3Cg transform='matrix(-1 0 0 1 120 0)'%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3Cg transform='matrix(1 0 0 -1 0 120)'%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3Cg transform='matrix(-1 0 0 -1 120 120)'%3E%3Cpath d='M36 4H17A13 13 0 0 1 4 17V36' fill='none' stroke='%2314110C' stroke-width='4'/%3E%3Cpath d='M36 10.5H22.91A20 20 0 0 1 10.5 22.91V36' fill='none' stroke='%2314110C' stroke-width='1.1'/%3E%3Ccircle cx='4.2' cy='4.2' r='3.9' fill='%2314110C'/%3E%3Cpath d='M16.1 14.1L18.1 16.1L16.1 18.1L14.1 16.1Z' fill='%238A3A22'/%3E%3Cpath d='M22.9 10.5C24.6 16.2 31.4 16.4 31.1 12.5C30.9 10.3 28.2 10.6 28.6 12.5' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M10.5 22.9C16.2 24.6 16.4 31.4 12.5 31.1C10.3 30.9 10.6 28.2 12.5 28.6' fill='none' stroke='%2314110C' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='28.8' cy='12.6' r='1.2' fill='%2314110C'/%3E%3Ccircle cx='12.6' cy='28.8' r='1.2' fill='%2314110C'/%3E%3C/g%3E%3C/svg%3E") 36 fill / var(--fw) stretch; background:none; text-align:center; text-decoration:none; color:#14110C; }
+#pn-son .sn-ear{ justify-self:start; }
+#pn-son .sn-ear--r{ justify-self:end; transition:transform .2s ease; }
+#pn-son .sn-ear::before{ content:none; }
+#pn-son .sn-ear--r:hover{ background:none; transform:translateY(-1px); }
+#pn-son .sn-ear .sn-ear__k,#pn-son .sn-ear .sn-ear__f{ position:absolute; left:50%; z-index:1; display:block; padding:0 9px; background:#FBF6EA; transform:translateX(-50%); white-space:nowrap; font-family:var(--hd); font-style:normal; font-size:.58rem; font-weight:700; line-height:1; letter-spacing:.24em; text-transform:uppercase; color:#8A3A22; }
+#pn-son .sn-ear .sn-ear__k{ top:calc(var(--fw) * -.8 - .5em); }
+#pn-son .sn-ear .sn-ear__f{ bottom:calc(var(--fw) * -.8 - .5em); color:#14110C; letter-spacing:.2em; }
+#pn-son .sn-ear .sn-ear__t{ font-family:var(--sf); font-weight:700; font-size:1.3rem; line-height:1.04; letter-spacing:.02em; font-variant:small-caps; text-transform:none; color:#14110C; }
+#pn-son .sn-ear__o{ position:relative; display:block; width:78%; height:9px; background:linear-gradient(#14110C,#14110C) left center/calc(50% - 12px) 1px no-repeat, linear-gradient(#14110C,#14110C) right center/calc(50% - 12px) 1px no-repeat; }
+#pn-son .sn-ear__o::before{ content:""; position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; background:#8A3A22; transform:rotate(45deg); }
+#pn-son .sn-ear .sn-ear__q{ display:block; max-width:26ch; font-family:var(--sf); font-style:italic; font-size:.86rem; line-height:1.32; color:var(--tm); }
+#pn-son .sn-ear .sn-ear__go{ position:absolute; left:50%; bottom:calc(var(--fw) * -.8 - 11px); z-index:1; display:inline-flex; align-items:center; gap:8px; padding:7px 14px 6px; background:#E3C258; transform:translateX(-50%); white-space:nowrap; font-family:var(--hd); font-style:normal; font-size:.62rem; font-weight:700; line-height:1; letter-spacing:.2em; text-transform:uppercase; color:#14110C; transition:background .2s ease; }
+#pn-son .sn-ear .sn-ear__go::after{ content:"\2192"; font-family:Arial,sans-serif; letter-spacing:0; }
+#pn-son .sn-ear--r:hover .sn-ear__go{ background:#F0D68F; }
+#pn-son .sn-ears .sn-cup{ align-self:center; width:96px; }
+/* the Concepts: their own page inside the paper */
+#pn-son .sn-cc{ position:relative; margin-top:30px; padding:0 clamp(14px,2.2vw,28px) 4px; border:1px solid #14110C; outline:1px solid #14110C; outline-offset:4px;
+  background:repeating-linear-gradient(0deg, rgba(20,17,12,.026) 0 1px, transparent 1px 5px), #EEE4CD; }
+#pn-son .sn-cc__mast{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px 18px; margin:0 calc(-1 * clamp(14px,2.2vw,28px)); padding:9px clamp(14px,2.2vw,28px) 8px; background:#14110C; color:#F4ECD8; }
+#pn-son .sn-cc__k{ margin:0; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:rgba(244,236,216,.78); }
+#pn-son h2.sn-cc__h{ display:flex; align-items:center; gap:16px; margin:0; font-family:var(--sf); font-style:italic; font-weight:700; font-size:clamp(1.9rem,3vw,2.6rem); line-height:1; letter-spacing:-.01em; color:#F4ECD8 !important; text-shadow:none !important; }
+#pn-son h2.sn-cc__h::before,#pn-son h2.sn-cc__h::after{ content:""; flex:none; width:8px; height:8px; border:1px solid #F4ECD8; transform:rotate(45deg); }
+#pn-son .sn-cc__mast .sn-cc__n{ justify-self:end; color:rgba(244,236,216,.78); }
+#pn-son .sn-cc__mast .sn-cc__n b{ color:#F4ECD8; }
+#pn-son .sn-cc__lead{ margin:0; padding:8px 0 7px; border-bottom:1px solid #14110C; text-align:center; font-family:var(--sf); font-style:italic; font-size:.98rem; line-height:1.4; color:var(--tm); }
+#pn-son .sn-cc .sn-chips{ margin:8px 0 0; }
+#pn-son .sn-cc .sn-ccl{ margin:0; border-top:0; }
+#pn-son .sn-cc .sn-con{ grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.3fr); gap:0; padding:14px 0 10px; border-bottom:1px solid #14110C; }
+#pn-son .sn-cc .sn-con:last-child{ border-bottom:0; }
+#pn-son .sn-cc .sn-con.is-hit{ box-shadow:none; outline:2px solid #8A3A22; outline-offset:6px; }
+#pn-son .sn-cc .sn-con__h{ padding-right:clamp(16px,2vw,26px); }
+#pn-son .sn-cc .sn-con__k{ margin-bottom:6px; font-size:.58rem; }
+#pn-son .sn-cc .sn-con h3{ font-size:clamp(1.55rem,2.4vw,2.1rem); }
+#pn-son .sn-cc .sn-con__i{ margin-top:6px; font-size:.98rem; line-height:1.38; }
+#pn-son .sn-cc .sn-con__fig{ margin-top:10px; padding:6px 0 5px; border-color:rgba(20,17,12,.22); }
+#pn-son .sn-cc .sn-con__fig b{ font-size:clamp(1.5rem,2.2vw,1.95rem); }
+#pn-son .sn-cc .sn-con__fig span{ font-size:.58rem; }
+#pn-son .sn-cc .sn-con__path{ margin-top:10px; }
+#pn-son .sn-cc .sn-con__path li{ padding-top:5px; font-size:.56rem; }
+#pn-son .sn-cc .sn-con .sn-std{ margin-top:8px; }
+#pn-son .sn-cc .sn-con > .sn-con__x{ margin:0; padding:0 clamp(16px,2vw,26px); border-left:1px solid rgba(20,17,12,.22); }
+#pn-son .sn-cc .sn-con > .sn-con__y{ padding-right:0; }
+#pn-son .sn-cc .sn-con__x div{ padding:6px 0 7px; border-bottom-color:rgba(20,17,12,.16); }
+#pn-son .sn-cc .sn-con__x div:first-child{ padding-top:0; }
+#pn-son .sn-cc .sn-con__x dt{ margin-bottom:2px; font-size:.6rem; }
+#pn-son .sn-cc .sn-con__x dd{ font-size:.95rem; line-height:1.45; }
+#pn-son .sn-cc .sn-con__y dd{ font-size:.9rem; line-height:1.42; }
+#pn-son .sn-cc .sn-con__w{ grid-column:2 / -1; padding:8px 0 0 clamp(16px,2vw,26px); border-left:1px solid rgba(20,17,12,.22); }
+#pn-son .sn-cc .sn-con__w .sn-con__x{ margin:0; padding:0; border:0; }
+#pn-son .sn-cc .sn-con__w .sn-con__x div{ border-bottom:0; padding:0 0 6px; }
+#pn-son .sn-cc .sn-con__src{ margin:2px 0 0; font-size:.76rem; }
+#pn-son[data-so="1"] .sn-cc .sn-con:not(.is-open) .sn-con__w{ display:none; }
+#pn-son .sn-cc .sn-con__ft{ grid-template-columns:minmax(0,1fr) auto auto; gap:8px 18px; margin-top:10px; padding-top:8px; border-top:1px solid rgba(20,17,12,.22); }
+#pn-son .sn-cc .sn-con__open{ font-size:.88rem; }
+#pn-son .sn-cc .sn-con__acts .sn-btn{ min-height:44px; padding:10px 16px 8px; font-size:.68rem; }
+#pn-son .sn-cc .sn-con__acts .sn-btn--line{ background:#F6F0E2; }
+#pn-son .sn-con__tg{ display:inline-flex; align-items:center; gap:9px; min-height:44px; margin:0; padding:0 4px; border:0; background:none; cursor:pointer; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#0B3D45; white-space:nowrap; }
+#pn-son .sn-con__tg::before{ content:"+"; display:inline-grid; place-items:center; width:20px; height:20px; border:1px solid currentColor; border-radius:50%; font-family:Arial,sans-serif; font-size:15px; font-weight:400; letter-spacing:0; line-height:1; }
+#pn-son .sn-con.is-open .sn-con__tg::before{ content:"\2212"; }
+#pn-son .sn-con__tg:hover{ color:#8A3A22; }
+#pn-son:not([data-so]) .sn-con__tg{ display:none; }
+#pn-son .sn-cc .sn-more{ background:#F6F0E2; }
+/* the close: a vintage subscription coupon */
+#pn-son .sn-paper .sn-close.sn-coupon{ position:relative; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px 28px; margin-top:34px; padding:22px 26px 20px; border:2px dashed rgba(20,17,12,.5); outline:3px double #14110C; outline-offset:8px; background:#FBF6EA; }
+#pn-son .sn-coupon__cut{ position:absolute; top:-13px; left:30px; box-sizing:content-box; width:22px; height:22px; padding:0 5px; background:#FBF6EA; color:#14110C; transform:rotate(180deg); }
+#pn-son .sn-coupon__seal{ display:grid; place-content:center; justify-items:center; gap:3px; width:96px; height:96px; margin:0; border:3px double #8A3A22; border-radius:50%; box-shadow:inset 0 0 0 5px #FBF6EA, inset 0 0 0 6px rgba(138,58,34,.55); color:#8A3A22; text-align:center; transform:rotate(-9deg); }
+#pn-son .sn-coupon__seal b{ font-family:var(--sf); font-style:italic; font-weight:700; font-size:1.7rem; line-height:1; }
+#pn-son .sn-coupon__seal span{ font-family:var(--hd); font-size:.5rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; }
+#pn-son .sn-coupon__k{ display:flex; align-items:center; gap:10px; margin:0 0 4px; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:#8A3A22; }
+#pn-son .sn-coupon__k::after{ content:""; flex:0 1 80px; height:1px; background:#8A3A22; }
+#pn-son .sn-paper .sn-coupon .sn-h2{ font-size:clamp(1.8rem,3vw,2.5rem); line-height:1.02; }
+#pn-son .sn-coupon__in{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 0; margin:10px 0 0; padding:7px 0 0; border-top:1px solid rgba(20,17,12,.22); list-style:none; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#14110C; }
+#pn-son .sn-coupon__in li + li::before{ content:""; display:inline-block; width:5px; height:5px; margin:0 11px 2px; background:#8A3A22; transform:rotate(45deg); }
+#pn-son .sn-paper .sn-coupon .sn-ctas{ flex-direction:column; align-items:stretch; }
+#pn-son .sn-paper .sn-coupon .sn-btn--line{ background:#FBF6EA; }
+@media (max-width:899px){
+  #pn-son .sn-cc .sn-con{ grid-template-columns:minmax(0,1fr); }
+  #pn-son .sn-cc .sn-con__h{ padding-right:0; }
+  #pn-son .sn-cc .sn-con > .sn-con__x{ margin-top:8px; padding:8px 0 0; border-left:0; border-top:1px solid rgba(20,17,12,.22); }
+  #pn-son .sn-cc .sn-con > .sn-con__x div:first-child{ padding-top:0; }
+  #pn-son .sn-cc .sn-con__w{ grid-column:auto; padding:6px 0 0; border-left:0; }
+  #pn-son[data-so="1"] .sn-cc .sn-con:not(.is-open) .sn-con__y{ display:none; }
+  #pn-son[data-so="1"] .sn-cc .sn-con:not(.is-open) .is-pro dd{ display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  #pn-son .sn-cc .sn-con__ft{ grid-template-columns:minmax(0,1fr); gap:6px; }
+  #pn-son .sn-cc .sn-con__tg{ order:-1; justify-self:start; }
+  #pn-son .sn-cc .sn-con__open{ order:2; }
+  #pn-son .sn-paper .sn-close.sn-coupon{ grid-template-columns:auto minmax(0,1fr); }
+  #pn-son .sn-paper .sn-coupon .sn-ctas{ grid-column:1 / -1; flex-direction:row; justify-content:flex-start; }
+}
+@media (max-width:640px){
+  #pn-son .sn-ears{ --fw:22px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; padding:10px 0 18px; }
+  #pn-son .sn-ears > .sn-ear:first-child{ display:flex; }
+  #pn-son .sn-ears .sn-cup{ width:34px; }
+  #pn-son .sn-ear,#pn-son .sn-ear--r{ max-width:none; padding:2px 0 4px; gap:4px; }
+  #pn-son .sn-ear .sn-ear__q{ display:none; }
+  #pn-son .sn-ear .sn-ear__t{ font-size:.9rem; }
+  #pn-son .sn-ear .sn-ear__k,#pn-son .sn-ear .sn-ear__f{ padding:0 5px; font-size:.48rem; letter-spacing:.13em; }
+  #pn-son .sn-ear__o{ width:92%; }
+  #pn-son .sn-ear .sn-ear__go{ bottom:calc(var(--fw) * -.8 - 10px); padding:6px 9px 5px; font-size:.52rem; letter-spacing:.13em; gap:6px; }
+  #pn-son .sn-cc{ margin:22px calc(-1 * var(--px)) 0; padding:0 var(--px) 2px; border-left:0; border-right:0; outline:0; border-top:3px double #14110C; border-bottom:3px double #14110C; }
+  #pn-son .sn-cc__mast{ grid-template-columns:minmax(0,1fr) auto; margin:0 calc(-1 * var(--px)); padding:9px var(--px) 8px; }
+  #pn-son .sn-cc__k{ display:none; }
+  #pn-son h2.sn-cc__h{ gap:12px; font-size:1.9rem; }
+  #pn-son .sn-cc__lead{ padding:7px 0 6px; text-align:left; font-size:.92rem; }
+  #pn-son .sn-cc .sn-con{ padding:12px 0 10px; }
+  #pn-son .sn-cc .sn-con h3{ font-size:1.6rem; }
+  #pn-son .sn-cc .sn-con__x dd{ font-size:.95rem; }
+  #pn-son .sn-cc .sn-con__acts{ flex-direction:column; align-items:stretch; gap:8px; }
+  #pn-son .sn-paper .sn-close.sn-coupon{ grid-template-columns:minmax(0,1fr); margin-top:28px; padding:20px 16px 16px; outline-offset:6px; }
+  #pn-son .sn-coupon__seal{ position:absolute; top:12px; right:10px; width:66px; height:66px; }
+  #pn-son .sn-coupon__seal b{ font-size:1.2rem; }
+  #pn-son .sn-coupon__seal span{ font-size:.42rem; letter-spacing:.16em; }
+  #pn-son .sn-coupon__k,#pn-son .sn-paper .sn-coupon .sn-h2{ padding-right:72px; }
+  #pn-son .sn-paper .sn-coupon .sn-ctas{ flex-direction:column; }
+  #pn-son .sn-coupon__in{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; letter-spacing:.14em; }
+  #pn-son .sn-coupon__in li::before,#pn-son .sn-coupon__in li + li::before{ content:""; display:inline-block; width:5px; height:5px; margin:0 8px 2px 1px; background:#8A3A22; transform:rotate(45deg); }
+}
 </style>
 <!--pn:rule-->
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -817,9 +953,9 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   <section class="sn-band sn-paper" id="sn-wire" aria-labelledby="sn-h1">
     <div class="sn-in">
       <div class="sn-ears">
-        <p class="sn-ear"><b>The newswire for development finance</b><span>Every development loan, bond, grant and guarantee, for every nation, as it is announced</span></p>
+        <p class="sn-ear sn-ear--l"><span class="sn-ear__k">The newswire for</span><b class="sn-ear__t">Development Finance</b><i class="sn-ear__o" aria-hidden="true"></i><span class="sn-ear__q">Every development loan, bond, grant and guarantee, for every nation, as it is announced.</span><span class="sn-ear__f">7 am &#183; 7 pm &#183; New York</span></p>
         <svg class="sn-cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
-        <a class="sn-ear sn-ear--r" href="https://perfectnations.com/subscribe/"><b>Get it every Monday</b><span>The week in development finance, free by email</span></a>
+        <a class="sn-ear sn-ear--r" href="https://perfectnations.com/subscribe/"><span class="sn-ear__k">Free by email</span><b class="sn-ear__t">Get it every Monday</b><i class="sn-ear__o" aria-hidden="true"></i><span class="sn-ear__q">The week in development finance, in five minutes.</span><span class="sn-ear__go">Subscribe free</span></a>
       </div>
       <h1 class="sn-flag" id="sn-h1">State of Nations</h1>
       <div class="sn-dateline">
@@ -880,13 +1016,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       <p class="sn-empty" id="snWEmpty" hidden>Nothing on the wire matches that.</p>
       <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
       <section class="sn-cc" id="concepts" aria-labelledby="sn-cc-h">
-        <div class="sn-bar sn-bar--cc">
-          <div>
-            <h2 class="sn-sect sn-sect--big" id="sn-cc-h">Concepts</h2>
-            <p class="sn-lead">Ideas Perfect Nations proposes for nations, not yet in place. Each is open to any nation or financier to take forward. A new Concept every Monday.</p>
-          </div>
+        <header class="sn-cc__mast">
+          <p class="sn-cc__k">By Perfect Nations</p>
+          <h2 class="sn-cc__h" id="sn-cc-h">Concepts</h2>
           <p class="sn-cc__n"><b data-count-c><!--pn:n-con--></b> <span data-count-cw><!--pn:n-con-w--></span> &#183; free to read</p>
-        </div>
+        </header>
+        <p class="sn-cc__lead">Ideas Perfect Nations proposes for nations, not yet in place, open to any nation or financier to take forward. A new Concept every Monday.</p>
         <div class="sn-chips sn-scroll" id="snCFil" role="group" aria-label="Filter the Concepts by standard" hidden></div>
         <div class="sn-ccl" id="snCList" aria-live="polite">
 <!--pn:concepts-->
@@ -894,10 +1029,14 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
         <p class="sn-empty" id="snCEmpty" hidden></p>
         <button type="button" class="sn-more" id="snCMore" hidden>Show every Concept</button>
       </section>
-      <div class="sn-close">
+      <div class="sn-close sn-coupon">
+        <svg class="sn-coupon__cut" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3z"/></svg>
+        <p class="sn-coupon__seal" aria-hidden="true"><b>Free</b><span>by email</span></p>
         <div>
+          <p class="sn-coupon__k">The Monday edition</p>
           <h2 class="sn-h2">Get it every Monday</h2>
           <p class="sn-lead">State of Nations, free: the week in development finance, in five minutes.</p>
+          <ul class="sn-coupon__in" aria-label="In every edition"><li>The Number</li><li>The week&#8217;s deals</li><li>The new Concept</li><li>A nation in focus</li></ul>
         </div>
         <div class="sn-ctas">
           <a class="sn-btn" href="https://perfectnations.com/subscribe/">Subscribe free</a>
@@ -982,6 +1121,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   var concepts = [], cState = { std: 'all', all: false }, C_LIMIT = phone ? 2 : 4;
   var STATUS = ['Concept', 'Taken up', 'In place'], LABEL = 'A Perfect Nations Concept';
   var OPEN_LINE = 'Open to any nation or financier to take forward. Not investment advice.';
+  var TG_OFF = 'Read the whole Concept', TG_ON = 'Show less';
   function stdList(stds) {
     var ul = el('ul', 'sn-std');
     (stds || []).forEach(function (x, i) { var li = el('li', i ? '' : 'is-lead', x); if (!i) { li.title = 'Designed for ' + x; } ul.appendChild(li); });
@@ -1018,33 +1158,53 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     var path = el('ol', 'sn-con__path'), at = STATUS.indexOf(c.status); path.setAttribute('aria-label', 'Where this Concept stands');
     STATUS.forEach(function (x, i) { var li = el('li', i === at ? 'is-on' : (i < at ? 'is-done' : ''), x); if (i === at) { li.setAttribute('aria-current', 'step'); } path.appendChild(li); });
     h.appendChild(path); h.appendChild(stdList(c.standards)); art.appendChild(h);
+    /* v11.4: three columns on a laptop (the idea; the challenge and the proposal; the first step and the proof), with
+       Who could take it forward and the sources behind Read the whole Concept. On phones the proposal is cut to five
+       lines and the third column waits behind the same button. */
     var dl = el('dl', 'sn-con__x'), s0 = c.sources[0];
     row(dl, 'The challenge', s0 ? [c.challenge + ' ', link(s0.label || 'Source', s0.url)] : [c.challenge]);
-    row(dl, 'What Perfect Nations proposes', [c.proposes]);
-    if (c.who) { row(dl, 'Who could take it forward', [c.who]); }
-    if (c.first) { row(dl, 'The first step', [c.first]); }
+    row(dl, 'What Perfect Nations proposes', [c.proposes], 'is-pro');
+    art.appendChild(dl);
+    var dy = el('dl', 'sn-con__x sn-con__y');
+    if (c.first) { row(dy, 'The first step', [c.first]); }
     var pr = c.proof;
     if (pr && pr.name && safe(pr.url)) {
       var bits = [];
       if (pr.figure) { bits.push(el('b', money(pr.figure) ? 'is-money' : '', pr.figure)); bits.push(' '); }
       bits.push(pr.name + ', ' + (pr.where || '') + ', ' + (pr.year || '') + (pr.label ? ': ' + pr.label + '.' : '') + ' ');
       bits.push(link(pr.source || 'Source', pr.url));
-      row(dl, 'The deal that shows it can work', bits);
+      row(dy, 'The deal that shows it can work', bits);
     }
-    if (c.step && c.status !== 'Concept') { row(dl, c.status, [shortDate(c.step.date) + ': ' + c.step.text + ' ', link(c.step.source || 'Source', c.step.url)], 'is-step'); }
-    art.appendChild(dl);
-    var ft = el('footer', 'sn-con__ft'), acts = el('div', 'sn-con__acts');
-    ft.appendChild(el('p', 'sn-con__open', OPEN_LINE));
-    var go = el('a', 'sn-btn', 'Discuss this Concept'); go.href = SITE + '/contact/?about=solution-' + c.solution + '&country=' + encodeURIComponent(c.nation); acts.appendChild(go);
-    if (safe(c.blueprint)) { var bp = el('a', 'sn-btn sn-btn--line', 'The ' + c.nation + ' blueprint'); bp.href = c.blueprint; acts.appendChild(bp); }
-    ft.appendChild(acts);
+    if (c.step && c.status !== 'Concept') { row(dy, c.status, [shortDate(c.step.date) + ': ' + c.step.text + ' ', link(c.step.source || 'Source', c.step.url)], 'is-step'); }
+    if (dy.children.length) { art.appendChild(dy); }
+    var w = el('div', 'sn-con__w'); w.id = art.id + '-more';
+    if (c.who) { var dw = el('dl', 'sn-con__x'); row(dw, 'Who could take it forward', [c.who]); w.appendChild(dw); }
     if (c.sources.length) {
       var sp = el('p', 'sn-con__src'); sp.appendChild(document.createTextNode('Sources: '));
       c.sources.forEach(function (y, i) { if (i) { sp.appendChild(document.createTextNode(' ' + DOT + ' ')); } sp.appendChild(link(y.label || y.url, y.url)); });
-      ft.appendChild(sp);
+      w.appendChild(sp);
     }
+    art.appendChild(w);
+    var ft = el('footer', 'sn-con__ft'), acts = el('div', 'sn-con__acts');
+    ft.appendChild(el('p', 'sn-con__open', OPEN_LINE));
+    var tg = el('button', 'sn-con__tg', TG_OFF); tg.type = 'button'; tg.setAttribute('aria-expanded', 'false'); tg.setAttribute('aria-controls', w.id);
+    ft.appendChild(tg);
+    var go = el('a', 'sn-btn', 'Discuss this Concept'); go.href = SITE + '/contact/?about=solution-' + c.solution + '&country=' + encodeURIComponent(c.nation); acts.appendChild(go);
+    if (safe(c.blueprint)) { var bp = el('a', 'sn-btn sn-btn--line', 'The ' + c.nation + ' blueprint'); bp.href = c.blueprint; acts.appendChild(bp); }
+    ft.appendChild(acts);
     art.appendChild(ft);
     return art;
+  }
+  function conOpen(card, on) {
+    if (!card) { return; }
+    card.classList.toggle('is-open', !!on);
+    var b = card.querySelector('.sn-con__tg'); if (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? TG_ON : TG_OFF; }
+  }
+  if (ccl) {
+    ccl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.sn-con__tg') : null; if (!b) { return; }
+      var card = b.closest('.sn-con'); conOpen(card, !card.classList.contains('is-open'));
+    });
   }
   function conLead(c) { return (c.getAttribute('data-std') || '').split(';')[0] || ''; }
   function conFilters() {
@@ -1100,7 +1260,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     if ((m = /^#concept-(\d+)$/.exec(h))) { card = conFind(function (c) { return +c.getAttribute('data-no') === +m[1]; }); }
     else if ((m = /^#solution-(\d+)$/.exec(h))) { card = conFind(function (c) { return +c.getAttribute('data-sol') === +m[1]; }); }
     else if ((m = /^#concepts-([a-z]+)$/.exec(h))) { var x = m[1].charAt(0).toUpperCase() + m[1].slice(1); if (ORDER.indexOf(x) > -1) { conStd(x); hash = h; } }
-    if (card) { cState.std = 'all'; cState.all = true; conFilters(); conApply(); card.classList.add('is-hit'); hash = '#' + card.id; }
+    if (card) { cState.std = 'all'; cState.all = true; conFilters(); conApply(); card.classList.add('is-hit'); conOpen(card, true); hash = '#' + card.id; }
     try { history.replaceState(null, '', hash); } catch (e) {}
     var to = card || sec;
     try { to.scrollIntoView({ behavior: (still || quiet) ? 'auto' : 'smooth', block: 'start' }); } catch (e) { to.scrollIntoView(); }
