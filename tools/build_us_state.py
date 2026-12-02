@@ -12,6 +12,8 @@ Reads:
   tools/us/counties-albers-10m.json   us-atlas 3 (ISC): Census Bureau county outlines, Albers USA; the state is drawn
                                       at build time, so the page loads no map file and no library
   tools/us/state/style.css, script.js the design (scoped to #ROOT, replaced by the page root)
+  tools/us_extras.py           the flag of the United States and of the state, the Symbols band (data/us/symbols.json)
+                               and the state financing wire (data/us/state-wire.json), shared with /perfect-states/
 A figure written "computed:<name>" in the blueprint file is filled here from those files; nothing is estimated.
 
 The page goes live when pages/manifest.json carries the key pn-us-<slug> with its url; the Perfect States page and the
@@ -30,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from build_us_states import dp, num, money, people_fmt, logo_parts  # noqa: E402
+import us_extras  # noqa: E402  (v1.3 of New York: the flags, the symbols and the financing wire)
 
 PAGES, DATA, US = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'us'
 STAR = 'M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8L2.2 9.2l6.9-.7z'
@@ -295,6 +298,7 @@ def build(slug):
 <section class="pnst-band pnst-hero" aria-labelledby="pnst-h1">
   <div class="pnst-in pnst-top">
     <div class="pnst-intro">
+      %s
       <p class="pnst-eb"><a href="https://perfectnations.com/perfect-states/" data-pn-same-tab="1">%s</a></p>
       <h1 class="pnst-h1" id="pnst-h1">%s</h1>
       <p class="pnst-line">%s</p>
@@ -309,7 +313,11 @@ def build(slug):
       </div>
     </div>
   </div>
-</section>''' % (T(h['eyebrow']), ent(st['name']), T(h['line']), T(h['sub']), hero_svg, len(paths), ent(cw), figs)
+</section>''' % (us_extras.insignia(slug, st['name']), T(h['eyebrow']), ent(st['name']), T(h['line']), T(h['sub']), hero_svg, len(paths), ent(cw), figs)
+
+    # the financing wire (the state's own news, under the hero) and the Symbols band (the two flags and the state's emblems)
+    wire = us_extras.wire_band(slug, st['name'])
+    symbols = us_extras.symbols_band(slug, st['name'])
 
     # 01 assets
     A = st['assets']
@@ -434,8 +442,8 @@ def build(slug):
 
     rule = (PAGES / 'home-rule.html').read_text(encoding='utf-8').strip()
     rule = re.sub(r'^\s*<!--.*?-->\s*', '', rule, count=1, flags=re.S)
-    css = (US / 'state' / 'style.css').read_text(encoding='utf-8').strip().replace('#ROOT', '#' + root)
-    js = (US / 'state' / 'script.js').read_text(encoding='utf-8').strip().replace("'ROOT'", "'%s'" % root)
+    css = (US / 'state' / 'style.css').read_text(encoding='utf-8').strip().replace('#ROOT', '#' + root) + '\n' + us_extras.css(root)
+    js = (US / 'state' / 'script.js').read_text(encoding='utf-8').strip().replace("'ROOT'", "'%s'" % root) + '\n' + us_extras.js(root)
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     head = '''<!-- ===========================================================================
 PERFECT NATIONS - PERFECT %s (PERFECT STATES) - THE WHOLE PAGE IN ONE FILE - v%s - %s
@@ -444,12 +452,12 @@ plugin serves this file from GitHub in its place. Never edit this file by hand: 
 figures, sources), data/us/intelligence.json (shared) or tools/us/state/ (design), run
 python3 tools/build_us_state.py %s, and open a pull request.
 %s
-Bands: the gold state (Earthrise); 01 Assets (ivory); 02 the seven standards and the county map (paper); 03 Solutions,
+Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); 01 Assets (ivory); 02 the seven standards and the county map (paper); 03 Solutions,
 in order (ivory); 04 Capital already committed (paper); 05 Perfect Nations Intelligence (Earthrise); the gold line;
 Work with us and Sources (ivory). A standard with no primary state figure is shown as not yet measured.
 =========================================================================== -->
 ''' % (ent(st['name'].upper()), st['version'], today, slug, root, slug, slug, ent('\n'.join(st.get('notes', []))))
-    body = '<div id="%s" data-version="%s">\n%s\n%s%s%s%s%s%s%s%s\n</div>\n' % (root, st['version'], rule, logo_parts(), hero, assets, pc, solutions, capital, intel, close)
+    body = '<div id="%s" data-version="%s">\n%s\n%s%s%s%s%s%s%s%s%s%s\n</div>\n' % (root, st['version'], rule, logo_parts(), hero, wire, symbols, assets, pc, solutions, capital, intel, close)
     page = head + '<style>\n%s\n</style>\n' % css + body + '<script>\n%s\n</script>\n' % js
     ids = re.findall(r'\bid\s*=\s*["\'](pn-[a-z0-9-]+)["\']', page)
     if ids[:1] != [root] or set(ids) != {root}:

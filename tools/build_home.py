@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.5'  # 16.5: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, President and CEO, 2 Dec 2026)
-# 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, President and CEO, 2 Dec 2026)
+VERSION = '16.6'  # 16.6: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, President and CEO, 2 Dec 2026)
+# 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, President and CEO, 2 Dec 2026). 16.4: 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.3: Perfect States returns: one slim row closes Blueprints of Nations, with the states open (home-blueprints v7.2; Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States")
 # 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
@@ -370,13 +370,21 @@ def write_concept():
 
 
 def write_states():
-    """v16.3: the number of American states with an open blueprint (pn-us-<state> in pages/manifest.json)."""
+    """v16.3: the number of American states with an open blueprint (pn-us-<state> in pages/manifest.json).
+    v16.5: also the flag of the United States (drawn to scale by tools/us_extras.py) and the open states as flag chips."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import us_extras
     part = PAGES / 'home-blueprints.html'
     man = json.loads((PAGES / 'manifest.json').read_text(encoding='utf-8'))
-    n = len([k for k in man.get('pages', {}) if re.match(r'^pn-us-[a-z0-9-]+$', k)])
-    if not n:
+    keys = [k for k in man.get('pages', {}) if re.match(r'^pn-us-[a-z0-9-]+$', k)]
+    if not keys:
         sys.exit('home-blueprints: no open state blueprint in pages/manifest.json')
-    part.write_text(put(part.read_text(encoding='utf-8'), 'US-OPEN', str(n), inline=True), encoding='utf-8')
+    chips, n = us_extras.open_states(keys, link_cls='pnfb-us__op')
+    code = part.read_text(encoding='utf-8')
+    code = put(code, 'US-OPEN', str(n), inline=True)
+    code = put(code, 'US-FLAG', us_extras.us_flag('pnfb-us__svg'), inline=True)
+    code = put(code, 'US-STATES', chips, inline=True)
+    part.write_text(code, encoding='utf-8')
     return n
 
 
