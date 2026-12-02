@@ -217,9 +217,9 @@ def build(slug):
             % (esc(std['fuel']['apart']), len(apart), esc(std['fuel']['apart_note']), ''.join(row(*a) for a in apart)))
     deal_rows.append('<tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>')
     deal_rows.append(
-        '<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Investor Portal</b>All <span data-n>%d'
+        '<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n>%d'
         '</span> %s deals on record, each with its source, and the spreadsheet to download.</p>'
-        '<a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>'
+        '<a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>'
         '</div></td></tr>' % (len(deals), lower))
     order = [c['cat'] for c in ca['record']['by']]
     cat_btns = ['<button type="button" class="st-f" data-c="all" aria-pressed="true">All<em>%d</em></button>' % len(deals)]
