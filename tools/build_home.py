@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.7'  # 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, President and CEO, 2 Dec 2026)
+VERSION = '16.8'  # 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, President and CEO, 2 Dec 2026)
+# 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.6: the Perfect States plate opens perfectstates.com, its own website (blueprints v7.4; 2 Dec 2026). 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, President and CEO, 2 Dec 2026). 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, President and CEO, 2 Dec 2026)
 # 16.3: Perfect States returns: one slim row closes Blueprints of Nations, with the states open (home-blueprints v7.2; Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States")
 # 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
@@ -90,7 +91,7 @@ ORDER = [
     'home-platform.html',         # 03 the platform: search, four numbers, BASE, the League Tables in brief (written by tools/home_platform.py); before the Blueprints since v16.0
     'home-blueprints.html',       # 04 Blueprints of Nations
     'home-concept.html',          # 05 the Concept of the week, the newest approved Perfect Nations Concept (v16.0; written by write_concept)
-    'home-membership.html',       # 06 Membership: the Observer, Investor and Deal Maker Portals; the paid portals open the Data Room (home-dataroom.html is kept in pages/)
+    'home-membership.html',       # 06 Membership: the Observer Portal (free) and the Deal Maker Portal (paid), which opens the PN Pipeline and the Data Room (home-dataroom.html is kept in pages/)
     'home-convenor.html',         # 07 Perfect Nations, the Convenor: the close, with Designing the Prosperity of Nations
 ]
 

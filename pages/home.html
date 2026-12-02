@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.7 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.8 - 2026-12-02
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -4809,7 +4809,11 @@ Root id pn-hconcept; classes pnhc-*.
 </section>
 <!-- ======== part: pages/home-membership.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 06 - MEMBERSHIP: FOLLOW THE MONEY THAT BUILDS NATIONS - v1.5 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 06 - MEMBERSHIP: FOLLOW THE MONEY THAT BUILDS NATIONS - v1.6 - 2026-12-02
+v1.6 (homepage v16.8, 2 Dec 2026), Preeti Sinha, President and CEO: two portals, as on /membership/ v1.7. The
+  Observer Portal is free; the Deal Maker Portal is for one person, US$995 a year or US$149 a month, and opens the
+  PN Pipeline and the Data Room of every nation. Founding Members: US$795 for the first year, then US$995, for the
+  first 50 (level 2 with the code FOUNDINGMEMBER); the monthly plan is level 3.
 v1.5 (2 Dec 2026), Preeti Sinha, President and CEO: the three portals are Paid Memberships Pro levels, as on /membership/
   v1.6. The Join buttons open the sign-up for each level (/membership-checkout/?pmpro_level=1, 2 and 3), each card
   shows its price (Free; US$995 a year; US$7,000 a year), and members sign in at /login/.
@@ -4877,8 +4881,8 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 #pn-members .pnmb-line{ margin:14px auto 0; max-width:52ch; font-size:clamp(1.02rem,1.25vw,1.18rem); line-height:1.45; color:var(--mut); text-wrap:balance; }
 
 #pn-members ul.pnmb-tiers{
-  list-style:none; margin:clamp(22px,3.6vh,36px) 0 0; padding:0;
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2vw,24px); align-items:stretch;
+  list-style:none; margin:clamp(22px,3.6vh,36px) auto 0; padding:0; max-width:980px;
+  display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(14px,2vw,24px); align-items:stretch;
 }
 #pn-members .pnmb-t{
   position:relative; margin:0; padding:clamp(22px,2.4vw,30px); border-radius:16px;
@@ -4902,6 +4906,13 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 #pn-members .pnmb-p{ font-family:var(--hd); font-size:1.05rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
 #pn-members .pnmb-pr{ font-family:var(--hd); font-size:1rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
 #pn-members .pnmb-pr b{ font-size:1.9rem; font-weight:700; letter-spacing:0; color:var(--g); }
+#pn-members .pnmb-pr em{ display:inline-block; margin-left:10px; font-style:normal; font-size:1rem; color:var(--mut); }
+#pn-members .pnmb-pr em b{ font-size:1.25rem; }
+#pn-members .pnmb-found{ margin-top:6px; font-size:.95rem; line-height:1.4; color:var(--mut); }
+#pn-members .pnmb-found strong{ font-family:var(--hd); font-size:1.1rem; font-weight:700; color:var(--g); }
+#pn-members .pnmb-alt{ align-self:center; font-size:.95rem; color:var(--mut); border-bottom:1px solid rgba(227,194,88,.45); }
+#pn-members .pnmb-alt b{ color:var(--g); font-weight:600; }
+#pn-members .pnmb-alt:hover{ color:var(--fg); }
 #pn-members .pnmb-note a{ color:var(--g); border-bottom:1px solid rgba(227,194,88,.45); }
 #pn-members ul.pnmb-f{ list-style:none; margin:6px 0 0; padding:0; border-top:1px solid var(--hair); flex:1 1 auto; }
 #pn-members .pnmb-f li{
@@ -4935,6 +4946,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   #pn-members .pnmb-line{ font-size:1rem; }
   #pn-members .pnmb-t{ padding:20px; }
   #pn-members h3.pnmb-n{ font-size:1.8rem; }
+  #pn-members .pnmb-pr em{ display:block; margin:2px 0 0; }
 }
 @media (prefers-reduced-motion:reduce){
   #pn-members .pnmb-btn,#pn-members .pnmb-btn::after{ transition:none; }
@@ -4946,7 +4958,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
     <div class="pnmb-top">
       <p class="pnmb-eb">Membership</p>
       <h2 class="pnmb-h" id="pnmb-h">Follow the money that builds nations.</h2>
-      <p class="pnmb-line">Join the Observer Portal free for the newswire every Monday. The Investor Portal opens the Data Room of every nation: the capital already committed, the Living Line and the asset ledger.</p>
+      <p class="pnmb-line">Join the Observer Portal free for the newswire every Monday. The Deal Maker Portal opens the PN Pipeline and the Data Room of every nation.</p>
     </div>
 
     <ul class="pnmb-tiers">
@@ -4964,34 +4976,22 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
         <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>
       </li>
       <li class="pnmb-t pnmb-t--pro">
-        <p class="pnmb-k">Annual subscription</p>
-        <h3 class="pnmb-n">Investor <span>Portal</span></h3>
-        <p class="pnmb-pr"><b>US$995</b> a year</p>
-        <p class="pnmb-p">Enter the Data Room</p>
-        <ul class="pnmb-f">
-          <li>The Data Room of every nation covered</li>
-          <li>Capital already committed, as a spreadsheet to download</li>
-          <li>The Living Line and the asset ledger of each nation</li>
-        </ul>
-        <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2">Join the Investor Portal</a>
-      </li>
-      <li class="pnmb-t">
-        <p class="pnmb-k">For institutions</p>
+        <p class="pnmb-k">Individual membership</p>
         <h3 class="pnmb-n">Deal Maker <span>Portal</span></h3>
-        <p class="pnmb-pr"><b>US$7,000</b> a year</p>
+        <p class="pnmb-pr"><b>US$995</b> a year <em>or <b>US$149</b> a month</em></p>
         <p class="pnmb-p">See the deal before it closes</p>
         <ul class="pnmb-f">
           <li>The PN Pipeline: sovereign deals before they close</li>
-          <li>The refinancing wall: bonds falling due, nation by nation</li>
+          <li>The refinancing wall and comparable deals, with their terms</li>
+          <li>The Data Room of every nation</li>
           <li>An alert the day a deal moves in the nations you follow</li>
-          <li>Comparable deals with their terms, and the full record to download</li>
-          <li>An Investor Portal seat for everyone on your team</li>
-          <li>Four analyst requests a year, and a nation briefing every quarter</li>
         </ul>
-        <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=3">Join the Deal Maker Portal</a>
+        <p class="pnmb-found">Founding Members: <strong>US$795</strong> for the first year. For the first 50 members.</p>
+        <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2&amp;pmpro_discount_code=FOUNDINGMEMBER">Become a Founding Member</a>
+        <a class="pnmb-alt" href="https://perfectnations.com/membership-checkout/?pmpro_level=3">Or pay monthly, <b>US$149</b> a month</a>
       </li>
     </ul>
-    <p class="pnmb-note">Every figure carries its source and its year. Not investment advice. Already a member? <a href="https://perfectnations.com/login/">Sign in</a></p>
+    <p class="pnmb-note">Every figure carries its source and its year. Not investment advice. Each membership is for one person. Already a member? <a href="https://perfectnations.com/login/">Sign in</a></p>
   </div>
 </section>
 <!-- ======== part: pages/home-convenor.html ======== -->

@@ -78,9 +78,9 @@ def main():
                 % (n[1], n[0], r[2], r[3], esc(labels[r[1]]), r[4], 'st-amt' if r[6] else 'st-amt is-plain', r[5], r[7], r[8]))
     rows = [row(r) for r in rec[:LIMIT]]  # shown before the script runs, and if it cannot
     rows.append('<tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>')
-    rows.append('<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Investor Portal</b>All <span data-n>%d</span> '
+    rows.append('<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n>%d</span> '
                 'enabler deals on record, each with its source, and the spreadsheet to download.</p>'
-                '<a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>'
+                '<a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>'
                 '</div></td></tr>' % len(deals))
 
     kc = Counter(x['enabler'] for x in deals)
