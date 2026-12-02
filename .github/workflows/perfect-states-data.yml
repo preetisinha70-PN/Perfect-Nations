@@ -1,4 +1,4 @@
-# Temporary (run 2, HUD counts): official downloads for the 44 remaining Perfect States blueprints (2 Dec 2026).
+# Temporary (run 3, HUD counts): official downloads for the 44 remaining Perfect States blueprints (2 Dec 2026).
 # Census ACS 2025 B27001, ACS 2020-2024 B17001 by county, Census county outlines (GENZ2024), NAEP 2024 reading,
 # HUD 2025 Point-in-Time counts by state. Branch only: the files are copied into the blueprint pull requests, then this
 # branch can go.
@@ -18,18 +18,25 @@ jobs:
       - name: Download
         run: |
           set +e
-                    # run 2: HUD 2025 Point-in-Time counts, from the National Alliance to End Homelessness state fact sheets (HUD data)
+          # run 3 (four states the site rate-limited in run 2): HUD 2025 Point-in-Time counts, from the National Alliance to End Homelessness state fact sheets (HUD data)
           sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1
           R=data/us/raw
           mkdir -p $R/_shared/naeh-pit-2025 /tmp/pn
           get(){ for i in 1 2 3; do curl -sSL -m 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -o "$1" -w "$1 %{http_code} %{size_download}\n" "$2" && [ -s "$1" ] && head -c 4 "$1" | grep -q PDF && return 0; sleep 3; done; return 1; }
-          for A in AL AZ AR CA CO DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MO MT NE NV NH NJ NC ND OH OK OR PA RI SC SD TN UT VT VA WA WV WI WY; do
+          for A in WA WV WI WY; do sleep 30;
             get /tmp/pn/$A.pdf "https://endhomelessness.org/wp-content/uploads/2026/06/$A-2025-PIT-Data-Fact-Sheet.pdf" && pdftotext -layout /tmp/pn/$A.pdf $R/_shared/naeh-pit-2025/$A.txt
           done
           curl -sSL -m 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0" -o /tmp/pn/pit.xlsb -w "hud %{http_code} %{size_download}\n" "https://www.huduser.gov/portal/sites/default/files/xls/2007-2025-PIT-Counts-by-State.xlsb"
-          for d in $R/_shared/naeh-pit-2025; do for f in $d/*; do echo "$f $(wc -c < "$f")"; done; done > $R/_shared/manifest-2026-12-02-run2.txt
-          date -u +%Y-%m-%dT%H:%MZ > $R/_shared/pulled-at-2026-12-02-run2.txt
-          cat $R/_shared/manifest-2026-12-02-run2.txt
+          pip install -q pyxlsb >/dev/null 2>&1
+          python3 - <<'PY'
+          from pyxlsb import open_workbook
+          with open_workbook('/tmp/pn/pit.xlsb') as wb, wb.get_sheet('2025') as sh, open('data/us/raw/_shared/hud-pit-2025-by-state.txt', 'w') as out:
+              for row in sh.rows():
+                  out.write('|'.join(('' if c.v is None else str(c.v)) for c in row[:4]) + '\n')
+          PY
+          for d in $R/_shared/naeh-pit-2025; do for f in $d/*; do echo "$f $(wc -c < "$f")"; done; done > $R/_shared/manifest-2026-12-02-run3.txt
+          date -u +%Y-%m-%dT%H:%MZ > $R/_shared/pulled-at-2026-12-02-run3.txt
+          cat $R/_shared/manifest-2026-12-02-run3.txt
       - name: Commit
         run: |
           git config user.name "Perfect Nations data"
