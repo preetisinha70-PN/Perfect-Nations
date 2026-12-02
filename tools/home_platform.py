@@ -145,6 +145,7 @@ JS = r"""
     out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     return out.slice(0, 8).map(function (x) { return IX[x[2]]; });
   }
+  window.pnPlatformFind = find; /* the search on the homepage's first screen reads the same index (homepage v16.0) */
   function draw() {
     var hits = find(q.value);
     at = hits.length ? 0 : -1;
@@ -263,7 +264,10 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 01c - THE PLATFORM - v1.3 - 2026-11-30\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.4 - 2026-12-02\n'
+        'v1.4 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO: the platform now follows State of Nations and\n'
+        '  comes before the Blueprints; its search index is shared with the search on the first screen\n'
+        '  (window.pnPlatformFind).\n'
         'v1.3 (homepage v15.5, 30 Nov 2026): The Pipeline (/pipeline/) joins the quick links and the search.\n'
         'v1.2 (homepage v15.3, 29 Nov 2026), Preeti Sinha, President and CEO: BASE, Basic Standards for Everyone: the seven\n'
         '  standards carry their BASE numbers, and the Enablers (every development deal that serves no BASE standard\n'

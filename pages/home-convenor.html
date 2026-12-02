@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 05 - PERFECT NATIONS, THE CONVENOR - v1.1 - 2026-11-29
+PERFECT NATIONS - HOMEPAGE - SECTION 07 - PERFECT NATIONS, THE CONVENOR - v1.2 - 2026-12-02
+v1.2 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO: "Designing the Prosperity of Nations" leaves the
+  first screen (the hero now leads with "The development finance platform for every nation") and closes the page,
+  under the button, in Earthrise capitals between two gold hairlines.
 v1.1 (homepage v14.2, 29 Nov 2026), Preeti Sinha, President and CEO: "use the Earthrise colour logo here and make this
   section much more compact". The whole logo is drawn in Earthrise (#0B3D45) on the ivory, with no dark seal; Nations,
   the logo and Capital sit on one line on every screen; the headline, the padding and the button are smaller, and the
@@ -68,6 +71,13 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   color:var(--er) !important; text-transform:none; text-wrap:balance;
 }
 #pn-convenor .pncv-line{ margin:8px auto 0; max-width:46ch; font-size:clamp(.98rem,1.2vw,1.12rem); line-height:1.45; color:var(--ink2); }
+#pn-convenor .pncv-sign{
+  display:flex; align-items:center; justify-content:center; gap:14px; margin:clamp(18px,2.6vh,26px) auto 0;
+  font-family:var(--hd); font-weight:600; text-transform:uppercase; letter-spacing:.22em;
+  font-size:clamp(.86rem,1.1vw,1.02rem); line-height:1.2; color:#0B3D45;
+}
+#pn-convenor .pncv-sign::before,#pn-convenor .pncv-sign::after{ content:""; flex:0 0 clamp(28px,4vw,56px); height:1px; background:linear-gradient(90deg,rgba(227,194,88,0),#C9A23E); }
+#pn-convenor .pncv-sign::after{ background:linear-gradient(90deg,#C9A23E,rgba(227,194,88,0)); }
 #pn-convenor .pncv-btn{
   display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; margin-top:clamp(14px,2.4vh,20px);
   padding:12px 26px 10px; border-radius:999px; background:var(--g); color:#1A140C; white-space:nowrap;
@@ -87,6 +97,8 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   #pn-convenor .pncv-seal{ width:70px; }
   #pn-convenor h2.pncv-h{ font-size:1.7rem; }
   #pn-convenor .pncv-line{ font-size:.95rem; }
+  #pn-convenor .pncv-sign{ font-size:.78rem; letter-spacing:.16em; gap:10px; }
+  #pn-convenor .pncv-sign::before,#pn-convenor .pncv-sign::after{ flex-basis:18px; }
   #pn-convenor .pncv-btn{ font-size:.78rem; letter-spacing:.12em; padding:12px 20px 10px; }
 }
 @media (prefers-reduced-motion:reduce){
@@ -107,5 +119,6 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
     <h2 class="pncv-h" id="pncv-h">Between the nations that know the gap and the capital that can close it.</h2>
     <p class="pncv-line">One nation, one solution, one Accord at a time.</p>
     <a class="pncv-btn" href="https://perfectnations.com/contact/">Speak to Perfect Nations</a>
+    <p class="pncv-sign">Designing the Prosperity of Nations</p>
   </div>
 </section>

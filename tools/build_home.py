@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '15.6'  # 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
+VERSION = '16.0'  # 16.0: the PitchBook order (Preeti Sinha, President and CEO, 2 Dec 2026: "make it live"): the hero states "The development finance platform for every nation" over the golden planet, lit with the Capital Wire deals, with the search on the first screen (hero v9.0); then the Capital Wire, State of Nations, the platform, the Blueprints, the Concept of the week (home-concept), Membership (the portals open the Data Room) and the close, which now carries "Designing the Prosperity of Nations". One count on the page, the platform's: the tape and the newswire show the deal index.
+# 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
 # 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
 # 15.4: State of Nations and the Blueprints sit directly under the Capital Wire, before the platform; the hero line names Perfect Nations a new-age sovereign advisory firm (hero v8.4; Preeti Sinha, President and CEO, 30 Nov 2026)
 # 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
@@ -77,14 +78,15 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 # v9.0 (8 Nov 2026): Assets. Capital. Solutions. (the gold, the laurels, the seven stars).
 ORDER = [
     'nations-menu.html',          # the moving list of 195 nations (also on other pages)
-    'home-hero.html',             # 01 Civilization Re-Defined / Designing the Prosperity of Nations; the sovereign advisory line (v8.4)
-    'home-capital-wire.html',     # 01b the Capital Wire, the deal tape (kept by the Correspondent)
-    'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know (v14.0); directly under the tape since v15.3
-    'home-blueprints.html',       # 03 Blueprints of Nations; directly after State of Nations
+    'home-hero.html',             # 01 The development finance platform for every nation, over the golden planet, with the search (v9.0)
+    'home-capital-wire.html',     # 01b the Capital Wire, the deal tape (kept by the Correspondent; shows the deal index count since v16.0)
+    'home-newswire.html',         # 02 State of Nations, the newswire for development finance: five deals to know
     'rule',
-    'home-platform.html',         # 04 the platform: search, four numbers, the seven standards, the League Tables in brief (v15.0; written by tools/home_platform.py)
-    'home-dataroom.html',         # 05 The Data Room: the three rooms of every nation (v1.2, 30 Nov 2026; four before), with their counts (v14.2; home-membership.html is kept in pages/)
-    'home-convenor.html',         # 06 Perfect Nations, the Convenor: the close (v14.0)
+    'home-platform.html',         # 03 the platform: search, four numbers, BASE, the League Tables in brief (written by tools/home_platform.py); before the Blueprints since v16.0
+    'home-blueprints.html',       # 04 Blueprints of Nations
+    'home-concept.html',          # 05 the Concept of the week, the newest approved Perfect Nations Concept (v16.0; written by write_concept)
+    'home-membership.html',       # 06 Membership: the Observer, Investor and Deal Maker Portals; the paid portals open the Data Room (home-dataroom.html is kept in pages/)
+    'home-convenor.html',         # 07 Perfect Nations, the Convenor: the close, with Designing the Prosperity of Nations
 ]
 
 def ascii_html(text):
@@ -225,9 +227,10 @@ def write_newswire():
         sys.exit('data/ticker.json: fewer than three deals to show')
     code = part.read_text(encoding='utf-8')
     code = put(code, 'WIRE', '\n'.join(wire_item(d, i) for i, d in enumerate(items)))
-    c = tk.get('count') or {}
-    code = put(code, 'WIRE-DEALS', str(int(c.get('deals', 0))), inline=True)
-    code = put(code, 'WIRE-NATIONS', str(int(c.get('nations', 0))), inline=True)
+    # v16.0: one count on the homepage, the platform's deal index (Preeti Sinha, 2 Dec 2026), not the ticker's own count
+    n_deals, n_nations = record_count()
+    code = put(code, 'WIRE-DEALS', '{:,}'.format(n_deals), inline=True)
+    code = put(code, 'WIRE-NATIONS', str(n_nations), inline=True)
     up = str(tk.get('updated', ''))
     if re.match(r'^\d{4}-\d{2}-\d{2}$', up):
         ed = '<time data-k="edition" datetime="%s">Updated %s%s</time>' % (
@@ -260,6 +263,79 @@ def write_dataroom():
     return n_sol, rec['count'], rec['nations'], n_bp
 
 
+_RECORD = []
+
+
+def record_count():
+    """Deals on record and the nations they reach, from the deal index (the same count as the platform section)."""
+    if not _RECORD:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import deals_index
+        idx = deals_index.build()
+        _RECORD.extend([len(idx), len({x['nation'] for x in idx})])
+    return _RECORD[0], _RECORD[1]
+
+
+def write_tape():
+    """v16.0: the Capital Wire shows the platform's count (data-count and the static text) and the ticker's edition."""
+    part = PAGES / 'home-capital-wire.html'
+    code = part.read_text(encoding='utf-8')
+    n_deals, n_nations = record_count()
+    cnt = '{:,} deals &#183; {} nations'.format(n_deals, n_nations)
+    code, k1 = re.subn(r'(<div id="pn-tick" data-count=")[^"]*(")', lambda m: m.group(1) + cnt + m.group(2), code, count=1)
+    code, k2 = re.subn(r'(<b class="cw-cnt">)[^<]*(</b>)', lambda m: m.group(1) + cnt + m.group(2), code)
+    tk = json.loads((DATA / 'ticker.json').read_text(encoding='utf-8'))
+    up = str(tk.get('updated', ''))
+    k3 = 0
+    if re.match(r'^\d{4}-\d{2}-\d{2}$', up):
+        ed = 'Updated %d %s%s' % (int(up[8:]), MONTHS[int(up[5:7]) - 1][:3], (', ' + ascii_html(tk['edition'])) if tk.get('edition') else '')
+        code, k3 = re.subn(r'(<span class="cw-upd">)[^<]*(</span>)', lambda m: m.group(1) + ed + m.group(2), code)
+    if k1 != 1 or k2 != 2 or k3 != 2:
+        sys.exit('home-capital-wire.html: expected data-count once and two counts and two editions (%d, %d, %d)' % (k1, k2, k3))
+    part.write_text(code, encoding='utf-8')
+    return cnt
+
+
+def write_concept():
+    """v16.0: the newest approved Perfect Nations Concept in pages/home-concept.html (tools/concepts.py)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import concepts
+    cs = concepts.approved()
+    if not cs:
+        sys.exit('home-concept: no approved Concept to show')
+    c = cs[0]
+    no = int(c['no'])
+    href = '%s/state-of-nations/#%s' % (SITE, concepts.anchor(no))
+    meta = ['<b>No. %02d</b>' % no]
+    bp = str(c.get('blueprint') or '')
+    if c.get('nation'):
+        meta.append(('<a href="%s">%s</a>' % (ascii_html(bp), ascii_html(c['nation']))) if re.match(r'^https://perfectnations\.com/[^\s"<>]*$', bp)
+                    else '<span>%s</span>' % ascii_html(c['nation']))
+    if c.get('standards'):
+        meta.append('<span>%s</span>' % ' &#183; '.join(ascii_html(x) for x in c['standards']))
+    meta.append('<span class="pnhc-st">%s</span>' % ascii_html(c.get('status') or 'Concept'))
+    out = ['<article class="pnhc-art" id="pnhc-%02d">' % no, '<div class="pnhc-l">',
+           '<p class="pnhc-meta">%s</p>' % ''.join(meta),
+           '<h3 class="pnhc-t"><a href="%s">%s</a></h3>' % (ascii_html(href), ascii_html(c['title']))]
+    if c.get('standfirst'):
+        out.append('<p class="pnhc-sf">%s</p>' % ascii_html(c['standfirst']))
+    fig = str(c.get('figure') or '').strip()
+    src = next((x for x in c.get('sources') or [] if concepts.https(x.get('url')) and x.get('label')), None)
+    if fig and src:
+        out.append('<p class="pnhc-fig"><b>%s</b><span>%s</span></p>' % (ascii_html(fig), ascii_html(c.get('caption') or '')))
+        out.append('<a class="pnhc-src" href="%s" target="_blank" rel="noopener noreferrer">Source: %s</a>' % (ascii_html(src['url']), ascii_html(src['label'])))
+    out.append('</div>')
+    out.append('<dl class="pnhc-cols"><div><dt>The challenge</dt><dd>%s</dd></div><div><dt>What Perfect Nations proposes</dt><dd class="pnhc-pro">%s</dd></div></dl>'
+               % (ascii_html(c['challenge']), ascii_html(c['proposes'])))
+    out.append('</article>')
+    out.append('<div class="pnhc-ft"><p class="pnhc-note">Open to any nation or financier to take forward. Not investment advice.</p>'
+               '<a class="pnhc-btn" href="%s">Read the whole Concept</a></div>' % ascii_html(href))
+    part = PAGES / 'home-concept.html'
+    code = put(part.read_text(encoding='utf-8'), 'CONCEPT', '\n'.join(out))
+    part.write_text(code, encoding='utf-8')
+    return no, c['title']
+
+
 def main():
     today = date.today().isoformat()
     if 'home-platform.html' in ORDER:
@@ -270,6 +346,10 @@ def main():
         print('pages/home-dataroom.html: %d Solutions, %s lines in %s nations, %d nations recorded' % write_dataroom())
     if 'home-newswire.html' in ORDER:
         print('pages/home-newswire.html: %d deals written in' % write_newswire())
+    if 'home-capital-wire.html' in ORDER:
+        print('pages/home-capital-wire.html: the tape shows %s' % write_tape())
+    if 'home-concept.html' in ORDER:
+        print('pages/home-concept.html: Concept No. %02d, %s' % write_concept())
     if 'home-solutions.html' in ORDER:
         n = write_solutions()
         print('pages/home-solutions.html: %d of %d Solutions written in' % (min(n, SOLUTIONS_SHOWN), n))

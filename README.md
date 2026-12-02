@@ -258,6 +258,8 @@ The page itself is built, never edited by hand: `pages/sovereign-assets-src.html
 
 `data/ticker.json` drives the Capital Wire, the moving deal tape under the homepage hero (Section 01b v2.0 and later, root id `pn-tick`). It is a short extract of the wire, about 5 KB, so the homepage never downloads the full State of Nations file. Kept by the Correspondent: rebuilt on every run that changes the wire, and on the first run of each day so items older than 14 days leave the tape. If the file is missing or malformed, the tape shows the deals built into the widget.
 
+From homepage v16.0 (2 Dec 2026, Preeti Sinha, President and CEO: one count on the homepage, the platform's) the tape and the State of Nations section on the homepage show the deal index count (2,938 deals in 195 nations on 2 Dec 2026), which `tools/build_home.py` writes into `data-count` on `#pn-tick` and `#pn-newswire`. The `count` in this file still drives the tape wherever `data-count` is empty. The live deals of this file also light the homepage planet (`window.pnCwDeals`, the `pncw:deals` event): keep each item's `slug` right so its nation is lit.
+
 ```
 {
  "page": "ticker",                      // must be exactly this

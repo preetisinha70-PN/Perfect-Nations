@@ -1,0 +1,94 @@
+<!-- ===========================================================================
+PERFECT NATIONS - HOMEPAGE - SECTION 05 - THE CONCEPT OF THE WEEK - v1.0 - 2026-12-02
+v1.0 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO, approved the homepage in the PitchBook order:
+  the statement, the Capital Wire, State of Nations, the platform, the Blueprints, then "This week's Perfect Nations
+  Concept", Membership and the close. This section shows the newest approved Concept (tools/concepts.py, the same
+  reading as the Concepts column of State of Nations and the blueprints), written in by tools/build_home.py between
+  GENERATED:CONCEPT markers: the label, the number, the nation and its standards, the title, the standfirst, the
+  figure with its source, the challenge and what Perfect Nations proposes, and the link to the whole Concept.
+  Deeper newsprint with an ink nameplate, as on State of Nations, so it reads as the opinion page of the platform.
+  The figure is not money, so it is set in ink, not gold. On phones the proposal is cut to five lines; the whole
+  Concept is one tap away. Open to any nation or financier to take forward. Not investment advice.
+Root id pn-hconcept; classes pnhc-*.
+=========================================================================== -->
+<style>
+#pn-hconcept{
+  --paper:#F1E7CC; --paper2:#E9DCB8; --ink:#13262A; --ink2:rgba(19,38,42,.78); --ink3:rgba(19,38,42,.58);
+  --rule:rgba(19,38,42,.22); --e:#0B3D45; --tc:#8A3A22; --g:#E3C258; --gd:#7E5A0C;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  --sf:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  position:relative; width:100vw; margin-left:calc(50% - 50vw); overflow-x:clip; box-sizing:border-box;
+  padding:clamp(30px,5vh,56px) 0 clamp(30px,5vh,52px);
+  background:
+    radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.35) 0%, transparent 60%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+  color:var(--ink); font-family:var(--bd); line-height:1.5;
+}
+#pn-hconcept *,#pn-hconcept *::before,#pn-hconcept *::after{ box-sizing:border-box; }
+#pn-hconcept h2,#pn-hconcept h3,#pn-hconcept p{ margin:0; text-shadow:none !important; }
+#pn-hconcept a{ text-decoration:none; }
+#pn-hconcept .pnhc-in{ width:min(1180px, calc(100% - 2 * clamp(18px,5vw,64px))); margin:0 auto; }
+#pn-hconcept .pnhc-mast{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px 24px; flex-wrap:wrap;
+  padding-bottom:10px; border-bottom:3px double var(--ink); }
+#pn-hconcept .pnhc-k{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--tc); }
+#pn-hconcept h2.pnhc-name{ font-family:var(--sf); font-weight:700; font-size:clamp(1.9rem,3.6vw,2.9rem); line-height:1; letter-spacing:-.01em; color:var(--ink) !important; margin-top:4px; }
+#pn-hconcept .pnhc-all{ font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); border-bottom:1px solid rgba(11,61,69,.45); padding-bottom:2px; }
+#pn-hconcept .pnhc-all:hover{ color:var(--gd); border-color:var(--gd); }
+#pn-hconcept .pnhc-art{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(18px,3vw,44px); padding-top:clamp(16px,2.4vh,24px); }
+#pn-hconcept .pnhc-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3); }
+#pn-hconcept .pnhc-meta b{ color:var(--e); }
+#pn-hconcept .pnhc-meta a{ color:var(--e); border-bottom:1px solid rgba(11,61,69,.4); }
+#pn-hconcept .pnhc-st{ padding:3px 9px 2px; border:1px solid var(--e); border-radius:999px; color:var(--e); letter-spacing:.14em; }
+#pn-hconcept h3.pnhc-t{ font-family:var(--hd); font-weight:600; font-size:clamp(2.2rem,4.4vw,3.6rem); line-height:.95; letter-spacing:-.015em; color:var(--e) !important; margin-top:10px; }
+#pn-hconcept h3.pnhc-t a{ color:inherit; }
+#pn-hconcept h3.pnhc-t a:hover{ color:#0F4C5C; }
+#pn-hconcept .pnhc-sf{ font-family:var(--sf); font-style:italic; font-size:clamp(1.08rem,1.5vw,1.28rem); line-height:1.4; color:var(--ink2); margin-top:12px; max-width:40ch; }
+#pn-hconcept .pnhc-fig{ display:flex; align-items:baseline; gap:12px; margin-top:clamp(14px,2vh,20px); padding-top:12px; border-top:1px solid var(--rule); }
+#pn-hconcept .pnhc-fig b{ font-family:var(--hd); font-weight:600; font-size:clamp(2.6rem,5vw,3.8rem); line-height:.9; color:var(--ink); font-variant-numeric:tabular-nums; }
+#pn-hconcept .pnhc-fig span{ font-size:.98rem; line-height:1.35; color:var(--ink2); max-width:26ch; }
+#pn-hconcept .pnhc-src{ display:inline-block; margin-top:6px; font-size:.8rem; color:var(--ink3); border-bottom:1px solid var(--rule); }
+#pn-hconcept .pnhc-src:hover{ color:var(--e); }
+#pn-hconcept .pnhc-cols{ display:grid; gap:14px; align-content:start; }
+#pn-hconcept .pnhc-cols dt{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tc); }
+#pn-hconcept .pnhc-cols dd{ margin:4px 0 0; font-size:1.02rem; line-height:1.5; color:var(--ink); }
+#pn-hconcept .pnhc-cols div + div{ padding-top:14px; border-top:1px solid var(--rule); }
+#pn-hconcept .pnhc-ft{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; margin-top:clamp(18px,2.6vh,26px); padding-top:14px; border-top:3px double var(--ink); }
+#pn-hconcept .pnhc-note{ font-size:.86rem; color:var(--ink3); }
+#pn-hconcept .pnhc-btn{ display:inline-flex; align-items:center; gap:12px; min-height:46px; padding:12px 24px 10px; border-radius:999px; background:var(--e); color:#F5F1E8; font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; transition:transform .2s ease, background .2s ease; }
+#pn-hconcept .pnhc-btn::after{ content:"\2192"; font-family:Arial,sans-serif; font-size:1rem; letter-spacing:0; }
+#pn-hconcept .pnhc-btn:hover{ transform:translateY(-2px); background:#0F4C5C; }
+#pn-hconcept .pnhc-btn:focus-visible,#pn-hconcept a:focus-visible{ outline:2px solid var(--e); outline-offset:3px; }
+@media (max-width:760px){
+  #pn-hconcept .pnhc-art{ grid-template-columns:1fr; gap:16px; }
+  #pn-hconcept .pnhc-mast{ align-items:flex-start; flex-direction:column; }
+  #pn-hconcept .pnhc-cols dd.pnhc-pro{ display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  #pn-hconcept .pnhc-ft{ flex-direction:column; align-items:stretch; }
+  #pn-hconcept .pnhc-btn{ justify-content:center; }
+}
+@media (prefers-reduced-motion:reduce){ #pn-hconcept .pnhc-btn{ transition:none; } #pn-hconcept .pnhc-btn:hover{ transform:none; } }
+</style>
+<section id="pn-hconcept" aria-labelledby="pnhc-h">
+  <div class="pnhc-in">
+    <header class="pnhc-mast">
+      <div>
+        <p class="pnhc-k">New every Monday on State of Nations</p>
+        <h2 class="pnhc-name" id="pnhc-h">A Perfect Nations Concept</h2>
+      </div>
+      <a class="pnhc-all" href="https://perfectnations.com/state-of-nations/#concepts">Every Concept, free</a>
+    </header>
+<!-- GENERATED:CONCEPT -->
+<article class="pnhc-art" id="pnhc-01">
+<div class="pnhc-l">
+<p class="pnhc-meta"><b>No. 01</b><a href="https://perfectnations.com/blueprints/barbados/">Barbados</a><span>Food &#183; Livelihood</span><span class="pnhc-st">Concept</span></p>
+<h3 class="pnhc-t"><a href="https://perfectnations.com/state-of-nations/#concept-01">The Blue Food Swap</a></h3>
+<p class="pnhc-sf">Barbados has refinanced costly debt for its ocean, its water and its health. Food could be next.</p>
+<p class="pnhc-fig"><b>31%</b><span>of Barbadians moderately or severely food insecure</span></p>
+<a class="pnhc-src" href="https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=BB" target="_blank" rel="noopener noreferrer">Source: FAO, 2022</a>
+</div>
+<dl class="pnhc-cols"><div><dt>The challenge</dt><dd>Three in ten Barbadians, 31 per cent, are moderately or severely food insecure.</dd></div><div><dt>What Perfect Nations proposes</dt><dd class="pnhc-pro">Barbados has already refinanced costly debt three times with guarantees from development banks and partners, and bound the savings to its ocean (2022), its water (2024) and its health (approved October 2026). Perfect Nations proposes that the next conversion be a blue food swap: guaranteed debt replaces costly debt, and the savings are bound by contract to local farms, fisheries and sea farming, so the island grows and catches more of what it eats.</dd></div></dl>
+</article>
+<div class="pnhc-ft"><p class="pnhc-note">Open to any nation or financier to take forward. Not investment advice.</p><a class="pnhc-btn" href="https://perfectnations.com/state-of-nations/#concept-01">Read the whole Concept</a></div>
+<!-- /GENERATED:CONCEPT -->
+  </div>
+</section>
