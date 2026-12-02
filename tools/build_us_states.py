@@ -45,7 +45,7 @@ PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 RAW = DATA / 'us' / 'raw'
 HERE = Path(__file__).resolve().parent / 'us'
-VERSION = '1.2'
+VERSION = '1.3'
 
 # Postal codes by FIPS (the Census Bureau's state codes). DC (11) is not a state and is not listed.
 ABBR = {
@@ -395,8 +395,11 @@ def build_page(doc):
     shapes = load_map()
     us = doc['us']
     src = doc['sources']
-    css = (HERE / 'style.css').read_text(encoding='utf-8').strip()
-    js = (HERE / 'script.js').read_text(encoding='utf-8').strip()
+    import us_extras  # v1.3: the flag of the United States, the open states and the financing wire
+    css = (HERE / 'style.css').read_text(encoding='utf-8').strip() + '\n' + us_extras.css('pn-us')
+    js = (HERE / 'script.js').read_text(encoding='utf-8').strip() + '\n' + us_extras.js('pn-us')
+    man = json.loads((PAGES / 'manifest.json').read_text(encoding='utf-8'))
+    chips, n_open = us_extras.open_states(man.get('pages', {}))
     tpl = (HERE / 'template.html').read_text(encoding='utf-8').strip()
     rule = (PAGES / 'home-rule.html').read_text(encoding='utf-8').strip()
     rule = re.sub(r'^\s*<!--.*?-->\s*', '', rule, count=1, flags=re.S)
@@ -416,6 +419,9 @@ def build_page(doc):
         'states_json': state_json(doc),
         'n_northeast': counts['northeast'], 'n_midwest': counts['midwest'], 'n_south': counts['south'], 'n_west': counts['west'],
         'version': VERSION,
+        'insignia': us_extras.us_insignia(),
+        'open_states': chips,
+        'wire': us_extras.wire_band(),
     }
 
     def sub(m):
@@ -431,6 +437,10 @@ perfectnations.com/perfect-states/ holds ONE Elementor Custom HTML widget (or Cu
 pn-us. The Perfect Nations Live Pages plugin serves this file from GitHub in its place. Never edit this file
 by hand: edit tools/us/ (design and words) or rebuild data/us-states.json, run
 python3 tools/build_us_states.py, and open a pull request.
+v1.3: the insignia of the United States: its flag and the motto of its Great Seal, E pluribus unum (Out of many, one),
+over the hero; the open state blueprints as flag chips; and a financing wire of the open states (their bonds, ratings
+and grants, each linked to its source; tools/us_extras.py, data/us/state-wire.json). Preeti Sinha, President and CEO,
+2 Dec 2026: "on the perfect states page, add some insignia about America, including the US flag".
 v1.2: The 50 States is renamed Perfect States, at /perfect-states/ (/50-states/ answers with a 301 from the
 Live Pages plugin); the hero reads what each state owns, what its seven standards cost and how to finance them
 (Preeti Sinha, President and CEO, 25 Nov 2026: "go ahead and implement" the Perfect States plan).
