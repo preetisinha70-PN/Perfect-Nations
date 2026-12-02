@@ -1,4 +1,4 @@
-# Temporary: official downloads for the 44 remaining Perfect States blueprints (2 Dec 2026).
+# Temporary (run 2, HUD counts): official downloads for the 44 remaining Perfect States blueprints (2 Dec 2026).
 # Census ACS 2025 B27001, ACS 2020-2024 B17001 by county, Census county outlines (GENZ2024), NAEP 2024 reading,
 # HUD 2025 Point-in-Time counts by state. Branch only: the files are copied into the blueprint pull requests, then this
 # branch can go.
@@ -18,57 +18,18 @@ jobs:
       - name: Download
         run: |
           set +e
-          pip install -q pyshp openpyxl pyxlsb >/dev/null 2>&1
-          B=https://www2.census.gov/programs-surveys/acs/summary_file
+                    # run 2: HUD 2025 Point-in-Time counts, from the National Alliance to End Homelessness state fact sheets (HUD data)
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1
           R=data/us/raw
-          mkdir -p $R/_shared /tmp/pn
-          get(){ for i in 1 2 3; do curl -sSL -m 300 -A "Mozilla/5.0 PerfectNations-data" -o "$1" -w "$1 %{http_code} %{size_download}\n" "$2" && [ -s "$1" ] && head -c 1 "$1" | grep -q . && return 0; sleep 5; done; return 1; }
-          get /tmp/pn/b27001.dat "$B/2025/table-based-SF/data/1YRData/acsdt1y2025-b27001.dat"
-          get /tmp/pn/b17001-5y.dat "$B/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat"
-          get /tmp/pn/geos24.txt "$B/2024/table-based-SF/documentation/Geos20245YR.txt"
-          get /tmp/pn/cb.zip "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_20m.zip"
-          SPECS="alabama:01:AL arizona:04:AZ arkansas:05:AR california:06:CA colorado:08:CO delaware:10:DE florida:12:FL georgia:13:GA hawaii:15:HI idaho:16:ID illinois:17:IL indiana:18:IN iowa:19:IA kansas:20:KS kentucky:21:KY louisiana:22:LA maine:23:ME maryland:24:MD massachusetts:25:MA michigan:26:MI minnesota:27:MN missouri:29:MO montana:30:MT nebraska:31:NE nevada:32:NV new-hampshire:33:NH new-jersey:34:NJ north-carolina:37:NC north-dakota:38:ND ohio:39:OH oklahoma:40:OK oregon:41:OR pennsylvania:42:PA rhode-island:44:RI south-carolina:45:SC south-dakota:46:SD tennessee:47:TN utah:49:UT vermont:50:VT virginia:51:VA washington:53:WA west-virginia:54:WV wisconsin:55:WI wyoming:56:WY"
-          for spec in $SPECS; do
-            slug=${spec%%:*}; rest=${spec#*:}; f=${rest%%:*}; A=${rest#*:}; a=$(echo $A | tr A-Z a-z)
-            mkdir -p $R/$slug
-            awk -F'|' -v f="$f" 'NR==1 || $1=="0100000US" || $1==("0400000US" f) {print}' /tmp/pn/b27001.dat > $R/$slug/acsdt1y2025-b27001-$a-us.dat
-            awk -F'|' -v f="$f" 'NR==1 || $1==("0400000US" f) || index($1, "0500000US" f)==1 {print $1"|"$2"|"$3"|"$4"|"$5}' /tmp/pn/b17001-5y.dat > $R/$slug/acsdt5y2024-b17001-$a-counties.dat
-            head -1 /tmp/pn/geos24.txt > $R/$slug/geos-2024-5y-$a-counties.txt
-            grep -a -E "^0500000US$f" /tmp/pn/geos24.txt >> $R/$slug/geos-2024-5y-$a-counties.txt
-            get $R/$slug/naep-reading-g4-2024-$a.json "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx?type=data&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=$A&stattype=ALC:AP&Year=2024"
+          mkdir -p $R/_shared/naeh-pit-2025 /tmp/pn
+          get(){ for i in 1 2 3; do curl -sSL -m 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -o "$1" -w "$1 %{http_code} %{size_download}\n" "$2" && [ -s "$1" ] && head -c 4 "$1" | grep -q PDF && return 0; sleep 3; done; return 1; }
+          for A in AL AZ AR CA CO DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MO MT NE NV NH NJ NC ND OH OK OR PA RI SC SD TN UT VT VA WA WV WI WY; do
+            get /tmp/pn/$A.pdf "https://endhomelessness.org/wp-content/uploads/2026/06/$A-2025-PIT-Data-Fact-Sheet.pdf" && pdftotext -layout /tmp/pn/$A.pdf $R/_shared/naeh-pit-2025/$A.txt
           done
-          cd /tmp/pn && unzip -o -q cb.zip && cd - >/dev/null
-          SPECS="$SPECS" python3 - <<'PY'
-          import json, os, shapefile
-          want = {s.split(':')[1]: s.split(':')[0] for s in os.environ['SPECS'].split()}
-          r = shapefile.Reader('/tmp/pn/cb_2024_us_county_20m')
-          names = [f[0] for f in r.fields[1:]]
-          out = {s: [] for s in want.values()}
-          for sr in r.iterShapeRecords():
-              rec = dict(zip(names, sr.record))
-              if rec['STATEFP'] in want:
-                  out[want[rec['STATEFP']]].append({'type': 'Feature', 'id': rec['GEOID'], 'properties': {'name': rec['NAME']}, 'geometry': sr.shape.__geo_interface__})
-          for s, feats in out.items():
-              json.dump({'type': 'FeatureCollection', 'source': 'U.S. Census Bureau, cartographic boundary file cb_2024_us_county_20m', 'features': feats},
-                        open('data/us/raw/%s/counties-cb2024-20m.geojson' % s, 'w'), separators=(',', ':'))
-              print(s, len(feats))
-          PY
-          # HUD Point-in-Time counts, 2025, every state
-          get /tmp/pn/pit.xlsb "https://www.huduser.gov/portal/sites/default/files/xls/2007-2025-PIT-Counts-by-State.xlsb"
-          python3 - <<'PY'
-          from pyxlsb import open_workbook
-          with open_workbook('/tmp/pn/pit.xlsb') as wb:
-              print(wb.sheets[:5])
-              out = open('data/us/raw/_shared/hud-pit-2025-all-states.txt', 'w')
-              with wb.get_sheet('2025') as sh:
-                  for i, row in enumerate(sh.rows()):
-                      vals = [('' if c.v is None else str(c.v)) for c in row[:5]]
-                      if vals and vals[0]:
-                          out.write('|'.join(vals) + '\n')
-          PY
-          for d in $R/_shared $R/*/; do for f in $d/*; do echo "$f $(wc -c < "$f")"; done; done > $R/_shared/manifest-2026-12-02.txt
-          date -u +%Y-%m-%dT%H:%MZ > $R/_shared/pulled-at-2026-12-02.txt
-          cat $R/_shared/manifest-2026-12-02.txt
+          curl -sSL -m 120 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0" -o /tmp/pn/pit.xlsb -w "hud %{http_code} %{size_download}\n" "https://www.huduser.gov/portal/sites/default/files/xls/2007-2025-PIT-Counts-by-State.xlsb"
+          for d in $R/_shared/naeh-pit-2025; do for f in $d/*; do echo "$f $(wc -c < "$f")"; done; done > $R/_shared/manifest-2026-12-02-run2.txt
+          date -u +%Y-%m-%dT%H:%MZ > $R/_shared/pulled-at-2026-12-02-run2.txt
+          cat $R/_shared/manifest-2026-12-02-run2.txt
       - name: Commit
         run: |
           git config user.name "Perfect Nations data"
