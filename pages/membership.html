@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - MEMBERSHIP - v1.5 - 2026-11-30
+PERFECT NATIONS - MEMBERSHIP - v1.6 - 2026-12-02
+v1.6 (2 Dec 2026), Preeti Sinha, President and CEO ("make the memberships page get linked to the paid memberships pro
+  pages"): the three portals are Paid Memberships Pro levels on this site. Join the Observer Portal opens the free
+  sign-up (/membership-checkout/?pmpro_level=1), Join the Investor Portal the US$995 a year checkout (level 2) and
+  Join the Deal Maker Portal the US$7,000 a year checkout (level 3); the prices are the ones she set on the levels.
+  Members sign in at /login/. The Monday email stays at /subscribe/, linked under the close.
 v1.5 (30 Nov 2026), Preeti Sinha, President and CEO: "solutions are deal ideas proposed by Perfect Nations"; "say concept by
   Perfect Nations". The Solutions leave the Data Room: the approved ones are Perfect Nations Concepts, free to everyone on
   State of Nations and the blueprints. The Observer Portal lists them; the Investor Portal and the Data Room no longer do.
@@ -97,6 +102,10 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership h2.pnms-n{ font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,2.6vw,2.4rem); line-height:1; color:var(--fg) !important; text-transform:none; }
 #pn-membership h2.pnms-n span{ font-weight:400; color:var(--mut); }
 #pn-membership .pnms-p{ font-family:var(--hd); font-size:1.05rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
+#pn-membership .pnms-pr{ font-family:var(--hd); font-size:1rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
+#pn-membership .pnms-pr b{ font-size:1.9rem; font-weight:700; letter-spacing:0; color:var(--g); }
+#pn-membership .pnms-sign{ margin-top:clamp(14px,2.4vh,22px); text-align:center; font-size:.95rem; color:var(--dim); }
+#pn-membership .pnms-sign a,#pn-membership .pnms-fine a{ color:var(--g); border-bottom:1px solid rgba(227,194,88,.45); }
 #pn-membership ul.pnms-f{ list-style:none; margin:6px 0 0; padding:0; border-top:1px solid var(--hair); flex:1 1 auto; }
 #pn-membership .pnms-f li{ position:relative; margin:0; padding:9px 0 9px 22px; border-bottom:1px solid var(--hair); font-size:.98rem; line-height:1.35; color:var(--mut); }
 #pn-membership .pnms-f li::before{ content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; transform:rotate(45deg); border:1px solid rgba(var(--grgb),.8); }
@@ -232,8 +241,9 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
     <div class="pnms-in">
       <ul class="pnms-tiers">
         <li class="pnms-t">
-          <p class="pnms-k">Free</p>
+          <p class="pnms-k">Start here</p>
           <h2 class="pnms-n">Observer <span>Portal</span></h2>
+          <p class="pnms-pr"><b>Free</b> to join</p>
           <p class="pnms-p">Follow the newswire</p>
           <ul class="pnms-f">
             <li>State of Nations, every Monday</li>
@@ -242,22 +252,24 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
             <li>Every Perfect Nations Concept, in full</li>
             <li>A first look inside the Data Room</li>
           </ul>
-          <a class="pnms-btn" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a>
+          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>
         </li>
         <li class="pnms-t pnms-t--pro">
           <p class="pnms-k">Annual subscription</p>
           <h2 class="pnms-n">Investor <span>Portal</span></h2>
+          <p class="pnms-pr"><b>US$995</b> a year</p>
           <p class="pnms-p">Enter the Data Room</p>
           <ul class="pnms-f">
             <li>The Data Room of every nation covered</li>
             <li>Capital already committed, as a spreadsheet to download</li>
             <li>The Living Line and the asset ledger of each nation</li>
           </ul>
-          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=investor-portal">Join the Investor Portal</a>
+          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2">Join the Investor Portal</a>
         </li>
         <li class="pnms-t">
           <p class="pnms-k">For institutions</p>
           <h2 class="pnms-n">Deal Maker <span>Portal</span></h2>
+          <p class="pnms-pr"><b>US$7,000</b> a year</p>
           <p class="pnms-p">See the deal before it closes</p>
           <ul class="pnms-f">
             <li>The PN Pipeline: sovereign deals before they close</li>
@@ -267,9 +279,10 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
             <li>An Investor Portal seat for everyone on your team</li>
             <li>Four analyst requests a year, and a nation briefing every quarter</li>
           </ul>
-          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=deal-maker">Join the Deal Maker Portal</a>
+          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=3">Join the Deal Maker Portal</a>
         </li>
       </ul>
+      <p class="pnms-sign">Already a member? <a href="https://perfectnations.com/login/">Sign in</a></p>
     </div>
   </section>
 
@@ -320,7 +333,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
           <div class="pnms-veil">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
             <p>19 more lines for Albania, and the spreadsheet to download, are in the Data Room.</p>
-            <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/contact/?about=investor-portal">Join the Investor Portal</a>
+            <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/membership-checkout/?pmpro_level=2">Join the Investor Portal</a>
           </div>
         </div>
       </div>
@@ -336,10 +349,10 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
       </ul>
       <h2 class="pnms-ch" id="pnms-ch">Begin with the Monday newswire.</h2>
       <div class="pnms-acts">
-        <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a>
-        <a class="pnms-btn" href="https://perfectnations.com/contact/?about=investor-portal">Join the Investor Portal</a>
+        <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>
+        <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2">Join the Investor Portal</a>
       </div>
-      <p class="pnms-fine">The Observer Portal: free, one email a week, and you can unsubscribe at any time.</p>
+      <p class="pnms-fine">The Observer Portal is free. For the Monday email alone, <a href="https://perfectnations.com/subscribe/">subscribe to State of Nations</a>; you can unsubscribe at any time.</p>
     </div>
   </section>
 
