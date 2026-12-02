@@ -1,5 +1,17 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE NEWSWIRE FOR DEVELOPMENT FINANCE - v1.2 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE NEWSWIRE FOR DEVELOPMENT FINANCE - v1.3 - 2026-12-02
+v1.3 (homepage v16.2, 2 Dec 2026), Preeti Sinha, President and CEO: "can these have the deal note format like the State
+  of the Nations instead of just the external links?" and "make that section a bit more compact". Each deal with a
+  Deal Note now reads as on State of Nations: the Perfect Nations headline opens the Deal Note
+  (/state-of-nations/#deal-NN, or the note's own page), "Deal Note No. NN" sits in the line above it, and the
+  original article is a small "External article" link with its source. The notes are matched by the article's
+  address (a note's "wire", as on State of Nations), from a small map written in by tools/build_home.py
+  (GENERATED:NOTES); if the live tape carries a deal the map does not know, the script reads
+  data/state-of-nations.json once, after the page has loaded, and keeps the map for 30 minutes. A deal without a
+  Deal Note keeps the old form (the headline to the article). The quoted original headline under the lead deal is
+  gone, the type is smaller, the spacing tighter; phones show the lead deal and three more, without the line under
+  the headline; on laptops the headline keeps to one line. 866 to 744 px tall at 1440 x 900, and 1,234 to 976 px on a
+  390 px phone.
 v1.2 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO: one count on the homepage, the platform's ("platform
   section says 2,938 deals in 195 nations"). The build writes the deal index count (GENERATED:WIRE-DEALS and
   WIRE-NATIONS, "deals on record") and sets data-count on the section, so the live script leaves the count alone and
@@ -185,6 +197,48 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   #pn-newswire .pnnw-live i{ animation:none; }
   #pn-newswire .pnnw-btn,#pn-newswire .pnnw-btn::after,#pn-newswire .pnnw-t a{ transition:none; }
 }
+/* v1.3: compact, with the Deal Notes */
+#pn-newswire{ padding:clamp(24px,4vh,44px) 0 clamp(24px,4vh,40px); }
+#pn-newswire h2.pnnw-h{ margin-top:8px; font-size:clamp(2rem,3.6vw,3.4rem); }
+#pn-newswire .pnnw-line{ font-size:clamp(.98rem,1.1vw,1.08rem); }
+#pn-newswire .pnnw-stats{ margin-top:clamp(12px,2vh,18px); padding:8px 0; }
+#pn-newswire .pnnw-stats b{ font-size:1.25rem; }
+#pn-newswire ol.pnnw-list{ margin-top:clamp(8px,1.4vh,14px); }
+#pn-newswire .pnnw-i{ padding:10px 0 10px 46px; gap:2px 14px; }
+#pn-newswire .pnnw-no{ top:12px; font-size:1.25rem; }
+#pn-newswire .pnnw-k{ font-size:.72rem; }
+#pn-newswire .pnnw-t{ font-size:1.14rem; line-height:1.15; }
+#pn-newswire .pnnw-f{ font-size:1.28rem; }
+#pn-newswire .pnnw-s{ font-size:.8rem; }
+#pn-newswire .pnnw-dn{ padding-left:9px; border-left:2px solid var(--g); color:var(--fg); font-weight:700; letter-spacing:.14em; }
+#pn-newswire .pnnw-ext{ color:var(--mut); border-bottom:1px solid rgba(245,241,232,.28); }
+#pn-newswire .pnnw-ext b{ font-weight:600; color:var(--fg); margin-right:4px; }
+#pn-newswire .pnnw-ext:hover,#pn-newswire .pnnw-ext:hover b{ color:var(--g); border-color:var(--g); }
+#pn-newswire .pnnw-i--lead{ margin-top:10px; padding:clamp(16px,1.8vw,22px); gap:8px; }
+#pn-newswire .pnnw-i--lead .pnnw-f{ font-size:clamp(2.8rem,5vw,4.4rem); margin-top:2px; }
+#pn-newswire .pnnw-i--lead .pnnw-t{ font-size:clamp(1.4rem,2vw,1.8rem); line-height:1.06; }
+#pn-newswire .pnnw-i--lead .pnnw-s{ font-size:.88rem; }
+#pn-newswire .pnnw-act{ margin-top:clamp(14px,2.4vh,22px); }
+@media (min-width:901px){
+  #pn-newswire .pnnw-top{ grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
+  #pn-newswire h2.pnnw-h{ font-size:clamp(2rem,3.1vw,3rem); }
+  #pn-newswire .pnnw-line{ font-size:.98rem; }
+}
+#pn-newswire .pnnw-btn{ min-height:44px; padding:11px 22px 9px; font-size:.8rem; }
+@media (max-width:600px){
+  #pn-newswire .pnnw-line{ display:none; }
+  #pn-newswire h2.pnnw-h{ font-size:2.1rem; }
+  #pn-newswire .pnnw-stats{ margin-top:12px; }
+  #pn-newswire ol.pnnw-list > li:nth-child(n+5){ display:none; }
+  #pn-newswire .pnnw-i{ padding:9px 0 9px 34px; }
+  #pn-newswire .pnnw-no{ width:26px; font-size:1.05rem; top:11px; }
+  #pn-newswire .pnnw-t{ font-size:1.04rem; }
+  #pn-newswire .pnnw-f{ font-size:1.1rem; }
+  #pn-newswire .pnnw-i--lead{ padding:14px 16px; }
+  #pn-newswire .pnnw-i--lead .pnnw-f{ font-size:2.6rem; }
+  #pn-newswire .pnnw-i--lead .pnnw-t{ font-size:1.3rem; }
+  #pn-newswire .pnnw-act{ gap:10px; }
+}
 </style>
 
 <section id="pn-newswire" aria-labelledby="pnnw-h" data-count="record" data-src="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/ticker.json" data-mirror="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/ticker.json">
@@ -197,13 +251,14 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 
     <p class="pnnw-stats"><span><b data-k="deals"><!-- GENERATED:WIRE-DEALS -->2,960<!-- /GENERATED:WIRE-DEALS --></b>deals on record</span><span><b data-k="nations"><!-- GENERATED:WIRE-NATIONS -->195<!-- /GENERATED:WIRE-NATIONS --></b>nations</span><!-- GENERATED:WIRE-EDITION --><time data-k="edition" datetime="2026-12-02">Updated 2 Dec 2026, 7 am</time><!-- /GENERATED:WIRE-EDITION --></p>
 
+    <!-- GENERATED:NOTES --><script type="application/json" id="pnnwNotes">{"https://www.worldbank.org/en/news/press-release/2026/11/18/barbados-secures-us-600-million-in-guarantees-in-landmark-collaborative-debt-for-r":[78,"Four development banks guarantee US$600 million for Barbados debt-for-resilience refinancing","https://perfectnations.com/state-of-nations/#deal-78"],"https://www.hurriyetdailynews.com/treasury-raises-1-25-billion-euros-through-green-bond-issuance-229600":[77,"T\u00fcrkiye sells a \u20ac1.25 billion eight-year green bond with demand near three times","https://perfectnations.com/state-of-nations/#deal-77"],"https://latinfinance.com/daily-brief/2026/11/19/uruguay-prices-bonds-in-europe":[76,"Uruguay returns to the euro market after two decades with a \u20ac1.25 billion global bond","https://perfectnations.com/state-of-nations/#deal-76"],"https://www.perfil.com/economia/el-gobierno-aprobo-un-prestamo-de-hasta-us900-millones-para-la-auh-y-la-capacitacion-laboral-a40-a4LCZ3L0hui5":[75,"Argentina signs off a US$900 million IDB loan for school attendance and job skills","https://perfectnations.com/state-of-nations/#deal-75"],"https://www.trend.az/casia/kazakhstan/4252499.html":[72,"Kazakhstan returns to the euro market with a \u20ac700 million five-year Eurobond","https://perfectnations.com/state-of-nations/#deal-72"],"https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-approves-us250-99086":[73,"AfDB earmarks up to US$250 million for a green mobility facility across Africa","https://perfectnations.com/state-of-nations/#deal-73"],"https://www.ifc.org/en/pressroom/2026/world-bank-group-taps-global-insurers-for-7-billion":[74,"IFC signs up 22 insurers for US$7 billion of credit insurance on its loans","https://perfectnations.com/state-of-nations/#deal-74"],"https://www.afdb.org/en/news-and-events/press-releases/mauritania-african-development-bank-group-approves-98987":[70,"AfDB-led package brings solar power to 154,500 rural Mauritanians, US$17.8 million loan","https://perfectnations.com/state-of-nations/#deal-70"],"https://mofep.gov.gh/index.php/news-and-events/2026-11-27/government-successfully-completes-first-round-of-ddep-bond-buyback-pays-bondholders-in-full-and-in-cash":[69,"Ghana buys back GH\u00a212.60 billion of February 2027 domestic bonds early, in cash","https://perfectnations.com/state-of-nations/#deal-69"],"https://www.ecofinagency.com/news-finances/2311-61096-ebrd-commits-75-million-to-boost-microfinance-lending-in-egypt":[71,"EBRD lends National Bank of Egypt up to US$100 million for women-led microenterprises","https://perfectnations.com/state-of-nations/#deal-71"],"https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector":[68,"World Bank approves US$800 million for Uzbekistan\u2019s jobs and greener growth reforms","https://perfectnations.com/state-of-nations/#deal-68"],"https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-india-s-efforts-to-strengthen-its-bond-markets-to-finance-infrastructure-and-create-more-jobs":[67,"World Bank backs India\u2019s infrastructure bond market with a US$500 million package","https://perfectnations.com/state-of-nations/#deal-67"],"https://www.africannewspage.net/2026/11/international-monetary-fund-imf-executive-board-concludes-2026-article-iv-consultation-and-approves-us417-million-extended-credit-facility-and-extended-fund-facility-arrangements-with-guinea":[66,"IMF approves US$417 million in twin ECF and EFF arrangements for Guinea","https://perfectnations.com/state-of-nations/#deal-66"],"https://www.ecofinagency.com/news-finances/2711-61233-ethiopia-proposes-12-eurobond-haircut-to-end-nearly-three-year-default-by-dec-18":[65,"Ethiopia offers bondholders 88 cents on the dollar to end its Eurobond default","https://perfectnations.com/state-of-nations/#deal-65"],"https://clubofmozambique.com/news/mozambique-debt-deal-with-china-cuts-debt-service-costs-by-us196-4-million":[64,"Mozambique reprofiles its debt to China and keeps US$196 million in its budget","https://perfectnations.com/state-of-nations/#deal-64"],"https://www.thenational.com.pg/adb-approves-k675-million-loan-to-support-improved-governance-accountability-for-pngs-public-sector":[63,"Papua New Guinea gets US$150 million from ADB for the second round of governance reforms","https://perfectnations.com/state-of-nations/#deal-63"],"https://www.dawn.com/news/2047486":[62,"ADB lends Pakistan US$468 million for canals and flash-flood defences","https://perfectnations.com/state-of-nations/#deal-62"],"https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms":[61,"Kathmandu\u2019s water utilities get US$50 million to reform before they expand","https://perfectnations.com/state-of-nations/#deal-61"],"https://www.tavulinews.com.sb/world-bank-38-million-solomon-islands-roads-project":[60,"Solomon Islands adds US$38 million to its roads and airstrips programme","https://perfectnations.com/state-of-nations/#deal-60"],"https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720":[59,"EU guarantee of \u20ac45 million opens a new channel of credit for Portugal\u2019s small firms","https://perfectnations.com/state-of-nations/#deal-59"],"https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf":[58,"Jordan raises more than $6 billion to carry the Red Sea to Amman","https://perfectnations.com/state-of-nations/#deal-58"]}</script><!-- /GENERATED:NOTES -->
     <ol class="pnnw-list" aria-label="Five deals to know this week">
 <!-- GENERATED:WIRE -->
-<li class="pnnw-i pnnw-i--lead"><span class="pnnw-no" aria-hidden="true">01</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/argentina/">Argentina</a><time datetime="2026-12-01">1 Dec 2026</time></p><p class="pnnw-f">US$900m</p><h3 class="pnnw-t"><a href="https://www.perfil.com/economia/el-gobierno-aprobo-un-prestamo-de-hasta-us900-millones-para-la-auh-y-la-capacitacion-laboral-a40-a4LCZ3L0hui5" target="_blank" rel="noopener">IDB loan for schooling and job skills</a></h3><p class="pnnw-s">Development bank loan &#183; Source: <a href="https://www.perfil.com/economia/el-gobierno-aprobo-un-prestamo-de-hasta-us900-millones-para-la-auh-y-la-capacitacion-laboral-a40-a4LCZ3L0hui5" target="_blank" rel="noopener">Perfil</a></p><p class="pnnw-q">&#8220;El Gobierno aprob&#243; un pr&#233;stamo de hasta u$s900 millones del BID para la AUH y los vouchers de capacitaci&#243;n laboral&#8221;</p></li>
-<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">02</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/kazakhstan/">Kazakhstan</a><time datetime="2026-12-01">1 Dec 2026</time><em class="pnnw-sig">Oversubscribed</em></p><p class="pnnw-f">EUR 700m</p><h3 class="pnnw-t"><a href="https://www.trend.az/casia/kazakhstan/4252499.html" target="_blank" rel="noopener">Five-year euro benchmark returns</a></h3><p class="pnnw-s">Eurobond &#183; Source: <a href="https://www.trend.az/casia/kazakhstan/4252499.html" target="_blank" rel="noopener">Trend</a></p></li>
-<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">03</span><p class="pnnw-k"><b>Africa</b><time datetime="2026-12-01">1 Dec 2026</time></p><p class="pnnw-f">US$250m</p><h3 class="pnnw-t"><a href="https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-approves-us250-99086" target="_blank" rel="noopener">Green mobility facility for six nations</a></h3><p class="pnnw-s">Blended finance &#183; Source: <a href="https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-approves-us250-99086" target="_blank" rel="noopener">African Development Bank</a></p></li>
-<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">04</span><p class="pnnw-k"><b>Emerging markets</b><time datetime="2026-11-30">30 Nov 2026</time><em class="pnnw-sig">Innovative</em></p><p class="pnnw-f">US$7bn</p><h3 class="pnnw-t"><a href="https://www.ifc.org/en/pressroom/2026/world-bank-group-taps-global-insurers-for-7-billion" target="_blank" rel="noopener">Insurers share risk on IFC loans</a></h3><p class="pnnw-s">Credit insurance &#183; Source: <a href="https://www.ifc.org/en/pressroom/2026/world-bank-group-taps-global-insurers-for-7-billion" target="_blank" rel="noopener">IFC</a></p></li>
-<li class="pnnw-i"><span class="pnnw-no" aria-hidden="true">05</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/ghana/">Ghana</a><time datetime="2026-11-27">27 Nov 2026</time></p><p class="pnnw-f">GH&#162;12.89bn</p><h3 class="pnnw-t"><a href="https://mofep.gov.gh/index.php/news-and-events/2026-11-27/government-successfully-completes-first-round-of-ddep-bond-buyback-pays-bondholders-in-full-and-in-cash" target="_blank" rel="noopener">Early cash buyback of domestic bonds</a></h3><p class="pnnw-s">Liability management &#183; Source: <a href="https://mofep.gov.gh/index.php/news-and-events/2026-11-27/government-successfully-completes-first-round-of-ddep-bond-buyback-pays-bondholders-in-full-and-in-cash" target="_blank" rel="noopener">Ministry of Finance, Ghana</a></p></li>
+<li class="pnnw-i pnnw-i--lead has-dn"><span class="pnnw-no" aria-hidden="true">01</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/argentina/">Argentina</a><time datetime="2026-12-01">1 Dec 2026</time><b class="pnnw-dn">Deal Note No. 75</b></p><p class="pnnw-f">US$900m</p><h3 class="pnnw-t"><a href="https://perfectnations.com/state-of-nations/#deal-75">Argentina signs off a US$900 million IDB loan for school attendance and job skills</a></h3><p class="pnnw-s">Development bank loan &#183; <a class="pnnw-ext" href="https://www.perfil.com/economia/el-gobierno-aprobo-un-prestamo-de-hasta-us900-millones-para-la-auh-y-la-capacitacion-laboral-a40-a4LCZ3L0hui5" target="_blank" rel="noopener noreferrer" aria-label="External article at Perfil, opens in a new tab"><b>External article</b>Perfil</a></p></li>
+<li class="pnnw-i has-dn"><span class="pnnw-no" aria-hidden="true">02</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/kazakhstan/">Kazakhstan</a><time datetime="2026-12-01">1 Dec 2026</time><em class="pnnw-sig">Oversubscribed</em><b class="pnnw-dn">Deal Note No. 72</b></p><p class="pnnw-f">EUR 700m</p><h3 class="pnnw-t"><a href="https://perfectnations.com/state-of-nations/#deal-72">Kazakhstan returns to the euro market with a &#8364;700 million five-year Eurobond</a></h3><p class="pnnw-s">Eurobond &#183; <a class="pnnw-ext" href="https://www.trend.az/casia/kazakhstan/4252499.html" target="_blank" rel="noopener noreferrer" aria-label="External article at Trend, opens in a new tab"><b>External article</b>Trend</a></p></li>
+<li class="pnnw-i has-dn"><span class="pnnw-no" aria-hidden="true">03</span><p class="pnnw-k"><b>Africa</b><time datetime="2026-12-01">1 Dec 2026</time><b class="pnnw-dn">Deal Note No. 73</b></p><p class="pnnw-f">US$250m</p><h3 class="pnnw-t"><a href="https://perfectnations.com/state-of-nations/#deal-73">AfDB earmarks up to US$250 million for a green mobility facility across Africa</a></h3><p class="pnnw-s">Blended finance &#183; <a class="pnnw-ext" href="https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-approves-us250-99086" target="_blank" rel="noopener noreferrer" aria-label="External article at African Development Bank, opens in a new tab"><b>External article</b>African Development Bank</a></p></li>
+<li class="pnnw-i has-dn"><span class="pnnw-no" aria-hidden="true">04</span><p class="pnnw-k"><b>Emerging markets</b><time datetime="2026-11-30">30 Nov 2026</time><em class="pnnw-sig">Innovative</em><b class="pnnw-dn">Deal Note No. 74</b></p><p class="pnnw-f">US$7bn</p><h3 class="pnnw-t"><a href="https://perfectnations.com/state-of-nations/#deal-74">IFC signs up 22 insurers for US$7 billion of credit insurance on its loans</a></h3><p class="pnnw-s">Credit insurance &#183; <a class="pnnw-ext" href="https://www.ifc.org/en/pressroom/2026/world-bank-group-taps-global-insurers-for-7-billion" target="_blank" rel="noopener noreferrer" aria-label="External article at IFC, opens in a new tab"><b>External article</b>IFC</a></p></li>
+<li class="pnnw-i has-dn"><span class="pnnw-no" aria-hidden="true">05</span><p class="pnnw-k"><a href="https://perfectnations.com/blueprints/ghana/">Ghana</a><time datetime="2026-11-27">27 Nov 2026</time><b class="pnnw-dn">Deal Note No. 69</b></p><p class="pnnw-f">GH&#162;12.89bn</p><h3 class="pnnw-t"><a href="https://perfectnations.com/state-of-nations/#deal-69">Ghana buys back GH&#162;12.60 billion of February 2027 domestic bonds early, in cash</a></h3><p class="pnnw-s">Liability management &#183; <a class="pnnw-ext" href="https://mofep.gov.gh/index.php/news-and-events/2026-11-27/government-successfully-completes-first-round-of-ddep-bond-buyback-pays-bondholders-in-full-and-in-cash" target="_blank" rel="noopener noreferrer" aria-label="External article at Ministry of Finance, Ghana, opens in a new tab"><b>External article</b>Ministry of Finance, Ghana</a></p></li>
 <!-- /GENERATED:WIRE -->
     </ol>
 
@@ -233,9 +288,16 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
     if (text) { e.textContent = text; }
     return e;
   }
+  /* v1.3: the Deal Notes, matched by the article's address (written in by tools/build_home.py) */
+  var NOTES = {};
+  try { NOTES = JSON.parse((document.getElementById('pnnwNotes') || {}).textContent || '{}') || {}; } catch (e) { NOTES = {}; }
+  function key(u){ return String(u || '').split('#')[0].replace(/\/+$/, ''); }
+  function note(d){ var n = NOTES[key(d.url)]; return (n && n[0] > 0 && n[1] && safe(n[2])) ? n : null; }
+  function two(n){ return (n < 10 ? '0' : '') + n; }
   function item(d, i){
-    var li = el('li', 'pnnw-i' + (i === 0 ? ' pnnw-i--lead' : ''));
-    var no = el('span', 'pnnw-no', (i < 9 ? '0' : '') + (i + 1));
+    var n = note(d), u = safe(d.url);
+    var li = el('li', 'pnnw-i' + (i === 0 ? ' pnnw-i--lead' : '') + (n ? ' has-dn' : ''));
+    var no = el('span', 'pnnw-no', two(i + 1));
     no.setAttribute('aria-hidden', 'true');
     li.appendChild(no);
     var k = el('p', 'pnnw-k');
@@ -244,22 +306,61 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
     } else { k.appendChild(el('b', '', d.nation || '')); }
     if (d.date) { var t = el('time', '', day(d.date)); t.setAttribute('datetime', d.date); k.appendChild(t); }
     if (d.signal) { k.appendChild(el('em', 'pnnw-sig', d.signal)); }
+    if (n) { k.appendChild(el('b', 'pnnw-dn', 'Deal Note No. ' + two(n[0]))); }
     li.appendChild(k);
     if (d.figure) { li.appendChild(el('p', 'pnnw-f', d.figure)); }
-    var h = el('h3', 'pnnw-t'), u = safe(d.url);
-    if (u) { var a = el('a', '', d.line || d.title || ''); a.href = u; a.target = '_blank'; a.rel = 'noopener'; h.appendChild(a); }
+    var h = el('h3', 'pnnw-t'), a;
+    if (n) { a = el('a', '', n[1]); a.href = n[2]; h.appendChild(a); }
+    else if (u) { a = el('a', '', d.line || d.title || ''); a.href = u; a.target = '_blank'; a.rel = 'noopener'; h.appendChild(a); }
     else { h.textContent = d.line || d.title || ''; }
     li.appendChild(h);
     var s = el('p', 'pnnw-s');
     if (d.type) { s.appendChild(document.createTextNode(d.type + ' \u00b7 ')); }
-    if (d.source) {
+    if (n && u) {
+      var x = el('a', 'pnnw-ext'); x.href = u; x.target = '_blank'; x.rel = 'noopener noreferrer';
+      x.setAttribute('aria-label', 'External article' + (d.source ? ' at ' + d.source : '') + ', opens in a new tab');
+      x.appendChild(el('b', '', 'External article'));
+      if (d.source) { x.appendChild(document.createTextNode(d.source)); }
+      s.appendChild(x);
+    } else if (d.source) {
       s.appendChild(document.createTextNode('Source: '));
       if (u) { var sa = el('a', '', d.source); sa.href = u; sa.target = '_blank'; sa.rel = 'noopener'; s.appendChild(sa); }
       else { s.appendChild(document.createTextNode(d.source)); }
     }
     li.appendChild(s);
-    if (i === 0 && d.title && d.title !== d.line) { li.appendChild(el('p', 'pnnw-q', '\u201c' + d.title + '\u201d')); }
     return li;
+  }
+  /* a deal the map does not know: read the Deal Notes once, after the page has loaded, and keep them 30 minutes */
+  var SON = ['https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json',
+             'https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json'];
+  var KEEP = 'pnnwNotes:v1', asked = false;
+  function addNotes(deals){
+    var list = Array.isArray(deals) ? deals : [], i, x;
+    for (i = 0; i < list.length; i++) {
+      x = list[i];
+      if (!x || !(+x.no > 0) || !x.title || !safe(x.wire) || NOTES[key(x.wire)]) { continue; }
+      NOTES[key(x.wire)] = [+x.no, String(x.title), safe(x.url) || (SITE + '/state-of-nations/#deal-' + two(+x.no))];
+    }
+  }
+  function missing(items){ for (var i = 0; i < items.length; i++) { if (safe(items[i].url) && !note(items[i])) { return true; } } return false; }
+  function askNotes(then){
+    if (asked) { return; }
+    asked = true;
+    try {
+      var k = JSON.parse(window.sessionStorage.getItem(KEEP) || 'null');
+      if (k && k.at && (Date.now() - k.at) < 1800000 && k.m) { for (var m in k.m) { if (!NOTES[m]) { NOTES[m] = k.m[m]; } } then(); return; }
+    } catch (e) {}
+    (function get(n){
+      if (n >= SON.length) { return; }
+      fetch(SON[n], { cache: 'no-cache' }).then(function(r){
+        if (!r.ok) { throw new Error('status ' + r.status); }
+        return r.json();
+      }).then(function(j){
+        addNotes(j && j.deals);
+        try { window.sessionStorage.setItem(KEEP, JSON.stringify({ at: Date.now(), m: NOTES })); } catch (e) {}
+        then();
+      }).catch(function(){ get(n + 1); });
+    })(0);
   }
   function draw(j){
     var items = (j && j.items || []).filter(function(d){ return d && d.nation && (d.line || d.title); }).slice(0, 5);
@@ -277,6 +378,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
       ed.setAttribute('datetime', j.updated);
       ed.textContent = 'Updated ' + day(j.updated) + (j.edition ? ', ' + j.edition : '');
     }
+    if (missing(items)) { askNotes(function(){ draw(j); }); }
   }
   var urls = [root.getAttribute('data-src'), root.getAttribute('data-mirror')];
   function load(n){

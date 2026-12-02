@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.1'  # 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
+VERSION = '16.2'  # 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
+# 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 16.0: the PitchBook order (Preeti Sinha, President and CEO, 2 Dec 2026: "make it live"): the hero states "The development finance platform for every nation" over the golden planet, lit with the Capital Wire deals, with the search on the first screen (hero v9.0); then the Capital Wire, State of Nations, the platform, the Blueprints, the Concept of the week (home-concept), Membership (the portals open the Data Room) and the close, which now carries "Designing the Prosperity of Nations". One count on the page, the platform's: the tape and the newswire show the deal index.
 # 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
 # 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
@@ -187,10 +188,31 @@ def write_solutions():
 WIRE_SHOWN = 5
 
 
-def wire_item(d, i):
+def _key(u):
+    return str(u or '').split('#')[0].rstrip('/')
+
+
+def deal_notes():
+    """v16.2: the Deal Notes by the address of the article they cover (a note's "wire", as State of Nations reads
+    them, and the live script in home-newswire.html). Each: [number, the Perfect Nations headline, link]."""
+    son = json.loads((DATA / 'state-of-nations.json').read_text(encoding='utf-8'))
+    out = {}
+    deals = [x for x in son.get('deals') or [] if isinstance(x, dict) and isinstance(x.get('no'), int) and x['no'] > 0 and x.get('title')]
+    for x in deals:
+        own, u = str(x.get('url') or ''), str(x.get('wire') or '')
+        href = own if re.match(r'^https://[^\s"<>]+$', own) else '%s/state-of-nations/#deal-%02d' % (SITE, x['no'])
+        if re.match(r'^https://[^\s"<>]+$', u) and _key(u) not in out:
+            out[_key(u)] = [x['no'], str(x['title']), href]
+    return out
+
+
+def wire_item(d, i, notes=None):
     """One deal of the newswire, the same markup the live script in home-newswire.html draws (keep the two in step)."""
     lead = i == 0
-    out = ['<li class="pnnw-i%s">' % (' pnnw-i--lead' if lead else ''),
+    url = str(d.get('url') or '')
+    url = url if re.match(r'^https://[^\s"<>]+$', url) else ''
+    n = (notes or {}).get(_key(url)) if url else None
+    out = ['<li class="pnnw-i%s%s">' % (' pnnw-i--lead' if lead else '', ' has-dn' if n else ''),
            '<span class="pnnw-no" aria-hidden="true">%02d</span>' % (i + 1)]
     slug = str(d.get('slug') or '')
     nation = ascii_html(d.get('nation', ''))
@@ -199,22 +221,26 @@ def wire_item(d, i):
         k += '<time datetime="%s">%s</time>' % (d['date'], day(d['date']))
     if d.get('signal'):
         k += '<em class="pnnw-sig">%s</em>' % ascii_html(d['signal'])
+    if n:
+        k += '<b class="pnnw-dn">Deal Note No. %02d</b>' % n[0]
     out.append('<p class="pnnw-k">%s</p>' % k)
     if d.get('figure'):
         out.append('<p class="pnnw-f">%s</p>' % ascii_html(d['figure']))
-    url = str(d.get('url') or '')
-    url = url if re.match(r'^https://[^\s"<>]+$', url) else ''
-    head = ascii_html(d.get('line') or d.get('title') or '')
-    out.append('<h3 class="pnnw-t">%s</h3>' % ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (ascii_html(url), head) if url else head))
+    if n:
+        out.append('<h3 class="pnnw-t"><a href="%s">%s</a></h3>' % (ascii_html(n[2]), ascii_html(n[1])))
+    else:
+        head = ascii_html(d.get('line') or d.get('title') or '')
+        out.append('<h3 class="pnnw-t">%s</h3>' % ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (ascii_html(url), head) if url else head))
     s = ''
     if d.get('type'):
         s += '%s &#183; ' % ascii_html(d['type'])
-    if d.get('source'):
-        src = ascii_html(d['source'])
+    src = ascii_html(d['source']) if d.get('source') else ''
+    if n and url:
+        s += ('<a class="pnnw-ext" href="%s" target="_blank" rel="noopener noreferrer" aria-label="External article%s, opens in a new tab">'
+              '<b>External article</b>%s</a>' % (ascii_html(url), (' at ' + src) if src else '', src))
+    elif src:
         s += 'Source: ' + ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (ascii_html(url), src) if url else src)
     out.append('<p class="pnnw-s">%s</p>' % s)
-    if lead and d.get('title') and d.get('title') != d.get('line'):
-        out.append('<p class="pnnw-q">&#8220;%s&#8221;</p>' % ascii_html(d['title']))
     out.append('</li>')
     return ''.join(out)
 
@@ -227,7 +253,10 @@ def write_newswire():
     if len(items) < 3:
         sys.exit('data/ticker.json: fewer than three deals to show')
     code = part.read_text(encoding='utf-8')
-    code = put(code, 'WIRE', '\n'.join(wire_item(d, i) for i, d in enumerate(items)))
+    notes = deal_notes()
+    blob = json.dumps(notes, ensure_ascii=True, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
+    code = put(code, 'NOTES', '<script type="application/json" id="pnnwNotes">%s</script>' % blob, inline=True)
+    code = put(code, 'WIRE', '\n'.join(wire_item(d, i, notes) for i, d in enumerate(items)))
     # v16.0: one count on the homepage, the platform's deal index (Preeti Sinha, 2 Dec 2026), not the ticker's own count
     n_deals, n_nations = record_count()
     code = put(code, 'WIRE-DEALS', '{:,}'.format(n_deals), inline=True)
