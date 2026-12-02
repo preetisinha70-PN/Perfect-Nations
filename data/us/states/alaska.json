@@ -3,19 +3,20 @@
   "name": "Alaska",
   "abbr": "AK",
   "fips": "02",
-  "version": "1.2",
+  "version": "1.3",
   "updated": "2026-11-25",
   "county_word": "boroughs and census areas",
   "about": "The blueprint of Alaska (perfectnations.com/perfect-states/alaska/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/alaska/ and data/us-states.json. Alaska is reported by 30 boroughs and census areas (Chugach and Copper River since 2019); the map follows the Census. No figure is estimated.",
   "notes": [
     "v1.2: the blueprint moves to its own website, perfectstates.com/alaska/ (Preeti Sinha, President and CEO, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.1: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, President and CEO, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
-    "v1.0: Perfect Alaska, a Perfect States blueprint (Preeti Sinha, President and CEO, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+    "v1.0: Perfect Alaska, a Perfect States blueprint (Preeti Sinha, President and CEO, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
+    "v1.3: the tone of perfectstates.com (Preeti Sinha, President and CEO, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording."
   ],
   "hero": {
     "eyebrow": "Perfect Alaska · Perfect States",
     "line": "A computed:gdp_words economy that owns a $91.9 billion fund, while computed:uninsured of Alaskans have no health insurance.",
-    "sub": "Perfect Nations counts what Alaska owns, prices the seven basic standards of living for every resident, and designs the capital that closes the gap.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Alaska to have the seven basic standards of living, and how Alaska can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",
@@ -38,14 +39,14 @@
     ]
   },
   "assets": {
-    "title": "Five assets that can carry Perfect Alaska.",
-    "line": "Each is owned by Alaskans today and can carry a standard of living.",
+    "title": "Five strengths Alaska already owns.",
+    "line": "Each belongs to Alaskans today and can help secure a basic standard of living.",
     "items": [
       {
         "figure": "$91.9bn",
         "money": true,
         "name": "The Permanent Fund",
-        "line": "The largest sovereign wealth fund in the United States, saved from oil since 1976; its draw supplies more than 66% of the State’s general fund revenue.",
+        "line": "The largest state-owned wealth fund in the United States, saved from oil since 1976; its draw supplies more than 66% of the State’s general fund revenue.",
         "src": "apfc",
         "lead": true
       },
@@ -151,7 +152,7 @@
     "map_src": "acs_cty"
   },
   "solutions": {
-    "title": "Solutions for Perfect Alaska, in order.",
+    "title": "Proposals for Perfect Alaska, in order.",
     "line": "Health first: no other state’s gap is as wide against the nation.",
     "items": [
       {
@@ -182,8 +183,8 @@
     "hold": "Phase 3, hold the line: food (computed:food of households food insecure) and livelihood (computed:poverty below the poverty line), with water and energy measured next."
   },
   "capital": {
-    "title": "Alaska already finances at scale.",
-    "line": "Instruments on record that a Perfect Alaska can build on.",
+    "title": "Alaska already invests at scale.",
+    "line": "Programs on record that Perfect Alaska can build on.",
     "items": [
       {
         "figure": "$1,200",
@@ -235,8 +236,8 @@
     "advises": "Use the delay. The aim is under 6%, where the State pays nothing; falling only part of the way ends the delay and brings a 15% bill forward. Pair AI case review with village caseworkers, and audit it for underpayments as well as overpayments."
   },
   "close": {
-    "title": "Design Perfect Alaska with us.",
-    "line": "State leaders, the Permanent Fund and investors: start with a briefing."
+    "title": "Build Perfect Alaska with us.",
+    "line": "State leaders, the Permanent Fund and partners: start with a briefing."
   },
   "sources": {
     "gdp": {

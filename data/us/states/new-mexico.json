@@ -3,18 +3,19 @@
   "name": "New Mexico",
   "abbr": "NM",
   "fips": "35",
-  "version": "1.2",
+  "version": "1.3",
   "updated": "2026-11-25",
   "about": "The blueprint of New Mexico (perfectnations.com/perfect-states/new-mexico/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/new-mexico/ and data/us-states.json. No figure is estimated.",
   "notes": [
     "v1.2: the blueprint moves to its own website, perfectstates.com/new-mexico/ (Preeti Sinha, President and CEO, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.1: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, President and CEO, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
-    "v1.0: Perfect New Mexico, a Perfect States blueprint (Preeti Sinha, President and CEO, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+    "v1.0: Perfect New Mexico, a Perfect States blueprint (Preeti Sinha, President and CEO, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
+    "v1.3: the tone of perfectstates.com (Preeti Sinha, President and CEO, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording."
   ],
   "hero": {
     "eyebrow": "Perfect New Mexico · Perfect States",
     "line": "A computed:gdp_words economy with $74.8 billion in permanent funds, where computed:reading of fourth graders read at the NAEP Proficient level.",
-    "sub": "Perfect Nations counts what New Mexico owns, prices the seven basic standards of living for every resident, and designs the capital that closes the gap.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of New Mexico to have the seven basic standards of living, and how New Mexico can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",
@@ -37,8 +38,8 @@
     ]
   },
   "assets": {
-    "title": "Five assets that can carry Perfect New Mexico.",
-    "line": "Each is owned by New Mexicans today and can carry a standard of living.",
+    "title": "Five strengths New Mexico already owns.",
+    "line": "Each belongs to New Mexicans today and can help secure a basic standard of living.",
     "items": [
       {
         "figure": "$40.8bn",
@@ -150,7 +151,7 @@
     "map_src": "acs_cty"
   },
   "solutions": {
-    "title": "Solutions for Perfect New Mexico, in order.",
+    "title": "Proposals for Perfect New Mexico, in order.",
     "line": "Reading first: the State already endows childcare, and reading is where the gap is widest.",
     "items": [
       {
@@ -181,8 +182,8 @@
     "hold": "Phase 3, hold the line: food (computed:food of households food insecure) and health (computed:uninsured uninsured), with water and energy measured next."
   },
   "capital": {
-    "title": "New Mexico already finances at scale.",
-    "line": "Instruments on record that a Perfect New Mexico can build on.",
+    "title": "New Mexico already invests at scale.",
+    "line": "Programs on record that Perfect New Mexico can build on.",
     "items": [
       {
         "figure": "$11.7bn",
@@ -243,8 +244,8 @@
     "advises": "Use the delay. The aim is under 6%, where the State pays nothing; falling only part of the way ends the delay and brings a 15% bill forward. Fund AI case review from the early childhood model, with quarterly audits for underpayments as well as overpayments."
   },
   "close": {
-    "title": "Design Perfect New Mexico with us.",
-    "line": "State leaders, the State Investment Council and investors: start with a briefing."
+    "title": "Build Perfect New Mexico with us.",
+    "line": "State leaders, the State Investment Council and partners: start with a briefing."
   },
   "sources": {
     "gdp": {

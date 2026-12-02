@@ -46,7 +46,7 @@ PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 RAW = DATA / 'us' / 'raw'
 HERE = Path(__file__).resolve().parent / 'us'
-VERSION = '1.4'
+VERSION = '1.5'
 
 # Postal codes by FIPS (the Census Bureau's state codes). DC (11) is not a state and is not listed.
 ABBR = {

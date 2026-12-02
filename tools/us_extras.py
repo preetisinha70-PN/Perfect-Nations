@@ -183,8 +183,8 @@ def wire_band(slug=None, name=None):
     first = ''.join(_item(it, flags, False) for it in items) + ''.join(_item(it, flags, True) for it in items) * (reps - 1)
     second = ''.join(_item(it, flags, True) for it in items) * reps
     n = len(items) * reps
-    label = '%s financing' % ent(name) if slug else '<span class="pnfx-lab__x">Perfect States </span>financing'
-    aria = 'Financing news of %s' % ent(name) if slug else 'Financing news of the open Perfect States'
+    label = '%s investment' % ent(name) if slug else '<span class="pnfx-lab__x">Perfect States </span>investment'
+    aria = 'Investment news of %s' % ent(name) if slug else 'Investment news of the open Perfect States'
     return '''
 <section class="pnfx-wire" aria-label="%s" style="--pnfx-speed:%ds">
   <div class="pnfx-bar">
@@ -384,11 +384,11 @@ def blueprint_panel(root, manifest_keys):
       </div>
       <div class="bps-b">
         <p class="bps-eb"><span class="bps-new">New website</span>Perfect States &middot; The United States of America</p>
-        <h2 class="bps-h" id="bp-ps-h">Designing the prosperity of all 50 American states.</h2>
-        <p class="bps-t">Perfect Nations also works across the United States, on its own website, perfectstates.com. Each Perfect States blueprint counts what a state owns, prices seven basic standards of living for every resident, and designs the bonds, funds and partnerships that close the gap, from Albany to Austin.</p>
+        <h2 class="bps-h" id="bp-ps-h">Seven basic standards of living for every American.</h2>
+        <p class="bps-t">Perfect Nations also works across the United States, on its own website, perfectstates.com. Each Perfect States blueprint shows where a state&rsquo;s residents stand on seven basic standards of living, what the state already owns, and the steps that would secure every standard for everyone, from Albany to Austin.</p>
         <ul class="bps-facts">
           <li><b>%d</b><span>of 50 state blueprints open</span></li>
-          <li><b>%d</b><span>financing stories on the state wire</span></li>
+          <li><b>%d</b><span>investment stories on the state wire</span></li>
           <li><b>7</b><span>basic standards of living for every resident</span></li>
         </ul>
         <ul class="bps-open" aria-label="State blueprints open now">%s</ul>
