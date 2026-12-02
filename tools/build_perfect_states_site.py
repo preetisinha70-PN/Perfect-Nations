@@ -149,6 +149,22 @@ SCRIPT = r'''
 '''
 
 
+DEPLOY = r"""#!/bin/sh
+# perfectstates.com: bring the website up to date with the branch perfectstates-site of the Perfect Nations repository.
+# Written by tools/build_perfect_states_site.py; never edit by hand. The website keeps a clone of the branch in
+# public_html/_deploy; a cron job of the hosting account runs this file every 10 minutes:
+#   /bin/sh <public_html>/_deploy/.deploy.sh
+# It fetches the branch and copies it over the website (the clone, .well-known and this file are left out).
+set -e
+DIR=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$DIR/.." && pwd)
+cd "$DIR"
+git fetch -q origin perfectstates-site
+git reset -q --hard origin/perfectstates-site
+rsync -a --delete --exclude=/_deploy/ --exclude=/.well-known/ --exclude=/.git/ --exclude=/.deploy.sh "$DIR/" "$ROOT/"
+"""
+
+
 def font_css():
     out = []
     for fam, folder, weights in FONTS:
@@ -293,6 +309,8 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 RedirectMatch 404 /\\.git
+RedirectMatch 404 ^/_deploy(/|$)
+RedirectMatch 404 /\\.deploy\\.sh$
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\\.perfectstates\\.com$ [NC]
@@ -307,6 +325,7 @@ Header set Cache-Control "public, max-age=300, must-revalidate"
 </FilesMatch>
 </IfModule>
 ''')
+    write('.deploy.sh', DEPLOY)
     print('sites/perfectstates: %d pages (%s), 404, sitemap, robots, favicon, .htaccess' % (len(urls), ', '.join(urls)))
 
 
