@@ -3,6 +3,8 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 RedirectMatch 404 /\.git
+RedirectMatch 404 ^/_deploy(/|$)
+RedirectMatch 404 /\.deploy\.sh$
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.perfectstates\.com$ [NC]
