@@ -1,0 +1,308 @@
+{
+  "slug": "illinois",
+  "name": "Illinois",
+  "abbr": "IL",
+  "fips": "17",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Illinois (perfectstates.com/illinois/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/illinois/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Illinois, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Illinois · Perfect States",
+    "line": "A computed:gdp_words economy where computed:food of households were food insecure in 2022–2024, level with the nation, and a record rainy day fund stands behind the State.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Illinois to have the seven basic standards of living, and how Illinois can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$77.3bn",
+        "label": "The Teachers’ Retirement System, 30 June 2025",
+        "money": true,
+        "src": "trs"
+      },
+      {
+        "value": "computed:food",
+        "label": "Households food insecure, 2022–2024",
+        "money": false,
+        "src": "usda"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Illinois already owns.",
+    "line": "Each belongs to Illinoisans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$77.3bn",
+        "money": true,
+        "name": "The teachers’ pension fund",
+        "line": "The Teachers’ Retirement System of Illinois, held for the State’s public school teachers outside Chicago on 30 June 2025.",
+        "src": "trs",
+        "lead": true
+      },
+      {
+        "figure": "$31.8bn",
+        "money": true,
+        "name": "The State Board of Investment",
+        "line": "The State’s investment board, with $31.8bn of preliminary, unaudited assets on 30 June 2026.",
+        "src": "isbi"
+      },
+      {
+        "figure": "$2.6bn",
+        "money": true,
+        "name": "The Rainy Day Fund",
+        "line": "The Budget Stabilization Fund, a record $2.59bn in cash on 1 December 2026.",
+        "src": "bsf"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Illinoisans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Illinois, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "binding",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "14,576",
+        "label": "people without a home on one night, January 2025, up 42.9% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Illinois’s 102 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Illinois, in order.",
+    "line": "Food first: Illinois matches the nation on hunger, the standard where it holds the smallest lead.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Food",
+        "status": "binding",
+        "challenge": "computed:food of households were food insecure in 2022–2024, level with the national computed:food_us: the State’s weakest standard against the nation.",
+        "advises": "Put the savings from SNAP accuracy (band 05) beside the fiscal 2027 food funds in a single food fund with Illinois food banks and grocers, county by county, starting in Pulaski County.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "hold",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, level with the nation at computed:reading_us.",
+        "advises": "Tie part of the $350m Evidence-Based Funding increase to an outcome contract for early reading, paid only for measured gains.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Illinoisans lived below the poverty line in 2025, just under the national computed:poverty_us: holding, but not by much.",
+        "advises": "Use Rebuild Illinois contracts to hire and train workers from the poorest counties, paid on jobs that last a year.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance, below the nation) and shelter (14,576 without a home on one night, January 2025, up 42.9% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Illinois already invests in its people.",
+    "line": "Programs on record that Perfect Illinois can build on.",
+    "items": [
+      {
+        "figure": "$45bn",
+        "prefix": "",
+        "money": true,
+        "name": "Rebuild Illinois",
+        "line": "The State’s capital program for roads, schools, water and broadband, on record in the State’s October 2026 bond presentation.",
+        "year": "2026",
+        "src": "go_oct26"
+      },
+      {
+        "figure": "$9.3bn",
+        "prefix": "",
+        "money": true,
+        "name": "Evidence-Based Funding",
+        "line": "The school funding formula for fiscal 2027, after a $350m increase signed on 16 June 2026.",
+        "year": "2027",
+        "src": "budget27"
+      },
+      {
+        "figure": "$100m",
+        "prefix": "about",
+        "money": true,
+        "name": "Groceries and food",
+        "line": "Fiscal 2027 funds for families losing SNAP, school meals and the Illinois Grocery Initiative.",
+        "year": "2027",
+        "src": "budget27"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A delayed SNAP bill, and the time to cut it.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$650m",
+    "bill_label": "a year in SNAP benefits once the delayed start ends, at the full 15% share",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "14.67%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "Delayed",
+        "label": "start for states at or above 13.33%; then up to 15% of benefits",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Use the delay. The aim is under 6%, where the State pays nothing; falling only part of the way ends the delay and brings a 15% bill forward. Use the years before the State’s share begins to build AI checks into every SNAP case the Department of Human Services decides, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Illinois with us.",
+    "line": "State leaders, the Teachers’ Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Illinois counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Illinois 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/IL-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "trs": {
+      "label": "Illinois Auditor General, Teachers’ Retirement System financial audit digest, fiscal year ended 30 June 2025: fiduciary net position of $77.3 billion",
+      "url": "https://www.auditor.illinois.gov/Audit-Reports/Compliance-Agency-List/Retirement-Systems/TRS/FY25-TRS-Fin-Digest.txt",
+      "short": "Illinois Auditor General, 2025"
+    },
+    "isbi": {
+      "label": "Illinois State Board of Investment, 15-day report, 30 June 2026 (preliminary, unaudited): total assets of $31,822,212,546.84",
+      "url": "https://www.isbinvestment.com/wp-content/uploads/2026/07/ISBI-15-Day-Report-2026.06.30.pdf",
+      "short": "ISBI, 2026"
+    },
+    "bsf": {
+      "label": "Illinois Comptroller, What is the Rainy Day Fund?: cash balance in the Budget Stabilization Fund of $2,587,680,091.78 on 1 December 2026",
+      "url": "https://illinoiscomptroller.gov/financial-reports-data/data-sets-portals/chartsgraphs/rainy-day-fund",
+      "short": "Illinois Comptroller, 2026"
+    },
+    "go_oct26": {
+      "label": "State of Illinois, General Obligation Bonds Series of October 2026A, B and C investor presentation: $900,000,000 sold 22 September 2026; ratings Moody’s A1, S&P A, Fitch A-; $45 billion Rebuild Illinois program",
+      "url": "https://capitalmarkets.illinois.gov/content/dam/soi/en/web/capitalmarkets/documents/presentations/State%20of%20Illinois%20October%202026ABC%20GO%20Bonds%20Investor%20Presentation_FINAL.pdf",
+      "short": "State of Illinois, 2026"
+    },
+    "budget27": {
+      "label": "Office of the Governor, Gov. Pritzker signs eighth consecutive balanced budget (16 June 2026): $350 million more for Evidence-Based Funding, to $9.3 billion; nearly $100 million for groceries and food, including $70 million for FRESH, $17.5 million for school meals and $12 million for the Illinois Grocery Initiative",
+      "url": "https://gov-pritzker-newsroom.prezly.com/gov-pritzker-signs-eighth-consecutive-balanced-budget",
+      "short": "Governor of Illinois, 2026"
+    }
+  }
+}

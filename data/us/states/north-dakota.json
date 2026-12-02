@@ -1,0 +1,310 @@
+{
+  "slug": "north-dakota",
+  "name": "North Dakota",
+  "abbr": "ND",
+  "fips": "38",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of North Dakota (perfectstates.com/north-dakota/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/north-dakota/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect North Dakota, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect North Dakota · Perfect States",
+    "line": "A computed:gdp_words economy with a $15.5bn Legacy Fund, where computed:reading of fourth graders read at the NAEP Proficient level.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of North Dakota to have the seven basic standards of living, and how North Dakota can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$15.5bn",
+        "label": "The Legacy Fund, 31 August 2026",
+        "money": true,
+        "src": "legacy"
+      },
+      {
+        "value": "computed:reading",
+        "label": "Fourth graders reading at NAEP Proficient, 2024",
+        "money": false,
+        "src": "naep"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths North Dakota already owns.",
+    "line": "Each belongs to North Dakotans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$15.5bn",
+        "money": true,
+        "name": "The Legacy Fund",
+        "line": "The State’s permanent savings fund, which has paid out $2.5bn of earnings since 2017.",
+        "src": "legacy",
+        "lead": true
+      },
+      {
+        "figure": "$9.3bn",
+        "money": true,
+        "name": "The Common Schools Trust Fund",
+        "line": "The school trust managed by the Board of University and School Lands, valued on 30 June 2026.",
+        "src": "land"
+      },
+      {
+        "figure": "$10.7bn",
+        "money": true,
+        "name": "The state bank",
+        "line": "The Bank of North Dakota, owned by the State, which ended 2025 with $231.8m of net income.",
+        "src": "bnd"
+      },
+      {
+        "figure": "2.6 million acres",
+        "money": false,
+        "name": "The trust minerals",
+        "line": "Mineral acres beneath more than 700,000 surface acres of trust land, earning for schools and institutions.",
+        "src": "land"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "North Dakotans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect North Dakota, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "861",
+        "label": "people without a home on one night, January 2025, up 54.6% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "binding",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of North Dakota’s 53 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect North Dakota, in order.",
+    "line": "Education first: the one standard where North Dakota trails the nation, and the one its school trust was built to serve.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Education",
+        "status": "binding",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Tie a share of the record school trust distribution to a reading outcome contract, paid only for measured gains in the districts furthest behind.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "hold",
+        "challenge": "computed:uninsured of North Dakotans had no health insurance in 2025, just below the national computed:uninsured_us. North Dakota holds that line; the task is to widen the margin.",
+        "advises": "Let the Bank of North Dakota finance rural and tribal clinics through local lenders, as it does for farms, with repayment tied to enrolment and outcomes.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of North Dakotans lived below the poverty line in 2025, below the national computed:poverty_us; 43.3% in Sioux County (2020–2024).",
+        "advises": "Put part of the Legacy Fund’s earnings into an enterprise fund for the counties with the highest poverty, starting in Sioux County with tribal leaders.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, well below the nation) and shelter (861 without a home on one night, January 2025), with water and energy measured next."
+  },
+  "capital": {
+    "title": "North Dakota already invests what it saves.",
+    "line": "Programs on record that Perfect North Dakota can build on.",
+    "items": [
+      {
+        "figure": "$722m",
+        "prefix": "",
+        "money": true,
+        "name": "School trust distributions",
+        "line": "A record payment from the Common Schools Trust Fund to public schools, up 23.5% on the current biennium.",
+        "year": "2027–2029",
+        "src": "land"
+      },
+      {
+        "figure": "$686.9m",
+        "prefix": "",
+        "money": true,
+        "name": "Legacy Fund earnings",
+        "line": "Earnings the Legacy Fund distributed in the 2023–2025 biennium.",
+        "year": "2023–2025",
+        "src": "legacy"
+      },
+      {
+        "figure": "$500m",
+        "prefix": "",
+        "money": true,
+        "name": "Farm stability loans",
+        "line": "Bank of North Dakota support for producers with operating shortfalls, after a further $100m approved on 17 March 2026.",
+        "year": "2026",
+        "src": "bnd_farm"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $15m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$15m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "9.89%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $8m a year saved. Build AI checks into the State’s SNAP casework, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect North Dakota with us.",
+    "line": "State leaders, the Board of University and School Lands, the Bank of North Dakota and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, North Dakota counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, North Dakota 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/ND-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "legacy": {
+      "label": "North Dakota Legacy Fund: fund value $15,531,635,267 on 31 August 2026; $686,881,086 of earnings distributed in 2023–2025; $2,500,400,323 lifetime earnings distribution since 2017",
+      "url": "https://www.legacyfund.nd.gov/",
+      "short": "Legacy Fund, 2026"
+    },
+    "land": {
+      "label": "North Dakota Department of Trust Lands, Board of University and School Lands announces record distributions for 2027–2029 (9 November 2026): Common Schools Trust Fund valued at $9.3 billion on 30 June 2026; $722 million to schools; nearly $762 million in all; more than 700,000 surface acres and 2.6 million mineral acres",
+      "url": "https://www.land.nd.gov/news/press-release-board-university-and-school-lands-announces-record-distributions-2027-2029",
+      "short": "Department of Trust Lands, 2026"
+    },
+    "bnd": {
+      "label": "Bank of North Dakota releases 2025 Annual Report (29 June 2026): $10.7 billion in assets and net income of $231.8 million in 2025",
+      "url": "https://bnd.nd.gov/bank-of-north-dakota-releases-2025-annual-report/",
+      "short": "Bank of North Dakota, 2026"
+    },
+    "bnd_farm": {
+      "label": "Bank of North Dakota, NDIC announces $100M in additional loan funding for BND 2026 Farm Financial Stability Program (17 March 2026), bringing total support to $500 million",
+      "url": "https://bnd.nd.gov/ndic-announces-100m-in-additional-loan-funding-for-bnd-2026-farm-financial-stability-program/",
+      "short": "Bank of North Dakota, 2026"
+    }
+  }
+}

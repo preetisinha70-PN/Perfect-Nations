@@ -1,0 +1,322 @@
+{
+  "slug": "massachusetts",
+  "name": "Massachusetts",
+  "abbr": "MA",
+  "fips": "25",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Massachusetts (perfectstates.com/massachusetts/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/massachusetts/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Massachusetts, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Massachusetts · Perfect States",
+    "line": "A computed:gdp_words economy with a record $129.5bn public pension fund, where 28,311 people had no home on one night in January 2025.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Massachusetts to have the seven basic standards of living, and how Massachusetts can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$129.5bn",
+        "label": "The PRIT Fund, 30 June 2026",
+        "money": true,
+        "src": "prit"
+      },
+      {
+        "value": "28,311",
+        "label": "People without a home on one night, January 2025",
+        "money": false,
+        "src": "hud"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Massachusetts already owns.",
+    "line": "Each belongs to Bay Staters today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$129.5bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The Pension Reserves Investment Trust Fund, a record balance on 30 June 2026 after a 12.7% return for the year.",
+        "src": "prit",
+        "lead": true
+      },
+      {
+        "figure": "$8.2bn",
+        "money": true,
+        "name": "The Rainy Day Fund",
+        "line": "The Commonwealth Stabilization Fund, $8.165bn on 2 June 2025, the State’s reserve for hard years.",
+        "src": "csf"
+      },
+      {
+        "figure": "$10.4bn",
+        "money": true,
+        "name": "The Clean Water Trust",
+        "line": "Low-cost loans for water and sewer works since 1989, reaching nearly 300 communities and about 97% of residents.",
+        "src": "mcwt_10bn"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Bay Staters on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Massachusetts, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "28,311",
+        "label": "people without a home on one night, January 2025, up 53.3% since 2019",
+        "status": "binding",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Massachusetts’s 14 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Massachusetts, in order.",
+    "line": "Shelter first: the number without a home rose by more than half in six years, the widest gap with the nation of any standard.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Shelter",
+        "status": "binding",
+        "challenge": "28,311 Bay Staters had no home on one night in January 2025, up 53.3% since 2019: the State’s one standard well behind the nation.",
+        "advises": "Pair the rental vouchers with a housing bond for permanent homes, starting in Hampden County, repaid from shelter savings and paid only for families who stay housed a year.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "hold",
+        "challenge": "computed:food of households were food insecure in 2022–2024, below the national computed:food_us: holding, with work left to do.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into the Healthy Incentives Program and Emergency Food Assistance, starting in Hampden County.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Bay Staters lived below the poverty line in 2025, under the national computed:poverty_us: holding.",
+        "advises": "Use Clean Water Trust projects to hire and train workers from Hampden County, under contracts paid on jobs that last.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: education (computed:reading of fourth graders at the NAEP Proficient level, above the nation) and health (computed:uninsured without health insurance, among the lowest in the nation), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Massachusetts already invests in its people.",
+    "line": "Programs on record that Perfect Massachusetts can build on.",
+    "items": [
+      {
+        "figure": "$253m",
+        "prefix": "",
+        "money": true,
+        "name": "Rental vouchers",
+        "line": "The Massachusetts Rental Voucher Program in the fiscal 2026 budget, with $57.3m more for HomeBASE exits from shelter.",
+        "year": "2026",
+        "src": "budget26"
+      },
+      {
+        "figure": "$1.15bn",
+        "prefix": "more than",
+        "money": true,
+        "name": "Housing and shelter",
+        "line": "The fiscal 2026 budget’s total for housing, shelter and homelessness programs.",
+        "year": "2026",
+        "src": "budget26"
+      },
+      {
+        "figure": "$981m",
+        "prefix": "",
+        "money": true,
+        "name": "Water loans",
+        "line": "Clean and drinking water commitments made by the Clean Water Trust in state fiscal 2026, across 172 projects.",
+        "year": "2026",
+        "src": "mcwt_sfy26"
+      },
+      {
+        "figure": "$180m",
+        "prefix": "",
+        "money": true,
+        "name": "Free school meals",
+        "line": "Universal free school meals in the fiscal 2027 budget passed by the Legislature on 1 July 2026.",
+        "year": "2027",
+        "src": "budget27"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $350m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$350m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "12.49%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "15%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 10% and the share falls to 10%; under 8%, to 5%, about $235m a year saved. Build AI checks into the Department of Transitional Assistance’s case reviews before each payment, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Massachusetts with us.",
+    "line": "State leaders, the Pension Reserves Investment Management Board and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Massachusetts counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Massachusetts 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/MA-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "prit": {
+      "label": "Massachusetts Pension Reserves Investment Management Board, Q2 2026 PRIM Board Quarterly Update: the PRIT Fund ended fiscal 2026 with a record balance of $129.5 billion on 30 June 2026 and returned 12.7% net",
+      "url": "https://www.mapension.com/wp-content/uploads/2026/08/Q2-2026-PRIM-Board-Quarterly-Update.pdf",
+      "short": "PRIM, 2026"
+    },
+    "csf": {
+      "label": "Office of the Comptroller of the Commonwealth, Commonwealth Stabilization Fund: balance of $8.165 billion on 2 June 2025",
+      "url": "https://www.macomptroller.org/commonwealth-stabilization-fund/",
+      "short": "Massachusetts Comptroller, 2025"
+    },
+    "mcwt_10bn": {
+      "label": "Massachusetts Treasurer, Treasurer Goldberg and Clean Water Trust celebrate over $10 billion in loans (15 October 2026): about $10.4 billion loaned since 1989 to nearly 300 communities, about 97% of the population",
+      "url": "https://www.mass.gov/news/treasurer-goldberg-and-clean-water-trust-celebrate-over-10-billion-in-loans-to-cities-towns-and-water-utilities-across-massachusetts",
+      "short": "Massachusetts Treasurer, 2026"
+    },
+    "mcwt_sfy26": {
+      "label": "Massachusetts Clean Water Trust, State Fiscal Year 2026 Annual Report: $981.0 million committed to 172 projects; Series 27 green bonds of $700.7 million issued in February 2026",
+      "url": "https://www.mass.gov/doc/mcwt-sfy-2026-annual-report/download",
+      "short": "Clean Water Trust, 2026"
+    },
+    "budget26": {
+      "label": "Massachusetts Legislature, Legislature passes Fiscal Year 2026 budget (30 June 2025): $253 million for the Massachusetts Rental Voucher Program, $57.3 million for HomeBASE, more than $1.15 billion for housing",
+      "url": "https://malegislature.gov/PressRoom/Detail?pressReleaseId=220",
+      "short": "Massachusetts Legislature, 2025"
+    },
+    "budget27": {
+      "label": "Massachusetts Legislature, Legislature finalizes Fiscal Year 2027 budget (1 July 2026): $180 million for universal free school meals, sent to the Governor",
+      "url": "https://malegislature.gov/PressRoom/Detail?pressReleaseId=1433",
+      "short": "Massachusetts Legislature, 2026"
+    }
+  }
+}

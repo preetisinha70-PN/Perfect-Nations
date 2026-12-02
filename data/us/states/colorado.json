@@ -1,0 +1,308 @@
+{
+  "slug": "colorado",
+  "name": "Colorado",
+  "abbr": "CO",
+  "fips": "08",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Colorado (perfectstates.com/colorado/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/colorado/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Colorado, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Colorado · Perfect States",
+    "line": "A computed:gdp_words economy where 16,687 Coloradans had no home on one night in January 2025, up 73.5% since 2019.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Colorado to have the seven basic standards of living, and how Colorado can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$75.1bn",
+        "label": "The public pension fund, 31 December 2025",
+        "money": true,
+        "src": "pera"
+      },
+      {
+        "value": "16,687",
+        "label": "People without a home on one night, January 2025",
+        "money": false,
+        "src": "hud"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Colorado already owns.",
+    "line": "Each belongs to Coloradans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$75.1bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "Colorado PERA’s defined benefit portfolio, invested for teachers, state and local workers in five divisions.",
+        "src": "pera",
+        "lead": true
+      },
+      {
+        "figure": "2.8 million acres",
+        "money": false,
+        "name": "The trust land",
+        "line": "Surface acres held in trust by the State Land Board since 1876, with 4.0 million acres of minerals beneath, earning for public schools.",
+        "src": "slb"
+      },
+      {
+        "figure": "$1.8bn",
+        "money": true,
+        "name": "The Permanent School Fund",
+        "line": "The school trust’s permanent fund at the end of fiscal 2025, built from trust land royalties and sales.",
+        "src": "slb_ar"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Coloradans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Colorado, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "16,687",
+        "label": "people without a home on one night, January 2025, up 73.5% since 2019",
+        "status": "binding",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "risk",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Colorado’s 64 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Colorado, in order.",
+    "line": "Shelter first: the number of Coloradans without a home has risen by almost three quarters since 2019.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Shelter",
+        "status": "binding",
+        "challenge": "16,687 Coloradans had no home on one night in January 2025, up 73.5% since 2019.",
+        "advises": "Lease State Land Board trust land near jobs and transit for supportive and workforce housing, with ground rent paid to the Permanent School Fund and Proposition 123 funds closing the gap.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "risk",
+        "challenge": "computed:uninsured of Coloradans had no health insurance in 2025, above the national computed:uninsured_us.",
+        "advises": "Issue a Colorado health-access bond for rural and frontier clinics, starting in Bent County, repaid from savings in uncompensated hospital care and paid on enrolment and outcomes.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "hold",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, above the national computed:reading_us. Colorado holds the lead; the task is to widen it.",
+        "advises": "Add a reading outcome contract to the school trust’s work, paid from Permanent School Fund interest only for measured gains in the districts furthest behind.",
+        "src": "naep"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, below the nation) and livelihood (computed:poverty below the poverty line, below the nation), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Colorado already invests in its schools.",
+    "line": "Programs on record that Perfect Colorado can build on.",
+    "items": [
+      {
+        "figure": "$171m",
+        "prefix": "",
+        "money": true,
+        "name": "Building Excellent Schools Today",
+        "line": "Trust land revenue and Permanent Fund interest sent to BEST school construction grants in fiscal 2025.",
+        "year": "2025",
+        "src": "slb_ar"
+      },
+      {
+        "figure": "$95m",
+        "prefix": "up to",
+        "money": true,
+        "name": "Healthy School Meals for All",
+        "line": "A year for free school meals, local food and SNAP, approved by voters in November 2025 as Proposition MM.",
+        "year": "2026",
+        "src": "prop_mm"
+      },
+      {
+        "figure": "$560m",
+        "prefix": "",
+        "money": true,
+        "name": "Interest-free school loans",
+        "line": "Notes the State Treasurer sold in January 2026 so 21 school districts could bridge the wait for property taxes.",
+        "year": "2026",
+        "src": "etran"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $210m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$210m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "10.09%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "15%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 10% and the share falls to 10%; under 8%, to 5%, about $140m a year saved. Build AI checks into the work of Colorado’s 64 county offices, starting where caseloads are largest, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Colorado with us.",
+    "line": "State leaders, the State Land Board and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Colorado counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Colorado 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/CO-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "pera": {
+      "label": "Colorado PERA, PERA’s 2025 Annual Report by the Numbers (14 July 2026): an investment portfolio of $75.1 billion for the defined benefit plans at the end of 2025",
+      "url": "https://www.copera.org/pera-on-the-issues/peras-2025-annual-report-by-the-numbers",
+      "short": "Colorado PERA, 2026"
+    },
+    "slb": {
+      "label": "Colorado State Land Board, About: 2.8 million surface acres and 4.0 million mineral estate acres held in trust",
+      "url": "https://slb.colorado.gov/about",
+      "short": "State Land Board, 2026"
+    },
+    "slb_ar": {
+      "label": "Colorado State Land Board, Annual Report fiscal 2024–25: Permanent School Fund year-end balance of $1.8 billion; $171 million contributed to BEST in FY24–25",
+      "url": "https://slb.colorado.gov/sites/slb/files/26-SLB%20Annual%20Report_8.5x11%20FY25_FINALWEB3.pdf",
+      "short": "State Land Board, 2025"
+    },
+    "prop_mm": {
+      "label": "Colorado Legislative Council, 2025 Ballot Information Booklet, Proposition MM: up to $95.0 million a year for school meals, local food and SNAP from tax year 2026",
+      "url": "https://leg.colorado.gov/ballots/increase-state-taxes-for-school-meals-and-food-assistance-programs/files/blue-book",
+      "short": "Legislative Council, 2025"
+    },
+    "etran": {
+      "label": "Colorado State Treasurer, $560 million sale of Education Tax Revenue Anticipation Notes, Series 2026A, rated SP-1+ and MIG 1 (22 January 2026)",
+      "url": "https://treasury.colorado.gov/press-release/colorado-state-treasurer-dave-young-announces-560-million-sale-to-keep-classrooms",
+      "short": "Colorado Treasurer, 2026"
+    }
+  }
+}

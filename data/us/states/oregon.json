@@ -1,0 +1,315 @@
+{
+  "slug": "oregon",
+  "name": "Oregon",
+  "abbr": "OR",
+  "fips": "41",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Oregon (perfectstates.com/oregon/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/oregon/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Oregon, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Oregon · Perfect States",
+    "line": "A computed:gdp_words economy where 27,202 Oregonians had no home on one night in January 2025.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Oregon to have the seven basic standards of living, and how Oregon can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$101.3bn",
+        "label": "The public employees’ pension fund, 2025",
+        "money": true,
+        "src": "operf"
+      },
+      {
+        "value": "27,202",
+        "label": "People without a home on one night, January 2025",
+        "money": false,
+        "src": "hud"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths Oregon already owns.",
+    "line": "Each belongs to Oregonians today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$101.3bn",
+        "money": true,
+        "name": "The public employees’ pension fund",
+        "line": "The Oregon Public Employees Retirement Fund, invested by the State Treasury for teachers, state and local workers.",
+        "src": "operf",
+        "lead": true
+      },
+      {
+        "figure": "$3.5bn",
+        "money": true,
+        "name": "The reserves",
+        "line": "The Rainy Day Fund and the Education Stability Fund together, projected for the end of the 2025–27 budget.",
+        "src": "oea"
+      },
+      {
+        "figure": "$2.8bn",
+        "money": true,
+        "name": "The Common School Fund",
+        "line": "A trust for every public school, built from state school lands and invested by the State Treasury.",
+        "src": "operf"
+      },
+      {
+        "figure": "681,000 acres",
+        "money": false,
+        "name": "The school lands",
+        "line": "Land granted at statehood and still held by the State to earn for the Common School Fund.",
+        "src": "dsl"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Oregonians on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Oregon, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "27,202",
+        "label": "people without a home on one night, January 2025, up 71.3% since 2019",
+        "status": "binding",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Oregon’s 36 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Oregon, in order.",
+    "line": "Shelter first: Oregon has almost three times the national rate of people without a home.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Shelter",
+        "status": "binding",
+        "challenge": "27,202 Oregonians had no home on one night in January 2025, up 71.3% since 2019.",
+        "advises": "Ground-lease school lands near towns for homes, and fund the State’s rehousing goal through an outcome contract paid only for households still housed after a year.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Build on the Common School Fund’s record distributions with an outcome contract for reading, paid only for measured gains in fourth grade.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Oregonians lived below the poverty line in 2025, level with the national computed:poverty_us; 22.0% in Sherman County (2020–2024).",
+        "advises": "Hold the line with an enterprise fund for rural eastern Oregon, starting in Sherman County, paid only for jobs still held after a year.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food food insecure, below the nation) and health (computed:uninsured without insurance, below the nation), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Oregon already invests in a home for everyone.",
+    "line": "Programs on record that Perfect Oregon can build on.",
+    "items": [
+      {
+        "figure": "$197.3m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "Awarded to the State for rural care in fiscal 2026, and $197.3m again for fiscal 2027.",
+        "year": "2026",
+        "src": "rht"
+      },
+      {
+        "figure": "$76.8m",
+        "prefix": "",
+        "money": true,
+        "name": "School fund distributions",
+        "line": "A record paid from the Common School Fund to Oregon’s K–12 school districts.",
+        "year": "2025",
+        "src": "dsl"
+      },
+      {
+        "figure": "1,400",
+        "prefix": "",
+        "money": false,
+        "name": "The homelessness response",
+        "line": "More households to rehouse, and 8,167 more to keep from eviction, under the State’s emergency order through January 2027.",
+        "year": "2026–2027",
+        "src": "eo"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A delayed SNAP bill, and the time to cut it.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$250m",
+    "bill_label": "a year in SNAP benefits once the delayed start ends, at the full 15% share",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "14.14%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "Delayed",
+        "label": "start for states at or above 13.33%; then up to 15% of benefits",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Use the delay. The aim is under 6%, where the State pays nothing; falling only part of the way ends the delay and brings a 15% bill forward. Oregon’s error rate delays its share, so the time to act is now: build AI checks into the State’s eligibility system across all 36 counties, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Oregon with us.",
+    "line": "State leaders, the Oregon State Treasury and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Oregon counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Oregon 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/OR-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "operf": {
+      "label": "Oregon State Treasury, Performance and Holdings: Total OPERF Regular Account $101,339 million and Common School Fund $2,769 million, 2025 values",
+      "url": "https://www.oregon.gov/treasury/invested-for-oregon/pages/performance-holdings.aspx",
+      "short": "Oregon State Treasury, 2026"
+    },
+    "oea": {
+      "label": "Oregon Office of Economic Analysis, December 2026 revenue forecast (18 November 2026): Rainy Day Fund $2,192 million and Education Stability Fund $1,271 million, total $3,463 million at the end of 2025–27",
+      "url": "https://www.oregon.gov/das/oea/Documents/revenue1226.pdf",
+      "short": "Office of Economic Analysis, 2026"
+    },
+    "dsl": {
+      "label": "Oregon Department of State Lands, Common School Fund: about 681,000 acres of school lands in state ownership; a record $76.8 million distributed to K-12 school districts in 2025",
+      "url": "https://www.oregon.gov/dsl/Pages/common-school-fund.aspx",
+      "short": "Department of State Lands, 2025"
+    },
+    "eo": {
+      "label": "Oregon Housing and Community Services, About the homelessness emergency orders: Executive Order 26-01 extends the response through January 2027, to rehouse 1,400 additional households and prevent homelessness for 8,167 more",
+      "url": "https://www.oregon.gov/ohcs/homelessness-response/Pages/about-homelessness-emergency-orders.aspx",
+      "short": "Oregon Housing and Community Services, 2026"
+    },
+    "rht": {
+      "label": "Centers for Medicare & Medicaid Services, CMS Announces $50 Billion in Awards to Strengthen Rural Health in All 50 States (29 December 2025): Oregon fiscal 2026 award of $197,271,578; second-year award of $197,254,520 announced 9 November 2026",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "slug": "nevada",
+  "name": "Nevada",
+  "abbr": "NV",
+  "fips": "32",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Nevada (perfectstates.com/nevada/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/nevada/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Nevada, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Nevada · Perfect States",
+    "line": "A computed:gdp_words economy where 9,905 people had no home on one night in January 2025, up 38.2% since 2019.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Nevada to have the seven basic standards of living, and how Nevada can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$1.24bn",
+        "label": "The Rainy Day Account, 2025",
+        "money": true,
+        "src": "nv_brief"
+      },
+      {
+        "value": "9,905",
+        "label": "People without a home on one night, January 2025",
+        "money": false,
+        "src": "hud"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Nevada already owns.",
+    "line": "Each belongs to Nevadans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$1.24bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Account to Stabilize the Operation of the State Government, projected by the Governor to reach $1.67bn by June 2027.",
+        "src": "nv_brief",
+        "lead": true
+      },
+      {
+        "figure": "$133m",
+        "money": true,
+        "name": "The attainable housing account",
+        "line": "The Nevada Attainable Housing Account, set up by the 2025 Legislature for homes working families can afford.",
+        "src": "nv_naha"
+      },
+      {
+        "figure": "$20.1m",
+        "money": true,
+        "name": "The Permanent School Fund",
+        "line": "Earnings sent to schools through the Pupil-Centered Funding Plan in the 2025–27 biennium.",
+        "src": "nv_brief"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Nevadans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Nevada, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "risk",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "9,905",
+        "label": "people without a home on one night, January 2025, up 38.2% since 2019",
+        "status": "binding",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "risk",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Nevada’s 17 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Nevada, in order.",
+    "line": "Shelter first: the number of Nevadans without a home has risen by more than a third since 2019.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Shelter",
+        "status": "binding",
+        "challenge": "9,905 Nevadans had no home on one night in January 2025, up 38.2% since 2019; per resident, well above the national rate.",
+        "advises": "Run the Nevada Attainable Housing Account as a revolving fund that lends, is repaid and lends again, and pair it with supportive homes paid on people housed and still housed a year later.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "risk",
+        "challenge": "computed:uninsured of Nevadans had no health insurance in 2025, against computed:uninsured_us nationally.",
+        "advises": "Build on the $180m Rural Health Transformation award with a health-access bond for community clinics, repaid from savings in uncompensated hospital care and paid on enrolment and outcomes.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "risk",
+        "challenge": "computed:food of households were food insecure in 2022–2024, above the national computed:food_us.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into a food fund with Nevada food banks and grocers, county by county.",
+        "src": "usda"
+      }
+    ],
+    "hold": "Phase 3, hold the line: reading (computed:reading at the NAEP Proficient level, level with the nation) and livelihood (computed:poverty below the poverty line, below the nation), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Nevada already invests in homes.",
+    "line": "Programs on record that Perfect Nevada can build on.",
+    "items": [
+      {
+        "figure": "$100m",
+        "prefix": "",
+        "money": true,
+        "name": "Attainable housing awards",
+        "line": "Paid out from the housing account in loans, grants and rebates, including $38.16m for 891 homes in October 2026.",
+        "year": "2026",
+        "src": "nv_naha"
+      },
+      {
+        "figure": "$180m",
+        "prefix": "",
+        "money": true,
+        "name": "The Rural Health Transformation Program",
+        "line": "Federal award for chronic disease care with remote monitoring and telehealth, including $80m in rural provider incentives and tuition aid.",
+        "year": "2026",
+        "src": "cms_rht"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $50m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$50m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "6.22%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "5%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 6% and the State pays nothing, about $50m a year saved. Build AI checks into the Division of Welfare and Supportive Services’ eligibility work in all 17 counties, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Nevada with us.",
+    "line": "State leaders, the Nevada Housing Division and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Nevada counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Nevada 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/NV-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "nv_brief": {
+      "label": "Nevada Legislative Counsel Bureau, Fiscal Analysis Division, Fiscal Brief: Overview of the Executive Budget, 2025–27 biennium (2025): current Rainy Day Account balance of $1.244 billion, projected at $1.665 billion at the end of the biennium; Permanent School Fund transfer of $20,084 thousand for 2025–27",
+      "url": "https://www.leg.state.nv.us/division/fiscal/Fiscal%20Brief/2025/FiscalBrief2025.pdf",
+      "short": "Legislative Counsel Bureau, 2025"
+    },
+    "nv_naha": {
+      "label": "Office of the Governor of Nevada, Nevada invests $38 million to expand attainable housing, support 891 homes statewide (12 October 2026): $38.16 million from the Nevada Attainable Housing Account, backed by a $133 million General Fund appropriation in 2025, part of $100 million dispersed",
+      "url": "https://www.gov.nv.gov/press-releases/nevada-invests-$38-million-to-expand-attainable-housing-support-891-homes-statewide2/",
+      "short": "Governor of Nevada, 2026"
+    },
+    "cms_rht": {
+      "label": "Centers for Medicare & Medicaid Services, Rural Health Transformation Program, 50-state spotlights: Nevada fiscal 2026 funding of $180M, with $80M in rural provider incentives and tuition aid",
+      "url": "https://www.cms.gov/files/document/rural-health-transformation-50-state-spotlights.pdf",
+      "short": "CMS, 2025"
+    }
+  }
+}
