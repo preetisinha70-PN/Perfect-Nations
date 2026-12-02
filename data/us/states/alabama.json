@@ -1,0 +1,324 @@
+{
+  "slug": "alabama",
+  "name": "Alabama",
+  "abbr": "AL",
+  "fips": "01",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Alabama (perfectstates.com/alabama/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/alabama/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Alabama, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Alabama · Perfect States",
+    "line": "A computed:gdp_words economy where computed:poverty of Alabamians live below the poverty line, with a $60.3bn public pension fund working for the State’s teachers and public servants.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Alabama to have the seven basic standards of living, and how Alabama can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$60.3bn",
+        "label": "The Retirement Systems of Alabama, 30 September 2025",
+        "money": true,
+        "src": "rsa"
+      },
+      {
+        "value": "computed:poverty",
+        "label": "Below the poverty line, 2025",
+        "money": false,
+        "src": "acs_pov"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths Alabama already owns.",
+    "line": "Each belongs to Alabamians today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$60.3bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The Retirement Systems of Alabama, invested for 405,920 teachers, state and local workers and retirees.",
+        "src": "rsa",
+        "lead": true
+      },
+      {
+        "figure": "$4.19bn",
+        "money": true,
+        "name": "The Alabama Trust Fund",
+        "line": "Oil and gas capital payments, invested for the State, its counties and cities, and Forever Wild, at 30 September 2025.",
+        "src": "atf"
+      },
+      {
+        "figure": "$306m",
+        "money": true,
+        "name": "The Forever Wild land",
+        "line": "Land held in the Alabama Forever Wild Land Trust for public recreation and conservation, at 30 September 2025.",
+        "src": "atf"
+      },
+      {
+        "figure": "$756.4m",
+        "money": true,
+        "name": "The education rainy day account",
+        "line": "The Education Trust Fund Rainy Day Account, available on 30 September 2025 to protect school funding.",
+        "src": "lsa_bfb"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Alabamians on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Alabama, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "4,137",
+        "label": "people without a home on one night, January 2025, up 26.9% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "binding",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Alabama’s 67 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Alabama, in order.",
+    "line": "Livelihood first: one Alabamian in seven lives below the poverty line, a quarter above the national rate.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Livelihood",
+        "status": "binding",
+        "challenge": "computed:poverty of Alabamians lived below the poverty line in 2025, above the national computed:poverty_us; 40.1% in Greene County (2020–2024).",
+        "advises": "Set aside a share of Alabama Trust Fund earnings for a Black Belt enterprise fund that backs jobs and local firms, starting in Greene County, paid out only for jobs that last.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, against computed:reading_us nationally.",
+        "advises": "Build on the $112.9m Alabama Reading Initiative with an outcome contract, paid from the Education Trust Fund only for measured reading gains in the schools furthest behind.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "hold",
+        "challenge": "computed:uninsured of Alabamians had no health insurance in 2025, level with the nation at computed:uninsured_us.",
+        "advises": "Hold the line with the $203.4m Rural Health Transformation award: pay rural clinics on enrolment and outcomes, so care reaches every rural county.",
+        "src": "acs_hi"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, below the nation) and shelter (4,137 without a home on one night, January 2025), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Alabama already invests in its children and its rural health.",
+    "line": "Programs on record that Perfect Alabama can build on.",
+    "items": [
+      {
+        "figure": "$203.4m",
+        "prefix": "",
+        "money": true,
+        "name": "The Rural Health Transformation Program",
+        "line": "Federal award to the State for rural care, with 172 grants made in 2026 for clinics, maternity care, emergency services and the health workforce.",
+        "year": "2026",
+        "src": "gov_rht_oct"
+      },
+      {
+        "figure": "$112.9m",
+        "prefix": "",
+        "money": true,
+        "name": "The Alabama Reading Initiative",
+        "line": "Education Trust Fund money for the Alabama Literacy Act in fiscal 2026.",
+        "year": "2026",
+        "src": "etf_fy27"
+      },
+      {
+        "figure": "$95m",
+        "prefix": "",
+        "money": true,
+        "name": "The Alabama Numeracy Act",
+        "line": "Education Trust Fund money for mathematics coaching and support in fiscal 2026.",
+        "year": "2026",
+        "src": "etf_fy27"
+      },
+      {
+        "figure": "$197.4m",
+        "prefix": "",
+        "money": true,
+        "name": "The Office of School Readiness",
+        "line": "Education Trust Fund money for early childhood education, including First Class Pre-K, in fiscal 2026.",
+        "year": "2026",
+        "src": "etf_fy27"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $170m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$170m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "9.52%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $85m a year saved. Build AI checks into the work of the Department of Human Resources offices in all 67 counties, starting in the Black Belt, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Alabama with us.",
+    "line": "State leaders, the Retirement Systems of Alabama and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Alabama counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Alabama 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/AL-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "rsa": {
+      "label": "Retirement Systems of Alabama, Annual Report 2025: aggregate assets of about $60.3 billion at 30 September 2025, serving 405,920 members (234,952 active, 170,968 retired)",
+      "url": "https://www.rsa-al.gov/uploads/files/RSA_Annual_Report_2025.pdf",
+      "short": "RSA, 2025"
+    },
+    "atf": {
+      "label": "Alabama State Treasury, 2025 Alabama Trust Fund Report: investment portfolio of $4.19 billion at 30 September 2025, plus $306 million of land in the Forever Wild Land Trust (total $4.5 billion)",
+      "url": "https://treasury.alabama.gov/wp-content/uploads/2026/02/2025-ATF-Report.pdf",
+      "short": "Alabama Treasury, 2026"
+    },
+    "lsa_bfb": {
+      "label": "Alabama Legislative Services Agency, 2026 Budget Fact Book: Education Trust Fund Rainy Day Account available balance of $756,436,441 on 30 September 2025",
+      "url": "https://alaleg.gov/files/pdf/lsa/Fiscal/BudgetFactBook/2026-BFB.pdf",
+      "short": "Legislative Services Agency, 2026"
+    },
+    "etf_fy27": {
+      "label": "Alabama Executive Budget Office, Education Trust Fund budget summary FY 2026–FY 2027 (January 2026): fiscal 2026 appropriations of $112,850,000 for the Reading Initiative, $95,000,000 for the Alabama Numeracy Act and $197,448,382 for the Office of School Readiness",
+      "url": "https://budget.alabama.gov/wp-content/uploads/2026/01/ETF-Handout-FY27-no-reversions-1.pdf",
+      "short": "Executive Budget Office, 2026"
+    },
+    "gov_rht_oct": {
+      "label": "Office of the Governor of Alabama, additional Alabama Rural Health Transformation Program grants totalling nearly $55 million (1 October 2026), after more than $144 million in 138 grants in August 2026, from a federal award of $203,404,326.54",
+      "url": "https://governor.alabama.gov/newsroom/2026/10/governor-ivey-announces-additional-alabama-rural-health-transformation-program-grants-totaling-nearly-55-million/",
+      "short": "Governor of Alabama, 2026"
+    }
+  }
+}

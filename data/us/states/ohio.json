@@ -1,0 +1,320 @@
+{
+  "slug": "ohio",
+  "name": "Ohio",
+  "abbr": "OH",
+  "fips": "39",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Ohio (perfectstates.com/ohio/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/ohio/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Ohio, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Ohio · Perfect States",
+    "line": "A computed:gdp_words economy where computed:food of households were food insecure in 2022–2024, above the national rate.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Ohio to have the seven basic standards of living, and how Ohio can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$158.4bn",
+        "label": "The public employees’ pension fund, 31 December 2025",
+        "money": true,
+        "src": "opers"
+      },
+      {
+        "value": "computed:food",
+        "label": "Households food insecure, 2022–2024",
+        "money": false,
+        "src": "usda"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths Ohio already owns.",
+    "line": "Each belongs to Ohioans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$158.4bn",
+        "money": true,
+        "name": "The public employees’ pension fund",
+        "line": "The Ohio Public Employees Retirement System, invested for more than 1.34 million members and retirees.",
+        "src": "opers",
+        "lead": true
+      },
+      {
+        "figure": "$23.7bn",
+        "money": true,
+        "name": "The State’s investment portfolio",
+        "line": "Money the Treasurer of State invests for Ohio, at 30 June 2025.",
+        "src": "tos"
+      },
+      {
+        "figure": "$3.94bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Budget Stabilization Fund, held in cash in July 2025.",
+        "src": "bsf"
+      },
+      {
+        "figure": "203,250 acres",
+        "money": false,
+        "name": "The state forests",
+        "line": "Twenty-four state forests kept by the Division of Forestry for timber, water and recreation.",
+        "src": "odnr"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Ohioans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Ohio, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "binding",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "12,196",
+        "label": "people without a home on one night, January 2025, up 17.9% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "risk",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Ohio’s 88 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Ohio, in order.",
+    "line": "Food first: about one Ohio household in seven was food insecure in 2022–2024, above the national rate.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Food",
+        "status": "binding",
+        "challenge": "computed:food of households were food insecure in 2022–2024, above the national computed:food_us.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into the food bank program the State already funds, county by county, starting in Appalachian Ohio.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "risk",
+        "challenge": "computed:poverty of Ohioans lived below the poverty line in 2025, above the national computed:poverty_us; 21.8% in Meigs County (2020–2024).",
+        "advises": "Pair the brownfield fund with an outcome contract paid only for jobs filled on cleaned sites, starting in Meigs County and the other Appalachian counties.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "hold",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, above the national computed:reading_us: Ohio holds the line here.",
+        "advises": "Keep the gains with an outcome contract for reading, paid only for measured gains in the schools still below the line.",
+        "src": "naep"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance, below the nation) and shelter (12,196 without a home on one night, January 2025, up 17.9% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Ohio already invests in its people.",
+    "line": "Programs on record that Perfect Ohio can build on.",
+    "items": [
+      {
+        "figure": "$24.6m",
+        "prefix": "up to",
+        "money": true,
+        "name": "Food banks",
+        "line": "A year for the Ohio Association of Food Banks from the State budget, in fiscal 2026 and 2027.",
+        "year": "2026–2027",
+        "src": "jfs_gb"
+      },
+      {
+        "figure": "$128.8m",
+        "prefix": "",
+        "money": true,
+        "name": "The Ohio Housing Trust Fund",
+        "line": "For low- and moderate-income housing programs over fiscal 2026 and 2027.",
+        "year": "2026–2027",
+        "src": "dev_gb"
+      },
+      {
+        "figure": "$200m",
+        "prefix": "",
+        "money": true,
+        "name": "Brownfield remediation",
+        "line": "$100m in each of fiscal 2026 and 2027 to clean up old industrial sites for new use.",
+        "year": "2026–2027",
+        "src": "dev_gb"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $150m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$150m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "6.76%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "5%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 6% and the State pays nothing, about $150m a year saved. Ohio’s 88 county job and family services agencies decide SNAP cases, so build AI checks into the eligibility system every county shares, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Ohio with us.",
+    "line": "State leaders, the Treasurer of State and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Ohio counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Ohio 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/OH-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "opers": {
+      "label": "Ohio Public Employees Retirement System, OPERS releases financial reports (2026): net position of $158.4 billion at the end of 2025; membership topped 1.34 million",
+      "url": "https://perspective.opers.org/opers-releases-financial-reports-5/",
+      "short": "OPERS, 2026"
+    },
+    "tos": {
+      "label": "Treasurer of State of Ohio, Annual Report for the fiscal year ended 30 June 2025: State’s investment portfolio of $23,707,210,544",
+      "url": "https://www.tos.ohio.gov/files/Pdfs/Annual%20Report/TOS_Annual%20Report_123025.pdf",
+      "short": "Ohio Treasurer, 2025"
+    },
+    "bsf": {
+      "label": "Ohio Legislative Service Commission, Budget Stabilization Fund infographic (July 2025): cash balance of $3.94 billion",
+      "url": "https://lsc.ohio.gov/assets/organizations/legislative-service-commission/files/infographics-budget-stabilization-fund-july-2025.pdf",
+      "short": "Ohio LSC, 2025"
+    },
+    "odnr": {
+      "label": "Ohio Department of Natural Resources, Division of Forestry Annual Report FY2024: 24 state forests, total acreage 203,250 acres",
+      "url": "https://dam.assets.ohio.gov/image/upload/odnr/forestry/Reports/DOF_Annual_Report_FY2024.pdf",
+      "short": "Ohio DNR, 2024"
+    },
+    "jfs_gb": {
+      "label": "Ohio Legislative Service Commission, Greenbook for the Department of Job and Family Services, H.B. 96 as enacted (2025): up to $24.6 million in each of fiscal 2026 and 2027 for the Ohio Association of Food Banks",
+      "url": "https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-jfs-greenbook-as-enacted-136th-general-assembly.pdf",
+      "short": "Ohio LSC, 2025"
+    },
+    "dev_gb": {
+      "label": "Ohio Legislative Service Commission, Greenbook for the Department of Development, H.B. 96 as enacted (2025): Low- and Moderate-Income Housing Programs $64.4 million a year (Ohio Housing Trust Fund); Brownfield Remediation $100 million in each of fiscal 2026 and 2027",
+      "url": "https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-dev-greenbook-as-enacted-136th-general-assembly.pdf",
+      "short": "Ohio LSC, 2025"
+    }
+  }
+}

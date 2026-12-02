@@ -1,0 +1,299 @@
+{
+  "slug": "new-hampshire",
+  "name": "New Hampshire",
+  "abbr": "NH",
+  "fips": "33",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of New Hampshire (perfectstates.com/new-hampshire/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/new-hampshire/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect New Hampshire, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect New Hampshire · Perfect States",
+    "line": "A computed:gdp_words economy where only computed:poverty live below the poverty line, and reading is the standard with the most room to rise.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of New Hampshire to have the seven basic standards of living, and how New Hampshire can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$13.3bn",
+        "label": "The New Hampshire Retirement System, 30 June 2025",
+        "money": true,
+        "src": "nhrs"
+      },
+      {
+        "value": "computed:reading",
+        "label": "Fourth graders reading at NAEP Proficient, 2024",
+        "money": false,
+        "src": "naep"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths New Hampshire already owns.",
+    "line": "Each belongs to Granite Staters today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$13.3bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The New Hampshire Retirement System, invested for more than 48,500 working members and 43,500 retirees and beneficiaries.",
+        "src": "nhrs",
+        "lead": true
+      },
+      {
+        "figure": "201,513 acres",
+        "money": false,
+        "name": "The state reservations",
+        "line": "Forest and land on 221 properties in 145 towns, managed by the Department of Natural and Cultural Resources.",
+        "src": "dfl"
+      },
+      {
+        "figure": "$203.7m",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Revenue Stabilization Reserve, projected for 30 June 2026 in the 2026–2027 budget.",
+        "src": "rsr"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Granite Staters on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect New Hampshire, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "2,406",
+        "label": "people without a home on one night, January 2025, up 72.3% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "binding",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of New Hampshire’s 10 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect New Hampshire, in order.",
+    "line": "Education first: New Hampshire holds every standard above the nation, and reading is where it can lead.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Education",
+        "status": "binding",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, above the national computed:reading_us, yet nearly two in three do not.",
+        "advises": "Use an outcome contract for early reading, paid only for measured gains, starting in Coos County and the North Country.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Shelter",
+        "status": "hold",
+        "challenge": "2,406 Granite Staters had no home on one night in January 2025, up 72.3% since 2019.",
+        "advises": "Fund supportive housing through an outcome contract that pays providers only when people stay housed, with the State’s capital budget carrying the up-front cost.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "hold",
+        "challenge": "computed:food of households were food insecure in 2022–2024, below the national computed:food_us.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into a food fund with New Hampshire food banks and grocers, starting in Coos County.",
+        "src": "usda"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance) and livelihood (computed:poverty below the poverty line), with water and energy measured next."
+  },
+  "capital": {
+    "title": "New Hampshire already invests in its schools.",
+    "line": "Programs on record that Perfect New Hampshire can build on.",
+    "items": [
+      {
+        "figure": "$30m",
+        "prefix": "about",
+        "money": true,
+        "name": "The Public School Infrastructure Fund",
+        "line": "Awards for 619 school security and infrastructure projects since the fund began in 2018.",
+        "year": "2018–2022",
+        "src": "psif"
+      },
+      {
+        "figure": "$204.0m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "The State’s first-year federal award for rural health care, $204,016,550 for fiscal 2026.",
+        "year": "2026",
+        "src": "rhtp"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $15m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$15m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "8.85%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $8m a year saved. Build AI checks into the State’s eligibility system, review cases from all ten counties before payment, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect New Hampshire with us.",
+    "line": "State leaders, the New Hampshire Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, New Hampshire counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, New Hampshire 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/NH-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "nhrs": {
+      "label": "New Hampshire Retirement System, NHRS realizes 10.3% investment return in FY 25 (3 November 2025): trust fund assets of about $13.3 billion at 30 June 2025, unaudited",
+      "url": "https://www.nhrs.org/about-nhrs/news/article/2025/11/03/nhrs-realizes-10.3--investment-return-in-fy-25",
+      "short": "NHRS, 2025"
+    },
+    "dfl": {
+      "label": "NH Division of Forests and Lands, State Reservations: 201,513 acres on 221 properties in 145 towns",
+      "url": "https://www.nhdfl.dncr.nh.gov/forest-management/state-reservations",
+      "short": "NH Forests and Lands"
+    },
+    "rsr": {
+      "label": "NH Legislative Budget Assistant, General Fund and Education Trust Fund surplus statement, 2026–2027 budget (27 June 2025): Revenue Stabilization Reserve of $203.7 million for fiscal 2026",
+      "url": "https://www.gc.nh.gov/LBA/Budget/operating_budgets/2026-2027/House_Finance/GF%20ETF%20Surplus%20Statement%206-27-25.pdf",
+      "short": "NH LBA, 2025"
+    },
+    "psif": {
+      "label": "Office of the Governor, State invests additional $10 million in school safety and infrastructure (17 June 2022): nearly $30 million awarded for 619 projects since 2018",
+      "url": "https://governor.nh.gov/news-and-media/state-invests-additional-10-million-school-safety-infrastructure",
+      "short": "Office of the Governor, 2022"
+    },
+    "rhtp": {
+      "label": "Centers for Medicare & Medicaid Services, CMS announces $50 billion in awards to strengthen rural health in all 50 states (29 December 2025): fiscal 2026 Rural Health Transformation Program awards by state",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}

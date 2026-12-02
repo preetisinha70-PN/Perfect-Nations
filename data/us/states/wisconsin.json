@@ -1,0 +1,294 @@
+{
+  "slug": "wisconsin",
+  "name": "Wisconsin",
+  "abbr": "WI",
+  "fips": "55",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Wisconsin (perfectstates.com/wisconsin/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/wisconsin/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Wisconsin, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Wisconsin · Perfect States",
+    "line": "A computed:gdp_words economy with a $178bn public pension fund, where computed:reading of fourth graders read at the NAEP Proficient level in 2024.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Wisconsin to have the seven basic standards of living, and how Wisconsin can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$178bn",
+        "label": "The State of Wisconsin Investment Board, 31 December 2025",
+        "money": true,
+        "src": "swib"
+      },
+      {
+        "value": "computed:reading",
+        "label": "Fourth graders reading at NAEP Proficient, 2024",
+        "money": false,
+        "src": "naep"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Wisconsin already owns.",
+    "line": "Each belongs to Wisconsinites today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$178bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The State of Wisconsin Investment Board, which invests the Wisconsin Retirement System for 703,000 participants, on 31 December 2025.",
+        "src": "swib",
+        "lead": true
+      },
+      {
+        "figure": "$1.6bn",
+        "money": true,
+        "name": "The school trust funds",
+        "line": "The Common School Fund and three other trust funds held by the Board of Commissioners of Public Lands whose earnings go to school libraries.",
+        "src": "bcpl"
+      },
+      {
+        "figure": "$2.07bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Budget Stabilization Fund, a record balance at the close of fiscal 2026 on 30 June 2026, beside a General Fund balance of more than $3.3bn.",
+        "src": "wi_bsf"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Wisconsinites on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Wisconsin, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "5,243",
+        "label": "people without a home on one night, January 2025, up 15.5% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "binding",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Wisconsin’s 72 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Wisconsin, in order.",
+    "line": "Education first: Wisconsin holds every other standard with room to spare, and reading is where its lead over the nation is thinnest.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Education",
+        "status": "binding",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, barely above the national computed:reading_us: the State’s weakest standard against the nation.",
+        "advises": "Pair the Common School Fund’s library aid with an outcome contract for early reading, paid only for measured gains, starting in Menominee County and the lowest-scoring districts.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "hold",
+        "challenge": "computed:food of households were food insecure in 2022–2024, below the national computed:food_us: holding.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into a food fund with Wisconsin food banks and grocers, starting in Menominee County.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Wisconsinites lived below the poverty line in 2025, under the national computed:poverty_us: holding.",
+        "advises": "Tie the rural health transformation funds to jobs: train and hire rural residents as health workers, paid on jobs that last a year.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance, below the nation) and shelter (5,243 without a home on one night, January 2025, up 15.5% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Wisconsin already invests in its people.",
+    "line": "Programs on record that Perfect Wisconsin can build on.",
+    "items": [
+      {
+        "figure": "$73.5m",
+        "prefix": "",
+        "money": true,
+        "name": "School library aid",
+        "line": "Earnings of the Common School Fund paid to 421 school districts in 2026.",
+        "year": "2026",
+        "src": "bcpl"
+      },
+      {
+        "figure": "$203.7m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "The State’s first-year federal award for rural health care, $203,670,005 for fiscal 2026.",
+        "year": "2026",
+        "src": "rhtp"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A SNAP bill held at zero, and how to keep it there.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$0",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "5.72%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "0%",
+        "label": "share of benefits the State pays while the rate stays under 6%",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Hold the error rate under 6%: at 6% or above the State would pay about $70m a year. Keep the State’s error rate under 6% by building AI checks into every SNAP case before it is paid, county by county, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Wisconsin with us.",
+    "line": "State leaders, the State of Wisconsin Investment Board and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Wisconsin counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Wisconsin 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/WI-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "swib": {
+      "label": "State of Wisconsin Investment Board: $178 billion in assets under management and 703,000 Wisconsin Retirement System participants, 31 December 2025",
+      "url": "https://www.swib.state.wi.us/",
+      "short": "SWIB, 2025"
+    },
+    "rhtp": {
+      "label": "Centers for Medicare & Medicaid Services, CMS announces $50 billion in awards to strengthen rural health in all 50 states (29 December 2025): fiscal 2026 Rural Health Transformation Program awards by state",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    },
+    "bcpl": {
+      "label": "Wisconsin Board of Commissioners of Public Lands, School Trust Funds (2026): more than $1.6 billion across the four school trust funds; $73.5 million in library aid to 421 school districts in 2026",
+      "url": "https://bcpl.wisconsin.gov/Pages/SchoolTrustFunds.aspx",
+      "short": "BCPL, 2026"
+    },
+    "wi_bsf": {
+      "label": "Office of the Governor of Wisconsin, Wisconsin ends fiscal year with $3.3 billion balance, record-high $2.1 billion rainy day fund (15 October 2026): Budget Stabilization Fund of roughly $2.07 billion at the end of fiscal 2026",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/42f327d",
+      "short": "Wisconsin Governor, 2026"
+    }
+  }
+}

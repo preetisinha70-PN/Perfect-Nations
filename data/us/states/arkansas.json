@@ -1,0 +1,301 @@
+{
+  "slug": "arkansas",
+  "name": "Arkansas",
+  "abbr": "AR",
+  "fips": "05",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Arkansas (perfectstates.com/arkansas/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/arkansas/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Arkansas, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Arkansas · Perfect States",
+    "line": "A computed:gdp_words economy where computed:food of households were food insecure in 2022–2024, the binding standard, while the State holds more than $3bn in reserves.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Arkansas to have the seven basic standards of living, and how Arkansas can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$23.7bn",
+        "label": "The Arkansas Teacher Retirement System, 30 June 2025",
+        "money": true,
+        "src": "atrs"
+      },
+      {
+        "value": "computed:food",
+        "label": "Households food insecure, 2022–2024",
+        "money": false,
+        "src": "usda"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Five strengths Arkansas already owns.",
+    "line": "Each belongs to Arkansans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$23.7bn",
+        "money": true,
+        "name": "The teachers’ pension fund",
+        "line": "The Arkansas Teacher Retirement System, held for 143,663 members across the State’s schools on 30 June 2025.",
+        "src": "atrs",
+        "lead": true
+      },
+      {
+        "figure": "$1.8bn",
+        "money": true,
+        "name": "The Catastrophic Reserve Fund",
+        "line": "The State’s reserve for emergencies, $1.814bn at the close of fiscal 2026.",
+        "src": "dfa_surplus"
+      },
+      {
+        "figure": "$1.2bn",
+        "money": true,
+        "name": "The Allotment Reserve",
+        "line": "The General Revenue Allotment Reserve Fund, $1.221bn after the $655m surplus of fiscal 2026 was added.",
+        "src": "dfa_surplus"
+      },
+      {
+        "figure": "$1bn",
+        "money": true,
+        "name": "The reserve set aside",
+        "line": "The Arkansas Reserve Fund Set Aside, held against a decline in revenue at the close of fiscal 2026.",
+        "src": "dfa_surplus"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Arkansans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Arkansas, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "binding",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "2,720",
+        "label": "people without a home on one night, January 2025, up 0.1% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "risk",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "risk",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Arkansas’s 75 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Arkansas, in order.",
+    "line": "Food first: nearly one household in five went without enough food, the widest gap of any standard against the nation.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Food",
+        "status": "binding",
+        "challenge": "computed:food of households were food insecure in 2022–2024, well above the national computed:food_us.",
+        "advises": "Put the savings from SNAP accuracy (band 05) and part of the Allotment Reserve into a food fund with Arkansas food banks and grocers, starting in Lee County and the Delta.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "risk",
+        "challenge": "computed:poverty of Arkansans lived below the poverty line in 2025, against computed:poverty_us nationally; 39.4% in Lee County (2020–2024).",
+        "advises": "Invest part of the Allotment Reserve in Delta water and wastewater works under contracts that hire and train local workers, paid on jobs that last.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Health",
+        "status": "risk",
+        "challenge": "computed:uninsured of Arkansans had no health insurance in 2025, above the national computed:uninsured_us.",
+        "advises": "Tie the rural health transformation funds to an outcome contract with rural clinics, paid only for people enrolled in coverage and kept in care.",
+        "src": "acs_hi"
+      }
+    ],
+    "hold": "Phase 3, hold the line: education (computed:reading of fourth graders at the NAEP Proficient level, near the nation) and shelter (2,720 without a home on one night, January 2025), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Arkansas already invests in its people.",
+    "line": "Programs on record that Perfect Arkansas can build on.",
+    "items": [
+      {
+        "figure": "$208.8m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural health transformation",
+        "line": "The first-year federal award for rural health, nutrition and chronic disease programs across Arkansas.",
+        "year": "2026",
+        "src": "rhtp"
+      },
+      {
+        "figure": "$93.5m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural access grants",
+        "line": "The second round of rural health funds, opened on 8 June 2026 for primary care, specialty care and telehealth.",
+        "year": "2026",
+        "src": "rhtp_pact"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $50m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$50m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "8.81%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $25m a year saved. Check every case before it is paid in the county offices of the Department of Human Services, starting with the fiscal 2027 rate that sets the bill for fiscal 2030, and audit the checks every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Arkansas with us.",
+    "line": "State leaders, the Arkansas Teacher Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Arkansas counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Arkansas 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/AR-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "atrs": {
+      "label": "Arkansas Teacher Retirement System, 2025 Annual Report: net position restricted for pensions of $23,741,135,860 and 143,663 members, 30 June 2025",
+      "url": "https://content.artrs.gov/Publications/ATRS_2025_Annual_Report.pdf",
+      "short": "ATRS, 2025"
+    },
+    "dfa_surplus": {
+      "label": "Arkansas Department of Finance and Administration, State completes fiscal year with $655 million surplus (2 July 2026): Catastrophic Reserve Fund $1.814 billion, General Revenue Allotment Reserve $1.221 billion, Arkansas Reserve Fund Set Aside $1.000 billion",
+      "url": "https://www.dfa.arkansas.gov/news/state-completes-fiscal-year-with-655-million-surplus/",
+      "short": "Arkansas DFA, 2026"
+    },
+    "rhtp": {
+      "label": "Office of the Governor of Arkansas, Arkansas awarded $209 million for FY26 through the Rural Health Transformation Program (30 December 2025): $208,779,396",
+      "url": "https://governor.arkansas.gov/news_post/arkansas-awarded-209-million-for-fy26-through-president-trumps-rural-health-transformation-program/",
+      "short": "Governor of Arkansas, 2025"
+    },
+    "rhtp_pact": {
+      "label": "Arkansas Department of Finance and Administration, $93.5 million now available for rural health (8 June 2026)",
+      "url": "https://www.dfa.arkansas.gov/news/93-5-million-now-available-for-rural-health/",
+      "short": "Arkansas DFA, 2026"
+    }
+  }
+}

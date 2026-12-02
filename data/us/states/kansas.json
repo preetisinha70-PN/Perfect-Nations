@@ -1,0 +1,308 @@
+{
+  "slug": "kansas",
+  "name": "Kansas",
+  "abbr": "KS",
+  "fips": "20",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Kansas (perfectstates.com/kansas/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/kansas/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Kansas, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Kansas · Perfect States",
+    "line": "A computed:gdp_words economy where computed:uninsured of Kansans had no health insurance in 2025, above the national rate.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Kansas to have the seven basic standards of living, and how Kansas can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$26.8bn",
+        "label": "The public employees’ pension fund, 31 December 2025",
+        "money": true,
+        "src": "kpers"
+      },
+      {
+        "value": "computed:uninsured",
+        "label": "Without health insurance, 2025",
+        "money": false,
+        "src": "acs_hi"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Kansas already owns.",
+    "line": "Each belongs to Kansans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$26.8bn",
+        "money": true,
+        "name": "The public employees’ pension fund",
+        "line": "The Kansas Public Employees Retirement System, invested for 335,627 teachers, state and local workers and retirees.",
+        "src": "kpers",
+        "lead": true
+      },
+      {
+        "figure": "$10.7bn",
+        "money": true,
+        "name": "The State’s investment pool",
+        "line": "State and municipal money invested by the Pooled Money Investment Board, at 30 June 2025.",
+        "src": "pmib"
+      },
+      {
+        "figure": "$1.99bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Budget Stabilization Fund, approved balance at the end of fiscal 2026.",
+        "src": "ks_bsf"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Kansans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Kansas, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "2,658",
+        "label": "people without a home on one night, January 2025, up 11.6% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "binding",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Kansas’s 105 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Kansas, in order.",
+    "line": "Health first: almost one Kansan in ten has no health insurance, above the national rate.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Health",
+        "status": "binding",
+        "challenge": "computed:uninsured of Kansans had no health insurance in 2025, above the national computed:uninsured_us.",
+        "advises": "Use the Rural Health Transformation award to pay rural clinics on enrolment and outcomes, and carry the model on after the award with a health-access bond repaid from savings in uncompensated hospital care.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Restart the Blueprint for Literacy as an outcome contract, paid only for measured reading gains, through the Children’s Initiatives Fund.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "hold",
+        "challenge": "computed:food of households were food insecure in 2022–2024, below the national computed:food_us: Kansas holds the line here.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into summer and school meals for children, building on SUN Bucks.",
+        "src": "usda"
+      }
+    ],
+    "hold": "Phase 3, hold the line: livelihood (computed:poverty below the poverty line, below the nation) and shelter (2,658 without a home on one night, January 2025, up 11.6% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Kansas already invests in rural health.",
+    "line": "Programs on record that Perfect Kansas can build on.",
+    "items": [
+      {
+        "figure": "$225.9m",
+        "prefix": "",
+        "money": true,
+        "name": "Rural Health Transformation",
+        "line": "The second-year award, from 31 October 2026, after $222m of first-year programs to secure primary care and a rural health workforce.",
+        "year": "2026–2027",
+        "src": "ks_rhtp"
+      },
+      {
+        "figure": "$54.5m",
+        "prefix": "",
+        "money": true,
+        "name": "The Children’s Initiatives Fund",
+        "line": "Spent on children’s programs in fiscal 2026, funded by a transfer from the Kansas Endowment for Youth.",
+        "year": "2026",
+        "src": "klrd_ff"
+      },
+      {
+        "figure": "$65.7m",
+        "prefix": "",
+        "money": true,
+        "name": "SUN Bucks",
+        "line": "Summer food benefits for children, added to the fiscal 2025 budget.",
+        "year": "2025",
+        "src": "klrd_ff"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $40m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$40m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "9.44%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "10%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 8% and the share halves to 5%, about $20m a year saved. Build AI checks into the eligibility system the Department for Children and Families runs for every county, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Kansas with us.",
+    "line": "State leaders, the Department of Health and Environment and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Kansas counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Kansas 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/KS-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "kpers": {
+      "label": "Kansas Public Employees Retirement System, Actuarial Valuation as of 31 December 2025, Total KPERS: market value of assets $26,842,662,180; 335,627 members",
+      "url": "https://www.kspers.gov/valuationreport123125.pdf",
+      "short": "KPERS, 2026"
+    },
+    "pmib": {
+      "label": "Kansas Pooled Money Investment Board, FY 2027 Budget Narrative: combined value of all portfolios approximately $10.7 billion on 30 June 2025",
+      "url": "https://budget.kansas.gov/wp-content/uploads/671-PMIB-FY-2027-Budget-Narrative.pdf",
+      "short": "Kansas PMIB, 2025"
+    },
+    "ks_bsf": {
+      "label": "Kansas Division of the Budget, FY 2027 Comparison Report (30 July 2026): Budget Stabilization Fund balance $1,990.0 million, FY 2026 approved",
+      "url": "https://budget.kansas.gov/wp-content/uploads/FY2027_Comparison_Report-07.30.2026.pdf",
+      "short": "Kansas Division of the Budget, 2026"
+    },
+    "ks_rhtp": {
+      "label": "Office of the Governor of Kansas, Year 2 Rural Health Transformation Program funding (9 November 2026): an additional $225,896,116.63 for Year 2; Year 1 programs totaling $222 million",
+      "url": "https://content.govdelivery.com/accounts/KSOG/bulletins/43231b8",
+      "short": "Governor of Kansas, 2026"
+    },
+    "klrd_ff": {
+      "label": "Kansas Legislative Research Department, 2025 Fiscal Facts: Children’s Initiatives Fund expenditures of $54,527,841 in FY 2026 from the KEY Fund transfer; SUN Bucks $65.7 million added to the FY 2025 budget",
+      "url": "https://klrd.gov/wp-content/uploads/2025/09/2025-Fiscal-Facts.pdf",
+      "short": "KLRD, 2025"
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "slug": "kentucky",
+  "name": "Kentucky",
+  "abbr": "KY",
+  "fips": "21",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Kentucky (perfectstates.com/kentucky/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/kentucky/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Kentucky, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Kentucky · Perfect States",
+    "line": "A computed:gdp_words economy where computed:food of households were food insecure in 2022–2024, well above the national computed:food_us.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Kentucky to have the seven basic standards of living, and how Kentucky can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$31.8bn",
+        "label": "The teachers’ pension trust, 30 June 2026",
+        "money": true,
+        "src": "trs"
+      },
+      {
+        "value": "computed:food",
+        "label": "Households food insecure, 2022–2024",
+        "money": false,
+        "src": "usda"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Kentucky already owns.",
+    "line": "Each belongs to Kentuckians today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$31.8bn",
+        "money": true,
+        "name": "The teachers’ pension fund",
+        "line": "The Teachers’ Retirement System of Kentucky’s pension trust, invested for the Commonwealth’s teachers (preliminary, 30 June 2026).",
+        "src": "trs",
+        "lead": true
+      },
+      {
+        "figure": "$33.6bn",
+        "money": true,
+        "name": "The public pensions",
+        "line": "The pension and insurance funds of the Kentucky Public Pensions Authority, for state and county workers, 30 June 2026.",
+        "src": "kppa"
+      },
+      {
+        "figure": "$3.74bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Budget Reserve Trust Fund at the end of fiscal 2026, set aside for hard years.",
+        "src": "osbd"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Kentuckians on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Kentucky, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "binding",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "5,789",
+        "label": "people without a home on one night, January 2025, up 41.9% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "hold",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "risk",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Kentucky’s 120 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Kentucky, in order.",
+    "line": "Food first: nearly one Kentucky household in five was food insecure, the widest gap with the nation of any standard.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Food",
+        "status": "binding",
+        "challenge": "computed:food of households were food insecure in 2022–2024, above the national computed:food_us.",
+        "advises": "Create a standing food fund, paid from the earnings of the Budget Reserve Trust Fund to Kentucky’s food banks for meals delivered in all 120 counties.",
+        "src": "usda"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "risk",
+        "challenge": "computed:poverty of Kentuckians lived below the poverty line in 2025, against computed:poverty_us nationally; 38.9% in McCreary County (2020–2024).",
+        "advises": "Back an Appalachian jobs outcome contract with part of the Budget Reserve Trust Fund’s $2.99bn unbudgeted balance, paid only when residents of McCreary County and its neighbours hold work above the poverty line for a full year.",
+        "src": "acs_pov"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "hold",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, above the national computed:reading_us.",
+        "advises": "Hold the gains with a reading outcome contract in the lowest-scoring districts, paid only for measured progress.",
+        "src": "naep"
+      }
+    ],
+    "hold": "Phase 3, hold the line: health (computed:uninsured without health insurance, below the nation) and shelter (5,789 without a home on one night, January 2025, up 41.9% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Kentucky already invests in its people.",
+    "line": "Programs on record that Perfect Kentucky can build on.",
+    "items": [
+      {
+        "figure": "$212.9m",
+        "prefix": "",
+        "money": true,
+        "name": "The Rural Health Transformation Program",
+        "line": "Federal funding in its first year for rural clinics, maternal care, dental care and crisis response.",
+        "year": "2026",
+        "src": "rhtp"
+      },
+      {
+        "figure": "$82.9m",
+        "prefix": "",
+        "money": true,
+        "name": "The Drinking Water State Revolving Fund",
+        "line": "Low-cost loans for drinking water systems in fiscal 2026, including $19.8m to replace lead service lines.",
+        "year": "2026",
+        "src": "kia"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A SNAP bill held at zero, and how to keep it there.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$0",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "4.70%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "0%",
+        "label": "share of benefits the State pays while the rate stays under 6%",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Hold the error rate under 6%: at 6% or above the State would pay about $60m a year. Kentucky pays no share today; keep every county under 6% by checking each case with AI before it is paid, and audit the checks every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Kentucky with us.",
+    "line": "State leaders, the Teachers’ Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Kentucky counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Kentucky 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/KY-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "trs": {
+      "label": "Teachers’ Retirement System of Kentucky, quarterly update to the Public Pension Oversight Board (18 August 2026): Retirement Annuity Trust net plan assets of $31,757 million at 30 June 2026 (preliminary, unaudited)",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/287/44472/08%2018%202026%20-%20TRS%20Quarterly%20Update.pdf",
+      "short": "TRS of Kentucky, 2026"
+    },
+    "kppa": {
+      "label": "Kentucky Public Pensions Authority, quarterly update to the Public Pension Oversight Board (18 August 2026): market value of $24,254.9 million in pension funds and $9,390.4 million in insurance funds at 30 June 2026",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/287/44472/08%2018%202026%20-%20KPPA%20Quarterly%20Update.pdf",
+      "short": "KPPA, 2026"
+    },
+    "osbd": {
+      "label": "Office of State Budget Director, fiscal 2026 year-end presentation to the Interim Joint Committee on Appropriations and Revenue (5 August 2026): Budget Reserve Trust Fund end of fiscal 2026 balance $3,744,123,047; unbudgeted balance $2,986,011,664",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/10/44331/04%20OSBD%20FY%2026%20Year-End%20Presentation%20to%20AR-8.5.2026%20-%20DRAFT.pdf",
+      "short": "Office of State Budget Director, 2026"
+    },
+    "rhtp": {
+      "label": "Commonwealth of Kentucky, Rural Health Transformation: $212.9 million in budget year 1, fully funded by the Centers for Medicare & Medicaid Services, for five rural initiatives",
+      "url": "https://ruralhealthplan.ky.gov/",
+      "short": "Commonwealth of Kentucky, 2026"
+    },
+    "kia": {
+      "label": "Kentucky Infrastructure Authority, Drinking Water State Revolving Fund Intended Use Plan, state fiscal year 2026: $82.9 million available, including $19.8 million for lead service line replacement",
+      "url": "https://kia.ky.gov/FinancialAssistance/Intended%20Use%20Plans/2026%20DWSRF%20FINAL%20IUP.pdf",
+      "short": "Kentucky Infrastructure Authority, 2025"
+    },
+    "ky_bonds": {
+      "label": "Kentucky Office of Financial Management, report to the Capital Projects and Bond Oversight Committee: State Property and Buildings Commission Revenue Refunding Bonds, Project No. 132 Series B, $136,275,000, priced 3 June 2026, rated Aa3 and Fitch AA",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/13/44514/5.C.%20Previous%20Debt%20Issues.pdf",
+      "short": "Office of Financial Management, 2026"
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "slug": "california",
+  "name": "California",
+  "abbr": "CA",
+  "fips": "06",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of California (perfectstates.com/california/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/california/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect California, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect California · Perfect States",
+    "line": "A computed:gdp_words economy where 181,934 people had no home on one night in January 2025.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of California to have the seven basic standards of living, and how California can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$637.1bn",
+        "label": "CalPERS, the public employees’ retirement fund, 30 June 2026",
+        "money": true,
+        "src": "calpers"
+      },
+      {
+        "value": "181,934",
+        "label": "People without a home on one night, January 2025",
+        "money": false,
+        "src": "hud"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths California already owns.",
+    "line": "Each belongs to Californians today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$637.1bn",
+        "money": true,
+        "name": "The public employees’ pension fund",
+        "line": "CalPERS, the largest public pension fund in the United States, serving 2.4 million members at 30 June 2026.",
+        "src": "calpers",
+        "lead": true
+      },
+      {
+        "figure": "$15.1bn",
+        "money": true,
+        "name": "The Rainy Day Fund",
+        "line": "The Budget Stabilization Account, expected at the end of fiscal 2027 under the 2026–27 budget, within $19.6bn of total reserves.",
+        "src": "lao_budget"
+      },
+      {
+        "figure": "4 million acres",
+        "money": false,
+        "name": "The tide and submerged lands",
+        "line": "Tidelands, riverbeds, lakes and bays held in trust for all Californians and managed by the State Lands Commission, with hundreds of thousands of acres of school lands besides.",
+        "src": "slc"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Californians on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect California, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "181,934",
+        "label": "people without a home on one night, January 2025, up 20.3% since 2019",
+        "status": "binding",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "hold",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of California’s 58 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect California, in order.",
+    "line": "Shelter first: for its population, California has more than twice the national share of people without a home.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Shelter",
+        "status": "binding",
+        "challenge": "181,934 Californians had no home on one night in January 2025, up 20.3% since 2019.",
+        "advises": "Pair the new $11.25bn housing bond with Homeless Housing, Assistance and Prevention grants in an outcome contract, paid only for each person housed and still housed a year later, county by county.",
+        "src": "hud"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Fund a reading outcome contract from the State’s budget reserves, paid to school districts and partners only for measured gains in fourth-grade reading.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Californians lived below the poverty line in 2025, just under the national computed:poverty_us, holding but with 4,397,101 people still below it.",
+        "advises": "Tie the affordable homes built under the housing bond to local hiring and job training, so that the people who build the homes can afford to live in them, starting in Trinity County.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, 2022–2024) and health (computed:uninsured without health insurance, 2025), with water and energy measured next."
+  },
+  "capital": {
+    "title": "California already invests at scale.",
+    "line": "Programs on record that Perfect California can build on.",
+    "items": [
+      {
+        "figure": "$11.25bn",
+        "prefix": "",
+        "money": true,
+        "name": "The Veterans and Affordable Housing Bond",
+        "line": "Proposition 1, approved by voters on 3 November 2026: $7.2bn for affordable rental homes, $1.1bn for homeownership and $1.25bn for veterans’ home loans.",
+        "year": "2026",
+        "src": "prop1_2026"
+      },
+      {
+        "figure": "$6.38bn",
+        "prefix": "",
+        "money": true,
+        "name": "The Behavioral Health Bond",
+        "line": "Approved in 2024 for treatment settings and homes for people living with mental illness or addiction, including $922m for people who are homeless or at risk.",
+        "year": "2024",
+        "src": "bh_bond"
+      },
+      {
+        "figure": "$900m",
+        "prefix": "",
+        "money": true,
+        "name": "Homeless Housing, Assistance and Prevention",
+        "line": "The seventh round of grants to cities, counties and continuums of care, after the 2026–27 budget added $400m.",
+        "year": "2026–27",
+        "src": "lao_budget"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $1.9bn SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$1.9bn",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "10.93%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "15%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 10% and the share falls to 10%; under 8%, to 5%, about $1.27bn a year saved. CalFresh is run by the State’s 58 counties on one statewide eligibility system, so one AI check can review every county’s cases before they are paid, audited every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect California with us.",
+    "line": "State leaders, CalPERS and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, California counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, California 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/CA-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "calpers": {
+      "label": "CalPERS, CalPERS Posts 14.8% Preliminary Investment Return for Fiscal Year 2025-26 (13 July 2026): $637.1 billion in assets at 30 June 2026, 2.4 million members",
+      "url": "https://www.calpers.ca.gov/newsroom/calpers-news/2026/calpers-posts-preliminary-investment-return-for-fiscal-year-2025-26",
+      "short": "CalPERS, 2026"
+    },
+    "lao_budget": {
+      "label": "Legislative Analyst’s Office, The 2026-27 Budget: Overview of the Spending Plan (26 August 2026): Budget Stabilization Account $15.1 billion, total reserves $19.6 billion; $400 million added to HHAP, bringing round 7 to $900 million",
+      "url": "https://lao.ca.gov/Publications/Report/5197",
+      "short": "LAO, 2026"
+    },
+    "slc": {
+      "label": "California State Lands Commission, About the Commission: 4 million acres of tide and submerged lands and hundreds of thousands of acres of school lands",
+      "url": "https://www.slc.ca.gov/about/",
+      "short": "State Lands Commission"
+    },
+    "prop1_2026": {
+      "label": "Legislative Analyst’s Office, Proposition 1, Authorizes Bonds for Housing Affordability Programs (3 November 2026): $11.25 billion, including $7.2 billion for affordable rental housing, $1.1 billion for homeownership and $1.25 billion for veterans; passage confirmed by the University of California, 4 November 2026",
+      "url": "https://lao.ca.gov/ballot/2026/prop1-110326.pdf",
+      "short": "LAO, 2026"
+    },
+    "prop1_pass": {
+      "label": "University of California Office of the President, University of California celebrates passage of statewide housing bond (4 November 2026)",
+      "url": "https://www.universityofcalifornia.edu/press-room/university-california-celebrates-passage-statewide-housing-bond-including-175-million-uc",
+      "short": "University of California, 2026"
+    },
+    "bh_bond": {
+      "label": "California Department of Health Care Services, Behavioral Health Bond: $6.38 billion, including $922 million in housing for people experiencing or at risk of homelessness",
+      "url": "https://www.dhcs.ca.gov/behavioral-health-transformation/behavioral-health-bond/",
+      "short": "DHCS, 2026"
+    }
+  }
+}

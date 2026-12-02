@@ -1,0 +1,289 @@
+{
+  "slug": "oklahoma",
+  "name": "Oklahoma",
+  "abbr": "OK",
+  "fips": "40",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Oklahoma (perfectstates.com/oklahoma/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/oklahoma/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Oklahoma, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Oklahoma · Perfect States",
+    "line": "A computed:gdp_words economy where computed:uninsured of Oklahomans had no health insurance in 2025, against computed:uninsured_us nationally.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Oklahoma to have the seven basic standards of living, and how Oklahoma can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$28.4bn",
+        "label": "The Teachers’ Retirement System of Oklahoma, 30 June 2026",
+        "money": true,
+        "src": "otrs"
+      },
+      {
+        "value": "computed:uninsured",
+        "label": "Without health insurance, 2025",
+        "money": false,
+        "src": "acs_hi"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Oklahoma already owns.",
+    "line": "Each belongs to Oklahomans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$28.4bn",
+        "money": true,
+        "name": "The teachers’ pension fund",
+        "line": "The Teachers’ Retirement System of Oklahoma, invested for the State’s teachers and school staff.",
+        "src": "otrs",
+        "lead": true
+      },
+      {
+        "figure": "$1.33bn",
+        "money": true,
+        "name": "The rainy day fund",
+        "line": "The Constitutional Reserve Fund, projected at the end of fiscal 2026.",
+        "src": "bud27"
+      },
+      {
+        "figure": "$448.8m",
+        "money": true,
+        "name": "The revenue stabilization fund",
+        "line": "A second reserve that smooths the State’s budget when revenue falls, projected at the end of fiscal 2026.",
+        "src": "bud27"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Oklahomans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Oklahoma, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "risk",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "5,174",
+        "label": "people without a home on one night, January 2025, up 31.2% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "binding",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "risk",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Oklahoma’s 77 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Oklahoma, in order.",
+    "line": "Health first: one Oklahoman in eight has no health insurance, half again the national rate.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Health",
+        "status": "binding",
+        "challenge": "computed:uninsured of Oklahomans had no health insurance in 2025, against computed:uninsured_us nationally.",
+        "advises": "Pair the $223.5m Rural Health Transformation Program with a health-access outcome contract for rural clinics, paid only for residents newly insured and kept in care, and repaid from savings in uncompensated hospital care.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Back a statewide reading outcome contract with the Revenue Stabilization Fund, paid only for measured gains in the lowest-scoring districts.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Food",
+        "status": "risk",
+        "challenge": "computed:food of households were food insecure in 2022–2024, above the national computed:food_us.",
+        "advises": "Put the savings from SNAP accuracy (band 05) into a food fund with Oklahoma’s regional food banks and grocers, starting in Okfuskee County.",
+        "src": "usda"
+      }
+    ],
+    "hold": "Phase 3, hold the line: livelihood (computed:poverty below the poverty line, above the national computed:poverty_us) and shelter (5,174 without a home on one night, January 2025, up 31.2% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Oklahoma already invests in its people.",
+    "line": "Programs on record that Perfect Oklahoma can build on.",
+    "items": [
+      {
+        "figure": "$223.5m",
+        "prefix": "",
+        "money": true,
+        "name": "The Rural Health Transformation Program",
+        "line": "Federal funding awarded to Oklahoma for rural health in its first year.",
+        "year": "2026",
+        "src": "cms_rht"
+      },
+      {
+        "figure": "$44.2m",
+        "prefix": "",
+        "money": true,
+        "name": "The Health Care Workforce Training Commission",
+        "line": "Training for doctors, nurses and other health workers in fiscal 2026.",
+        "year": "2026",
+        "src": "bud27"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $220m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$220m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "11.04%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "15%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 10% and the share falls to 10%; under 8%, to 5%, about $145m a year saved. Build AI checks into the eligibility work of Oklahoma Human Services, starting in the counties with the largest caseloads, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Oklahoma with us.",
+    "line": "State leaders, the Teachers’ Retirement System and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Oklahoma counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Oklahoma 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/OK-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "otrs": {
+      "label": "Teachers’ Retirement System of Oklahoma, Aon performance report for the quarter ended 30 June 2026: total fund market value of $28,443,944,229",
+      "url": "https://oklahoma.gov/content/dam/ok/en/trs/documents/investments/2026-Q2-Aon-TRS_Performance_post.pdf",
+      "short": "TRS of Oklahoma, 2026"
+    },
+    "bud27": {
+      "label": "Oklahoma Office of Management and Enterprise Services, FY 2027 Executive Budget: Constitutional Reserve Fund $1,327,267,738 and Revenue Stabilization Fund $448,837,856 projected at the end of fiscal 2026; Health Care Workforce Training Commission fiscal 2026 budget $44,206,182",
+      "url": "https://oklahoma.gov/content/dam/ok/en/omes/documents/bud27.pdf",
+      "short": "OMES, 2026"
+    },
+    "cms_rht": {
+      "label": "Centers for Medicare & Medicaid Services, CMS Announces $50 Billion in Awards to Strengthen Rural Health in All 50 States (29 December 2025): Oklahoma, $223,476,949 for fiscal 2026",
+      "url": "https://cms.gov/newsroom/press-releases/cms-announces-50-billion-awards-strengthen-rural-health-all-50-states",
+      "short": "CMS, 2025"
+    }
+  }
+}

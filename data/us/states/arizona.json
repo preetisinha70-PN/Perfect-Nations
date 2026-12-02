@@ -1,0 +1,299 @@
+{
+  "slug": "arizona",
+  "name": "Arizona",
+  "abbr": "AZ",
+  "fips": "04",
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "about": "The blueprint of Arizona (perfectstates.com/arizona/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/arizona/ and data/us-states.json. No figure is estimated.",
+  "notes": [
+    "v1.0: Perfect Arizona, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, President and CEO, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+  ],
+  "hero": {
+    "eyebrow": "Perfect Arizona · Perfect States",
+    "line": "A computed:gdp_words economy where computed:uninsured of Arizonans had no health insurance in 2025, and the State holds $11.4bn in trust for its schools.",
+    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Arizona to have the seven basic standards of living, and how Arizona can get there with what it already owns.",
+    "figures": [
+      {
+        "value": "computed:gdp",
+        "label": "GDP, 2025",
+        "money": true,
+        "src": "gdp"
+      },
+      {
+        "value": "$11.4bn",
+        "label": "The Permanent Land Endowment Trust Fund, 30 September 2026",
+        "money": true,
+        "src": "plet"
+      },
+      {
+        "value": "computed:uninsured",
+        "label": "Without health insurance, 2025",
+        "money": false,
+        "src": "acs_hi"
+      }
+    ]
+  },
+  "assets": {
+    "title": "Four strengths Arizona already owns.",
+    "line": "Each belongs to Arizonans today and can help secure a basic standard of living.",
+    "items": [
+      {
+        "figure": "$11.4bn",
+        "money": true,
+        "name": "The land endowment",
+        "line": "The Permanent Land Endowment Trust Fund, invested by the State Treasurer for 13 beneficiaries, the largest of them Arizona’s public schools.",
+        "src": "plet",
+        "lead": true
+      },
+      {
+        "figure": "9 million acres",
+        "money": false,
+        "name": "The trust land",
+        "line": "State Trust land, about 13% of Arizona’s surface, managed by the State Land Department for the same 13 beneficiaries.",
+        "src": "asld"
+      },
+      {
+        "figure": "$62.4bn",
+        "money": true,
+        "name": "The pension fund",
+        "line": "The Arizona State Retirement System at 31 March 2026, invested for teachers, state and local workers.",
+        "src": "asrs"
+      },
+      {
+        "figure": "computed:people",
+        "money": false,
+        "name": "The people",
+        "line": "Arizonans on 1 July 2025: the asset every other asset serves.",
+        "src": "pop"
+      }
+    ]
+  },
+  "standards": {
+    "title": "Perfect Arizona, star by star.",
+    "line": "One measure for each of the seven basic standards of living. Where no official measure is published yet, the gap is shown, not filled.",
+    "items": [
+      {
+        "key": "food",
+        "name": "Food",
+        "figure": "computed:food",
+        "label": "of households food insecure, 2022–2024 (United States computed:food_us)",
+        "status": "hold",
+        "src": "usda"
+      },
+      {
+        "key": "water",
+        "name": "Water",
+        "figure": "",
+        "label": "Lead service lines still in use: the State’s figure under the 2025 federal update is being confirmed.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "shelter",
+        "name": "Shelter",
+        "figure": "15,259",
+        "label": "people without a home on one night, January 2025, up 52.5% since 2019",
+        "status": "hold",
+        "src": "hud"
+      },
+      {
+        "key": "energy",
+        "name": "Energy",
+        "figure": "",
+        "label": "Households behind on energy bills: awaiting a primary published count.",
+        "status": "gap",
+        "src": ""
+      },
+      {
+        "key": "education",
+        "name": "Education",
+        "figure": "computed:reading",
+        "label": "of fourth graders read at the NAEP Proficient level, 2024 (United States computed:reading_us)",
+        "status": "risk",
+        "src": "naep"
+      },
+      {
+        "key": "health",
+        "name": "Health",
+        "figure": "computed:uninsured",
+        "label": "without health insurance, 2025 (United States computed:uninsured_us)",
+        "status": "binding",
+        "src": "acs_hi"
+      },
+      {
+        "key": "livelihood",
+        "name": "Livelihood",
+        "figure": "computed:poverty",
+        "label": "below the poverty line, 2025 (United States computed:poverty_us)",
+        "status": "hold",
+        "src": "acs_pov"
+      }
+    ],
+    "status_names": {
+      "binding": "Binding",
+      "risk": "At risk",
+      "hold": "Holding",
+      "gap": "Not yet measured"
+    },
+    "map_title": "Where the poverty line falls hardest",
+    "map_line": "Share of people below the poverty line in each of Arizona’s 15 counties, 2020–2024.",
+    "map_src": "acs_cty"
+  },
+  "solutions": {
+    "title": "Proposals for Perfect Arizona, in order.",
+    "line": "Health first: Arizona’s uninsured rate is well above the nation’s, and coverage protects every other standard.",
+    "items": [
+      {
+        "phase": "Phase 1",
+        "standard": "Health",
+        "status": "binding",
+        "challenge": "computed:uninsured of Arizonans had no health insurance in 2025, against computed:uninsured_us nationally.",
+        "advises": "Issue an Arizona health-access bond for community clinics in Apache County and the rural counties, repaid from savings in uncompensated hospital care and paid on enrolment and outcomes.",
+        "src": "acs_hi"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Education",
+        "status": "risk",
+        "challenge": "computed:reading of fourth graders read at the NAEP Proficient level in 2024, below the national computed:reading_us.",
+        "advises": "Pair the land endowment’s school distributions with an outcome contract for early reading, paid only for measured gains.",
+        "src": "naep"
+      },
+      {
+        "phase": "Phase 2",
+        "standard": "Livelihood",
+        "status": "hold",
+        "challenge": "computed:poverty of Arizonans lived below the poverty line in 2025, level with the nation; 30.5% in Apache County (2020–2024).",
+        "advises": "Lease State Trust land for homes and solar near growing towns, and put a share of the new income into jobs and training in Apache County.",
+        "src": "acs_pov"
+      }
+    ],
+    "hold": "Phase 3, hold the line: food (computed:food of households food insecure, below the nation) and shelter (15,259 without a home on one night, January 2025, up 52.5% since 2019), with water and energy measured next."
+  },
+  "capital": {
+    "title": "Arizona already invests in water and schools.",
+    "line": "Programs on record that Perfect Arizona can build on.",
+    "items": [
+      {
+        "figure": "$445.2m",
+        "prefix": "",
+        "money": true,
+        "name": "The Long-Term Water Augmentation Fund",
+        "line": "State deposits to bring new water to Arizona, run by the Water Infrastructure Finance Authority.",
+        "year": "2022–2026",
+        "src": "ltwaf"
+      },
+      {
+        "figure": "$75m",
+        "prefix": "",
+        "money": true,
+        "name": "The Prop 123 supplement",
+        "line": "Extra state aid paid to every school district and charter school in fiscal 2026.",
+        "year": "2026",
+        "src": "prop123"
+      }
+    ]
+  },
+  "intelligence": {
+    "title": "A $200m SNAP bill that accuracy can cut.",
+    "line": "From October 2027 every state pays part of its SNAP food benefits unless at least 94 of every 100 dollars are paid exactly right. AI that checks every case before it is paid can shrink that bill.",
+    "bill": "$200m",
+    "bill_label": "a year in SNAP benefits from October 2027, at the 2025 error rate",
+    "bill_src": "cbpp_shift",
+    "facts": [
+      {
+        "value": "10.80%",
+        "label": "of SNAP dollars paid in error, 2025",
+        "src": "usda_per"
+      },
+      {
+        "value": "15%",
+        "label": "share of benefits the State pays from October 2027",
+        "src": "cbpp_shift"
+      }
+    ],
+    "advises": "Bring the error rate under 10% and the share falls to 10%; under 8%, to 5%, about $135m a year saved. Build AI checks into the Department of Economic Security’s case review in all 15 counties, starting with Apache County, and audit them every quarter for underpayments as well as overpayments."
+  },
+  "close": {
+    "title": "Build Perfect Arizona with us.",
+    "line": "State leaders, the State Treasurer, the State Land Department and partners: start with a briefing."
+  },
+  "sources": {
+    "gdp": {
+      "label": "U.S. Bureau of Economic Analysis, GDP by state, 2025, current dollars (updated 30 September 2026)",
+      "url": "https://www.bea.gov/data/gdp/gdp-state",
+      "short": "BEA, 2025"
+    },
+    "pop": {
+      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
+      "short": "Census Bureau, 2025"
+    },
+    "acs_pov": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B17001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "acs_cty": {
+      "label": "U.S. Census Bureau, American Community Survey 2020–2024 5-year, table B17001, Arizona counties; outlines from the Census Bureau cartographic boundary file cb_2024_us_county_20m",
+      "url": "https://data.census.gov/table/ACSDT5Y2024.B17001",
+      "short": "Census Bureau, ACS 2020–2024"
+    },
+    "acs_hi": {
+      "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B27001 (civilian noninstitutionalized population)",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B27001",
+      "short": "Census Bureau, ACS 2025"
+    },
+    "usda": {
+      "label": "U.S. Department of Agriculture, Economic Research Service, Household Food Security in the United States in 2024 (ERR-358), table 4, average 2022–2024",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf",
+      "short": "USDA, 2025"
+    },
+    "naep": {
+      "label": "National Center for Education Statistics, NAEP 2024 Reading, grade 4, at or above NAEP Proficient, public schools (NAEP Data Service)",
+      "url": "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "short": "NAEP, 2024"
+    },
+    "usda_per": {
+      "label": "U.S. Department of Agriculture, Food and Nutrition Service, SNAP Quality Control: fiscal year 2025 payment error rates (24 June 2026)",
+      "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf",
+      "short": "USDA, 2026"
+    },
+    "cbpp_shift": {
+      "label": "Center on Budget and Policy Priorities, New Data Underscore SNAP Cost Shift’s Harm to Low-Income Families and State Budgets, tables 1 and 3 (23 July 2026)",
+      "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+      "short": "CBPP, 2026"
+    },
+    "hud": {
+      "label": "U.S. Department of Housing and Urban Development, 2025 Point-in-Time count, in National Alliance to End Homelessness, Arizona 2025 PIT data fact sheet",
+      "url": "https://endhomelessness.org/wp-content/uploads/2026/06/AZ-2025-PIT-Data-Fact-Sheet.pdf",
+      "short": "HUD, 2025"
+    },
+    "plet": {
+      "label": "Arizona State Treasurer, Permanent Land Endowment Trust Fund: approximate fair market value of $11.4 billion at 30 September 2026, 13 beneficiaries",
+      "url": "https://www.aztreasury.gov/land-endowment-fund",
+      "short": "Arizona Treasurer, 2026"
+    },
+    "asld": {
+      "label": "Arizona State Land Department, Our agency mission: more than 9 million surface acres of State Trust land, about 13% of Arizona, held for 13 beneficiaries",
+      "url": "https://azland.gov/our-agency-mission",
+      "short": "State Land Department"
+    },
+    "asrs": {
+      "label": "Arizona State Retirement System, General Investment Consultation Report, first quarter 2026: total fund market value of $62.44 billion at 31 March 2026",
+      "url": "https://www.azasrs.gov/sites/default/files/pdf/ASRS-General-Investment-Consultation-Report-1st%20Quarter%2C%202026.pdf",
+      "short": "ASRS, 2026"
+    },
+    "ltwaf": {
+      "label": "Joint Legislative Budget Committee, fiscal 2027 baseline, Water Infrastructure Finance Authority: the Long-Term Water Augmentation Fund’s 2022 commitment, with State deposits reduced to $445.2 million",
+      "url": "https://www.azjlbc.gov/27baseline/wifa.pdf",
+      "short": "JLBC, 2026"
+    },
+    "prop123": {
+      "label": "Arizona Department of Education, FY 2026 Prop 123 (State Aid Supplement) Payment 2: $75 million for fiscal 2026 under SB 1735, paid in two installments of $37.5 million",
+      "url": "https://www.azed.gov/finance/fy-2026-prop-123-state-aid-supplement-payment-2",
+      "short": "Arizona Department of Education, 2026"
+    }
+  }
+}
