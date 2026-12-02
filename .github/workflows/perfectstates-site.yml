@@ -1,0 +1,47 @@
+# Perfect States - publish perfectstates.com (2 Dec 2026).
+# The site is built into sites/perfectstates/ by tools/build_perfect_states_site.py (run by build_us_state.py and
+# build_us_states.py). When that folder changes on main, this workflow copies it to the branch perfectstates-site,
+# one commit on top of the last, so the branch only ever holds the public website. The perfectstates.com website on
+# Hostinger deploys that branch.
+name: perfectstates-site
+on:
+  push:
+    branches: [main]
+    paths: ['sites/perfectstates/**']
+  workflow_dispatch:
+concurrency:
+  group: perfectstates-site
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Copy sites/perfectstates to the perfectstates-site branch
+        run: |
+          set -e
+          git config --global user.name "Perfect Nations"
+          git config --global user.email "contact@perfectnations.com"
+          src="$GITHUB_WORKSPACE/sites/perfectstates"
+          out="$RUNNER_TEMP/site"
+          if git ls-remote --exit-code --heads origin perfectstates-site >/dev/null; then
+            git fetch --depth=1 origin perfectstates-site
+            git worktree add "$out" FETCH_HEAD
+          else
+            mkdir -p "$out"
+            git -C "$out" init -q
+          fi
+          rsync -a --delete --exclude '.git' "$src/" "$out/"
+          cd "$out"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "perfectstates.com is already up to date"
+            exit 0
+          fi
+          git commit -q -m "perfectstates.com from main ${GITHUB_SHA::7}"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/perfectstates-site

@@ -558,8 +558,21 @@ def hero(d, p):
         % (cup(), ent(p['eyebrow']), long_name, ent(name), ent(h.get('lead', '')), ent(name), p['slug'], ent(name),
            globe_svg(p['slug'], p['globe']), ent(name), len(cells), ''.join(cells), ent(name),
            # v15.5.1: the United States opens Perfect States, a blueprint for each American state (Preeti Sinha, 2 Dec 2026)
-           '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/perfect-states/">Perfect States: the 50 states</a>'
+           # v15.5.2: Perfect States has its own website, perfectstates.com (2 Dec 2026)
+           '<a class="bpx-btn bpx-btn--line" href="https://perfectstates.com/">Perfect States: the 50 states</a>'
            if p['slug'] == 'united-states' else ''))
+
+
+def perfect_states(slug, rid):
+    """v15.5.2 (2 Dec 2026), the United States only: the Perfect States panel under the hero, the website of the 50 states
+    (tools/us_extras.py, blueprint_panel). Preeti Sinha, President and CEO: "on the blueprint for the USA, add a bold dialog
+    box about the Perfect States website". Returns (html, css), both empty for every other nation."""
+    if slug != 'united-states':
+        return '', ''
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import us_extras
+    man = json.loads((PAGES / 'manifest.json').read_text(encoding='utf-8'))
+    return us_extras.blueprint_panel(rid, man.get('pages', {}))
 
 
 PROTOCOL_FILE = ROOT / 'data' / 'nation-protocol.json'
@@ -1810,11 +1823,16 @@ def build(slug, sbn, son, today):
         '<link rel="preload" as="image" href="%s" media="(min-width:768px)" crossorigin>\n'
         '<link rel="preload" as="image" href="%s" media="(max-width:767px)" crossorigin>\n'
         % (d['nation'].upper().encode('ascii', 'xmlcharrefreplace').decode('ascii'), VERSION, today, rid, EARTH['lg'][0], EARTH['sm'][0]))
+    ps_html, ps_css = perfect_states(slug, rid)
+    if ps_html:
+        head += ('<!-- v15.5.2 (2 December 2026): the Perfect States panel under the hero: the website of the 50 states, perfectstates.com\n'
+                 '     (Preeti Sinha, President and CEO: "add a bold dialog box about the Perfect States website"). -->\n')
     body = '\n'.join([
-        '<style>\n%s\n</style>' % css,
+        '<style>\n%s\n%s\n</style>' % (css, ps_css),
         '<div id="%s" class="bpx" data-version="%s">' % (rid, VERSION),
         kit(),
         hero(d, p),
+        ps_html,
         protocol_band(d, slug),
         what_we_do(d),
         assets(d),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Perfect States extras, v1.0 (2 Dec 2026): the flag of the United States, the flag and symbols of each open state,
+"""Perfect States extras, v1.1 (2 Dec 2026; v1.1 the same day: every link goes to perfectstates.com): the flag of the United States, the flag and symbols of each open state,
 and the state financing wire, shared by tools/build_us_state.py (each state blueprint), tools/build_us_states.py
 (/perfect-states/) and tools/build_home.py (the Perfect States band of the homepage).
 
@@ -25,6 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data' / 'us'
 FLAGCDN = 'https://flagcdn.com/%s.svg'
+# v1.1 (2 Dec 2026): Perfect States moves to its own website (Preeti Sinha, President and CEO: "We are now going to move the
+# state files over to perfectstates.com"). Every link to the Perfect States page or a state blueprint starts here.
+SITE = 'https://perfectstates.com'
 MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 SEAL = {
     'label': 'U.S. Department of State, The Great Seal of the United States',
@@ -209,8 +212,8 @@ def open_states(manifest_keys, link_cls='pnfx-op'):
     for s in slugs:
         if s not in names or s not in flags:
             raise SystemExit('open state without a name or a flag: %s' % s)
-        out.append('<li><a class="%s" href="https://perfectnations.com/perfect-states/%s/"><img src="%s" alt="" width="36" height="24" loading="lazy" decoding="async">%s</a></li>' % (
-            link_cls, s, FLAGCDN % flags[s]['flag'], ent(names[s])))
+        out.append('<li><a class="%s" href="%s/%s/"><img src="%s" alt="" width="36" height="24" loading="lazy" decoding="async">%s</a></li>' % (
+            link_cls, SITE, s, FLAGCDN % flags[s]['flag'], ent(names[s])))
     return ''.join(out), len(slugs)
 
 
@@ -353,3 +356,114 @@ def css(root):
 
 def js(root):
     return JS.strip().replace("'ROOT'", "'%s'" % root)
+
+
+# ------------------------------------------------------------------------------------------- the United States blueprint
+def blueprint_panel(root, manifest_keys):
+    """v1.2 (2 Dec 2026): the Perfect States panel on perfectnations.com/blueprints/united-states/, under the hero. Preeti
+    Sinha, President and CEO: "on the blueprint for the USA, add a bold dialog box about the Perfect States website,
+    something using the same one as on the homepage or a bit more elaborate". Returns (html, css)."""
+    chips, n_open = open_states(manifest_keys, link_cls='bps-op')
+    doc = wire()
+    flags = {k: v['flag'] for k, v in symbols()['states'].items()}
+    latest = []
+    for it in doc['items'][:3]:
+        money = it['figure'].startswith(('US$', 'Up to US$'))
+        fig = '<b class="bps-wf%s">%s</b>' % ('' if money else ' bps-wf--x', ent(it['figure'])) if it['figure'] else ''
+        latest.append('<li><a href="%s" rel="noopener" title="Source: %s"><span class="bps-wd">%s</span>'
+                      '<span class="bps-ws"><img src="%s" alt="" width="27" height="18" loading="lazy" decoding="async">%s</span>%s'
+                      '<span class="bps-wl">%s</span></a></li>' % (
+                          ent(it['url']), ent(it['source']), when(it['date']), FLAGCDN % flags[it['slug']], ent(it['state']), fig, ent(it['line'])))
+    body = '''
+<section class="bpx-band bpx-iv bps-band" id="bp-perfect-states" aria-labelledby="bp-ps-h">
+  <div class="bpx-in">
+    <div class="bps">
+      <div class="bps-flagcol">
+        %s
+        <a class="bps-url" href="%s/">perfectstates.com</a>
+      </div>
+      <div class="bps-b">
+        <p class="bps-eb"><span class="bps-new">New website</span>Perfect States &middot; The United States of America</p>
+        <h2 class="bps-h" id="bp-ps-h">Designing the prosperity of all 50 American states.</h2>
+        <p class="bps-t">Perfect Nations also works across the United States, on its own website, perfectstates.com. Each Perfect States blueprint counts what a state owns, prices seven basic standards of living for every resident, and designs the bonds, funds and partnerships that close the gap, from Albany to Austin.</p>
+        <ul class="bps-facts">
+          <li><b>%d</b><span>of 50 state blueprints open</span></li>
+          <li><b>%d</b><span>financing stories on the state wire</span></li>
+          <li><b>7</b><span>basic standards of living for every resident</span></li>
+        </ul>
+        <ul class="bps-open" aria-label="State blueprints open now">%s</ul>
+      </div>
+      <div class="bps-wire">
+        <p class="bps-k"><span class="bps-dot" aria-hidden="true"></span>Latest on the state financing wire</p>
+        <ol class="bps-wlist">%s</ol>
+        <a class="bpx-btn bps-go" href="%s/">Visit perfectstates.com</a>
+      </div>
+    </div>
+  </div>
+</section>''' % (flag_frame(us_flag(), 'pnfx-flag bps-flag'), SITE, n_open, len(doc['items']), chips, ''.join(latest), SITE)
+    star = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath fill='%23F5F1E8' "
+            "d='M23 14l2.1 4.6 5 .5-3.8 3.3 1.1 4.9L23 24.8l-4.4 2.5 1.1-4.9-3.8-3.3 5-.5z'/%3E%3C/svg%3E")
+    css = r'''
+/* Perfect States on the United States blueprint (tools/us_extras.py, blueprint_panel) */
+#ROOT .bps-band{ padding-top:clamp(18px,3vh,32px); }
+#ROOT .bps{ position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,.82fr); align-items:start; gap:22px 36px;
+  padding:clamp(20px,2.6vw,34px); border-radius:22px; color:#F5F1E8; border:1px solid rgba(227,194,88,.55);
+  background:radial-gradient(55% 80% at 100% 0%, rgba(227,194,88,.18) 0%, rgba(227,194,88,0) 60%), radial-gradient(50% 70% at 0% 100%, rgba(178,34,52,.16) 0%, rgba(178,34,52,0) 70%), linear-gradient(135deg,#0B3D45 0%,#082A30 100%);
+  box-shadow:0 30px 60px -28px rgba(11,61,69,.7), 0 0 0 6px rgba(227,194,88,.08); }
+#ROOT .bps::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.07; background-image:url("STARURI"); background-size:46px 46px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 100%); mask-image:linear-gradient(90deg,transparent 30%,#000 100%); }
+#ROOT .bps-flagcol{ display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+#ROOT .bps-flag{ height:clamp(96px,9.4vw,136px); transform:perspective(700px) rotateY(-10deg); transform-origin:left center; box-shadow:0 18px 32px -14px rgba(0,0,0,.65), 0 0 0 1px rgba(245,241,232,.18); }
+#ROOT .bps-url{ font-family:var(--hd); font-size:1.02rem; font-weight:700; letter-spacing:.06em; color:#E3C258; text-decoration:none; border-bottom:1px solid rgba(227,194,88,.5); }
+#ROOT .bps-url:hover{ border-bottom-color:#E3C258; }
+#ROOT .bps-eb{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0 0 8px; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:rgba(245,241,232,.72); }
+#ROOT .bps-new{ padding:4px 9px 3px; border-radius:999px; background:#B22234; color:#FFFFFF; letter-spacing:.16em; }
+#ROOT .bps-h{ margin:0 0 10px; font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,2.7vw,2.5rem); line-height:1.02; letter-spacing:0; color:#F5F1E8 !important; text-transform:none !important; }
+#ROOT .bps-t{ margin:0 0 14px; max-width:62ch; font-size:1.02rem; line-height:1.5; color:rgba(245,241,232,.86); }
+#ROOT .bps-facts{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:0 0 14px; padding:0; list-style:none; border-top:1px solid rgba(245,241,232,.16); border-bottom:1px solid rgba(245,241,232,.16); }
+#ROOT .bps-facts li{ display:flex; flex-direction:column; gap:2px; padding:10px 12px 10px 0; }
+#ROOT .bps-facts li + li{ padding-left:14px; border-left:1px solid rgba(245,241,232,.16); }
+#ROOT .bps-facts b{ font-family:var(--hd); font-size:clamp(1.8rem,2.6vw,2.4rem); font-weight:700; line-height:1; color:#F5F1E8; }
+#ROOT .bps-facts span{ font-size:.82rem; line-height:1.3; color:rgba(245,241,232,.72); }
+#ROOT .bps-open{ display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
+#ROOT .bps-op{ display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:4px 12px 4px 5px; border:1px solid rgba(245,241,232,.22); border-radius:999px; background:rgba(245,241,232,.05); color:#F5F1E8; font-family:var(--hd); font-size:.8rem; font-weight:600; letter-spacing:.05em; text-decoration:none; transition:border-color .2s ease, background .2s ease; }
+#ROOT .bps-op img{ display:block; width:auto; height:20px; border-radius:2px; box-shadow:0 0 0 1px rgba(245,241,232,.25); }
+#ROOT .bps-op:hover{ border-color:#E3C258; background:rgba(227,194,88,.1); }
+#ROOT .bps-wire{ display:flex; flex-direction:column; gap:10px; padding:16px; border-radius:16px; background:rgba(8,42,48,.72); border:1px solid rgba(245,241,232,.12); }
+#ROOT .bps-k{ display:flex; align-items:center; gap:8px; margin:0; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(245,241,232,.72); }
+#ROOT .bps-dot{ width:7px; height:7px; border-radius:50%; background:#B22234; animation:bpsBeat 2s ease-in-out infinite; }
+@keyframes bpsBeat{ 50%{ opacity:.3; } }
+#ROOT .bps-wlist{ display:grid; gap:0; margin:0; padding:0; list-style:none; }
+#ROOT .bps-wlist li + li{ border-top:1px solid rgba(245,241,232,.1); }
+#ROOT .bps-wlist a{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 10px; padding:9px 0; color:#F5F1E8; text-decoration:none; }
+#ROOT .bps-wd{ grid-column:1 / -1; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(245,241,232,.56); }
+#ROOT .bps-ws{ display:inline-flex; align-items:center; gap:6px; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+#ROOT .bps-ws img{ width:auto; height:14px; border-radius:2px; }
+#ROOT .bps-wf{ justify-self:end; font-family:var(--hd); font-size:1.05rem; font-weight:700; color:#E3C258; }
+#ROOT .bps-wf--x{ color:#F5F1E8; }
+#ROOT .bps-wl{ grid-column:1 / -1; font-size:.9rem; line-height:1.35; color:rgba(245,241,232,.84); }
+#ROOT .bps-wlist a:hover .bps-wl{ text-decoration:underline; text-decoration-color:#F0D68F; text-underline-offset:3px; }
+#ROOT .bps-go{ align-self:stretch; margin-top:4px; }
+#ROOT .bps a:focus-visible{ outline:2px solid #E3C258; outline-offset:2px; }
+@media (max-width:1100px){
+  #ROOT .bps{ grid-template-columns:auto minmax(0,1fr); }
+  #ROOT .bps-wire{ grid-column:1 / -1; }
+  #ROOT .bps-wlist{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 14px; }
+  #ROOT .bps-wlist li + li{ border-top:0; }
+}
+@media (max-width:700px){
+  #ROOT .bps{ grid-template-columns:minmax(0,1fr); gap:14px; padding:18px 16px; border-radius:16px; }
+  #ROOT .bps-flagcol{ flex-direction:row; align-items:center; gap:14px; }
+  #ROOT .bps-flag{ height:62px; transform:none; }
+  #ROOT .bps-h{ font-size:1.6rem; }
+  #ROOT .bps-t{ font-size:.96rem; }
+  #ROOT .bps-facts span{ font-size:.74rem; }
+  #ROOT .bps-op{ min-height:32px; font-size:.74rem; padding:3px 10px 3px 4px; }
+  #ROOT .bps-op img{ height:18px; }
+  #ROOT .bps-wlist{ grid-template-columns:minmax(0,1fr); }
+  #ROOT .bps-wlist li + li{ border-top:1px solid rgba(245,241,232,.1); }
+  #ROOT .bps-wlist li:nth-child(3){ display:none; }
+}
+@media (prefers-reduced-motion:reduce){ #ROOT .bps-dot{ animation:none; } #ROOT .bps-op{ transition:none; } }
+'''.replace('STARURI', star)
+    return body, (CSS.strip() + '\n' + css.strip()).replace('#ROOT', '#' + root)
