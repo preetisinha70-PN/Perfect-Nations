@@ -15,6 +15,7 @@
 }
 #ROOT *,#ROOT *::before,#ROOT *::after{ box-sizing:border-box; }
 #ROOT [hidden]{ display:none !important; }
+#ROOT .pnus-defs{ position:absolute; width:0; height:0; overflow:hidden; } /* the logo kit: no line of its own above the hero */
 #ROOT a{ color:inherit; }
 #ROOT button{ font:inherit; }
 #ROOT a:focus-visible,#ROOT button:focus-visible,#ROOT summary:focus-visible,#ROOT path:focus-visible{ outline:2px solid var(--gdk); outline-offset:3px; }

@@ -91,6 +91,14 @@ perfectnations.com/50-states/ is one file, `pages/us-states.html` (root `pn-us`)
 - **Checks and previews:** `python3 tools/check_page.py pages/us-states.html`, then `python3 tools/preview_page.py pages/us-states.html --out <folder> --fonts <folder holding node_modules/@fontsource>`.
 - **Every change** goes through a pull request "For approval: The 50 States vX.Y, ...", with `pn-us` raised in the manifest. A yearly refresh of the figures (new Census and BEA releases) is a page change: download, `--data`, build, pull request.
 
+## perfectstates.com (from 2 December 2026)
+
+Perfect States moves to its own site, perfectstates.com, "the development finance platform for America's fifty states" (Preeti Sinha, President and CEO, 2 Dec 2026). perfectstates.org leads to it.
+
+- **Built, never edited by hand:** `python3 tools/perfect_states/build_site.py --check` writes the static site to `sites/perfect-states/` from the Perfect States pages above (`pages/us-states.html` and every `pages/us-<slug>.html` with a `pn-us-<slug>` key in the manifest) and the frame in `tools/perfect_states/` (header, footer, About, `site.css`, `site.js`, `htaccess`). The state builds stay the one source of every figure and word; rebuild them first, then the site.
+- **What the frame changes:** the Perfect States header and footer; perfectnations.com/perfect-states/ addresses become perfectstates.com addresses; the work is signed Perfect States; the hero carries the tagline and speaks of state balance sheets, public assets and infrastructure. US states are not sovereign: `--check` refuses the word sovereign, a broken local link, and a script that fails `node --check`.
+- **Hosting:** the folder is served as it is (Hostinger: public_html). `.htaccess` sends www, http and perfectstates.org to https://perfectstates.com, and the old /perfect-states/<slug>/ addresses to /<slug>/. Contact goes to perfectnations.com/contact/ until perfectstates.com has its own form.
+
 ## State blueprints (from 10 November 2026; first: New York)
 
 Each state blueprint is one file, `pages/us-<slug>.html` (root `pn-us-<slug>`), at perfectnations.com/50-states/<slug>/. The first is New York (`pages/us-new-york.html`).

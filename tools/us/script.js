@@ -198,7 +198,7 @@
         var k, hit, p = (m && m.pages) || {};
         for (k in p) {
           hit = /^pn-us-([a-z0-9-]+)$/.exec(k);
-          if (hit && DATA[hit[1]] && p[k] && /^https:\/\/perfectnations\.(?:org|com)\//.test(p[k].url || '')) { live[hit[1]] = p[k].url; }
+          if (hit && DATA[hit[1]] && p[k] && /^https:\/\/(?:perfectnations\.(?:org|com)|perfectstates\.com)\//.test(p[k].url || '')) { live[hit[1]] = p[k].url; }
         }
         markLive();
       }).catch(function(){ get(i + 1); });
