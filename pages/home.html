@@ -4619,7 +4619,10 @@ Root id pn-hconcept; classes pnhc-*.
 </section>
 <!-- ======== part: pages/home-membership.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 06 - MEMBERSHIP: FOLLOW THE MONEY THAT BUILDS NATIONS - v1.4 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 06 - MEMBERSHIP: FOLLOW THE MONEY THAT BUILDS NATIONS - v1.5 - 2026-12-02
+v1.5 (2 Dec 2026), Preeti Sinha, President and CEO: the three portals are Paid Memberships Pro levels, as on /membership/
+  v1.6. The Join buttons open the sign-up for each level (/membership-checkout/?pmpro_level=1, 2 and 3), each card
+  shows its price (Free; US$995 a year; US$7,000 a year), and members sign in at /login/.
 v1.4 (homepage v16.0, 2 Dec 2026), Preeti Sinha, President and CEO: Membership returns to the homepage after the
   Concept of the week, in place of the separate Data Room band (home-dataroom.html stays in pages/): the paid
   portals open the Data Room. It now reads as /membership/ v1.5: the Solutions have left the Data Room (they are
@@ -4707,6 +4710,9 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 }
 #pn-members h3.pnmb-n span{ font-weight:400; color:var(--mut); }
 #pn-members .pnmb-p{ font-family:var(--hd); font-size:1.05rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
+#pn-members .pnmb-pr{ font-family:var(--hd); font-size:1rem; font-weight:600; letter-spacing:.04em; color:var(--mut); }
+#pn-members .pnmb-pr b{ font-size:1.9rem; font-weight:700; letter-spacing:0; color:var(--g); }
+#pn-members .pnmb-note a{ color:var(--g); border-bottom:1px solid rgba(227,194,88,.45); }
 #pn-members ul.pnmb-f{ list-style:none; margin:6px 0 0; padding:0; border-top:1px solid var(--hair); flex:1 1 auto; }
 #pn-members .pnmb-f li{
   position:relative; margin:0; padding:9px 0 9px 22px; border-bottom:1px solid var(--hair);
@@ -4755,8 +4761,9 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 
     <ul class="pnmb-tiers">
       <li class="pnmb-t">
-        <p class="pnmb-k">Free</p>
+        <p class="pnmb-k">Start here</p>
         <h3 class="pnmb-n">Observer <span>Portal</span></h3>
+        <p class="pnmb-pr"><b>Free</b> to join</p>
         <p class="pnmb-p">Follow the newswire</p>
         <ul class="pnmb-f">
           <li>State of Nations, every Monday</li>
@@ -4764,22 +4771,24 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
           <li>Every national blueprint</li>
           <li>Every Perfect Nations Concept, in full</li>
         </ul>
-        <a class="pnmb-btn" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a>
+        <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>
       </li>
       <li class="pnmb-t pnmb-t--pro">
         <p class="pnmb-k">Annual subscription</p>
         <h3 class="pnmb-n">Investor <span>Portal</span></h3>
+        <p class="pnmb-pr"><b>US$995</b> a year</p>
         <p class="pnmb-p">Enter the Data Room</p>
         <ul class="pnmb-f">
           <li>The Data Room of every nation covered</li>
           <li>Capital already committed, as a spreadsheet to download</li>
           <li>The Living Line and the asset ledger of each nation</li>
         </ul>
-        <a class="pnmb-btn" href="https://perfectnations.com/contact/?about=investor-portal">Join the Investor Portal</a>
+        <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2">Join the Investor Portal</a>
       </li>
       <li class="pnmb-t">
         <p class="pnmb-k">For institutions</p>
         <h3 class="pnmb-n">Deal Maker <span>Portal</span></h3>
+        <p class="pnmb-pr"><b>US$7,000</b> a year</p>
         <p class="pnmb-p">See the deal before it closes</p>
         <ul class="pnmb-f">
           <li>The PN Pipeline: sovereign deals before they close</li>
@@ -4789,10 +4798,10 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
           <li>An Investor Portal seat for everyone on your team</li>
           <li>Four analyst requests a year, and a nation briefing every quarter</li>
         </ul>
-        <a class="pnmb-btn" href="https://perfectnations.com/contact/?about=deal-maker">Join the Deal Maker Portal</a>
+        <a class="pnmb-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=3">Join the Deal Maker Portal</a>
       </li>
     </ul>
-    <p class="pnmb-note">Every figure carries its source and its year. Not investment advice.</p>
+    <p class="pnmb-note">Every figure carries its source and its year. Not investment advice. Already a member? <a href="https://perfectnations.com/login/">Sign in</a></p>
   </div>
 </section>
 <!-- ======== part: pages/home-convenor.html ======== -->
