@@ -1,5 +1,12 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.4 LIGHT - 2026-12-02
+PERFECT NATIONS - THE CONTACT PAGE - v8.5 LIGHT - 2026-12-02
+v8.5 (2 Dec 2026, Preeti Sinha, President and CEO: "one free and one paid portal", for the individual, and the
+  Deal Maker Portal free for officials of developing nations on request): Membership holds the Deal Maker Portal
+  (US$995 a year, one person), the Observer Portal (free) and Access for ministries of finance (free, on request,
+  for officials of ministries of finance and debt management offices of developing nations). The Investor Portal is
+  gone: ?about=membership, portal, investor-portal, data-room and every other membership intent now open the Deal
+  Maker Portal; nations-access, ministry, ministries, government and officials open Access for ministries of
+  finance. With no intent the page opens the Deal Maker Portal. Compare the three reads Compare the portals.
 v8.4 (2 Dec 2026, Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook"): the lead reads "Perfect Nations is the development finance platform."
 v8.3 (30 Nov 2026, Preeti Sinha, President and CEO: the Nation Stewards give way to Perfect Nations Intelligence): every
 letter is read in full by Perfect Nations; no Steward is named.
@@ -461,14 +468,14 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
           <fieldset class="ct-field">
             <legend class="ct-eb ct-eb--n"><span class="ct-num" aria-hidden="true">1</span>What brings you here?</legend>
             <ul class="ct-routes">
-              <li><button class="ct-route" type="button" data-fam="mem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M7 14h4M7 16.5h6"/><circle cx="16.5" cy="15" r="1.6"/></svg><b>Membership</b><small>The three Portals</small></button></li>
+              <li><button class="ct-route" type="button" data-fam="mem" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M7 14h4M7 16.5h6"/><circle cx="16.5" cy="15" r="1.6"/></svg><b>Membership</b><small>The two Portals</small></button></li>
               <li><button class="ct-route" type="button" data-fam="nat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><b>For nations</b><small>Solutions &middot; Projects</small></button></li>
               <li><button class="ct-route" type="button" data-fam="fund" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20v-6M10 20V10M14 20v-8M18 20V6"/><path d="M4 9l5-4 4 3 7-5"/></svg><b>Fund a nation</b><small>Deal pipeline &middot; Matches</small></button></li>
               <li><button class="ct-route" type="button" data-fam="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b>The data</b><small>Deals &middot; Innovators &middot; Corrections</small></button></li>
               <li><button class="ct-route" type="button" data-fam="more" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b>Press and more</b><small>Speaking &middot; Media &middot; Other</small></button></li>
             </ul>
             <div class="ct-chips" id="ct-kinds" role="group" aria-label="Topic"></div>
-            <a class="ct-compare" id="ct-compare" href="https://perfectnations.com/membership/" target="_blank" rel="noopener" hidden>Compare the three</a>
+            <a class="ct-compare" id="ct-compare" href="https://perfectnations.com/membership/" target="_blank" rel="noopener" hidden>Compare the portals</a>
           </fieldset>
 
           <div class="ct-pair">
@@ -500,7 +507,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
             </div>
             <div class="pn-rule" aria-hidden="true"></div>
             <div class="ct-paper">
-              <p class="ct-l-meta"><span id="ct-l-date">Today</span><b id="ct-l-about">The Investor Portal</b></p>
+              <p class="ct-l-meta"><span id="ct-l-date">Today</span><b id="ct-l-about">The Deal Maker Portal</b></p>
               <p class="ct-l-dear" aria-hidden="true">Dear Perfect Nations,</p>
               <label class="ct-sr" for="ct-msg">Your message</label>
               <textarea id="ct-msg" name="message" rows="9" required placeholder="Write your letter here: the nations and standards you cover, and who on your team needs the Data Room."></textarea>
@@ -586,9 +593,9 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
 
   /* the routes and their topics (v8.1: the platform alone); every button on the site arrives carrying its intent */
   var KINDS = [
-    { id:'investor',  fam:'mem',  label:'The Investor Portal',        small:'The Data Room',    subject:'The Investor Portal',     ask:'the nations and standards you cover, and who on your team needs the Data Room.' },
+    { id:'dealmaker', fam:'mem',  label:'The Deal Maker Portal',      small:'US$995 a year',    subject:'The Deal Maker Portal',   ask:'the nations and deals you follow, and any question about the membership.' },
     { id:'observer',  fam:'mem',  label:'The Observer Portal',        small:'Free',             subject:'The Observer Portal',     ask:'what you follow (nations, standards or funders), and any question about the weekly newswire.' },
-    { id:'dealmaker', fam:'mem',  label:'The Deal Maker Portal',      small:'For institutions', subject:'The Deal Maker Portal',   ask:'your institution, the deals you want to originate or close, and how many seats your team needs.' },
+    { id:'nations',   fam:'mem',  label:'Access for ministries of finance', small:'Free, on request', subject:'Deal Maker Portal access for a ministry', ask:'your name and title, your ministry of finance or debt management office, and your official email address.' },
     { id:'solution',  fam:'nat',  label:'Discuss a Solution',         small:'',                 subject:'Solution',                ask:'the nation, the Solution, and what your government would need to act on it.' },
     { id:'project',   fam:'nat',  label:'Bring a project to funders', small:'Convening',        subject:'A project for funders',   ask:'the nation, the project, the living standard it serves, what it costs, and how far it has come.' },
     { id:'pipeline',  fam:'fund', label:'Request the deal pipeline',  small:'For funders',      subject:'Deal pipeline request',   ask:'what you finance (the instruments and the living standards), where, and at what ticket size.' },
@@ -601,8 +608,9 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     { id:'other',     fam:'more', label:'Something else',             small:'',                 subject:'Enquiry',                 ask:'tell us what you have in mind.' }
   ];
   var ALIAS = {
-    membership:'investor', member:'investor', members:'investor', portal:'investor', 'investor-portal':'investor', 'data-room':'investor', dataroom:'investor',
+    membership:'dealmaker', member:'dealmaker', members:'dealmaker', portal:'dealmaker', 'investor-portal':'dealmaker', 'data-room':'dealmaker', dataroom:'dealmaker',
     observer:'observer', 'observer-portal':'observer', 'deal-maker':'dealmaker', dealmaker:'dealmaker', 'deal-maker-portal':'dealmaker',
+    'nations-access':'nations', ministry:'nations', ministries:'nations', government:'nations', officials:'nations', 'finance-ministry':'nations',
     solution:'solution', solutions:'solution', project:'project', projects:'project', convening:'project',
     data:'data', 'league-tables':'data', league:'data', 'funder-profile':'data', 'funder-profiles':'data',
     add:'add', 'add-deal':'add', correct:'correct', correction:'correct', corrections:'correct',
@@ -689,7 +697,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   if (!country && nslug) { country = nameOf(nslug); }
   if (country && nameOf(country)) { country = nameOf(country); }
   if (!want && country) { want = 'solution'; }
-  if (!want) { want = 'investor'; }
+  if (!want) { want = 'dealmaker'; }
 
   var kind = kindOf(want), when = '', auto = '';
   if ((DATA.solutions || []).length) { kindOf('solution').small = DATA.solutions.length + ' published'; }

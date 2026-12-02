@@ -122,10 +122,10 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
       <div>
         <p class="st-eb">For investors and nations</p>
         <h2 id="st-close-h">Every deal, every funder, one portal.</h2>
-        <p class="st-cl">The Investor Portal opens each funder&#8217;s full deal list, with sources and the spreadsheet to download, and the Solution Perfect Nations designs for each nation.</p>
+        <p class="st-cl">The Deal Maker Portal opens each funder&#8217;s full deal list, with sources and the spreadsheet to download, and the PN Pipeline of deals before they close.</p>
       </div>
       <div class="st-cta">
-        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a>
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>
         <a class="st-btn is-line" href="https://perfectnations.com/league-tables/">League Tables</a>
         <a class="st-btn is-line" href="https://perfectnations.com/contact/">Request a Nation Briefing</a>
       </div>
@@ -185,8 +185,8 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
         '</span></td><td><span class="st-dn">' + nm + '</span></td><td class="n"><span class="st-amt' + (d[6] ? '' : ' is-plain') + '">' +
         esc(d[3]) + '</span></td><td><span class="st-stat">' + esc(d[4]) + '</span></td></tr>';
     }).join('');
-    var lock = p.d > p.last.length ? '<tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Investor Portal</b>All ' + p.d +
-      ' deals by ' + esc(p.n) + ', each with its source, and the spreadsheet to download.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Investor Portal</a></div></td></tr>' : '';
+    var lock = p.d > p.last.length ? '<tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All ' + p.d +
+      ' deals by ' + esc(p.n) + ', each with its source, and the spreadsheet to download.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div></td></tr>' : '';
     box.innerHTML = '<div class="fp-head"><div><span class="st-pill">' + esc(p.t) + '</span><h3>' + esc(p.n) + '</h3><p>Rank ' + p.r +
       ' of ' + DB.p.length + ' by deals on record &#183; latest deal ' + esc(p.l || 'undated') + '</p></div>' +
       '<a class="st-btn is-line" href="#fn-dir">Back to the directory</a></div>' +
