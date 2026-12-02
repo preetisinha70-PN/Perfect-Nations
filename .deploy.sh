@@ -13,6 +13,7 @@ git fetch -q origin perfectstates-site
 git reset -q --hard FETCH_HEAD
 GIT_INDEX_FILE="$DIR/.git/website-index"
 export GIT_INDEX_FILE
-git --work-tree="$ROOT" read-tree FETCH_HEAD
-git --work-tree="$ROOT" checkout-index -a -f
-git --work-tree="$ROOT" clean -fdq -e /_deploy/ -e /.well-known/
+cd "$ROOT"
+git --git-dir="$DIR/.git" --work-tree="$ROOT" read-tree FETCH_HEAD
+git --git-dir="$DIR/.git" --work-tree="$ROOT" checkout-index -a -f
+git --git-dir="$DIR/.git" --work-tree="$ROOT" clean -fdq -e /_deploy/ -e /.well-known/
