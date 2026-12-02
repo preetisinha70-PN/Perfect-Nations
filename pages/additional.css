@@ -621,14 +621,18 @@ body.pmpro-levels .pmpro{max-width: 1180px;}
 .pmpro :is(.pmpro_form_field,#loginform p,.pmpro_form_fields > div){margin: 0 0 16px !important;}
 .pmpro .pmpro_cols-2{display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px;}
 .pmpro .pmpro_cols-2 > *{margin-left: 0 !important; margin-right: 0 !important; width: auto !important;}
-.pmpro .pmpro_form_field-password-toggle{margin: 6px 0 0 !important;}
+.pmpro .pmpro_form_field-password{position: relative; display: block !important;}
+.pmpro .pmpro_form_field-password > .pmpro_form_field-password-toggle{position: absolute; top: -6px; right: 0; margin: 0 !important;}
+.pmpro .pmpro_login_wrap > .pmpro_card_content{position: relative;}
+.pmpro .pmpro_login_wrap > .pmpro_card_content > .pmpro_form_field-password-toggle{position: absolute; top: calc(clamp(18px,2.2vw,24px) + 83px);
+  right: clamp(20px,2.6vw,30px); margin: 0 !important;}
 .pmpro .pmpro_hidden{display: none !important;}
 .pmpro :is(.login-remember,.pmpro_form_field-checkbox) label,
 .pmpro label:has(> input[type="checkbox"]){display: inline-flex !important; align-items: center; gap: 10px; margin: 0 !important;
   font-family: var(--pm-bd) !important; font-size: 0.98rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--pm-ink) !important;}
 .pmpro :is(.login-submit,.pmpro_form_submit){display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 18px; margin: 6px 0 0 !important;}
 .pmpro .login-submit :is(input[type="submit"]){width: 100% !important;}
-.pmpro #pmpro_processing_message{font-family: var(--pm-hd); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--pm-ink2) !important;}
+.pmpro #pmpro_processing_message{order: -1; font-family: var(--pm-hd); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--pm-ink2) !important;}
 
 /* lists and tables */
 .pmpro :is(ul,ol).pmpro_list{margin: 0 !important; padding: 0 !important; list-style: none !important;}
