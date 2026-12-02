@@ -213,11 +213,11 @@ def footer(states):
   <div class="ps-ft__in">
     <div class="ps-ft__b">
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
-      <p>Designing the prosperity of all 50 American states: what each state owns, what seven basic standards of living cost for every resident, and the capital that closes the gap.</p>
+      <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
     <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
-      <li><a href="%s/">The development finance platform</a></li>
+      <li><a href="%s/">Perfect Nations</a></li>
       <li><a href="%s/blueprints/united-states/">The United States blueprint</a></li>
       <li><a href="%s/blueprints/">Blueprints of Nations</a></li>
       <li><a href="%s/contact/">Contact</a></li>
@@ -288,15 +288,15 @@ def main():
         sys.exit('no open state blueprint (pn-us-<slug> in pages/manifest.json)')
     urls = ['/']
     home = strip_banner((PAGES / 'us-states.html').read_text(encoding='utf-8'))
-    write('index.html', document('/', 'Perfect States | Designing the prosperity of all 50 American states',
+    write('index.html', document('/', 'Perfect States | Seven basic standards of living for every American',
                                  'What each of the 50 American states owns, what seven basic standards of living cost for every resident, '
-                                 'and the capital that closes the gap. A Perfect Nations platform.', home, states))
+                                 'and the steps that secure them. A Perfect Nations platform.', home, states))
     for slug, name in states:
         page = strip_banner((PAGES / ('us-%s.html' % slug)).read_text(encoding='utf-8'))
         m = re.search(r'<p class="pnst-line">(.*?)</p>', page, re.S)
         line = text_of(m.group(1)) if m else ''
         desc = ('%s Perfect %s: what the state owns, what seven basic standards of living cost for every resident, '
-                'and the capital that closes the gap.' % (line, name)).strip()
+                'and the steps that secure them.' % (line, name)).strip()
         write('%s/index.html' % slug, document('/%s/' % slug, 'Perfect %s | Perfect States' % name, desc, page, states))
         urls.append('/%s/' % slug)
     write('404.html', document('/404.html', 'Page not found | Perfect States', 'This page is not on Perfect States.', '''<section class="ps-404">

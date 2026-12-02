@@ -311,7 +311,7 @@ def build(slug):
     <div class="pnst-facts">
       <ul class="pnst-figs">%s</ul>
       <div class="pnst-ctas">
-        <a class="pnst-btn" href="#pnst-solutions" data-pn-same-tab="1">The solutions</a>
+        <a class="pnst-btn" href="#pnst-solutions" data-pn-same-tab="1">The proposals</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectstates.com/">All 50 states</a>
       </div>
     </div>
@@ -333,7 +333,7 @@ def build(slug):
     assets = '''
 <section class="pnst-band pnst-iv" id="pnst-assets" aria-labelledby="pnst-h2a">
   <div class="pnst-in">
-    <div class="pnst-head"><div><p class="pnst-eb">01 &middot; Assets &middot; What %s owns</p><h2 class="pnst-h2" id="pnst-h2a">%s</h2></div><p class="pnst-lead">%s</p></div>
+    <div class="pnst-head"><div><p class="pnst-eb">01 &middot; Strengths &middot; What %s owns</p><h2 class="pnst-h2" id="pnst-h2a">%s</h2></div><p class="pnst-lead">%s</p></div>
     <ul class="pnst-assets">%s</ul>
   </div>
 </section>''' % (ent(st['name']), T(A['title']), T(A['line']), ''.join(items))
@@ -373,13 +373,13 @@ def build(slug):
     # 03 solutions
     Q = st['solutions']
     sols = ''.join('<li class="pnst-sol pnst-sol--%s"><p class="pnst-sol__k"><span>%s</span><span class="pnst-chip pnst-chip--%s">%s</span></p><h3>%s</h3>'
-                   '<dl><dt>The challenge</dt><dd class="pnst-sol__c">%s %s</dd><dt>What Perfect Nations advises</dt><dd>%s</dd></dl></li>' % (
+                   '<dl><dt>The challenge</dt><dd class="pnst-sol__c">%s %s</dd><dt>What Perfect States proposes</dt><dd>%s</dd></dl></li>' % (
                        q['status'], T(q['phase']), q['status'], ent(P['status_names'][q['status']]), T(q['standard']), T(q['challenge']), src(q['src']), T(q['advises']))
                    for q in Q['items'])
     solutions = '''
 <section class="pnst-band pnst-iv" id="pnst-solutions" aria-labelledby="pnst-h2c">
   <div class="pnst-in">
-    <div class="pnst-head"><div><p class="pnst-eb">03 &middot; Solutions</p><h2 class="pnst-h2" id="pnst-h2c">%s</h2></div><p class="pnst-lead">%s</p></div>
+    <div class="pnst-head"><div><p class="pnst-eb">03 &middot; Proposals</p><h2 class="pnst-h2" id="pnst-h2c">%s</h2></div><p class="pnst-lead">%s</p></div>
     <ol class="pnst-sols">%s</ol>
     <p class="pnst-hold">%s</p>
   </div>
@@ -392,7 +392,7 @@ def build(slug):
     capital = '''
 <section class="pnst-band pnst-pp" id="pnst-capital" aria-labelledby="pnst-h2d">
   <div class="pnst-in">
-    <div class="pnst-head"><div><p class="pnst-eb">04 &middot; Capital already committed</p><h2 class="pnst-h2" id="pnst-h2d">%s</h2></div><p class="pnst-lead">%s</p></div>
+    <div class="pnst-head"><div><p class="pnst-eb">04 &middot; Already invested</p><h2 class="pnst-h2" id="pnst-h2d">%s</h2></div><p class="pnst-lead">%s</p></div>
     <ul class="pnst-caps">%s</ul>
   </div>
 </section>''' % (T(K['title']), T(K['line']), caps)
@@ -408,11 +408,11 @@ def build(slug):
     intel = '''
 <section class="pnst-band pnst-si" id="pnst-si" aria-labelledby="pnst-h2s">
   <div class="pnst-in">
-    <div class="pnst-head"><div><p class="pnst-eb">05 &middot; Perfect Nations Intelligence</p><h2 class="pnst-h2" id="pnst-h2s">%s</h2></div><p class="pnst-lead">%s</p></div>
+    <div class="pnst-head"><div><p class="pnst-eb">05 &middot; Perfect States Intelligence</p><h2 class="pnst-h2" id="pnst-h2s">%s</h2></div><p class="pnst-lead">%s</p></div>
     <div class="pnst-si__grid">
       <div class="pnst-si__bill"><p class="pnst-si__k">The bill</p><p class="pnst-si__big">%s</p><p class="pnst-si__bl">%s %s</p><ul class="pnst-si__facts">%s</ul></div>
       <div class="pnst-si__card"><p class="pnst-si__k">Already running elsewhere</p><ul class="pnst-si__list">%s</ul></div>
-      <div class="pnst-si__card pnst-si__card--adv"><p class="pnst-si__k">What Perfect Nations advises</p><p class="pnst-si__t">%s</p></div>
+      <div class="pnst-si__card pnst-si__card--adv"><p class="pnst-si__k">What Perfect States proposes</p><p class="pnst-si__t">%s</p></div>
     </div>
     <p class="pnst-si__tests">%s</p>
   </div>
@@ -434,12 +434,12 @@ def build(slug):
       <div><p class="pnst-eb">Work with us</p><h2 class="pnst-h2" id="pnst-h2e">%s</h2><p class="pnst-lead">%s</p></div>
       <div class="pnst-ctas">
         <a class="pnst-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">Request a briefing</a>
-        <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/design-studio/">The ReDesign Studio</a>
+        <a class="pnst-btn pnst-btn--line" href="https://perfectnations.com/">Perfect Nations</a>
         <a class="pnst-btn pnst-btn--line" href="https://perfectstates.com/">All 50 states</a>
       </div>
     </div>
     <details class="pnst-srcs"><summary>Sources (%d)</summary><ol>%s</ol></details>
-    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect Nations&reg; is an independent development finance platform; the institutions named are cited for reference and do not endorse this blueprint.</p>
+    <p class="pnst-note">Every figure carries its source and year. Where no primary figure is published, the standard is shown as not yet measured. Perfect States is an independent platform of Perfect Nations&reg;; the institutions named are cited for reference and do not endorse this blueprint.</p>
   </div>
 </section>''' % (T(st['close']['title']), T(st['close']['line']), name_q, len(order), srcs)
 
