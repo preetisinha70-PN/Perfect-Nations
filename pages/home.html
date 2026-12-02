@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.2 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.3 - 2026-12-02
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -3918,7 +3918,10 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, President and CEO: "start to b
 </section>
 <!-- ======== part: pages/home-blueprints.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 06 - BLUEPRINTS OF NATIONS - v7.1 LIGHT - 2026-11-10
+PERFECT NATIONS - HOMEPAGE - SECTION 04 - BLUEPRINTS OF NATIONS - v7.2 LIGHT - 2026-12-02
+v7.2 (homepage v16.3, Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States"): one slim
+  row closes the section: Perfect States, a blueprint for each American state, with the number open (GENERATED:US-OPEN,
+  counted by tools/build_home.py from the pn-us-<state> pages in pages/manifest.json).
 v7.1 (homepage v11.8): the nation summary pop-up keeps ivory type on its Earthrise panel; the light section had
 turned the nation's name dark (the Steward-General, 10 Nov 2026: "here the nation name is dark").
 v7.0 (homepage v11.6): light. An ivory ground with ink type; the portrait cards stay Earthrise plates, the accent of
@@ -4235,6 +4238,17 @@ Ground: laterite (red earth). Photographs at full colour, no veil; text sits on 
 #pn-featured .pnfb-count b{ color:#8C6A12; }
 #pn-featured .pn-ch{ border-color:rgba(11,61,69,.5); color:#0B3D45; }
 #pn-featured .pn-ch:hover{ background:#0B3D45; color:#F5F1E8; }
+/* v7.2: Perfect States, one slim row */
+#pn-featured .pnfb-usrow{ margin-top:clamp(14px,2.2vh,22px); }
+#pn-featured .pnfb-us{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 18px; padding:14px 20px; border:1px solid rgba(16,38,43,.16); border-radius:14px; background:rgba(255,255,255,.5); text-decoration:none; transition:border-color .2s ease, transform .2s ease; }
+#pn-featured .pnfb-us:hover{ border-color:#0B3D45; transform:translateY(-1px); }
+#pn-featured .pnfb-us:focus-visible{ outline:2px solid #0B3D45; outline-offset:3px; }
+#pn-featured .pnfb-us__k{ font-family:var(--hd); font-weight:600; font-size:1.4rem; line-height:1.1; color:#0B3D45; }
+#pn-featured .pnfb-us__t{ font-size:.98rem; color:#3E4E52; }
+#pn-featured .pnfb-us__n{ margin-left:auto; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#0B3D45; white-space:nowrap; }
+#pn-featured .pnfb-us__n::after{ content:"\2192"; font-family:Arial,sans-serif; margin-left:10px; letter-spacing:0; }
+@media (max-width:640px){ #pn-featured .pnfb-us{ padding:12px 16px; } #pn-featured .pnfb-us__n{ margin-left:0; width:100%; } }
+@media (prefers-reduced-motion:reduce){ #pn-featured .pnfb-us{ transition:none; } #pn-featured .pnfb-us:hover{ transform:none; } }
 </style>
 
 <section id="pn-featured" aria-labelledby="pnfb-h">
@@ -4322,6 +4336,7 @@ Ground: laterite (red earth). Photographs at full colour, no veil; text sits on 
     <button class="pnfb-arrow pnfb-arrow--n" type="button" aria-label="More nations">&#8250;</button>
   </div>
   <div class="pnfb-in pnfb-foot"><a class="pnfb-btn" href="https://perfectnations.com/blueprints/">View all blueprints</a></div>
+  <div class="pnfb-in pnfb-usrow"><a class="pnfb-us" href="https://perfectnations.com/perfect-states/"><span class="pnfb-us__k">Perfect States</span><span class="pnfb-us__t">A blueprint for each American state</span><span class="pnfb-us__n"><!-- GENERATED:US-OPEN -->6<!-- /GENERATED:US-OPEN --> of 50 open</span></a></div>
 
   <div class="pnfb-modal" id="pnfbModal" role="dialog" aria-modal="true" aria-labelledby="pnfbModalName" hidden>
     <div class="pnfb-modal__card">
