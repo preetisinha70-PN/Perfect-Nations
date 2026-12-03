@@ -320,14 +320,13 @@ def signup(h='h2'):
 
 
 def footer(states):
-    links = ''.join('<li><a href="/%s/">Perfect %s</a></li>' % (s, ent(n)) for s, n in states)
     return '''<footer class="ps-ft">
   <div class="ps-ft__in">
     <div class="ps-ft__b">
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
       <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
-    <div><p class="ps-ft__k">State blueprints</p><ul>%s<li><a href="/#pnus-list">All 50 states</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
+    <div><p class="ps-ft__k">Perfect States</p><ul><li><a href="/#pnus-list">The 50 state blueprints</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
       <li><a href="%s/">Perfect Nations</a></li>
       <li><a href="%s/blueprints/united-states/">The United States blueprint</a></li>
@@ -336,7 +335,7 @@ def footer(states):
     </ul></div>
     <p class="ps-ft__legal"><span>&copy; %d Perfect Nations LLC</span><span>Perfect States is a subsidiary of Perfect Nations LLC</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
   </div>
-</footer>''' % (mark('ps-mark'), links, PN, PN, PN, PN, date.today().year)
+</footer>''' % (mark('ps-mark'), PN, PN, PN, PN, date.today().year)
 
 
 def document(path, title, desc, body, states):
