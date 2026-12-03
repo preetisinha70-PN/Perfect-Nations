@@ -4,7 +4,7 @@
   "pages": {
     "pn-hd": {
       "file": "pages/header.html",
-      "version": "22.8",
+      "version": "22.9",
       "title": "Header (every page)",
       "url": "https://perfectnations.com/"
     },
@@ -2161,6 +2161,12 @@
       "version": "1.0",
       "title": "Perfect Wyoming (a Perfect States blueprint; built by tools/build_us_state.py from data/us/states/wyoming.json)",
       "url": "https://perfectstates.com/wyoming/"
+    },
+    "pn-search": {
+      "file": "pages/search.html",
+      "version": "1.0",
+      "title": "Search (page 18862, /search/?q=): every deal in the capital instruments registers, the PN Pipeline (Deal Maker lines locked, leading to /membership/), the Deal Notes, the Capital Wire, the approved Concepts, every Newswire item, the instruments, funders, innovators, enterprises, assets, blueprints and main pages. Reads data/search-index.json, built by tools/build_search_index.py from the live data files only (never from WordPress) and rebuilt by the search-index workflow after every data push. Page built by tools/build_search.py.",
+      "url": "https://perfectnations.com/search/"
     }
   },
   "redirects": {

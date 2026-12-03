@@ -1,0 +1,57 @@
+# Perfect Nations - keep the search index current (2 Dec 2026).
+# Preeti Sinha, President and CEO: the search must find any mention of a word in the deals, and never take words from
+# old pages or posts on WordPress. data/search-index.json is built by tools/build_search_index.py from the live data
+# files only. After every push to main that changes them (the Stewards' records, the Pipeline, State of Nations, the
+# Newswires and their archive, the live pages list), this workflow rebuilds the index and commits it to main when a
+# line changed. The header search and /search/ read it live, so nothing else needs rebuilding.
+# A commit made with GITHUB_TOKEN starts no other workflow, so this never runs on its own commit.
+name: search-index
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'archive/newswire/**'
+      - 'pages/manifest.json'
+      - 'tools/build_search_index.py'
+      - 'tools/deals_index.py'
+      - '!data/search-index.json'
+  workflow_dispatch:
+concurrency:
+  group: search-index
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the search index
+        run: python3 tools/build_search_index.py
+      - name: Commit it to main when a line changed
+        run: |
+          set -e
+          git config --global user.name "Perfect Nations"
+          git config --global user.email "contact@perfectnations.com"
+          git add data/search-index.json
+          if git diff --cached --quiet; then
+            echo "The search index is already up to date"
+            exit 0
+          fi
+          git commit -q -m "Search index from main ${GITHUB_SHA::7}"
+          for i in 1 2 3; do
+            if git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/main; then
+              exit 0
+            fi
+            git fetch --depth=20 origin main
+            git rebase -X theirs origin/main || { git rebase --abort; git reset -q --hard origin/main; python3 tools/build_search_index.py; git add data/search-index.json; git diff --cached --quiet && exit 0; git commit -q -m "Search index from main"; }
+            sleep 5
+          done
+          exit 1
