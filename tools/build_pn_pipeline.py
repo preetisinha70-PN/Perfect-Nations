@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Build the PN Pipeline (pages/pipeline.html, root pn-pipeline, and data/pn-pipeline.json) from the deal index.
+"""Build the PN Pipeline (pages/pipeline.html, root pn-pipeline, and the sealed data/vault/pn-pipeline.sealed.json)
+from the deal index.
+
+v1.4 (2 Dec 2026), Preeti Sinha, President and CEO: "each page gives a hint of the pipeline ... but is then locked until
+the subscription is opened", with a real lock. The full record is no longer written in plain form (data/pn-pipeline.json
+is gone): tools/vault.py seals it for perfectnations.com alone, and the Live Pages plugin (1.6) opens it only for
+Deal Makers (levels 2 and 3), verified governments (level 5) and administrators. The page itself carries only the
+first lines of each list and the counts for every filter.
 
 Preeti Sinha, President and CEO, 29 Nov 2026: "build the PN Pipeline of most interest to investment banks to earn fees
 and those announced by sovereigns from all the 195 open blueprints". Three views of the 195 capital instruments
@@ -25,8 +32,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 from build_standards import esc, plain, SVG, LIMIT  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
+from vault import seal  # noqa: E402
 
-VERSION = '1.3'
+VERSION = '1.4'
 ASOF = '2026-12-02'
 ICON = SVG % ('<path d="M6 34h8l6-12 7 16 6-22 5 10h4"/><path d="M6 40h36"/>')
 MONTH = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?'
@@ -163,16 +171,38 @@ def main():
                      'do not edit by hand. c: coming to market; w: bonds falling due; x: comparable deals, closed. '
                      'Counts, never sums: the amounts are in many currencies.',
             'updated': ASOF, 'n': nat_list, 'k': klab, 'c': rc, 'w': rw, 'x': rx}
-    with open(os.path.join(ROOT, 'data', 'pn-pipeline.json'), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(full, ensure_ascii=True, separators=(',', ':')) + '\n')
-    # the page carries the whole of the first two views, and the newest comparable deals of each product
-    seen, part = Counter(), []
-    for r in rx:
-        if seen[r[1]] < LIMIT:
-            seen[r[1]] += 1
-            part.append(r)
+    # v1.4: the whole record is sealed for the site; only Deal Makers, verified governments and administrators open it
+    if os.path.exists(os.path.join(ROOT, 'data', 'vault', 'site-public-key.pem')):
+        print('data/vault/pn-pipeline.sealed.json: %s' % seal(
+            'data/vault/pn-pipeline.sealed.json', json.dumps(full, ensure_ascii=True, separators=(',', ':')),
+            'The PN Pipeline, sealed for perfectnations.com (members only). Built by tools/build_pn_pipeline.py; do not edit.'))
+    else:
+        print('data/vault/pn-pipeline.sealed.json: NOT sealed (no data/vault/site-public-key.pem yet); the page is built without it')
+    if os.environ.get('PN_PIPELINE_PREVIEW'):
+        # local member previews only: writes the open record outside the repository; never commit it
+        with open(os.environ['PN_PIPELINE_PREVIEW'], 'w', encoding='utf-8') as fh:
+            json.dump(full, fh, ensure_ascii=True, separators=(',', ':'))
     cnt_x = Counter(r[1] for r in rx)
-    page_data = json.dumps({'n': nat_list, 'k': klab, 'c': rc, 'w': rw, 'x': part, 'xt': len(rx), 'xc': cnt_x},
+    # the page carries only the first lines of each list, and the count behind every filter
+    tc, tw, tx = rc[:LIMIT], rw[:LIMIT], rx[:LIMIT]
+    used = sorted({r[0] for r in tc + tw + tx})
+    remap = {old: new for new, old in enumerate(used)}
+
+    def teaser(rows):
+        return [[remap[r[0]]] + r[1:] for r in rows]
+    cnt = {'c': Counter(), 'w': Counter(), 'x': Counter()}
+    for r in rc:
+        for p_ in ('all', r[1]):
+            for o_ in ('all', r[10]):
+                cnt['c']['%s|%s' % (p_, o_)] += 1
+    for r in rw:
+        cnt['w']['all'] += 1
+        cnt['w'][str(r[10])] += 1
+    for r in rx:
+        cnt['x']['all'] += 1
+        cnt['x'][r[1]] += 1
+    page_data = json.dumps({'n': [nat_list[i] for i in used], 'k': klab, 'c': teaser(tc), 'w': teaser(tw), 'x': teaser(tx),
+                            'cnt': {k: dict(v) for k, v in cnt.items()}},
                            ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
 
     def btns(attr, counts, total, first='All'):
