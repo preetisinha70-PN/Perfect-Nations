@@ -178,14 +178,23 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-about li{ margin:0 0 8px; }
 .ps-about p.ps-about__t{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.15; color:#8C6A12; margin:0 0 14px; }
 .ps-about a:not(.ps-404__b){ color:#0B3D45; }
-.ps-founder{ display:grid; grid-template-columns:220px 1fr; gap:28px; align-items:start; margin:8px 0 6px; }
-.ps-founder img{ width:100%; height:auto; border-radius:14px; box-shadow:0 18px 36px -18px rgba(16,38,43,.45); }
-.ps-about p.ps-founder__n{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.7rem; font-weight:700; line-height:1.1; color:#0B3D45; }
-.ps-about p.ps-founder__r{ margin:2px 0 14px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8A3A22; }
-.ps-about ul.ps-founder__f{ display:flex; flex-wrap:wrap; gap:10px 26px; margin:14px 0 0; padding:0; list-style:none; }
+.ps-founder{ display:grid; grid-template-columns:270px 1fr; gap:44px; align-items:start; margin:14px 0 6px; }
+.ps-founder__ph{ position:relative; margin:0 0 0 4px; padding:0 18px 18px 0; }
+.ps-founder__ph::before{ content:""; position:absolute; left:18px; top:18px; right:0; bottom:0; border:2px solid #B31942; border-radius:999px 999px 22px 22px; }
+.ps-founder__ph::after{ content:""; position:absolute; left:-14px; right:32px; bottom:-14px; height:58%; background:#0B3D45; border-radius:0 0 22px 22px; z-index:0; }
+.ps-founder__ph img{ position:relative; z-index:1; display:block; width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 20%; border-radius:999px 999px 22px 22px; background:#E9DFC6; box-shadow:0 26px 44px -22px rgba(16,38,43,.55); }
+.ps-founder__star{ position:absolute; z-index:2; left:-6px; bottom:4px; width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:#0B3D45; box-shadow:0 0 0 4px #F4ECD8; }
+.ps-founder__star svg{ width:30px; height:30px; }
+.ps-about p.ps-founder__n{ margin:6px 0 0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2rem,4vw,2.6rem); font-weight:700; line-height:1; color:#0B3D45; }
+.ps-about p.ps-founder__r{ margin:8px 0 18px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#8A3A22; }
+.ps-about ul.ps-founder__f{ display:flex; flex-wrap:wrap; gap:12px 30px; margin:18px 0 0; padding:16px 0 0; list-style:none; border-top:1px solid rgba(16,38,43,.15); }
 .ps-about ul.ps-founder__f li{ margin:0; font-size:1rem; }
-.ps-about ul.ps-founder__f b{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.5rem; color:#0B3D45; }
-@media (max-width:640px){ .ps-founder{ grid-template-columns:1fr; } .ps-founder img{ max-width:240px; } }
+.ps-about ul.ps-founder__f b{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.6rem; color:#0B3D45; }
+@media (max-width:700px){
+  .ps-founder{ grid-template-columns:1fr; gap:34px; }
+  .ps-founder__ph{ width:min(78%,280px); margin:6px auto 0; }
+  .ps-about p.ps-founder__n,.ps-about p.ps-founder__r{ text-align:center; }
+}
 .ps-about__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; }
 .ps-404 a.ps-404__b--line{ background:transparent; box-shadow:inset 0 0 0 2px #0B3D45; color:#0B3D45; }
 .ps-ct form{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin:22px 0 0; }
@@ -483,12 +492,12 @@ def about():
   <p>Each figure comes from a primary publisher, such as the Census Bureau, the Bureau of Economic Analysis or the state itself, and carries its year and a link. Nothing is estimated.</p>
   <h2>The Founder.</h2>
   <div class="ps-founder">
-    <img src="%s/wp-content/uploads/2026/02/Preeti-BW.jpeg" alt="Preeti Sinha, Founder of Perfect States" width="900" height="1125" loading="lazy" decoding="async" onerror="this.style.display='none'">
+    <figure class="ps-founder__ph"><img src="%s/wp-content/uploads/2026/02/Preeti-BW.jpeg" alt="Preeti Sinha, Founder of Perfect States" width="900" height="1125" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="ps-founder__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z" fill="#F4ECD8"/></svg></span></figure>
     <div>
       <p class="ps-founder__n">Preeti Sinha</p>
-      <p class="ps-founder__r">Founder &middot; Perfect States and Perfect Nations</p>
+      <p class="ps-founder__r">Founder, Perfect States</p>
       <p>Preeti Sinha founded Perfect States to ask one question of every state: what would it take for every resident to have the seven basic standards of living? She also founded Perfect Nations, which asks the same question of every nation.</p>
-      <p>She has spent thirty years in finance. She began in investment banking at JP Morgan, Lehman Brothers, HSBC and Rabobank. At the African Development Bank she managed the thirteenth replenishment of the African Development Fund, which raised US$7.3 billion from 27 countries. From 2021 she led the United Nations Capital Development Fund in New York as its Executive Secretary.</p>
+      <p>She has spent thirty years in finance. She began in investment banking at JP Morgan, Lehman Brothers, HSBC and Rabobank. At the African Development Bank she managed the thirteenth replenishment of the African Development Fund, which raised US$7.3 billion from 27 countries. From 2021 to 2024 she led the United Nations Capital Development Fund in New York as its Executive Secretary.</p>
       <ul class="ps-founder__f">
         <li><b>30 years</b> in finance</li>
         <li><b>US$7.3bn</b> raised from 27 countries</li>
