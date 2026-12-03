@@ -104,6 +104,12 @@
 #R .bpf-accord .bpx-lead{ margin:10px auto 0; }
 #R .bpf-accord .bpx-btns{ justify-content:center; margin-top:18px; }
 #R .bpf-fine{ margin:12px 0 0; font-size:.86rem; color:var(--inkd); }
+/* v16.9: Contact Perfect Nations, in the Blueprint band */
+#R .bpf-accord__ct{ color:var(--ink); font-weight:600; border-bottom:1px solid currentColor; text-decoration:none; white-space:nowrap; }
+/* v16.9: BASE, the Basic Standards for Everyone, under Perfect (nation), star by star */
+#R .bpf-base{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; margin:12px 0 0; max-width:44ch; }
+#R .bpf-base b{ font-family:var(--hd); font-weight:700; font-size:1rem; letter-spacing:.32em; color:#8A3A22; border:1.5px solid #8A3A22; border-radius:999px; padding:3px 8px 2px 12px; }
+#R .bpf-base span{ font-size:.98rem; line-height:1.35; color:var(--inkd); }
 
 /* the close */
 #R .bpf-close .bpx-btns--az{ justify-content:center; }

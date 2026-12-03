@@ -993,5 +993,42 @@
       "title": "30 November",
       "mark": "30"
     }
-  ]
+  ],
+  "ratings": {
+    "about": "Sovereign credit ratings of Barbados, long term, as each agency announced them. Shown at the top of the Barbados Data Room (tools/build_data_room.py). Preeti Sinha, Founder, 3 Dec 2026: \"Add the sovereign ratings from all 3 rating agencies on the top of the data room.\" The agencies’ own pages need sign-in, so each links to the clearest public copy of the announcement.",
+    "checked": "2026-12-03",
+    "items": [
+      {
+        "agency": "Fitch Ratings",
+        "rating": "B+",
+        "outlook": "Positive",
+        "scale": "Long-term foreign currency Issuer Default Rating",
+        "action": "Affirmed",
+        "date": "2026-10-05",
+        "source": "Fitch Ratings, rating action of 5 October 2026, as reported by Investing.com",
+        "url": "https://www.investing.com/news/stock-market-news/fitch-affirms-barbados-at-b-with-positive-outlook-as-fiscal-metrics-improve-4932785"
+      },
+      {
+        "agency": "Moody’s Ratings",
+        "rating": "B2",
+        "outlook": "Stable",
+        "scale": "Long-term issuer rating",
+        "action": "Upgraded from B3",
+        "date": "2025-04-14",
+        "source": "Moody’s Ratings, announcement of 14 April 2025, as published by Business Barbados",
+        "url": "https://www.businessbarbados.com/post/moodys-ratings-upgrades-barbados-to-b2-from-b3"
+      },
+      {
+        "agency": "S&P Global Ratings",
+        "rating": "B+",
+        "outlook": "Stable",
+        "scale": "Long-term foreign and local currency sovereign credit rating",
+        "action": "Upgraded from B",
+        "date": "2025-10-24",
+        "source": "S&P Global Ratings, Research Update: Barbados Long-Term Rating Raised To ‘B+’ From ‘B’ On Stronger Governance; Outlook Is Stable, 24 October 2025",
+        "url": "https://www.alacrastore.com/s-and-p-credit-research/Barbados-2921526"
+      }
+    ],
+    "note": "Investment grade begins at BBB− at Fitch and S&P, and at Baa3 at Moody’s."
+  }
 }

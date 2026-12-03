@@ -18,6 +18,10 @@ alone, and the page carries only the first lines of each room and the count behi
 
     python3 tools/build_data_room.py barbados [--input .local-dr/barbados.json]
 
+v1.1 (3 Dec 2026), Preeti Sinha, Founder: "Add the sovereign ratings from all 3 rating agencies on the top of the data
+room" (free, from data/<slug>.json, key ratings) and "this living line should be highlighted. This is a major calculation
+by perfect nations" (the Living Line in sum opens Room 2, as a Perfect Nations calculation; locked until a member signs in).
+
 PN_DR_PREVIEW=/tmp/x.json writes the open room outside the repository for a local member preview; never commit it.
 """
 import argparse
@@ -36,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.0'
+VERSION = '1.1'  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -178,6 +182,31 @@ def btns(counts, labels, total):
     return ''.join(out)
 
 
+OUTLOOK = {'positive': '&#8599;', 'stable': '&#8594;', 'negative': '&#8600;', 'developing': '&#8597;'}
+
+
+def ratings(d):
+    """v1.1: the nation's sovereign credit ratings, one card an agency, as data/<slug>.json (key ratings) records them,
+    each with its date and its source. Empty if the nation has none on record."""
+    r = d.get('ratings') or {}
+    cards = []
+    for x in r.get('items') or []:
+        if not (x.get('agency') and x.get('rating') and str(x.get('url', '')).startswith('https://')):
+            continue
+        y, m, dd = (x.get('date') or '--').split('-') if x.get('date') else ('', '', '')
+        when = '%d %s %s' % (int(dd), di.MONTHS[int(m) - 1], y) if dd else ''
+        o = (x.get('outlook') or '').strip()
+        cards.append('<li><p class="dr-rt__a">%s</p><p class="dr-rt__r"><b>%s</b>%s</p><p class="dr-rt__d">%s</p>'
+                     '<a class="dr-rt__s" href="%s" target="_blank" rel="noopener" title="%s">Source</a></li>'
+                     % (esc(x['agency']), esc(x['rating']),
+                        ('<em>%s %s<span class="dr-rt__o"> outlook</span></em>' % (OUTLOOK.get(o.lower(), ''), esc(o))) if o else '',
+                        esc(' \u00b7 '.join(v for v in [x.get('action') or '', when] if v)), esc(x['url']), esc(x.get('source') or '')))
+    if not cards:
+        return ''
+    return ('<div class="dr-rt" aria-labelledby="dr-rt-h"><p class="dr-rt__h" id="dr-rt-h">Sovereign credit ratings</p>'
+            '<ul>%s</ul>%s</div>' % (''.join(cards), ('<p class="dr-rt__n">%s</p>' % esc(r['note'])) if r.get('note') else ''))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slug')
@@ -250,7 +279,7 @@ def main():
     page = fill(page, {'__ROOTID__': rootid, '__VERSION__': VERSION, '__DATE__': ASOF, '__ASOF__': asof,
                        '__LIMIT__': str(LIMIT), '__NATION__': esc(name), '__SLUG__': slug, '__SET__': mset,
                        '__SIGNIN__': esc(signin), '__GOV__': gov, '__BLUEPRINT__': esc(blueprint)},
-                {'nav': nav, 'icon': ICON, 'kpis': kpis, 'tabs': tabs, 'n-cap': str(len(cap)), 'n-al': str(len(al)),
+                {'nav': nav, 'icon': ICON, 'kpis': kpis, 'ratings': ratings(d), 'tabs': tabs, 'n-cap': str(len(cap)), 'n-al': str(len(al)),
                  'capbtn': btns(cnt['cap'], cap_lab, len(cap)), 'albtn': btns(cnt['al'], al_lab, len(al)),
                  'plbtn': btns(cnt['pl'], pl_lab, len(pl)), 'sets': setcards, 'data': page_data}, rootid)
     out = os.path.join(ROOT, 'pages', 'data-room-%s.html' % slug)
