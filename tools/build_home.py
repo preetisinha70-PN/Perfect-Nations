@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.11'  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
+VERSION = '16.12'  # 16.12: a deal read by a Perfect Nations Analysis says Analysis No. N on the newswire and the deal card (home-newswire v1.5, hero v9.4; State of Nations v12.0, Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.10: Perfect States is one slim row again, with a small flag: the 50 state chips leave the homepage, every state stays on perfectstates.com (home-blueprints v7.5; Preeti Sinha, Founder, 2 Dec 2026: "make the section about the 50 states much slimmer like it used to be")
 # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, Founder, 2 Dec 2026)
@@ -207,9 +207,10 @@ def deal_notes():
     deals = [x for x in son.get('deals') or [] if isinstance(x, dict) and isinstance(x.get('no'), int) and x['no'] > 0 and x.get('title')]
     for x in deals:
         own, u = str(x.get('url') or ''), str(x.get('wire') or '')
-        href = own if re.match(r'^https://[^\s"<>]+$', own) else '%s/state-of-nations/#deal-%02d' % (SITE, x['no'])
+        an = int(x.get('an') or 0) if x.get('kind') == 'deal' else 0  # v16.12: a Perfect Nations Analysis (State of Nations v12.0)
+        href = own if re.match(r'^https://[^\s"<>]+$', own) else ('%s/state-of-nations/#analysis-%d' % (SITE, an) if an else '%s/state-of-nations/#deal-%02d' % (SITE, x['no']))
         if re.match(r'^https://[^\s"<>]+$', u) and _key(u) not in out:
-            out[_key(u)] = [x['no'], str(x['title']), href]
+            out[_key(u)] = [x['no'], str(x['title']), href, an]
     return out
 
 
@@ -229,7 +230,7 @@ def wire_item(d, i, notes=None):
     if d.get('signal'):
         k += '<em class="pnnw-sig">%s</em>' % ascii_html(d['signal'])
     if n:
-        k += '<b class="pnnw-dn">Deal Note No. %02d</b>' % n[0]
+        k += '<b class="pnnw-dn">%s</b>' % (('Analysis No. %d' % n[3]) if len(n) > 3 and n[3] else ('Deal Note No. %02d' % n[0]))
     out.append('<p class="pnnw-k">%s</p>' % k)
     if d.get('figure'):
         out.append('<p class="pnnw-f">%s</p>' % ascii_html(d['figure']))

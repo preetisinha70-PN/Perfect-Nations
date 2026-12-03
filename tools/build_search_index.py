@@ -59,7 +59,7 @@ MORE = 200               # the most hidden words kept for one line
 SECTION = {'dl': '#bp-register', 'en': '#bp-enterprises', 'as': '#bp-assets'}
 
 GROUPS = [
-    ['bp', 'Blueprints'], ['dl', 'Deals'], ['pl', 'Pipeline'], ['dn', 'Deal Notes'], ['wi', 'Capital Wire'],
+    ['bp', 'Blueprints'], ['dl', 'Deals'], ['pl', 'Pipeline'], ['dn', 'Deal Notes and Analysis'], ['wi', 'Capital Wire'],
     ['co', 'Concepts'], ['nw', 'Newswire'], ['in', 'Instruments'], ['fu', 'Funders'], ['iv', 'Innovators'],
     ['en', 'Enterprises'], ['as', 'Assets'], ['pg', 'Pages'],
 ]
@@ -207,9 +207,11 @@ def build():
     # dn, co, wi: State of Nations
     son = load('data/state-of-nations.json')
     for d in son.get('deals', []):
-        add('dn', ni_name(d.get('nation', '')), d['title'], ' · '.join(s for s in [d.get('kicker', ''), d.get('standfirst', '')] if s),
-            '%s/state-of-nations/#deal-%s' % (SITE, d['no']), d.get('date', ''), d.get('figure', ''),
-            extra=more('deal note', ' '.join(d.get('standards', [])), d.get('caption', ''),
+        an = int(d.get('an') or 0) if d.get('kind') == 'deal' else 0  # State of Nations v12.0: a Perfect Nations Analysis
+        label = ('Analysis No. %d' % an) if an else ('Deal Note No. %02d' % int(d['no']))
+        add('dn', ni_name(d.get('nation', '')), d['title'], ' · '.join(s for s in [label, d.get('kicker', ''), d.get('standfirst', '')] if s),
+            '%s/state-of-nations/%s' % (SITE, ('#analysis-%d' % an) if an else ('#deal-%02d' % int(d['no']))), d.get('date', ''), d.get('figure', ''),
+            extra=more('perfect nations analysis' if an else 'deal note', ' '.join(d.get('standards', [])), d.get('caption', ''),
                        ' '.join(' '.join(t) for t in d.get('terms', []) if isinstance(t, list))))
     for d in son.get('dispatches', []):
         c = d.get('concept')
