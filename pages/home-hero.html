@@ -1,5 +1,7 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.3 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.4 - 2026-12-03
+v9.4 (3 Dec 2026), State of Nations v12.0: the deal card says "Analysis No. N" and Read the Analysis for a deal read by a
+  Perfect Nations Analysis.
 v9.3 (homepage v16.11, 2 Dec 2026), Preeti Sinha, Founder: "The search button is not doing anything when I hit return.
   It's just giving the blueprint choice." The search under the line ends with "Every deal and mention of" the words
   typed, which opens /search/?q= (every deal, Pipeline line, Deal Note and Newswire item), and Return opens it. The
@@ -1457,12 +1459,13 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
       if (x.figure) { dealIn.appendChild(mk('p', 'pnhg-dc__f', x.figure)); }
       dealIn.appendChild(mk('h3', 'pnhg-dc__h', noteUrl ? n[1] : (x.line || x.title || '')));
       var by = [];
-      if (noteUrl) { by.push('Deal Note No. ' + (n[0] < 10 ? '0' : '') + n[0]); }
+      var nLabel = n && +n[3] > 0 ? 'Analysis No. ' + (+n[3]) : (n ? 'Deal Note No. ' + (n[0] < 10 ? '0' : '') + n[0] : '');
+      if (noteUrl) { by.push(nLabel); }
       if (x.type) { by.push(x.type); }
       if (x.source) { by.push('Reported by ' + x.source); }
       if (by.length) { dealIn.appendChild(mk('p', 'pnhg-dc__by', by.join(' \u00b7 '))); }
       var acts = mk('div', 'pnhg-dc__acts');
-      if (noteUrl) { acts.appendChild(link('pnhg-dc__go', 'Read the Deal Note', noteUrl, 'Read Deal Note No. ' + n[0] + ' (opens in a new tab)')); }
+      if (noteUrl) { acts.appendChild(link('pnhg-dc__go', +n[3] > 0 ? 'Read the Analysis' : 'Read the Deal Note', noteUrl, 'Read ' + nLabel + ' (opens in a new tab)')); }
       if (src) {
         var a = link(noteUrl ? 'pnhg-dc__src' : 'pnhg-dc__go', noteUrl ? 'Source ' : 'Read the source ', src,
                      'Read the source' + (x.source ? ' at ' + x.source : '') + ' (opens in a new tab)');

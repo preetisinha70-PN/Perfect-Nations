@@ -790,6 +790,22 @@ def wire_title(t, hl):
     return ent(t)
 
 
+def dn_an(w):
+    """State of Nations v12.0: a Newswire item that opens a Perfect Nations Analysis carries its number ("dn_an")."""
+    try:
+        return int(w.get('dn_an') or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def dn_label(w):
+    return ('Analysis No. %d' % dn_an(w)) if dn_an(w) else ('Deal Note No. %02d' % int(w['dn']))
+
+
+def dn_href(w):
+    return ('#analysis-%d' % dn_an(w)) if dn_an(w) else ('#deal-%02d' % int(w['dn']))
+
+
 def has_dn(w):
     """v15.4: a Newswire item with its Deal Note (dn: the number; dn_title: the Perfect Nations headline; dn_figure)."""
     try:
@@ -836,9 +852,9 @@ def capital(d, p):
         tm = '<time datetime="%s">%s</time>' % (ent(w.get('date', '')), ent(w.get('label') or short_date(w.get('date'))))
         if has_dn(w):
             n = int(w['dn'])
-            wire.append('<li class="has-dn">%s<a href="%s#deal-%02d"><b>%s</b></a><span class="bpx-src"></span>'
-                        '<p class="bpx-wx"><b class="bpx-dn">Deal Note No. %02d</b>%s</p></li>'
-                        % (tm, SON_URL, n, wire_title(w['dn_title'], w.get('dn_figure')), n, ext_link(w)))
+            wire.append('<li class="has-dn">%s<a href="%s%s"><b>%s</b></a><span class="bpx-src"></span>'
+                        '<p class="bpx-wx"><b class="bpx-dn">%s</b>%s</p></li>'
+                        % (tm, SON_URL, dn_href(w), wire_title(w['dn_title'], w.get('dn_figure')), dn_label(w), ext_link(w)))
         else:
             wire.append('<li>%s<a href="%s" target="_blank" rel="noopener noreferrer"><b>%s</b></a><span class="bpx-src">%s</span>'
                         '<p class="bpx-wx"><i class="bpx-xl">External article</i></p></li>'
@@ -1572,8 +1588,8 @@ def newswire_formal(d, p):
         tm = '<time datetime="%s">%s</time>' % (ent(w.get('date', '')), ent(w.get('label') or short_date(w.get('date'))))
         if has_dn(w):
             n = int(w['dn'])
-            rows.append('<li%s>%s<a href="%s#deal-%02d">%s</a><span class="bpf-src"><b class="bpx-dn">Deal Note No. %02d</b>%s</span></li>'
-                        % (cls, tm, SON_URL, n, wire_title(w['dn_title'], w.get('dn_figure')), n, ext_link(w)))
+            rows.append('<li%s>%s<a href="%s%s">%s</a><span class="bpf-src"><b class="bpx-dn">%s</b>%s</span></li>'
+                        % (cls, tm, SON_URL, dn_href(w), wire_title(w['dn_title'], w.get('dn_figure')), dn_label(w), ext_link(w)))
         else:
             rows.append('<li%s>%s<a href="%s" target="_blank" rel="noopener noreferrer">%s</a><span class="bpf-src"><i class="bpx-xl">External article</i> %s</span></li>'
                         % (cls, tm, ent(https(w['url'])), wire_title(w['title'], w.get('highlight')), ent(w.get('source', ''))))

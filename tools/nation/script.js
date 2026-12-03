@@ -350,9 +350,10 @@
     var n = +w.dn > 0 && T(w.dn_title) ? +w.dn : 0, x = el('p', 'bpx-wx'), a;
     if (n) {
       li.className = 'has-dn';
-      a = el('a'); a.href = SON_URL + '#deal-' + pad(n); a.appendChild(titleB(w.dn_title, w.dn_figure)); li.appendChild(a);
+      var an = +w.dn_an > 0 ? +w.dn_an : 0; /* State of Nations v12.0: an item that opens a Perfect Nations Analysis */
+      a = el('a'); a.href = SON_URL + (an ? '#analysis-' + an : '#deal-' + pad(n)); a.appendChild(titleB(w.dn_title, w.dn_figure)); li.appendChild(a);
       li.appendChild(el('span', 'bpx-src', ''));
-      x.appendChild(el('b', 'bpx-dn', 'Deal Note No. ' + pad(n))); x.appendChild(extA(w));
+      x.appendChild(el('b', 'bpx-dn', an ? 'Analysis No. ' + an : 'Deal Note No. ' + pad(n))); x.appendChild(extA(w));
     } else {
       a = link(el('a'), w.url); a.appendChild(titleB(w.title, w.highlight)); li.appendChild(a);
       li.appendChild(el('span', 'bpx-src', w.source || ''));

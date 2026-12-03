@@ -5,6 +5,13 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v12.0 (3 Dec 2026), Preeti Sinha, Founder: "I don't understand Perfect Nations analysis section ? It is the same deal notes
+  as in the main section and wire ?", then "Yes make the 3 changes". (1) Separate names: the long pieces are Perfect
+  Nations Analysis No. 1, 2, 3 ... in their own series ("an" in data/state-of-nations.json; #analysis-N opens one, old
+  #deal-NN links still work); "Deal Note" means the short term-sheet notes only, and their one-line view reads The
+  Perfect Nations view. (2) No repetition: the Latest on the wire box is gone; the wire starts after the lead story.
+  (3) The Analysis column holds the Analyses alone, one landmark deal each week (No. 13, the US$7 billion IFC credit
+  insurance facility, 30 Nov 2026).
 v11.5 (2 Dec 2026), Preeti Sinha, Founder: "The State of Nations page needs a search button too." A search bar with a
   Search button sits under the dateline; the words typed open /search/?q= (every deal, Pipeline line, Deal Note and
   Newswire item), on Return or on Search. The search of the wire, further down, still filters the wire in place.
@@ -991,18 +998,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <article class="sn-top" id="snTop" aria-label="The lead story" data-url="<!--pn:top-url-->">
 <!--pn:top-->
           </article>
-          <div class="sn-brief">
-            <h2 class="sn-sect" id="sn-brief-h">Latest on the wire <span>Latest first</span></h2>
-            <ol class="sn-bl" id="snBList" aria-labelledby="sn-brief-h">
-<!--pn:brief-->
-            </ol>
-          </div>
         </div>
         <aside class="sn-side sn-pna" aria-labelledby="sn-dn-h">
           <div class="sn-pna__mast">
             <svg class="sn-pna__cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
             <h2 class="sn-pna__h" id="sn-dn-h">Perfect Nations Analysis</h2>
-            <p class="sn-pna__s">The landmark deals, in depth &middot; <b data-count-d><!--pn:n-deal--></b></p>
+            <p class="sn-pna__s">The week&#8217;s landmark deal, in depth &middot; <b data-count-d><!--pn:n-deal--></b></p>
           </div>
           <ol class="sn-dl" id="snDList">
 <!--pn:deals-->
@@ -1016,7 +1017,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <p class="sn-lead">Every development loan, bond, grant and guarantee, latest first. Each deal opens its Deal Note by Perfect Nations, with a term sheet. <b class="sn-nl">Nation-led</b> marks a deal a nation did itself for development.</p>
           <details class="sn-rm">
             <summary>Read more<span class="sn-sr"> about the wire</span></summary>
-            <div class="sn-rm__b"><p>A Deal Note is written by Perfect Nations from the published sources: the deal in brief, its term sheet and the Perfect Nations Analysis. Terms are only those the sources report; none is estimated. Deal Notes are not offers or investment advice, and Perfect Nations is not a party to the deals. Links marked <b>External article</b> open articles by other publishers, who write and own them; Perfect Nations does not endorse them. Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose. The lead story is the latest deal on the wire, so the front page changes with every new deal. The wire covers all 195 nations.</p></div>
+            <div class="sn-rm__b"><p>A Deal Note is written by Perfect Nations from the published sources: the deal in brief, its term sheet and the Perfect Nations view. Each week, a Perfect Nations Analysis reads the week&#8217;s landmark deal in depth. Terms are only those the sources report; none is estimated. Deal Notes are not offers or investment advice, and Perfect Nations is not a party to the deals. Links marked <b>External article</b> open articles by other publishers, who write and own them; Perfect Nations does not endorse them. Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose. The lead story is the latest deal on the wire, so the front page changes with every new deal, and the wire follows it. The wire covers all 195 nations.</p></div>
           </details>
         </div>
         <div class="sn-search">
@@ -1296,6 +1297,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
      are marked External article. */
   var dlist = document.getElementById('snDList'), dnotes = [], NOTES = {}, NOTE_URL = {}, W_URL = {};
   function noteOf(w) { return (w && NOTE_URL[w.url]) || null; }
+  /* v12.0: a Perfect Nations Analysis (a Deal Note of kind "deal" with "an") is numbered in its own series */
+  function aNo(d) { return d && d.kind === 'deal' && +d.an > 0 ? +d.an : 0; }
+  function noteLabel(d) { return aNo(d) ? 'Analysis No. ' + aNo(d) : 'Deal Note No. ' + pad(d.no); }
+  function noteHref(d) { return aNo(d) ? '#analysis-' + aNo(d) : '#deal-' + pad(d.no); }
   function extLink(w, cls) {
     var src = (w && w.source) || 'the publisher', a = link('', w.url, 'sn-ext' + (cls ? ' ' + cls : ''));
     a.appendChild(el('b', '', 'External article'));
@@ -1312,13 +1317,13 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function dealCard(d) {
     var li = el('li', 'sn-d'), no = +d.no;
-    li._d = d; li.setAttribute('data-no', String(no));
-    var k = el('p', 'sn-d__k'); k.appendChild(el('b', '', 'Deal Note No. ' + pad(no)));
+    li._d = d; li.setAttribute('data-no', String(no)); if (aNo(d)) { li.setAttribute('data-an', String(aNo(d))); }
+    var k = el('p', 'sn-d__k'); k.appendChild(el('b', '', noteLabel(d)));
     if (d.nation) { k.appendChild(el('span', '', d.nation)); }
     if (isDate(d.date)) { var t = el('time', '', shortDate(d.date)); t.setAttribute('datetime', d.date); k.appendChild(t); }
     li.appendChild(k);
     var h = el('h3'), a = el('a', '', d.title);
-    a.href = safe(d.url) ? d.url : '#deal-' + pad(no); h.appendChild(a); li.appendChild(h);
+    a.href = safe(d.url) ? d.url : noteHref(d); h.appendChild(a); li.appendChild(h);
     if (d.figure) { var f = el('p', 'sn-d__f'); f.appendChild(el('b', money(d.figure) ? 'is-money' : '', d.figure)); if (d.caption) { f.appendChild(el('span', '', d.caption)); } li.appendChild(f); }
     return li;
   }
@@ -1366,12 +1371,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   function openDeal(d, from) {
     var r = reader(), q = function (s) { return r.querySelector(s); };
     var k = q('.rd-k'); k.textContent = '';
-    k.appendChild(el('b', '', 'Deal Note No. ' + pad(d.no))); if (d.nation) { k.appendChild(el('span', '', d.nation)); }
+    k.appendChild(el('b', '', noteLabel(d))); if (d.nation) { k.appendChild(el('span', '', d.nation)); }
     if (d.kicker) { k.appendChild(el('span', '', d.kicker)); } if (isDate(d.date)) { k.appendChild(el('span', '', longDate(d.date))); }
     q('#snRdH').textContent = d.title; q('.rd-s').textContent = d.standfirst || '';
     var brief = q('.rd-brief'), dl = q('.rd-brief dl'); dl.textContent = '';
     brief.querySelector('p').textContent = 'The deal';
-    [['The challenge', d.challenge], ['Perfect Nations Analysis', d.advises || d.view]].forEach(function (x) {
+    [['The challenge', d.challenge], ['The Perfect Nations view', d.advises || d.view]].forEach(function (x) {
       if (!x[1]) { return; } var w = el('div'); w.appendChild(el('dt', '', x[0])); w.appendChild(el('dd', '', x[1])); dl.appendChild(w);
     });
     brief.hidden = !dl.children.length;
@@ -1398,7 +1403,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     var srcEl = q('.rd-src'); if (!srcEl.hidden && srcEl.firstChild) { srcEl.firstChild.nodeValue = 'External sources: '; }
     q('.rd-bp').hidden = true;
     var cta = q('.rd-cta'); cta.href = SITE + '/contact/?about=briefing'; cta.textContent = 'Request a Nation Briefing';
-    show(d, from, '#deal-' + pad(d.no));
+    show(d, from, noteHref(d));
   }
   function shut() {
     if (!rd) { return; }
@@ -1407,6 +1412,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     if (rdLast && rdLast.focus) { rdLast.focus(); }
   }
   function findCard(list, no) { var hit = null; list.forEach(function (c) { if (+c.getAttribute('data-no') === +no) { hit = c; } }); return hit; }
+  function byAnalysis(an) { for (var k in NOTES) { if (aNo(NOTES[k]) === +an) { return +k; } } var c = null; dnotes.forEach(function (x) { if ((x._d && aNo(x._d) === +an) || +x.getAttribute('data-an') === +an) { c = x; } }); return c ? +c.getAttribute('data-no') : 0; }
   function goDeal(no, from) {
     var d = NOTES[+no] || null;
     if (!d) { var c = findCard(dnotes, no); d = c && c._d ? c._d : null; }
@@ -1420,14 +1426,16 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return false;
   }
   root.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#solution-"],a[href^="#deal-"],a[href^="#dispatch-"],a[href^="#concept"]') : null; if (!a) { return; }
+    var a = e.target.closest ? e.target.closest('a[href^="#solution-"],a[href^="#deal-"],a[href^="#analysis-"],a[href^="#dispatch-"],a[href^="#concept"]') : null; if (!a) { return; }
     var h = a.getAttribute('href');
     if (/^#(concept|solution-)/.test(h)) { if (goConcept(h)) { e.preventDefault(); } return; }
+    var an = /^#analysis-(\d+)$/.exec(h); if (an) { var no = byAnalysis(an[1]); if (no && goDeal(no, a)) { e.preventDefault(); } return; }
     var m = /^#(deal|dispatch)-(\d+)$/.exec(h); if (m && goDeal(m[2], a)) { e.preventDefault(); }
   });
   function deepLink() {
     var h = window.location.hash || '';
     if (/^#(concept|solution-)/.test(h)) { goConcept(h, true); return; }
+    var an = /^#analysis-(\d+)$/.exec(h); if (an) { var no = byAnalysis(an[1]); if (no) { goDeal(no); } return; }
     var m = /^#(deal|dispatch)-(\d+)$/.exec(h); if (m) { goDeal(m[2]); }
   }
 
@@ -1438,7 +1446,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   /* the counts written into the page (the whole wire), kept until the live file is read */
   var W0 = +((root.querySelector('[data-count-w]') || {}).textContent || 0) || 0, N0 = +((/(\d+) nations/.exec(wCount ? wCount.textContent : '') || [])[1] || 0);
   var wires = [], WTOTAL = 0, WNATS = 0, wState = { q: '', region: 'all', type: 'all', all: false }, WIRE = null;
-  var TOPURL = '', BRIEF_N = phone ? 0 : 4, bl = document.getElementById('snBList');
+  var TOPURL = '', BRIEF_N = 0, bl = null; /* v12.0: no Latest on the wire box; the wire starts after the lead story */
   (function () { if (topEl) { TOPURL = topEl.getAttribute('data-url') || ''; } })();
   var EURO = String.fromCharCode(8364), POUND = String.fromCharCode(163);
   var MONEY_RX = new RegExp('(?:US\\$|USD ?|R\\$|\\$|' + EURO + '|EUR ?|' + POUND + '|KSh ?|Rs\\.? ?)\\d[\\d.,]*(?: ?(?:billion|million|trillion|bn|mn|tn|m|b)\\b)?|\\d[\\d.,]*(?: ?(?:billion|million|trillion|bn|mn)) (?:euros?|dollars?|yuan|pounds?)\\b', 'i');
@@ -1457,17 +1465,17 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     for (var i = 0; i < list.length && list[i].date === w.date; i++) { if (list[i].sovereign === true) { w = list[i]; break; } }
     var n = noteOf(w);
     TOPURL = w.url; topEl.setAttribute('data-url', w.url); topEl.textContent = '';
-    var k = el('p', 'sn-top__k'); if (n) { k.appendChild(el('b', 'sn-dn', 'Deal Note No. ' + pad(n.no))); }
+    var k = el('p', 'sn-top__k'); if (n) { k.appendChild(el('b', 'sn-dn', noteLabel(n))); }
     if (w.sovereign === true) { k.appendChild(el('b', 'sn-nl', 'Nation-led')); }
     if (w.type) { k.appendChild(el('span', '', w.type)); } if (w.where) { k.appendChild(el('span', '', w.where)); }
     topEl.appendChild(k);
     var h = el('h2'), acts = el('p', 'sn-top__acts');
     if (n) {
-      var ha = el('a', '', n.title); ha.href = '#deal-' + pad(n.no); h.appendChild(ha); topEl.appendChild(h);
+      var ha = el('a', '', n.title); ha.href = noteHref(n); h.appendChild(ha); topEl.appendChild(h);
       if (n.standfirst) { topEl.appendChild(el('p', 'sn-top__s', n.standfirst)); }
       if (n.figure) { var nf = el('p', 'sn-top__fig'); nf.appendChild(el('b', '', n.figure)); if (n.caption) { nf.appendChild(el('span', '', n.caption)); } topEl.appendChild(nf); }
       var ts = termSheet(n, 4); if (ts) { ts.classList.add('sn-ts--top'); topEl.appendChild(ts); }
-      var go = el('a', 'sn-btn', 'Read the Deal Note and term sheet'); go.href = '#deal-' + pad(n.no); acts.appendChild(go);
+      var go = el('a', 'sn-btn', aNo(n) ? 'Read the Analysis' : 'Read the Deal Note and term sheet'); go.href = noteHref(n); acts.appendChild(go);
     } else {
       h.appendChild(link(w.title, w.url)); topEl.appendChild(h);
       var f = figureOf(w.title);
@@ -1487,11 +1495,11 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     if (w.type) { k.appendChild(el('span', '', w.type)); } if (w.where) { k.appendChild(el('span', '', w.where)); }
     li.appendChild(k);
     var h = el('h3');
-    if (n) { var ha = el('a', '', n.title); ha.href = '#deal-' + pad(n.no); h.appendChild(ha); } else { h.appendChild(link(w.title, w.url)); }
+    if (n) { var ha = el('a', '', n.title); ha.href = noteHref(n); h.appendChild(ha); } else { h.appendChild(link(w.title, w.url)); }
     li.appendChild(h);
     var by = el('p', 'sn-w__by'), tm = el('time', '', shortDate(w.date)); tm.setAttribute('datetime', w.date); by.appendChild(tm);
     if (n) {
-      by.appendChild(el('span', 'sn-w__dn', 'Deal Note No. ' + pad(n.no)));
+      by.appendChild(el('span', 'sn-w__dn', noteLabel(n)));
       if (n.figure) { by.appendChild(el('b', money(n.figure) ? 'sn-w__fig is-money' : 'sn-w__fig', n.figure)); }
       li.appendChild(by);
       var x = el('p', 'sn-w__x'); x.appendChild(extLink(w)); li.appendChild(x);
@@ -1648,7 +1656,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       all.map(conOf).filter(Boolean).forEach(function (c) { f2.appendChild(conCard(c)); });
       ccl.textContent = ''; ccl.appendChild(f2); conArrange();
     }
-    var deals = (d.deals || []).concat(all.filter(function (x) { return !isDesign(x); })).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date) && x.kind !== 'note'; });
+    var deals = (d.deals || []).filter(function (x) { return x && +x.no > 0 && x.title && isDate(x.date) && aNo(x); });
     if (deals.length && dlist) {
       var seen = {}, f3 = document.createDocumentFragment();
       deals.forEach(function (x) { if (seen[x.no]) { return; } seen[x.no] = 1; f3.appendChild(dealCard(x)); });
@@ -1658,14 +1666,14 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function mergePosts(posts) {
     if (!posts || typeof posts.length !== 'number' || !dlist) { return; }
-    var have = {}, top = 0;
-    dnotes.forEach(function (c) { var d = c._d || {}; if (d.slug) { have[String(d.slug).toLowerCase().replace(/_/g, '-')] = 1; } if (d.url) { have[String(d.url).replace(/\/+$/, '').split('/').pop().replace(/_/g, '-')] = 1; } top = Math.max(top, +c.getAttribute('data-no') || 0); });
+    var have = {}, top = 0, topA = 0;
+    dnotes.forEach(function (c) { var d = c._d || {}; if (d.slug) { have[String(d.slug).toLowerCase().replace(/_/g, '-')] = 1; } if (d.url) { have[String(d.url).replace(/\/+$/, '').split('/').pop().replace(/_/g, '-')] = 1; } top = Math.max(top, +c.getAttribute('data-no') || 0); topA = Math.max(topA, aNo(d)); });
     var added = 0;
     posts.forEach(function (p) {
       var s = String(p.slug || '').toLowerCase().replace(/_/g, '-');
       if (!s || have[s] || !safe(p.link)) { return; }
-      top++; added++;
-      dlist.appendChild(dealCard({ no: top, slug: p.slug, nation: '', title: txt(p.title && p.title.rendered), date: String(p.date || '').slice(0, 10), url: p.link }));
+      top++; topA++; added++;
+      dlist.appendChild(dealCard({ no: top, kind: 'deal', an: topA, slug: p.slug, nation: '', title: txt(p.title && p.title.rendered), date: String(p.date || '').slice(0, 10), url: p.link }));
     });
     if (added) { dealArrange(); }
   }
