@@ -109,7 +109,7 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 
 def fold(text):
     """One alphabetical order across the site: letters only, accents set aside (Côte d’Ivoire with C, Türkiye with T),
-    on the request of Preeti Sinha, President and CEO, 21 November 2026."""
+    on the request of Preeti Sinha, Founder, 21 November 2026."""
     return ''.join(c for c in unicodedata.normalize('NFD', text) if not unicodedata.combining(c)).lower()
 
 

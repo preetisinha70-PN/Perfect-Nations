@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Perfect Nations Concepts: the ideas Perfect Nations proposes, not yet in place (from 30 November 2026).
 
-Preeti Sinha, President and CEO, 30 Nov 2026: "solutions are deal ideas proposed by Perfect Nations. For them to have
+Preeti Sinha, Founder, 30 Nov 2026: "solutions are deal ideas proposed by Perfect Nations. For them to have
 any merit someone will have to implement them." "Can the solutions have a place on the site but as ideas", "say
 concept by Perfect Nations". The label on each is "A Perfect Nations Concept"; the line under it reads "Open to any
 nation or financier to take forward. Not investment advice."
@@ -9,7 +9,7 @@ nation or financier to take forward. Not investment advice."
 A Concept is a designed Solution (data/state-of-nations.json, "dispatches", kind "design") that carries a "concept"
 block. Only those are published, free to everyone: the Concepts column of State of Nations, "Concepts for <Nation>"
 on the formal blueprints, and one line on each BASE page. The other designed Solutions stay drafts until the
-President and CEO approves them, by merging a pull request that adds their "concept" block.
+Founder approves them, by merging a pull request that adds their "concept" block.
 
 The "concept" block:
   no          the Concept number, its own series (1, 2, 3 ...)

@@ -2,7 +2,7 @@
 """Build the Enablers page (pages/enablers.html, root pn-enablers) from the deal index.
 
 Enablers are every development deal on record that serves none of the seven BASE standards directly (Preeti Sinha,
-President and CEO, 29 Nov 2026): governance and budget support, trade and business finance, resilience and recovery,
+Founder, 29 Nov 2026): governance and budget support, trade and business finance, resilience and recovery,
 transport and digital. The kinds and the exclusions live in data/enablers.json; the tagging in tools/deals_index.py.
 The page shares the design of the seven standard pages (src/standard.html). Counts, never sums.
 

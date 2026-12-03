@@ -1,5 +1,5 @@
 /* The three mandates of the ReDesign Studio, as a nation receives them (v2.2, 24 Nov 2026; v2.2: shared on request, see the end).
-   v2.0: lighter (about a quarter of the words) and livelier, in the same look (Preeti Sinha, President and CEO:
+   v2.0: lighter (about a quarter of the words) and livelier, in the same look (Preeti Sinha, Founder:
    "Keep the overall current great style ... Less wordy"): the answer first in one gold figure that counts up, the live
    tape of the nation's own deals, the seven stars of the logo filling to each standard, deal tombstones that turn over,
    steps on a drawn gold line, tap to open for the detail, a soft light that follows the cursor, swipe rows on phones.
@@ -251,7 +251,7 @@
 #R.md-js .md-rise:not(.is-in){ opacity:0; transform:translateY(18px); }
 
 /* ---------- phones: nothing scrolls sideways; rows of cards swipe ---------- */
-/* v2.2 shared on request (Preeti Sinha, President and CEO, 24 Nov 2026): what is inside, locked, and the request dialog */
+/* v2.2 shared on request (Preeti Sinha, Founder, 24 Nov 2026): what is inside, locked, and the request dialog */
 #R .md-pad{ display:inline-block; flex:none; width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.2em; }
 #R .md-lock__g{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(18px,3vw,48px); align-items:center; }
 #R .md-lock .md-eb .md-pad{ color:var(--gd); }

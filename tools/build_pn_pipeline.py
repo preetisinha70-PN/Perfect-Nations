@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the PN Pipeline (pages/pipeline.html, root pn-pipeline, and data/pn-pipeline.json) from the deal index.
 
-Preeti Sinha, President and CEO, 29 Nov 2026: "build the PN Pipeline of most interest to investment banks to earn fees
+Preeti Sinha, Founder, 29 Nov 2026: "build the PN Pipeline of most interest to investment banks to earn fees
 and those announced by sovereigns from all the 195 open blueprints". Three views of the 195 capital instruments
 registers, for public-sector and ESG bankers:
   1. Coming to market: the deals an investment bank arranges (sovereign bonds and funding plans; green, social and

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the three mandates of the ReDesign Studio for a nation, as the nation receives them (v1.0, 24 Nov 2026).
 
-Preeti Sinha, President and CEO, 24 Nov 2026: "What is the specific product a Nation Briefing, A Blueprint Lab and
+Preeti Sinha, Founder, 24 Nov 2026: "What is the specific product a Nation Briefing, A Blueprint Lab and
 A Sovereign Mandate would look like. Do all three for Barbados and publish them."
 
 Each mandate is one page, built from one design (tools/mandates/style.css) and the nation's words
@@ -16,7 +16,7 @@ No prices are shown ("Scope and fees are agreed in writing before any work begin
                                                          pages of their own; FILE (JSON) maps briefing, lab and
                                                          sovereign to the addresses the cross-links should use
 
-Shared on request (v2.2, Preeti Sinha, President and CEO, 24 Nov 2026: "Can we lock the pages of the three mandates
+Shared on request (v2.2, Preeti Sinha, Founder, 24 Nov 2026: "Can we lock the pages of the three mandates
 ... and put a dialog box to contact@perfectnations.com. I'm not ready to share these for free yet."): for a nation in
 LOCKED, each site page carries only its hero (what the mandate is, and the one figure) and, in place of the rest, the
 list of what is inside and Request access, which opens a dialog that writes to contact@perfectnations.com. The full
@@ -36,14 +36,14 @@ ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / 'tools' / 'mandates'
 PAGES = ROOT / 'pages'
 VERSION = '2.3'  # v2.3: Kenya, priced (floors/kenya.md, audited 25 Nov 2026) and locked like Barbados; the Sovereign Mandate links to contact/?about=commission
-# v2.2: v2.2: shared on request: the site shows the hero and a request dialog (Preeti Sinha, President and CEO, 24 Nov 2026)
-# v2.1: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
+# v2.2: v2.2: shared on request: the site shows the hero and a request dialog (Preeti Sinha, Founder, 24 Nov 2026)
+# v2.1: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
 KINDS = {
     'briefing': ('The Nation Briefing', 'nation-briefing', 'Mandate I: three hours, the Gap named and sized'),
     'lab': ('The Blueprint Lab', 'blueprint-lab', 'Mandate II: three days, the structure drawn'),
     'sovereign': ('The Sovereign Mandate', 'sovereign-mandate', 'Mandate III: end to end, a structure ready for market'),
 }
-NAMES = {'barbados': 'Barbados', 'kenya': 'Kenya'}  # v2.3: Kenya added (Preeti Sinha, President and CEO, 25 Nov 2026: "Let cost kenya and build its three mandate pages")
+NAMES = {'barbados': 'Barbados', 'kenya': 'Kenya'}  # v2.3: Kenya added (Preeti Sinha, Founder, 25 Nov 2026: "Let cost kenya and build its three mandate pages")
 LOCKED = {'barbados', 'kenya'}   # v2.2: nations whose mandate pages are shared on request; build with --open to publish in full
 CONTACT = 'contact@perfectnations.com'
 SHORT = {'briefing': 'Nation Briefing', 'lab': 'Blueprint Lab', 'sovereign': 'Sovereign Mandate'}
@@ -172,15 +172,15 @@ def build(slug, standalone=None, links=None, full=False):
                   'An illustration of what a nation receives from the ReDesign Studio: not commissioned by the Government of\n'
                   '%s; no terms agreed. Built by tools/build_mandates.py from tools/mandates/ (never edit this file by hand).\n'
                   'v2.2 (24 Nov 2026): shared on request. The site shows the hero, what is inside and Request access, which\n'
-                  'opens a dialog to contact@perfectnations.com; the rest is not in this file (Preeti Sinha, President and CEO:\n'
+                  'opens a dialog to contact@perfectnations.com; the rest is not in this file (Preeti Sinha, Founder:\n'
                   '"I am not ready to share these for free yet"). Built %s.\n'
                   'v2.0 (24 Nov 2026): lighter and livelier in the same look: the answer in one gold figure that counts up, the\n'
                   'live tape of the nation\'s deals, the seven stars of the logo filling to each standard, deal tombstones that turn\n'
                   'over, steps on a drawn gold line, tap to open, a light that follows the cursor, rows that swipe on phones (Preeti\n'
-                  'Sinha, President and CEO: "I find the whole site a bit word heavy ... Less wordy"; "Okay, let\'s go live").\n'
+                  'Sinha, Founder: "I find the whole site a bit word heavy ... Less wordy"; "Okay, let\'s go live").\n'
                   'v1.1 (24 Nov 2026): the section links keep their width on phones (they overlapped), and the theme no longer\n'
-                  'sets the headings in capitals (Preeti Sinha, President and CEO: "There is a problem with the text").\n'
-                  'v1.0 (24 Nov 2026, Preeti Sinha, President and CEO): the three mandates for %s, with AI after the finance.\n'
+                  'sets the headings in capitals (Preeti Sinha, Founder: "There is a problem with the text").\n'
+                  'v1.0 (24 Nov 2026, Preeti Sinha, Founder): the three mandates for %s, with AI after the finance.\n'
                   '=========================================================================== -->\n'
                   % (title.upper(), name.upper(), VERSION, date.today().isoformat(), slug, path, rid, line, name,
                      'locked, on request' if locked else 'in full', name))

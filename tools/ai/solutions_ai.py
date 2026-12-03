@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Now possible with Perfect Nations Intelligence: one line for each Solution Perfect Nations designs (Preeti Sinha, President and CEO, 24 Nov 2026).
+"""Now possible with Perfect Nations Intelligence: one line for each Solution Perfect Nations designs (Preeti Sinha, Founder, 24 Nov 2026).
 
     "I would like to bring SI back into Perfect Nations ... I believe SI can make the solutions to development
      challenges possible which were not feasible before."

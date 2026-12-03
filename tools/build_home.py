@@ -24,28 +24,28 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.9'  # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, President and CEO, 2 Dec 2026)
-# 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, President and CEO, 2 Dec 2026)
-# 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, President and CEO, 2 Dec 2026)
-# 16.6: the Perfect States plate opens perfectstates.com, its own website (blueprints v7.4; 2 Dec 2026). 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, President and CEO, 2 Dec 2026). 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, President and CEO, 2 Dec 2026)
-# 16.3: Perfect States returns: one slim row closes Blueprints of Nations, with the states open (home-blueprints v7.2; Preeti Sinha, President and CEO, 2 Dec 2026: "I would like to add back the 50 states of United States")
-# 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, President and CEO, 2 Dec 2026)
-# 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
-# 16.0: the PitchBook order (Preeti Sinha, President and CEO, 2 Dec 2026: "make it live"): the hero states "The development finance platform for every nation" over the golden planet, lit with the Capital Wire deals, with the search on the first screen (hero v9.0); then the Capital Wire, State of Nations, the platform, the Blueprints, the Concept of the week (home-concept), Membership (the portals open the Data Room) and the close, which now carries "Designing the Prosperity of Nations". One count on the page, the platform's: the tape and the newswire show the deal index.
+VERSION = '16.9'  # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
+# 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, Founder, 2 Dec 2026)
+# 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, Founder, 2 Dec 2026)
+# 16.6: the Perfect States plate opens perfectstates.com, its own website (blueprints v7.4; 2 Dec 2026). 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, Founder, 2 Dec 2026). 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, Founder, 2 Dec 2026)
+# 16.3: Perfect States returns: one slim row closes Blueprints of Nations, with the states open (home-blueprints v7.2; Preeti Sinha, Founder, 2 Dec 2026: "I would like to add back the 50 states of United States")
+# 16.2: State of Nations on the homepage reads in the Deal Note format of State of Nations and is about a quarter shorter (home-newswire v1.3; Preeti Sinha, Founder, 2 Dec 2026)
+# 16.1: the platform eyebrow reads "The development finance platform" (home-platform v1.5; Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
+# 16.0: the PitchBook order (Preeti Sinha, Founder, 2 Dec 2026: "make it live"): the hero states "The development finance platform for every nation" over the golden planet, lit with the Capital Wire deals, with the search on the first screen (hero v9.0); then the Capital Wire, State of Nations, the platform, the Blueprints, the Concept of the week (home-concept), Membership (the portals open the Data Room) and the close, which now carries "Designing the Prosperity of Nations". One count on the page, the platform's: the tape and the newswire show the deal index.
 # 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
 # 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
-# 15.4: State of Nations and the Blueprints sit directly under the Capital Wire, before the platform; the hero line names Perfect Nations a new-age sovereign advisory firm (hero v8.4; Preeti Sinha, President and CEO, 30 Nov 2026)
+# 15.4: State of Nations and the Blueprints sit directly under the Capital Wire, before the platform; the hero line names Perfect Nations a new-age sovereign advisory firm (hero v8.4; Preeti Sinha, Founder, 30 Nov 2026)
 # 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
 # 14.1: Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
 # 14.0: for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
 # move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
 # Imagine, Now possible, the Solutions, Governance first, What we do and the close leave the homepage; their parts stay in
-# pages/ and return with one line in ORDER (Preeti Sinha, President and CEO, 28 Nov 2026).
-# 13.4: the hero globe's borders are fine engraved bronze lines, not thick dark ones (hero v8.2; the President and CEO, 24 Nov 2026)
-# 13.3: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
-# 13.2: Now possible: AI joins innovative finance; a slim band before the Solutions, the AI line on each Solution, and AI in Governance first and the Cup (Preeti Sinha, President and CEO, 24 Nov 2026)
+# pages/ and return with one line in ORDER (Preeti Sinha, Founder, 28 Nov 2026).
+# 13.4: the hero globe's borders are fine engraved bronze lines, not thick dark ones (hero v8.2; the Founder, 24 Nov 2026)
+# 13.3: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
+# 13.2: Now possible: AI joins innovative finance; a slim band before the Solutions, the AI line on each Solution, and AI in Governance first and the Cup (Preeti Sinha, Founder, 24 Nov 2026)
 # 13.1: Palestine links to /blueprints/state-of-palestine/ (hero v8.1, nations menu v3.2), 21 Nov 2026
-# 13.0: the Mission, the hero, Governance first, Imagine, the Studio and the Solutions name innovative financing for development alone; no Steward named (the President and CEO, 16 Nov 2026)
+# 13.0: the Mission, the hero, Governance first, Imagine, the Studio and the Solutions name innovative financing for development alone; no Steward named (the Founder, 16 Nov 2026)
 # v12.5: the globe draws the borders of newly opened nations at their raised height (hero v7.9; the Steward-General, 11 Nov 2026)
 # v12.4: Governance first: one line on great local leadership, honest, dedicated and committed to basic standards of living for every citizen (the Steward-General, 11 Nov 2026)
 # v12.3: the globe's borders are thin dark ribbons, clear on phones (hero v7.8; the Steward-General, 11 Nov 2026)
