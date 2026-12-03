@@ -344,7 +344,7 @@ def analysis(d, private):
     if conv:
         bound = Counter(r[4] for r in conv)
         mine = [r for r in conv if r[0] == name]
-        groups = [('Ocean', 'Nature'), ('Energy',), ('Water',), ('Health',), ('Education',), ('Development',)]
+        groups = sorted([('Ocean', 'Nature'), ('Energy',), ('Education',), ('Water',), ('Health',), ('Development',)], key=lambda g: -sum(bound[x] for x in g))
         chips = ''.join('<span class="dr-chip">%s<em>%d</em></span>' % (esc(' or '.join(g).lower().capitalize() if len(g) > 1 else g[0]), sum(bound[x] for x in g))
                         for g in groups if sum(bound[x] for x in g))
         chips += '<span class="dr-chip is-none">Food<em>0</em></span>'
