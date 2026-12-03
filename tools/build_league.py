@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 from build_standards import esc, ICONS, SVG  # noqa: E402
 
-VERSION = '1.4'  # 1.4: the Pipeline joins the data menu (30 Nov 2026). 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
+VERSION = '1.5'  # 1.5: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.4: the Pipeline joins the data menu (30 Nov 2026). 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
 ASOF = '2026-11-29'
 STD = di.STANDARDS
 MIN_NATIONS = 2

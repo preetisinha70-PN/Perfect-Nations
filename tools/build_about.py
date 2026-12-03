@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.8'  # 14.8: her title reads Founder, not President and CEO (Preeti Sinha, 2 Dec 2026).  # 14.7: the platform shows the two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year), in place of the Investor and Deal Maker Portals (Preeti Sinha, Founder, 2 Dec 2026). 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.9'  # 14.9: the Perfect Nations(R) Wire (3 Dec 2026)  # 14.8: her title reads Founder, not President and CEO (Preeti Sinha, 2 Dec 2026).  # 14.7: the platform shows the two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year), in place of the Investor and Deal Maker Portals (Preeti Sinha, Founder, 2 Dec 2026). 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
@@ -98,7 +98,7 @@ def numbers_block(c):
 
 def platform_block(c):
     tiles = [
-        ('01', 'State of Nations', 'The newswire for development finance, every Monday.', '%d deals on the wire' % c['wire'], 'state-of-nations', ''),
+        ('01', 'State of Nations', 'The Perfect Nations&#174; Wire for development finance, every Monday.', '%d deals on the Perfect Nations&#174; Wire' % c['wire'], 'state-of-nations', ''),
         ('02', 'League Tables', 'Development finance, ranked by funder, standard, region and nation.', '%d funders ranked' % c['funders'], 'league-tables', ''),
         ('03', 'Funder Profiles', 'Every funder: its deals, the nations it reaches and the standards it finances.', '%d profiles' % c['funders'], 'funders', ''),
         ('04', 'Innovator Profiles', 'AI, robotics and the enterprises already closing the gaps, each with its source.', '%d innovators' % c['innovators'], 'innovators', ''),

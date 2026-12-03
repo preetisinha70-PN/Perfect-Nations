@@ -1,5 +1,6 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v23.2 EARTHRISE - 2026-12-03
+PERFECT NATIONS - CUSTOM HEADER - v23.3 EARTHRISE - 2026-12-03
+v23.3 (Preeti Sinha, Founder, 3 Dec 2026: "Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire"): State of Nations reads The Perfect Nations(R) Wire for development finance; the search names it; The Pipeline reads Development finance deals before they close.
 v23.2 (Preeti Sinha, Founder, 3 Dec 2026: "How do I log in. How does one login after paying fees", then "Yes" to a Sign in
   in the header): Sign in sits in the bar beside Subscribe free on laptops, and alone beside the menu on phones. It opens
   /login/; for a member already signed in (WordPress puts logged-in on the body) it reads My account and opens
@@ -590,9 +591,9 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         <div class="pn-hd__grp pn-hd__grp--do">
           <p class="pn-hd__gh" id="pn-hd-g1">The platform</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g1">
-            <li><a href="https://perfectnations.com/state-of-nations/"><span class="pn-hd__gn">01</span><span class="pn-hd__gt">State of Nations<small>The newswire for development finance</small></span></a></li>
+            <li><a href="https://perfectnations.com/state-of-nations/"><span class="pn-hd__gn">01</span><span class="pn-hd__gt">State of Nations<small>The Perfect Nations&#174; Wire for development finance</small></span></a></li>
             <li><a href="https://perfectnations.com/league-tables/"><span class="pn-hd__gn">02</span><span class="pn-hd__gt">League Tables<small>Development finance, ranked</small></span></a></li>
-            <li><a href="https://perfectnations.com/pipeline/"><span class="pn-hd__gn">03</span><span class="pn-hd__gt">The Pipeline<small>Sovereign deals before they close, and the debt falling due</small></span></a></li>
+            <li><a href="https://perfectnations.com/pipeline/"><span class="pn-hd__gn">03</span><span class="pn-hd__gt">The Pipeline<small>Development finance deals before they close, and the debt falling due</small></span></a></li>
             <li><a href="https://perfectnations.com/funders/"><span class="pn-hd__gn">04</span><span class="pn-hd__gt">Funder Profiles<small>Every funder: its deals, nations and standards</small></span></a></li>
             <li><a href="https://perfectnations.com/innovators/"><span class="pn-hd__gn">05</span><span class="pn-hd__gt">Innovator Profiles<small>AI, robotics and enterprises already closing the gaps</small></span></a></li>
             <li><a href="https://perfectnations.com/food/"><span class="pn-hd__gn">06</span><span class="pn-hd__gt">BASE: the seven standards<small>Basic Standards for Everyone, from food to livelihood</small></span></a></li>
@@ -756,7 +757,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     ];
     var EXTRA = [];        /* the Letters to the Nations, from the live pages list */
     var live = null;       /* slug: true for a published blueprint */
-    var KIND = { dl: 'Deal', pl: 'Pipeline', dn: 'Deal Note', wi: 'Capital Wire', co: 'Concept', nw: 'Newswire', 'in': 'Instrument', fu: 'Funder', iv: 'Innovator', en: 'Enterprise', as: 'Asset' };
+    var KIND = { dl: 'Deal', pl: 'Pipeline', dn: 'Deal Note', wi: 'Perfect Nations\u00ae Wire', co: 'Concept', nw: 'Perfect Nations\u00ae Wire', 'in': 'Instrument', fu: 'Funder', iv: 'Innovator', en: 'Enterprise', as: 'Asset' };
     var IX = null, IXR = null, ixState = 0;   /* the search index: 0 not asked, 1 loading, 2 ready, 3 not reachable */
     function norm(s){
       s = String(s || '');
@@ -876,7 +877,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       out = out.concat(d.top);
       if(ixState !== 2 || total || named){
         out.push({ t: ixState === 2 ? 'See all ' + total.toLocaleString('en-US') + (total === 1 ? ' result' : ' results') + ' for \u201c' + raw.replace(/^\s+|\s+$/g, '') + '\u201d'
-                                    : 'Search every deal and newswire for \u201c' + raw.replace(/^\s+|\s+$/g, '') + '\u201d',
+                                    : 'Search every deal and the Perfect Nations\u00ae Wire for \u201c' + raw.replace(/^\s+|\s+$/g, '') + '\u201d',
                    u: SITE + '/search/?q=' + encodeURIComponent(raw.replace(/^\s+|\s+$/g, '')), k: '', all: true });
       }
       return out;
