@@ -701,7 +701,7 @@ def what_we_do(d):
         '</div></section>' % (ent(name), ent(name), lis, SEAL))
 
 
-def assets(d):
+def assets(d, ledger=True):
     a = d.get('assets') or {}
     name = d['nation']
     pics = bool(a.get('pictures'))  # v15.0 test: picture cards, switched on per nation (Austria first, 21 Nov 2026)
@@ -739,12 +739,13 @@ def assets(d):
         '<div class="bpx-head"><div>%s<h2 class="bpx-h2" id="bp-assets-h">%s</h2></div>'
         '<p class="bpx-lead">%s</p></div>'
         '<ul class="bpx-acards%s" data-n="%d">%s</ul>%s'
-        '<div class="bpx-foot"><a class="bpx-link" href="#bp-sources">Every figure, with its source</a>'
-        '<a class="bpx-link" href="https://perfectnations.com/sovereign-assets/" target="_blank" rel="noopener noreferrer">The sovereign asset ledger</a></div>'
+        '<div class="bpx-foot"><a class="bpx-link" href="#bp-sources">Every figure, with its source</a>%s</div>'
         '</div></section>' % (step_eb('01', 'Assets', 'The cup', 'Sovereign Assets'),
                               ent(a.get('heading') or 'Five assets no balance sheet counts.'), lead,
                               ' bpx-acards--pics' if pics else '', len(cards), ''.join(cards),
-                              '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p>' % (WORDS[len(cards)].lower() if len(cards) < len(WORDS) else len(cards)) if pics else ''))
+                              '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p>' % (WORDS[len(cards)].lower() if len(cards) < len(WORDS) else len(cards)) if pics else '',
+                              # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Remove sovereign asset ledger" on the formal blueprints
+                              '<a class="bpx-link" href="https://perfectnations.com/sovereign-assets/" target="_blank" rel="noopener noreferrer">The sovereign asset ledger</a>' if ledger else ''))
 
 
 def stew_face(photo, steward):
@@ -1649,8 +1650,9 @@ def dataroom_formal(d, p, flagship=False):
         '<h2 class="bpx-h2" id="bp-dr-h">The full blueprint of %s.</h2>'
         '<p class="bpx-lead">For those who will finance %s. The Observer Portal shows a first look; the Deal Maker Portal shows everything.</p>'
         '<ul class="bpf-rooms">%s</ul>'
-        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Join as a Deal Maker</a>'
-        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a></div>%s</div></div>'
+        # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "first one join the observer portal second one join the deal maker portal"
+        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>'
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div>%s</div></div>'
         '</div></section>'
         % (' bpf-dr__grid--solo' if not gap else '', gap, ent(name), ent(name),
            ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms), gov))
@@ -1920,7 +1922,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         protocol_band(d, slug, milestone_formal(p)),
         newswire_formal(d, p),
         record_formal(d),
-        assets(d),
+        assets(d, False),
         symbols_formal(d),
         RULE,
         stars_formal(d, p),
@@ -1934,7 +1936,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         hero_formal(d, p),
         protocol_band(d, slug),
         newswire_formal(d, p),
-        assets(d),
+        assets(d, False),
         symbols_formal(d),
         RULE,
         concepts_formal(d, son),
