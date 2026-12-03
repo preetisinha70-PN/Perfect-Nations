@@ -61,8 +61,8 @@ MORE = 200               # the most hidden words kept for one line
 SECTION = {'dl': '#bp-register', 'en': '#bp-enterprises', 'as': '#bp-assets'}
 
 GROUPS = [
-    ['bp', 'Blueprints'], ['dl', 'Deals'], ['pl', 'Pipeline'], ['dn', 'Deal Notes and Analysis'], ['wi', 'Capital Wire'],
-    ['co', 'Concepts'], ['nw', 'Newswire'], ['in', 'Instruments'], ['fu', 'Funders'], ['iv', 'Innovators'],
+    ['bp', 'Blueprints'], ['dl', 'Deals'], ['pl', 'Pipeline'], ['dn', 'Deal Notes and Analysis'], ['wi', 'Perfect Nations® Wire'],
+    ['co', 'Concepts'], ['in', 'Instruments'], ['fu', 'Funders'], ['iv', 'Innovators'],
     ['en', 'Enterprises'], ['as', 'Assets'], ['pg', 'Pages'],
 ]
 PIPE = {'c': ('Coming to market', '#pl-coming'), 'w': ('Falling due', '#pl-wall'), 'x': ('Comparable deal', '#pl-comps')}
@@ -243,7 +243,7 @@ def build():
             if not https(u) or u in seen_url:
                 continue
             seen_url.add(u)
-            add('nw', ni, it.get('title', ''), it.get('source', ''), u, it.get('date', ''),
+            add('wi', ni, it.get('title', ''), it.get('source', ''), u, it.get('date', ''),  # the Perfect Nations(R) Wire, by nation (3 Dec 2026)
                 extra=more(it.get('dn_title', ''), 'deal note %s' % it['dn'] if it.get('dn') else ''))
     for s in sorted(nations):
         newswire(s, nations[s].get('newswire', []))

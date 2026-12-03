@@ -3,15 +3,16 @@
   "name": "Connecticut",
   "abbr": "CT",
   "fips": "09",
-  "version": "1.3",
-  "updated": "2026-11-25",
+  "version": "1.4",
+  "updated": "2026-12-03",
   "county_word": "planning regions",
   "about": "The blueprint of Connecticut (perfectnations.com/perfect-states/connecticut/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/connecticut/ and data/us-states.json. Since 2022 the Census Bureau reports Connecticut by nine planning regions in place of its eight former counties; the map follows the Census. No figure is estimated.",
   "notes": [
     "v1.2: the blueprint moves to its own website, perfectstates.com/connecticut/ (Preeti Sinha, Founder, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.1: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, Founder, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
     "v1.0: Perfect Connecticut, a Perfect States blueprint (Preeti Sinha, Founder, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
-    "v1.3: the tone of perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording."
+    "v1.3: the tone of perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording.",
+    "v1.4: the $68.7bn of the pension and trust funds is now sourced to the Office of the Treasurer itself (11 March 2026), in place of a news article; the funds are six state pension funds and thirteen trust funds, as the Treasurer states (9 September 2026). Perfect States Steward, 3 Dec 2026."
   ],
   "hero": {
     "eyebrow": "Perfect Connecticut · Perfect States",
@@ -46,7 +47,7 @@
         "figure": "$68.7bn",
         "money": true,
         "name": "The pension and trust funds",
-        "line": "The Connecticut Retirement Plans and Trust Funds, eight public plans and twelve trusts, invested for teachers and public workers.",
+        "line": "The Connecticut Retirement Plans and Trust Funds, six state pension funds and thirteen trust funds, invested for teachers and public workers.",
         "src": "crptf",
         "lead": true
       },
@@ -290,9 +291,10 @@
       "short": "HUD, 2025"
     },
     "crptf": {
-      "label": "Chief Investment Officer (ai-CIO), Connecticut Pension Returns 14.2% in 2025: Connecticut Retirement Plans and Trust Funds assets of $68.7 billion at 31 December 2025 (March 2026)",
-      "url": "https://www.ai-cio.com/?p=103694",
-      "short": "ai-CIO, 2026"
+      "label": "Office of the Treasurer, Connecticut Pension Funds Achieve 14.0% Returns in Calendar Year 2025 (11 March 2026): total assets under management of $68.7 billion at 31 December 2025; Office of the Treasurer, Treasurer Russell Announces Connecticut Pension Funds Generated Returns of 15.1% in Fiscal Year 2026 (9 September 2026): six state pension funds and thirteen state trust funds",
+      "url": "https://portal.ct.gov/ott/newsroom/news/news-releases/ct-pension-funds-achieve-14-percent-returns-in-calendar-year-2025",
+      "url2": "https://portal.ct.gov/ott/newsroom/news/news-releases/treasurer-russell-announces-connecticut-pension-funds-generated-returns-of-15-in-fiscal-year-2026",
+      "short": "State Treasurer, 2026"
     },
     "brf": {
       "label": "Office of the State Comptroller, Letter of the First, 1 July 2026: Budget Reserve Fund at its statutory cap of $4.33 billion (18% of net General Fund appropriations)",

@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from build_league import base_parts, nav, fill  # noqa: E402
 from build_standards import esc, SVG  # noqa: E402
 
-VERSION = '1.1'   # v1.1 (3 Dec 2026): every deal is a locked line, its name, nation and date only; the terms open in the Deal Maker Portal  # v1.0 (2 Dec 2026): every deal, Pipeline line, Deal Note and Newswire; Deal Maker lines locked
+VERSION = '1.2'   # v1.2 (3 Dec 2026): the Capital Wire and the Newswires are one group, the Perfect Nations(R) Wire  # v1.1 (3 Dec 2026): every deal is a locked line, its name, nation and date only; the terms open in the Deal Maker Portal  # v1.0 (2 Dec 2026): every deal, Pipeline line, Deal Note and Newswire; Deal Maker lines locked
 DATE = '2026-12-03'
 REPO = 'preetisinha70-PN/perfect-nations'
 FEED = ' '.join(['https://raw.githubusercontent.com/%s/main/data/search-index.json' % REPO,
@@ -44,7 +44,7 @@ def main():
         ('lines', c['lines'], 'lines on record, all searchable'),
         ('dl', c['dl'], 'deals on record; their terms in the Deal Maker Portal'),
         ('pl', c['pl'], 'Pipeline lines free; every line in the Deal Maker Portal'),
-        ('news', c['nw'] + c['wi'], 'Newswire and Capital Wire items'),
+        ('news', c.get('nw', 0) + c['wi'], 'Perfect Nations® Wire items'),
     ])
     tabs = ['<button class="sr-tab" type="button" data-g="all" data-l="all" aria-pressed="true">All <em>%s</em></button>'
             % '{:,}'.format(c['lines'])]
