@@ -363,6 +363,7 @@ def header(states):
           <li class="ps-only-phone"><a class="ps-drop__all" href="%s/">Perfect Nations</a></li>
         </ul>
       </details>
+      <a class="ps-only-laptop" href="/statehouse-wire/">Statehouse Wire</a>
       <a class="ps-only-laptop" href="/about/">About</a>
       <a class="ps-only-laptop" href="%s/">Perfect Nations</a>
       <a class="ps-cta ps-only-laptop" href="/contact/">Contact</a>
@@ -375,6 +376,7 @@ def header(states):
           <p class="ps-menu__none" hidden>No state by that name.</p>
           <ul class="ps-menu__l">
             <li><a href="/#pnus-list">The 50 states</a></li>
+            <li><a href="/statehouse-wire/">The Statehouse Wire</a></li>
             <li><a href="/about/">About Perfect States</a></li>
             <li><a href="%s/">Perfect Nations</a></li>
           </ul>
@@ -418,7 +420,7 @@ def footer(states):
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
       <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
-    <div><p class="ps-ft__k">Perfect States</p><ul><li><a href="/#pnus-list">The 50 state blueprints</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
+    <div><p class="ps-ft__k">Perfect States</p><ul><li><a href="/#pnus-list">The 50 state blueprints</a></li><li><a href="/statehouse-wire/">The Statehouse Wire</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
       <li><a href="%s/">Perfect Nations</a></li>
       <li><a href="%s/blueprints/united-states/">The United States blueprint</a></li>
@@ -430,7 +432,18 @@ def footer(states):
 </footer>''' % (mark('ps-mark'), PN, PN, PN, PN, date.today().year)
 
 
+WIRE_LAB = re.compile(r'<p class="pnfx-lab"><b>.*?</b><i><span class="pnfx-dot"></span>The wire &middot; (\d+) stories</i></p>', re.S)
+
+
+def wire_label(body):
+    """The moving tape on the home page and the blueprints names The Statehouse Wire and opens its page."""
+    body = body.replace('aria-label="Investment news of the open Perfect States"', 'aria-label="The Statehouse Wire"')
+    return WIRE_LAB.sub(lambda m: '<a class="pnfx-lab" href="/statehouse-wire/" style="text-decoration:none"><b>The Statehouse Wire</b>'
+                        '<i><span class="pnfx-dot"></span>%s stories &middot; See all</i></a>' % m.group(1), body)
+
+
 def document(path, title, desc, body, states):
+    body = wire_label(body)
     url = SITE + path
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url, 'description': desc,
                      'isPartOf': {'@type': 'WebSite', 'name': 'Perfect States', 'url': SITE + '/'},
@@ -577,6 +590,141 @@ def contact():
 </script>''' % (opts, tops, CONTACT_TO, CONTACT_TO, CONTACT_TO, CONTACT_TO, CONTACT_TO)
 
 
+# The Statehouse Wire (Preeti Sinha, Founder, 3 Dec 2026: "build a new page with a newswire like in PN";
+# she named it "The Statehouse Wire"). Every item comes from data/us/state-wire.json: dated, with its figure as
+# published, one line, the kind and the source with its link. Nothing on this page is estimated.
+WIRE_GROUPS = [('bonds', 'Bonds'), ('ratings', 'Ratings'), ('funds', 'Grants and funds'), ('budgets', 'Budgets')]
+FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+               'November', 'December']
+
+
+def wire_group(kind):
+    k = kind.lower()
+    if 'rating' in k:
+        return 'ratings'
+    if 'surplus' in k or 'budget' in k:
+        return 'budgets'
+    if 'bond' in k or 'note' in k or 'securitization' in k:
+        return 'bonds'
+    return 'funds'
+
+
+def statehouse_wire(states):
+    doc = us_extras.wire()
+    items = doc['items']
+    open_slugs = dict(states)
+    flags = us_extras.symbols()['states']
+    counts = {}
+    rows, month = [], None
+    for it in items:
+        g = wire_group(it['type'])
+        counts[g] = counts.get(g, 0) + 1
+        m = it['date'][:7]
+        if m != month:
+            if month is not None:
+                rows.append('</ol>')
+            y, mo = m.split('-')
+            rows.append('<h2 class="psw-m" data-m="%s">%s %s</h2><ol class="psw-l">' % (m, FULL_MONTHS[int(mo) - 1], y))
+            month = m
+        name = ent(it['state'])
+        flag = '<img src="%s" alt="" width="30" height="20" loading="lazy" decoding="async">' % (
+            us_extras.FLAGCDN % flags[it['slug']]['flag']) if it['slug'] in flags else ''
+        state = ('<a class="psw-s" href="/%s/">%s%s</a>' % (it['slug'], flag, name)) if it['slug'] in open_slugs \
+            else '<span class="psw-s">%s%s</span>' % (flag, name)
+        sig = ' <span class="psw-sig">%s</span>' % ent(it['signal']) if it.get('signal') else ''
+        rows.append('''<li class="psw-i" data-g="%s">
+  <p class="psw-d"><time datetime="%s">%s</time></p>
+  <div class="psw-b">
+    <p class="psw-top">%s<span class="psw-k">%s</span>%s</p>
+    <p class="psw-f">%s</p>
+    <p class="psw-t">%s</p>
+    <p class="psw-src">Source: <a href="%s">%s</a></p>
+  </div>
+</li>''' % (g, it['date'], us_extras.when(it['date']), state, ent(it['type']), sig, ent(it['figure']), ent(it['line']),
+             ent(it['url']), ent(it['source'])))
+    if month is not None:
+        rows.append('</ol>')
+    n_states = len(set(it['slug'] for it in items))
+    chips = '<button type="button" class="psw-c is-on" data-g="">All <b>%d</b></button>' % len(items) + ''.join(
+        '<button type="button" class="psw-c" data-g="%s">%s <b>%d</b></button>' % (g, lab, counts.get(g, 0))
+        for g, lab in WIRE_GROUPS if counts.get(g))
+    return '''<style>
+.psw-h{ background:#0A3161; color:#F4ECD8; }
+.psw-h__in{ max-width:1100px; margin:0 auto; padding:clamp(36px,7vw,72px) clamp(16px,4vw,48px) clamp(28px,5vw,48px); }
+.psw-h p.psw-kk{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:rgba(244,236,216,.75); }
+.psw-h p.psw-kk i{ display:inline-block; width:9px; height:9px; margin-right:9px; border-radius:50%%; background:#B31942; box-shadow:0 0 0 4px rgba(179,25,66,.25); vertical-align:1px; }
+.psw-h h1{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.6rem,7vw,4.6rem); line-height:.95; letter-spacing:.005em; }
+.psw-h p.psw-lead{ margin:16px 0 0; max-width:60ch; font-size:clamp(1.05rem,2vw,1.2rem); line-height:1.55; color:rgba(244,236,216,.86); }
+.psw-n{ display:flex; flex-wrap:wrap; gap:14px 40px; margin:26px 0 0; padding:18px 0 0; list-style:none; border-top:1px solid rgba(244,236,216,.2); }
+.psw-n li{ font-size:.95rem; color:rgba(244,236,216,.75); }
+.psw-n b{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:2rem; line-height:1.05; color:#F4ECD8; }
+.psw{ max-width:1100px; margin:0 auto; padding:clamp(22px,4vw,40px) clamp(16px,4vw,48px) clamp(40px,6vw,64px); }
+.psw-cs{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 6px; position:sticky; top:64px; z-index:5; padding:10px 0; background:#F4ECD8; }
+.psw-c{ font:inherit; cursor:pointer; border:1px solid rgba(10,49,97,.3); background:transparent; color:#0A3161; border-radius:999px; padding:8px 14px 7px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.psw-c b{ margin-left:6px; opacity:.6; }
+.psw-c.is-on{ background:#0A3161; border-color:#0A3161; color:#F4ECD8; }
+.psw-m{ margin:26px 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.82rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#B31942; }
+.psw-l{ margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.psw-l[hidden],.psw-m[hidden]{ display:none; }
+.psw-i{ display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; background:#fff; border-radius:14px; border-top:3px solid #0A3161; box-shadow:0 1px 0 rgba(10,49,97,.12); }
+.psw-i[hidden]{ display:none; }
+.psw-d{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#B31942; }
+.psw-b{ display:flex; flex-direction:column; flex:1; }
+.psw-src{ margin-top:auto !important; padding-top:10px; }
+.psw-b p{ margin:0; }
+.psw-top{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+.psw-s{ display:inline-flex; align-items:center; gap:8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.15rem; font-weight:700; color:#0A3161; text-decoration:none; }
+a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
+.psw-s img{ width:30px; height:20px; border-radius:2px; box-shadow:0 0 0 1px rgba(10,49,97,.2); object-fit:cover; }
+.psw-k{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#3B475A; padding:4px 9px 3px; border-radius:999px; background:#F4ECD8; }
+.psw-sig{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#fff; padding:4px 9px 3px; border-radius:999px; background:#B31942; }
+.psw-f{ margin-top:8px !important; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.9rem; font-weight:700; line-height:1; color:#0A3161; }
+.psw-t{ margin-top:6px !important; font-size:1.08rem; line-height:1.45; color:#0E1B2E; }
+.psw-src{ font-size:.88rem; color:#3B475A; }
+.psw-src a{ color:#1B4F8F; }
+.psw-note{ margin:34px 0 0; padding:18px 20px; border-left:4px solid #B31942; background:#fff; border-radius:8px; font-size:1rem; line-height:1.55; color:#3B475A; }
+@media (max-width:760px){
+  .psw-cs{ top:56px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
+  .psw-cs::-webkit-scrollbar{ display:none; }
+  .psw-c{ flex:none; }
+  .psw-l{ grid-template-columns:1fr; }
+  .psw-i{ padding:16px; }
+  .psw-f{ font-size:1.7rem; }
+}
+</style>
+<section class="psw-h">
+  <div class="psw-h__in">
+    <p class="psw-kk"><i></i>Perfect States &middot; Updated %s</p>
+    <h1>The Statehouse Wire</h1>
+    <p class="psw-lead">What the fifty states are raising and spending on homes, water, roads, schools and the rest of daily life: bonds, budgets, grants and credit ratings, each dated and linked to its source.</p>
+    <ul class="psw-n">
+      <li><b>%d</b> stories</li>
+      <li><b>%d</b> states</li>
+      <li><b>%s</b> latest</li>
+    </ul>
+  </div>
+</section>
+<section class="psw" aria-label="The Statehouse Wire">
+  <div class="psw-cs" role="group" aria-label="Show">%s</div>
+  %s
+  <p class="psw-note">Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the seven basic standards of living, is on its blueprint.</p>
+</section>
+<script>(function(){
+  var chips = document.querySelectorAll('.psw-c');
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      var g = c.getAttribute('data-g');
+      Array.prototype.forEach.call(chips, function (x) { x.classList.toggle('is-on', x === c); });
+      Array.prototype.forEach.call(document.querySelectorAll('.psw-i'), function (i) { i.hidden = !!g && i.getAttribute('data-g') !== g; });
+      Array.prototype.forEach.call(document.querySelectorAll('.psw-l'), function (l) {
+        var any = l.querySelector('.psw-i:not([hidden])');
+        l.hidden = !any; l.previousElementSibling.hidden = !any;
+      });
+    });
+  });
+})();</script>''' % (us_extras.when(doc['updated']), len(items), n_states, us_extras.when(items[0]['date']), chips, '\n'.join(rows))
+
+
 def main():
     states = open_states()
     if not states:
@@ -605,6 +753,10 @@ def main():
     urls.append('/about/')
     write('contact/index.html', document('/contact/', 'Contact Perfect States', 'Write to Perfect States about a state blueprint, a briefing or a partnership.', contact(), states))
     urls.append('/contact/')
+    write('statehouse-wire/index.html', document('/statehouse-wire/', 'The Statehouse Wire | Perfect States',
+                                                 'What the fifty states are raising and spending on homes, water, roads and schools: bonds, budgets, grants and ratings, each dated and sourced.',
+                                                 statehouse_wire(states), states))
+    urls.append('/statehouse-wire/')
     write('404.html', document('/404.html', 'Page not found | Perfect States', 'This page is not on Perfect States.', '''<section class="ps-404">
   <p class="ps-404__k">Perfect States</p>
   <h1>This page is not here.</h1>
