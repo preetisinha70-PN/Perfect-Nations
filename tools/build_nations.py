@@ -1550,7 +1550,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.8'  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.9'  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1811,17 +1811,19 @@ def accord_formal(d, p, flagship=False):
         '<section class="bpx-band bpx-iv bpf-accord" aria-labelledby="bp-acc-h"><div class="bpx-in bpf-accord__in">'
         # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Remove one gap one solution one table... make it a Financing Basic
         # Standards of Living for All. Make barbados accord as Barbados Blueprint"
-        '<p class="bpx-eb">The %s Blueprint &#183; convened by Perfect Nations</p>'
+        # v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "make this section a little more neutral. It would say perfect nation
+        # can convene - contact perfect nations ... and remove convened by ... on top.. remove scope and fees"
+        '<p class="bpx-eb">The %s Blueprint</p>'
         '<div class="bpf-accord__row"><span>%s</span><svg class="bpf-logo" viewBox="12 12 488 488" role="img" aria-label="The Perfect Nations logo" focusable="false"><g>'
         '<use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/>'
         '</g></svg><span>Funders</span></div>'
         '<h2 class="bpx-h2" id="bp-acc-h">Financing Basic Standards of Living for All.</h2>'
-        '<p class="bpx-lead">Perfect Nations convenes the Government of %s and the funders who can close %s.</p>'
+        '<p class="bpx-lead">Perfect Nations can convene the Government of %s and the funders who can close %s. '
+        '<a class="bpf-accord__ct" href="https://perfectnations.com/contact/?country=%s">Contact Perfect Nations</a>.</p>'
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">I represent the Government</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?about=funders&amp;country=%s">I represent a funder</a></div>'
-        '<p class="bpf-fine">Scope and fees are agreed in writing before any work begins.</p>'
         '</div></section>'
-        % (ent(name), ent(name), ent(name), the_gap, q, q))
+        % (ent(name), ent(name), ent(name), the_gap, q, q, q))
 
 
 def close_formal(d, p):
@@ -1921,6 +1923,8 @@ def stars_formal(d, p):
     return (
         '<section class="bpx-band bpx-dp bpx-pc bpf-pc" id="bp-pc" aria-labelledby="bp-pcx-h"><div class="bpx-in">'
         '<div class="bpx-pc__grid"><div class="bpx-pc__head">%s<h2 class="bpx-h2" id="bp-pcx-h">Perfect %s, <em>star by star.</em></h2>'
+        # v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "add the terminology on BASE, B-A-S-E, as the basic standards for everyone"
+        '<p class="bpf-base"><b>BASE</b><span>Basic Standards for Everyone: food, water, shelter, energy, education, health and livelihood.</span></p>'
         '<p class="bpf-pc__lead">%s</p>'
         '<div class="bpf-pc__go"><a class="bpx-link" href="https://perfectnations.com/perfect-capita/" target="_blank" rel="noopener noreferrer">How Perfect Capita works</a>'
         '<a class="bpx-link" href="#bp-dataroom">The Living Line, in the Data Room</a></div></div>'
@@ -1930,8 +1934,10 @@ def stars_formal(d, p):
         '<div class="bpx-more__b"><ul class="bpx-std" aria-label="%s: each standard, with its source">%s</ul>'
         '<p><a href="https://perfectnations.com/perfect-capita/#pq-measures" target="_blank" rel="noopener noreferrer">The strict measures</a></p></div></details>'
         '</div></div></div></section>'
-        % (step_eb('03', 'Solutions', 'The seven stars', 'Perfect Capita'), ent(name), ent(strength_line(g, bind)),
-           stars_svg(name, g, bind), call, ent(name), ''.join(tiles)))
+        # v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "Anything called solutions as the page should now be called perfect
+        # capita. So here number 3 should be perfect capita, the 7 stars."
+        % ('<p class="bpx-eb bpx-eb--step">%s<span><b>Perfect Capita</b> &#183; The seven stars</span></p>' % chip('03', 'Perfect Capita'),
+           ent(name), ent(strength_line(g, bind)), stars_svg(name, g, bind), call, ent(name), ''.join(tiles)))
 
 
 _PIPE = {}
@@ -1994,12 +2000,13 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         assets(d, False),
         symbols_formal(d),
         RULE,
+        # v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "move the letter trident in blue above the number 3 star section"
+        letter(d, p),
         stars_formal(d, p),
         concepts_formal(d, son),
         firms(d),
         dataroom_formal(d, p, True),
         accord_formal(d, p, True),
-        letter(d, p),
         close_formal(d, p),
     ] if slug in FLAGSHIP else [
         hero_formal(d, p),
