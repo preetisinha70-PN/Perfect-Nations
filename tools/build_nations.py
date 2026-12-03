@@ -1657,6 +1657,29 @@ def dataroom_formal(d, p, flagship=False):
         pc = pipeline_counts(name)
         if pc:
             rooms.append(('The PN Pipeline', 'What is coming to market for %s, and the comparable deals' % name, pc))
+    # v16.8 (Preeti Sinha, Founder, 3 Dec 2026: the cards should match the Data Room): where the nation has its own Data
+    # Room page, each card counts what that room holds, from the free counts the page itself publishes (dr-data, "cnt").
+    # The asset ledger there is the full one (29 assets for Barbados), not only the assets this blueprint shows.
+    cnt = dataroom_counts(slug)
+    if cnt:
+        n_cap = (cnt.get('cap') or {}).get('all')
+        n_al = (cnt.get('al') or {}).get('all')
+        pl = cnt.get('pl') or {}
+        n_c, n_b, n_p = pl.get('c', 0), pl.get('b', 0), pl.get('s', 0) + pl.get('g', 0)
+        fixed = []
+        for t, s, c in rooms:
+            if t == 'Capital already committed' and n_cap:
+                c = '%d lines' % n_cap
+            elif t == 'The asset ledger' and n_al:
+                c = '%d assets' % n_al
+            elif t == 'The PN Pipeline' and (n_c or n_b or n_p):
+                s = 'What is coming to market for %s, what has closed, and peer deals' % name
+                # the Data Room's own headline: the deals for the nation (coming and closed), then the peer deals
+                c = ' · '.join(x for x in ['%d deals' % (n_c + n_b) if (n_c + n_b) else '',
+                                                 '%d peer deals' % n_p if n_p else ''] if x)
+            fixed.append((t, s, c))
+        rooms = fixed
+    if flagship:
         q = urllib.parse.quote(name)
         gov = ('<p class="bpf-gov"><b>Government Access</b><span>Ministries and agencies of the Government of %s: the full Data Room, free once verified.</span>'
                '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (ent(name), q))
@@ -1680,6 +1703,21 @@ def dataroom_formal(d, p, flagship=False):
         % (' bpf-dr__grid--solo' if not gap else '', gap, ent(name), ent(name),
            ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms),
            enter, ' bpx-btn--line' if enter else '', gov))
+
+
+def dataroom_counts(slug):
+    """v16.8: the free counts the nation's Data Room page publishes (pages/data-room-<slug>.html, the dr-data JSON,
+    key "cnt": cap, al and pl, each with "all"), or {} if the nation has no Data Room page."""
+    if not dataroom_url(slug):
+        return {}
+    path = PAGES / ('data-room-%s.html' % slug)
+    if not path.exists():
+        return {}
+    m = re.search(r'<script type="application/json" id="dr-data">(.*?)</script>', path.read_text(encoding='utf-8'), re.S)
+    try:
+        return (json.loads(m.group(1)) or {}).get('cnt') or {} if m else {}
+    except ValueError:
+        return {}
 
 
 def dataroom_url(slug):
