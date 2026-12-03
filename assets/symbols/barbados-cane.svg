@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+<title id="t">Two sugar canes crossed in a saltire, from the crest of the coat of arms of Barbados, engraved in gold on deep teal</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#14606F"/><stop offset="1" stop-color="#0B3D45"/></radialGradient>
+<g id="cane">
+<rect x="-7" y="-92" width="14" height="184" rx="6" fill="#E3C258" stroke="#0B3D45" stroke-width="1.6"/>
+<path d="M-7-62H7M-7-30H7M-7 2H7M-7 34H7M-7 66H7" stroke="#0B3D45" stroke-width="2.4"/>
+<path d="M-3-84V-66M-3-56V-34M-3-24V-2M-3 8V30M-3 40V62M-3 72V88" stroke="#0B3D45" stroke-width="1" opacity=".6"/>
+<path d="M0-90C-10-112-26-124-46-128C-30-118-18-106-10-90Z" fill="#E3C258" stroke="#0B3D45" stroke-width="1.4"/>
+<path d="M0-90C8-114 22-128 40-136C28-122 18-108 10-90Z" fill="#D4B24E" stroke="#0B3D45" stroke-width="1.4"/>
+<path d="M0-92C0-116 4-132 12-146C8-128 8-112 6-92Z" fill="#E3C258" stroke="#0B3D45" stroke-width="1.4"/>
+<path d="M7-30C20-40 34-44 50-44C38-38 26-32 7-24Z" fill="#D4B24E" stroke="#0B3D45" stroke-width="1.4"/>
+</g>
+</defs>
+<circle cx="120" cy="120" r="120" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="111" fill="none" stroke="#E3C258" stroke-opacity=".55" stroke-width="1.5"/>
+<g transform="translate(120 128) scale(.86)">
+<use href="#cane" transform="rotate(-24)"/>
+<use href="#cane" transform="rotate(24) scale(-1 1)"/>
+</g>
+</svg>

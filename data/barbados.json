@@ -1,7 +1,7 @@
 {
   "nation": "Barbados",
   "page_version": "11.8",
-  "updated": "2026-11-20",
+  "updated": "2026-12-03",
   "steward": {
     "name": "Nia Carrington",
     "role": "Nation Steward of Barbados"
@@ -27,6 +27,13 @@
   "capital": {
     "heading": "One island that rewrote the debt contract.",
     "record": [
+      {
+        "value": "$600M",
+        "money": true,
+        "text": "In guarantees from four development banks, November 2026: Barbados goes first in the new Multi-Guarantor Debt for Resilience Joint Initiative",
+        "source": "IDB, 2026",
+        "url": "https://www.iadb.org/en/news/barbados-secures-us600-million-guarantees-landmark-collaborative-debt-resilience-initiative"
+      },
       {
         "value": "$774M",
         "money": true,
@@ -64,6 +71,25 @@
       }
     ],
     "register": [
+      {
+        "cat": "multi",
+        "status": "Announced",
+        "tone": "pipeline",
+        "name": "Debt-for-Resilience Operation for Health",
+        "detail": "Announced 18 November 2026 · Guarantees from four development banks",
+        "amount": "$600M",
+        "money": true,
+        "note": "IDB $175M and World Bank Group $175M; CAF $125M and CDB $125M · about $160M for health and resilience",
+        "text": "The first operation of the Multi-Guarantor Debt for Resilience Joint Initiative. Guarantees of US$600 million from the Inter-American Development Bank, the World Bank Group (an IBRD policy-based guarantee and a MIGA guarantee), CAF and the Caribbean Development Bank let Barbados refinance existing debt on better terms, with Scotiabank and CIBC Caribbean as lead arrangers. The savings support US$160 million of investment in health services, resilient health infrastructure, digital health, sustainable energy and medical supply chains, without adding to the debt. The IDB share is its Health Services Resilience Program (BA-U0003, Board approval announced 30 October 2026); the World Bank Group adds a US$6 million grant for regional access to medicines.",
+        "by": [
+          "Inter-American Development Bank",
+          "World Bank Group",
+          "CAF",
+          "Caribbean Development Bank",
+          "Government of Barbados"
+        ],
+        "url": "https://www.iadb.org/en/news/barbados-secures-us600-million-guarantees-landmark-collaborative-debt-resilience-initiative"
+      },
       {
         "cat": "govt",
         "status": "Issued",
@@ -157,22 +183,6 @@
           "External bondholders"
         ],
         "url": "https://www.clearygottlieb.com/news-and-insights/news-listing/government-of-barbados-in-774-million-external-debt-restructuring"
-      },
-      {
-        "cat": "multi",
-        "status": "Approved",
-        "tone": "active",
-        "name": "Health Services Resilience Program",
-        "detail": "Board approval announced 30 October 2026 · 20-year guarantee",
-        "amount": "$175M",
-        "money": true,
-        "note": "IDB guarantee for a debt refinancing; the savings fund the programme",
-        "text": "An IDB guarantee that lets Barbados refinance debt on better terms and commit the savings, about $160 million, to its health system. The programme targets chronic non-communicable disease and mental health through upgraded facilities, primary and community care, digital health and telehealth, with a regional pharmaceutical hub. It is the first operation under the Caribbean Multi-Guarantor Debt-for-Resilience Joint Initiative, launched by the IDB, CAF and the Caribbean Development Bank at COP30 in November 2025.",
-        "by": [
-          "Inter-American Development Bank",
-          "Government of Barbados"
-        ],
-        "url": "https://www.iadb.org/en/project/BA-U0003"
       },
       {
         "cat": "multi",
@@ -540,6 +550,62 @@
         ],
         "url": "https://www.greenclimate.fund/project/fp213"
       }
+    ],
+    "landmarks": [
+      {
+        "year": "2019",
+        "figure": "$774M",
+        "money": true,
+        "title": "A restructuring with a hurricane clause",
+        "text": "External debt exchanged with a natural disaster clause: payments can pause for two years after a qualifying hurricane, earthquake or heavy rain.",
+        "source": "Cleary Gottlieb",
+        "url": "https://www.clearygottlieb.com/news-and-insights/news-listing/government-of-barbados-in-774-million-external-debt-restructuring"
+      },
+      {
+        "year": "2022",
+        "figure": "$150M",
+        "money": true,
+        "title": "Blue bonds for the ocean",
+        "text": "Costly debt converted with guarantees from The Nature Conservancy and the IDB, for a commitment to protect about 30% of the ocean.",
+        "source": "The Nature Conservancy",
+        "url": "https://www.nature.org/en-us/newsroom/tnc-announces-barbados-blue-bonds-debt-conversion/"
+      },
+      {
+        "year": "2022",
+        "figure": "",
+        "money": false,
+        "title": "The Bridgetown Initiative",
+        "text": "Convened in Bridgetown in July 2022: an agenda to change the rules of development finance, now in its third version (2024).",
+        "source": "Bridgetown Initiative",
+        "url": "https://www.bridgetown-initiative.org/"
+      },
+      {
+        "year": "2024",
+        "figure": "$300M",
+        "money": true,
+        "title": "The world’s first debt-for-climate-resilience conversion",
+        "text": "IDB and EIB guarantees of $150M each; the savings go to water reclamation, sewerage and water-loss reduction.",
+        "source": "IDB, 2024",
+        "url": "https://www.iadb.org/en/news/barbados-launched-worlds-first-debt-climate-resilience-operation"
+      },
+      {
+        "year": "2025",
+        "figure": "$500M",
+        "money": true,
+        "title": "A global bond with climate resilient debt clauses",
+        "text": "Notes due 2035; payments may be deferred after an event under the nation’s CCRIF insurance, or a pandemic.",
+        "source": "Parliament of Barbados",
+        "url": "https://www.barbadosparliament.com/uploads/bill_resolution/4e1ed08eb3c7d7a2864fd42b95df1e91.pdf"
+      },
+      {
+        "year": "2026",
+        "figure": "$600M",
+        "money": true,
+        "title": "Four development banks, one guarantee",
+        "text": "The first operation of the Multi-Guarantor Debt for Resilience Joint Initiative: about $160M for health and resilience, without adding to the debt.",
+        "source": "IDB, 2026",
+        "url": "https://www.iadb.org/en/news/barbados-secures-us600-million-guarantees-landmark-collaborative-debt-resilience-initiative"
+      }
     ]
   },
   "assets": {
@@ -869,5 +935,43 @@
     }
   ],
   "checked": "2026-12-03T04:19Z",
-  "reviewed": "2026-11-13T07:14Z"
+  "reviewed": "2026-11-13T07:14Z",
+  "symbols": [
+    {
+      "kicker": "The Broken Trident",
+      "title": "The flag",
+      "img": "https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/1x1/bb.svg",
+      "alt": "The flag of Barbados: ultramarine, gold and ultramarine, with a black broken trident",
+      "flag": true
+    },
+    {
+      "kicker": "National flower",
+      "title": "Pride of Barbados",
+      "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/barbados-pride.svg",
+      "alt": "A Pride of Barbados flower, engraved in gold on deep teal"
+    },
+    {
+      "kicker": "National bird",
+      "title": "The pelican",
+      "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/barbados-pelican.svg",
+      "alt": "A pelican, engraved in gold on deep teal"
+    },
+    {
+      "kicker": "National dish",
+      "title": "The flying fish",
+      "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/barbados-flying-fish.svg",
+      "alt": "A flying fish over the waves, engraved in gold on deep teal"
+    },
+    {
+      "kicker": "Pride and Industry",
+      "title": "The motto",
+      "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/barbados-cane.svg",
+      "alt": "Two sugar canes crossed in a saltire, from the crest of the coat of arms, engraved in gold on deep teal"
+    },
+    {
+      "kicker": "1966",
+      "title": "30 November",
+      "mark": "30"
+    }
+  ]
 }

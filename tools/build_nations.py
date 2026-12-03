@@ -601,7 +601,7 @@ def initials(name):
     return (w[0][0] + (w[-1][0] if len(w) > 1 else '')).upper() if w else ''
 
 
-def protocol_band(d, slug):
+def protocol_band(d, slug, mid=''):
     """v13.2 (the Steward-General, 15 Nov 2026): a slim band under the hero. One person only, the head of state (with
     the official portrait once the Steward-General supplies one, else the initials), and the National Day with a live
     count of the days to it. The name and the date link to their primary source. The Blueprints Steward checks the
@@ -657,10 +657,10 @@ def protocol_band(d, slug):
     label = ent(nd.get('name_en') or 'National Day')
     local = (' &#183; <span%s>%s</span>' % ((' lang="%s"' % ent(nd['lang'])) if nd.get('lang') else '', ent(nd['name']))) if nd.get('name') and nd.get('name') != nd.get('name_en') else ''
     return ('<section class="bpx-nd%s" id="bp-nd" aria-label="%s: %s" data-m="%d" data-d="%d" data-greet="%s">'
-            '<div class="bpx-in">%s<div class="bpx-nd__d"><span class="bpx-nd__cal" aria-hidden="true"><b>%d</b><small>%s</small></span>'
+            '<div class="bpx-in">%s%s<div class="bpx-nd__d"><span class="bpx-nd__cal" aria-hidden="true"><b>%d</b><small>%s</small></span>'
             '<span class="bpx-nd__t"><small>%s</small><b>%s%s</b><span class="bpx-nd__c" id="bp-nd-c" hidden></span></span></div></div></section>'
             % (' bpx-nd--day' if solo else '', ent(d['nation']), 'its National Day' if solo else 'its leader and its National Day',
-               nd['month'], nd['day'], ent(nd.get('greeting') or ''), ''.join(cells),
+               nd['month'], nd['day'], ent(nd.get('greeting') or ''), ''.join(cells), mid,
                nd['day'], MON[nd['month'] - 1], label, when, local))
 
 
@@ -1518,8 +1518,14 @@ def open_slugs():
 # the Solutions, the capital already committed and the Living Line in the Data Room; the national symbols after the
 # assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
 # Only the nations in FORMAL are built this way; every other blueprint keeps v15.
-FORMAL = {'albania'}
-FORMAL_VERSION = '16.4'  # 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL = {'albania', 'barbados'}
+# v16.5 (Preeti Sinha, Founder, 3 Dec 2026: "take out the co-designers ... and the redesign studio mandate options ... leave all
+# the attractive elements in there and make it ... extremely attractive to the government of Barbados ... as well as all the
+# funders and investors"): the flagship formal blueprint. On top of the formal bands it keeps the seven stars, the
+# enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
+# National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
+FLAGSHIP = {'barbados'}
+FORMAL_VERSION = '16.5'  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1599,7 +1605,7 @@ def symbols_formal(d):
         % (ent(d['nation']), ent(d.get('name_native') or ''), track, track.replace('<li class="bpf-sym', '<li aria-hidden="true" class="bpf-dup bpf-sym')))
 
 
-def dataroom_formal(d, p):
+def dataroom_formal(d, p, flagship=False):
     name, slug = d['nation'], p['slug']
     cov = d.get('coverage') or {}
     g, bind = standards(d)
@@ -1617,17 +1623,27 @@ def dataroom_formal(d, p):
     rooms = [('Capital already committed', 'Who already finances %s, line by line, as a spreadsheet' % name, '%d lines' % n_lines),
              ('The Living Line', 'Food, water, shelter, energy, education, health and livelihood', '7 standards'),
              ('The asset ledger', 'What %s owns, with its source' % name, '%d assets' % n_assets)]
+    gov = ''
+    if flagship:
+        # v16.5: on the flagship the seven stars carry the gap, so the Data Room opens with its rooms alone
+        gap = ''
+        pc = pipeline_counts(name)
+        if pc:
+            rooms.append(('The PN Pipeline', 'What is coming to market for %s, and the comparable deals' % name, pc))
+        q = urllib.parse.quote(name)
+        gov = ('<p class="bpf-gov"><b>Government Access</b><span>Ministries and agencies of the Government of %s: the full Data Room, free once verified.</span>'
+               '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (ent(name), q))
     return (
         '<section class="bpx-band bpx-lg bpf-dr" id="bp-dataroom" aria-labelledby="bp-dr-h"><div class="bpx-in">'
-        '<div class="bpf-dr__grid">%s<div class="bpf-dr__room"><p class="bpx-eb">The Data Room</p>'
+        '<div class="bpf-dr__grid%s">%s<div class="bpf-dr__room"><p class="bpx-eb">The Data Room</p>'
         '<h2 class="bpx-h2" id="bp-dr-h">The full blueprint of %s.</h2>'
         '<p class="bpx-lead">For those who will finance %s. The Observer Portal shows a first look; the Deal Maker Portal shows everything.</p>'
         '<ul class="bpf-rooms">%s</ul>'
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Open the Data Room</a>'
-        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a></div></div></div>'
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a></div>%s</div></div>'
         '</div></section>'
-        % (gap, ent(name), ent(name),
-           ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms)))
+        % (' bpf-dr__grid--solo' if not gap else '', gap, ent(name), ent(name),
+           ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms), gov))
 
 
 def concepts_formal(d, son):
@@ -1687,8 +1703,13 @@ def concepts_formal(d, son):
         % (ent(name), ent(the_name(name)), ''.join(cards)))
 
 
-def accord_formal(d, p):
+def accord_formal(d, p, flagship=False):
     name, slug = d['nation'], p['slug']
+    the_gap = 'the gap'
+    if flagship:
+        g, bind = standards(d)
+        if bind and not (num(g[bind].get('value')) and g[bind]['value'] >= 100):
+            the_gap = 'the %s gap' % lab(bind).lower()
     q = urllib.parse.quote(name)
     return (
         '<section class="bpx-band bpx-iv bpf-accord" aria-labelledby="bp-acc-h"><div class="bpx-in bpf-accord__in">'
@@ -1697,12 +1718,12 @@ def accord_formal(d, p):
         '<use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/>'
         '</g></svg><span>Funders</span></div>'
         '<h2 class="bpx-h2" id="bp-acc-h">One gap. One solution. One table.</h2>'
-        '<p class="bpx-lead">Perfect Nations convenes the Government of %s and the funders who can close the gap.</p>'
+        '<p class="bpx-lead">Perfect Nations convenes the Government of %s and the funders who can close %s.</p>'
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">I represent the Government</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?about=funders&amp;country=%s">I represent a funder</a></div>'
         '<p class="bpf-fine">Scope and fees are agreed in writing before any work begins.</p>'
         '</div></section>'
-        % (ent(name), ent(name), ent(name), q, q))
+        % (ent(name), ent(name), ent(name), the_gap, q, q))
 
 
 def close_formal(d, p):
@@ -1713,6 +1734,128 @@ def close_formal(d, p):
         '<details class="bpx-sources" id="bp-sources"><summary>Sources</summary><ol>%s</ol></details>'
         '</div></section>'
         % (prev_next(p['slug']), srcs))
+
+
+# ---------------------------------------------------------------- v16.5: the flagship formal blueprint (Barbados first)
+
+def milestone_formal(p):
+    """The nation's milestone in the National Day band (tools/nation/<slug>.json, milestone: k, text, source, url),
+    for example "Barbados at 60". Without one, nothing shows."""
+    m = p.get('milestone') or {}
+    if not (m.get('k') and m.get('text')):
+        return ''
+    k = ent(m['k'])
+    if ok_https(m.get('url')):
+        k = '<a href="%s" target="_blank" rel="noopener noreferrer" title="Source: %s">%s</a>' % (ent(https(m['url'])), ent(m.get('source') or 'Source'), k)
+    return '<div class="bpf-ms"><span class="bpf-ms__k">%s</span><b>%s</b></div>' % (k, ent(m['text']))
+
+
+def record_formal(d):
+    """The nation's record: its landmarks in development finance, oldest first, each with its year, its figure (gold
+    only when it is money), one line and its source (data/<slug>.json, capital.landmarks). Without landmarks, no band."""
+    name = d['nation']
+    c = d.get('capital') or {}
+    items = [x for x in c.get('landmarks') or [] if x.get('year') and x.get('title') and ok_https(x.get('url'))]
+    if not items:
+        return ''
+    lis = []
+    for i, x in enumerate(items):
+        fig = ''
+        if plain(x.get('figure')):
+            fig = '<b class="bpf-tl__fig%s">%s</b>' % (' bpx-money' if x.get('money') else '', ent(x['figure']))
+        lis.append('<li style="--i:%d"><span class="bpf-tl__y">%s</span>%s<h3>%s</h3>%s'
+                   '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>'
+                   % (i, ent(x['year']), fig, ent(x['title']), '<p>%s</p>' % ent(x['text']) if x.get('text') else '',
+                      ent(https(x['url'])), ent(x.get('source') or 'Source')))
+    first, last = items[0]['year'], items[-1]['year']
+    return (
+        '<section class="bpx-band bpx-lg bpf-rec" id="bp-record" aria-labelledby="bp-rec-h"><div class="bpx-in">'
+        '<div class="bpx-head bpf-rec__head"><div>%s<h2 class="bpx-h2" id="bp-rec-h">%s</h2></div>'
+        '<div><p class="bpx-lead">%s landmarks in how %s finances its future, from %s to %s, each with its source.</p>'
+        '<a class="bpx-link" href="https://perfectnations.com/capital-architecture/" target="_blank" rel="noopener noreferrer">Capital Architecture</a></div></div>'
+        '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p><ol class="bpf-tl bpx-rail" data-n="%d">%s</ol>'
+        '</div></section>'
+        % (step_eb('02', 'Capital', 'The laurels', 'The %s Record' % name), ent(c.get('heading') or 'The record of %s.' % name),
+           WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last),
+           WORDS[len(items)].lower() if len(items) < len(WORDS) else len(items), len(items), ''.join(lis)))
+
+
+def strength_line(g, bind):
+    """One line that leads with what the nation has achieved: the standards met, those almost there (95 and over),
+    then the one furthest from reach. Figures as the nation file shows them."""
+    met = [n for n in ORDER if num(g[n].get('value')) and g[n]['value'] >= 100]
+    near = sorted([n for n in ORDER if n != bind and num(g[n].get('value')) and 95 <= g[n]['value'] < 100], key=lambda n: -g[n]['value'])
+    def names(ns):
+        ws = [lab(n) for n in ns]
+        return ws[0] if len(ws) == 1 else ', '.join(ws[:-1]) + ' and ' + ws[-1]
+    out = []
+    if met:
+        out.append('%s %s met.' % (names(met), 'is' if len(met) == 1 else 'are'))
+    if near:
+        parts = ['%s, at %s,' % (lab(n).lower() if k else lab(n), shown_text(g[n])) for k, n in enumerate(near)]
+        out.append('%s %s almost there.' % (parts[0] if len(parts) == 1 else ' '.join(parts[:-1]) + ' and ' + parts[-1], 'is' if len(near) == 1 else 'are'))
+    if bind and not (num(g[bind].get('value')) and g[bind]['value'] >= 100):
+        out.append('%s, at %s, is furthest from reach.' % (lab(bind), shown_text(g[bind])))
+    return ' '.join(out)
+
+
+def stars_formal(d, p):
+    """Perfect <Nation>, star by star, on the flagship: the seven stars of the logo filling to the nation's figure on
+    each standard, a line that leads with what is met, and the card beneath; the seven figures and their sources one
+    click away. The price, the method and the Gap are in the Data Room (the Living Line)."""
+    name = d['nation']
+    g, bind = standards(d)
+    x = g[bind] if bind else None
+    call = ''
+    if x:
+        call_src = ('<a id="bp-call-s" href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(x['url'])), ent(x.get('source') or 'Source'))
+                    if ok_https(x.get('url')) else '<a id="bp-call-s" hidden></a>')
+        call = ('<div class="bpx-call" id="bp-call" style="--c:%s" aria-live="polite"><b id="bp-call-v">%s</b><div class="bpx-call__t">'
+                '<small><span id="bp-call-n">%s</span><span id="bp-call-f"> &#183; furthest from reach</span></small><span id="bp-call-l">%s</span>%s</div></div>'
+                % (COLOURS[ORDER.index(bind)], shown(x), lab(bind), ent(x.get('note') or ''), call_src))
+    tiles = []
+    for k, n in enumerate(ORDER):
+        y = g[n]
+        src = '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(y['url'])), ent(y.get('source') or 'Source')) if ok_https(y.get('url')) else ''
+        tiles.append('<li data-i="%d" data-c="%s"%s><span>%s</span><b>%s</b>%s%s</li>' % (
+            k, COLOURS[k], ' class="is-bind"' if n == bind else '', lab(n), shown(y),
+            '<small>%s</small>' % ent(y['note']) if y.get('note') else '', src))
+    return (
+        '<section class="bpx-band bpx-dp bpx-pc bpf-pc" id="bp-pc" aria-labelledby="bp-pcx-h"><div class="bpx-in">'
+        '<div class="bpx-pc__grid"><div class="bpx-pc__head">%s<h2 class="bpx-h2" id="bp-pcx-h">Perfect %s, <em>star by star.</em></h2>'
+        '<p class="bpf-pc__lead">%s</p>'
+        '<div class="bpf-pc__go"><a class="bpx-link" href="https://perfectnations.com/perfect-capita/" target="_blank" rel="noopener noreferrer">How Perfect Capita works</a>'
+        '<a class="bpx-link" href="#bp-dataroom">The Living Line, in the Data Room</a></div></div>'
+        '<div class="bpx-pc__sky">%s%s<p class="bpx-pc__cap">Tap a star for its figure and source.</p></div>'
+        '<div class="bpx-pc__rest">'
+        '<details class="bpx-more bpx-how"><summary aria-label="Read more: the seven figures and their sources">All seven, with their sources</summary>'
+        '<div class="bpx-more__b"><ul class="bpx-std" aria-label="%s: each standard, with its source">%s</ul>'
+        '<p><a href="https://perfectnations.com/perfect-capita/#pq-measures" target="_blank" rel="noopener noreferrer">The strict measures</a></p></div></details>'
+        '</div></div></div></section>'
+        % (step_eb('03', 'Solutions', 'The seven stars', 'Perfect Capita'), ent(name), ent(strength_line(g, bind)),
+           stars_svg(name, g, bind), call, ent(name), ''.join(tiles)))
+
+
+_PIPE = {}
+
+
+def pipeline_counts(name):
+    """The nation's lines in the PN Pipeline (tools/build_pn_pipeline.py, the same rules), counted, never summed:
+    for example "1 coming · 5 comparable". Empty when the Pipeline cannot be built or the nation has no line."""
+    if 'rows' not in _PIPE:
+        try:
+            sys.path.insert(0, str(ROOT / 'tools'))
+            import build_pn_pipeline as BP
+            _r, _l, _d, coming, closed, _w = BP.build_data()
+            _PIPE['rows'] = (coming, closed)
+        except Exception:
+            _PIPE['rows'] = ([], [])
+    coming, closed = _PIPE['rows']
+    a = len([r for r in coming if r.get('name_of_nation') == name])
+    b = len([r for r in closed if r.get('name_of_nation') == name])
+    if not (a or b):
+        return ''
+    return '%d coming \u00b7 %d comparable' % (a, b) if a else '%d comparable' % b
 
 
 FORMAL_JS = r'''(function(){
@@ -1729,15 +1872,37 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
             '     government; the Newswire first; the assets; the national symbols; Concepts for the nation (v16.3, free); the gap\n'
             '     and the Data Room (the capital already committed, the Living Line and the asset ledger); the %s Accord, convened by Perfect\n'
             '     Nations; the Letter; the previous and next blueprints. Built only for the nations in FORMAL. -->\n'
+            '%s'
             '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>\n'
             '<link rel="preload" as="image" href="%s" media="(min-width:768px)" crossorigin>\n'
             '<link rel="preload" as="image" href="%s" media="(max-width:767px)" crossorigin>\n'
             % (d['nation'].upper().encode('ascii', 'xmlcharrefreplace').decode('ascii'), FORMAL_VERSION, today, ent(d['nation']),
+               ('<!-- v16.5 (3 December 2026), Preeti Sinha, Founder: the flagship formal blueprint. The ReDesign Studio, the three\n'
+                '     mandates and the Co-designers are gone; the nation\'s record of landmarks, the seven stars, the enterprises,\n'
+                '     Government Access in the Data Room and the Nation Portrait stay. -->\n') if slug in FLAGSHIP else '',
                EARTH['lg'][0], EARTH['sm'][0]))
     body = '\n'.join([
         '<style>\n%s\n%s\n</style>' % (css, extra),
         '<div id="%s" class="bpx bpf" data-version="%s">' % (rid, FORMAL_VERSION),
         kit(),
+    ] + ([
+        # v16.5, the flagship: hero, leader and milestone, Newswire, the record, assets, symbols, the seven stars,
+        # Concepts, enterprises, the Data Room with Government Access, the Accord on the gap, the Letter and portrait
+        hero_formal(d, p),
+        protocol_band(d, slug, milestone_formal(p)),
+        newswire_formal(d, p),
+        record_formal(d),
+        assets(d),
+        symbols_formal(d),
+        RULE,
+        stars_formal(d, p),
+        concepts_formal(d, son),
+        firms(d),
+        dataroom_formal(d, p, True),
+        accord_formal(d, p, True),
+        letter(d, p),
+        close_formal(d, p),
+    ] if slug in FLAGSHIP else [
         hero_formal(d, p),
         protocol_band(d, slug),
         newswire_formal(d, p),
@@ -1749,6 +1914,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         accord_formal(d, p),
         letter(d, p),
         close_formal(d, p),
+    ]) + [
         '</div>',
         wp_script(globe),
         wp_script(script),
