@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Build a nation's Data Room (pages/data-room-<slug>.html, root pn-dr-<slug>, and the sealed
+data/vault/dr-<slug>.sealed.json, members set dr-<slug>).
+
+v1.0 (3 Dec 2026), Preeti Sinha, Founder: the Data Room promised on the blueprint, Barbados first, in four rooms:
+
+  1. Capital already committed: the nation's capital instruments register (data/<slug>.json), line by line.
+  2. The Living Line: where the nation stands on each of the seven standards (the coverage its blueprint publishes,
+     free), and the cost of each standard a person a year and the Gap (a Perfect Nations estimate, members only).
+  3. The asset ledger: what the nation owns, in eight classes, each line with its primary source.
+  4. The PN Pipeline: the nation's development finance deals coming to market and closed, read by the rules of the PN
+     Pipeline (tools/build_pn_pipeline.py), and the peer deals with the same structures in other nations.
+
+The private input (the asset ledger, the cost of each standard, what is still to be confirmed) is kept in the claude.ai
+Project as data-rooms/<slug>.json and copied to .local-dr/<slug>.json, which git never sees (.git/info/exclude). It is
+never written to this public repository in plain form: tools/vault.py seals the whole room for perfectnations.com
+alone, and the page carries only the first lines of each room and the count behind every filter.
+
+    python3 tools/build_data_room.py barbados [--input .local-dr/barbados.json]
+
+PN_DR_PREVIEW=/tmp/x.json writes the open room outside the repository for a local member preview; never commit it.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.parse
+from collections import Counter, OrderedDict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import deals_index as di  # noqa: E402
+import build_pn_pipeline as BP  # noqa: E402
+from build_standards import esc, SVG  # noqa: E402
+from build_league import base_parts, fill  # noqa: E402
+from vault import seal  # noqa: E402
+
+VERSION = '1.0'
+ASOF = BP.ASOF
+LIMIT = 3  # the free lines in each room
+SITE = 'https://perfectnations.com'
+ICON = SVG % ('<rect x="7" y="9" width="34" height="28" rx="3"/><circle cx="24" cy="23" r="7"/>'
+              '<path d="M24 16v-3M24 33v-3M17 23h-3M34 23h-3M12 37v4M36 37v4"/>')
+CAT = OrderedDict([('multi', 'Development banks'), ('govt', 'The Government'), ('bilat', 'Partner governments'),
+                   ('regional', 'Regional'), ('private', 'Private capital'), ('impact', 'Impact funds'),
+                   ('humanitarian', 'Humanitarian')])
+STD = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
+CLASSES = ['Land', 'Minerals and hydrocarbons', 'Water', 'Coast and ocean', 'Energy', 'Forest and natural capital',
+           'Institutions', 'People']
+SETS = OrderedDict([('c', 'Coming to market'), ('b', '%s, closed'), ('s', 'Peer debt conversions'),
+                    ('g', 'Peer guaranteed loans')])
+HEADS = {'cap': ['Instrument', 'Amount', 'Status', 'Funders'],
+         'll': ['Standard', 'Where the nation stands', 'Cost a person a year', 'The Gap a year'],
+         'al': ['Asset', 'Figure', 'Year', 'Source'],
+         'pl': ['Deal', 'Amount', 'Status', 'Structure and funders']}
+NAMES = {'cap': 'Capital already committed', 'll': 'The Living Line', 'al': 'The asset ledger', 'pl': 'The PN Pipeline'}
+
+
+def key_of(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def link(url, text, cls=''):
+    if url and str(url).startswith('https://'):
+        return '<a%s href="%s" target="_blank" rel="noopener">%s</a>' % (' class="%s"' % cls if cls else '', esc(url), esc(text))
+    return esc(text)
+
+
+def who(by, n=3):
+    by = [b for b in by or [] if b]
+    return ' &#183; '.join(esc(b) for b in by[:n]) + (' +%d' % (len(by) - n) if len(by) > n else '')
+
+
+def usd(v, digits=0):
+    if v >= 1e6:
+        return 'US$%.1fm' % (v / 1e6)
+    return ('US${:,.%df}' % digits).format(v)
+
+
+def capital(d):
+    rows = []
+    for x in (d.get('capital') or {}).get('register') or []:
+        if not x.get('name'):
+            continue
+        name = '<span class="st-dn">%s</span><span class="st-sm">%s</span>' % (link(x.get('url'), x['name']), esc(x.get('detail', '')))
+        amt = '<span class="st-amt%s">%s</span>' % ('' if x.get('money') else ' is-plain', esc(x.get('amount', '')))
+        rows.append([x.get('cat') or 'govt', name, amt, '<span class="st-stat">%s</span>' % esc(x.get('status', '')),
+                     '<span class="st-by">%s</span>' % who(x.get('by')), x.get('url') or ''])
+    return rows
+
+
+def living_line(d, private):
+    g = {x['name'].rstrip('s'): x for x in d.get('guarantees') or []}
+    cost = {r[0]: r for r in ((private.get('living_line') or {}).get('rows') or [])}
+    free, full = [], []
+    for s in STD:
+        x = g.get(s)
+        if not x:
+            continue
+        v = max(0.0, min(100.0, float(x.get('value') or 0)))
+        c1 = '<span class="st-dn">%s</span><span class="st-sm">%s</span>' % (esc(s), esc(x.get('note', '')))
+        c2 = ('<span class="st-cov"><span class="st-trk"><i style="width:%.1f%%"></i></span><b>%s</b></span>%s'
+              % (v, esc(x.get('display', '')), link(x.get('url'), x.get('source', ''), 'st-src')))
+        free.append([s, c1, c2, None, None, x.get('url') or ''])
+        r = cost.get(s)
+        if r and r[1] is not None:
+            c3 = '<span class="dr-fig">%s</span><span class="st-sm">a person a year</span>%s' % (usd(r[1], 2), link(r[4], r[3], 'st-src'))
+            c4 = ('<span class="dr-fig">%s</span><span class="st-sm">%s</span>'
+                  % (usd(r[2]) if r[2] else 'None', 'upper bound' if r[2] else 'every citizen above the line'))
+        elif r:
+            c3 = '<span class="st-sm">%s</span>' % esc(r[3])
+            c4 = '<span class="st-sm">With livelihood</span>'
+        else:
+            c3 = c4 = '<span class="st-sm">Not yet priced</span>'
+        full.append([s, c1, c2, c3, c4, (r[4] if r else '') or x.get('url') or ''])
+    ll = private.get('living_line') or {}
+    sumd = None
+    if ll:
+        sumd = {'figs': [[esc(ll['perfect_capita']), 'a person a year: the cost of the seven standards for one citizen'],
+                         [esc(ll['price']), 'a year: the price of the Living Line for every citizen'],
+                         [esc(ll['gap']), 'a year at most: the Gap, %s' % esc(ll['gap_share'])]],
+                'notes': [esc(n) for n in ll.get('notes') or []] + [esc('Population %s; %s.' % (ll['population'], ll['currency']))]}
+    return free, full, sumd
+
+
+def ledger(private):
+    rows = []
+    for c, item, fig, year, src, url in private.get('ledger') or []:
+        rows.append([key_of(c), '<span class="st-dn">%s</span><span class="st-sm">%s</span>' % (esc(item), esc(c)),
+                     '<span class="dr-fig">%s</span>' % esc(fig), '<span class="st-stat">%s</span>' % esc(year),
+                     link(url, src, 'st-src'), url])
+    unc = [[esc(c), esc(t)] for c, t in (private.get('uncounted') or {}).items()]
+    return rows, unc, [esc(x) for x in private.get('open') or []]
+
+
+def pipeline(name):
+    rules, labels, deals, coming, closed, wall = BP.build_data()
+    mine_c = sorted([x for x in coming if x['name_of_nation'] == name], key=lambda x: x['date'], reverse=True)
+    mine_b = sorted([x for x in closed if x['name_of_nation'] == name], key=lambda x: x['date'], reverse=True)
+    peers = [x for x in closed if x['name_of_nation'] != name]
+    swaps = sorted([x for x in peers if x['product'] == 'swaps'], key=lambda x: x['date'], reverse=True)
+    guar = sorted([x for x in peers if x['product'] == 'guarantees' and x['type'] == 'govt'
+                   and rules['_dev'].search('%s · %s' % (x['deal'], ' · '.join(b for b in x['by'] if b)))],
+                  key=lambda x: x['date'], reverse=True)
+    rows = []
+    for f, xs in (('c', mine_c), ('b', mine_b), ('s', swaps), ('g', guar)):
+        for x in xs:
+            when = di.when((int(x['date'][:4]), int(x['date'][5:7]))) if x['date'] and int(x['date'][5:7] or 0) else x['date'][:4]
+            detail = str(x['detail'])
+            detail = detail if len(detail) <= 140 else detail[:137].rsplit(' ', 1)[0] + '...'
+            place = '' if f in ('c', 'b') else '%s &#183; ' % esc(x['name_of_nation'])
+            c1 = '<span class="st-dn">%s</span><span class="st-sm">%s%s</span>' % (link(x['url'], x['deal']), place, esc(detail))
+            c2 = '<span class="st-amt%s">%s</span>' % ('' if x['money'] else ' is-plain', esc(x['amount']))
+            c3 = '<span class="st-stat">%s</span><span class="st-sm">%s</span>' % (esc(x['status']), esc(when))
+            c4 = '<span class="st-kind">%s</span><span class="st-by">%s</span>' % (esc(labels[x['product']]), who(x['by'], 2))
+            rows.append([f, c1, c2, c3, c4, x['url'] or ''])
+
+    def span(xs):
+        ys = sorted({x['date'][:4] for x in xs if x['date']})
+        return ys[0] if len(ys) == 1 else '%s to %s' % (ys[0], ys[-1]) if ys else ''
+    sets = [
+        ('c', len(mine_c), 'Coming to market', 'Announced or approved for %s and not yet closed.' % name),
+        ('b', len(mine_b), '%s, closed' % name, 'What %s has closed, %s, with the terms each source publishes.' % (name, span(mine_b))),
+        ('s', len(swaps), 'Peer debt conversions', 'Debt bought back or converted, the savings put to nature, climate or development: in %d nations, %s.'
+         % (len({x['name_of_nation'] for x in swaps}), span(swaps))),
+        ('g', len(guar), 'Peer guaranteed loans', 'Loans to governments under a development bank or export credit guarantee: in %d nations, %s.'
+         % (len({x['name_of_nation'] for x in guar}), span(guar))),
+    ]
+    return rows, sets
+
+
+def btns(counts, labels, total):
+    out = ['<button type="button" class="st-f" data-f="all" aria-pressed="true">All<em>%d</em></button>' % total]
+    for k, lab in labels:
+        if counts.get(k):
+            out.append('<button type="button" class="st-f" data-f="%s" aria-pressed="false">%s<em>%d</em></button>' % (k, esc(lab), counts[k]))
+    return ''.join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('slug')
+    ap.add_argument('--input', help='the private Data Room input (default .local-dr/<slug>.json)')
+    a = ap.parse_args()
+    slug = a.slug
+    src = a.input or os.path.join(ROOT, '.local-dr', '%s.json' % slug)
+    if not os.path.exists(src):
+        sys.exit('No private Data Room input at %s: copy data-rooms/%s.json from the claude.ai Project first. Nothing was written.' % (src, slug))
+    with open(src, encoding='utf-8') as f:
+        private = json.load(f)
+    d = di.load_json('data/%s.json' % slug)
+    name = d['nation']
+    rootid, mset = 'pn-dr-%s' % slug, 'dr-%s' % slug
+    page_url = '%s/blueprints/%s/data-room/' % (SITE, slug)
+    blueprint = '%s/blueprints/%s/' % (SITE, slug)
+
+    cap = capital(d)
+    ll_free, ll_full, sumd = living_line(d, private)
+    al, unc, open_ = ledger(private)
+    pl, sets = pipeline(name)
+
+    cnt = {'cap': Counter(), 'al': Counter(), 'pl': Counter()}
+    for k, rows in (('cap', cap), ('al', al), ('pl', pl)):
+        for r in rows:
+            cnt[k]['all'] += 1
+            cnt[k][r[0]] += 1
+    d_ = ASOF.split('-')
+    asof = '%d %s %s' % (int(d_[2]), di.MONTHS[int(d_[1]) - 1], d_[0])
+    heads = dict(HEADS, ll=['Standard', 'Where %s stands' % name, 'Cost a person a year', 'The Gap a year'])
+    full = {'about': 'The %s Data Room, built by tools/build_data_room.py; do not edit by hand.' % name,
+            'nation': esc(name), 'updated': ASOF, 'heads': heads, 'names': NAMES,
+            'cap': cap, 'll': ll_full, 'al': al, 'pl': pl, 'sum': sumd, 'unc': unc, 'open': open_}
+    print('data/vault/%s.sealed.json: %s' % (mset, seal(
+        'data/vault/%s.sealed.json' % mset, json.dumps(full, ensure_ascii=True, separators=(',', ':')),
+        'The %s Data Room, sealed for perfectnations.com (members only). Built by tools/build_data_room.py; do not edit.' % name)))
+    if os.environ.get('PN_DR_PREVIEW'):
+        with open(os.environ['PN_DR_PREVIEW'], 'w', encoding='utf-8') as fh:
+            json.dump(full, fh, ensure_ascii=True, separators=(',', ':'))
+
+    free = {'cap': cap[:LIMIT], 'll': ll_free, 'al': al[:LIMIT], 'pl': pl[:LIMIT],
+            'cnt': {k: dict(v) for k, v in cnt.items()}}
+    page_data = json.dumps(free, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
+
+    n_b = sum(1 for r in pl if r[0] in ('c', 'b'))
+    n_p = sum(1 for r in pl if r[0] in ('s', 'g'))
+    kpis = ''.join([
+        '<div class="st-kpi"><b>%d</b><span>lines of capital already committed, each with its source</span></div>' % len(cap),
+        '<div class="st-kpi"><b>%d</b><span>standards on the Living Line, with the cost and the Gap for each</span></div>' % len(ll_free),
+        '<div class="st-kpi"><b>%d</b><span>assets in the asset ledger, in %d classes</span></div>' % (len(al), len({r[0] for r in al})),
+        '<div class="st-kpi"><b>%d</b><span>deals for %s in the PN Pipeline, and %d peer deals to price the next one against</span></div>' % (n_b, esc(name), n_p),
+    ])
+    tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (h, t, n) for h, t, n in [
+        ('dr-cap', 'Capital committed', len(cap)), ('dr-ll', 'The Living Line', len(ll_free)),
+        ('dr-al', 'The asset ledger', len(al)), ('dr-pl', 'The PN Pipeline', len(pl))])
+    nav = ('<a class="st-chip" href="%s">The %s Blueprint</a><span class="st-chip" aria-current="page">Data Room</span>'
+           '<a class="st-chip" href="%s/pipeline/">Pipeline</a><a class="st-chip" href="%s/league-tables/">League Tables</a>'
+           '<a class="st-chip" href="%s/state-of-nations/">State of Nations</a>' % (esc(blueprint), esc(name), SITE, SITE, SITE))
+    cap_lab = [(k, v) for k, v in CAT.items()]
+    al_lab = [(key_of(c), c) for c in CLASSES]
+    pl_lab = [(k, v % name if '%s' in v else v) for k, v in SETS.items()]
+    setcards = ''.join('<li><b>%d</b><i>%s</i>%s</li>' % (n, esc(t), esc(s)) for k, n, t, s in sets if n)
+
+    css, common = base_parts()
+    with open(os.path.join(ROOT, 'src', 'data-room.html'), encoding='utf-8') as f:
+        page = f.read()
+    page = page.replace('/*pn:base*/', css).replace('/*pn:common*/', common)
+    signin = '%s/login/?redirect_to=%s' % (SITE, urllib.parse.quote(page_url, safe=''))
+    gov = '%s/contact/?about=nations-access&amp;country=%s' % (SITE, urllib.parse.quote(name))
+    page = fill(page, {'__ROOTID__': rootid, '__VERSION__': VERSION, '__DATE__': ASOF, '__ASOF__': asof,
+                       '__LIMIT__': str(LIMIT), '__NATION__': esc(name), '__SLUG__': slug, '__SET__': mset,
+                       '__SIGNIN__': esc(signin), '__GOV__': gov, '__BLUEPRINT__': esc(blueprint)},
+                {'nav': nav, 'icon': ICON, 'kpis': kpis, 'tabs': tabs, 'n-cap': str(len(cap)), 'n-al': str(len(al)),
+                 'capbtn': btns(cnt['cap'], cap_lab, len(cap)), 'albtn': btns(cnt['al'], al_lab, len(al)),
+                 'plbtn': btns(cnt['pl'], pl_lab, len(pl)), 'sets': setcards, 'data': page_data}, rootid)
+    out = os.path.join(ROOT, 'pages', 'data-room-%s.html' % slug)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(page)
+    print('pages/data-room-%s.html v%s: %d capital lines, %d standards (%s priced), %d assets, %d Pipeline lines (%s), %d characters'
+          % (slug, VERSION, len(cap), len(ll_free), 'all' if sumd else 'none', len(al), len(pl),
+             ', '.join('%s %d' % (k, n) for k, n, t, s in sets), len(page)))
+
+
+if __name__ == '__main__':
+    main()
