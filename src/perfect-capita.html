@@ -1,5 +1,22 @@
 <!-- ===========================================================================
-PERFECT NATIONS - PERFECT CAPITA PAGE - v10.5 LIGHT - 2026-11-24
+PERFECT NATIONS - PERFECT CAPITA PAGE - v11.0 LIGHT - 2026-12-03
+v11.0 (Preeti Sinha, Founder, 3 Dec 2026: "We need to combine the pages of Perfect capita and Base and have one page
+  Perfect Capita in the header and footer. Try to simplify the merged page."): Perfect Capita and BASE are one page.
+  Seven sections in place of nine:
+  1. The hero (Earthrise, the WebGL threads, the definition card). Step 03 reads Perfect Capita, the seven stars,
+     as on the blueprints (3 Dec 2026: what was called Solutions is now Perfect Capita).
+  2. The ribbon of eight illustrations.
+  3. BASE, the seven standards (id pq-base): the seven stars of the logo, each opening its BASE page, and one tile
+     per standard with its BASE number, its SDG, its line, the people still below it today (the world figures, from
+     figures/perfect-capita.json as before) and a link to its page (/food/ to /livelihood/); an eighth tile opens
+     the Enablers. It replaces the stars and their card and The world today.
+  4. Five nations: it has been done (unchanged).
+  5. Four numbers, priced for Barbados first (id pq-first): the four numbers and the Barbados section are one, as the
+     four cards already carried the Barbados figures.
+  6. Seven rules keep it strict (id pq-measures, the anchor every blueprint links to as "The strict measures"):
+     the rules and, one click away, the strict measure of each standard (moved here from the card of the stars).
+  7. The close, on Earthrise, with the platform Mission of 29 Nov 2026.
+  The header (v23.4) and the footer (v12.3) carry one entry, Perfect Capita, in place of BASE: the seven standards.
 v10.5: "Kept current by Perfect Nations Intelligence" (our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)).
 v10.4: one line under the four numbers: AI keeps Coverage and the Gap current between national surveys (Preeti Sinha,
   Founder, 24 Nov 2026: AI back in Perfect Nations, after the finance).
@@ -16,52 +33,23 @@ Kept by the Perfect Capita Steward (skill steward-perfect-capita):
 Words (Steward-General, 1 November 2026): the seven basic living standards; Perfect Capita, the
 yearly cost per person of lifting everyone above the Living Line in all seven; the price of Perfect
 [Nation], Perfect Capita times population; Coverage and the Gap. The Living Line names the threshold
-only. "Guarantee" is a verb only, in the mission line.
+only. "Guarantee" is a verb only, in the mission line. BASE: Basic Standards for Everyone (29 Nov 2026).
 v10.2: Delivered, not connected (the Steward-General, 12 Nov 2026). Where a ministry, utility or UN agency
-  reports how much of a service actually reaches people, the lower figure counts. A rule of its own (Strict
-  figures only folds into Strict first, so the rules stay seven); the lead says it; Energy, Water and Health
-  name the check in their strict measure. The rules section carries id pq-measures, the anchor every
-  blueprint links to as "The strict measures".
-  Both scripts are wrapped in comment markers, so the WordPress formatter cannot break them.
+  reports how much of a service actually reaches people, the lower figure counts.
 v10.1: light reading sections, Earthrise accents (the Steward-General, 10 Nov 2026).
-v10.0: The homepage and the blueprints of 9 and 10 November, carried here (the Steward-General, 10 Nov 2026):
-  - The seven standards are the seven stars of the logo, in one gold, Food the crown, as on the homepage
-    (What we do: 03 Solutions, the seven stars) and the blueprints. The colour wheel is retired; the stars
-    come from the logo kit (pages/home-logo-kit.html), placed by the build. Choosing a star lights its halo
-    and never dims the others.
-  - The hero carries the step chip of What we do: 03 Solutions.
-  - The close carries the homepage mission line (innovative financing for development before super
-    intelligence) and the homepage buttons: Find your nation, See the Solutions.
-  - Every link to another page opens in a new tab, as the header and footer now do sitewide.
-  - Food links to FAO's own SOFI 2026 release; the Rwanda card stands on a primary source (Rwanda
-    Biomedical Centre, 83.5%, 2025) in place of a news report.
-v9.2: Fewer words (the Steward-General, 9 Nov 2026): one headline and one line per section, the
-  detail one click away under Read more (a details disclosure, class pq-rm). The hero, the seven
-  standards and the five nations each say their line in one sentence. The strict measure and the
-  gentler measure not used move into the wheel card's Read more (the wheel stops turning while it is
-  open); the seven rules, the note under the world figures, the second sentence of the Barbados lead
-  (first.lead, split by the script) and its pricing note with its sources move under Read more.
+v10.0: the seven standards are the seven stars of the logo, in one gold, Food the crown (the Steward-General,
+  10 Nov 2026); the stars come from the logo kit (pages/home-logo-kit.html), placed by the build.
+v9.2: Fewer words: one headline and one line per section, the detail one click away under Read more (class pq-rm).
 v9.1: Gold line in place of the painted botanical seams (the Steward-General, 9 Nov 2026).
-v9.0 (6 November 2026, the Steward-General: Earthrise first, fewer words, a more compact phone page):
-  - One palette, as on the homepage: Earthrise, Lagoon and Depth grounds alternate with ivory reading
-    bands; gold only for money and actions; two painted seams carry the colour. The hero is Earthrise.
-  - "Where Perfect Capita fits" removed. The strict-measures table folded into the wheel card (the
-    Living Line, the strict measure and its custodian, the gentler measure not used, what it is priced
-    from). The seven rules cut to one line each. The close shortened. About half the words of v8.
-  - World figures refreshed: food SOFI 2026 (2025 data), energy Tracking SDG 7 2026 (2.0 billion
-    without clean cooking, 655 million without electricity), livelihood World Bank September 2026
-    (824 million below $3.00 a day in 2024).
-  - Speed: no flag images from flagcdn (each nation card carries its standard icon); the ribbon uses
-    the 768 px copies (about 50 KB each, not 120 KB).
-  - Phones: two-column grids, a 290 px wheel, tighter type and spacing, nothing scrolls sideways.
+v9.0 (6 November 2026): Earthrise first, fewer words, a more compact phone page.
 EDITORIAL: RSSB reported 88.3% Mutuelle coverage for 2024/25 at its September 2025 media briefing, found
 only in news reports; when RSSB publishes it, the Rwanda card can move to that newer primary figure.
 =========================================================================== -->
 <!--@RULE-STYLE-->
 <style>
 #pn-pcap{
-  --er:#0B3D45; --lg:#0F4C5C; --dp:#082A30; --iv:#F4ECD8; --iv2:#FBF6EA; --ink:#14262A;
-  --mut:rgba(20,38,42,.80); --dim:rgba(20,38,42,.62); --hair:rgba(20,38,42,.14); --tc:#8A3A22;
+  --er:#0B3D45; --lg:#0F4C5C; --dp:#082A30; --iv:#F4ECD8; --iv2:#FBF6EA; --ink:#10262B;
+  --mut:#34464A; --dim:#5C696C; --hair:rgba(16,38,43,.13); --tc:#8A3A22;
   --gold:#E3C258; --gs:#F0D68F; --tm:rgba(244,236,216,.86); --td:rgba(244,236,216,.64); --lh:rgba(244,236,216,.16);
   --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
   --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
@@ -76,18 +64,26 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
   --widgets-spacing:0px !important; row-gap:0 !important;
 }
 
-/* grounds: Earthrise, Lagoon and Depth for the dramatic bands, ivory for reading */
+/* grounds: Earthrise for the hero and the close; ivory and paper, in turn, for every band people read */
 #pn-pcap .pq-band{ position:relative; isolation:isolate; padding:clamp(26px,4.4vh,48px) 0 clamp(24px,4vh,44px); }
 #pn-pcap .pq-er{ color:var(--iv); background:radial-gradient(50% 60% at 88% 0%, rgba(227,194,88,.10) 0%, transparent 62%), linear-gradient(180deg,#0B3D45 0%,#093239 100%); }
-#pn-pcap .pq-lg{ color:var(--iv); background:radial-gradient(55% 60% at 10% 100%, rgba(120,200,205,.14) 0%, transparent 64%), linear-gradient(180deg,#0F4C5C 0%,#0B3D45 100%); }
-#pn-pcap .pq-dp{ color:var(--iv); background:radial-gradient(50% 55% at 92% 0%, rgba(227,194,88,.09) 0%, transparent 62%), linear-gradient(180deg,#082A30 0%,#061F24 100%); }
-#pn-pcap .pq-ivb{ color:var(--ink); background:linear-gradient(180deg,#F4ECD8 0%,#EFE5CC 100%); }
+#pn-pcap .pq-ivb{ color:var(--ink);
+  background:
+    radial-gradient(50% 60% at 92% 0%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(138,58,34,.06) 0%, rgba(138,58,34,0) 70%),
+    linear-gradient(180deg,#F7F0DF 0%,#F4ECD8 60%,#F1E7D0 100%); }
+#pn-pcap .pq-paper, #pn-pcap .pq-rib{ color:var(--ink);
+  background:
+    radial-gradient(48% 60% at 96% 0%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(11,61,69,.06) 0%, rgba(11,61,69,0) 70%),
+    linear-gradient(180deg,#FBF8F1 0%,#F6EFE0 100%); }
 #pn-pcap .pq-in{ width:100%; max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
 
-/* type */
+/* type: headlines Earthrise, eyebrows terracotta and body ink on light; ivory and soft gold on Earthrise */
 #pn-pcap .pq-eb{ display:flex; align-items:center; gap:10px; margin:0 0 10px; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--tc); }
-#pn-pcap .pq-eb::before{ content:""; width:24px; height:1px; background:currentColor; }
-#pn-pcap .pq-er .pq-eb, #pn-pcap .pq-lg .pq-eb, #pn-pcap .pq-dp .pq-eb{ color:var(--gs); }
+#pn-pcap .pq-eb::before{ content:""; width:24px; height:1px; background:rgba(138,58,34,.55); }
+#pn-pcap .pq-er .pq-eb{ color:var(--gs); }
+#pn-pcap .pq-er .pq-eb::before{ background:currentColor; }
 #pn-pcap .pq-eb--step::before{ display:none; }
 #pn-pcap .pq-eb--step b{ font-weight:700; color:var(--gold); }
 #pn-pcap .pq-ch{ display:inline-grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; border:1px solid rgba(227,194,88,.7); color:var(--gold); font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:0; text-decoration:none; transition:background .25s ease, color .25s ease; }
@@ -95,10 +91,11 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
 #pn-pcap h1.pq-h1, #pn-pcap h2.pq-h2, #pn-pcap h3{ margin:0; font-family:var(--hd); font-weight:600; letter-spacing:-.025em; text-transform:none; color:inherit !important; text-shadow:none !important; text-wrap:balance; }
 #pn-pcap h1.pq-h1{ max-width:13ch; font-size:clamp(2.5rem,6.2vw,6rem); line-height:.92; }
 #pn-pcap h2.pq-h2{ max-width:20ch; font-size:clamp(2.1rem,4.4vw,4rem); line-height:.94; }
+#pn-pcap .pq-ivb h2.pq-h2, #pn-pcap .pq-paper h2.pq-h2{ color:#0B3D45 !important; }
 #pn-pcap .pq-h1 em, #pn-pcap .pq-h2 em{ font-style:normal; color:var(--tc); }
-#pn-pcap .pq-er .pq-h1 em, #pn-pcap .pq-er .pq-h2 em, #pn-pcap .pq-lg .pq-h2 em, #pn-pcap .pq-dp .pq-h2 em{ color:var(--gs); }
+#pn-pcap .pq-er .pq-h1 em, #pn-pcap .pq-er .pq-h2 em{ color:var(--gs); }
 #pn-pcap .pq-lead{ margin:12px 0 0; max-width:58ch; font-size:clamp(1rem,1.25vw,1.14rem); line-height:1.5; color:var(--mut); }
-#pn-pcap .pq-er .pq-lead, #pn-pcap .pq-lg .pq-lead, #pn-pcap .pq-dp .pq-lead{ color:var(--tm); }
+#pn-pcap .pq-er .pq-lead{ color:var(--tm); }
 #pn-pcap .pq-head{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 48px; }
 #pn-pcap .pq-head .pq-lead{ max-width:44ch; }
 
@@ -110,29 +107,24 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
 #pn-pcap .pq-btn:hover::after{ transform:translateX(5px); }
 #pn-pcap .pq-btn--line{ background:transparent; color:var(--gold); border-color:rgba(227,194,88,.6); box-shadow:none; }
 #pn-pcap .pq-btn--line:hover{ background:rgba(227,194,88,.12); color:var(--gold); }
-#pn-pcap .pq-ivb .pq-btn--line{ color:var(--er); border-color:rgba(11,61,69,.5); }
-#pn-pcap .pq-ivb .pq-btn--line:hover{ background:rgba(11,61,69,.08); color:var(--er); }
-#pn-pcap a:focus-visible, #pn-pcap button:focus-visible, #pn-pcap [tabindex]:focus-visible, #pn-pcap summary:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+#pn-pcap .pq-ivb .pq-btn, #pn-pcap .pq-paper .pq-btn{ color:#1A140C; box-shadow:0 10px 24px rgba(140,106,18,.22); }
+#pn-pcap .pq-ivb .pq-btn--line, #pn-pcap .pq-paper .pq-btn--line{ background:transparent; color:#0B3D45; border-color:rgba(11,61,69,.45); box-shadow:none; }
+#pn-pcap .pq-ivb .pq-btn--line:hover, #pn-pcap .pq-paper .pq-btn--line:hover{ background:rgba(11,61,69,.07); color:#0B3D45; }
+#pn-pcap a:focus-visible, #pn-pcap button:focus-visible, #pn-pcap summary:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
+#pn-pcap .pq-ivb a:focus-visible, #pn-pcap .pq-ivb summary:focus-visible, #pn-pcap .pq-paper a:focus-visible, #pn-pcap .pq-paper summary:focus-visible{ outline-color:#0B3D45; }
+
 /* the detail one click away: Read more, a small action under a section's one line */
 #pn-pcap .pq-rm{ margin:8px 0 0; }
 #pn-pcap .pq-rm > summary{
-  display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:4px 0 2px; list-style:none; cursor:pointer;
-  font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:4px 0 2px; list-style:none; cursor:pointer;
+  font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#0B3D45;
 }
 #pn-pcap .pq-rm > summary::-webkit-details-marker{ display:none; }
 #pn-pcap .pq-rm > summary::marker{ content:""; }
-#pn-pcap .pq-rm > summary::before{ content:"+"; display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; border:1px solid rgba(227,194,88,.6); font-family:Arial,sans-serif; font-size:.8rem; letter-spacing:0; line-height:1; }
+#pn-pcap .pq-rm > summary::before{ content:"+"; display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; border:1px solid rgba(11,61,69,.45); font-family:Arial,sans-serif; font-size:.8rem; letter-spacing:0; line-height:1; }
 #pn-pcap .pq-rm[open] > summary::before{ content:"\2212"; }
-#pn-pcap .pq-rm > summary:hover{ color:var(--gs); }
-#pn-pcap .pq-ivb .pq-rm > summary, #pn-pcap .pq-card .pq-rm > summary{ color:var(--er); }
-#pn-pcap .pq-ivb .pq-rm > summary::before, #pn-pcap .pq-card .pq-rm > summary::before{ border-color:rgba(11,61,69,.45); }
-#pn-pcap .pq-ivb .pq-rm > summary:hover, #pn-pcap .pq-card .pq-rm > summary:hover{ color:var(--tc); }
-#pn-pcap .pq-rm__p{ margin:2px 0 0; font-size:.9rem; line-height:1.45; color:var(--tm); }
-#pn-pcap .pq-card .pq-rm{ margin-top:10px; }
-#pn-pcap .pq-rm .pq-rows{ margin-top:4px; }
-#pn-pcap .pq-rm .pq-rules{ margin-top:6px; }
-#pn-pcap .pq-rm .pq-now__note{ margin-top:2px; padding-top:0; border-top:0; }
-#pn-pcap .pq-now__rm{ margin-top:clamp(10px,1.6vh,14px); }
+#pn-pcap .pq-rm > summary:hover{ color:var(--tc); }
+#pn-pcap .pq-rm__p{ margin:2px 0 0; font-size:.9rem; line-height:1.45; color:var(--mut); }
 
 /* 1. the hero: seven threads and the Living Line, drawn in WebGL on Earthrise */
 #pn-pcap .pq-hero{ overflow:hidden; color:var(--iv); padding:clamp(40px,7vh,84px) 0 clamp(36px,6vh,72px); min-height:clamp(520px,78vh,800px); display:flex; align-items:center;
@@ -159,8 +151,8 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
 #pn-pcap .pq-eq li.pq-eq__r{ background:var(--er); border-color:var(--er); color:var(--iv); }
 #pn-pcap .pq-eq li.pq-eq__r small{ color:var(--td); }
 
-/* 2. the ribbon of eight illustrations */
-#pn-pcap .pq-rib{ position:relative; overflow:hidden; background:var(--dp); padding:10px 0 8px; }
+/* 2. the ribbon of eight illustrations, on paper */
+#pn-pcap .pq-rib{ position:relative; overflow:hidden; padding:10px 0 8px; }
 #pn-pcap .pq-rib__t{ display:flex; gap:10px; width:max-content; padding:0 10px; }
 @media (prefers-reduced-motion:no-preference){ #pn-pcap .pq-rib.is-run .pq-rib__t{ animation:pqRib 70s linear infinite; } #pn-pcap .pq-rib.is-run:hover .pq-rib__t{ animation-play-state:paused; } }
 @keyframes pqRib{ to{ transform:translateX(-50%); } }
@@ -169,32 +161,19 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
 #pn-pcap .pq-rib figure.is-loaded img{ opacity:1; }
 #pn-pcap .pq-rib img:not([src]){ display:none; }
 #pn-pcap .pq-rib figcaption{ position:absolute; left:10px; bottom:10px; padding:6px 10px 5px; border-radius:999px; background:var(--c); color:#F4ECD8; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-#pn-pcap .pq-rib__note{ margin:7px 0 0; text-align:center; font-size:11.5px; color:var(--td); }
+#pn-pcap .pq-rib__note{ margin:7px 0 0; text-align:center; font-size:11.5px; color:var(--dim); }
 
-/* 3. the four numbers (ivory) */
-#pn-pcap .pq-four{ display:grid; gap:10px; margin:clamp(16px,2.6vh,26px) 0 0; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
-/* v10.4: AI keeps Coverage and the Gap current (24 Nov 2026) */
-#pn-pcap .pq-ai{ margin:12px 0 0; padding:2px 0 2px 12px; max-width:72ch; border-left:2px solid #0B3D45; font-size:.92rem; line-height:1.45; color:#34464A; }
-#pn-pcap .pq-ai b{ font-weight:600; color:#0B3D45; }
-@media (min-width:1080px){ #pn-pcap .pq-four{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; } }
-#pn-pcap .pq-four li{ display:flex; flex-direction:column; min-width:0; padding:clamp(16px,1.8vw,24px); border-radius:20px; background:var(--iv2); border:1px solid var(--hair); }
-#pn-pcap .pq-four li:first-child{ background:var(--er); border-color:var(--er); color:var(--iv); box-shadow:0 22px 50px rgba(11,61,69,.28); }
-#pn-pcap .pq-four li:nth-child(2){ background:var(--dp); border-color:var(--dp); color:var(--iv); }
-#pn-pcap .pq-four small{ font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tc); }
-#pn-pcap .pq-four li:first-child small, #pn-pcap .pq-four li:nth-child(2) small{ color:var(--gs); }
-#pn-pcap .pq-four h3{ margin-top:6px; font-size:clamp(1.35rem,1.9vw,1.8rem); line-height:1; letter-spacing:-.01em; }
-#pn-pcap .pq-four p{ margin:8px 0 12px; font-size:.92rem; line-height:1.45; color:var(--mut); }
-#pn-pcap .pq-four li:first-child p, #pn-pcap .pq-four li:nth-child(2) p{ color:var(--tm); }
-#pn-pcap .pq-ex{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-top:auto; padding-top:12px; border-top:1px solid var(--hair); }
-#pn-pcap .pq-four li:first-child .pq-ex, #pn-pcap .pq-four li:nth-child(2) .pq-ex{ border-top-color:var(--lh); }
-#pn-pcap .pq-ex b{ flex:none; font-family:var(--hd); font-weight:700; font-size:clamp(1.8rem,2.5vw,2.4rem); line-height:.9; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--er); }
-#pn-pcap .pq-four li:first-child .pq-ex b, #pn-pcap .pq-four li:nth-child(2) .pq-ex b{ color:var(--gold); }
-#pn-pcap .pq-ex span{ font-size:.8rem; line-height:1.3; color:var(--dim); }
-#pn-pcap .pq-four li:first-child .pq-ex span, #pn-pcap .pq-four li:nth-child(2) .pq-ex span{ color:var(--td); }
-
-/* 4. the seven standards: the seven stars of the logo and their card (Earthrise) */
-#pn-pcap .pq-stage{ display:grid; gap:clamp(16px,3vw,48px); grid-template-columns:minmax(0,1fr); align-items:center; margin-top:clamp(14px,2.6vh,26px); }
-@media (min-width:980px){ #pn-pcap .pq-stage{ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); } }
+/* 3. BASE, the seven standards (ivory): the seven stars of the logo on an Earthrise panel, then one tile per standard */
+#pn-pcap .pq-bhead{ display:grid; gap:clamp(14px,3vw,48px); grid-template-columns:minmax(0,1fr); align-items:center; }
+@media (min-width:980px){ #pn-pcap .pq-bhead{ grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); } }
+#pn-pcap .pq-starsbox{
+  padding:clamp(10px,1.8vw,20px) clamp(8px,1.4vw,16px) clamp(8px,1.2vw,12px); border-radius:22px;
+  border:1px solid rgba(227,194,88,.28);
+  background:
+    radial-gradient(60% 70% at 50% 18%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 62%),
+    linear-gradient(170deg,#12586A 0%,#0B3D45 48%,#082A30 100%);
+  box-shadow:0 22px 50px rgba(11,61,69,.26);
+}
 #pn-pcap svg.pq-stars{ display:block; width:100%; max-width:600px; height:auto; margin:0 auto; overflow:visible; }
 #pn-pcap .pq-stars__rays line{ stroke:rgba(227,194,88,.3); stroke-width:1.2; stroke-dasharray:2 6; }
 #pn-pcap .pq-star{ cursor:pointer; outline:none; transform-box:fill-box; transform-origin:center; }
@@ -206,88 +185,106 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
 #pn-pcap .pq-star.is-on .pq-star__s{ filter:drop-shadow(0 0 12px rgba(240,214,143,.75)); }
 #pn-pcap .pq-star.is-on .pq-star__halo{ opacity:.42; }
 #pn-pcap .pq-star.is-on .pq-star__l{ fill:var(--gs); }
+#pn-pcap .pq-star:focus-visible{ outline:none; }
 #pn-pcap .pq-star:focus-visible .pq-star__halo{ opacity:.5; stroke:var(--gs); stroke-width:2; }
-#pn-pcap .pq-stars__cap{ margin:6px 0 0; text-align:center; font-size:.8rem; color:var(--td); }
-#pn-pcap .pq-card{ position:relative; padding:clamp(18px,2.4vw,30px) clamp(18px,2.4vw,30px) clamp(16px,2vw,24px) clamp(22px,2.8vw,36px); border-radius:22px; background:var(--iv); color:var(--ink); box-shadow:0 30px 70px rgba(0,0,0,.34); overflow:hidden; }
-#pn-pcap .pq-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--c,#8A5A12); transition:background .4s ease; }
-#pn-pcap .pq-num{ margin:0; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.24em; color:var(--tc); }
-#pn-pcap .pq-name{ margin-top:4px !important; font-size:clamp(2rem,3vw,2.8rem); line-height:.95; }
-#pn-pcap .pq-promise{ margin:8px 0 0; font-size:clamp(1rem,1.2vw,1.12rem); line-height:1.4; max-width:44ch; color:var(--mut); }
-#pn-pcap .pq-rows{ display:grid; gap:10px 18px; margin:14px 0 0; grid-template-columns:minmax(0,1fr); }
-@media (min-width:640px){ #pn-pcap .pq-rows{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-#pn-pcap .pq-rows div{ padding-top:9px; border-top:1px solid var(--hair); }
-#pn-pcap .pq-rows div.pq-rows__m{ grid-column:1 / -1; }
-#pn-pcap .pq-rows dt{ font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--tc); }
-#pn-pcap .pq-rows dd{ margin:3px 0 0; font-size:.92rem; line-height:1.42; color:var(--mut); }
-#pn-pcap .pq-rows dd.pq-big{ font-family:var(--hd); font-size:1.18rem; font-weight:600; line-height:1.15; color:var(--ink); }
-#pn-pcap .pq-rows dd small{ display:block; margin-top:3px; font-size:.76rem; color:var(--dim); }
-#pn-pcap .pq-dots{ display:flex; gap:6px; margin-top:16px; }
-#pn-pcap .pq-dots button{ width:28px; height:28px; padding:0; border:0; background:none; cursor:pointer; position:relative; }
-#pn-pcap .pq-dots button::before{ content:""; position:absolute; left:2px; right:2px; top:12px; height:5px; border-radius:3px; background:rgba(20,38,42,.18); }
-#pn-pcap .pq-dots button[aria-pressed="true"]::before{ background:var(--er); }
-#pn-pcap .pq-fade{ animation:pqFade .5s ease both; }
-@keyframes pqFade{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
-
-/* 5. the seven rules and the weakest link (ivory) */
-#pn-pcap .pq-rgrid{ display:grid; gap:clamp(16px,3vw,44px); grid-template-columns:minmax(0,1fr); align-items:start; }
-@media (min-width:1020px){ #pn-pcap .pq-rgrid{ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; } }
-#pn-pcap .pq-rules{ display:grid; gap:8px; margin:clamp(14px,2.4vh,22px) 0 0; padding:0; list-style:none; counter-reset:r; grid-template-columns:repeat(2,minmax(0,1fr)); }
-#pn-pcap .pq-rules li{ position:relative; padding:12px 14px 12px 48px; border-radius:14px; background:var(--iv2); border:1px solid var(--hair); font-size:.88rem; line-height:1.4; color:var(--mut); counter-increment:r; }
-#pn-pcap .pq-rules li::before{ content:counter(r); position:absolute; left:12px; top:12px; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--er); color:var(--iv); font-family:var(--hd); font-size:.8rem; font-weight:700; }
-#pn-pcap .pq-rules li:last-child{ grid-column:1 / -1; background:var(--er); border-color:var(--er); color:var(--tm); }
-#pn-pcap .pq-rules li:last-child::before{ background:var(--gold); color:var(--ink); }
-#pn-pcap .pq-rules b{ display:block; font-family:var(--hd); font-size:1.06rem; font-weight:600; line-height:1.15; color:var(--ink); }
-#pn-pcap .pq-rules li:last-child b{ color:var(--iv); }
-#pn-pcap .pq-chart{ margin:0; padding:clamp(14px,1.8vw,22px); border-radius:20px; background:var(--iv2); border:1px solid var(--hair); }
-#pn-pcap .pq-chart h3{ margin-bottom:8px; font-size:1.35rem; line-height:1.05; }
-#pn-pcap .pq-chart svg{ display:block; width:100%; height:auto; }
-#pn-pcap .pq-chart figcaption{ margin-top:6px; font-size:.78rem; line-height:1.4; color:var(--dim); }
-
-/* 6. the world today (Depth) */
-#pn-pcap .pq-gap{ display:grid; gap:10px; margin:clamp(16px,2.6vh,26px) 0 0; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
-@media (min-width:760px){ #pn-pcap .pq-gap{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; } }
-@media (min-width:1180px){ #pn-pcap .pq-gap{ grid-template-columns:repeat(7,minmax(0,1fr)); } }
-#pn-pcap .pq-gap li{ position:relative; display:flex; flex-direction:column; min-width:0; padding:15px 13px 12px; border-radius:16px; background:var(--iv); color:var(--ink); overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.32); }
-#pn-pcap .pq-gap li::before{ content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--c); }
-#pn-pcap .pq-gap__top{ display:flex; align-items:center; gap:7px; margin-top:3px; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--c); }
-#pn-pcap .pq-gap__ic{ width:20px; height:20px; flex:none; color:var(--c); }
-#pn-pcap .pq-gap b{ display:block; margin-top:8px; font-family:var(--hd); font-weight:700; font-size:clamp(2.1rem,2.8vw,2.8rem); line-height:.88; letter-spacing:-.03em; color:var(--er); font-variant-numeric:tabular-nums; white-space:nowrap; }
-#pn-pcap .pq-gap b small{ margin-left:2px; font-size:.5em; letter-spacing:0; }
-#pn-pcap .pq-gap p{ margin:7px 0 0; font-size:.86rem; line-height:1.35; color:var(--mut); }
-#pn-pcap .pq-gap a, #pn-pcap .pc-src{ display:inline-block; margin-top:auto; padding-top:9px; align-self:flex-start; font-size:11.5px; line-height:1.35; color:var(--tc); text-decoration:none; border-bottom:1px solid rgba(138,58,34,.45); }
-#pn-pcap .pq-gap a:hover, #pn-pcap .pc-src:hover{ color:var(--ink); border-bottom-color:var(--ink); }
-#pn-pcap .pq-now__note{ margin:clamp(12px,2vh,18px) 0 0; padding-top:10px; border-top:1px solid var(--lh); font-size:.88rem; line-height:1.45; color:var(--td); max-width:96ch; }
+#pn-pcap .pq-stars__cap{ margin:6px 0 0; text-align:center; font-size:.8rem; color:rgba(244,236,216,.7); }
+#pn-pcap .pq-bgrid{ display:grid; gap:10px; margin:clamp(16px,2.8vh,26px) 0 0; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:860px){ #pn-pcap .pq-bgrid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; } }
+#pn-pcap .pq-b{ position:relative; display:flex; flex-direction:column; min-width:0; padding:16px 14px 10px; border-radius:16px; background:#FFFDF8; border:1px solid rgba(16,38,43,.1); box-shadow:0 12px 28px rgba(16,38,43,.09); overflow:hidden; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+#pn-pcap .pq-b::before{ content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--c); }
+#pn-pcap .pq-b.is-on{ transform:translateY(-4px); box-shadow:0 18px 36px rgba(16,38,43,.16); }
+#pn-pcap .pq-b__k{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; margin:2px 0 0; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--c); }
+#pn-pcap .pq-b__k span{ color:var(--dim); letter-spacing:.12em; }
+#pn-pcap h3.pq-b__n{ display:flex; align-items:center; gap:8px; margin-top:8px; font-size:clamp(1.4rem,1.9vw,1.75rem); line-height:1; color:#0B3D45 !important; }
+#pn-pcap .pq-b__ic{ width:22px; height:22px; flex:none; color:var(--c); }
+#pn-pcap .pq-b__l{ margin:5px 0 0; font-size:.88rem; line-height:1.3; color:var(--mut); }
+#pn-pcap .pq-b__f{ display:block; margin-top:12px; padding-top:10px; border-top:1px solid var(--hair); font-family:var(--hd); font-weight:700; font-size:clamp(2.1rem,2.7vw,2.7rem); line-height:.88; letter-spacing:-.03em; color:var(--er); font-variant-numeric:tabular-nums; white-space:nowrap; }
+#pn-pcap .pq-b__f small{ margin-left:2px; font-size:.5em; letter-spacing:0; }
+#pn-pcap .pq-b__t{ margin:6px 0 0; font-size:.85rem; line-height:1.35; color:var(--mut); }
+#pn-pcap .pq-b__s, #pn-pcap .pc-src{ display:inline-block; margin-top:auto; padding-top:9px; align-self:flex-start; font-size:11.5px; line-height:1.35; color:var(--tc); text-decoration:none; border-bottom:1px solid rgba(138,58,34,.45); }
+#pn-pcap .pq-b__s:hover, #pn-pcap .pc-src:hover{ color:var(--ink); border-bottom-color:var(--ink); }
+#pn-pcap .pq-b__go{ display:inline-flex; align-items:center; gap:6px; min-height:40px; margin-top:4px; align-self:flex-start; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#0B3D45; text-decoration:none; }
+#pn-pcap .pq-b__go::after{ content:"\2192"; font-family:Arial,sans-serif; font-size:.95rem; letter-spacing:0; transition:transform .3s cubic-bezier(.22,1,.36,1); }
+#pn-pcap .pq-b__go:hover{ color:var(--tc); }
+#pn-pcap .pq-b__go:hover::after{ transform:translateX(4px); }
+#pn-pcap .pq-b--en{ background:radial-gradient(80% 70% at 100% 0%, rgba(227,194,88,.14) 0%, rgba(227,194,88,0) 62%), linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%); border-color:rgba(227,194,88,.3); color:var(--iv); box-shadow:0 18px 40px rgba(11,61,69,.24); }
+#pn-pcap .pq-b--en::before{ display:none; }
+#pn-pcap .pq-b--en .pq-b__k{ color:var(--gs); }
+#pn-pcap .pq-b--en .pq-b__k span{ color:var(--td); }
+#pn-pcap .pq-b--en h3.pq-b__n{ color:var(--iv) !important; }
+#pn-pcap .pq-b--en .pq-b__ic{ color:var(--gs); }
+#pn-pcap .pq-b--en .pq-b__l, #pn-pcap .pq-b--en .pq-b__t{ color:var(--tm); }
+#pn-pcap .pq-b--en .pq-b__l{ margin-top:12px; padding-top:10px; border-top:1px solid var(--lh); font-family:var(--hd); font-size:1.12rem; font-weight:600; line-height:1.15; color:var(--iv); }
+#pn-pcap .pq-b--en .pq-b__go{ margin-top:auto; color:var(--gold); }
+#pn-pcap .pq-b--en .pq-b__go:hover{ color:var(--gs); }
+#pn-pcap .pq-bnote{ margin:12px 0 0; font-size:.84rem; line-height:1.45; color:var(--dim); }
 @media (prefers-reduced-motion:no-preference){
-  #pn-pcap .pq-now.is-anim .pq-gap li{ opacity:0; transform:translateY(14px); }
-  #pn-pcap .pq-now.is-anim.is-in .pq-gap li{ opacity:1; transform:none; transition:opacity .6s ease, transform .7s cubic-bezier(.22,1,.36,1); transition-delay:calc(var(--i) * 70ms); }
+  #pn-pcap .pq-bgrid.is-anim .pq-b{ opacity:0; transform:translateY(14px); }
+  #pn-pcap .pq-bgrid.is-anim.is-in .pq-b{ opacity:1; transform:none; transition:opacity .6s ease, transform .7s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; transition-delay:calc(var(--i) * 60ms); }
+  #pn-pcap .pq-bgrid.is-anim.is-in .pq-b.is-on{ transform:translateY(-4px); transition-delay:0s; }
 }
 
-/* 7. five nations (Lagoon) */
+/* 4. five nations (paper) */
 #pn-pcap .pc-cards{ display:grid; gap:10px; margin:clamp(16px,2.6vh,26px) 0 0; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media (min-width:1080px){ #pn-pcap .pc-cards{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; } }
-#pn-pcap .pc-cards li{ display:flex; flex-direction:column; min-width:0; padding:15px 15px 13px; border-radius:18px; background:var(--iv); color:var(--ink); box-shadow:0 18px 42px rgba(0,0,0,.3); transition:transform .35s cubic-bezier(.22,1,.36,1); }
+#pn-pcap .pc-cards li{ display:flex; flex-direction:column; min-width:0; padding:15px 15px 13px; border-radius:18px; background:#FFFDF8; border:1px solid rgba(16,38,43,.1); color:var(--ink); box-shadow:0 12px 28px rgba(16,38,43,.09); transition:transform .35s cubic-bezier(.22,1,.36,1); }
 #pn-pcap .pc-cards li:hover{ transform:translateY(-5px); }
 #pn-pcap .pc-top{ display:flex; align-items:center; gap:9px; }
 #pn-pcap .pc-ic{ flex:none; width:32px; height:32px; padding:7px; border-radius:50%; background:var(--c); color:#F4ECD8; }
-#pn-pcap .pc-cards h3{ font-size:1.35rem; line-height:1; }
+#pn-pcap .pc-cards h3{ font-size:1.35rem; line-height:1; color:#0B3D45 !important; }
 #pn-pcap .pc-cards h3 small{ display:block; margin-top:3px; font-family:var(--hd); font-size:.6rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--c); }
 #pn-pcap .pc-fig{ display:block; margin-top:12px; font-family:var(--hd); font-weight:700; font-size:clamp(2.1rem,2.8vw,2.7rem); line-height:.9; letter-spacing:-.02em; color:var(--er); font-variant-numeric:tabular-nums; }
 #pn-pcap .pc-what{ display:block; margin-top:5px; font-size:.88rem; line-height:1.3; color:var(--mut); }
 #pn-pcap .pc-cards .pc-go{ display:inline-flex; margin-top:8px; align-self:flex-start; color:var(--er); font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid currentColor; }
 
-/* 8. the first nation priced (Earthrise) */
-#pn-pcap .pq-first__grid{ display:grid; gap:clamp(18px,3.2vw,52px); grid-template-columns:minmax(0,1fr); align-items:center; }
-@media (min-width:980px){ #pn-pcap .pq-first__grid{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
-#pn-pcap .pq-stat{ display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0; list-style:none; }
-#pn-pcap .pq-stat li{ padding:14px; border-radius:16px; background:rgba(244,236,216,.07); border:1px solid rgba(244,236,216,.18); }
-#pn-pcap .pq-stat b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.5rem,2.2vw,2.2rem); line-height:1; color:var(--iv); white-space:nowrap; }
-#pn-pcap .pq-stat b.pq-money{ color:var(--gold); }
-#pn-pcap .pq-stat span{ display:block; margin-top:6px; font-size:.8rem; line-height:1.3; color:var(--tm); }
-#pn-pcap .pq-stat span span{ display:inline; margin:0; font-size:inherit; }
-#pn-pcap .pq-note{ margin:10px 0 0; font-size:.76rem; line-height:1.45; color:var(--td); }
-#pn-pcap .pq-note a{ color:var(--tm); text-decoration:underline; text-underline-offset:2px; }
+/* 5. four numbers, priced for Barbados first (ivory): the measure and the bill on Earthrise, the companions white */
+#pn-pcap .pq-four{ display:grid; gap:10px; margin:clamp(16px,2.6vh,26px) 0 0; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:1080px){ #pn-pcap .pq-four{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; } }
+#pn-pcap .pq-four li{ display:flex; flex-direction:column; min-width:0; padding:clamp(16px,1.8vw,24px); border-radius:20px; background:#FFFDF8; border:1px solid rgba(16,38,43,.12); box-shadow:0 10px 26px rgba(16,38,43,.07); }
+#pn-pcap .pq-four li:first-child{ background:linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%); border-color:rgba(227,194,88,.3); color:var(--iv); box-shadow:0 18px 40px rgba(11,61,69,.24); }
+#pn-pcap .pq-four li:nth-child(2){ background:linear-gradient(165deg,#0B3D45 0%,#082A30 100%); border-color:rgba(227,194,88,.22); color:var(--iv); box-shadow:0 14px 32px rgba(11,61,69,.2); }
+#pn-pcap .pq-four small{ font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--tc); }
+#pn-pcap .pq-four li:first-child small, #pn-pcap .pq-four li:nth-child(2) small{ color:var(--gs); }
+#pn-pcap .pq-four h3{ margin-top:6px; font-size:clamp(1.35rem,1.9vw,1.8rem); line-height:1; letter-spacing:-.01em; }
+#pn-pcap .pq-four li:nth-child(n+3) h3{ color:#0B3D45 !important; }
+#pn-pcap .pq-four p{ margin:8px 0 12px; font-size:.92rem; line-height:1.45; color:var(--mut); }
+#pn-pcap .pq-four li:first-child p, #pn-pcap .pq-four li:nth-child(2) p{ color:var(--tm); }
+#pn-pcap .pq-ex{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-top:auto; padding-top:12px; border-top:1px solid var(--hair); }
+#pn-pcap .pq-four li:first-child .pq-ex, #pn-pcap .pq-four li:nth-child(2) .pq-ex{ border-top-color:var(--lh); }
+#pn-pcap .pq-ex b{ flex:none; font-family:var(--hd); font-weight:700; font-size:clamp(1.8rem,2.5vw,2.4rem); line-height:.9; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--er); }
+#pn-pcap .pq-four li:first-child .pq-ex b, #pn-pcap .pq-four li:nth-child(2) .pq-ex b{ color:var(--gold); }
+#pn-pcap .pq-ex span{ font-size:.8rem; line-height:1.3; color:var(--dim); }
+#pn-pcap .pq-four li:first-child .pq-ex span, #pn-pcap .pq-four li:nth-child(2) .pq-ex span{ color:var(--td); }
+/* v10.4: AI keeps Coverage and the Gap current (24 Nov 2026) */
+#pn-pcap .pq-ai{ margin:12px 0 0; padding:2px 0 2px 12px; max-width:72ch; border-left:2px solid #0B3D45; font-size:.92rem; line-height:1.45; color:#34464A; }
+#pn-pcap .pq-ai b{ font-weight:600; color:#0B3D45; }
+#pn-pcap .pq-note{ margin:10px 0 0; font-size:.76rem; line-height:1.45; color:var(--dim); }
+#pn-pcap .pq-note a{ color:#0B3D45; text-decoration:underline; text-underline-offset:2px; }
 
-/* 9. the close (ivory) */
+/* 6. the seven rules, the strict measures and the weakest link (paper) */
+#pn-pcap .pq-rgrid{ display:grid; gap:clamp(16px,3vw,44px); grid-template-columns:minmax(0,1fr); align-items:start; }
+@media (min-width:1020px){ #pn-pcap .pq-rgrid{ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); } }
+#pn-pcap .pq-rmrow{ display:flex; flex-wrap:wrap; gap:0 22px; }
+#pn-pcap .pq-rules{ display:grid; gap:8px; margin:6px 0 0; padding:0; list-style:none; counter-reset:r; grid-template-columns:repeat(2,minmax(0,1fr)); }
+#pn-pcap .pq-rules li{ position:relative; padding:12px 14px 12px 48px; border-radius:14px; background:#FFFDF8; border:1px solid rgba(16,38,43,.12); font-size:.88rem; line-height:1.4; color:var(--mut); counter-increment:r; }
+#pn-pcap .pq-rules li::before{ content:counter(r); position:absolute; left:12px; top:12px; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--er); color:var(--iv); font-family:var(--hd); font-size:.8rem; font-weight:700; }
+#pn-pcap .pq-rules li:last-child{ grid-column:1 / -1; background:linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%); border-color:rgba(227,194,88,.3); color:var(--tm); }
+#pn-pcap .pq-rules li:last-child::before{ background:var(--gold); color:var(--ink); }
+#pn-pcap .pq-rules b{ display:block; font-family:var(--hd); font-size:1.06rem; font-weight:600; line-height:1.15; color:#0B3D45; }
+#pn-pcap .pq-rules li:last-child b{ color:#F4ECD8; }
+#pn-pcap .pq-ms{ display:grid; gap:8px; margin:6px 0 0; }
+#pn-pcap .pq-ms > div{ display:grid; grid-template-columns:minmax(0,7.5rem) minmax(0,1fr); gap:4px 14px; padding:10px 12px 10px 14px; border-radius:12px; background:#FFFDF8; border:1px solid rgba(16,38,43,.12); border-left:4px solid var(--c); }
+#pn-pcap .pq-ms dt{ font-family:var(--hd); font-size:1.08rem; font-weight:600; line-height:1.1; color:#0B3D45; }
+#pn-pcap .pq-ms dt small{ display:block; font-size:.6rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--c); }
+#pn-pcap .pq-ms dd{ margin:0; font-size:.86rem; line-height:1.42; color:var(--mut); }
+#pn-pcap .pq-ms dd b{ display:block; font-family:var(--hd); font-size:1.04rem; font-weight:600; line-height:1.2; color:var(--ink); }
+#pn-pcap .pq-ms dd small{ display:block; margin-top:3px; font-size:.76rem; line-height:1.4; color:var(--dim); }
+#pn-pcap .pq-chart{ margin:0; padding:clamp(14px,1.8vw,22px); border-radius:20px; background:#FFFDF8; border:1px solid rgba(16,38,43,.12); box-shadow:0 12px 30px rgba(16,38,43,.08); }
+#pn-pcap .pq-chart h3{ margin-bottom:8px; font-size:1.35rem; line-height:1.05; color:#0B3D45 !important; }
+#pn-pcap .pq-chart svg{ display:block; width:100%; height:auto; }
+#pn-pcap .pq-chart figcaption{ margin-top:6px; font-size:.78rem; line-height:1.4; color:var(--dim); }
+
+/* 7. the close (Earthrise) */
 #pn-pcap .pc-close{ text-align:center; }
 #pn-pcap .pc-close .pq-eb{ justify-content:center; }
 #pn-pcap .pc-close .pq-eb::after{ content:""; width:24px; height:1px; background:currentColor; }
@@ -325,131 +322,51 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
   #pn-pcap .pq-btns{ margin-top:14px; gap:8px; }
   #pn-pcap .pq-btns .pq-btn{ flex:1 1 0; min-width:0; min-height:44px; gap:6px; padding:10px 10px 8px; font-size:.64rem; letter-spacing:.11em; line-height:1.2; text-align:center; }
   #pn-pcap .pq-btns .pq-btn::after{ font-size:.85rem; }
+  #pn-pcap .pq-ch{ width:26px; height:26px; font-size:.62rem; }
   #pn-pcap .pq-rib figure{ width:168px; border-radius:10px; }
   #pn-pcap .pq-rib figcaption{ font-size:.56rem; padding:5px 8px 4px; left:7px; bottom:7px; }
-  #pn-pcap .pq-four, #pn-pcap .pq-gap, #pn-pcap .pc-cards, #pn-pcap .pq-rules{ gap:8px; }
-  #pn-pcap .pq-four li{ padding:13px 12px 12px; border-radius:16px; }
-  #pn-pcap .pq-four h3{ font-size:1.16rem; }
-  #pn-pcap .pq-four p{ font-size:.8rem; line-height:1.38; margin:6px 0 10px; }
-  #pn-pcap .pq-ex{ padding-top:9px; }
-  #pn-pcap .pq-ex b{ font-size:1.6rem; }
-  #pn-pcap .pq-ex span{ font-size:.72rem; }
-  #pn-pcap .pq-stage{ gap:14px; }
-  #pn-pcap svg.pq-stars{ max-width:none; margin:0 -6px; width:calc(100% + 12px); }
+  #pn-pcap .pq-bhead{ gap:12px; }
+  #pn-pcap .pq-starsbox{ padding:8px 4px 6px; border-radius:16px; }
+  #pn-pcap svg.pq-stars{ max-width:none; }
   #pn-pcap .pq-star__l{ font-size:20px; letter-spacing:.05em; }
   #pn-pcap .pq-star--crown .pq-star__l{ font-size:24px; }
-  #pn-pcap .pq-ch{ width:26px; height:26px; font-size:.62rem; }
-  #pn-pcap .pq-card{ padding:15px 14px 12px 20px; border-radius:16px; }
-  #pn-pcap .pq-name{ font-size:1.9rem; }
-  #pn-pcap .pq-promise{ font-size:.94rem; }
-  #pn-pcap .pq-rows{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; margin-top:10px; }
-  #pn-pcap .pq-rows div{ padding-top:7px; }
-  #pn-pcap .pq-rows dd{ font-size:.82rem; line-height:1.36; }
-  #pn-pcap .pq-rows dd.pq-big{ font-size:1rem; }
-  #pn-pcap .pq-dots{ margin-top:10px; gap:2px; }
-  #pn-pcap .pq-rules li{ padding:10px 10px 10px 40px; font-size:.78rem; line-height:1.35; border-radius:12px; }
-  #pn-pcap .pq-rules li::before{ left:9px; top:10px; width:23px; height:23px; font-size:.72rem; }
-  #pn-pcap .pq-rules b{ font-size:.94rem; }
-  #pn-pcap .pq-chart h3{ font-size:1.15rem; }
-  #pn-pcap .pq-gap li{ padding:13px 11px 11px; border-radius:14px; }
-  #pn-pcap .pq-gap li:last-child{ grid-column:1 / -1; }
-  #pn-pcap .pq-gap b{ font-size:2rem; }
-  #pn-pcap .pq-gap p{ font-size:.8rem; }
-  #pn-pcap .pq-now__note{ font-size:.8rem; }
+  #pn-pcap .pq-bgrid, #pn-pcap .pq-four, #pn-pcap .pc-cards, #pn-pcap .pq-rules, #pn-pcap .pq-ms{ gap:8px; }
+  #pn-pcap .pq-bgrid{ margin-top:14px; }
+  #pn-pcap .pq-b{ padding:13px 11px 6px; border-radius:14px; }
+  #pn-pcap .pq-b__k{ font-size:.56rem; letter-spacing:.14em; }
+  #pn-pcap h3.pq-b__n{ margin-top:6px; font-size:1.22rem; gap:6px; }
+  #pn-pcap .pq-b__ic{ width:18px; height:18px; }
+  #pn-pcap .pq-b__l{ font-size:.78rem; }
+  #pn-pcap .pq-b__f{ margin-top:9px; padding-top:8px; font-size:1.95rem; }
+  #pn-pcap .pq-b__t{ font-size:.78rem; line-height:1.32; }
+  #pn-pcap .pq-b__s{ font-size:10.5px; padding-top:7px; }
+  #pn-pcap .pq-b__go{ min-height:36px; font-size:.62rem; letter-spacing:.12em; }
+  #pn-pcap .pq-b--en .pq-b__l{ font-size:.98rem; margin-top:9px; padding-top:8px; }
+  #pn-pcap .pq-bnote{ font-size:.76rem; margin-top:10px; }
   #pn-pcap .pc-cards li{ padding:12px 12px 11px; border-radius:14px; }
   #pn-pcap .pc-cards li:last-child{ grid-column:1 / -1; }
   #pn-pcap .pc-cards h3{ font-size:1.15rem; }
   #pn-pcap .pc-ic{ width:28px; height:28px; padding:6px; }
   #pn-pcap .pc-fig{ font-size:1.9rem; margin-top:9px; }
   #pn-pcap .pc-what{ font-size:.8rem; }
-  #pn-pcap .pq-stat li{ padding:10px 9px; border-radius:12px; }
-  #pn-pcap .pq-stat b{ font-size:1.3rem; }
-  #pn-pcap .pq-stat span{ font-size:.7rem; }
+  #pn-pcap .pq-four li{ padding:13px 12px 12px; border-radius:16px; }
+  #pn-pcap .pq-four h3{ font-size:1.16rem; }
+  #pn-pcap .pq-four p{ font-size:.8rem; line-height:1.38; margin:6px 0 10px; }
+  #pn-pcap .pq-ex{ padding-top:9px; }
+  #pn-pcap .pq-ex b{ font-size:1.6rem; }
+  #pn-pcap .pq-ex span{ font-size:.72rem; }
+  #pn-pcap .pq-ai{ font-size:.82rem; }
   #pn-pcap .pq-note{ font-size:.7rem; }
+  #pn-pcap .pq-rmrow{ gap:0 16px; }
+  #pn-pcap .pq-rules{ grid-template-columns:minmax(0,1fr); }
+  #pn-pcap .pq-rules li{ padding:10px 10px 10px 40px; font-size:.78rem; line-height:1.35; border-radius:12px; }
+  #pn-pcap .pq-rules li::before{ left:9px; top:10px; width:23px; height:23px; font-size:.72rem; }
+  #pn-pcap .pq-rules b{ font-size:.94rem; }
+  #pn-pcap .pq-ms > div{ grid-template-columns:minmax(0,1fr); gap:3px; padding:9px 10px 9px 12px; }
+  #pn-pcap .pq-ms dd{ font-size:.8rem; }
+  #pn-pcap .pq-chart h3{ font-size:1.15rem; }
 }
 @media (prefers-reduced-motion:reduce){ #pn-pcap *{ animation:none !important; transition:none !important; } }
-/* ---------- v10.1 LIGHT (the Steward-General, 10 Nov 2026: "the site is a little dark and heavy to read ... make
-   sections the lighter colour with the Earthrise for the accents"). The hero keeps its Earthrise ground, for its
-   WebGL threads need it; everything below it where people read goes light, paper and ivory in turn: the ribbon on
-   paper, the four numbers on ivory, the seven stars on paper, the seven rules on ivory, the world today on paper,
-   the five nations on ivory, Barbados on paper, the close on ivory. Earthrise is the accent: the first two of the
-   four numbers, the panel that carries the seven stars (the logo's gold is never drawn straight onto ivory), the
-   seventh rule and the three Barbados figure panels. Headlines Earthrise, eyebrows terracotta, body ink; gold only
-   for the buttons and money (a deep gold on light). */
-#pn-pcap{ --mut:#34464A; --dim:#5C696C; --hair:rgba(16,38,43,.13); }
-#pn-pcap .pq-ivb,#pn-pcap #pq-seven,#pn-pcap #pq-now,#pn-pcap .pq-lg,#pn-pcap #pq-first{ color:#10262B; }
-#pn-pcap .pq-ivb,#pn-pcap .pq-lg{
-  background:
-    radial-gradient(50% 60% at 92% 0%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 70%),
-    radial-gradient(40% 60% at 0% 100%, rgba(138,58,34,.06) 0%, rgba(138,58,34,0) 70%),
-    linear-gradient(180deg,#F7F0DF 0%,#F4ECD8 60%,#F1E7D0 100%);
-}
-#pn-pcap .pq-rib,#pn-pcap #pq-seven,#pn-pcap #pq-now,#pn-pcap #pq-first{
-  background:
-    radial-gradient(48% 60% at 96% 0%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 70%),
-    radial-gradient(40% 60% at 0% 100%, rgba(11,61,69,.06) 0%, rgba(11,61,69,0) 70%),
-    linear-gradient(180deg,#FBF8F1 0%,#F6EFE0 100%);
-}
-#pn-pcap .pq-ivb .pq-eb,#pn-pcap #pq-seven .pq-eb,#pn-pcap #pq-now .pq-eb,#pn-pcap .pq-lg .pq-eb,#pn-pcap #pq-first .pq-eb{ color:#8A3A22; }
-#pn-pcap .pq-ivb .pq-eb::before,#pn-pcap .pq-ivb .pq-eb::after,#pn-pcap #pq-seven .pq-eb::before,#pn-pcap #pq-now .pq-eb::before,#pn-pcap .pq-lg .pq-eb::before,#pn-pcap #pq-first .pq-eb::before{ background:rgba(138,58,34,.55); }
-#pn-pcap .pq-ivb h2.pq-h2,#pn-pcap #pq-seven h2.pq-h2,#pn-pcap #pq-now h2.pq-h2,#pn-pcap .pq-lg h2.pq-h2,#pn-pcap #pq-first h2.pq-h2{ color:#0B3D45 !important; }
-#pn-pcap #pq-seven .pq-h2 em,#pn-pcap #pq-now .pq-h2 em,#pn-pcap .pq-lg .pq-h2 em{ color:#8A3A22; }
-#pn-pcap #pq-first .pq-h2 em{ color:#8C6A12; }
-#pn-pcap .pq-ivb .pq-lead,#pn-pcap #pq-seven .pq-lead,#pn-pcap #pq-now .pq-lead,#pn-pcap .pq-lg .pq-lead,#pn-pcap #pq-first .pq-lead{ color:#34464A; }
-#pn-pcap .pq-ivb a:focus-visible,#pn-pcap .pq-ivb summary:focus-visible,#pn-pcap #pq-seven [tabindex]:focus-visible,#pn-pcap #pq-seven button:focus-visible,#pn-pcap #pq-seven summary:focus-visible,
-#pn-pcap #pq-now a:focus-visible,#pn-pcap #pq-now summary:focus-visible,#pn-pcap .pq-lg a:focus-visible,#pn-pcap #pq-first a:focus-visible,#pn-pcap #pq-first summary:focus-visible{ outline-color:#0B3D45; }
-/* actions on light: Read more and outline buttons in Earthrise; gold fills with ink type */
-#pn-pcap #pq-now .pq-rm > summary,#pn-pcap #pq-first .pq-rm > summary{ color:#0B3D45; }
-#pn-pcap #pq-now .pq-rm > summary::before,#pn-pcap #pq-first .pq-rm > summary::before{ border-color:rgba(11,61,69,.45); }
-#pn-pcap #pq-now .pq-rm > summary:hover,#pn-pcap #pq-first .pq-rm > summary:hover{ color:#8A3A22; }
-#pn-pcap .pq-ivb .pq-btn,#pn-pcap #pq-first .pq-btn{ color:#1A140C; box-shadow:0 10px 24px rgba(140,106,18,.22); }
-#pn-pcap .pq-ivb .pq-btn--line,#pn-pcap #pq-first .pq-btn--line{ background:transparent; color:#0B3D45; border-color:rgba(11,61,69,.45); box-shadow:none; }
-#pn-pcap .pq-ivb .pq-btn--line:hover,#pn-pcap #pq-first .pq-btn--line:hover{ background:rgba(11,61,69,.07); color:#0B3D45; }
-
-/* the ribbon on paper */
-#pn-pcap .pq-rib__note{ color:#5C696C; }
-
-/* the four numbers on ivory: white cards, the measure and the bill stay Earthrise */
-#pn-pcap .pq-four li{ background:#FFFDF8; border-color:rgba(16,38,43,.12); box-shadow:0 10px 26px rgba(16,38,43,.07); }
-#pn-pcap .pq-four li:first-child{ background:linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%); border-color:rgba(227,194,88,.3); box-shadow:0 18px 40px rgba(11,61,69,.24); }
-#pn-pcap .pq-four li:nth-child(2){ background:linear-gradient(165deg,#0B3D45 0%,#082A30 100%); border-color:rgba(227,194,88,.22); box-shadow:0 14px 32px rgba(11,61,69,.2); }
-#pn-pcap .pq-four li:nth-child(n+3) h3{ color:#0B3D45 !important; }
-
-/* the seven stars on paper: the stars on an Earthrise panel, their card white */
-#pn-pcap #pq-seven .pq-stage > div:first-child{
-  padding:clamp(12px,2vw,24px) clamp(10px,1.6vw,20px) clamp(10px,1.4vw,16px); border-radius:22px;
-  border:1px solid rgba(227,194,88,.28);
-  background:
-    radial-gradient(60% 70% at 50% 18%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 62%),
-    linear-gradient(170deg,#12586A 0%,#0B3D45 48%,#082A30 100%);
-  box-shadow:0 22px 50px rgba(11,61,69,.26);
-}
-#pn-pcap #pq-seven .pq-stars__cap{ color:rgba(244,236,216,.7); }
-#pn-pcap #pq-seven .pq-card{ background:#FFFDF8; border:1px solid rgba(16,38,43,.1); box-shadow:0 18px 40px rgba(16,38,43,.12); }
-#pn-pcap #pq-seven .pq-name{ color:#0B3D45 !important; }
-
-/* the seven rules on ivory: white rules, the weakest link Earthrise; a white chart card */
-#pn-pcap .pq-rules li{ background:#FFFDF8; border-color:rgba(16,38,43,.12); }
-#pn-pcap .pq-rules b{ color:#0B3D45; }
-#pn-pcap .pq-rules li:last-child{ background:linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%); border-color:rgba(227,194,88,.3); }
-#pn-pcap .pq-rules li:last-child b{ color:#F4ECD8; }
-#pn-pcap .pq-chart{ background:#FFFDF8; border-color:rgba(16,38,43,.12); box-shadow:0 12px 30px rgba(16,38,43,.08); }
-#pn-pcap .pq-chart h3{ color:#0B3D45 !important; }
-
-/* the world today on paper, the five nations on ivory: white cards */
-#pn-pcap .pq-gap li,#pn-pcap .pc-cards li{ background:#FFFDF8; border:1px solid rgba(16,38,43,.1); box-shadow:0 12px 28px rgba(16,38,43,.09); }
-#pn-pcap .pc-cards h3{ color:#0B3D45 !important; }
-#pn-pcap .pq-now__note{ color:#5C696C; border-top-color:rgba(16,38,43,.13); }
-
-/* Barbados on paper: three Earthrise figure panels */
-#pn-pcap .pq-stat li{
-  border-color:rgba(227,194,88,.3);
-  background:radial-gradient(80% 90% at 0% 0%, rgba(227,194,88,.14) 0%, rgba(227,194,88,0) 62%), linear-gradient(165deg,#10505F 0%,#0B3D45 55%,#09313A 100%);
-  box-shadow:0 14px 30px rgba(11,61,69,.2);
-}
-#pn-pcap #pq-first .pq-rm__p{ color:#34464A; }
-#pn-pcap #pq-first .pq-note{ color:#5C696C; }
-#pn-pcap #pq-first .pq-note a{ color:#0B3D45; }
 </style>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
   <defs>
@@ -460,6 +377,7 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
     <symbol id="pq-i-education" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/></g></symbol>
     <symbol id="pq-i-health" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/><path d="M7 12h3l1-2 2 4 1-2h3"/></g></symbol>
     <symbol id="pq-i-livelihoods" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/><path d="M7 21h10"/></g></symbol>
+    <symbol id="pq-i-enablers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"/><path d="M3 12c3-4 15-4 18 0"/><path d="M5 18v-7.4M19 18v-7.4M9.5 18v-8.6M14.5 18v-8.6"/></g></symbol>
 <!--@STARS-KIT-->
   </defs>
 </svg>
@@ -469,15 +387,15 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
     <canvas class="pq-gl" aria-hidden="true"></canvas>
     <div class="pq-in pq-hero__grid">
       <div>
-        <p class="pq-eb pq-eb--step"><a class="pq-ch" href="https://perfectnations.com/#pn-steps" target="_blank" rel="noopener noreferrer" aria-label="Step 03 of 03, Solutions. What we do, on the homepage">03</a><span><b>Solutions</b> &middot; Perfect Capita, the new GDP</span></p>
+        <p class="pq-eb pq-eb--step"><a class="pq-ch" href="https://perfectnations.com/#pn-steps" aria-label="Step 03 of 03, Perfect Capita. What we do, on the homepage">03</a><span><b>Perfect Capita</b> &middot; The seven stars</span></p>
         <h1 class="pq-h1" id="pq-h1">A prosperous nation <em>reaches every person.</em></h1>
         <p class="pq-lead">GDP counts what a nation produces; Perfect Capita puts a price on making that prosperity reach every citizen.</p>
-        <div class="pq-btns"><a class="pq-btn" href="#pq-seven">The seven stars</a><a class="pq-btn pq-btn--line" href="#pq-first">Barbados, priced</a></div>
+        <div class="pq-btns"><a class="pq-btn" href="#pq-base">BASE: the seven standards</a><a class="pq-btn pq-btn--line" href="#pq-first">Barbados, priced</a></div>
         <p class="pq-ll">The gold line is the Living Line; each thread is one standard, shining above it.</p>
       </div>
       <div class="pq-def">
         <small>PERFECT CAPITA, DEFINED</small>
-        <p class="pq-def__m">The yearly cost, per person, of lifting everyone above the Living Line in <em>all seven basic living standards.</em></p>
+        <p class="pq-def__m">The yearly cost, per person, of lifting everyone above the Living Line in <em>all seven BASE standards.</em></p>
         <p class="pq-def__ll">The poverty line measures income. <span>The Living Line measures a life.</span></p>
         <ul class="pq-eq" aria-label="Perfect Capita times population is the price of Perfect, for any nation">
           <li>Perfect Capita<small>per person, a year</small></li>
@@ -495,100 +413,33 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
     <p class="pq-rib__note">AI-generated illustrations of the world Perfect Capita seeks to enable.</p>
   </section>
 
-  <section class="pq-band pq-ivb" id="pq-four" aria-labelledby="pq-four-h">
+  <section class="pq-band pq-ivb" id="pq-base" aria-labelledby="pq-base-h">
     <div class="pq-in">
-      <p class="pq-eb">Four numbers for every nation</p>
-      <h2 class="pq-h2" id="pq-four-h">One measure, one bill, <em>two companions.</em></h2>
-      <ul class="pq-four">
-        <li><small>The measure</small><h3>Perfect Capita</h3><p>The yearly cost per person, set with each nation in its own prices.</p><div class="pq-ex"><b data-pc="first.perfect_capita">$6,204</b><span>Barbados, a person a year</span></div></li>
-        <li><small>The national bill</small><h3>The price of Perfect [Nation]</h3><p>Perfect Capita times population, and the denominator of the Perfect Nations Ratio.</p><div class="pq-ex"><b data-pc="first.price">$1.75bn</b><span>Perfect Barbados, a year</span></div></li>
-        <li><small>How close</small><h3>Coverage</h3><p>Out of 100. A nation is held at its weakest standard.</p><div class="pq-ex"><b data-pc="first.coverage">69</b><span>Barbados, held by <span data-pc="first.set_by">food</span></span></div></li>
-        <li><small>Who is below</small><h3>The Gap</h3><p>The people below the Living Line, and the cost of lifting them: the brief for Capital Architecture.</p><div class="pq-ex"><b data-pc="first.gap">~88,000</b><span>Barbadians below the line for <span data-pc="first.set_by">food</span></span></div></li>
-      </ul>
-      <p class="pq-ai"><b>Kept current by Perfect Nations Intelligence.</b> Satellite images, meter readings and short phone surveys can update Coverage and the Gap as conditions change, between national surveys that come years apart.</p>
-    </div>
-  </section>
-
-  <section class="pq-band pq-er" id="pq-seven" aria-labelledby="pq-seven-h">
-    <div class="pq-in">
-      <div class="pq-head">
+      <div class="pq-bhead">
         <div>
-          <p class="pq-eb">The seven stars</p>
-          <h2 class="pq-h2" id="pq-seven-h">Seven standards. <em>Food the crown.</em></h2>
+          <p class="pq-eb">BASE &middot; Basic Standards for Everyone</p>
+          <h2 class="pq-h2" id="pq-base-h">Seven standards. <em>Billions still below.</em></h2>
+          <p class="pq-lead">Each star of the logo is one standard every citizen needs, measured strictly. Open one for its Solutions, deals and investors.</p>
         </div>
-        <p class="pq-lead">Each star of the logo is one basic standard of living, held to the hardest test published worldwide.</p>
+        <div class="pq-starsbox"><svg class="pq-stars" viewBox="0 6 640 236" role="group" aria-labelledby="pq-stars-t" focusable="false"><title id="pq-stars-t">The seven stars of the logo, one for each basic standard of living; Food is the crown, the larger centre star. Choose a star to open its standard.</title><g class="pq-stars__rays"><line x1="320.0" y1="232.4" x2="69.5" y2="194.9"/><line x1="320.0" y1="232.4" x2="138.3" y2="137.9"/><line x1="320.0" y1="232.4" x2="219.7" y2="100.9"/><line x1="320.0" y1="232.4" x2="319.6" y2="119.3"/><line x1="320.0" y1="232.4" x2="420.2" y2="100.9"/><line x1="320.0" y1="232.4" x2="501.6" y2="137.9"/><line x1="320.0" y1="232.4" x2="570.6" y2="194.9"/></g><a class="pq-star" data-i="1" href="https://perfectnations.com/water/" aria-label="BASE 2, Water" style="--c:#0E5A80;--d:0.36s"><circle class="pq-star__halo" cx="69.5" cy="171.2" r="34.8"/><use class="pq-star__s" href="#pnk-s0" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="69.5" y="214.5" text-anchor="middle" class="pq-star__l">WATER</text></a><a class="pq-star" data-i="2" href="https://perfectnations.com/shelter/" aria-label="BASE 3, Shelter" style="--c:#9A3E22;--d:0.24s"><circle class="pq-star__halo" cx="138.3" cy="114.2" r="34.8"/><use class="pq-star__s" href="#pnk-s1" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="138.3" y="157.5" text-anchor="middle" class="pq-star__l">SHELTER</text></a><a class="pq-star" data-i="3" href="https://perfectnations.com/energy/" aria-label="BASE 4, Energy" style="--c:#C08A12;--d:0.12s"><circle class="pq-star__halo" cx="219.7" cy="77.2" r="34.8"/><use class="pq-star__s" href="#pnk-s2" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="219.7" y="120.5" text-anchor="middle" class="pq-star__l">ENERGY</text></a><a class="pq-star pq-star--crown is-on" data-i="0" href="https://perfectnations.com/food/" aria-label="BASE 1, Food, the crown" style="--c:#8A5A12;--d:0.00s"><circle class="pq-star__halo" cx="319.6" cy="75.9" r="63.7"/><use class="pq-star__s" href="#pnk-s3" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="319.6" y="144.2" text-anchor="middle" class="pq-star__l">FOOD</text></a><a class="pq-star" data-i="4" href="https://perfectnations.com/education/" aria-label="BASE 5, Education" style="--c:#1F4C96;--d:0.12s"><circle class="pq-star__halo" cx="420.2" cy="77.2" r="34.8"/><use class="pq-star__s" href="#pnk-s4" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="420.2" y="120.5" text-anchor="middle" class="pq-star__l">EDUCATION</text></a><a class="pq-star" data-i="5" href="https://perfectnations.com/health/" aria-label="BASE 6, Health" style="--c:#167A5F;--d:0.24s"><circle class="pq-star__halo" cx="501.6" cy="114.2" r="34.8"/><use class="pq-star__s" href="#pnk-s5" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="501.6" y="157.5" text-anchor="middle" class="pq-star__l">HEALTH</text></a><a class="pq-star" data-i="6" href="https://perfectnations.com/livelihood/" aria-label="BASE 7, Livelihood" style="--c:#2F5A2A;--d:0.36s"><circle class="pq-star__halo" cx="570.6" cy="171.2" r="34.8"/><use class="pq-star__s" href="#pnk-s6" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="570.6" y="214.5" text-anchor="middle" class="pq-star__l">LIVELIHOOD</text></a></svg><p class="pq-stars__cap">Choose a star to open its standard.</p></div>
       </div>
-      <div class="pq-stage">
-        <div><svg class="pq-stars" viewBox="0 6 640 236" role="group" aria-labelledby="pq-stars-t" focusable="false"><title id="pq-stars-t">The seven stars of the logo, one for each basic standard of living; Food is the crown, the larger centre star. Choose a star to read its standard.</title><g class="pq-stars__rays"><line x1="320.0" y1="232.4" x2="69.5" y2="194.9"/><line x1="320.0" y1="232.4" x2="138.3" y2="137.9"/><line x1="320.0" y1="232.4" x2="219.7" y2="100.9"/><line x1="320.0" y1="232.4" x2="319.6" y2="119.3"/><line x1="320.0" y1="232.4" x2="420.2" y2="100.9"/><line x1="320.0" y1="232.4" x2="501.6" y2="137.9"/><line x1="320.0" y1="232.4" x2="570.6" y2="194.9"/></g><g class="pq-star" data-i="1" role="button" tabindex="0" aria-pressed="false" aria-label="Water" style="--c:#0E5A80;--d:0.36s"><circle class="pq-star__halo" cx="69.5" cy="171.2" r="34.8"/><use class="pq-star__s" href="#pnk-s0" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="69.5" y="214.5" text-anchor="middle" class="pq-star__l">WATER</text></g><g class="pq-star" data-i="2" role="button" tabindex="0" aria-pressed="false" aria-label="Shelter" style="--c:#9A3E22;--d:0.24s"><circle class="pq-star__halo" cx="138.3" cy="114.2" r="34.8"/><use class="pq-star__s" href="#pnk-s1" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="138.3" y="157.5" text-anchor="middle" class="pq-star__l">SHELTER</text></g><g class="pq-star" data-i="3" role="button" tabindex="0" aria-pressed="false" aria-label="Energy" style="--c:#C08A12;--d:0.12s"><circle class="pq-star__halo" cx="219.7" cy="77.2" r="34.8"/><use class="pq-star__s" href="#pnk-s2" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="219.7" y="120.5" text-anchor="middle" class="pq-star__l">ENERGY</text></g><g class="pq-star pq-star--crown is-on" data-i="0" role="button" tabindex="0" aria-pressed="true" aria-label="Food, the crown" style="--c:#8A5A12;--d:0.00s"><circle class="pq-star__halo" cx="319.6" cy="75.9" r="63.7"/><use class="pq-star__s" href="#pnk-s3" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="319.6" y="144.2" text-anchor="middle" class="pq-star__l">FOOD</text></g><g class="pq-star" data-i="4" role="button" tabindex="0" aria-pressed="false" aria-label="Education" style="--c:#1F4C96;--d:0.12s"><circle class="pq-star__halo" cx="420.2" cy="77.2" r="34.8"/><use class="pq-star__s" href="#pnk-s4" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="420.2" y="120.5" text-anchor="middle" class="pq-star__l">EDUCATION</text></g><g class="pq-star" data-i="5" role="button" tabindex="0" aria-pressed="false" aria-label="Health" style="--c:#167A5F;--d:0.24s"><circle class="pq-star__halo" cx="501.6" cy="114.2" r="34.8"/><use class="pq-star__s" href="#pnk-s5" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="501.6" y="157.5" text-anchor="middle" class="pq-star__l">HEALTH</text></g><g class="pq-star" data-i="6" role="button" tabindex="0" aria-pressed="false" aria-label="Livelihood" style="--c:#2F5A2A;--d:0.36s"><circle class="pq-star__halo" cx="570.6" cy="171.2" r="34.8"/><use class="pq-star__s" href="#pnk-s6" transform="translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)"/><text x="570.6" y="214.5" text-anchor="middle" class="pq-star__l">LIVELIHOOD</text></g></svg><p class="pq-stars__cap">Choose a star.</p></div>
-        <div class="pq-card" id="pqCard" style="--c:#8A5A12" aria-live="polite">
-          <div id="pqBody">
-            <p class="pq-num" id="pqNum">STANDARD 01 OF 07</p>
-            <h3 class="pq-name" id="pqName">Food</h3>
-            <p class="pq-promise" id="pqPromise">Every person can eat nutritious food, every day.</p>
-            <dl class="pq-rows">
-              <div><dt>The Living Line</dt><dd class="pq-big" id="pqL">Food secure all year.</dd></div>
-              <div><dt>Priced from</dt><dd id="pqK">A local, nutritious food basket.</dd></div>
-            </dl>
-            <details class="pq-rm" id="pqMore"><summary>Read more</summary>
-              <dl class="pq-rows">
-                <div class="pq-rows__m"><dt>Measured strictly as</dt><dd id="pqM">100 minus the share of people moderately or severely food insecure (SDG 2.1.2); in crises, the share in IPC Phase 3 or worse, in the worst season.<small id="pqS">FAO; IPC and Cadre Harmonis&#233;</small></dd></div>
-                <div class="pq-rows__m"><dt>Not used: too gentle</dt><dd id="pqN">Undernourishment (SDG 2.1.1), which counts only a chronic shortage of calories.</dd></div>
-              </dl>
-            </details>
-          </div>
-          <div class="pq-dots" id="pqDots" aria-label="Choose a star"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pq-band pq-ivb" id="pq-measures" aria-labelledby="pq-rules-h">
-    <div class="pq-in pq-rgrid">
-      <div>
-        <p class="pq-eb">Seven rules keep it strict</p>
-        <h2 class="pq-h2" id="pq-rules-h">No averages. No estimates. <em>No one left out.</em></h2>
-        <p class="pq-lead">Every figure uses the strictest published measure, counts what actually reaches people, shows its year and is never estimated.</p>
-        <details class="pq-rm"><summary>Read more</summary>
-        <ol class="pq-rules">
-          <li><b>Strict first</b>The strict measure wherever it exists, with no gentler figure beside it; any fallback is labelled.</li>
-          <li><b>Delivered, not connected</b>Where a ministry, utility or UN agency reports what actually reaches people, the lower figure counts.</li>
-          <li><b>Five years</b>Older data shows its year, marked &#8220;dated&#8221;.</li>
-          <li><b>No data, no number</b>&#8220;Not measured&#8221;, never an estimate.</li>
-          <li><b>The legal bar</b>Where a law bars citizens from a standard, no score.</li>
-          <li><b>Every citizen</b>Where data splits by sex or place, the lower group counts.</li>
-          <li><b>The weakest link</b>A nation is held at its lowest standard: no strength makes up for a failure.</li>
-        </ol>
-        </details>
-      </div>
-      <figure class="pq-chart"><h3>A nation is only as strong as its weakest standard.</h3><svg viewBox="0 0 450 178" role="img" aria-label="Illustration: seven standards against full coverage; Health has the widest gap and sets Coverage" focusable="false"><line x1="6" y1="150.5" x2="370" y2="150.5" stroke="rgba(20,38,42,.25)"/><rect class="pq-bar" x="14" y="50" width="34" height="100" rx="6" fill="#8A5A12" style="--d:0.00s"/><text x="31" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Food</text><rect class="pq-bar" x="66" y="72" width="34" height="78" rx="6" fill="#0E5A80" style="--d:0.08s"/><text x="83" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Water</text><rect class="pq-bar" x="118" y="63" width="34" height="87" rx="6" fill="#9A3E22" style="--d:0.16s"/><text x="135" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Shelter</text><rect class="pq-bar" x="170" y="43" width="34" height="107" rx="6" fill="#C08A12" style="--d:0.24s"/><text x="187" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Energy</text><rect class="pq-bar" x="222" y="57" width="34" height="93" rx="6" fill="#1F4C96" style="--d:0.32s"/><text x="239" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Education</text><rect x="274" y="28" width="34" height="78" rx="6" fill="rgba(138,58,34,.10)" stroke="#8A3A22" stroke-width="1.5" stroke-dasharray="4 3"/><text x="291" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#8A3A22" font-family="Arial,sans-serif">GAP</text><rect class="pq-bar" x="274" y="100" width="34" height="50" rx="6" fill="#167A5F" style="--d:0.40s"/><text x="291" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Health</text><rect class="pq-bar" x="326" y="66" width="34" height="84" rx="6" fill="#2F5A2A" style="--d:0.48s"/><text x="343" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Livelihood</text><line x1="6" y1="28" x2="370" y2="28" stroke="#0B3D45" stroke-width="2.5"/><text x="378" y="30" font-size="10" font-weight="700" fill="#0B3D45" font-family="Arial,sans-serif" letter-spacing="1"><tspan x="378" dy="0">EVERY</tspan><tspan x="378" dy="12">PERSON</tspan></text><text x="378" y="58" font-size="9" fill="rgba(20,38,42,.6)" font-family="Arial,sans-serif"><tspan x="378" dy="0">100 of 100</tspan></text></svg><figcaption>Illustration. Health has the widest gap, so health sets Coverage.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="pq-band pq-dp pq-now" id="pq-now" aria-labelledby="pq-now-h">
-    <div class="pq-in">
-      <div class="pq-head">
-        <div>
-          <p class="pq-eb">The world today</p>
-          <h2 class="pq-h2" id="pq-now-h">Billions still fall short of <em>the seven standards.</em></h2>
-        </div>
-        <p class="pq-lead">The latest international data, measured strictly, each with its source and year.</p>
-      </div>
-      <ul class="pq-gap">
-        <li style="--c:#8A5A12;--i:0"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-food"></use></svg>Food</div><b><span data-pc="world.0.value">2.1</span><small data-pc="world.0.unit">bn</small></b><p data-pc="world.0.text">people moderately or severely food insecure, one in four on Earth.</p><a data-pc="world.0.source" data-pc-href="world.0.url" href="https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en" target="_blank" rel="noopener noreferrer">FAO and UN partners, SOFI 2026 (2025 data)</a></li>
-        <li style="--c:#0E5A80;--i:1"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-water"></use></svg>Water</div><b><span data-pc="world.1.value">2.1</span><small data-pc="world.1.unit">bn</small></b><p data-pc="world.1.text">people without safely managed drinking water at home.</p><a data-pc="world.1.source" data-pc-href="world.1.url" href="https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef" target="_blank" rel="noopener noreferrer">WHO and UNICEF, 2025 (2024 data)</a></li>
-        <li style="--c:#9A3E22;--i:2"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-shelter"></use></svg>Shelter</div><b><span data-pc="world.2.value">3.4</span><small data-pc="world.2.unit">bn</small></b><p data-pc="world.2.text">people without safely managed sanitation, the first test of a decent home.</p><a data-pc="world.2.source" data-pc-href="world.2.url" href="https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef" target="_blank" rel="noopener noreferrer">WHO and UNICEF, 2025 (2024 data)</a></li>
-        <li style="--c:#B07A10;--i:3"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-energy"></use></svg>Energy</div><b><span data-pc="world.3.value">2.0</span><small data-pc="world.3.unit">bn</small></b><p data-pc="world.3.text">people still cooking with polluting fuels; 655 million have no electricity.</p><a data-pc="world.3.source" data-pc-href="world.3.url" href="https://trackingsdg7.esmap.org/" target="_blank" rel="noopener noreferrer">Tracking SDG 7, 2026 (2024 data)</a></li>
-        <li style="--c:#1F4C96;--i:4"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-education"></use></svg>Education</div><b><span data-pc="world.4.value">7</span><small data-pc="world.4.unit"> in 10</small></b><p data-pc="world.4.text">ten-year-olds in low- and middle-income nations cannot read a simple text.</p><a data-pc="world.4.source" data-pc-href="world.4.url" href="https://www.unicef.org/press-releases/70-cent-10-year-olds-learning-poverty-unable-read-and-understand-simple-text" target="_blank" rel="noopener noreferrer">World Bank, UNESCO and UNICEF, 2022</a></li>
-        <li style="--c:#167A5F;--i:5"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-health"></use></svg>Health</div><b><span data-pc="world.5.value">4.6</span><small data-pc="world.5.unit">bn</small></b><p data-pc="world.5.text">people without full access to essential health services.</p><a data-pc="world.5.source" data-pc-href="world.5.url" href="https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds" target="_blank" rel="noopener noreferrer">WHO and World Bank, 2025</a></li>
-        <li style="--c:#2F5A2A;--i:6"><div class="pq-gap__top"><svg class="pq-gap__ic" aria-hidden="true" focusable="false"><use href="#pq-i-livelihoods"></use></svg>Livelihood</div><b><span data-pc="world.6.value">824</span><small data-pc="world.6.unit">m</small></b><p data-pc="world.6.text">people living on less than $3.00 a day, the extreme poverty line alone.</p><a data-pc="world.6.source" data-pc-href="world.6.url" href="https://blogs.worldbank.org/en/opendata/september-2026-global-poverty-update-from-the-world-bank--one-in" target="_blank" rel="noopener noreferrer">World Bank, September 2026 (2024 data)</a></li>
+      <ul class="pq-bgrid">
+        <li class="pq-b" data-i="0" style="--c:#8A5A12;--i:0"><p class="pq-b__k">BASE 1<span>SDG 2</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-food"></use></svg>Food</h3><p class="pq-b__l">Enough to eat, every season.</p><b class="pq-b__f"><span data-pc="world.0.value">2.1</span><small data-pc="world.0.unit">bn</small></b><p class="pq-b__t" data-pc="world.0.text">people moderately or severely food insecure, one in four on Earth.</p><a class="pq-b__s" data-pc="world.0.source" data-pc-href="world.0.url" href="https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en" target="_blank" rel="noopener noreferrer">FAO and UN partners, SOFI 2026 (2025 data)</a><a class="pq-b__go" href="https://perfectnations.com/food/" aria-label="Open BASE 1, Food: its Solutions, deals and investors">Open Food</a></li>
+        <li class="pq-b" data-i="1" style="--c:#0E5A80;--i:1"><p class="pq-b__k">BASE 2<span>SDG 6</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-water"></use></svg>Water</h3><p class="pq-b__l">Safe water at home, for every citizen.</p><b class="pq-b__f"><span data-pc="world.1.value">2.1</span><small data-pc="world.1.unit">bn</small></b><p class="pq-b__t" data-pc="world.1.text">people without safely managed drinking water at home.</p><a class="pq-b__s" data-pc="world.1.source" data-pc-href="world.1.url" href="https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef" target="_blank" rel="noopener noreferrer">WHO and UNICEF, 2025 (2024 data)</a><a class="pq-b__go" href="https://perfectnations.com/water/" aria-label="Open BASE 2, Water: its Solutions, deals and investors">Open Water</a></li>
+        <li class="pq-b" data-i="2" style="--c:#9A3E22;--i:2"><p class="pq-b__k">BASE 3<span>SDG 11</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-shelter"></use></svg>Shelter</h3><p class="pq-b__l">A safe home, with a toilet.</p><b class="pq-b__f"><span data-pc="world.2.value">3.4</span><small data-pc="world.2.unit">bn</small></b><p class="pq-b__t" data-pc="world.2.text">people without safely managed sanitation, the first test of a decent home.</p><a class="pq-b__s" data-pc="world.2.source" data-pc-href="world.2.url" href="https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef" target="_blank" rel="noopener noreferrer">WHO and UNICEF, 2025 (2024 data)</a><a class="pq-b__go" href="https://perfectnations.com/shelter/" aria-label="Open BASE 3, Shelter: its Solutions, deals and investors">Open Shelter</a></li>
+        <li class="pq-b" data-i="3" style="--c:#B07A10;--i:3"><p class="pq-b__k">BASE 4<span>SDG 7</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-energy"></use></svg>Energy</h3><p class="pq-b__l">Clean power and clean cooking.</p><b class="pq-b__f"><span data-pc="world.3.value">2.0</span><small data-pc="world.3.unit">bn</small></b><p class="pq-b__t" data-pc="world.3.text">people still cooking with polluting fuels; 655 million have no electricity.</p><a class="pq-b__s" data-pc="world.3.source" data-pc-href="world.3.url" href="https://trackingsdg7.esmap.org/" target="_blank" rel="noopener noreferrer">Tracking SDG 7, 2026 (2024 data)</a><a class="pq-b__go" href="https://perfectnations.com/energy/" aria-label="Open BASE 4, Energy: its Solutions, deals and investors">Open Energy</a></li>
+        <li class="pq-b" data-i="4" style="--c:#1F4C96;--i:4"><p class="pq-b__k">BASE 5<span>SDG 4</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-education"></use></svg>Education</h3><p class="pq-b__l">Every child learning.</p><b class="pq-b__f"><span data-pc="world.4.value">7</span><small data-pc="world.4.unit"> in 10</small></b><p class="pq-b__t" data-pc="world.4.text">ten-year-olds in low- and middle-income nations cannot read a simple text.</p><a class="pq-b__s" data-pc="world.4.source" data-pc-href="world.4.url" href="https://www.unicef.org/press-releases/70-cent-10-year-olds-learning-poverty-unable-read-and-understand-simple-text" target="_blank" rel="noopener noreferrer">World Bank, UNESCO and UNICEF, 2022</a><a class="pq-b__go" href="https://perfectnations.com/education/" aria-label="Open BASE 5, Education: its Solutions, deals and investors">Open Education</a></li>
+        <li class="pq-b" data-i="5" style="--c:#167A5F;--i:5"><p class="pq-b__k">BASE 6<span>SDG 3</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-health"></use></svg>Health</h3><p class="pq-b__l">Essential care for every citizen.</p><b class="pq-b__f"><span data-pc="world.5.value">4.6</span><small data-pc="world.5.unit">bn</small></b><p class="pq-b__t" data-pc="world.5.text">people without full access to essential health services.</p><a class="pq-b__s" data-pc="world.5.source" data-pc-href="world.5.url" href="https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds" target="_blank" rel="noopener noreferrer">WHO and World Bank, 2025</a><a class="pq-b__go" href="https://perfectnations.com/health/" aria-label="Open BASE 6, Health: its Solutions, deals and investors">Open Health</a></li>
+        <li class="pq-b" data-i="6" style="--c:#2F5A2A;--i:6"><p class="pq-b__k">BASE 7<span>SDG 8 and 1</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-livelihoods"></use></svg>Livelihood</h3><p class="pq-b__l">Work that pays a decent living.</p><b class="pq-b__f"><span data-pc="world.6.value">824</span><small data-pc="world.6.unit">m</small></b><p class="pq-b__t" data-pc="world.6.text">people living on less than $3.00 a day, the extreme poverty line alone.</p><a class="pq-b__s" data-pc="world.6.source" data-pc-href="world.6.url" href="https://blogs.worldbank.org/en/opendata/september-2026-global-poverty-update-from-the-world-bank--one-in" target="_blank" rel="noopener noreferrer">World Bank, September 2026 (2024 data)</a><a class="pq-b__go" href="https://perfectnations.com/livelihood/" aria-label="Open BASE 7, Livelihood: its Solutions, deals and investors">Open Livelihood</a></li>
+        <li class="pq-b pq-b--en" style="--i:7"><p class="pq-b__k">Beyond BASE<span>SDG 9, 16 and 17</span></p><h3 class="pq-b__n"><svg class="pq-b__ic" aria-hidden="true" focusable="false"><use href="#pq-i-enablers"></use></svg>Enablers</h3><p class="pq-b__l">The roads, reforms and finance that make BASE possible.</p><a class="pq-b__go" href="https://perfectnations.com/enablers/">Open the Enablers</a></li>
       </ul>
-      <details class="pq-rm pq-now__rm"><summary>Read more</summary><p class="pq-now__note">The seven figures overlap, so they are never added together. Perfect Capita has no single global price: it is set with each nation, in its own prices, in its blueprint.</p></details>
+      <p class="pq-bnote">The seven figures overlap, so they are never added together.</p>
     </div>
   </section>
 
 <div class="pn-rule" aria-hidden="true"></div>
 
-  <section class="pq-band pq-lg" aria-labelledby="pc-five-h">
+  <section class="pq-band pq-paper" id="pq-done" aria-labelledby="pc-five-h">
     <div class="pq-in">
       <div class="pq-head">
         <div>
@@ -602,41 +453,78 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
         <li style="--c:#B07A10"><div class="pc-top"><svg class="pc-ic" aria-hidden="true" focusable="false"><use href="#pq-i-energy"></use></svg><h3>Vietnam<small>Energy</small></h3></div><b class="pc-fig" data-pc="nations.1.figure">99%+</b><span class="pc-what" data-pc="nations.1.what">with electricity, from 14 per cent in 1993</span><a class="pc-src" data-pc="nations.1.source" data-pc-href="nations.1.url" href="https://www.worldbank.org/en/news/speech/2018/11/27/sustainable-energy-future-in-vietnam" target="_blank" rel="noopener noreferrer">World Bank, 2018</a></li>
         <li style="--c:#9A3E22"><div class="pc-top"><svg class="pc-ic" aria-hidden="true" focusable="false"><use href="#pq-i-shelter"></use></svg><h3>Singapore<small>Shelter</small></h3></div><b class="pc-fig" data-pc="nations.2.figure">91.2%</b><span class="pc-what" data-pc="nations.2.what">of resident households own their home</span><a class="pc-src" data-pc="nations.2.source" data-pc-href="nations.2.url" href="https://www.singstat.gov.sg/find-data/explore-data-themes/households/resident-households/latest-news-data" target="_blank" rel="noopener noreferrer">Singapore Department of Statistics, 2025</a></li>
         <li style="--c:#8A5A12"><div class="pc-top"><svg class="pc-ic" aria-hidden="true" focusable="false"><use href="#pq-i-food"></use></svg><h3>Brazil<small>Food</small></h3></div><b class="pc-fig" data-pc="nations.3.figure">&lt;2.5%</b><span class="pc-what" data-pc="nations.3.what">undernourished: off the FAO Hunger Map</span><a class="pc-src" data-pc="nations.3.source" data-pc-href="nations.3.url" href="https://www.fao.org/interactive/hunger-map/en/" target="_blank" rel="noopener noreferrer">FAO, SOFI 2025</a></li>
-        <li style="--c:#167A5F"><div class="pc-top"><svg class="pc-ic" aria-hidden="true" focusable="false"><use href="#pq-i-health"></use></svg><h3>Rwanda<small>Health</small></h3></div><b class="pc-fig" data-pc="nations.4.figure">83.5%</b><span class="pc-what" data-pc="nations.4.what">covered by community health insurance (Mutuelle de Sant&#233;)</span><a class="pc-src" data-pc="nations.4.source" data-pc-href="nations.4.url" href="https://rbc.gov.rw/wp/?p=9169" target="_blank" rel="noopener noreferrer">Rwanda Biomedical Centre, 2025</a><a class="pc-go" href="https://perfectnations.com/blueprints/rwanda/" target="_blank" rel="noopener noreferrer">Read the blueprint</a></li>
+        <li style="--c:#167A5F"><div class="pc-top"><svg class="pc-ic" aria-hidden="true" focusable="false"><use href="#pq-i-health"></use></svg><h3>Rwanda<small>Health</small></h3></div><b class="pc-fig" data-pc="nations.4.figure">83.5%</b><span class="pc-what" data-pc="nations.4.what">covered by community health insurance (Mutuelle de Sant&#233;)</span><a class="pc-src" data-pc="nations.4.source" data-pc-href="nations.4.url" href="https://rbc.gov.rw/wp/?p=9169" target="_blank" rel="noopener noreferrer">Rwanda Biomedical Centre, 2025</a><a class="pc-go" href="https://perfectnations.com/blueprints/rwanda/">Read the blueprint</a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="pq-band pq-ivb" id="pq-first" aria-labelledby="pq-first-h">
+    <div class="pq-in">
+      <div class="pq-head">
+        <div>
+          <p class="pq-eb">Four numbers for every nation</p>
+          <h2 class="pq-h2" id="pq-first-h">Four numbers. <em>Barbados priced first.</em></h2>
+        </div>
+        <p class="pq-lead" data-pc="first.lead" data-pc-part="1">The price of Perfect Barbados is $1.75 billion a year, about a fifth of its GDP.</p>
+      </div>
+      <ul class="pq-four">
+        <li><small>The measure</small><h3>Perfect Capita</h3><p>The yearly cost per person, set with each nation in its own prices.</p><div class="pq-ex"><b data-pc="first.perfect_capita">$6,204</b><span>Barbados, a person a year</span></div></li>
+        <li><small>The national bill</small><h3>The price of Perfect [Nation]</h3><p>Perfect Capita times population, and the denominator of the Perfect Nations Ratio.</p><div class="pq-ex"><b data-pc="first.price">$1.75bn</b><span>Perfect Barbados, a year</span></div></li>
+        <li><small>How close</small><h3>Coverage</h3><p>Out of 100. A nation is held at its weakest standard.</p><div class="pq-ex"><b data-pc="first.coverage">69</b><span>Barbados, held by <span data-pc="first.set_by">food</span></span></div></li>
+        <li><small>Who is below</small><h3>The Gap</h3><p>The people below the Living Line, and the cost of lifting them: the brief for Capital Architecture.</p><div class="pq-ex"><b data-pc="first.gap">~88,000</b><span>Barbadians below the line for <span data-pc="first.set_by">food</span></span></div></li>
+      </ul>
+      <p class="pq-ai"><b>Kept current by Perfect Nations Intelligence.</b> Satellite images, meter readings and short phone surveys can update Coverage and the Gap as conditions change, between national surveys that come years apart.</p>
+      <div class="pq-btns"><a class="pq-btn" href="https://perfectnations.com/blueprints/barbados/#bp-pc">Open the Barbados blueprint</a><a class="pq-btn pq-btn--line" href="https://perfectnations.com/contact/">Price your nation</a></div>
+      <details class="pq-rm"><summary>Read more</summary>
+        <p class="pq-rm__p" data-pc="first.lead" data-pc-part="2">Water, shelter and energy reach almost everyone; food holds Coverage at 69 of 100.</p>
+        <p class="pq-note">Perfect Nations estimate in 2025 US dollars, to be confirmed with Barbados: national poverty lines (<a href="https://data.iadb.org/files/download/a592f739-3619-4c65-996f-6ba20327cd38" target="_blank" rel="noopener noreferrer">Survey of Living Conditions 2016</a>, carried to 2025 prices), water and electricity tariffs, and public spending per person on education and health (World Bank, WHO). GDP and population: World Bank, 2025. Food: FAO, 2022. Perfect Capita has no single global price: it is set with each nation, in its own prices.</p>
+      </details>
     </div>
   </section>
 
 <div class="pn-rule" aria-hidden="true"></div>
 
-  <section class="pq-band pq-er" id="pq-first" aria-labelledby="pq-first-h">
-    <div class="pq-in pq-first__grid">
+  <section class="pq-band pq-paper" id="pq-measures" aria-labelledby="pq-rules-h">
+    <div class="pq-in pq-rgrid">
       <div>
-        <p class="pq-eb">The first nation priced</p>
-        <h2 class="pq-h2" id="pq-first-h">Barbados: <em data-pc="first.perfect_capita">$6,204</em> a person a year.</h2>
-        <p class="pq-lead" data-pc="first.lead" data-pc-part="1">The price of Perfect Barbados is $1.75 billion a year, about a fifth of its GDP.</p>
-        <div class="pq-btns"><a class="pq-btn" href="https://perfectnations.com/blueprints/barbados/#bp-pc" target="_blank" rel="noopener noreferrer">Open the Barbados blueprint</a><a class="pq-btn pq-btn--line" href="https://perfectnations.com/contact/?about=studio" target="_blank" rel="noopener noreferrer">Price your nation</a></div>
+        <p class="pq-eb">Seven rules keep it strict</p>
+        <h2 class="pq-h2" id="pq-rules-h">No averages. No estimates. <em>No one left out.</em></h2>
+        <p class="pq-lead">Every figure uses the strictest published measure, counts what actually reaches people, shows its year and is never estimated.</p>
+        <div class="pq-rmrow">
+          <details class="pq-rm"><summary>The seven rules</summary>
+            <ol class="pq-rules">
+              <li><b>Strict first</b>The strict measure wherever it exists, with no gentler figure beside it; any fallback is labelled.</li>
+              <li><b>Delivered, not connected</b>Where a ministry, utility or UN agency reports what actually reaches people, the lower figure counts.</li>
+              <li><b>Five years</b>Older data shows its year, marked &#8220;dated&#8221;.</li>
+              <li><b>No data, no number</b>&#8220;Not measured&#8221;, never an estimate.</li>
+              <li><b>The legal bar</b>Where a law bars citizens from a standard, no score.</li>
+              <li><b>Every citizen</b>Where data splits by sex or place, the lower group counts.</li>
+              <li><b>The weakest link</b>A nation is held at its lowest standard: no strength makes up for a failure.</li>
+            </ol>
+          </details>
+          <details class="pq-rm" id="pq-strict"><summary>The strict measure of each standard</summary>
+            <dl class="pq-ms">
+              <div style="--c:#8A5A12"><dt><small>BASE 1</small>Food</dt><dd><b>Food secure all year.</b>100 minus the share of people moderately or severely food insecure (SDG 2.1.2); in crises, the share in IPC Phase 3 or worse, in the worst season.<small>FAO; IPC and Cadre Harmonis&#233;. Priced from a local, nutritious food basket. Not used: undernourishment (SDG 2.1.1), which counts only a chronic shortage of calories.</small></dd></div>
+              <div style="--c:#0E5A80"><dt><small>BASE 2</small>Water</dt><dd><b>Safe water at home.</b>Safely managed drinking water: on the premises, available when needed and free from contamination (SDG 6.1.1); where the water authority reports fewer people reached, the lower figure.<small>WHO and UNICEF Joint Monitoring Programme; national water authorities. Priced from connection, treatment and running costs. Not used: basic water, an improved source within a 30-minute round trip.</small></dd></div>
+              <div style="--c:#9A3E22"><dt><small>BASE 3</small>Shelter</dt><dd><b>A durable home with a safe toilet.</b>The lower of safely managed sanitation (SDG 6.2.1a) and the share of people outside slums and informal housing (SDG 11.1.1).<small>WHO and UNICEF Joint Monitoring Programme; UN-Habitat. Priced from housing, sanitation and the infrastructure around them. Not used: urban slums alone, which leaves every rural home out of the count.</small></dd></div>
+              <div style="--c:#B07A10"><dt><small>BASE 4</small>Energy</dt><dd><b>1,000 kWh a person a year, and clean cooking.</b>The lower of electricity used per person against 1,000 kWh a year, and the share cooking with clean fuels and technology (SDG 7.1.2); where the grid meets only part of demand, the share it meets, if lower.<small>Ember; Tracking SDG 7; national grid operators. Priced from household and productive energy services. Not used: a connection alone (SDG 7.1.1), which counts a single light bulb, or a line with no power in it, as access.</small></dd></div>
+              <div style="--c:#1F4C96"><dt><small>BASE 5</small>Education</dt><dd><b>Reading by age ten, and finishing lower secondary school.</b>The lower of 100 minus learning poverty (children unable to read a simple text by age ten) and lower-secondary completion (SDG 4.1.2).<small>World Bank and UNESCO Institute for Statistics. Priced from the cost per learner. Not used: enrolment or teachers per pupil, which count seats rather than learning.</small></dd></div>
+              <div style="--c:#167A5F"><dt><small>BASE 6</small>Health</dt><dd><b>Essential care, without financial ruin.</b>The WHO index of essential health service coverage, out of 100 (SDG 3.8.1); where the government reports essential medicines out of stock, the share available, if lower.<small>WHO and World Bank; national health ministries. Priced from health services and financial protection. Not used: hospital beds or health spending per person, which count inputs rather than care.</small></dd></div>
+              <div style="--c:#2F5A2A"><dt><small>BASE 7</small>Livelihood</dt><dd><b>Income above a living line.</b>The share of people above the stricter of the national poverty line and the World Bank line for the nation&#8217;s income group: $3.00, $4.20 or $8.30 a day (2021 prices).<small>World Bank Poverty and Inequality Platform. Priced from a living-income benchmark and the social protection gap. Not used: the $3.00 extreme poverty line, applied to every nation whatever its income.</small></dd></div>
+            </dl>
+          </details>
+        </div>
       </div>
-      <div>
-        <ul class="pq-stat">
-          <li><b class="pq-money" data-pc="first.perfect_capita">$6,204</b><span>Perfect Capita, a person a year</span></li>
-          <li><b class="pq-money" data-pc="first.price">$1.75bn</b><span>The price of Perfect Barbados, a year</span></li>
-          <li><b data-pc="first.coverage">69</b><span>Coverage, out of 100, set by <span data-pc="first.set_by">food</span></span></li>
-        </ul>
-        <details class="pq-rm"><summary>Read more</summary>
-        <p class="pq-rm__p" data-pc="first.lead" data-pc-part="2">Water, shelter and energy reach almost everyone; food holds Coverage at 69 of 100.</p>
-        <p class="pq-note">Perfect Nations estimate in 2025 US dollars, to be confirmed with Barbados: national poverty lines (<a href="https://data.iadb.org/files/download/a592f739-3619-4c65-996f-6ba20327cd38" target="_blank" rel="noopener noreferrer">Survey of Living Conditions 2016</a>, carried to 2025 prices), water and electricity tariffs, and public spending per person on education and health (World Bank, WHO). GDP and population: World Bank, 2025. Food: FAO, 2022.</p>
-        </details>
-      </div>
+      <figure class="pq-chart"><h3>A nation is only as strong as its weakest standard.</h3><svg viewBox="0 0 450 178" role="img" aria-label="Illustration: seven standards against full coverage; Health has the widest gap and sets Coverage" focusable="false"><line x1="6" y1="150.5" x2="370" y2="150.5" stroke="rgba(20,38,42,.25)"/><rect class="pq-bar" x="14" y="50" width="34" height="100" rx="6" fill="#8A5A12" style="--d:0.00s"/><text x="31" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Food</text><rect class="pq-bar" x="66" y="72" width="34" height="78" rx="6" fill="#0E5A80" style="--d:0.08s"/><text x="83" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Water</text><rect class="pq-bar" x="118" y="63" width="34" height="87" rx="6" fill="#9A3E22" style="--d:0.16s"/><text x="135" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Shelter</text><rect class="pq-bar" x="170" y="43" width="34" height="107" rx="6" fill="#C08A12" style="--d:0.24s"/><text x="187" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Energy</text><rect class="pq-bar" x="222" y="57" width="34" height="93" rx="6" fill="#1F4C96" style="--d:0.32s"/><text x="239" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Education</text><rect x="274" y="28" width="34" height="78" rx="6" fill="rgba(138,58,34,.10)" stroke="#8A3A22" stroke-width="1.5" stroke-dasharray="4 3"/><text x="291" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#8A3A22" font-family="Arial,sans-serif">GAP</text><rect class="pq-bar" x="274" y="100" width="34" height="50" rx="6" fill="#167A5F" style="--d:0.40s"/><text x="291" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Health</text><rect class="pq-bar" x="326" y="66" width="34" height="84" rx="6" fill="#2F5A2A" style="--d:0.48s"/><text x="343" y="170" text-anchor="middle" font-size="9.5" fill="rgba(20,38,42,.7)" font-family="Arial,sans-serif">Livelihood</text><line x1="6" y1="28" x2="370" y2="28" stroke="#0B3D45" stroke-width="2.5"/><text x="378" y="30" font-size="10" font-weight="700" fill="#0B3D45" font-family="Arial,sans-serif" letter-spacing="1"><tspan x="378" dy="0">EVERY</tspan><tspan x="378" dy="12">PERSON</tspan></text><text x="378" y="58" font-size="9" fill="rgba(20,38,42,.6)" font-family="Arial,sans-serif"><tspan x="378" dy="0">100 of 100</tspan></text></svg><figcaption>Illustration. Health has the widest gap, so health sets Coverage.</figcaption></figure>
     </div>
   </section>
 
-  <section class="pq-band pq-ivb pc-close" aria-labelledby="pc-close-h">
+  <section class="pq-band pq-er pc-close" aria-labelledby="pc-close-h">
     <div class="pq-in">
       <p class="pq-eb">Nation by nation</p>
       <h2 class="pq-h2" id="pc-close-h">Every nation can guarantee seven basic living standards <em>to every citizen.</em></h2>
-      <p class="pq-lead pc-close__l">Perfect Nations unites innovative financing for development (FfD) with the assets every nation owns to deliver seven basic standards of living for every citizen.</p>
-      <div class="pq-btns"><a class="pq-btn" href="https://perfectnations.com/blueprints/" target="_blank" rel="noopener noreferrer">Find your nation</a><a class="pq-btn pq-btn--line" href="https://perfectnations.com/state-of-nations/" target="_blank" rel="noopener noreferrer">See the Solutions</a></div>
+      <p class="pq-lead pc-close__l">Perfect Nations measures every development deal, funder and innovator against seven basic standards of living, and shows each nation the financing that closes its gaps.</p>
+      <div class="pq-btns"><a class="pq-btn" href="https://perfectnations.com/blueprints/">Find your nation</a><a class="pq-btn pq-btn--line" href="https://perfectnations.com/state-of-nations/">Read State of Nations</a></div>
     </div>
   </section>
 </div>
@@ -654,57 +542,31 @@ only in news reports; when RSSB publishes it, the Rwanda card can move to that n
   var imgs=root.querySelectorAll('[data-pc-image]');
   for(var q=0;q<imgs.length;q++){ (function(img){ img.onload=function(){ img.parentNode.classList.add('is-loaded'); }; img.src=IMG+img.getAttribute('data-pc-image')+'-768x461.jpg'; })(imgs[q]); }
 
-  /* the seven standards: promise, the Living Line, the strict measure and its custodian, the gentler measure not used, and what each nation prices */
-  var G=[
-    {n:'Food',c:'#8A5A12',p:'Every person can eat nutritious food, every day.',l:'Food secure all year.',k:'A local, nutritious food basket.',m:'100 minus the share of people moderately or severely food insecure (SDG 2.1.2); in crises, the share in IPC Phase 3 or worse, in the worst season.',s:'FAO; IPC and Cadre Harmonis\u00e9',x:'Undernourishment (SDG 2.1.1), which counts only a chronic shortage of calories.'},
-    {n:'Water',c:'#0E5A80',p:'Every home has safe, reliable drinking water.',l:'Safe water at home.',k:'Connection, treatment and running costs.',m:'Safely managed drinking water: on the premises, available when needed and free from contamination (SDG 6.1.1); where the water authority reports fewer people reached, the lower figure.',s:'WHO and UNICEF Joint Monitoring Programme; national water authorities',x:'Basic water: an improved source within a 30-minute round trip.'},
-    {n:'Shelter',c:'#9A3E22',p:'Every person has a safe, secure home with a safe toilet.',l:'A durable home with a safe toilet.',k:'Housing, sanitation and the infrastructure around them.',m:'The lower of safely managed sanitation (SDG 6.2.1a) and the share of people outside slums and informal housing (SDG 11.1.1).',s:'WHO and UNICEF Joint Monitoring Programme; UN-Habitat',x:'Urban slums alone, which leaves every rural home out of the count.'},
-    {n:'Energy',c:'#C08A12',p:'Every household has dependable, affordable, clean energy.',l:'1,000 kWh a person a year, and clean cooking.',k:'Household and productive energy services.',m:'The lower of electricity used per person against 1,000 kWh a year, and the share cooking with clean fuels and technology (SDG 7.1.2); where the grid meets only part of demand, the share it meets, if lower.',s:'Ember; Tracking SDG 7; national grid operators',x:'A connection alone (SDG 7.1.1), which counts a single light bulb, or a line with no power in it, as access.'},
-    {n:'Education',c:'#1F4C96',p:'Every person learns, and has the chance to reach their potential.',l:'Reading by age ten, and finishing lower secondary school.',k:'The cost per learner.',m:'The lower of 100 minus learning poverty (children unable to read a simple text by age ten) and lower-secondary completion (SDG 4.1.2).',s:'World Bank and UNESCO Institute for Statistics',x:'Enrolment or teachers per pupil, which count seats rather than learning.'},
-    {n:'Health',c:'#167A5F',p:'Every person can reach essential care without financial hardship.',l:'Essential care, without financial ruin.',k:'Health services and financial protection.',m:'The WHO index of essential health service coverage, out of 100 (SDG 3.8.1); where the government reports essential medicines out of stock, the share available, if lower.',s:'WHO and World Bank; national health ministries',x:'Hospital beds or health spending per person, which count inputs rather than care.'},
-    {n:'Livelihood',c:'#2F5A2A',p:'Every person has the means for a decent life, through dignified work or income security.',l:'Income above a living line.',k:'A living-income benchmark and the social protection gap.',m:'The share of people above the stricter of the national poverty line and the World Bank line for the nation\u2019s income group: $3.00, $4.20 or $8.30 a day (2021 prices).',s:'World Bank Poverty and Inequality Platform',x:'The $3.00 extreme poverty line, applied to every nation whatever its income.'}
-  ];
-  var wheel=root.querySelector('.pq-stars'), segs=root.querySelectorAll('.pq-star'), card=document.getElementById('pqCard'), body=document.getElementById('pqBody'), dots=document.getElementById('pqDots');
-  var cur=0, timer=null, userSet=false, seen=false;
-  function pad(n){ return (n<10?'0':'')+n; }
-  function byI(k){ return root.querySelector('.pq-star[data-i="'+k+'"]'); }
-  function set(id,t){ var el=document.getElementById(id); if(el)el.firstChild?(el.firstChild.nodeValue=t):(el.textContent=t); }
-  for(var i=0;i<G.length;i++){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',G[i].n); b.setAttribute('aria-pressed',i===0?'true':'false'); (function(k){ b.addEventListener('click',function(){ pick(k,true); }); })(i); dots.appendChild(b); }
-  function pick(i,byUser){
-    cur=i; if(byUser){ userSet=true; stop(); }
-    var g=G[i];
-    for(var s=0;s<segs.length;s++){ var on=+segs[s].getAttribute('data-i')===i; segs[s].classList.toggle('is-on',on); segs[s].setAttribute('aria-pressed',on?'true':'false'); }
-    var ds=dots.children; for(var d=0;d<ds.length;d++){ ds[d].setAttribute('aria-pressed',d===i?'true':'false'); }
-    card.style.setProperty('--c',g.c);
-    set('pqNum','STANDARD '+pad(i+1)+' OF 07'); set('pqName',g.n); set('pqPromise',g.p); set('pqL',g.l); set('pqK',g.k); set('pqM',g.m); set('pqS',g.s); set('pqN',g.x);
-    body.classList.remove('pq-fade'); void body.offsetWidth; body.classList.add('pq-fade');
+  /* BASE: a star and its tile light together. Each star and each tile opens its BASE page; Food, the crown,
+     stays lit while nothing else is chosen. */
+  var stars=root.querySelectorAll('.pq-star'), tiles=root.querySelectorAll('.pq-b[data-i]');
+  function light(k){
+    var on=k<0?0:k;
+    for(var s=0;s<stars.length;s++){ stars[s].classList.toggle('is-on',+stars[s].getAttribute('data-i')===on); }
+    for(var t=0;t<tiles.length;t++){ tiles[t].classList.toggle('is-on',k>=0&&+tiles[t].getAttribute('data-i')===k); }
   }
-  for(var s=0;s<segs.length;s++){ (function(el){
+  function hook(el){
     var k=+el.getAttribute('data-i');
-    el.addEventListener('click',function(){ pick(k,true); });
-    el.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(k,true); }
-      if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); var n=(k+1)%7; pick(n,true); byI(n).focus(); }
-      if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); var p=(k+6)%7; pick(p,true); byI(p).focus(); }
-    });
-    el.addEventListener('mouseenter',function(){ if(window.matchMedia('(hover:hover)').matches) pick(k,true); });
-  })(segs[s]); }
-  function start(){ if(reduce||userSet||timer)return; timer=setInterval(function(){ pick((cur+1)%7,false); },4200); }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-  pick(0,false);
-  var pqMore=document.getElementById('pqMore');
-  if(pqMore){ pqMore.addEventListener('toggle',function(){ if(pqMore.open){ userSet=true; stop(); } }); }
-  var chart=root.querySelector('.pq-chart'), now=root.querySelector('.pq-now');
+    el.addEventListener('mouseenter',function(){ light(k); });
+    el.addEventListener('mouseleave',function(){ light(-1); });
+    el.addEventListener('focusin',function(){ light(k); });
+    el.addEventListener('focusout',function(){ light(-1); });
+  }
+  for(var a=0;a<stars.length;a++)hook(stars[a]);
+  for(var b=0;b<tiles.length;b++)hook(tiles[b]);
+
+  /* reveal once: the stars rise, the tiles follow, the bars of the chart grow */
+  var wheel=root.querySelector('.pq-stars'), grid=root.querySelector('.pq-bgrid'), chart=root.querySelector('.pq-chart');
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){ if(en[0].isIntersecting){ if(!seen){ seen=true; wheel.classList.add('is-in'); } start(); } else { stop(); } },{threshold:.25}).observe(wheel);
-    var co=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ chart.classList.add('is-in'); co.disconnect(); } },{threshold:.3}); co.observe(chart);
-    if(!reduce){
-      now.classList.add('is-anim');
-      var shown=false, show=function(){ if(shown)return; shown=true; now.classList.add('is-in'); };
-      var no=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ show(); no.disconnect(); } },{threshold:.15}); no.observe(now.querySelector('.pq-gap'));
-      window.setTimeout(show,3000);
-    }
-  } else { wheel.classList.add('is-in'); chart.classList.add('is-in'); start(); }
+    var once=function(el,cls,th,fn){ if(!el)return; var o=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ el.classList.add(cls); if(fn)fn(); o.disconnect(); } },{threshold:th}); o.observe(el); };
+    once(wheel,'is-in',.25); once(chart,'is-in',.3);
+    if(!reduce&&grid){ grid.classList.add('is-anim'); once(grid,'is-in',.1); window.setTimeout(function(){ grid.classList.add('is-in'); },3000); }
+  } else { if(wheel)wheel.classList.add('is-in'); if(chart)chart.classList.add('is-in'); }
 
   /* live figures: figures/perfect-capita.json, kept by the Perfect Capita Steward. Every element marked
      data-pc="path" takes its text from the file, and data-pc-href its link (https only). A file for another

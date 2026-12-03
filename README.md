@@ -394,6 +394,8 @@ Every blueprint carries a slim band under its hero with one person only, the hea
 
 The page is one file, `pages/perfect-capita.html` (root `pn-pcap`), served by the Live Pages plugin. It is kept by the **Perfect Capita Steward**, which owns the page and nothing else.
 
+Since v11.0 (Preeti Sinha, Founder, 3 December 2026) Perfect Capita and BASE are one page: the header (06) and the footer carry Perfect Capita alone, and its BASE section (`#pq-base`) opens each standard's own page (/food/ to /livelihood/) and the Enablers. The word BASE at the start of the strip on those pages leads back to `#pq-base`.
+
 - **Page code** goes through a pull request. Edit `src/perfect-capita.html`, never the built file, then run `python3 tools/build_perfect_capita.py`: it adds the gold line's style (shared with the homepage, `pages/home-rule.html`), writes `pages/perfect-capita.html` and runs the validation suite (`tools/check_page.py`). Raise the version in the source banner and in `pages/manifest.json`, render previews with `python3 tools/preview_page.py pages/perfect-capita.html`, and open "For approval: Perfect Capita vX.Y, [what changed]".
 - **Figures** live in `figures/perfect-capita.json`. The page reads it on every visit (raw.githubusercontent.com, then jsDelivr) and fills every element marked `data-pc="path"` with the text at that path, and every `data-pc-href` link with an https url. After the Auditor the Steward commits this file straight to main, like a nation file. If the file is unreadable, is for another page, or breaks the rules below, the page keeps the figures written into it.
 
@@ -401,7 +403,7 @@ The page is one file, `pages/perfect-capita.html` (root `pn-pcap`), served by th
 |---|---|
 | `page` | Must be `"perfect-capita"` |
 | `updated`, `checked` | The last change (YYYY-MM-DD) and the last check (YYYY-MM-DDTHH:MMZ, UTC); not shown |
-| `world` | The world today: exactly seven, in the order Food, Water, Shelter, Energy, Education, Health, Livelihood. Each: `standard`, `value` (for example "2.1"), `unit` ("bn", "m", " in 10"), `text` (one line, starting with the people it counts), `source` (the link text: publisher, year, and the data year) and `url` (the primary source) |
+| `world` | BASE, one tile per standard (The world today until v11.0): exactly seven, in the order Food, Water, Shelter, Energy, Education, Health, Livelihood. Each: `standard`, `value` (for example "2.1"), `unit` ("bn", "m", " in 10"), `text` (one line, starting with the people it counts), `source` (the link text: publisher, year, and the data year) and `url` (the primary source) |
 | `nations` | It has been done: exactly five, in the order Thailand, Vietnam, Singapore, Brazil, Rwanda (to change a nation, change the page by pull request). Each: `nation`, `standard`, `figure`, `what`, `source`, `url` |
 | `first` | The first nation priced (Barbados), copied from `data/barbados.json` `coverage` and the Measurer's floor: `perfect_capita`, `price`, `coverage`, `set_by`, `gap` and `lead` (two sentences). Never changed here before the Measurer changes them |
 
