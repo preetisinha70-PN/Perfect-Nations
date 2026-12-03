@@ -222,9 +222,9 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
     <p class="ps-ct__err ps-ct__w" id="ps-ct-err" role="alert" hidden>Please add your name, a valid email and a message.</p>
     <button type="submit">Write the email</button>
   </form>
-  <p class="ps-ct__ok" id="ps-ct-ok" role="status" hidden>Your email is opening, addressed to Perfect States. If nothing opens, write to <a href="mailto:contact@perfectnations.com">contact@perfectnations.com</a>.</p>
+  <p class="ps-ct__ok" id="ps-ct-ok" role="status" hidden>Your email is opening, addressed to Perfect States. If nothing opens, write to <a href="mailto:contact@perfectstates.com">contact@perfectstates.com</a>.</p>
   <h2>Prefer your own email?</h2>
-  <p>Write to <a href="mailto:contact@perfectnations.com?subject=Perfect%20States">contact@perfectnations.com</a> with Perfect States in the subject. Every letter is read in full.</p>
+  <p>Write to <a href="mailto:contact@perfectstates.com">contact@perfectstates.com</a>. Every letter is read in full.</p>
   <p>Perfect States is a subsidiary of Perfect Nations LLC.</p>
 </section>
 <script>
@@ -244,7 +244,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
     var subj = 'Perfect States: ' + f.topic.value + ' (' + f.state.value + ')';
     var body = f.msg.value.trim() + '\n\n' + f.name.value.trim() + (f.org.value.trim() ? ', ' + f.org.value.trim() : '') + '\n' + f.email.value.trim() + '\nState: ' + f.state.value;
     document.getElementById('ps-ct-ok').hidden = false;
-    location.href = 'mailto:contact@perfectnations.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
   });
 })();
 </script>
@@ -333,7 +333,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
       var to = f.getAttribute('action');
       if (!to) {
         say('Your email is opening with the request filled in. Send it and we will add you.');
-        location.href = 'mailto:contact@perfectnations.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
+        location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
         return;
       }
       var data = new FormData(); data.append('email', em);
@@ -341,7 +341,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
       fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
         say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
       }).catch(function () {
-        say('That did not go through. Please try again, or write to contact@perfectnations.com.');
+        say('That did not go through. Please try again, or write to contact@perfectstates.com.');
       }).then(function () { f.querySelector('button').disabled = false; });
     });
   });
