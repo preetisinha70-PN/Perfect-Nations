@@ -1650,8 +1650,9 @@ def dataroom_formal(d, p, flagship=False):
         '<h2 class="bpx-h2" id="bp-dr-h">The full blueprint of %s.</h2>'
         '<p class="bpx-lead">For those who will finance %s. The Observer Portal shows a first look; the Deal Maker Portal shows everything.</p>'
         '<ul class="bpf-rooms">%s</ul>'
-        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Join as a Deal Maker</a>'
-        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a></div>%s</div></div>'
+        # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "first one join the observer portal second one join the deal maker portal"
+        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>'
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div>%s</div></div>'
         '</div></section>'
         % (' bpf-dr__grid--solo' if not gap else '', gap, ent(name), ent(name),
            ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms), gov))
