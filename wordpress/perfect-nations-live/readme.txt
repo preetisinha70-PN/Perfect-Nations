@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.6.0
+Version: 1.7.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -54,6 +54,16 @@ After installing: Settings > Perfect Nations Live > Members-only data shows the 
 for each sealed set, whether it opens on this site.
 
 == Changes ==
+1.7.0 (3 December 2026) - the newsletter for new members
+- Whoever joins the Observer Portal (level 1) or the Deal Maker Portal (levels 2 and 3), or receives
+  Government Access (level 5), is subscribed to State of Nations, the Jetpack newsletter, once.
+  Jetpack sends its own confirmation email; every newsletter keeps its unsubscribe link.
+- A renewal or a change of plan sends nothing new (the user meta pn_live_newsletter records the date).
+- Settings > Perfect Nations Live > Newsletter for new members shows whether Jetpack's newsletter can
+  be reached and how many members have been subscribed.
+- To install: Plugins > Add New Plugin > Upload Plugin, choose perfect-nations-live.zip, and press
+  Replace current with uploaded. Nothing else changes.
+
 1.6.0 (2 December 2026) - members-only data
 - New: sealed members-only data sets (pages/manifest.json "members"), opened on the site and served
   at admin-ajax.php?action=pn_members_data&set=<name> to the Paid Memberships Pro levels listed.

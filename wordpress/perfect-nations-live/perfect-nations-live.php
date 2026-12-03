@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -55,7 +55,13 @@
  *    The refresh reads the sealed files like any page; admin-ajax.php?action=pn_members_data&set=pipeline then
  *    answers: {"ok":false,"why":"signin"} to a visitor, {"ok":false,"why":"join"} to a signed-in member without one
  *    of the levels (Paid Memberships Pro), and {"ok":true,"download":true|false,"data":{...}} to a member with one
- *    of the levels and to administrators. Answers are never cached.
+ *    of the levels and to administrators. Answers are never cached. * 11. v1.7 (3 Dec 2026, Preeti Sinha, Founder: "Signing up to observer and deal maker portals should automatically
+ *    subscribe the person to the newsletter"): when a person joins the Observer Portal (level 1), the Deal Maker
+ *    Portal (levels 2 and 3) or receives Government Access (level 5), their email is subscribed to State of Nations,
+ *    the Jetpack newsletter of this site, once. Jetpack sends its own confirmation email, and every newsletter keeps
+ *    its unsubscribe link. Each person is subscribed only once (the user meta pn_live_newsletter records when), so
+ *    a renewal or a change of plan sends nothing new. Settings > Perfect Nations Live shows whether Jetpack's
+ *    newsletter can be reached and how many members have been subscribed.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -64,7 +70,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.6.0';
+	const VERSION  = '1.7.0';
+	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
 	const MANIFEST = 'pages/manifest.json';
@@ -123,6 +130,51 @@ final class PN_Live_Pages {
 		// v1.6: members-only data.
 		add_action( 'wp_ajax_pn_members_data', array( $this, 'members_data' ) );
 		add_action( 'wp_ajax_nopriv_pn_members_data', array( $this, 'members_data' ) );
+		// v1.7: a new Observer or Deal Maker is subscribed to the State of Nations newsletter.
+		add_action( 'pmpro_after_change_membership_level', array( $this, 'newsletter_on_level' ), 20, 2 );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* v1.7: joining a portal subscribes the member to the newsletter      */
+	/* ------------------------------------------------------------------ */
+
+	/** Jetpack's own subscribe call, when Jetpack and its newsletter module are active. */
+	private function newsletter_ready() {
+		return class_exists( 'Jetpack_Subscriptions' ) && is_callable( array( 'Jetpack_Subscriptions', 'subscribe' ) );
+	}
+
+	/**
+	 * Paid Memberships Pro calls this after every change of level (checkout, renewal, a level set by hand).
+	 * A level of the portals subscribes the member's email to State of Nations, once.
+	 */
+	public function newsletter_on_level( $level_id, $user_id ) {
+		$level_id = (int) $level_id;
+		$user_id  = (int) $user_id;
+		if ( $user_id <= 0 || ! in_array( $level_id, self::NEWS_LEVELS, true ) ) {
+			return;
+		}
+		if ( get_user_meta( $user_id, self::OPT . 'newsletter', true ) ) {
+			return;  // subscribed before: never again
+		}
+		$user = get_userdata( $user_id );
+		if ( ! $user || ! is_email( $user->user_email ) ) {
+			return;
+		}
+		if ( ! $this->newsletter_ready() ) {
+			update_option( self::OPT . 'news_missed', (int) get_option( self::OPT . 'news_missed', 0 ) + 1, false );
+			return;  // Jetpack's newsletter is off: nothing is recorded on the member, so a later change of level tries again
+		}
+		try {
+			$r = Jetpack_Subscriptions::subscribe( $user->user_email, 0, true, array( 'source' => 'perfect-nations-membership' ) );
+		} catch ( \Throwable $e ) {
+			$r = false;
+		}
+		if ( is_wp_error( $r ) || false === $r ) {
+			update_option( self::OPT . 'news_missed', (int) get_option( self::OPT . 'news_missed', 0 ) + 1, false );
+			return;
+		}
+		update_user_meta( $user_id, self::OPT . 'newsletter', gmdate( 'Y-m-d H:i' ) . ' UTC, level ' . $level_id );
+		update_option( self::OPT . 'news_count', (int) get_option( self::OPT . 'news_count', 0 ) + 1, false );
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -1074,6 +1126,10 @@ final class PN_Live_Pages {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0 0 16px 0">';
 		wp_nonce_field( 'pn_live_test_letter' );
 		echo '<input type="hidden" name="action" value="pn_live_test_letter"><button class="button">Send a test letter</button></form>';
+
+		echo '<h2>Newsletter for new members</h2>';
+		echo '<p>Whoever joins the Observer Portal or the Deal Maker Portal, or receives Government Access, is subscribed once to State of Nations, the Jetpack newsletter. Jetpack sends its own confirmation email; every newsletter keeps its unsubscribe link.</p>';
+		echo '<p>Jetpack newsletter: <strong>' . ( $this->newsletter_ready() ? 'reachable' : 'not reachable (turn on Jetpack &gt; Settings &gt; Newsletter)' ) . '</strong>. Members subscribed so far: <strong>' . (int) get_option( self::OPT . 'news_count', 0 ) . '</strong>. Not subscribed (Jetpack unreachable at the time): <strong>' . (int) get_option( self::OPT . 'news_missed', 0 ) . '</strong>.</p>';
 
 		echo '<h2>Members-only data</h2>';
 		$keys = $this->vault_keys( true );
