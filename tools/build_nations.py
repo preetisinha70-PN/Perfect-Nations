@@ -100,11 +100,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.5'  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, President and CEO, 2 Dec 2026: "development finance platform across, like PitchBook")
-# 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, President and CEO, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, President and CEO, 24 Nov 2026)
-# 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, President and CEO, 24 Nov 2026)
-# 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, President and CEO, 24 Nov 2026)
-# 15.0: the seven stars fill with gold to each standard's coverage; the furthest still pulses (Preeti Sinha, President and CEO, 24 Nov 2026)
+VERSION = '15.5'  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
+# 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, Founder, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, Founder, 24 Nov 2026)
+# 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, Founder, 24 Nov 2026)
+# 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
+# 15.0: the seven stars fill with gold to each standard's coverage; the furthest still pulses (Preeti Sinha, Founder, 24 Nov 2026)
 # 14.8: the October pictures switched on for the first 44 blueprints (Preeti Sinha, 21 Nov 2026)
 # 14.7.1: the pictures carry no AI illustration mark (Preeti Sinha, 21 Nov 2026)
 # 14.7: picture cards for the assets, switched on per nation by assets.pictures (Austria first; Preeti Sinha, 21 Nov 2026)
@@ -153,7 +153,7 @@ COLOURS = ['#8A5A12', '#0E5A80', '#9A3E22', '#C08A12', '#1F4C96', '#167A5F', '#2
 CAT = {'govt': 'Government', 'humanitarian': 'Humanitarian', 'multi': 'Multilateral', 'regional': 'Regional',
        'bilat': 'Bilateral', 'private': 'Private', 'impact': 'Impact'}
 MONEY = re.compile(r'^(?:[A-Z]{0,3}\$|€|£|₹|₦|~?\$|(?:USD|EUR|KSh|Sh|GHS|ZAR|FCFA|CFA|MAD|EGP|ETB|NGN|PKR|BDT|INR|IDR|PHP|VND|LKR|MXN|COP|JOD|FJD|UAH|BBD|BWP|AOA|MZN|TZS|UGX|RWF|ZMW|MWK|NAD|SZL|LSL|SOS|SSP|CDF|BIF|MGA|XAF|XOF|JMD|BRL|R)\s?\d)')
-# v15.2: the three mandates (Preeti Sinha, President and CEO, 24 Nov 2026; Project doc claude/three-mandates.md).
+# v15.2: the three mandates (Preeti Sinha, Founder, 24 Nov 2026; Project doc claude/three-mandates.md).
 # Each mandate has its own outcome, and each prepares the next: See the gap. Build one solution. Close every gap.
 # Replaces "One mission, three depths" (the same four moves at three depths, shown as depth dots).
 # (step, kicker, duration, name, you leave with, button, contact intent)
@@ -162,7 +162,7 @@ MANDATES = [
      'Request a Nation Briefing', 'briefing'),
     ('02 Build', 'Build one solution', '3 days %s &#183; term sheet in 6 weeks', 'The Blueprint Lab',
      'One instrument at term sheet, with partners named', 'Plan a Blueprint Lab', 'lab'),
-    ('03 Close', 'Close every gap', 'End to end &#183; led by the President and CEO', 'The Sovereign Mandate',
+    ('03 Close', 'Close every gap', 'End to end &#183; led by the Founder', 'The Sovereign Mandate',
      'The sovereign blueprint: every gap with its instrument, price and date', 'Discuss a Sovereign Mandate', 'commission'),
 ]
 NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven']
@@ -565,7 +565,7 @@ def hero(d, p):
 
 def perfect_states(slug, rid):
     """v15.5.2 (2 Dec 2026), the United States only: the Perfect States panel under the hero, the website of the 50 states
-    (tools/us_extras.py, blueprint_panel). Preeti Sinha, President and CEO: "on the blueprint for the USA, add a bold dialog
+    (tools/us_extras.py, blueprint_panel). Preeti Sinha, Founder: "on the blueprint for the USA, add a bold dialog
     box about the Perfect States website". Returns (html, css), both empty for every other nation."""
     if slug != 'united-states':
         return '', ''
@@ -761,7 +761,7 @@ HOW_URL = 'https://perfectnations.com/about/#ab-intelligence'
 
 
 def pni_seal(cls=''):
-    """v15.4 (Preeti Sinha, President and CEO, 30 Nov 2026: "replace all the nation stewards with the seal or logo seal of
+    """v15.4 (Preeti Sinha, Founder, 30 Nov 2026: "replace all the nation stewards with the seal or logo seal of
     Perfect Nations and say produced by Perfect Nations Intelligence"): the logo in a gold ring."""
     return '<i class="bpx-seal%s" aria-hidden="true">%s</i>' % ((' ' + cls) if cls else '', cup())
 
@@ -847,7 +847,7 @@ def capital(d, p):
         '<ul class="bpx-irs" id="bp-irs">%s</ul><button type="button" class="bpx-showall" id="bp-showall"%s>Show all %d lines</button></div>'
         '<div class="bpx-nw" id="bp-newswire"><div class="bpx-nw__h"><h3>The %s Newswire</h3>'
         '<a class="bpx-link" href="https://perfectnations.com/state-of-nations/#sn-wire" target="_blank" rel="noopener noreferrer">The Solutions Wire</a></div>'
-        # v15.4 (Preeti Sinha, President and CEO, 30 Nov 2026): Perfect Nations Intelligence, the seal of the logo, in
+        # v15.4 (Preeti Sinha, Founder, 30 Nov 2026): Perfect Nations Intelligence, the seal of the logo, in
         # place of the Nation Steward card; How we research opens the About page
         '<div class="bpx-stew bpx-pni">%s'
         '<p><b>Perfect Nations Intelligence</b><span>Every figure sourced and audited &#183; <a href="%s">How we research</a></span>'
@@ -870,7 +870,7 @@ def stars_svg(name, g, bind):
     for k, s, cx, cy, crown in STARS:
         parts.append('<line x1="320.0" y1="232.4" x2="%.1f" y2="%.1f"/>' % (cx, cy + (43.4 if crown else 23.7)))
     parts.append('</g>')
-    # v15.0: each star fills with gold to the nation's coverage on its standard (Preeti Sinha, President and CEO,
+    # v15.0: each star fills with gold to the nation's coverage on its standard (Preeti Sinha, Founder,
     # 24 Nov 2026, choosing the seven stars over rings: "What will happen to the stars?"). A clip rises from the
     # foot of each star to the published figure; a standard not measured stays an outline.
     kit_src = (PAGES / 'home-logo-kit.html').read_text(encoding='utf-8')
@@ -1095,7 +1095,7 @@ def solution_cards(d, p, sbn, son):
             # v15.4: signed Perfect Nations Intelligence (Preeti Sinha, 30 Nov 2026)
             cards.append(solution_card(x, 'Perfect Nations Intelligence', ''))
         else:
-            cards.append(solution_card(x, 'Preeti Sinha', 'President and CEO, Perfect Nations'))
+            cards.append(solution_card(x, 'Preeti Sinha', 'Founder, Perfect Nations'))
     lead = solution_brief(name, sbn, slug) if sbn and not designed else ''
     cards = ([lead] if lead else []) + cards[:5 if lead else 6]
     cards = [c if i < 3 else c.replace('<li class="bpx-sol"', '<li class="bpx-sol bpx-sol--more"', 1) for i, c in enumerate(cards)]
@@ -1192,7 +1192,7 @@ def letter(d, p):
         '<div class="bpx-letter__grid%s">%s'
         '<article class="bpx-sheet"><div class="bpx-sheet__lh"><span>Perfect Nations&#174; &#183; Letters to the Nations</span><span>%s</span></div>'
         '<h2 class="bpx-sheet__dear" id="bp-letter-h">Dear %s,</h2>%s<p class="bpx-sheet__q">%s</p>'
-        '<div class="bpx-sheet__foot"><span class="bpx-sig">Yours in design,<b>Preeti Sinha</b><small>President and CEO, Perfect Nations</small></span>'
+        '<div class="bpx-sheet__foot"><span class="bpx-sig">Yours in design,<b>Preeti Sinha</b><small>Founder, Perfect Nations</small></span>'
         '%s</div></article></div>'
         '</div></section>'
         % ('' if fig else ' bpx-letter__grid--solo', fig,
@@ -1212,7 +1212,7 @@ def one_line(s):
 
 
 # ---------------------------------------------------------------- the three mandates (v15.2)
-# Preeti Sinha, President and CEO, 24 Nov 2026 (Project doc claude/three-mandates.md): each mandate has its own
+# Preeti Sinha, Founder, 24 Nov 2026 (Project doc claude/three-mandates.md): each mandate has its own
 # outcome, and each prepares the next. The Nation Briefing sees the gap; the Blueprint Lab builds one solution (one
 # standard, by default the weakest, and one instrument); the Sovereign Mandate closes every gap below 100%. The seven
 # stars of the logo replace the depth dots: the Briefing outlines all seven, the Lab lights its one standard (food is
@@ -1514,7 +1514,7 @@ def open_slugs():
 
 
 # ---------------------------------------------------------------- v16: the formal blueprint (Albania first)
-# Preeti Sinha, President and CEO, 27-29 Nov 2026: bolder headlines, bigger type, fewer facts; the Newswire prominent;
+# Preeti Sinha, Founder, 27-29 Nov 2026: bolder headlines, bigger type, fewer facts; the Newswire prominent;
 # the Solutions, the capital already committed and the Living Line in the Data Room; the national symbols after the
 # assets; one mandate, the <Nation> Accord, convened by Perfect Nations. "Make the Albania page live" (29 Nov 2026).
 # Only the nations in FORMAL are built this way; every other blueprint keeps v15.
@@ -1631,7 +1631,7 @@ def dataroom_formal(d, p):
 
 
 def concepts_formal(d, son):
-    """v16.3 (Preeti Sinha, President and CEO, 30 Nov 2026): Concepts for <Nation>, the ideas Perfect Nations proposes for
+    """v16.3 (Preeti Sinha, Founder, 30 Nov 2026): Concepts for <Nation>, the ideas Perfect Nations proposes for
     the nation, not yet in place, free to read. Only the Concepts she has approved (tools/concepts.py); none, no band."""
     import concepts as CONCEPTS
     name = d['nation']
@@ -1725,7 +1725,7 @@ FORMAL_JS = r'''(function(){
 def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
     extra = (HERE / 'formal.css').read_text(encoding='utf-8').replace('#R', '#' + rid)
     head = ('<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s FORMAL . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
-            '<!-- v16.0 (29 November 2026), Preeti Sinha, President and CEO: the formal blueprint. The globe and the head of\n'
+            '<!-- v16.0 (29 November 2026), Preeti Sinha, Founder: the formal blueprint. The globe and the head of\n'
             '     government; the Newswire first; the assets; the national symbols; Concepts for the nation (v16.3, free); the gap\n'
             '     and the Data Room (the capital already committed, the Living Line and the asset ledger); the %s Accord, convened by Perfect\n'
             '     Nations; the Letter; the previous and next blueprints. Built only for the nations in FORMAL. -->\n'
@@ -1775,23 +1775,23 @@ def build(slug, sbn, son, today):
     head = (
         '<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
         '<!-- v15.5 (2 December 2026): What we do reads "Perfect Nations is a development finance platform.", as the homepage\n'
-        '     states it (Preeti Sinha, President and CEO: "development finance platform across, like PitchBook"). -->\n'
-        '<!-- v15.2 (24 November 2026): the three mandates, each with its own outcome (Preeti Sinha, President and CEO):\n'
+        '     states it (Preeti Sinha, Founder: "development finance platform across, like PitchBook"). -->\n'
+        '<!-- v15.2 (24 November 2026): the three mandates, each with its own outcome (Preeti Sinha, Founder):\n'
         '     See the gap (The Nation Briefing), Build one solution (The Blueprint Lab), Close every gap (The Sovereign Mandate).\n'
         '     The seven stars of the logo replace the depth dots; figures only from an audited Floor (floors/<slug>.md). -->\n'
         '<!-- v14.8 (21 November 2026): the asset pictures made in October are switched on for the first 44 blueprints. -->\n'
-        '<!-- v14.7.1 (21 November 2026): the asset pictures carry no AI illustration mark (the President and CEO). -->\n'
+        '<!-- v14.7.1 (21 November 2026): the asset pictures carry no AI illustration mark (the Founder). -->\n'
         '<!-- v14.7 (21 November 2026): picture cards for the assets where the nation switches them on (Austria first): each asset opens with its picture; phones swipe the cards. -->\n'
         '<!-- v15.3 (24 November 2026): the close has two rows: Enter the ReDesign Studio and Write to us; then the\n'
         '     previous and next blueprints, A to Z, and All 195 nations. Phones: the two buttons full width, then the\n'
-        '     previous and next side by side, then All 195 nations (Preeti Sinha, President and CEO). -->\n'
+        '     previous and next side by side, then All 195 nations (Preeti Sinha, Founder). -->\n'
         '<!-- v14.6 (21 November 2026): above All 195 nations, the previous and next blueprints, A to Z. -->\n'
         '<!-- v14.5 (21 November 2026): What we do: the firm line now ends at "a new-age sovereign advisory firm." -->\n'
         '<!-- v14.4 (21 November 2026): Already working in: the line "None is a partner of Perfect Nations." is removed. -->\n'
         '<!-- v14.2 (16 November 2026): the cup counts every sovereign asset, and What we do is about a third shorter. -->\n'
         '<!-- v14.1 (16 November 2026, evening): the Nation Steward card is back above the Newswire\'s news, as it was\n'
-        '     before v14.0, on the request of Preeti Sinha, President and CEO. -->\n'
-        '<!-- v14.0 (16 November 2026): Perfect Nations is run by Preeti Sinha, President and CEO: no Steward is named on the page\n'
+        '     before v14.0, on the request of Preeti Sinha, Founder. -->\n'
+        '<!-- v14.0 (16 November 2026): Perfect Nations is run by Preeti Sinha, Founder: no Steward is named on the page\n'
         '     (the Newswire shows its date only; a Solution from the research desk is signed Perfect Nations), and the hero\n'
         '     names innovative financing for development alone. -->\n'
         '<!-- v12.0 (10 November 2026): light reading sections, Earthrise accents (the Steward-General, 10 Nov 2026). -->\n'
@@ -1826,7 +1826,7 @@ def build(slug, sbn, son, today):
     ps_html, ps_css = perfect_states(slug, rid)
     if ps_html:
         head += ('<!-- v15.5.2 (2 December 2026): the Perfect States panel under the hero: the website of the 50 states, perfectstates.com\n'
-                 '     (Preeti Sinha, President and CEO: "add a bold dialog box about the Perfect States website"). -->\n')
+                 '     (Preeti Sinha, Founder: "add a bold dialog box about the Perfect States website"). -->\n')
     body = '\n'.join([
         '<style>\n%s\n%s\n</style>' % (css, ps_css),
         '<div id="%s" class="bpx" data-version="%s">' % (rid, VERSION),

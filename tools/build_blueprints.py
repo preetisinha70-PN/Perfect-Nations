@@ -41,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
-VERSION = '7.1'  # one alphabetical order, accents set aside; Palestine links to /blueprints/state-of-palestine/ (Preeti Sinha, President and CEO, 21 Nov 2026)
+VERSION = '7.1'  # one alphabetical order, accents set aside; Palestine links to /blueprints/state-of-palestine/ (Preeti Sinha, Founder, 21 Nov 2026)
 # 7.0.1: money figures in ISO codes (BHD, CNY, SDR) count as money (Blueprints Steward, 18 Nov 2026)
 
 ORDER = [
@@ -303,7 +303,7 @@ def tile_box(bb):
 # ---------------------------------------------------------------- the open blueprints
 def fold(text):
     """One alphabetical order across the site: letters only, accents set aside (Côte d’Ivoire with C, Türkiye with T),
-    on the request of Preeti Sinha, President and CEO, 21 November 2026."""
+    on the request of Preeti Sinha, Founder, 21 November 2026."""
     return ''.join(c for c in unicodedata.normalize('NFD', text) if not unicodedata.combining(c)).lower()
 
 
@@ -468,7 +468,7 @@ v6.3: Fewer words (the Steward-General, 9 Nov 2026): one headline and one line p
 v6.5: light reading sections, Earthrise accents (the Steward-General, 10 Nov 2026).
 v6.6: the lapis map: the sea is the lapis lazuli of the homepage planet (the Steward-General, 11 Nov 2026).
 v7.0: no Steward named on the page and no tile credit; the lead names innovative financing for development alone
-(Preeti Sinha, President and CEO, 16 Nov 2026).
+(Preeti Sinha, Founder, 16 Nov 2026).
 =========================================================================== -->
 <div id="pn-blueprints" hidden></div>
 ''' % (VERSION, today, n_live, len(nat))

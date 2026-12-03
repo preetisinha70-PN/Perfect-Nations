@@ -1,9 +1,9 @@
 (function () {
   /* Blueprint v15.2 (24 Nov 2026): the three mandates, See the gap, Build one solution, Close every gap (Preeti Sinha,
-       President and CEO). The stars of each mandate light as the band arrives; on phones 01 See, 02 Build and 03 Close
+       Founder). The stars of each mandate light as the band arrives; on phones 01 See, 02 Build and 03 Close
        move the rail; without an audited Floor, the Lab's standard and the Sovereign Mandate's figures follow the live file.
      Blueprint v14.9 (24 Nov 2026): Now possible with AI: a designed Solution, and the playbook brief, add what AI makes
-       possible after What Perfect Nations advises (the field "ai"; Preeti Sinha, President and CEO).
+       possible after What Perfect Nations advises (the field "ai"; Preeti Sinha, Founder).
      Blueprint v11.9: a designed Solution offers Discuss this Solution; Plan a Blueprint Lab opens The Blueprint Lab.
      v11.5: the page follows its live data file and the State of Nations.
      v11.5: the register reads "Capital already committed" (the anchor #bp-register and the key capital.register are
@@ -331,7 +331,7 @@
 
   /* ---------- the Newswire: five lines in the page, three in view (v11.3), then All news ---------- */
   var SHOW = 5, VIEW = 3;
-  /* v15.4 (Preeti Sinha, President and CEO, 30 Nov 2026): a deal with a Deal Note shows the Perfect Nations headline
+  /* v15.4 (Preeti Sinha, Founder, 30 Nov 2026): a deal with a Deal Note shows the Perfect Nations headline
      and opens the Deal Note on State of Nations; every link to another publisher says External article. */
   var SON_URL = 'https://perfectnations.com/state-of-nations/';
   function titleB(t, hl) {
@@ -505,7 +505,7 @@
       if (seen[key]) return; seen[key] = 1;
       /* v14.0: a Solution or Deal Note from the research desk is signed by the firm; no Steward is named (16 Nov 2026) */
       var st = p.who === 'steward';
-      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'President and CEO, Perfect Nations'));
+      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'Founder, Perfect Nations'));
     });
     if (!lead && !cards.length) return;
     ul.textContent = ''; ul.classList.remove('is-all');

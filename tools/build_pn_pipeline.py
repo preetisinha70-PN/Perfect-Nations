@@ -2,13 +2,13 @@
 """Build the PN Pipeline (pages/pipeline.html, root pn-pipeline, and the sealed data/vault/pn-pipeline.sealed.json)
 from the deal index.
 
-v1.4 (2 Dec 2026), Preeti Sinha, President and CEO: "each page gives a hint of the pipeline ... but is then locked until
+v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipeline ... but is then locked until
 the subscription is opened", with a real lock. The full record is no longer written in plain form (data/pn-pipeline.json
 is gone): tools/vault.py seals it for perfectnations.com alone, and the Live Pages plugin (1.6) opens it only for
 Deal Makers (levels 2 and 3), verified governments (level 5) and administrators. The page itself carries only the
 first lines of each list and the counts for every filter.
 
-Preeti Sinha, President and CEO, 29 Nov 2026: "build the PN Pipeline of most interest to investment banks to earn fees
+Preeti Sinha, Founder, 29 Nov 2026: "build the PN Pipeline of most interest to investment banks to earn fees
 and those announced by sovereigns from all the 195 open blueprints". Three views of the 195 capital instruments
 registers, for public-sector and ESG bankers:
   1. Coming to market: the deals an investment bank arranges (sovereign bonds and funding plans; green, social and

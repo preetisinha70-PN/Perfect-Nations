@@ -1,5 +1,5 @@
 # Perfect Nations - keep the search index current (2 Dec 2026).
-# Preeti Sinha, President and CEO: the search must find any mention of a word in the deals, and never take words from
+# Preeti Sinha, Founder: the search must find any mention of a word in the deals, and never take words from
 # old pages or posts on WordPress. data/search-index.json is built by tools/build_search_index.py from the live data
 # files only. After every push to main that changes them (the Stewards' records, the Pipeline, State of Nations, the
 # Newswires and their archive, the live pages list), this workflow rebuilds the index and commits it to main when a

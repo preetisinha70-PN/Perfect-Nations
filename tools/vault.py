@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Seal a members-only data set for perfectnations.com alone (Live Pages plugin 1.6).
 
-Preeti Sinha, President and CEO, 2 Dec 2026: the data under the Deal Maker Portal is "locked until the
+Preeti Sinha, Founder, 2 Dec 2026: the data under the Deal Maker Portal is "locked until the
 subscription is opened", with a real lock. The full sets are therefore never written to this public repository in
 plain form. Each one is sealed:
 

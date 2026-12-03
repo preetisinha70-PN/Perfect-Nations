@@ -437,16 +437,16 @@ PERFECT NATIONS - PERFECT STATES - THE WHOLE PAGE IN ONE FILE - v%s - %s
 The home page of perfectstates.com (root pn-us): tools/build_perfect_states_site.py wraps this file in the page
 sites/perfectstates/index.html, and the perfectstates-site workflow publishes it. Never edit this file by hand: edit
 tools/us/ (design and words) or rebuild data/us-states.json, run python3 tools/build_us_states.py, and open a pull request.
-v1.4: Perfect States moves to its own website, perfectstates.com (Preeti Sinha, President and CEO, 2 Dec 2026: "We are
+v1.4: Perfect States moves to its own website, perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: "We are
 now going to move the state files over to perfectstates.com"). Every link to a state blueprint reads
 https://perfectstates.com/<slug>/; perfectnations.com/perfect-states/ and its state pages answer with a 301 to it.
 v1.3: the insignia of the United States: its flag and the motto of its Great Seal, E pluribus unum (Out of many, one),
 over the hero; the open state blueprints as flag chips; and a financing wire of the open states (their bonds, ratings
-and grants, each linked to its source; tools/us_extras.py, data/us/state-wire.json). Preeti Sinha, President and CEO,
+and grants, each linked to its source; tools/us_extras.py, data/us/state-wire.json). Preeti Sinha, Founder,
 2 Dec 2026: "on the perfect states page, add some insignia about America, including the US flag".
 v1.2: The 50 States is renamed Perfect States, at /perfect-states/ (/50-states/ answers with a 301 from the
 Live Pages plugin); the hero reads what each state owns, what its seven standards cost and how to finance them
-(Preeti Sinha, President and CEO, 25 Nov 2026: "go ahead and implement" the Perfect States plan).
+(Preeti Sinha, Founder, 25 Nov 2026: "go ahead and implement" the Perfect States plan).
 v1.1: the page script sits inside an HTML comment marker, so the WordPress formatter cannot turn its double
 ampersands into entities on the block-editor page (10 Nov 2026).
 v1.0: the section for the 50 states of the United States, where state blueprints will open (the

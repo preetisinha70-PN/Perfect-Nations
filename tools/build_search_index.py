@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Perfect Nations search index: data/search-index.json.
 
-Preeti Sinha, President and CEO, 2 Dec 2026: "The search function now on Perfect Nations needs to be revised to give
+Preeti Sinha, Founder, 2 Dec 2026: "The search function now on Perfect Nations needs to be revised to give
 not only the blueprint, but any mention of the search word in the deals, etc. Don't take words from old pages or old
 posts on WordPress." And: "Yes, do the locked lines for the members only deals."
 

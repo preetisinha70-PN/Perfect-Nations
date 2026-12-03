@@ -10,12 +10,15 @@ unique; no backdrop-filter; no static <script src>; every script survives the Wo
 Mexico blueprint scripts); and, in the copy a visitor reads (text, title, alt, placeholder, aria-label), no
 straight apostrophes, no contractions, no super intelligence (or SI) and no Steward (Preeti Sinha, 16 Nov 2026:
 the Stewards stay internal and the site never names super intelligence; tools/no_si.py checks the whole file).
-From 30 Nov 2026 (Preeti Sinha, President and CEO: replace the Nation Stewards with the seal of the logo and Perfect
+From 30 Nov 2026 (Preeti Sinha, Founder: replace the Nation Stewards with the seal of the logo and Perfect
 Nations Intelligence) there is no exception: the Nation Steward card and the Contact page's "a Nation Steward" are gone.
-From 24 Nov 2026 (Preeti Sinha, President and CEO: "I would like to bring SI back into Perfect Nations"): the
+From 24 Nov 2026 (Preeti Sinha, Founder: "I would like to bring SI back into Perfect Nations"): the
 Solutions say AI, which the copy may always name, and the vision says super intelligence, written in full, only inside
 an element with the class pn-vision (for example "Built for the age of super intelligence"). The abbreviation SI is
 still refused in the copy everywhere: a visitor reads the words in full.
+From 2 Dec 2026 (Preeti Sinha: "change my title to Founder instead of President and CEO"): her title is Founder, and
+the whole file, comments and scripts included, is refused if it calls her President and CEO. Her past role at FFD
+Financing for Development keeps its title on the About page's record.
 Exit status 1 if anything fails. Needs: pip install tinycss2, and node.
 """
 import re
@@ -33,6 +36,11 @@ NO_SI = re.compile(r'(?i:super ?intelligence|superintelligence)|\(SI\)|SI Resear
 STEWARD = re.compile(r'\bStewards?\b')
 CONTACT_STEWARD = re.compile(r'\ba Nation Steward\b')   # the Contact page, 21 Nov 2026: who reads every letter
 CONTRACTION = re.compile(r"\b\w+(n['’]t|['’](re|ve|ll|d|m))\b|\b(it|that|there|here|what|who|let)['’]s\b", re.I)
+# Her title is Founder (Preeti Sinha, 2 Dec 2026: "change my title to Founder instead of President and CEO").
+# Checked across the whole file, comments and scripts included, because the page source is public. Her past role
+# at FFD Financing for Development (Geneva) keeps its title on the About page's record, and another organization's
+# "President and CEO of ..." is left alone.
+OLD_TITLE = re.compile(r'President\s+(?:and|&amp;|&)\s+(?:CEO|Chief\s+Executive)')
 
 
 # WordPress's wptexturize (wp-includes/formatting.php), the part that breaks scripts: the content is split at
@@ -135,6 +143,14 @@ def check(path):
                     walk(tinycss2.parse_blocks_contents(n.content) if n.type == 'at-rule' else
                          tinycss2.parse_declaration_list(n.content))
         walk(rules)
+    for m in OLD_TITLE.finditer(src):
+        after = src[m.end():m.end() + 200]
+        if re.match(r'\s*</h3>\s*<span class="ab-org">FFD Financing for Development', after):
+            continue   # her past role in the About page's record
+        if re.match(r'\s+of\s+(?!Perfect\s+Nations)', after):
+            continue
+        bad.append('line %d: her title is Founder, not President and CEO (Preeti Sinha, 2 Dec 2026)'
+                   % (src.count('\n', 0, m.start()) + 1))
     if re.search(r'backdrop-filter', src, re.I):
         bad.append('backdrop-filter is used')
     if re.search(r'<script[^>]*\ssrc\s*=', src, re.I):

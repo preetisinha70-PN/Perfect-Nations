@@ -44,7 +44,7 @@
  *    Spam), and a filled robot trap no longer pretends the letter was sent: the page opens the writer's own
  *    email instead, so a letter can never be dropped silently (for example if a browser's autofill fills the
  *    hidden field).
- * 10. v1.6 (2 Dec 2026, Preeti Sinha, President and CEO: "each page gives a hint of the pipeline and the other data
+ * 10. v1.6 (2 Dec 2026, Preeti Sinha, Founder: "each page gives a hint of the pipeline and the other data
  *    that goes under the deal maker portal ... locked until the subscription is opened"; "real lock"): members-only
  *    data. The full data sets (the PN Pipeline first) are no longer published in the repository in plain form. The
  *    build seals each one for this site alone: a fresh AES-256-GCM key encrypts the gzipped data, and the site's own

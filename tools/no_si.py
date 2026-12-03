@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Keep super intelligence and the Stewards off perfectnations.com, except where the President and CEO places it.
+"""Keep super intelligence and the Stewards off perfectnations.com, except where the Founder places it.
 
-From 24 Nov 2026 (Preeti Sinha, President and CEO: "I would like to bring SI back into Perfect Nations ... SI can make
+From 24 Nov 2026 (Preeti Sinha, Founder: "I would like to bring SI back into Perfect Nations ... SI can make
 the solutions to development challenges possible which were not feasible before."): the Solutions name AI, in the
 field "ai" (Now possible with AI), which this check does not touch; the vision names super intelligence, written in
 full, only inside an element with the class pn-vision (for example "Built for the age of super intelligence"). The
 abbreviation SI stays off the copy, and the advice ("advises") stays the finance alone.
 
-The rule of 16 Nov 2026, which still governs everything else: (Preeti Sinha, President and CEO, 16 Nov 2026).
+The rule of 16 Nov 2026, which still governs everything else: (Preeti Sinha, Founder, 16 Nov 2026).
 One exception, from the evening of 16 Nov 2026: the Nation Steward card above each blueprint's Newswire
 ("Add the SI nations Stewards back in every blueprint above the newswire like it used to be").
 

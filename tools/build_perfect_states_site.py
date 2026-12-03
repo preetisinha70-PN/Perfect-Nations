@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build perfectstates.com, the website of Perfect States, v1.0 (2 Dec 2026).
 
-Preeti Sinha, President and CEO, 2 Dec 2026: "We are now going to move the state files over to perfectstates.com."
+Preeti Sinha, Founder, 2 Dec 2026: "We are now going to move the state files over to perfectstates.com."
 
   python3 tools/build_perfect_states_site.py      writes sites/perfectstates/ (also run by build_us_state.py and
                                                   build_us_states.py after every build)
@@ -294,7 +294,7 @@ def header(states):
 </header>''' % (mark(), items, PN, PN)
 
 
-# The Wednesday letter (Preeti Sinha, President and CEO, 2 Dec 2026: "let's build a newsletter to send out on Wednesdays
+# The Wednesday letter (Preeti Sinha, Founder, 2 Dec 2026: "let's build a newsletter to send out on Wednesdays
 # at 9 a.m."; 3 Dec 2026: "add the sign up form"). Sign-ups go to the Perfect States profile in Hostinger Reach, which
 # sends the letter. NEWSLETTER_ACTION is the address the Reach signup form receives submissions at.
 NEWSLETTER_ACTION = ''
@@ -398,7 +398,7 @@ def write(rel, text):
 
 
 def about():
-    """The About page (Preeti Sinha, President and CEO, 2 Dec 2026: keep the live site and add the About page)."""
+    """The About page (Preeti Sinha, Founder, 2 Dec 2026: keep the live site and add the About page)."""
     return '''<section class="ps-404 ps-about">
   <p class="ps-404__k">About Perfect States</p>
   <h1>Perfect States</h1>
@@ -423,7 +423,7 @@ TOPICS = ['A state blueprint', 'A briefing for my state', 'A partnership', 'Pres
 
 
 def contact():
-    """The Contact page of Perfect States (Preeti Sinha, President and CEO, 2 Dec 2026: "develop its own about and contact
+    """The Contact page of Perfect States (Preeti Sinha, Founder, 2 Dec 2026: "develop its own about and contact
     page"). A static site sends no mail itself: the form writes the letter and opens the visitor's own email, addressed to
     CONTACT_TO, with the state and the subject filled in. ?about=blueprint|briefing and ?country=<State> preset the form."""
     names = [s['name'] for s in json.loads((ROOT / 'data' / 'us-states.json').read_text(encoding='utf-8'))['states']]

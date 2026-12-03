@@ -3,8 +3,7 @@
 
 Letters v8.2 (25 November 2026); v8.3 adds the More Letters band (tools/letters_band.py). The first 44 letters are hand files; this script writes the next ones in the same
 design (the CSS, the header and the WordPress fallback of pages/letter-dear-kenya.html, v8.1.3), so a Letter reads the
-same whichever nation it is written to. Brief: Project doc claude/full-blueprints-151.md (Preeti Sinha, President and
-CEO, 24 Nov 2026: "We need to develop each of the 195 blueprints as a full blueprint").
+same whichever nation it is written to. Brief: Project doc claude/full-blueprints-151.md (Preeti Sinha, Founder, 24 Nov 2026: "We need to develop each of the 195 blueprints as a full blueprint").
 
 Each Letter is built from:
   tools/nation/<slug>.json   the opening paragraph and the quotation (the Letter already on the blueprint)
@@ -154,7 +153,7 @@ def build(slug, w, man, today):
     font, css = style(root)
     head = ('<!-- PERFECT NATIONS . LETTERS TO THE NATIONS . DEAR %s . v8 LETTER . %s . v%s (%s): built by tools/build_letters.py in the design of the '
             'hand letters (v8.1.3): never edit by hand . The letterhead carries the registered mark, Perfect Nations&#174; . Signed by Preeti Sinha, '
-            'President and CEO . WordPress post, slug dear-%s, category Letters to the Nations, one Custom HTML block -->\n'
+            'Founder . WordPress post, slug dear-%s, category Letters to the Nations, one Custom HTML block -->\n'
             '<!-- Excerpt: %s -->\n' % (name.upper(), today, VERSION, today, slug, first_sentence(opening)))
     body = ''.join('    <p class="lt-p">%s</p>\n' % text(x) for x in paras)
     out = (head + font + '\n' + css + '\n\n'
@@ -167,7 +166,7 @@ def build(slug, w, man, today):
            '    <blockquote class="lt-q">%s</blockquote>\n'
            '    <p class="lt-p">%s</p>\n'
            '    <div class="lt-sig">\n'
-           '      <div><p>Yours in design,</p><b>Preeti Sinha</b><p style="font-size:.92rem;margin-top:4px;">President and CEO, Perfect Nations</p></div>\n'
+           '      <div><p>Yours in design,</p><b>Preeti Sinha</b><p style="font-size:.92rem;margin-top:4px;">Founder, Perfect Nations</p></div>\n'
            '      <span class="lt-seal" aria-hidden="true"><i>Letter</i><b>%s</b></span>\n'
            '    </div>\n'
            '  </article>\n'

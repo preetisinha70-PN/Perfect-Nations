@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The "More Letters to the Nations" band at the foot of every Letter (pages/letter-dear-*.html).
 
-Letters v8.3 (25 November 2026). Preeti Sinha, President and CEO, 25 Nov 2026, on the theme's Related Posts and
+Letters v8.3 (25 November 2026). Preeti Sinha, Founder, 25 Nov 2026, on the theme's Related Posts and
 Previous Post / Next Post links under the Letters: "Nice to see the other letters here, but terrible formatting at the
 moment." On Letters only, this band hides the theme's blocks (Astra related posts, Astra post navigation, Jetpack
 related posts) and puts the previous and next Letters, A to Z, in the Letter's own parchment design, with a link to

@@ -2,7 +2,7 @@
 """Refresh the generated blocks of the About page, pages/about.html.
 
 The page is edited by hand, except the homepage parts that this script writes in place (below).
-v13.0 (16 Nov 2026): the page profiles Preeti Sinha, President and CEO, alone ("just profile me"); the Stewards stay
+v13.0 (16 Nov 2026): the page profiles Preeti Sinha, Founder, alone ("just profile me"); the Stewards stay
 internal. The Council of Stewards and its blocks (NCOUNT, NCOUNT2, TCOUNT, NREGIONS, NSTEWARDS) are gone, and this
 script refuses a page that names a Steward or super intelligence in its copy.
 v11.6 (10 Nov 2026): light reading sections, Earthrise accents (the Steward-General). The parts carry their own
@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.7'  # 14.7: the platform shows the two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year), in place of the Investor and Deal Maker Portals (Preeti Sinha, President and CEO, 2 Dec 2026). 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.8'  # 14.8: her title reads Founder, not President and CEO (Preeti Sinha, 2 Dec 2026).  # 14.7: the platform shows the two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year), in place of the Investor and Deal Maker Portals (Preeti Sinha, Founder, 2 Dec 2026). 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
@@ -276,7 +276,7 @@ def main():
         sys.exit('a class or id contains "laurel" (the header replaces such drawings with the cup mark)')
     copy = re.sub(r'<!--.*?-->|<(script|style)\b.*?</\1>', '', page, flags=re.S | re.I)
     if re.search(r'\bStewards?\b|(?i:super ?intelligence)|\(SI\)|SI Researcher', copy):
-        sys.exit('the page names a Steward or super intelligence; the About page profiles the President and CEO alone (16 Nov 2026)')
+        sys.exit('the page names a Steward or super intelligence; the About page profiles the Founder alone (16 Nov 2026)')
     PAGE.write_text(page, encoding='utf-8')
     print('pages/about.html v%s,' % VERSION, len(page), 'characters,', len(PARTS), 'homepage parts')
 

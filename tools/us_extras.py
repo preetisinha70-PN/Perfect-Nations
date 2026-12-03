@@ -3,7 +3,7 @@
 and the state financing wire, shared by tools/build_us_state.py (each state blueprint), tools/build_us_states.py
 (/perfect-states/) and tools/build_home.py (the Perfect States band of the homepage).
 
-Preeti Sinha, President and CEO, 2 Dec 2026: "For perfect states, I would like to add the American flag and make that
+Preeti Sinha, Founder, 2 Dec 2026: "For perfect states, I would like to add the American flag and make that
 section more elaborate ... on the perfect states page, add some insignia about America, including the US flag. And on
 each state, can you have some images of the US flag and any symbols of New York State? Can the ticker tape have top news
 of the state? Financing."
@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data' / 'us'
 FLAGCDN = 'https://flagcdn.com/%s.svg'
-# v1.1 (2 Dec 2026): Perfect States moves to its own website (Preeti Sinha, President and CEO: "We are now going to move the
+# v1.1 (2 Dec 2026): Perfect States moves to its own website (Preeti Sinha, Founder: "We are now going to move the
 # state files over to perfectstates.com"). Every link to the Perfect States page or a state blueprint starts here.
 SITE = 'https://perfectstates.com'
 MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -361,7 +361,7 @@ def js(root):
 # ------------------------------------------------------------------------------------------- the United States blueprint
 def blueprint_panel(root, manifest_keys):
     """v1.2 (2 Dec 2026): the Perfect States panel on perfectnations.com/blueprints/united-states/, under the hero. Preeti
-    Sinha, President and CEO: "on the blueprint for the USA, add a bold dialog box about the Perfect States website,
+    Sinha, Founder: "on the blueprint for the USA, add a bold dialog box about the Perfect States website,
     something using the same one as on the homepage or a bit more elaborate". Returns (html, css)."""
     chips, n_open = open_states(manifest_keys, link_cls='bps-op')
     doc = wire()

@@ -3,7 +3,7 @@
 
 The page is about Solutions: one Solution that Perfect Nations designs for every open blueprint nation,
 to end extreme poverty and secure the seven basic standards of living through innovative finance.
-v9.0 (16 Nov 2026): no super intelligence on the site (Preeti Sinha, President and CEO): every sentence naming it is
+v9.0 (16 Nov 2026): no super intelligence on the site (Preeti Sinha, Founder): every sentence naming it is
   gone from the Solutions, the Deal Notes, the playbook and the lead; the page script drops any such sentence a
   data file carries later (tools/no_si.py holds the same rule).
 v8.0: Perfect Nations Solutions, designed by Perfect Nations (the Steward-General, 9 Nov 2026).
@@ -64,10 +64,10 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
 
 VERSION = '11.4'  # v11.4: the Concepts become their own tight page inside the paper; vintage ears; the close becomes a subscription coupon (Preeti Sinha, 1 Dec 2026)  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
-# v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, President and CEO, 28 Nov 2026)
+# v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, Founder, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
-# 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, President and CEO, 21 Nov 2026)
-# 9.1: each standard filter shows the Solutions designed for it (the President and CEO, 21 Nov 2026)
+# 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, Founder, 21 Nov 2026)
+# 9.1: each standard filter shows the Solutions designed for it (the Founder, 21 Nov 2026)
 # 8.5: Solutions No. 45 to 50: Cameroon, Chad, Cuba, Iraq, Palestine and Nigeria, after Energy and Health were re-measured (the Steward-General, 12 Nov 2026)
 # v8.4: light reading sections, Earthrise accents (the Steward-General, 10 Nov 2026)
 # v8.3: Discuss this Solution in the reader of every Solution (the Steward-General, 10 Nov 2026)
@@ -174,7 +174,7 @@ AT_WORK = {
 
 def fold(text):
     """One alphabetical order across the site: letters only, accents set aside (Côte d’Ivoire with C, Türkiye with T),
-    on the request of Preeti Sinha, President and CEO, 21 November 2026."""
+    on the request of Preeti Sinha, Founder, 21 November 2026."""
     return ''.join(c for c in unicodedata.normalize('NFD', text) if not unicodedata.combining(c)).lower()
 
 
