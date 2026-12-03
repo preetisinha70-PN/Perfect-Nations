@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.1'  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.2'  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -58,7 +58,7 @@ HEADS = {'cap': ['Instrument', 'Amount', 'Status', 'Funders'],
          'll': ['Standard', 'Where the nation stands', 'Cost a person a year', 'The Gap a year'],
          'al': ['Asset', 'Figure', 'Year', 'Source'],
          'pl': ['Deal', 'Amount', 'Status', 'Structure and funders']}
-NAMES = {'cap': 'Capital already committed', 'll': 'The Living Line', 'al': 'The asset ledger', 'pl': 'The PN Pipeline'}
+NAMES = {'cap': 'Capital already committed', 'll': 'The Living Line', 'al': 'The Asset Ledger', 'pl': 'The PN Pipeline'}
 
 
 def key_of(s):
@@ -261,7 +261,7 @@ def main():
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (h, t, n) for h, t, n in [
         ('dr-cap', 'Capital committed', len(cap)), ('dr-ll', 'The Living Line', len(ll_free)),
-        ('dr-al', 'The asset ledger', len(al)), ('dr-pl', 'The PN Pipeline', len(pl))])
+        ('dr-al', 'The Asset Ledger', len(al)), ('dr-pl', 'The PN Pipeline', len(pl))])
     nav = ('<a class="st-chip" href="%s">The %s Blueprint</a><span class="st-chip" aria-current="page">Data Room</span>'
            '<a class="st-chip" href="%s/pipeline/">Pipeline</a><a class="st-chip" href="%s/league-tables/">League Tables</a>'
            '<a class="st-chip" href="%s/state-of-nations/">State of Nations</a>' % (esc(blueprint), esc(name), SITE, SITE, SITE))
