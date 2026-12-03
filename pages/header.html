@@ -1,5 +1,12 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v22.8 EARTHRISE - 2026-12-02
+PERFECT NATIONS - CUSTOM HEADER - v22.9 EARTHRISE - 2026-12-02
+v22.9 (Preeti Sinha, President and CEO, 2 Dec 2026: "The search function now on Perfect Nations needs to be revised to
+  give not only the blueprint, but any mention of the search word in the deals, etc. Don't take words from old pages or
+  old posts on WordPress."): the search reads the search index (data/search-index.json, built from the live data files
+  only) and lists, under the matching nations and pages, the three best deals, Pipeline lines or news items and "See all
+  N results", which opens the new search page (/search/?q=). Enter opens the first nation or page when one matches,
+  otherwise every result. The form sends to /search/; the WordPress search (/?s=) is no longer used, and an old /?s=
+  address opens /search/. The old dispatch posts leave the search; the Letters to the Nations stay.
 v22.8 (Preeti Sinha, President and CEO, 2 Dec 2026: "We are now going to move the state files over to perfectstates.com"):
   Perfect States (08) opens its own website, https://perfectstates.com/; the search sends Perfect States and every
   American state there (an open state to its blueprint, perfectstates.com/<slug>/, any other to perfectstates.com/?state=).
@@ -422,6 +429,14 @@ svg[class*="laurel"]:not([data-pn-cup]) > *{ display:none !important; }
 .pn-hd__res a:hover,.pn-hd__res a.is-active{ background:rgba(227,194,88,.14); outline:none; }
 .pn-hd__res .pn-hd__none{ padding:10px 12px; font-family:var(--pn-body); font-size:15px; color:var(--pn-ink-dim); }
 .pn-hd__res .pn-hd__none a{ display:inline; min-height:0; padding:0; font-family:inherit; font-size:inherit; font-weight:600; color:var(--pn-gold); text-decoration:underline; }
+/* v22.9: the lines from the record, and the line that opens every result */
+.pn-hd__res .pn-hd__sec{ padding:10px 12px 4px; font-family:var(--pn-head); font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--pn-ink-low); }
+.pn-hd__res a span{ min-width:0; }
+.pn-hd__res a span em{ display:block; margin-top:2px; font-family:var(--pn-body); font-style:normal; font-size:13px; font-weight:400; color:var(--pn-ink-low); }
+.pn-hd__res a.is-deep{ font-family:var(--pn-body); font-size:15px; font-weight:500; letter-spacing:0; }
+.pn-hd__res a.is-deep span{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.pn-hd__res a.is-all{ margin-top:4px; border-top:1px solid rgba(227,194,88,.25); border-radius:0 0 10px 10px; color:var(--pn-gold); font-size:16px; }
+.pn-hd__res a.is-all small{ color:var(--pn-gold); font-size:16px; letter-spacing:0; }
 .pn-hd__mcta{
   text-align:center; padding:16px 22px; border-radius:999px;
   background:var(--pn-gold); color:var(--pn-on-gold);
@@ -583,11 +598,10 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         <svg class="pn-hd__laurel" data-pn-cup="1" aria-hidden="true" focusable="false" viewBox="0 0 120 60"><g fill="currentColor"><path fill-rule="evenodd" d="M51.7 55C51.6 55 51.6 54.8 51.6 53.3L51.6 51.9L51.8 51.7C51.9 51.6 52.2 51.4 52.4 51.2C52.6 51 52.8 50.9 52.8 50.9C52.8 50.8 54.4 50 54.5 50C54.6 50 54.8 49.9 54.9 49.8C55.1 49.7 55.4 49.6 55.7 49.6C55.9 49.5 56.2 49.4 56.3 49.4L56.5 49.3L56.5 49.1C56.5 48.5 56.6 48.3 57.3 48.3C57.6 48.3 57.8 48.3 57.8 48.3C57.8 48.3 57.8 46.6 57.8 44.6L57.8 41L58 40.8C58.8 39.8 58.9 38.5 58.5 37.3C58.4 37.1 58.3 36.9 58.3 36.8C58.3 36.7 58.1 36.5 57.6 36.2C56.4 35.4 55.1 33.7 54 31.6C53.7 31.1 53.8 31.1 53.7 31.1C53.6 31.1 53.6 31.2 53.5 31.3C53 32.3 51.7 32.4 50.8 31.6C50.2 31.1 50.8 30.4 51.4 30.7C52.2 31.1 52.4 31.1 52.6 30.6C52.8 29.7 51.8 28.5 47.6 24.2C43.2 19.8 41.6 17.8 40.8 15.7C40.7 15.5 40.7 15.3 40.6 15.2C39.7 12.9 40.1 10.6 41.8 8.9C42.9 7.7 44.1 7.3 45.4 7.6C46.3 7.7 47.6 8.4 49 9.6C51.1 11.2 52 11.5 52.6 11C52.8 10.8 52.8 10.8 52.6 10.5C52.3 10.2 52.3 10.1 52.4 9.9C52.8 9.1 53.9 9.8 53.9 10.9C53.9 11.1 53.9 11.2 53.9 11.2C54 11.2 55 10.7 55.4 10.5C55.8 10.2 56 9.7 55.9 9.1C55.9 8.5 55.7 8.4 54.2 7.6C52.8 6.9 52.7 6.8 52.6 6.6C52.5 6.2 52.4 5.3 52.6 5.1L52.7 5L53.4 5L54.1 5L54.1 5.8C54.2 6.8 54.1 6.7 55.6 7.7C55.7 7.7 55.8 7.8 55.8 7.8C55.9 7.8 55.9 7.9 56 7.9C56.7 8.4 57 9.1 56.7 9.8C56.6 10.3 56.5 10.3 55.3 11.1C53.7 12 53.3 12.2 53 12.5C51.8 13.2 51.4 14.3 51.7 16C52.8 23.1 53.9 27.6 55.2 30.9C55.4 31.3 55.5 31.7 55.6 31.8C56 33.1 57.3 35 58.1 35.7C58.4 35.9 58.6 35.9 58.4 35.6C57.8 34.8 57 31.9 56.4 29.1C56.2 27.8 55.9 25.9 55.8 25.2C55.8 25 55.7 24.7 55.7 24.6C55.6 23.9 55.1 19.7 55 18.8C55 18.7 55 18.3 54.9 17.9C54.7 16.2 54.7 14.5 54.9 13.9C55.1 13.1 55.2 12.9 56.7 11.4C57.8 10.2 57.9 10.1 57.9 9.4C57.9 8.6 57.8 8.4 57 7.5C56.4 6.9 56.3 6.7 56.3 6.2C56.2 5.9 56.2 5.2 56.3 5.1L56.4 5L61.8 5L67.3 5L67.4 5.1C67.5 5.2 67.5 5.2 67.5 5.8C67.5 6.7 67.5 6.7 66 7.5C64.2 8.4 64.1 8.6 64.1 9.4C64.1 10 64.3 10.3 65.5 10.9C66.2 11.2 66.1 11.2 66.1 10.8C66.1 9.8 67.2 9.1 67.6 9.9C67.7 10.1 67.7 10.2 67.3 10.7C67.1 11 67.9 11.3 68.5 11.1C69.2 10.9 69.6 10.6 71.2 9.4C74.1 7.1 76 6.9 78 8.6C80.4 10.8 80.5 14 78.2 17.6C76.9 19.5 75.9 20.7 72.3 24.3C67.9 28.7 67.2 29.7 67.5 30.7C67.6 31.1 67.8 31.1 68.5 30.8C68.9 30.5 69 30.5 69.3 30.8C69.6 31 69.5 31.4 69.2 31.7C68.1 32.4 66.9 32.3 66.5 31.3C66.4 31 66.3 31 66.2 31.2C66.1 31.5 65.3 33 64.9 33.5C64.1 34.8 63.3 35.6 62.4 36.2C61.7 36.7 61.7 36.7 61.5 37.4C61.2 38.4 61.2 39.4 61.6 40.1C61.7 40.4 62 40.9 62.1 41C62.2 41.1 62.2 41.4 62.2 44.5C62.2 46.4 62.2 48 62.2 48.1L62.2 48.3L62.6 48.3C63.4 48.3 63.6 48.5 63.6 49.1C63.6 49.3 63.6 49.3 64.3 49.6C64.7 49.7 65.1 49.8 65.6 50.1C66 50.3 66.5 50.5 66.8 50.6C67 50.8 67.2 50.9 67.2 50.9C67.2 50.9 67.3 51 67.5 51.1C67.7 51.3 68 51.5 68.1 51.6L68.5 51.9L68.4 53.4C68.4 54.2 68.4 54.9 68.4 54.9C68.4 55 67.3 55 61.8 55C57.7 55 56.8 55 56.7 55C56.6 54.9 56.6 52.4 56.7 52C56.8 51.3 57.8 50 58.7 49.3C58.9 49.2 58.6 49.2 58.2 49.3C57.2 49.5 55 51.2 54.8 51.9C54.7 52.2 54.6 52.9 54.6 53.9C54.6 54.5 54.6 54.9 54.6 54.9C54.6 55 51.9 55 51.7 55ZM52.2 27.1C52.2 27.1 52.1 26.8 52 26.6C51.5 25.1 50.6 21.8 50 19C49.2 15.4 49.2 14.9 49.6 14C49.9 13.4 50.3 13 51 12.6C51.5 12.3 51.5 12.3 51.1 12.2C50.5 12 49.5 11.4 48.5 10.6C45.4 8.2 44.2 8.1 42.6 9.7C40.5 11.9 40.9 14.6 43.8 18.4C44.8 19.7 45.8 20.8 48.3 23.3C50.8 25.8 51.3 26.3 51.7 26.9C52.1 27.3 52.2 27.3 52.2 27.1ZM68.2 26.9C68.5 26.6 69.1 26 70.9 24.1C72.7 22.3 73.5 21.4 74.2 20.7C79 15.5 79.9 12.2 77.3 9.6C76.5 8.8 75.8 8.5 74.7 8.7C74.1 8.8 73.1 9.4 71.8 10.4C70.3 11.5 69.5 12.1 68.8 12.2C68.7 12.3 68.6 12.3 68.6 12.3C68.6 12.4 68.7 12.4 68.8 12.5C70.5 13.4 70.9 14.5 70.5 16.4C69.8 20.3 68.9 23.9 68.1 26.4C67.7 27.4 67.7 27.5 68.2 26.9Z"/><rect x="6.13" y="16.60" width="30.0" height="1.8"/><rect x="83.87" y="16.60" width="30.0" height="1.8"/><rect x="6.13" y="41.60" width="30.0" height="1.8"/><rect x="83.87" y="41.60" width="30.0" height="1.8"/></g></svg>
 
         <div class="pn-hd__find">
-          <form class="pn-hd__msearch" action="https://perfectnations.com/" method="get" aria-label="Search this site">
-            <input type="search" name="s" placeholder="Search a nation, a letter or a page&hellip;" aria-label="Search"
+          <form class="pn-hd__msearch" action="https://perfectnations.com/search/" method="get" aria-label="Search this site">
+            <input type="search" name="q" placeholder="Search a nation, a deal, a funder&hellip;" aria-label="Search"
                    autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pn-hd-res">
-            <input type="hidden" name="post_type[]" value="page">
             <button type="submit" aria-label="Search">
               <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.2"/><path d="M14.2 14.2 19 19"/></svg>
             </button>
@@ -606,6 +620,16 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
 (function(){
   var hd = document.getElementById('pn-hd');
   if(!hd) return;
+
+  /* v22.9: the old WordPress search (/?s=word) opens the Perfect Nations search (/search/?q=word), so no old page or
+     post is ever listed */
+  (function(){
+    var m = /[?&]s=([^&#]*)/.exec(window.location.search || '');
+    if(!m || /^\/(wp-admin|wp-login|search\/?$)/.test(window.location.pathname)) return;
+    var v = '';
+    try { v = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch(e){}
+    window.location.replace('https://perfectnations.com/search/' + (v ? '?q=' + encodeURIComponent(v) : ''));
+  })();
   var toggle = document.getElementById('pn-hd-toggle');
   var panel  = document.getElementById('pn-hd-panel');
   var menubtn = hd.querySelector('.pn-hd__menubtn');
@@ -647,7 +671,13 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     });
   }
 
-  /* ---- v19.2: the search lists only pages whose names match the word ---- */
+  /* ---- v19.2: the search lists the pages whose names match the word ----
+     v22.9 (2 Dec 2026): and every mention in the record. On the first letter typed, the header reads the search
+     index (data/search-index.json, built by tools/build_search_index.py from the live data files only, never from
+     WordPress) and adds the three best deals, Pipeline lines or news items, then "See all N results", which opens
+     /search/?q=. Enter opens the first nation or page when one matches, otherwise the full results. Deal Maker lines
+     of the Pipeline are left out of this short list and shown, locked, on /search/. The old dispatch posts and the
+     WordPress search are gone from the search. */
   (function(){
     var form = panel ? panel.querySelector('.pn-hd__msearch') : null;
     var input = form ? form.querySelector('input[type="search"]') : null;
@@ -691,8 +721,10 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       ['Membership', '/membership/', 'membership member join observer investor deal maker portal pro data room subscription subscribe institutions team seats price'],
       ['Subscribe free', '/subscribe/', 'subscribe newsletter monday email free state of nations sign up']
     ];
-    var EXTRA = [];        /* letters and dispatches, from the live pages list */
+    var EXTRA = [];        /* the Letters to the Nations, from the live pages list */
     var live = null;       /* slug: true for a published blueprint */
+    var KIND = { dl: 'Deal', pl: 'Pipeline', dn: 'Deal Note', wi: 'Capital Wire', co: 'Concept', nw: 'Newswire', 'in': 'Instrument', fu: 'Funder', iv: 'Innovator', en: 'Enterprise', as: 'Asset' };
+    var IX = null, IXR = null, ixState = 0;   /* the search index: 0 not asked, 1 loading, 2 ready, 3 not reachable */
     function norm(s){
       s = String(s || '');
       if(s.normalize){ s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -718,11 +750,54 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
             if(hit){ if(p && /^https:\/\/(?:perfectnations\.(?:org|com)|perfectstates\.com)\//.test(p.url || '')) liveUS[hit[1]] = p.url; continue; }
             if(!p || !p.url || !p.title || seen[p.url]) continue;
             if(/^pn-letter-/.test(k)){ seen[p.url] = 1; EXTRA.push([p.title.replace(/^Letter:\s*/, ''), p.url, 'letter', 'Letter']); }
-            else if(/^pn-disp/.test(k)){ seen[p.url] = 1; EXTRA.push([p.title.replace(/^Dispatch No\.\s*\d+:\s*/, ''), p.url, 'dispatch', 'Dispatch']); }
           }
           if(input.value) run();
         }).catch(function(){ get(i + 1); });
       })(0);
+    }
+    /* v22.9: the record, read once, on the first letter typed (never on a data saver) */
+    function loadIndex(){
+      if(ixState || !window.fetch) return;
+      if(navigator.connection && navigator.connection.saveData){ ixState = 3; return; }
+      ixState = 1;
+      var urls = [
+        'https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/search-index.json',
+        'https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/search-index.json'
+      ];
+      (function get(i){
+        if(i >= urls.length){ ixState = 3; return; }
+        fetch(urls[i], {cache:'default'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+          if(!j || j.page !== 'search' || !j.r) throw 0;
+          IX = j;
+          IXR = j.r.map(function(r){
+            var nat = r[1] >= 0 ? j.n[r[1]][0] : '';
+            return { r: r, t: ' ' + norm(r[2]) + ' ', h: ' ' + norm(r[2]) + ' ' + norm(r[3]) + ' ' + norm(nat) + ' ' + norm(r[6]) + ' ' + (r[8] || '') + ' ' };
+          });
+          ixState = 2;
+          if(input.value) run();
+        }).catch(function(){ get(i + 1); });
+      })(0);
+    }
+    /* every word of the query must start a word of the line; the best three open lines, and the count of all */
+    function deep(q){
+      var ws = norm(q).split(' ').filter(function(w){ return w; }), phrase = ws.join(' '), n = 0, top = [], i, k, x, s;
+      if(!ws.length || ixState !== 2) return { n: 0, top: [] };
+      for(i = 0; i < IXR.length; i++){
+        x = IXR[i];
+        for(k = 0; k < ws.length; k++){ if(x.h.indexOf(' ' + ws[k]) < 0) break; }
+        if(k < ws.length) continue;
+        n += 1;
+        if(x.r[7] || !KIND[x.r[0]]) continue;
+        s = x.t.indexOf(' ' + phrase) >= 0 ? 0 : 1;
+        top.push({ x: x, s: s });
+      }
+      top.sort(function(a, b){ return a.s - b.s || (a.x.r[5] < b.x.r[5] ? 1 : (a.x.r[5] > b.x.r[5] ? -1 : 0)); });
+      return { n: n, top: top.slice(0, 3).map(function(o){
+        var r = o.x.r, u = r[4];
+        u = !u ? IX.n[r[1]][2] + ((IX.sections || {})[r[0]] || '') : (u.charAt(0) === '/' ? SITE + u : u);
+        var meta = [r[1] >= 0 ? IX.n[r[1]][0] : '', r[6]].filter(function(v){ return v; }).join(' \u00b7 ');
+        return { t: r[2], m: meta, u: u, k: KIND[r[0]], g: false, deep: true, nw: u.indexOf(SITE) !== 0 };
+      }) };
     }
     /* 0: the name starts with the word; 1: a word of the name starts with it; 2: a word about the page starts with it */
     function score(name, about, q){
@@ -732,9 +807,9 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       if(a.indexOf(' ' + q) >= 0) return 2;
       return -1;
     }
-    var hits = [], active = -1;
-    function find(q){
-      q = norm(q);
+    var hits = [], active = -1, named = 0, total = 0;
+    function find(raw){
+      var q = norm(raw);
       if(!q) return [];
       var out = [], i, r, s, slug;
       for(i = 0; i < NATIONS.length; i++){
@@ -758,31 +833,44 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       }
       for(i = 0; i < EXTRA.length; i++){
         r = score(EXTRA[i][0], '', q);
-        if(r >= 0) out.push({ t: EXTRA[i][0], u: EXTRA[i][1], k: EXTRA[i][3], g: false, r: r, o: EXTRA[i][2] === 'letter' ? 2 : 3 });
+        if(r >= 0) out.push({ t: EXTRA[i][0], u: EXTRA[i][1], k: EXTRA[i][3], g: false, r: r, o: 2 });
       }
       out.sort(function(a, b){ return a.r - b.r || a.o - b.o || (a.t < b.t ? -1 : 1); });
-      return out.slice(0, 8);
+      var d = deep(raw);
+      out = out.slice(0, d.top.length ? 5 : 8);
+      named = (out.length && out[0].r <= 1) ? out.length : 0;   /* a name that matches, not only a word about a page */
+      total = d.n;
+      out = out.concat(d.top);
+      if(ixState !== 2 || total || named){
+        out.push({ t: ixState === 2 ? 'See all ' + total.toLocaleString('en-US') + (total === 1 ? ' result' : ' results') + ' for \u201c' + raw.replace(/^\s+|\s+$/g, '') + '\u201d'
+                                    : 'Search every deal and newswire for \u201c' + raw.replace(/^\s+|\s+$/g, '') + '\u201d',
+                   u: SITE + '/search/?q=' + encodeURIComponent(raw.replace(/^\s+|\s+$/g, '')), k: '', all: true });
+      }
+      return out;
     }
     function paint(){
       var q = input.value.replace(/^\s+|\s+$/g, '');
       if(!q){ list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
       if(!hits.length){
-        list.innerHTML = '<li class="pn-hd__none">Nothing matches &ldquo;' + esc(q) + '&rdquo;. Try a nation&rsquo;s name, or ' +
-          '<a href="' + SITE + '/?s=' + encodeURIComponent(q) + '">search every page</a>.</li>';
+        list.innerHTML = '<li class="pn-hd__none">Nothing on record matches &ldquo;' + esc(q) + '&rdquo;. Try a nation, a funder or an instrument, such as sukuk.</li>';
       } else {
         list.innerHTML = hits.map(function(h, i){
-          return '<li role="presentation"><a role="option" id="pn-hd-hit-' + i + '" href="' + esc(h.u) + '"' +
-            ' class="' + (h.g ? 'is-gold' : '') + (i === active ? ' is-active' : '') + '"' + (h.nw ? ' target="_blank" rel="noopener"' : '') +
-            ' aria-selected="' + (i === active ? 'true' : 'false') + '"><span>' + esc(h.t) + '</span><small>' + esc(h.k) + '</small></a></li>';
+          var sec = (h.deep && (i === 0 || !hits[i - 1].deep)) ? '<li class="pn-hd__sec" role="presentation">In the record</li>' : '';
+          return sec + '<li role="presentation"><a role="option" id="pn-hd-hit-' + i + '" href="' + esc(h.u) + '"' +
+            ' class="' + (h.g ? 'is-gold' : '') + (h.deep ? ' is-deep' : '') + (h.all ? ' is-all' : '') + (i === active ? ' is-active' : '') + '"' +
+            (h.nw ? ' target="_blank" rel="noopener"' : '') +
+            ' aria-selected="' + (i === active ? 'true' : 'false') + '"><span>' + esc(h.t) + (h.m ? '<em>' + esc(h.m) + '</em>' : '') + '</span>' +
+            (h.k ? '<small>' + esc(h.k) + '</small>' : '<small aria-hidden="true">&rarr;</small>') + '</a></li>';
         }).join('');
       }
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
       if(active >= 0){ input.setAttribute('aria-activedescendant', 'pn-hd-hit-' + active); } else { input.removeAttribute('aria-activedescendant'); }
     }
-    function run(){ hits = find(input.value); active = hits.length ? 0 : -1; paint(); }
+    /* Enter: the first nation or page whose name matches, otherwise every result */
+    function run(){ hits = find(input.value); active = hits.length ? (named ? 0 : hits.length - 1) : -1; paint(); }
     input.addEventListener('focus', loadLive);
-    input.addEventListener('input', run);
+    input.addEventListener('input', function(){ loadIndex(); run(); });
     input.addEventListener('keydown', function(e){
       if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
         if(!hits.length) return;
@@ -792,16 +880,16 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       }
     });
     form.addEventListener('submit', function(e){
-      hits = find(input.value);
-      var h = hits[active >= 0 ? active : 0];
-      if(!h) return;              /* nothing listed: the site's own search runs */
+      var q = input.value.replace(/^\s+|\s+$/g, '');
       e.preventDefault();
+      if(!q) return;
+      var h = hits[active] || null;
       if(toggle){ toggle.checked = false; syncPanel(); }
+      if(!h){ window.location.href = SITE + '/search/?q=' + encodeURIComponent(q); return; }
       if(h.nw){ var w = null; try { w = window.open(h.u, '_blank'); } catch(x){} if(w){ try { w.opener = null; } catch(x){} return; } }
       window.location.href = h.u;
     });
   })();
-
   var labels = hd.querySelectorAll('label[for][tabindex]');
   for(var i=0;i<labels.length;i++){
     labels[i].addEventListener('keydown', function(e){
