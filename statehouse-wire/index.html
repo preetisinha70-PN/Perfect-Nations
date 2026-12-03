@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Statehouse Wire | Perfect States</title>
+<meta name="description" content="What the fifty states are raising and spending on homes, water, roads and schools: bonds, budgets, grants and ratings, each dated and sourced.">
+<link rel="canonical" href="https://perfectstates.com/statehouse-wire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perfect States">
+<meta property="og:title" content="The Statehouse Wire | Perfect States">
+<meta property="og:description" content="What the fifty states are raising and spending on homes, water, roads and schools: bonds, budgets, grants and ratings, each dated and sourced.">
+<meta property="og:url" content="https://perfectstates.com/statehouse-wire/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0A3161">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://flagcdn.com">
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/barlow-condensed-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('/assets/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/barlow-semi-condensed-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/barlow-semi-condensed-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2')}
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Condensed",Arial,sans-serif; overflow-x:hidden; overflow-x:clip; }
+:root{ --pn-font-heading:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --pn-font-body:"Barlow Semi Condensed",Arial,sans-serif; }
+.ps-skip{ position:absolute; left:-9999px; top:0; z-index:99; padding:10px 16px; background:#F4ECD8; color:#0A3161; font-weight:700; }
+.ps-skip:focus{ left:12px; top:12px; }
+.ps-hd{ position:sticky; top:0; z-index:50; background:#0A3161; color:#F4ECD8; border-bottom:1px solid rgba(244,236,216,.35); font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; }
+.ps-hd__in{ display:flex; align-items:center; gap:18px; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px); height:64px; }
+.ps-brand{ display:flex; align-items:center; gap:11px; color:#F4ECD8; text-decoration:none; margin-right:auto; min-width:0; }
+.ps-mark{ width:44px; height:44px; flex:none; display:block; }
+.ps-brand__w{ display:flex; flex-direction:column; line-height:1; min-width:0; }
+.ps-brand__t{ font-size:1.42rem; font-weight:700; letter-spacing:.01em; white-space:nowrap; }
+.ps-brand__s{ margin-top:4px; font-size:.6rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.66); white-space:nowrap; }
+.ps-nav{ display:flex; align-items:center; gap:4px; }
+.ps-nav > a,.ps-drop > summary{ display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; color:#F4ECD8; text-decoration:none; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; list-style:none; }
+.ps-drop > summary::-webkit-details-marker{ display:none; }
+.ps-drop > summary::after{ content:""; width:6px; height:6px; margin-left:9px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); }
+.ps-nav > a:hover,.ps-drop > summary:hover,.ps-drop[open] > summary{ background:rgba(244,236,216,.08); }
+.ps-nav > a.ps-cta{ margin-left:6px; background:#F4ECD8; color:#0A3161; }
+.ps-nav > a.ps-cta:hover{ background:#FFFFFF; }
+.ps-drop{ position:relative; }
+.ps-drop__p{ position:absolute; right:0; top:calc(100% + 8px); width:min(320px,86vw); margin:0; padding:10px; list-style:none; background:#071F40; border:1px solid rgba(244,236,216,.3); border-radius:14px; box-shadow:0 24px 48px -16px rgba(0,0,0,.6); }
+.ps-drop__p a{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; color:#F4ECD8; text-decoration:none; font-size:1rem; font-weight:600; letter-spacing:.02em; }
+.ps-drop__p a:hover{ background:rgba(244,236,216,.07); }
+.ps-drop__p img{ width:auto; height:18px; border-radius:2px; box-shadow:0 0 0 1px rgba(244,236,216,.25); }
+.ps-drop__p .ps-drop__all{ margin-top:6px; border-top:1px solid rgba(244,236,216,.12); border-radius:0 0 9px 9px; color:#F4ECD8; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.ps-drop__p .ps-drop__k{ padding:4px 10px 6px; font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.6); }
+.ps-hd a:focus-visible,.ps-hd summary:focus-visible,.ps-ft a:focus-visible{ outline:2px solid #F4ECD8; outline-offset:2px; }
+.ps-only-phone{ display:none; }
+@media (max-width:760px){
+  .ps-hd__in{ height:56px; gap:8px; }
+  .ps-mark{ width:40px; height:40px; }
+  .ps-brand__t{ font-size:1.22rem; }
+  .ps-brand__s{ font-size:.52rem; letter-spacing:.16em; }
+  .ps-only-laptop{ display:none !important; }
+  .ps-only-phone{ display:block; }
+  .ps-nav > a,.ps-drop > summary{ padding:0 10px; font-size:.72rem; letter-spacing:.12em; }
+  .ps-nav > a.ps-cta{ margin-left:2px; }
+  .ps-drop{ position:static; }
+  .ps-drop__p{ position:fixed; left:12px; right:12px; top:62px; width:auto; max-height:calc(100vh - 80px); overflow:auto; }
+}
+/* Phones (Preeti, 3 Dec 2026: "improve the design for mobile ... no menu on the top"): one Menu button opens a
+   panel with a state search, the main links and Contact; the home page offers a state picker instead of 50 chips. */
+.ps-menu > summary{ gap:9px; border:1px solid rgba(244,236,216,.35); }
+.ps-menu[open] > summary{ background:#F4ECD8; color:#0A3161; }
+.ps-menu__i{ display:inline-grid; gap:3px; width:16px; }
+.ps-menu__i i{ display:block; height:2px; border-radius:2px; background:currentColor; }
+.ps-menu__p{ padding:16px; }
+.ps-menu__k{ display:block; margin:0 0 6px; font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.7); }
+.ps-menu__q{ width:100%; box-sizing:border-box; font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.05rem; letter-spacing:0; text-transform:none; padding:11px 14px; border-radius:10px; border:0; background:#F4ECD8; color:#0E1B2E; }
+.ps-menu__s{ display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; margin:10px 0 0; padding:0; list-style:none; max-height:38vh; overflow:auto; }
+.ps-drop__p .ps-menu__s a{ padding:8px 6px; font-size:.98rem; }
+.ps-menu__none{ margin:10px 4px 0; font-size:.95rem; color:rgba(244,236,216,.75); }
+.ps-menu__l{ margin:12px 0 0; padding:10px 0 0; list-style:none; border-top:1px solid rgba(244,236,216,.14); }
+.ps-drop__p .ps-menu__l a{ padding:10px 6px; font-size:1.08rem; }
+.ps-drop__p a.ps-menu__c{ justify-content:center; margin-top:12px; padding:13px 16px 11px; border-radius:999px; background:#F4ECD8; color:#0A3161; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.ps-pick{ display:none; }
+@media (max-width:760px){
+  .ps-only-phone.ps-menu{ display:block; }
+  .pnfx-openk,.pnfx-opens{ display:none !important; }
+  .ps-pick{ display:grid; gap:8px; margin:6px 0 4px; }
+  .ps-pick label{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.75); }
+  .ps-pick__r{ display:grid; grid-template-columns:1fr auto; gap:8px; }
+  .ps-pick select{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.05rem; padding:12px 14px; border-radius:12px; border:0; background:#F4ECD8; color:#0E1B2E; min-width:0; }
+  .ps-pick button{ border:0; border-radius:12px; padding:0 18px; background:#B31942; color:#FFFFFF; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+}
+/* the home page map on phones: state initials large enough to read (Preeti, 3 Dec 2026) */
+@media (max-width:760px){
+  #pn-us .pnus-map .pnus-labels,#pn-us .pnus-map .pnus-leaders{ display:inline !important; }
+  #pn-us .pnus-map .pnus-lb{ font-size:21px; }
+  #pn-us .pnus-map .pnus-lb--s{ font-size:16px; }
+  #pn-us .pnus-map .pnus-lb--c{ font-size:19px; }
+}
+.ps-ft{ background:#071F40; color:rgba(244,236,216,.84); font-size:.95rem; line-height:1.5; }
+.ps-ft__in{ display:grid; gap:24px 40px; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); max-width:1336px; margin:0 auto; padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 18px; }
+.ps-ft__b p{ margin:10px 0 0; max-width:46ch; }
+.ps-ft__brand{ display:flex; align-items:center; gap:10px; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.4rem; font-weight:700; text-decoration:none; }
+.ps-ft__k{ margin:0 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#F4ECD8; }
+.ps-ft ul{ margin:0; padding:0; list-style:none; display:grid; gap:4px; }
+.ps-ft ul a{ color:#F4ECD8; text-decoration:none; }
+.ps-ft ul a:hover{ text-decoration:underline; text-decoration-color:#F4ECD8; text-underline-offset:3px; }
+.ps-ft__legal{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:4px 18px; padding-top:16px; border-top:1px solid rgba(244,236,216,.12); font-size:.78rem; color:rgba(244,236,216,.6); }
+@media (max-width:760px){
+  .ps-ft__in{ grid-template-columns:1fr 1fr; gap:20px; }
+  .ps-ft__b{ grid-column:1 / -1; }
+}
+.ps-about h2{ margin:34px 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.05; color:#0A3161; }
+.ps-about p,.ps-about li{ font-size:1.08rem; line-height:1.6; color:#3B475A; max-width:66ch; }
+.ps-about ol{ padding-left:1.2em; }
+.ps-about li{ margin:0 0 8px; }
+.ps-about p.ps-about__t{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.15; color:#1B4F8F; margin:0 0 14px; }
+.ps-about a:not(.ps-404__b){ color:#0A3161; }
+.ps-founder{ display:grid; grid-template-columns:270px 1fr; gap:44px; align-items:start; margin:14px 0 6px; }
+.ps-founder__ph{ position:relative; margin:0 0 0 4px; padding:0 18px 18px 0; }
+.ps-founder__ph::before{ content:""; position:absolute; left:18px; top:18px; right:0; bottom:0; border:2px solid #B31942; border-radius:999px 999px 22px 22px; }
+.ps-founder__ph::after{ content:""; position:absolute; left:-14px; right:32px; bottom:-14px; height:58%; background:#0A3161; border-radius:0 0 22px 22px; z-index:0; }
+.ps-founder__ph img{ position:relative; z-index:1; display:block; width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 20%; border-radius:999px 999px 22px 22px; background:#E9DFC6; box-shadow:0 26px 44px -22px rgba(14,27,46,.55); }
+.ps-founder__star{ position:absolute; z-index:2; left:-6px; bottom:4px; width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:#0A3161; box-shadow:0 0 0 4px #F4ECD8; }
+.ps-founder__star svg{ width:30px; height:30px; }
+.ps-about p.ps-founder__n{ margin:6px 0 0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2rem,4vw,2.6rem); font-weight:700; line-height:1; color:#0A3161; }
+.ps-about p.ps-founder__r{ margin:8px 0 18px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#B31942; }
+.ps-about ul.ps-founder__f{ display:flex; flex-wrap:wrap; gap:12px 30px; margin:18px 0 0; padding:16px 0 0; list-style:none; border-top:1px solid rgba(14,27,46,.15); }
+.ps-about ul.ps-founder__f li{ margin:0; font-size:1rem; }
+.ps-about ul.ps-founder__f b{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.6rem; color:#0A3161; }
+@media (max-width:700px){
+  .ps-founder{ grid-template-columns:1fr; gap:34px; }
+  .ps-founder__ph{ width:min(78%,280px); margin:6px auto 0; }
+  .ps-about p.ps-founder__n,.ps-about p.ps-founder__r{ text-align:center; }
+}
+.ps-about__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; }
+.ps-404 a.ps-404__b--line{ background:transparent; box-shadow:inset 0 0 0 2px #0A3161; color:#0A3161; }
+.ps-ct form{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin:22px 0 0; }
+.ps-ct label{ display:flex; flex-direction:column; gap:6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#0A3161; }
+.ps-ct .ps-ct__w{ grid-column:1 / -1; }
+.ps-ct input,.ps-ct select,.ps-ct textarea{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.02rem; letter-spacing:0; text-transform:none; color:#0E1B2E; background:#fff; border:1px solid rgba(14,27,46,.25); border-radius:8px; padding:11px 12px; width:100%; box-sizing:border-box; }
+.ps-ct textarea{ min-height:150px; resize:vertical; }
+.ps-ct input:focus,.ps-ct select:focus,.ps-ct textarea:focus{ outline:2px solid #F4ECD8; outline-offset:1px; }
+.pnst-btn:not(.pnst-btn--line),.pnus-btn:not(.pnus-btn--line){ background:#0A3161 !important; color:#F4ECD8 !important; box-shadow:none !important; }
+.pnst-hero .pnst-btn:not(.pnst-btn--line),.pnus-hero .pnus-btn:not(.pnus-btn--line){ background:#F4ECD8 !important; color:#0A3161 !important; }
+.ps-ct button{ justify-self:start; border:0; cursor:pointer; padding:14px 26px 12px; border-radius:999px; background:#0A3161; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.ps-ct .ps-ct__err{ color:#B31942; font-size:.95rem; margin:0; }
+.ps-ct .ps-ct__ok{ margin:18px 0 0; padding:14px 16px; background:#fff; border-left:4px solid #B31942; border-radius:6px; }
+@media (max-width:640px){ .ps-ct form{ grid-template-columns:1fr; } }
+.ps-nl{ background:#0A3161; color:#FFFFF0; }
+.ps-nl__in{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px 40px; align-items:center; max-width:1336px; margin:0 auto; padding:clamp(26px,4vw,40px) clamp(16px,4vw,48px); }
+.ps-nl p.ps-nl__k{ margin:0 0 6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#FFFFF0; }
+.ps-nl h2{ margin:0 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.05; color:#FFFFF0; }
+.ps-nl p{ margin:0; font-size:1.02rem; line-height:1.5; color:rgba(255,255,240,.84); max-width:52ch; }
+.ps-nl form{ display:flex; flex-wrap:wrap; gap:10px; }
+.ps-nl input{ flex:1 1 220px; min-width:0; font:inherit; font-size:1.02rem; color:#0F1B2D; background:#fff; border:0; border-radius:999px; padding:13px 18px; }
+.ps-nl input:focus{ outline:2px solid #FFFFF0; outline-offset:2px; }
+.ps-nl button{ flex:none; border:0; cursor:pointer; padding:14px 24px 12px; border-radius:999px; background:#B31942; color:#FFFFFF; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.ps-nl button:hover{ background:#8E1434; }
+.ps-nl__fine{ flex-basis:100%; font-size:.82rem !important; color:rgba(255,255,240,.62) !important; }
+.ps-nl__msg{ flex-basis:100%; font-size:.95rem !important; color:#FFFFF0 !important; }
+@media (max-width:760px){ .ps-nl__in{ grid-template-columns:1fr; } }
+.ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
+.ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#B31942; }
+.ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0A3161; }
+.ps-404 a.ps-404__b{ display:inline-flex; margin-top:18px; padding:14px 26px 12px; border-radius:999px; background:#0A3161; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Statehouse Wire | Perfect States", "url": "https://perfectstates.com/statehouse-wire/", "description": "What the fifty states are raising and spending on homes, water, roads and schools: bonds, budgets, grants and ratings, each dated and sourced.", "isPartOf": {"@type": "WebSite", "name": "Perfect States", "url": "https://perfectstates.com/"}, "publisher": {"@type": "Organization", "name": "Perfect Nations", "url": "https://perfectnations.com/"}}</script>
+</head>
+<body>
+<a class="ps-skip" href="#main">Skip to the page</a>
+<header class="ps-hd">
+  <div class="ps-hd__in">
+    <a class="ps-brand" href="/" aria-label="Perfect States, home"><img class="ps-mark" src="/assets/ps-mark.svg" alt="" width="44" height="44"><span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span></span></a>
+    <nav class="ps-nav" aria-label="Perfect States">
+      <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
+      <details class="ps-drop ps-only-laptop">
+        <summary>Blueprints</summary>
+        <ul class="ps-drop__p">
+          <li class="ps-drop__k">Open now</li>
+          <li><a href="/alabama/"><img src="https://flagcdn.com/us-al.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Alabama</a></li><li><a href="/alaska/"><img src="https://flagcdn.com/us-ak.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Alaska</a></li><li><a href="/arizona/"><img src="https://flagcdn.com/us-az.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Arizona</a></li><li><a href="/arkansas/"><img src="https://flagcdn.com/us-ar.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Arkansas</a></li><li><a href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="27" height="18" loading="lazy" decoding="async">California</a></li><li><a href="/colorado/"><img src="https://flagcdn.com/us-co.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Colorado</a></li><li><a href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Connecticut</a></li><li><a href="/delaware/"><img src="https://flagcdn.com/us-de.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Delaware</a></li><li><a href="/florida/"><img src="https://flagcdn.com/us-fl.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Florida</a></li><li><a href="/georgia/"><img src="https://flagcdn.com/us-ga.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Georgia</a></li><li><a href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Hawaii</a></li><li><a href="/idaho/"><img src="https://flagcdn.com/us-id.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Idaho</a></li><li><a href="/illinois/"><img src="https://flagcdn.com/us-il.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Illinois</a></li><li><a href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Indiana</a></li><li><a href="/iowa/"><img src="https://flagcdn.com/us-ia.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Iowa</a></li><li><a href="/kansas/"><img src="https://flagcdn.com/us-ks.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Kansas</a></li><li><a href="/kentucky/"><img src="https://flagcdn.com/us-ky.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Kentucky</a></li><li><a href="/louisiana/"><img src="https://flagcdn.com/us-la.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Louisiana</a></li><li><a href="/maine/"><img src="https://flagcdn.com/us-me.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Maine</a></li><li><a href="/maryland/"><img src="https://flagcdn.com/us-md.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Maryland</a></li><li><a href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Massachusetts</a></li><li><a href="/michigan/"><img src="https://flagcdn.com/us-mi.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Michigan</a></li><li><a href="/minnesota/"><img src="https://flagcdn.com/us-mn.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Minnesota</a></li><li><a href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Mississippi</a></li><li><a href="/missouri/"><img src="https://flagcdn.com/us-mo.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Missouri</a></li><li><a href="/montana/"><img src="https://flagcdn.com/us-mt.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Montana</a></li><li><a href="/nebraska/"><img src="https://flagcdn.com/us-ne.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Nebraska</a></li><li><a href="/nevada/"><img src="https://flagcdn.com/us-nv.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Nevada</a></li><li><a href="/new-hampshire/"><img src="https://flagcdn.com/us-nh.svg" alt="" width="27" height="18" loading="lazy" decoding="async">New Hampshire</a></li><li><a href="/new-jersey/"><img src="https://flagcdn.com/us-nj.svg" alt="" width="27" height="18" loading="lazy" decoding="async">New Jersey</a></li><li><a href="/new-mexico/"><img src="https://flagcdn.com/us-nm.svg" alt="" width="27" height="18" loading="lazy" decoding="async">New Mexico</a></li><li><a href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="27" height="18" loading="lazy" decoding="async">New York</a></li><li><a href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="27" height="18" loading="lazy" decoding="async">North Carolina</a></li><li><a href="/north-dakota/"><img src="https://flagcdn.com/us-nd.svg" alt="" width="27" height="18" loading="lazy" decoding="async">North Dakota</a></li><li><a href="/ohio/"><img src="https://flagcdn.com/us-oh.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Ohio</a></li><li><a href="/oklahoma/"><img src="https://flagcdn.com/us-ok.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Oklahoma</a></li><li><a href="/oregon/"><img src="https://flagcdn.com/us-or.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Oregon</a></li><li><a href="/pennsylvania/"><img src="https://flagcdn.com/us-pa.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Pennsylvania</a></li><li><a href="/rhode-island/"><img src="https://flagcdn.com/us-ri.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Rhode Island</a></li><li><a href="/south-carolina/"><img src="https://flagcdn.com/us-sc.svg" alt="" width="27" height="18" loading="lazy" decoding="async">South Carolina</a></li><li><a href="/south-dakota/"><img src="https://flagcdn.com/us-sd.svg" alt="" width="27" height="18" loading="lazy" decoding="async">South Dakota</a></li><li><a href="/tennessee/"><img src="https://flagcdn.com/us-tn.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Tennessee</a></li><li><a href="/texas/"><img src="https://flagcdn.com/us-tx.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Texas</a></li><li><a href="/utah/"><img src="https://flagcdn.com/us-ut.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Utah</a></li><li><a href="/vermont/"><img src="https://flagcdn.com/us-vt.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Vermont</a></li><li><a href="/virginia/"><img src="https://flagcdn.com/us-va.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Virginia</a></li><li><a href="/washington/"><img src="https://flagcdn.com/us-wa.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Washington</a></li><li><a href="/west-virginia/"><img src="https://flagcdn.com/us-wv.svg" alt="" width="27" height="18" loading="lazy" decoding="async">West Virginia</a></li><li><a href="/wisconsin/"><img src="https://flagcdn.com/us-wi.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Wisconsin</a></li><li><a href="/wyoming/"><img src="https://flagcdn.com/us-wy.svg" alt="" width="27" height="18" loading="lazy" decoding="async">Wyoming</a></li>
+          <li><a class="ps-drop__all" href="/#pnus-list">All 50 states</a></li>
+          <li class="ps-only-phone"><a class="ps-drop__all" href="/about/">About Perfect States</a></li>
+          <li class="ps-only-phone"><a class="ps-drop__all" href="https://perfectnations.com/">Perfect Nations</a></li>
+        </ul>
+      </details>
+      <a class="ps-only-laptop" href="/statehouse-wire/">Statehouse Wire</a>
+      <a class="ps-only-laptop" href="/about/">About</a>
+      <a class="ps-only-laptop" href="https://perfectnations.com/">Perfect Nations</a>
+      <a class="ps-cta ps-only-laptop" href="/contact/">Contact</a>
+      <details class="ps-drop ps-menu ps-only-phone">
+        <summary aria-label="Menu"><span class="ps-menu__i" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary>
+        <div class="ps-drop__p ps-menu__p">
+          <label class="ps-menu__k" for="ps-find">Find a state</label>
+          <input id="ps-find" class="ps-menu__q" type="search" placeholder="Type a state, such as Texas" autocomplete="off">
+          <ul class="ps-menu__s"><li><a href="/alabama/">Alabama</a></li><li><a href="/alaska/">Alaska</a></li><li><a href="/arizona/">Arizona</a></li><li><a href="/arkansas/">Arkansas</a></li><li><a href="/california/">California</a></li><li><a href="/colorado/">Colorado</a></li><li><a href="/connecticut/">Connecticut</a></li><li><a href="/delaware/">Delaware</a></li><li><a href="/florida/">Florida</a></li><li><a href="/georgia/">Georgia</a></li><li><a href="/hawaii/">Hawaii</a></li><li><a href="/idaho/">Idaho</a></li><li><a href="/illinois/">Illinois</a></li><li><a href="/indiana/">Indiana</a></li><li><a href="/iowa/">Iowa</a></li><li><a href="/kansas/">Kansas</a></li><li><a href="/kentucky/">Kentucky</a></li><li><a href="/louisiana/">Louisiana</a></li><li><a href="/maine/">Maine</a></li><li><a href="/maryland/">Maryland</a></li><li><a href="/massachusetts/">Massachusetts</a></li><li><a href="/michigan/">Michigan</a></li><li><a href="/minnesota/">Minnesota</a></li><li><a href="/mississippi/">Mississippi</a></li><li><a href="/missouri/">Missouri</a></li><li><a href="/montana/">Montana</a></li><li><a href="/nebraska/">Nebraska</a></li><li><a href="/nevada/">Nevada</a></li><li><a href="/new-hampshire/">New Hampshire</a></li><li><a href="/new-jersey/">New Jersey</a></li><li><a href="/new-mexico/">New Mexico</a></li><li><a href="/new-york/">New York</a></li><li><a href="/north-carolina/">North Carolina</a></li><li><a href="/north-dakota/">North Dakota</a></li><li><a href="/ohio/">Ohio</a></li><li><a href="/oklahoma/">Oklahoma</a></li><li><a href="/oregon/">Oregon</a></li><li><a href="/pennsylvania/">Pennsylvania</a></li><li><a href="/rhode-island/">Rhode Island</a></li><li><a href="/south-carolina/">South Carolina</a></li><li><a href="/south-dakota/">South Dakota</a></li><li><a href="/tennessee/">Tennessee</a></li><li><a href="/texas/">Texas</a></li><li><a href="/utah/">Utah</a></li><li><a href="/vermont/">Vermont</a></li><li><a href="/virginia/">Virginia</a></li><li><a href="/washington/">Washington</a></li><li><a href="/west-virginia/">West Virginia</a></li><li><a href="/wisconsin/">Wisconsin</a></li><li><a href="/wyoming/">Wyoming</a></li></ul>
+          <p class="ps-menu__none" hidden>No state by that name.</p>
+          <ul class="ps-menu__l">
+            <li><a href="/#pnus-list">The 50 states</a></li>
+            <li><a href="/statehouse-wire/">The Statehouse Wire</a></li>
+            <li><a href="/about/">About Perfect States</a></li>
+            <li><a href="https://perfectnations.com/">Perfect Nations</a></li>
+          </ul>
+          <a class="ps-menu__c" href="/contact/">Contact Perfect States</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<style>
+.psw-h{ background:#0A3161; color:#F4ECD8; }
+.psw-h__in{ max-width:1100px; margin:0 auto; padding:clamp(36px,7vw,72px) clamp(16px,4vw,48px) clamp(28px,5vw,48px); }
+.psw-h p.psw-kk{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:rgba(244,236,216,.75); }
+.psw-h p.psw-kk i{ display:inline-block; width:9px; height:9px; margin-right:9px; border-radius:50%; background:#B31942; box-shadow:0 0 0 4px rgba(179,25,66,.25); vertical-align:1px; }
+.psw-h h1{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.6rem,7vw,4.6rem); line-height:.95; letter-spacing:.005em; }
+.psw-h p.psw-lead{ margin:16px 0 0; max-width:60ch; font-size:clamp(1.05rem,2vw,1.2rem); line-height:1.55; color:rgba(244,236,216,.86); }
+.psw-n{ display:flex; flex-wrap:wrap; gap:14px 40px; margin:26px 0 0; padding:18px 0 0; list-style:none; border-top:1px solid rgba(244,236,216,.2); }
+.psw-n li{ font-size:.95rem; color:rgba(244,236,216,.75); }
+.psw-n b{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:2rem; line-height:1.05; color:#F4ECD8; }
+.psw{ max-width:1100px; margin:0 auto; padding:clamp(22px,4vw,40px) clamp(16px,4vw,48px) clamp(40px,6vw,64px); }
+.psw-cs{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 6px; position:sticky; top:64px; z-index:5; padding:10px 0; background:#F4ECD8; }
+.psw-c{ font:inherit; cursor:pointer; border:1px solid rgba(10,49,97,.3); background:transparent; color:#0A3161; border-radius:999px; padding:8px 14px 7px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.psw-c b{ margin-left:6px; opacity:.6; }
+.psw-c.is-on{ background:#0A3161; border-color:#0A3161; color:#F4ECD8; }
+.psw-m{ margin:26px 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.82rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#B31942; }
+.psw-l{ margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.psw-l[hidden],.psw-m[hidden]{ display:none; }
+.psw-i{ display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; background:#fff; border-radius:14px; border-top:3px solid #0A3161; box-shadow:0 1px 0 rgba(10,49,97,.12); }
+.psw-i[hidden]{ display:none; }
+.psw-d{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#B31942; }
+.psw-b{ display:flex; flex-direction:column; flex:1; }
+.psw-src{ margin-top:auto !important; padding-top:10px; }
+.psw-b p{ margin:0; }
+.psw-top{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+.psw-s{ display:inline-flex; align-items:center; gap:8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.15rem; font-weight:700; color:#0A3161; text-decoration:none; }
+a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
+.psw-s img{ width:30px; height:20px; border-radius:2px; box-shadow:0 0 0 1px rgba(10,49,97,.2); object-fit:cover; }
+.psw-k{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#3B475A; padding:4px 9px 3px; border-radius:999px; background:#F4ECD8; }
+.psw-sig{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#fff; padding:4px 9px 3px; border-radius:999px; background:#B31942; }
+.psw-f{ margin-top:8px !important; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.9rem; font-weight:700; line-height:1; color:#0A3161; }
+.psw-t{ margin-top:6px !important; font-size:1.08rem; line-height:1.45; color:#0E1B2E; }
+.psw-src{ font-size:.88rem; color:#3B475A; }
+.psw-src a{ color:#1B4F8F; }
+.psw-note{ margin:34px 0 0; padding:18px 20px; border-left:4px solid #B31942; background:#fff; border-radius:8px; font-size:1rem; line-height:1.55; color:#3B475A; }
+@media (max-width:760px){
+  .psw-cs{ top:56px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
+  .psw-cs::-webkit-scrollbar{ display:none; }
+  .psw-c{ flex:none; }
+  .psw-l{ grid-template-columns:1fr; }
+  .psw-i{ padding:16px; }
+  .psw-f{ font-size:1.7rem; }
+}
+</style>
+<section class="psw-h">
+  <div class="psw-h__in">
+    <p class="psw-kk"><i></i>Perfect States &middot; Updated 2 Dec 2026</p>
+    <h1>The Statehouse Wire</h1>
+    <p class="psw-lead">What the fifty states are raising and spending on homes, water, roads, schools and the rest of daily life: bonds, budgets, grants and credit ratings, each dated and linked to its source.</p>
+    <ul class="psw-n">
+      <li><b>57</b> stories</li>
+      <li><b>33</b> states</li>
+      <li><b>1 Dec 2026</b> latest</li>
+    </ul>
+  </div>
+</section>
+<section class="psw" aria-label="The Statehouse Wire">
+  <div class="psw-cs" role="group" aria-label="Show"><button type="button" class="psw-c is-on" data-g="">All <b>57</b></button><button type="button" class="psw-c" data-g="bonds">Bonds <b>31</b></button><button type="button" class="psw-c" data-g="ratings">Ratings <b>14</b></button><button type="button" class="psw-c" data-g="funds">Grants and funds <b>10</b></button><button type="button" class="psw-c" data-g="budgets">Budgets <b>2</b></button></div>
+  <h2 class="psw-m" data-m="2026-12">December 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-12-01">1 Dec 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Carolina</a><span class="psw-k">Revenue bonds</span></p>
+    <p class="psw-f">US$8.3m</p>
+    <p class="psw-t">Bonds approved for 85 affordable homes in Mecklenburg County</p>
+    <p class="psw-src">Source: <a href="https://www.nctreasurer.gov/news/press-releases/2026/12/01/lgc-approves-financing-affordable-housing-technology-and-municipal-equipment">North Carolina Department of State Treasurer</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-11">November 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="budgets">
+  <p class="psw-d"><time datetime="2026-11-19">19 Nov 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/south-carolina/"><img src="https://flagcdn.com/us-sc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">South Carolina</a><span class="psw-k">Budget surplus</span></p>
+    <p class="psw-f">US$574.6m</p>
+    <p class="psw-t">Fiscal 2026 closes with a surplus as revenue forecasts rise</p>
+    <p class="psw-src">Source: <a href="https://rfa.sc.gov/news/fy-2026-27-and-fy-2027-28-general-fund-revenue-forecasts">South Carolina Revenue and Fiscal Affairs Office</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-11-09">9 Nov 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/kansas/"><img src="https://flagcdn.com/us-ks.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Kansas</a><span class="psw-k">Federal grant</span></p>
+    <p class="psw-f">US$225.9m</p>
+    <p class="psw-t">Kansas receives a second year of Rural Health Transformation funding</p>
+    <p class="psw-src">Source: <a href="https://content.govdelivery.com/accounts/KSOG/bulletins/43231b8">Office of the Governor of Kansas</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-11-09">9 Nov 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/north-dakota/"><img src="https://flagcdn.com/us-nd.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Dakota</a><span class="psw-k">Trust distributions</span> <span class="psw-sig">Record</span></p>
+    <p class="psw-f">US$762m</p>
+    <p class="psw-t">The Land Board announces record trust distributions for 2027&#8211;2029, $722m of it to public schools</p>
+    <p class="psw-src">Source: <a href="https://www.land.nd.gov/news/press-release-board-university-and-school-lands-announces-record-distributions-2027-2029">North Dakota Department of Trust Lands</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-11-04">4 Nov 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Carolina</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">Aaa</p>
+    <p class="psw-t">Moody&#8217;s reaffirms the State&#8217;s top rating on its general obligation bonds</p>
+    <p class="psw-src">Source: <a href="https://www.nctreasurer.gov/news/press-releases/2026/11/04/moodys-reaffirms-north-carolinas-aaa-bond-rating">North Carolina Department of State Treasurer</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-10">October 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Hawaii</a><span class="psw-k">Federal grant</span></p>
+    <p class="psw-f">US$7.45m</p>
+    <p class="psw-t">Federal rental help for homes for people with disabilities, the largest award in the program</p>
+    <p class="psw-src">Source: <a href="https://governor.hawaii.gov/newsroom/news-release-hhfdc-awarded-7-45-million-grant-to-support-housing-opportunities-for-individuals-with-disabilities/">Hawaii Housing Finance and Development Corporation</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Carolina</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AAA</p>
+    <p class="psw-t">S&amp;P Global reaffirms the State&#8217;s top rating, citing very strong reserves</p>
+    <p class="psw-src">Source: <a href="https://www.nctreasurer.gov/news/press-releases/2026/10/30/north-carolinas-aaa-bond-rating-reaffirmed">North Carolina Department of State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-10-27">27 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-mexico/"><img src="https://flagcdn.com/us-nm.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Mexico</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AAA</p>
+    <p class="psw-t">Series 2026B state transportation revenue bonds rated AAA</p>
+    <p class="psw-src">Source: <a href="https://www.kbra.com/publications/BFhCNkTv/kbra-releases-rating-report-for-new-mexico-finance-authority-state-transportation-revenue-bonds-state-transportation-commission-subordinate-lien-series-2026b?format=web">KBRA</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-10-20">20 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">Green bonds</span> <span class="psw-sig">Green</span></p>
+    <p class="psw-f">US$738m</p>
+    <p class="psw-t">The MTA refinances with Climate Bond Certified green bonds</p>
+    <p class="psw-src">Source: <a href="https://www.mta.info/document/224971">Metropolitan Transportation Authority</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-10-15">15 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Massachusetts</a><span class="psw-k">Water revolving fund</span> <span class="psw-sig">Record</span></p>
+    <p class="psw-f">US$10bn</p>
+    <p class="psw-t">The Clean Water Trust passes $10bn in loans to nearly 300 communities</p>
+    <p class="psw-src">Source: <a href="https://www.mass.gov/news/treasurer-goldberg-and-clean-water-trust-celebrate-over-10-billion-in-loans-to-cities-towns-and-water-utilities-across-massachusetts">Massachusetts Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-10-12">12 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/nevada/"><img src="https://flagcdn.com/us-nv.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Nevada</a><span class="psw-k">State housing fund</span></p>
+    <p class="psw-f">US$38.16m</p>
+    <p class="psw-t">Attainable housing awards for 891 homes in ten projects, part of $100m paid out</p>
+    <p class="psw-src">Source: <a href="https://www.gov.nv.gov/press-releases/nevada-invests-$38-million-to-expand-attainable-housing-support-891-homes-statewide2/">Office of the Governor of Nevada</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-10-09">9 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$1.44bn</p>
+    <p class="psw-t">State general obligation bonds, after S&amp;P improved the outlook</p>
+    <p class="psw-src">Source: <a href="https://portal.ct.gov/ott/newsroom/news/news-releases/russell-announces-successful-144-billion-state-of-connecticut-go-bond-sale">Connecticut State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-10-07">7 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$2.04bn</p>
+    <p class="psw-t">City of New York general obligation bonds</p>
+    <p class="psw-src">Source: <a href="https://comptroller.nyc.gov/nyc-bonds/the-city-of-new-york-announces-successful-sale-of-2-04-billion-of-general-obligation-bonds/">New York City Comptroller</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-10-01">1 Oct 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/alabama/"><img src="https://flagcdn.com/us-al.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alabama</a><span class="psw-k">Federal grants</span></p>
+    <p class="psw-f">nearly US$55m</p>
+    <p class="psw-t">34 more rural health grants complete the first year of the Rural Health Transformation Program</p>
+    <p class="psw-src">Source: <a href="https://governor.alabama.gov/newsroom/2026/10/governor-ivey-announces-additional-alabama-rural-health-transformation-program-grants-totaling-nearly-55-million/">Office of the Governor of Alabama</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-09">September 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-09-22">22 Sep 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/illinois/"><img src="https://flagcdn.com/us-il.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Illinois</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$900m</p>
+    <p class="psw-t">The State sells general obligation bonds in three series</p>
+    <p class="psw-src">Source: <a href="https://capitalmarkets.illinois.gov/content/dam/soi/en/web/capitalmarkets/documents/presentations/State%20of%20Illinois%20October%202026ABC%20GO%20Bonds%20Investor%20Presentation_FINAL.pdf">State of Illinois Capital Markets</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-09-17">17 Sep 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">Sustainability bonds</span> <span class="psw-sig">First</span></p>
+    <p class="psw-f">US$318.9m</p>
+    <p class="psw-t">The State sells its first sustainability bonds backed by its full faith and credit</p>
+    <p class="psw-src">Source: <a href="https://www.osc.ny.gov/press/releases/2026/09/dinapoli-announces-sale-new-yorks-first-environmental-social-and-governance-general-obligation-bonds">Office of the New York State Comptroller</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-09-14">14 Sep 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/alaska/"><img src="https://flagcdn.com/us-ak.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alaska</a><span class="psw-k">Housing bonds</span></p>
+    <p class="psw-f">US$80m</p>
+    <p class="psw-t">Veterans Mortgage Program bonds, 2026 First Series</p>
+    <p class="psw-src">Source: <a href="https://arizent.brightspotcdn.com/85/e1/fc4d92b04644aac5268628390439/090826-ak-alaska-housing-finance-corporation-bonds-snos-091426.pdf">Alaska Housing Finance Corporation</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-09-03">3 Sep 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-jersey/"><img src="https://flagcdn.com/us-nj.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Jersey</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AA-</p>
+    <p class="psw-t">KBRA raises New Jersey to AA-, its highest rating for the State since it began rating it in 2015</p>
+    <p class="psw-src">Source: <a href="https://www.nj.gov/governor/news/2026/20260903b.shtml">Office of the Governor of New Jersey</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-09">Sep 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/minnesota/"><img src="https://flagcdn.com/us-mn.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Minnesota</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$1.03bn</p>
+    <p class="psw-t">State general obligation bonds for programs and capital improvements, with a refinancing for savings</p>
+    <p class="psw-src">Source: <a href="https://mn.gov/mmb/mmbhome/?id=1059-767902">Minnesota Management and Budget</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-08">August 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-08-27">27 Aug 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/texas/"><img src="https://flagcdn.com/us-tx.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Texas</a><span class="psw-k">Federal grant</span> <span class="psw-sig">Record</span></p>
+    <p class="psw-f">US$755m+</p>
+    <p class="psw-t">The largest federal grant TxDOT has received for rail grade separations, across 12 projects</p>
+    <p class="psw-src">Source: <a href="https://www.txdot.gov/about/newsroom/statewide/inside-scoop-texas-transportation-commission-august-2026.html">Texas Department of Transportation</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-08-27">27 Aug 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="30" height="20" loading="lazy" decoding="async">California</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$3.1bn</p>
+    <p class="psw-t">The State sells general obligation bonds for school repairs and refinances older debt, saving $241.5m over 20 years</p>
+    <p class="psw-src">Source: <a href="https://www.treasurer.ca.gov/sites/default/files/executive-office/Press%20Release%20for%20Aug%202026%20GO%20Neg%20Sale.pdf">California State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-08-26">26 Aug 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/illinois/"><img src="https://flagcdn.com/us-il.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Illinois</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">A1</p>
+    <p class="psw-t">Moody&#8217;s raises the State&#8217;s rating to its highest in nearly 15 years</p>
+    <p class="psw-src">Source: <a href="https://illinoiscomptroller.gov/newsroom/press-releases/comptroller-susana-mendoza-welcomes-11th-credit-upgrade">Illinois Comptroller</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-08-24">24 Aug 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/alabama/"><img src="https://flagcdn.com/us-al.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alabama</a><span class="psw-k">Federal grants</span> <span class="psw-sig">First</span></p>
+    <p class="psw-f">US$144m</p>
+    <p class="psw-t">138 first grants for rural hospitals, clinics and the health workforce</p>
+    <p class="psw-src">Source: <a href="https://governor.alabama.gov/newsroom/2026/08/governor-ivey-announces-first-grants-in-major-new-rural-healthcare-program-totaling-more-than-144-million/">Office of the Governor of Alabama</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-08-04">4 Aug 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Mississippi</a><span class="psw-k">General obligation note</span></p>
+    <p class="psw-f">Up to US$216m</p>
+    <p class="psw-t">A taxable general obligation note to finance an economic development project</p>
+    <p class="psw-src">Source: <a href="https://www.ms.gov/dfa/pmn/Home/DownloadAttachmentFile/7453a42c-e8fd-4be1-a3d1-8620675937b7">Mississippi State Bond Commission</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-07">July 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-07-17">17 Jul 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/idaho/"><img src="https://flagcdn.com/us-id.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Idaho</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AAA</p>
+    <p class="psw-t">Moody&#8217;s reaffirms Idaho&#8217;s AAA rating with a stable outlook as fiscal 2026 closes</p>
+    <p class="psw-src">Source: <a href="https://gov.idaho.gov/pressrelease/idaho-ends-fiscal-year-2026-in-strong-financial-position-maintains-aaa-credit-rating/">Office of the Governor</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-07-09">9 Jul 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="30" height="20" loading="lazy" decoding="async">California</a><span class="psw-k">Revenue bonds</span></p>
+    <p class="psw-f">US$1.805bn</p>
+    <p class="psw-t">Revenue bonds sold for California State University</p>
+    <p class="psw-src">Source: <a href="https://website-prod.treasurer.ca.gov/sites/default/files/executive-office/26.34.pdf">California State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="budgets">
+  <p class="psw-d"><time datetime="2026-07-02">2 Jul 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/arkansas/"><img src="https://flagcdn.com/us-ar.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arkansas</a><span class="psw-k">Budget surplus</span></p>
+    <p class="psw-f">US$655m</p>
+    <p class="psw-t">Fiscal 2026 closes with a surplus, all of it moved to reserve</p>
+    <p class="psw-src">Source: <a href="https://www.dfa.arkansas.gov/news/state-completes-fiscal-year-with-655-million-surplus/">Arkansas Department of Finance and Administration</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-07">Jul 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/florida/"><img src="https://flagcdn.com/us-fl.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Florida</a><span class="psw-k">Refunding bonds</span></p>
+    <p class="psw-f">US$285m</p>
+    <p class="psw-t">Florida refinances school construction bonds to lower what it pays</p>
+    <p class="psw-src">Source: <a href="https://bondfinance.sbafla.com/bond-sales/bond-sales-archive/">Florida Division of Bond Finance</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-06">June 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-06-30">30 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/arkansas/"><img src="https://flagcdn.com/us-ar.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arkansas</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AA+ / Aa1</p>
+    <p class="psw-t">S&amp;P and Moody&#8217;s affirm the State&#8217;s ratings ahead of its 2026 water bonds</p>
+    <p class="psw-src">Source: <a href="https://www.dfa.arkansas.gov/news/sp-and-moodys-affirm-arkansas-credit-rating/">Arkansas Department of Finance and Administration</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-06-25">25 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/alaska/"><img src="https://flagcdn.com/us-ak.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alaska</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AA+</p>
+    <p class="psw-t">State general obligation rating affirmed as the Municipal Bond Bank brings its 2026 Series Two</p>
+    <p class="psw-src">Source: <a href="https://www.kbra.com/publications/XbxCcQnP">KBRA</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-06-12">12 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/georgia/"><img src="https://flagcdn.com/us-ga.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Georgia</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$1.5bn</p>
+    <p class="psw-t">Georgia keeps AAA ratings from all three agencies ahead of its general obligation bond sale</p>
+    <p class="psw-src">Source: <a href="https://gov.georgia.gov/node/23321">Office of the Governor of Georgia</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-06-10">10 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">Special tax obligation bonds</span> <span class="psw-sig">First</span></p>
+    <p class="psw-f">US$444m</p>
+    <p class="psw-t">Transportation refunding bonds sold by competitive sale for the first time</p>
+    <p class="psw-src">Source: <a href="https://portal.ct.gov/ott/newsroom/news/news-releases/treasurer-russell-announces-successful-$444-million-state-transportation-bond-sale">Connecticut State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-06-09">9 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-mexico/"><img src="https://flagcdn.com/us-nm.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Mexico</a><span class="psw-k">Transportation bonds</span> <span class="psw-sig">First</span></p>
+    <p class="psw-f">US$220m</p>
+    <p class="psw-t">The first sale of a US$1.5 billion transportation bond programme</p>
+    <p class="psw-src">Source: <a href="https://www.dot.nm.gov/blog/2026/06/11/state-sells-first-220-million-in-transportation-bonds/">New Mexico Department of Transportation</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-06-04">4 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">Green bonds</span> <span class="psw-sig">Green</span></p>
+    <p class="psw-f">US$163.1m</p>
+    <p class="psw-t">Green bonds refinance the clean water revolving fund and save US$9.6 million</p>
+    <p class="psw-src">Source: <a href="https://portal.ct.gov/ott/newsroom/news/news-releases/treasurer-russell-announces-successful-green-bond-sale">Connecticut State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-06-03">3 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/kentucky/"><img src="https://flagcdn.com/us-ky.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Kentucky</a><span class="psw-k">Revenue refunding bonds</span></p>
+    <p class="psw-f">US$136.3m</p>
+    <p class="psw-t">The State Property and Buildings Commission refinances at Aa3 and AA</p>
+    <p class="psw-src">Source: <a href="https://apps.legislature.ky.gov/CommitteeDocuments/13/44514/5.C.%20Previous%20Debt%20Issues.pdf">Kentucky Office of Financial Management</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-06-03">3 Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/maryland/"><img src="https://flagcdn.com/us-md.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Maryland</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$800m</p>
+    <p class="psw-t">General obligation bonds for schools and infrastructure at a 3.31% true interest cost; AAA ratings retained</p>
+    <p class="psw-src">Source: <a href="https://treasurer.state.md.us/wp-content/uploads/2026/06/Press%20Release%20-%20June%203%20Bond%20Sale%20Results%20FINAL.pdf">Maryland State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-06">Jun 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Indiana</a><span class="psw-k">Revolving fund loans</span></p>
+    <p class="psw-f">US$76.3m</p>
+    <p class="psw-t">Low-interest water and sewer financing for seven communities from the State Revolving Fund</p>
+    <p class="psw-src">Source: <a href="https://www.in.gov/ifa/srf/files/June-2026-SRF-PR.pdf">Indiana Finance Authority</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-05">May 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-05-27">27 May 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/louisiana/"><img src="https://flagcdn.com/us-la.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Louisiana</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AA</p>
+    <p class="psw-t">KBRA rates Louisiana&#8217;s general obligation refunding bonds, Series 2026-B, AA with a stable outlook</p>
+    <p class="psw-src">Source: <a href="https://www.kbra.com/publications/QkBVwXjy">KBRA</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Hawaii</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$1.5bn</p>
+    <p class="psw-t">General obligation bonds for schools, the University of Hawaii, parks and public buildings; Fitch moves the outlook to positive</p>
+    <p class="psw-src">Source: <a href="https://governor.hawaii.gov/?p=11911">Office of the Governor of Hawaii</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Hawaii</a><span class="psw-k">Revenue bonds</span></p>
+    <p class="psw-f">US$438m</p>
+    <p class="psw-t">Highway revenue bonds, raised to AAA by S&amp;P Global Ratings</p>
+    <p class="psw-src">Source: <a href="https://governor.hawaii.gov/?p=11911">Office of the Governor of Hawaii</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/maine/"><img src="https://flagcdn.com/us-me.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Maine</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">Aa1</p>
+    <p class="psw-t">Moody&#8217;s and S&amp;P Global affirm the State&#8217;s strong credit ratings, Aa1 and AA</p>
+    <p class="psw-src">Source: <a href="https://www1.maine.gov/governor/mills/news/governor-mills-treasurer-perry-announce-affirmation-maines-strong-credit-ratings-moodys-sp">Office of the Governor of Maine</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-05">May 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/texas/"><img src="https://flagcdn.com/us-tx.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Texas</a><span class="psw-k">Refunding bonds</span></p>
+    <p class="psw-f">US$798m</p>
+    <p class="psw-t">About US$798 million of highway improvement bonds refinanced</p>
+    <p class="psw-src">Source: <a href="https://www.txdot.gov/content/dam/docs/division/pfd/fy-2026-debt-reduction-report-v2.pdf">Texas Department of Transportation</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-04">April 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-04-24">24 Apr 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Indiana</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AAA</p>
+    <p class="psw-t">S&amp;P Global affirms the State&#8217;s top credit rating, outlook stable</p>
+    <p class="psw-src">Source: <a href="https://secure.in.gov/ifa/files/Indiana-Apr-24-20261.pdf">S&amp;P Global Ratings, via Indiana Finance Authority</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-04-15">15 Apr 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Mississippi</a><span class="psw-k">Housing bonds</span></p>
+    <p class="psw-f">Up to US$110m</p>
+    <p class="psw-t">Single-family mortgage revenue bonds, Series 2026C, for home buyers</p>
+    <p class="psw-src">Source: <a href="https://www.mshomecorp.com/notice-of-public-hearing-on-proposed-issuance-of-bonds-5/">Mississippi Home Corporation</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-04-08">8 Apr 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Mississippi</a><span class="psw-k">Securitization</span></p>
+    <p class="psw-f"></p>
+    <p class="psw-t">A new law lets winter-storm power repairs be financed through securitization</p>
+    <p class="psw-src">Source: <a href="https://www.psc.ms.gov/sites/default/files/Documents/Final-RFP-for-SB3229-Audit.pdf">Mississippi Public Service Commission</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-04-07">7 Apr 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/rhode-island/"><img src="https://flagcdn.com/us-ri.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Rhode Island</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$221.4m</p>
+    <p class="psw-t">General obligation bonds for housing, infrastructure and communities, rated AA+, Aa2 and AA</p>
+    <p class="psw-src">Source: <a href="https://treasury.ri.gov/press-releases/ri-general-obligation-bond-sale-success-reflecting-states-strong-credit-and-outlook">Rhode Island Office of the General Treasurer</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-03">March 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-03-25">25 Mar 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/louisiana/"><img src="https://flagcdn.com/us-la.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Louisiana</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AA</p>
+    <p class="psw-t">KBRA rates Louisiana&#8217;s general obligation bonds, Series 2026-A, AA and affirms its outstanding bonds</p>
+    <p class="psw-src">Source: <a href="https://www.kbra.com/publications/KpCXQrLY">KBRA</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-03-18">18 Mar 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">University bonds</span> <span class="psw-sig">Record</span></p>
+    <p class="psw-f">US$582m</p>
+    <p class="psw-t">The largest bond sale in the history of the UConn 2000 programme</p>
+    <p class="psw-src">Source: <a href="https://portal.ct.gov/ott/newsroom/news/news-releases/treasurer-russell-announces-historic-university-of-connecticut-bond-sale">Connecticut State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="funds">
+  <p class="psw-d"><time datetime="2026-03-17">17 Mar 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/north-dakota/"><img src="https://flagcdn.com/us-nd.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Dakota</a><span class="psw-k">State bank lending</span></p>
+    <p class="psw-f">US$100m</p>
+    <p class="psw-t">More state bank lending for farms with operating shortfalls, bringing support to $500m</p>
+    <p class="psw-src">Source: <a href="https://bnd.nd.gov/ndic-announces-100m-in-additional-loan-funding-for-bnd-2026-farm-financial-stability-program/">Bank of North Dakota</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-03-09">9 Mar 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Indiana</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AAA</p>
+    <p class="psw-t">Fitch affirms the State&#8217;s top credit rating, outlook stable</p>
+    <p class="psw-src">Source: <a href="https://secure.in.gov/ifa/files/Fitch-Rating-Report-for-State-of-Indiana-3.9.20262.pdf">Fitch Ratings, via Indiana Finance Authority</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-03-04">4 Mar 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/iowa/"><img src="https://flagcdn.com/us-ia.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Iowa</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">Aaa</p>
+    <p class="psw-t">Moody&#8217;s affirms the State&#8217;s top credit rating, outlook stable</p>
+    <p class="psw-src">Source: <a href="https://www.iowatreasurer.gov/news/under-treasurer-smiths-leadership-iowas-aaa-credit-rating-is-reaffirmed">State Treasurer of Iowa</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-03">Mar 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/arizona/"><img src="https://flagcdn.com/us-az.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arizona</a><span class="psw-k">Highway revenue bonds</span></p>
+    <p class="psw-f">US$794.8m</p>
+    <p class="psw-t">Highway revenue bonds fund the Transportation Board&#8217;s five-year program, rated AA+ and Aa1</p>
+    <p class="psw-src">Source: <a href="https://azdot.gov/sites/default/files/2026-04/official-statement-series-2026.pdf">Arizona Department of Transportation</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-02">February 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/ohio/"><img src="https://flagcdn.com/us-oh.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Ohio</a><span class="psw-k">Highway bonds</span></p>
+    <p class="psw-f">US$325.6m</p>
+    <p class="psw-t">Highway capital improvement bonds for Department of Transportation projects, with over $5.5m saved by refunding</p>
+    <p class="psw-src">Source: <a href="https://www.tos.ohio.gov/newsroom/article/ohio-treasurer-announces-bond-deal-savings-of-more-than-55-million">Ohio Treasurer of State</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/washington/"><img src="https://flagcdn.com/us-wa.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Washington</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$773.6m</p>
+    <p class="psw-t">Various purpose general obligation bonds for schools, colleges and affordable housing, rated Aaa by Moody&#8217;s</p>
+    <p class="psw-src">Source: <a href="https://tre.wa.gov/about-us/media-center/2026/washingtons-strong-credit-ratings-minimize-financing-costs-treasurers-latest-bond-sale">Washington State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/washington/"><img src="https://flagcdn.com/us-wa.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Washington</a><span class="psw-k">General obligation bonds</span></p>
+    <p class="psw-f">US$298m</p>
+    <p class="psw-t">Motor vehicle fuel tax bonds for state and local highway projects</p>
+    <p class="psw-src">Source: <a href="https://tre.wa.gov/about-us/media-center/2026/washingtons-strong-credit-ratings-minimize-financing-costs-treasurers-latest-bond-sale">Washington State Treasurer</a></p>
+  </div>
+</li>
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-02">Feb 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Massachusetts</a><span class="psw-k">Green bonds</span> <span class="psw-sig">Green</span></p>
+    <p class="psw-f">US$700.7m</p>
+    <p class="psw-t">The Clean Water Trust sells green bonds for water and sewer loans</p>
+    <p class="psw-src">Source: <a href="https://www.mass.gov/doc/mcwt-sfy-2026-annual-report/download">Massachusetts Clean Water Trust</a></p>
+  </div>
+</li>
+</ol>
+<h2 class="psw-m" data-m="2026-01">January 2026</h2><ol class="psw-l">
+<li class="psw-i" data-g="bonds">
+  <p class="psw-d"><time datetime="2026-01-22">22 Jan 2026</time></p>
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/colorado/"><img src="https://flagcdn.com/us-co.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Colorado</a><span class="psw-k">Tax revenue anticipation notes</span></p>
+    <p class="psw-f">US$560m</p>
+    <p class="psw-t">Education notes rated SP-1+ and MIG 1 lend interest-free to 21 school districts</p>
+    <p class="psw-src">Source: <a href="https://treasury.colorado.gov/press-release/colorado-state-treasurer-dave-young-announces-560-million-sale-to-keep-classrooms">Colorado State Treasurer</a></p>
+  </div>
+</li>
+</ol>
+  <p class="psw-note">Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the seven basic standards of living, is on its blueprint.</p>
+</section>
+<script>(function(){
+  var chips = document.querySelectorAll('.psw-c');
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      var g = c.getAttribute('data-g');
+      Array.prototype.forEach.call(chips, function (x) { x.classList.toggle('is-on', x === c); });
+      Array.prototype.forEach.call(document.querySelectorAll('.psw-i'), function (i) { i.hidden = !!g && i.getAttribute('data-g') !== g; });
+      Array.prototype.forEach.call(document.querySelectorAll('.psw-l'), function (l) {
+        var any = l.querySelector('.psw-i:not([hidden])');
+        l.hidden = !any; l.previousElementSibling.hidden = !any;
+      });
+    });
+  });
+})();</script>
+</main>
+<section class="ps-nl" id="newsletter" aria-labelledby="ps-nl-h">
+  <div class="ps-nl__in">
+    <div>
+      <p class="ps-nl__k">The Wednesday letter</p>
+      <h2 id="ps-nl-h">Perfect States, every Wednesday.</h2>
+      <p>One letter a week, at 9 in the morning Eastern: what the state blueprints show about the seven basic standards of living, and what changed.</p>
+    </div>
+    <form class="ps-nl__f" method="post" action="" data-reach-form novalidate>
+      <label class="ps-skip" for="ps-nl-email">Your email</label>
+      <input id="ps-nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required data-reach-field="email">
+      <button type="submit" data-reach-submit>Subscribe</button>
+      <p class="ps-nl__msg" role="status" hidden></p>
+      <p class="ps-nl__fine">Free. One email a week. Unsubscribe at any time from any letter.</p>
+    </form>
+  </div>
+</section>
+<footer class="ps-ft">
+  <div class="ps-ft__in">
+    <div class="ps-ft__b">
+      <a class="ps-ft__brand" href="/"><img class="ps-mark" src="/assets/ps-mark.svg" alt="" width="44" height="44"> Perfect States</a>
+      <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
+    </div>
+    <div><p class="ps-ft__k">Perfect States</p><ul><li><a href="/#pnus-list">The 50 state blueprints</a></li><li><a href="/statehouse-wire/">The Statehouse Wire</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
+    <div><p class="ps-ft__k">Perfect Nations</p><ul>
+      <li><a href="https://perfectnations.com/">Perfect Nations</a></li>
+      <li><a href="https://perfectnations.com/blueprints/united-states/">The United States blueprint</a></li>
+      <li><a href="https://perfectnations.com/blueprints/">Blueprints of Nations</a></li>
+      <li><a href="https://perfectnations.com/contact/">Contact</a></li>
+    </ul></div>
+    <p class="ps-ft__legal"><span>&copy; 2026 Perfect Nations LLC</span><span>Perfect States is a subsidiary of Perfect Nations LLC</span><span>Perfect Nations&reg; is a registered trademark</span><span>New York</span></p>
+  </div>
+</footer>
+<script>(function(){
+  /* other websites open in a new tab; the menus close on a click outside or Escape */
+  var host = window.location.hostname;
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="http"]'), function (a) {
+    var h = '';
+    try { h = new URL(a.href).hostname; } catch (e) { return; }
+    if (h !== host) {
+      if (!a.target) { a.target = '_blank'; }
+      if (!/noopener/.test(a.rel || '')) { a.rel = ((a.rel || '') + ' noopener').trim(); }
+    }
+  });
+  /* phone menu: filter the states as the visitor types; the home page picker opens the chosen state */
+  var q = document.getElementById('ps-find');
+  if (q) {
+    q.addEventListener('input', function () {
+      var v = q.value.trim().toLowerCase(), shown = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('.ps-menu__s li'), function (li) {
+        var ok = !v || li.textContent.toLowerCase().indexOf(v) !== -1;
+        li.hidden = !ok; if (ok) { shown++; }
+      });
+      document.querySelector('.ps-menu__none').hidden = shown > 0;
+    });
+  }
+  var pick = document.getElementById('ps-pick');
+  if (pick) {
+    pick.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = pick.elements.state.value;
+      if (v) { window.location.href = '/' + v + '/'; }
+    });
+    pick.elements.state.addEventListener('change', function () { if (this.value) { window.location.href = '/' + this.value + '/'; } });
+  }
+  var drops = document.querySelectorAll('.ps-drop');
+  function closeAll(except) {
+    Array.prototype.forEach.call(drops, function (d) { if (d !== except) { d.removeAttribute('open'); } });
+  }
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest ? e.target.closest('.ps-drop') : null;
+    closeAll(d);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(null); } });
+  /* the Wednesday letter: send the address to Hostinger Reach; until the Reach form is set, write the request by email */
+  Array.prototype.forEach.call(document.querySelectorAll('.ps-nl__f'), function (f) {
+    var msg = f.querySelector('.ps-nl__msg');
+    function say(t) { msg.textContent = t; msg.hidden = false; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = f.email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('Please enter a valid email address.'); f.email.focus(); return; }
+      var to = f.getAttribute('action');
+      if (!to) {
+        say('Your email is opening with the request filled in. Send it and we will add you.');
+        location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
+        return;
+      }
+      var data = new FormData(); data.append('email', em);
+      f.querySelector('button').disabled = true;
+      fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
+        say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
+      }).catch(function () {
+        say('That did not go through. Please try again, or write to contact@perfectstates.com.');
+      }).then(function () { f.querySelector('button').disabled = false; });
+    });
+  });
+})();</script>
+</body>
+</html>
