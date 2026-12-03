@@ -294,7 +294,7 @@ SCRIPT = r'''
       var to = f.getAttribute('action');
       if (!to) {
         say('Your email is opening with the request filled in. Send it and we will add you.');
-        location.href = 'mailto:contact@perfectnations.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
+        location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
         return;
       }
       var data = new FormData(); data.append('email', em);
@@ -302,7 +302,7 @@ SCRIPT = r'''
       fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
         say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
       }).catch(function () {
-        say('That did not go through. Please try again, or write to contact@perfectnations.com.');
+        say('That did not go through. Please try again, or write to contact@perfectstates.com.');
       }).then(function () { f.querySelector('button').disabled = false; });
     });
   });
@@ -524,7 +524,7 @@ def about():
 </section>''' % (PN, PN)
 
 
-CONTACT_TO = 'contact@perfectnations.com'
+CONTACT_TO = 'contact@perfectstates.com'
 TOPICS = ['A state blueprint', 'A briefing for my state', 'A partnership', 'Press', 'Something else']
 
 
@@ -551,7 +551,7 @@ def contact():
   </form>
   <p class="ps-ct__ok" id="ps-ct-ok" role="status" hidden>Your email is opening, addressed to Perfect States. If nothing opens, write to <a href="mailto:%s">%s</a>.</p>
   <h2>Prefer your own email?</h2>
-  <p>Write to <a href="mailto:%s?subject=Perfect%%20States">%s</a> with Perfect States in the subject. Every letter is read in full.</p>
+  <p>Write to <a href="mailto:%s">%s</a>. Every letter is read in full.</p>
   <p>Perfect States is a subsidiary of Perfect Nations LLC.</p>
 </section>
 <script>

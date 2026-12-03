@@ -299,7 +299,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
       var to = f.getAttribute('action');
       if (!to) {
         say('Your email is opening with the request filled in. Send it and we will add you.');
-        location.href = 'mailto:contact@perfectnations.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
+        location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
         return;
       }
       var data = new FormData(); data.append('email', em);
@@ -307,7 +307,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
       fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
         say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
       }).catch(function () {
-        say('That did not go through. Please try again, or write to contact@perfectnations.com.');
+        say('That did not go through. Please try again, or write to contact@perfectstates.com.');
       }).then(function () { f.querySelector('button').disabled = false; });
     });
   });
