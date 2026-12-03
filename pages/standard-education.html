@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE SEVEN STANDARDS - Education - v1.4 - 2026-11-29
+PERFECT NATIONS - THE SEVEN STANDARDS - Education - v1.5 - 2026-11-29
 Served live from GitHub (pages/standard-education.html) by the Perfect Nations Live Pages plugin on /education/, in
 place of the Custom HTML block whose root id is pn-std-education. BUILT by tools/build_standards.py from
 src/standard.html and data/standards/education.json; do not edit the built file.
@@ -15,6 +15,8 @@ v1.1 (29 Nov 2026), Preeti Sinha, Founder: count by purpose, label by fuel. Ener
 v1.2 (29 Nov 2026), Preeti Sinha, Founder: the seven standards are BASE, Basic Standards for Everyone: each page
   is "BASE n", carries the matching UN Sustainable Development Goal, and the strip of standards ends with Enablers
   (/enablers/), the development deals that serve no BASE standard directly.
+v1.5 (3 Dec 2026), Preeti Sinha, Founder: Perfect Capita and BASE are one page in the header and footer: the word BASE
+  at the start of the strip of standards opens BASE on the Perfect Capita page (/perfect-capita/#pq-base).
 Ground: Earthrise profile, ivory data, Earthrise Depth close. Gold only for actions and sourced money figures.
 =========================================================================== -->
 <style>
@@ -47,7 +49,9 @@ Ground: Earthrise profile, ivory data, Earthrise Depth close. Gold only for acti
 #pn-std-education .st-wave{ position:absolute; z-index:-1; right:0; top:0; width:min(62vw,820px); height:100%; opacity:.9; pointer-events:none; }
 #pn-std-education .st-crumbs{ display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
 #pn-std-education .st-crumbs::-webkit-scrollbar{ display:none; }
-#pn-std-education .st-crumbs b{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--g); margin-right:8px; white-space:nowrap; }
+#pn-std-education .st-crumbs b, #pn-std-education .st-crumbs a.st-base{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--g); margin-right:8px; white-space:nowrap; text-decoration:none; }
+#pn-std-education .st-crumbs a.st-base{ display:inline-flex; align-items:center; min-height:34px; border-bottom:1px solid rgba(var(--grgb),.5); }
+#pn-std-education .st-crumbs a.st-base:hover{ color:var(--fg); border-bottom-color:var(--fg); }
 #pn-std-education .st-chip{
   flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px;
   border:1px solid var(--hair); font-family:var(--hd); font-size:.82rem; font-weight:600; letter-spacing:.04em;
@@ -265,7 +269,7 @@ body.admin-bar #pn-std-education .st-tabs{ top:32px; }
   <header class="st-top">
     <canvas class="st-wave" aria-hidden="true"></canvas>
     <div class="st-in">
-      <nav class="st-crumbs" aria-label="BASE, the seven standards"><b>BASE</b><a class="st-chip" href="https://perfectnations.com/food/"><i>1</i>Food</a><a class="st-chip" href="https://perfectnations.com/water/"><i>2</i>Water</a><a class="st-chip" href="https://perfectnations.com/shelter/"><i>3</i>Shelter</a><a class="st-chip" href="https://perfectnations.com/energy/"><i>4</i>Energy</a><span class="st-chip" aria-current="page"><i>5</i>Education</span><a class="st-chip" href="https://perfectnations.com/health/"><i>6</i>Health</a><a class="st-chip" href="https://perfectnations.com/livelihood/"><i>7</i>Livelihood</a><a class="st-chip" href="https://perfectnations.com/enablers/"><i>+</i>Enablers</a></nav>
+      <nav class="st-crumbs" aria-label="BASE, the seven standards"><a class="st-base" href="https://perfectnations.com/perfect-capita/#pq-base" aria-label="BASE, the seven standards, on Perfect Capita">BASE</a><a class="st-chip" href="https://perfectnations.com/food/"><i>1</i>Food</a><a class="st-chip" href="https://perfectnations.com/water/"><i>2</i>Water</a><a class="st-chip" href="https://perfectnations.com/shelter/"><i>3</i>Shelter</a><a class="st-chip" href="https://perfectnations.com/energy/"><i>4</i>Energy</a><span class="st-chip" aria-current="page"><i>5</i>Education</span><a class="st-chip" href="https://perfectnations.com/health/"><i>6</i>Health</a><a class="st-chip" href="https://perfectnations.com/livelihood/"><i>7</i>Livelihood</a><a class="st-chip" href="https://perfectnations.com/enablers/"><i>+</i>Enablers</a></nav>
       <div class="st-prof">
         <div class="st-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13c-5-4-11-5-17-4v27c6-1 12 0 17 4 5-4 11-5 17-4V9c-6-1-12 0-17 4Z"/><path d="M24 13v27"/></svg></div>
         <div>

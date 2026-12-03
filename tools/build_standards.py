@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
 import concepts as CONCEPTS  # noqa: E402  (the Concepts Perfect Nations proposes, tools/concepts.py)
-VERSION = '1.4'  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
+VERSION = '1.5'  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
