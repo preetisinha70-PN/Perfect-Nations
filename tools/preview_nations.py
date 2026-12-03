@@ -132,10 +132,19 @@ def main():
                             fp = Path(args.overlay) / m.group(1)
                         if fp.exists():
                             body = fp.read_bytes()
-                            note(url, body, 'data')
-                            return r.fulfill(status=200, body=body, content_type='application/json')
+                            # pictures from the repository (the symbols, the globe) keep their own type
+                            ext = fp.suffix.lower()
+                            ctype = {'.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}.get(ext, 'application/json')
+                            note(url, body, 'img' if ctype.startswith('image/') else 'data')
+                            return r.fulfill(status=200, body=body, content_type=ctype)
                         note(url, b'', 'data')
                         return r.fulfill(status=404, body='')
+                    fm = re.search(r'cdn\.jsdelivr\.net/npm/flag-icons@[^/]+/(flags/[^?#]+)', url)
+                    if fm and libs and (libs / 'node_modules/flag-icons' / fm.group(1)).exists():
+                        # the flags of the national symbols strip (npm install flag-icons@7.6.0 in the --libs folder)
+                        body = (libs / 'node_modules/flag-icons' / fm.group(1)).read_bytes()
+                        note(url, body, 'img')
+                        return r.fulfill(status=200, body=body, content_type='image/svg+xml')
                     if 'cdn.jsdelivr.net/npm/globe.gl' in url and globe_js and globe_js.exists():
                         body = globe_js.read_bytes()
                         note(url, body, 'js')

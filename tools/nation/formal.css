@@ -142,3 +142,69 @@
 #R .bpf-src .bpx-dn{ color:var(--tc); }
 #R .bpf-wire a.bpx-ext{ font-family:inherit; font-size:.86rem; font-weight:400; line-height:1.3; font-style:italic; color:var(--inkd); }
 #R .bpf-wire a.bpx-ext:hover{ text-decoration:none; color:var(--er); }
+
+/* ---------- v16.5 the flagship formal blueprint (Barbados first; Preeti Sinha, Founder, 3 Dec 2026) ---------- */
+/* the milestone in the National Day band, between the leader and the day */
+#R .bpf-ms{ display:flex; flex-direction:column; align-items:center; text-align:center; margin-left:auto; padding:4px clamp(14px,2.2vw,30px); border-left:1px solid rgba(var(--grgb),.28); border-right:1px solid rgba(var(--grgb),.28); }
+#R .bpf-ms__k{ display:block; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--g); }
+#R .bpx-nd .bpf-ms b{ font-size:clamp(1rem,1.3vw,1.18rem); white-space:nowrap; }
+
+/* the nation's record: its landmarks on one gold line, the newest an Earthrise card */
+#R .bpf-rec{ background:radial-gradient(48% 60% at 96% 0%, rgba(227,194,88,.16) 0%, rgba(227,194,88,0) 70%), radial-gradient(40% 60% at 0% 100%, rgba(11,61,69,.06) 0%, rgba(11,61,69,0) 70%), linear-gradient(180deg,#F7F0DF 0%,#F4ECD8 60%,#F1E7D0 100%); }
+#R .bpf-rec__head{ align-items:end; }
+#R ol.bpf-tl{ position:relative; list-style:none; margin:clamp(18px,3vh,30px) 0 0; padding:22px 0 0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; counter-reset:none; }
+#R ol.bpf-tl::before{ content:""; position:absolute; left:0; right:0; top:6px; height:2px; background:linear-gradient(90deg, rgba(227,194,88,.25), var(--g) 18%, var(--g) 82%, rgba(227,194,88,.25)); }
+#R .bpf-tl li{ position:relative; margin:0; padding:16px 16px 14px; border-radius:16px; background:#FFFDF8; border:1px solid rgba(16,38,43,.12); box-shadow:0 6px 16px rgba(16,38,43,.06); display:flex; flex-direction:column; gap:4px; min-width:0; }
+#R .bpf-tl li::before{ content:""; position:absolute; left:16px; top:-22px; width:10px; height:10px; border-radius:50%; background:var(--g); box-shadow:0 0 0 3px #F4ECD8, 0 0 0 4px rgba(11,61,69,.45); }
+#R .bpf-tl__y{ font-family:var(--hd); font-size:clamp(1.6rem,2.2vw,2.1rem); font-weight:700; line-height:1; letter-spacing:-.01em; color:var(--er); }
+#R b.bpf-tl__fig{ font-family:var(--hd); font-size:clamp(1.25rem,1.6vw,1.5rem); font-weight:700; line-height:1.05; color:var(--gd); }
+#R .bpf-tl h3{ margin:2px 0 0; font-family:var(--hd); font-size:1.08rem; font-weight:600; line-height:1.12; letter-spacing:0; text-transform:none; color:var(--er) !important; }
+#R .bpf-tl p{ margin:2px 0 0; font-size:.9rem; line-height:1.42; color:var(--inkm); }
+#R .bpf-tl a{ margin-top:auto; padding-top:8px; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--er); text-decoration:none; }
+#R .bpf-tl a:hover{ text-decoration:underline; text-underline-offset:3px; }
+#R .bpf-tl li:last-child{ border-color:rgba(227,194,88,.55); box-shadow:0 18px 40px rgba(11,61,69,.28);
+  background:radial-gradient(90% 70% at 100% 0%, rgba(227,194,88,.2) 0%, rgba(227,194,88,0) 62%), linear-gradient(170deg,#12586A 0%,#0B3D45 46%,#082A30 100%); }
+#R .bpf-tl li:last-child .bpf-tl__y{ color:#F5F1E8; }
+#R .bpf-tl li:last-child b.bpf-tl__fig{ color:var(--g); }
+#R .bpf-tl li:last-child h3{ color:#F5F1E8 !important; }
+#R .bpf-tl li:last-child p{ color:rgba(245,241,232,.84); }
+#R .bpf-tl li:last-child a{ color:var(--g); }
+#R .bpf-tl li:last-child::before{ width:14px; height:14px; left:14px; top:-24px; box-shadow:0 0 0 3px #F4ECD8, 0 0 0 5px rgba(227,194,88,.6), 0 0 18px rgba(227,194,88,.8); }
+
+/* the seven stars on the flagship: one line that leads with what is met */
+#R .bpf-pc__lead{ margin:12px 0 0; max-width:40ch; font-family:var(--hd); font-weight:500; font-size:clamp(1.15rem,1.5vw,1.36rem); line-height:1.22; color:var(--er); }
+#R .bpf-pc__go{ display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:12px; }
+#R .bpf-pc .bpx-how > summary{ font-family:var(--hd); }
+
+/* the Data Room without the gap card, and Government Access */
+#R .bpf-dr__grid--solo{ grid-template-columns:minmax(0,1fr); }
+#R .bpf-dr__grid--solo ul.bpf-rooms{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+#R .bpf-gov{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:16px 0 0; padding:14px 18px; border-radius:14px; border:1px dashed rgba(227,194,88,.5); background:rgba(227,194,88,.06); }
+#R .bpf-gov b{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--g); }
+#R .bpf-gov span{ flex:1 1 280px; font-size:.95rem; line-height:1.4; color:rgba(245,241,232,.86); }
+#R .bpf-gov a{ font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--g); text-decoration:none; border-bottom:1px solid rgba(227,194,88,.6); }
+
+@media (max-width:1100px){
+  #R ol.bpf-tl{ grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:34px; }
+  #R ol.bpf-tl::before{ display:none; }
+  #R .bpf-tl li::before{ top:-16px; }
+  #R .bpf-tl li:last-child::before{ top:-18px; }
+  #R .bpf-dr__grid--solo ul.bpf-rooms{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px){
+  #R .bpf-ms{ order:3; flex:1 1 100%; flex-direction:row; align-items:baseline; justify-content:flex-start; gap:10px; margin-left:0; padding:8px 0 0; border:0; border-top:1px solid var(--hair); text-align:left; }
+  #R .bpx-nd .bpf-ms b{ font-size:.96rem; white-space:normal; }
+  #R .bpf-ms__k{ font-size:.58rem; flex:none; }
+  /* phones: the record becomes a swipe rail, like the assets and the enterprises */
+  #R ol.bpf-tl.bpx-rail{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:76%; gap:10px; margin-top:12px; padding-top:4px; }
+  #R ol.bpf-tl::before,#R .bpf-tl li::before{ display:none; }
+  #R .bpf-tl li{ padding:14px 14px 12px; }
+  #R .bpf-tl__y{ font-size:1.5rem; }
+  #R b.bpf-tl__fig{ font-size:1.2rem; }
+  #R .bpf-tl h3{ font-size:1rem; }
+  #R .bpf-tl p{ font-size:.86rem; }
+  #R .bpf-tl a{ padding-top:6px; }
+  #R .bpf-rec .bpx-swipe{ margin-top:10px; }
+  #R .bpf-dr__grid--solo ul.bpf-rooms{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #R .bpf-gov{ padding:12px 14px; }
+}
