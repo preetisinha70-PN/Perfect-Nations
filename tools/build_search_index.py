@@ -9,7 +9,9 @@ The index is built ONLY from the live files in this repository, the same files t
 WordPress, so no old page or post can turn up in a search. It holds, one line each:
 
   bp  the 195 National Blueprints                       data/blueprints.json, data/<nation>.json (hero line)
-  dl  every deal in the capital instruments registers   data/<nation>.json capital.register (tools/deals_index.py)
+  dl  every deal in the capital instruments registers   data/<nation>.json capital.register (tools/deals_index.py).
+                                                        LOCKED from 3 Dec 2026: the name, nation and date only;
+                                                        it opens /membership/ (the Deal Maker Portal)
   pl  the PN Pipeline: coming to market, falling due,   the free lines of pages/pipeline.html (five of each list
       comparable deals                                  from v1.5, as on /pipeline/). The whole record is sealed
                                                         (data/vault/pn-pipeline.sealed.json, from v1.4), so no
@@ -177,17 +179,18 @@ def build():
         add('bp', nidx[o['slug']], clean(o['name']), lead or 'The National Blueprint of %s.' % clean(o['name']), o['url'],
             extra=more(ALIAS.get(o['slug'], ''), 'national blueprint', regions.get(o.get('region', ''), '')))
 
-    # dl: every deal in the 195 capital instruments registers (fresh from the nation files)
+    # dl: every deal in the 195 capital instruments registers (fresh from the nation files). Preeti Sinha, Founder,
+    # 3 Dec 2026 ("In the search... all the deals appear accessible?", then "Yes"): every deal is a locked line, its name,
+    # nation and date only; the amount, terms, status and parties open in the Deal Maker Portal. Its hidden words are its
+    # nation's, its standards and the kind of funder, never the funders' names or the terms.
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     deals = di.build(today)
     ca = load('data/capital-architecture.json')
     cats = {c['cat']: c['label'] for c in ca['record']['by']}
     for x in deals:
         ni = nidx.get(x['nation'], -1)
-        url = (n[ni][2] if ni >= 0 else x['url_of_nation']) + '#bp-register'
-        line = ' · '.join(p for p in [x['status'], clean(x['detail'])] if p)
-        add('dl', ni, x['deal'], line, url, x['date'], x['amount'] if x['money'] or x['amount'] else '',
-            extra=more(' '.join(x['funders']), cats.get(x['type'], x['type']), ' '.join(x['standards']), x['enabler']))
+        add('dl', ni, x['deal'], '', SITE + '/membership/', x['date'], '', 1,
+            extra=more(cats.get(x['type'], x['type']), ' '.join(x['standards']), x['enabler']))
 
     # pl: the PN Pipeline; only the free lines the page itself carries (the whole record is sealed since v1.4)
     with open(os.path.join(ROOT, 'pages', 'pipeline.html'), encoding='utf-8') as f:
@@ -312,7 +315,7 @@ def build():
                   'Portal: name, nation and product only.'),
         'site': SITE,
         'sections': SECTION,
-        'count': dict({'lines': len(rows), 'locked': locked, 'nations': len(n)}, **{g: count.get(g, 0) for g, _ in GROUPS}),
+        'count': dict({'lines': len(rows), 'locked': sum(1 for r in rows if r[7]), 'nations': len(n)}, **{g: count.get(g, 0) for g, _ in GROUPS}),
         'g': GROUPS,
         'regions': regions,
         'n': n,
