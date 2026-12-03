@@ -100,7 +100,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.5'  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
+VERSION = '15.6'  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, Founder, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
@@ -870,7 +870,7 @@ def capital(d, p):
         '<div class="bpx-cap__grid"><div id="bp-register"><p class="bpx-k">Capital already committed</p>'
         '<div class="bpx-filters" role="group" aria-label="Show lines by who provides them">%s</div>'
         '<ul class="bpx-irs" id="bp-irs">%s</ul><button type="button" class="bpx-showall" id="bp-showall"%s>Show all %d lines</button></div>'
-        '<div class="bpx-nw" id="bp-newswire"><div class="bpx-nw__h"><h3>The %s Newswire</h3>'
+        '<div class="bpx-nw" id="bp-newswire"><div class="bpx-nw__h"><h3>The Perfect Nations&#174; Wire &#183; %s</h3>'
         '<a class="bpx-link" href="https://perfectnations.com/state-of-nations/#sn-wire" target="_blank" rel="noopener noreferrer">The Solutions Wire</a></div>'
         # v15.4 (Preeti Sinha, Founder, 30 Nov 2026): Perfect Nations Intelligence, the seal of the logo, in
         # place of the Nation Steward card; How we research opens the About page
@@ -1550,7 +1550,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.6'  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.7'  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1567,13 +1567,13 @@ def hero_formal(d, p):
         '<section class="bpx-band bpx-er bpx-hero bpf-hero" aria-labelledby="bp-h1"><div class="bpx-in bpx-hero__grid">'
         '<div class="bpx-hero__head"><div class="bpx-kick"><span class="bpx-cup">%s</span><p class="bpx-eb">%s</p></div>'
         '<h1 class="bpx-h1%s" id="bp-h1">%s</h1><p class="bpx-hero__nation">%s</p>%s'
-        '<div class="bpx-btns bpf-ctas"><a class="bpx-btn" href="#bp-newswire">Read the %s Newswire</a>'
+        '<div class="bpx-btns bpf-ctas"><a class="bpx-btn" href="#bp-newswire">Read the Perfect Nations&#174; Wire</a>'
         # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "open Data room should be join as a deal-maker"
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/membership/">Join as a Deal Maker</a></div></div>'
         '<div class="bpx-globe-cell"><div class="bpx-globe" id="%s-globe" role="img" aria-label="%s, in gold on the globe">'
         '%s<canvas class="bpx-globe__still"></canvas><canvas class="bpx-globe__gl"></canvas></div></div>'
         '</div></section>'
-        % (cup(), ent(p['eyebrow']), long_name, ent(name), ent((d.get('hero') or {}).get('lead', '')), fig, ent(name),
+        % (cup(), ent(p['eyebrow']), long_name, ent(name), ent((d.get('hero') or {}).get('lead', '')), fig,
            p['slug'], ent(name), globe_svg(p['slug'], p['globe'])))
 
 
@@ -1602,7 +1602,7 @@ def newswire_formal(d, p):
     disclose = ''
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
-        '<div class="bpf-nw__top"><div><p class="bpx-eb">The %s Newswire</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
+        '<div class="bpf-nw__top"><div><p class="bpx-eb">The Perfect Nations&#174; Wire &#183; %s</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
         '<p class="bpx-lead">Every development loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>'
         '<ul class="bpf-wire">%s</ul>'
         # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Follow Barbados should be Get State of Nations - Free"

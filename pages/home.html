@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.12 - 2026-12-03
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.13 - 2026-12-03
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -3129,7 +3129,8 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
 //--></script>
 <!-- ======== part: pages/home-capital-wire.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01b - THE CAPITAL WIRE - v2.2 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 01b - THE PERFECT NATIONS(R) WIRE - v2.3 - 2026-12-03
+v2.3 (Preeti Sinha, Founder, 3 Dec 2026: "Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire"): the tape is the Perfect Nations(R) Wire; on phones its label takes two lines.
 v2.2 (homepage v16.0, 2 Dec 2026), Preeti Sinha, Founder: one count on the homepage, the platform's: "platform
   section says 2,938 deals in 195 nations". tools/build_home.py writes the deal index count into data-count (and the
   static text), and the tape shows it in place of the count in data/ticker.json; without data-count (other pages)
@@ -3250,7 +3251,8 @@ earlier Section 01 the button still scrolls up to the planet.
 @media (max-width:640px){
   #pn-tick{ --bar:46px; }
   #pn-tick .cw-lab{ padding:0 10px; }
-  #pn-tick .cw-lab b{ font-size:.62rem; letter-spacing:.16em; }
+  #pn-tick .cw-lab b{ font-size:.58rem; letter-spacing:.12em; line-height:1.15; white-space:nowrap; }
+  #pn-tick .cw-lab b span{ display:block; }
   #pn-tick .cw-lab i{ font-size:.52rem; letter-spacing:.14em; }
   #pn-tick .cw-i{ gap:7px; padding:0 14px; }
   #pn-tick .cw-n{ font-size:.62rem; letter-spacing:.12em; }
@@ -3290,7 +3292,7 @@ earlier Section 01 the button still scrolls up to the planet.
 
 <div id="pn-tick" data-count="2,960 deals &#183; 195 nations" data-src="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/ticker.json" data-mirror="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/ticker.json">
   <div class="cw-bar">
-    <a class="cw-lab" href="https://perfectnations.com/state-of-nations/" aria-label="Capital Wire: open the full wire on State of Nations"><b>Capital Wire</b><i><span class="cw-dot" aria-hidden="true"></span>Live</i></a>
+    <a class="cw-lab" href="https://perfectnations.com/state-of-nations/" aria-label="Perfect Nations&#174; Wire: open it in full on State of Nations"><b>Perfect Nations&#174; <span>Wire</span></b><i><span class="cw-dot" aria-hidden="true"></span>Live</i></a>
     <div class="cw-view" role="region" aria-label="The newest capital markets deals for nations">
       <div class="cw-track">
         <ul class="cw-list" id="pnCwList">
@@ -3310,7 +3312,7 @@ earlier Section 01 the button still scrolls up to the planet.
       </div>
     </div>
     <div class="cw-stat"><b class="cw-cnt">2,960 deals &#183; 195 nations</b><span class="cw-upd">Updated 2 Dec, 7 pm</span></div>
-    <button class="cw-pause" type="button" aria-pressed="false" aria-label="Pause the Capital Wire"><span class="i-stop" aria-hidden="true">&#10073;&#10073;</span><span class="i-play" aria-hidden="true">&#9654;</span></button>
+    <button class="cw-pause" type="button" aria-pressed="false" aria-label="Pause the Perfect Nations&#174; Wire"><span class="i-stop" aria-hidden="true">&#10073;&#10073;</span><span class="i-play" aria-hidden="true">&#9654;</span></button>
   </div>
   <div class="cw-meta"><b class="cw-cnt">2,960 deals &#183; 195 nations</b><span class="cw-upd">Updated 2 Dec, 7 pm</span></div>
   <div class="cw-card" id="pnCwCard" role="region" aria-label="The chosen deal" aria-live="polite">
@@ -3473,7 +3475,7 @@ earlier Section 01 the button still scrolls up to the planet.
   pauseBtn.addEventListener('click', function(){
     var p = root.classList.toggle('is-paused');
     pauseBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    pauseBtn.setAttribute('aria-label', p ? 'Play the Capital Wire' : 'Pause the Capital Wire');
+    pauseBtn.setAttribute('aria-label', p ? 'Play the Perfect Nations\u00ae Wire' : 'Pause the Perfect Nations\u00ae Wire');
   });
 
   /* no motion off screen or in a hidden tab */
@@ -3545,7 +3547,8 @@ earlier Section 01 the button still scrolls up to the planet.
 </script>
 <!-- ======== part: pages/home-newswire.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE NEWSWIRE FOR DEVELOPMENT FINANCE - v1.5 - 2026-12-03
+PERFECT NATIONS - HOMEPAGE - SECTION 02 - STATE OF NATIONS, THE PERFECT NATIONS(R) WIRE FOR DEVELOPMENT FINANCE - v1.6 - 2026-12-03
+v1.6 (3 Dec 2026): The Perfect Nations(R) Wire for development finance, and Read the full Perfect Nations(R) Wire.
 v1.5 (3 Dec 2026), State of Nations v12.0: a deal read by a Perfect Nations Analysis says "Analysis No. N" and opens
   /state-of-nations/#analysis-N; the map carries [number, headline, link, Analysis number].
 v1.4 (homepage v16.7, 2 Dec 2026): the section shares its Deal Notes with the planet's deal card (Section 01 v9.2):
@@ -3798,7 +3801,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
   <div class="pnnw-in">
     <div class="pnnw-top">
       <p class="pnnw-eb"><span class="pnnw-live"><i aria-hidden="true"></i>Live</span>State of Nations</p>
-      <h2 class="pnnw-h" id="pnnw-h">The newswire for <span>development finance.</span></h2>
+      <h2 class="pnnw-h" id="pnnw-h">The Perfect Nations&#174; Wire for <span>development finance.</span></h2>
       <p class="pnnw-line">Every development loan, bond, grant and guarantee for every nation, as it is announced: who financed it, for what, and why it matters.</p>
     </div>
 
@@ -3817,7 +3820,7 @@ Part of the one-file homepage (pages/home.html, built by tools/build_home.py).
 
     <div class="pnnw-act">
       <a class="pnnw-btn pnnw-btn--gold" href="https://perfectnations.com/subscribe/">Get it every Monday</a>
-      <a class="pnnw-btn pnnw-btn--line" href="https://perfectnations.com/state-of-nations/">Read the full newswire</a>
+      <a class="pnnw-btn pnnw-btn--line" href="https://perfectnations.com/state-of-nations/">Read the full Perfect Nations&#174; Wire</a>
       <span class="pnnw-free">Free. One email a week.</span>
     </div>
   </div>

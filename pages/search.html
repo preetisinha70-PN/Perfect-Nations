@@ -1,8 +1,9 @@
 <!-- ===========================================================================
-PERFECT NATIONS - SEARCH - v1.1 - 2026-12-03
+PERFECT NATIONS - SEARCH - v1.2 - 2026-12-03
 Served live from GitHub (pages/search.html) by the Perfect Nations Live Pages plugin on /search/, in place of the
 Custom HTML block whose root id is pn-search. BUILT by tools/build_search.py from src/search.html and the design of
 src/standard.html; do not edit the built file.
+v1.2 (Preeti Sinha, Founder, 3 Dec 2026: "Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire"): the Capital Wire and the Newswires are one group, the Perfect Nations(R) Wire.
 v1.1 (3 Dec 2026), Preeti Sinha, Founder: "In the search... all the deals appear accessible?", then "Yes" to locking
   them. Every deal in the capital instruments registers is a locked line: its name, nation and date, with the Deal
   Maker Portal lock and Join; the amount, terms, status and parties are no longer in data/search-index.json.
@@ -382,7 +383,7 @@ body.admin-bar #pn-search .st-tabs{ top:32px; }
         <div>
           <p class="st-eb">Search</p>
           <h1 class="st-h1">Search every deal</h1>
-          <p class="st-line">Deals, the Pipeline, Deal Notes, the Capital Wire and every Newswire, across 195 nations.</p>
+          <p class="st-line">Deals, the Pipeline, Deal Notes and the Perfect Nations&#174; Wire, across 195 nations.</p>
         </div>
       </div>
       <form class="sr-form" id="sr-form" action="https://perfectnations.com/search/" method="get" aria-label="Search Perfect Nations">
@@ -392,13 +393,13 @@ body.admin-bar #pn-search .st-tabs{ top:32px; }
         <button type="submit"><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9.5" cy="9.5" r="6.2"/><path d="M14.2 14.2 19 19"/></svg><span>Search</span></button>
       </form>
       <div class="sr-try" aria-label="Try a search"><span>Try</span><button type="button" data-q="Sukuk">Sukuk</button><button type="button" data-q="Blue bond">Blue bond</button><button type="button" data-q="Debt swap">Debt swap</button><button type="button" data-q="Guarantee">Guarantee</button><button type="button" data-q="Geothermal">Geothermal</button><button type="button" data-q="World Bank">World Bank</button></div>
-      <div class="st-kpis"><div class="st-kpi"><b data-k="lines">7,598</b><span>lines on record, all searchable</span></div><div class="st-kpi"><b data-k="dl">2,960</b><span>deals on record; their terms in the Deal Maker Portal</span></div><div class="st-kpi"><b data-k="pl">15</b><span>Pipeline lines free; every line in the Deal Maker Portal</span></div><div class="st-kpi"><b data-k="news">2,188</b><span>Newswire and Capital Wire items</span></div></div>
+      <div class="st-kpis"><div class="st-kpi"><b data-k="lines">7,598</b><span>lines on record, all searchable</span></div><div class="st-kpi"><b data-k="dl">2,960</b><span>deals on record; their terms in the Deal Maker Portal</span></div><div class="st-kpi"><b data-k="pl">15</b><span>Pipeline lines free; every line in the Deal Maker Portal</span></div><div class="st-kpi"><b data-k="news">2,188</b><span>Perfect Nations&#174; Wire items</span></div></div>
       <p class="st-asof" id="sr-asof">Built only from the live Perfect Nations record, updated 3 Dec 2026. Every line opens where it lives on the site.</p>
     </div>
   </header>
 
   <nav class="st-tabs" aria-label="Results by kind">
-    <div class="st-in" id="sr-tabs" role="group" aria-label="Show results of one kind"><button class="sr-tab" type="button" data-g="all" data-l="all" aria-pressed="true">All <em>7,598</em></button><button class="sr-tab" type="button" data-g="bp" data-l="Blueprints" aria-pressed="false">Blueprints <em>195</em></button><button class="sr-tab" type="button" data-g="dl" data-l="Deals" aria-pressed="false">Deals <em>2,960</em></button><button class="sr-tab" type="button" data-g="pl" data-l="Pipeline" aria-pressed="false">Pipeline <em>15</em></button><button class="sr-tab" type="button" data-g="dn" data-l="Deal Notes" aria-pressed="false">Deal Notes <em>40</em></button><button class="sr-tab" type="button" data-g="wi" data-l="Capital Wire" aria-pressed="false">Capital Wire <em>214</em></button><button class="sr-tab" type="button" data-g="co" data-l="Concepts" aria-pressed="false">Concepts <em>1</em></button><button class="sr-tab" type="button" data-g="nw" data-l="Newswire" aria-pressed="false">Newswire <em>1,974</em></button><button class="sr-tab" type="button" data-g="in" data-l="Instruments" aria-pressed="false">Instruments <em>81</em></button><button class="sr-tab" type="button" data-g="fu" data-l="Funders" aria-pressed="false">Funders <em>127</em></button><button class="sr-tab" type="button" data-g="iv" data-l="Innovators" aria-pressed="false">Innovators <em>22</em></button><button class="sr-tab" type="button" data-g="en" data-l="Enterprises" aria-pressed="false">Enterprises <em>907</em></button><button class="sr-tab" type="button" data-g="as" data-l="Assets" aria-pressed="false">Assets <em>973</em></button><button class="sr-tab" type="button" data-g="pg" data-l="Pages" aria-pressed="false">Pages <em>89</em></button></div>
+    <div class="st-in" id="sr-tabs" role="group" aria-label="Show results of one kind"><button class="sr-tab" type="button" data-g="all" data-l="all" aria-pressed="true">All <em>7,598</em></button><button class="sr-tab" type="button" data-g="bp" data-l="Blueprints" aria-pressed="false">Blueprints <em>195</em></button><button class="sr-tab" type="button" data-g="dl" data-l="Deals" aria-pressed="false">Deals <em>2,960</em></button><button class="sr-tab" type="button" data-g="pl" data-l="Pipeline" aria-pressed="false">Pipeline <em>15</em></button><button class="sr-tab" type="button" data-g="dn" data-l="Deal Notes and Analysis" aria-pressed="false">Deal Notes and Analysis <em>40</em></button><button class="sr-tab" type="button" data-g="wi" data-l="Perfect Nations&#174; Wire" aria-pressed="false">Perfect Nations&#174; Wire <em>2,188</em></button><button class="sr-tab" type="button" data-g="co" data-l="Concepts" aria-pressed="false">Concepts <em>1</em></button><button class="sr-tab" type="button" data-g="in" data-l="Instruments" aria-pressed="false">Instruments <em>81</em></button><button class="sr-tab" type="button" data-g="fu" data-l="Funders" aria-pressed="false">Funders <em>127</em></button><button class="sr-tab" type="button" data-g="iv" data-l="Innovators" aria-pressed="false">Innovators <em>22</em></button><button class="sr-tab" type="button" data-g="en" data-l="Enterprises" aria-pressed="false">Enterprises <em>907</em></button><button class="sr-tab" type="button" data-g="as" data-l="Assets" aria-pressed="false">Assets <em>973</em></button><button class="sr-tab" type="button" data-g="pg" data-l="Pages" aria-pressed="false">Pages <em>89</em></button></div>
   </nav>
 
   <section class="st-band sr-band" id="sr-results" aria-labelledby="sr-h">
@@ -446,7 +447,7 @@ body.admin-bar #pn-search .st-tabs{ top:32px; }
   var SITE = 'https://perfectnations.com';
   var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
   var STEP = PHONE ? 20 : 40;
-  var KIND = { bp: 'Blueprint', dl: 'Deal', pl: 'Pipeline', dn: 'Deal Note', wi: 'Capital Wire', co: 'Concept', nw: 'Newswire',
+  var KIND = { bp: 'Blueprint', dl: 'Deal', pl: 'Pipeline', dn: 'Deal Note', wi: 'Perfect Nations\u00ae Wire', co: 'Concept', nw: 'Perfect Nations\u00ae Wire',
     'in': 'Instrument', fu: 'Funder', iv: 'Innovator', en: 'Enterprise', as: 'Asset', pg: 'Page' };
   var FRESH = { dl: 1, pl: 1, dn: 1, wi: 1, co: 1, nw: 1 };   /* what the newest on record is made of */
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
