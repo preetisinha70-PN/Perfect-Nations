@@ -1202,6 +1202,26 @@ def solutions(d, p, sbn, son):
            ent(name), more, ' has-stack' if stack else '', cards, stack))
 
 
+def letter_blueprint(d, p):
+    """v16.12 (Preeti Sinha, Founder, 3 Dec 2026: "put the blueprint solution into the letter and give it a title like
+    the blueprint in the letter"): the Letter carries the nation's approved Concept as a blueprint panel, The <Nation>
+    Blueprint over the Concept's title, in the Letter's own words (letter.blueprint in tools/nation/<slug>.json:
+    concept, text, first), with Read the Concept to the Concept on the same page. No approved Concept, no panel."""
+    bp = (p.get('letter') or {}).get('blueprint') or {}
+    if not bp.get('text'):
+        return ''
+    import concepts as CONCEPTS
+    name = d['nation']
+    c = next((x for x in CONCEPTS.for_nation(name) if int(x['no']) == int(bp.get('concept') or 0)), None)
+    if not c:
+        return ''
+    first = ('<p class="bpf-lbp__f"><b>The first step</b>%s</p>' % ent(bp['first'])) if bp.get('first') else ''
+    return ('<aside class="bpf-lbp" aria-labelledby="bp-lbp-h"><p class="bpf-lbp__k"><span>The %s Blueprint</span><span>%s</span></p>'
+            '<h3 class="bpf-lbp__h" id="bp-lbp-h">%s</h3><p class="bpf-lbp__p">%s</p>%s'
+            '<a class="bpf-lbp__go" href="#%s">Read the Concept</a></aside>'
+            % (ent(name), ent(CONCEPTS.LABEL), ent(c['title']), ent(bp['text']), first, CONCEPTS.anchor(c['no'])))
+
+
 def letter(d, p):
     name = d['nation']
     pt_ = p.get('portrait') or {}
@@ -1229,12 +1249,12 @@ def letter(d, p):
         '<section class="bpx-band bpx-iv bpx-letter" id="bp-letter" aria-labelledby="bp-letter-h"><div class="bpx-in">'
         '<div class="bpx-letter__grid%s">%s'
         '<article class="bpx-sheet"><div class="bpx-sheet__lh"><span>Perfect Nations&#174; &#183; Letters to the Nations</span><span>%s</span></div>'
-        '<h2 class="bpx-sheet__dear" id="bp-letter-h">Dear %s,</h2>%s<p class="bpx-sheet__q">%s</p>'
+        '<h2 class="bpx-sheet__dear" id="bp-letter-h">Dear %s,</h2>%s%s<p class="bpx-sheet__q">%s</p>'
         '<div class="bpx-sheet__foot"><span class="bpx-sig">Yours in design,<b>Preeti Sinha</b><small>Founder, Perfect Nations</small></span>'
         '%s</div></article></div>'
         '</div></section>'
         % ('' if fig else ' bpx-letter__grid--solo', fig,
-           ent(name), ent(name), paras, raw(p['letter']['quote']), full))
+           ent(name), ent(name), paras, letter_blueprint(d, p), raw(p['letter']['quote']), full))
 
 
 def codesigner(s):
@@ -1563,7 +1583,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.11'  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.12'  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
