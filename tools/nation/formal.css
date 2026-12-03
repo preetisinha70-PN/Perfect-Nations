@@ -235,3 +235,21 @@
   #R .bpf-con__i{ font-size:.96rem; }
   #R .bpf-con__ft .bpx-btns .bpx-btn{ min-height:44px; }
 }
+
+/* v16.10: Already working in (nation), a rotating carousel: four cards in view on laptops, one and a bit on phones */
+#R .bpx-firms .bpx-ents.bpf-carousel{ display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - 30px) / 4); gap:10px;
+  overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
+#R .bpx-firms .bpx-ents.bpf-carousel::-webkit-scrollbar{ display:none; }
+#R .bpx-firms .bpx-ents.bpf-carousel > li{ scroll-snap-align:start; }
+#R .bpf-car{ display:flex; justify-content:flex-end; gap:8px; margin-top:10px; }
+#R .bpf-car[hidden]{ display:none; }
+#R .bpf-car__b{ min-width:44px; height:44px; padding:0 14px; border-radius:999px; border:1px solid rgba(16,38,43,.28); background:transparent; color:var(--ink);
+  font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+#R .bpf-car__b:hover, #R .bpf-car__b:focus-visible{ border-color:var(--ink); }
+@media (max-width:900px){
+  #R .bpx-firms .bpx-ents.bpf-carousel{ grid-auto-columns:calc((100% - 10px) / 2); }
+}
+@media (max-width:600px){
+  #R .bpx-firms .bpx-ents.bpf-carousel{ grid-auto-columns:78%; }
+  #R .bpf-car{ justify-content:space-between; }
+}

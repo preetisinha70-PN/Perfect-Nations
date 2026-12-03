@@ -1550,7 +1550,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.9'  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.10'  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1966,6 +1966,49 @@ FORMAL_JS = r'''(function(){
   var root = document.getElementById('%s'); if (!root) { return; }
   var b = root.querySelector('.bpf-all');
   if (b) { b.addEventListener('click', function(){ Array.prototype.forEach.call(root.querySelectorAll('.bpf-more'), function(li){ li.hidden = false; }); b.hidden = true; }); }
+  /* v16.10 (Preeti Sinha, Founder, 3 Dec 2026: "Can we have a carousel of rotating enterprises? I don't want to archive
+     anyone we've already found in the past."): Already working in the nation rotates, one card every 4.5 seconds, while
+     it is in view; it stops on hover, focus or touch, never moves for prefers-reduced-motion, and has Previous, Pause
+     and Next. Every enterprise stays in the list; the carousel only shows them in turn. */
+  var ents = root.querySelector('#bp-enterprises .bpx-ents');
+  if (ents) {
+    ents.classList.add('bpf-carousel');
+    var bar = document.createElement('div'); bar.className = 'bpf-car';
+    function mk(cls, label, text) { var x = document.createElement('button'); x.type = 'button'; x.className = cls; x.setAttribute('aria-label', label); x.textContent = text; bar.appendChild(x); return x; }
+    var prev = mk('bpf-car__b', 'Previous enterprise', '\u2190');
+    var hold = mk('bpf-car__b bpf-car__p', 'Pause the rotation', 'Pause');
+    var next = mk('bpf-car__b', 'Next enterprise', '\u2192');
+    ents.parentNode.insertBefore(bar, ents.nextSibling);
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var paused = reduce, over = false, seen = false, quiet = 0;
+    function setHold() { hold.textContent = paused ? 'Play' : 'Pause'; hold.setAttribute('aria-label', paused ? 'Play the rotation' : 'Pause the rotation'); hold.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
+    function moves() { return ents.scrollWidth > ents.clientWidth + 4; }
+    function step(d) {
+      var li = ents.querySelector('li'); if (!li) { return; }
+      var gap = parseFloat(window.getComputedStyle(ents).columnGap) || 10;
+      var w = li.getBoundingClientRect().width + gap, max = ents.scrollWidth - ents.clientWidth;
+      var x = ents.scrollLeft + d * w;
+      if (d > 0 && ents.scrollLeft >= max - 4) { x = 0; } else if (d < 0 && ents.scrollLeft <= 4) { x = max; }
+      ents.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function show() { bar.hidden = !moves(); }
+    setHold(); show();
+    window.addEventListener('resize', show);
+    prev.addEventListener('click', function () { quiet = Date.now() + 9000; step(-1); });
+    next.addEventListener('click', function () { quiet = Date.now() + 9000; step(1); });
+    hold.addEventListener('click', function () { paused = !paused; setHold(); });
+    ents.addEventListener('mouseenter', function () { over = true; });
+    ents.addEventListener('mouseleave', function () { over = false; });
+    ents.addEventListener('focusin', function () { over = true; });
+    ents.addEventListener('focusout', function () { over = false; });
+    ents.addEventListener('touchstart', function () { quiet = Date.now() + 12000; }, { passive: true });
+    if (window.IntersectionObserver) { new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(ents); } else { seen = true; }
+    window.setInterval(function () {
+      show();
+      if (paused || over || !seen || document.hidden || Date.now() < quiet || !moves()) { return; }
+      step(1);
+    }, 4500);
+  }
 })();'''
 
 
