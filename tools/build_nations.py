@@ -1550,7 +1550,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.7'  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.8'  # 16.8: Enter the Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1660,6 +1660,12 @@ def dataroom_formal(d, p, flagship=False):
         q = urllib.parse.quote(name)
         gov = ('<p class="bpf-gov"><b>Government Access</b><span>Ministries and agencies of the Government of %s: the full Data Room, free once verified.</span>'
                '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (ent(name), q))
+    # v16.8 (Preeti Sinha, Founder, 3 Dec 2026: "on the Barbados blueprint, there should be a button for me to enter the
+    # data room"): where the nation has its own Data Room page (pn-dr-<slug>, built by tools/build_data_room.py), the
+    # band opens it first. Everyone may enter: the first lines of each room are free, and members and administrators
+    # see the whole room there. The two portals follow as line buttons.
+    room_url = dataroom_url(slug)
+    enter = ('<a class="bpx-btn" href="%s">Enter the Data Room</a>' % ent(room_url)) if room_url else ''
     return (
         '<section class="bpx-band bpx-lg bpf-dr" id="bp-dataroom" aria-labelledby="bp-dr-h"><div class="bpx-in">'
         '<div class="bpf-dr__grid%s">%s<div class="bpf-dr__room"><p class="bpx-eb">The Data Room</p>'
@@ -1667,11 +1673,19 @@ def dataroom_formal(d, p, flagship=False):
         '<p class="bpx-lead">For those who will finance %s. The Observer Portal shows a first look; the Deal Maker Portal shows everything.</p>'
         '<ul class="bpf-rooms">%s</ul>'
         # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "first one join the observer portal second one join the deal maker portal"
-        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>'
+        '<div class="bpx-btns">%s<a class="bpx-btn%s" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div>%s</div></div>'
         '</div></section>'
         % (' bpf-dr__grid--solo' if not gap else '', gap, ent(name), ent(name),
-           ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms), gov))
+           ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms),
+           enter, ' bpx-btn--line' if enter else '', gov))
+
+
+def dataroom_url(slug):
+    """v16.8: the address of the nation's Data Room page, from pn-dr-<slug> in pages/manifest.json, or '' if it has none."""
+    man = json.loads((PAGES / 'manifest.json').read_text(encoding='utf-8'))
+    url = ((man.get('pages') or {}).get('pn-dr-' + slug) or {}).get('url') or ''
+    return url if url.startswith('https://perfectnations.com/') else ''
 
 
 SHOWN_ROWS = ('The challenge', 'The deal that shows it can work')
