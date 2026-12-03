@@ -100,7 +100,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.6'  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
+VERSION = '15.7'  # 15.7: 03 Perfect Capita, the seven stars, in place of 03 Solutions (Assets. Capital. Perfect Capita.), with BASE, the Basic Standards for Everyone (Preeti Sinha, Founder, 3 Dec 2026: "Anything called solutions as the page should now be called perfect capita")  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, Founder, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
@@ -348,6 +348,17 @@ def chip(n, label):
 
 def step_eb(n, verb, part, name):
     return '<p class="bpx-eb bpx-eb--step">%s<span><b>%s</b> &#183; %s &#183; %s</span></p>' % (chip(n, verb), verb, part, name)
+
+
+# v15.7 and v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "Anything called solutions as the page should now be called
+# perfect capita. So here number 3 should be perfect capita, the 7 stars. And add the terminology on BASE, B-A-S-E, as
+# the basic standards for everyone." The Solutions themselves (the ideas for each nation) keep their name.
+BASE_LINE = ('<p class="bpf-base"><b>BASE</b><span>Basic Standards for Everyone: food, water, shelter, energy, education, '
+             'health and livelihood.</span></p>')
+
+
+def step_pc():
+    return '<p class="bpx-eb bpx-eb--step">%s<span><b>Perfect Capita</b> &#183; The seven stars</span></p>' % chip('03', 'Perfect Capita')
 
 
 # ---------------------------------------------------------------- the seven standards
@@ -685,7 +696,7 @@ def what_we_do(d):
     q3 = 'Seven basic standards of living, star by star.%s' % ((' %s is furthest from reach today.' % lab(bind)) if bind else '')
     tiles = [('01', 'Assets', 'The cup', '#bp-assets', ART['cup'], q1),
              ('02', 'Capital', 'The laurels', '#bp-capital', ART['wreath'], q2),
-             ('03', 'Solutions', 'The seven stars', '#bp-pc', ART['stars'], q3)]
+             ('03', 'Perfect Capita', 'The seven stars', '#bp-pc', ART['stars'], q3)]  # v15.7: Perfect Capita, not Solutions
     lis = ''.join(
         '<li style="--i:%d"><a class="bpx-t" href="%s" aria-label="Step %s, %s: %s. %s">%s<span class="bpx-t__top"><span class="bpx-n">%s</span>'
         '<span class="bpx-t__v">%s</span></span><span class="bpx-t__p">%s</span><span class="bpx-t__q">%s</span></a></li>'
@@ -693,7 +704,7 @@ def what_we_do(d):
     return (
         '<section class="bpx-band bpx-iv bpx-do" id="bp-do" aria-labelledby="bp-do-h"><div class="bpx-in">'
         '<div class="bpx-do__head"><div><p class="bpx-eb">What we do for %s</p>'
-        '<h2 class="bpx-h2 bpx-do__h" id="bp-do-h"><span>Assets.</span> <span>Capital.</span> <span>Solutions.</span></h2></div>'
+        '<h2 class="bpx-h2 bpx-do__h" id="bp-do-h"><span>Assets.</span> <span>Capital.</span> <span>Perfect Capita.</span></h2></div>'
         '<p class="bpx-lead">Perfect Nations is a development finance platform.</p></div>'
         '<ol class="bpx-map" aria-label="The three steps for %s, one for each part of the logo">%s</ol>'
         '<div class="bpx-all">%s<p><b>The whole logo:</b> a Perfect Nation, where every citizen has all seven basic standards '
@@ -1172,6 +1183,8 @@ def solutions(d, p, sbn, son):
     return (
         '<section class="bpx-band bpx-dp bpx-pc" id="bp-pc" aria-labelledby="bp-pcx-h"><div class="bpx-in">'
         '<div class="bpx-pc__grid"><div class="bpx-pc__head">%s<h2 class="bpx-h2" id="bp-pcx-h">Perfect %s, <em>star by star.</em></h2>'
+        # v15.7: BASE, the Basic Standards for Everyone (as BASE_LINE)
+        '<p class="bpf-base"><b>BASE</b><span>Basic Standards for Everyone: food, water, shelter, energy, education, health and livelihood.</span></p>'
         '<p class="bpx-pc__def"><b>Perfect Capita</b> %s</p>'
         '<a class="bpx-link" href="https://perfectnations.com/perfect-capita/" target="_blank" rel="noopener noreferrer">How Perfect Capita works</a></div>'
         '<div class="bpx-pc__sky">%s%s<p class="bpx-pc__cap">Tap a star for its figure and source.</p></div>'
@@ -1184,7 +1197,7 @@ def solutions(d, p, sbn, son):
         '<div class="bpx-sols-go">%s<a class="bpx-link" href="https://perfectnations.com/state-of-nations/#sn-solutions" target="_blank" rel="noopener noreferrer">All Solutions</a></div></div>'
         '<p class="bpx-swipe" aria-hidden="true">Swipe for every Solution</p><div class="bpx-solset%s"><ul class="bpx-sols bpx-rail" id="bp-sols">%s</ul>%s</div></div>'
         '</div></section>'
-        % (step_eb('03', 'Solutions', 'The seven stars', 'Perfect Capita'), ent(name), ent(plain(p['capita'].get('pc_text')).replace('The yearly', 'is the yearly', 1)),
+        % (step_pc(), ent(name), ent(plain(p['capita'].get('pc_text')).replace('The yearly', 'is the yearly', 1)),
            stars_svg(name, g, bind), call, price, ent(name), ''.join(tiles), ent(p['capita']['est']), ent(p['capita']['measures']),
            ent(name), more, ' has-stack' if stack else '', cards, stack))
 
@@ -1550,7 +1563,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.10'  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.11'  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1649,7 +1662,7 @@ def dataroom_formal(d, p, flagship=False):
     # v16.3: the Solutions leave the Data Room: the approved ones are Concepts, free (concepts_formal)
     rooms = [('Capital already committed', 'Who already finances %s, line by line, as a spreadsheet' % name, '%d lines' % n_lines),
              ('The Living Line', 'Food, water, shelter, energy, education, health and livelihood', '7 standards'),
-             ('The asset ledger', 'What %s owns, with its source' % name, '%d assets' % n_assets)]
+             ('The Asset Ledger', 'What %s owns, with its source' % name, '%d assets' % n_assets)]  # v16.11: "Capitalize A and L" (Preeti Sinha, 3 Dec 2026)
     gov = ''
     if flagship:
         # v16.5: on the flagship the seven stars carry the gap, so the Data Room opens with its rooms alone
@@ -1670,7 +1683,7 @@ def dataroom_formal(d, p, flagship=False):
         for t, s, c in rooms:
             if t == 'Capital already committed' and n_cap:
                 c = '%d lines' % n_cap
-            elif t == 'The asset ledger' and n_al:
+            elif t == 'The Asset Ledger' and n_al:
                 c = '%d assets' % n_al
             elif t == 'The PN Pipeline' and (n_c or n_b or n_p):
                 s = 'What is coming to market for %s, what has closed, and peer deals' % name
@@ -1799,6 +1812,26 @@ def concepts_formal(d, son):
         % (ent(name), ent(the_name(name)), ''.join(cards)))
 
 
+def brief_formal(d):
+    """v16.11 (Preeti Sinha, Founder, 3 Dec 2026): the <Nation> Blueprint in brief, from data/<slug>.json (key brief),
+    on the flagship after the National Day band: one paragraph, a link to the Data Room and the sources. The Living
+    Line figures stay in the Data Room for members ("Hide them"). Empty if the nation has no brief."""
+    b = d.get('brief') or {}
+    if not (b.get('heading') and b.get('text')):
+        return ''
+    link = b.get('link') or {}
+    go = ('<a class="bpx-link" href="%s">%s</a>' % (ent(https(link['url'])), ent(link.get('text') or 'The Data Room'))) if ok_https(link.get('url')) else ''
+    srcs = ' &#183; '.join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(x['url'])), ent(x.get('text') or 'Source'))
+                           for x in b.get('sources') or [] if ok_https(x.get('url')))
+    return (
+        '<section class="bpx-band bpx-iv bpf-brief" id="bp-brief" aria-labelledby="bp-brief-h"><div class="bpx-in bpf-brief__in">'
+        '<div class="bpf-brief__head"><p class="bpx-eb">%s</p><h2 class="bpx-h2" id="bp-brief-h">%s</h2></div>'
+        '<div class="bpf-brief__body"><p class="bpf-brief__t">%s</p>%s%s</div>'
+        '</div></section>'
+        % (ent(b.get('eyebrow') or 'In brief'), ent(b['heading']), ent(b['text']), go,
+           ('<p class="bpf-src bpf-brief__s">Sources: %s</p>' % srcs) if srcs else ''))
+
+
 def accord_formal(d, p, flagship=False):
     name, slug = d['nation'], p['slug']
     the_gap = 'the gap'
@@ -1818,12 +1851,12 @@ def accord_formal(d, p, flagship=False):
         '<use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/>'
         '</g></svg><span>Funders</span></div>'
         '<h2 class="bpx-h2" id="bp-acc-h">Financing Basic Standards of Living for All.</h2>'
-        '<p class="bpx-lead">Perfect Nations can convene the Government of %s and the funders who can close %s. '
-        '<a class="bpf-accord__ct" href="https://perfectnations.com/contact/?country=%s">Contact Perfect Nations</a>.</p>'
+        # v16.11 (Preeti Sinha, Founder, 3 Dec 2026): "just say contact Perfect Nations and take out that sentence"
+        '<p class="bpx-lead"><a class="bpf-accord__ct" href="https://perfectnations.com/contact/?country=%s">Contact Perfect Nations</a></p>'
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">I represent the Government</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?about=funders&amp;country=%s">I represent a funder</a></div>'
         '</div></section>'
-        % (ent(name), ent(name), ent(name), the_gap, q, q, q))
+        % (ent(name), ent(name), q, q, q))
 
 
 def close_formal(d, p):
@@ -1936,7 +1969,7 @@ def stars_formal(d, p):
         '</div></div></div></section>'
         # v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "Anything called solutions as the page should now be called perfect
         # capita. So here number 3 should be perfect capita, the 7 stars."
-        % ('<p class="bpx-eb bpx-eb--step">%s<span><b>Perfect Capita</b> &#183; The seven stars</span></p>' % chip('03', 'Perfect Capita'),
+        % (step_pc(),
            ent(name), ent(strength_line(g, bind)), stars_svg(name, g, bind), call, ent(name), ''.join(tiles)))
 
 
@@ -2038,6 +2071,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         # Concepts, enterprises, the Data Room with Government Access, the Blueprint band on the gap, the Letter and portrait
         hero_formal(d, p),
         protocol_band(d, slug, milestone_formal(p)),
+        brief_formal(d),
         newswire_formal(d, p),
         record_formal(d),
         assets(d, False),

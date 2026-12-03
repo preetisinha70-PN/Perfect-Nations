@@ -253,3 +253,19 @@
   #R .bpx-firms .bpx-ents.bpf-carousel{ grid-auto-columns:78%; }
   #R .bpf-car{ justify-content:space-between; }
 }
+
+/* v16.11: Perfect Nations(R) Intelligence, a slim Earthrise band across the Wire, the logo and the name in contrast */
+#R .bpf-nw__top{ grid-template-columns:minmax(0,1fr); }
+#R .bpf-stew.bpx-pni{ justify-self:stretch; gap:12px; padding:8px 16px; border-radius:10px; background:var(--er); border:0; box-shadow:none; }
+#R .bpx-band:not(.bpx-hero) .bpf-stew.bpx-pni .bpx-seal{ width:34px; height:34px; background:transparent; border:1.5px solid var(--g); color:var(--g); }
+#R .bpx-band:not(.bpx-hero) .bpf-stew.bpx-pni b{ font-size:1.05rem; letter-spacing:.02em; color:#F5F1E8; }
+/* v16.11: the (nation) Blueprint in brief */
+#R .bpf-brief__in{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:12px clamp(24px,4vw,60px); align-items:start; }
+#R .bpf-brief h2.bpx-h2{ margin-top:6px; font-size:clamp(1.8rem,3.2vw,2.8rem); }
+#R .bpf-brief__t{ margin:0; font-size:clamp(1.02rem,1.2vw,1.14rem); line-height:1.55; color:var(--ink); text-wrap:pretty; }
+#R .bpf-brief__body .bpx-link{ display:inline-flex; margin-top:14px; }
+#R .bpf-brief__s{ margin:12px 0 0; }
+#R .bpf-brief__s a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+@media (max-width:900px){
+  #R .bpf-brief__in{ grid-template-columns:minmax(0,1fr); }
+}
