@@ -1,40 +1,59 @@
 {
   "page": "pipeline-rules",
-  "updated": "2026-11-30",
-  "about": "The rules of the PN Pipeline (Preeti Sinha, Founder, 29 Nov 2026: \"build the PN Pipeline of most interest to investment banks to earn fees and those announced by sovereigns from all the 195 open blueprints\"). A deal joins the Pipeline when it is a product an investment bank arranges, and it is coming to market when its status says it has not closed. Read by tools/build_pn_pipeline.py; kept by the Pipeline Steward.",
+  "updated": "2026-12-03",
+  "about": "The rules of the PN Pipeline (Preeti Sinha, Founder, 29 Nov 2026: \"build the PN Pipeline of most interest to investment banks to earn fees and those announced by sovereigns from all the 195 open blueprints\"). A deal joins the Pipeline when it is a product an investment bank arranges, and it is coming to market when its status says it has not closed. Read by tools/build_pn_pipeline.py; kept by the Pipeline Steward. Since 3 Dec 2026 (Preeti Sinha, Founder: \"I only want deals that have a development finance aspects. ESG products. Not the general bond or treasury issuance of governments. Remove those.\"; \"Sustainable debt market\"; \"And other financings equity, impact funds, and more linked to development and esg\") the Pipeline holds development finance and ESG alone, in the products listed in \"pipeline\": GSS+ bonds and their frameworks, sustainable loans and debt-for-nature and development swaps always (\"always\"); bonds and loans only with a development bank, guarantee agency or export credit agency named in the deal or among its funders (\"with_development\", \"development\"); equity, impact funds and project finance with such an institution, or for one of the purposes in \"esg_purpose\" (\"with_development_or_purpose\"); never the deals in \"not_esg\". General government bonds and funding plans, buybacks and restructurings, and plain commercial loans are left out. Every deal is still read against all the products, in this order, so that a funding plan that mentions a green gilt stays a funding plan and is left out.",
   "products": [
     {
-      "key": "lm",
-      "label": "Liability management and swaps",
-      "short": "Buybacks, exchanges and debt swaps",
-      "match": "\\b(buy-?backs?|bought back|tender offers?|exchange offers?|debt[- ]for[- ][a-z]+|debt swaps?|debt conversions?|liability management|consent solicitations?|(debt|bond|eurobond) restructuring|restructuring of (its|the) (debt|bonds|eurobonds?))\\b"
+      "key": "swaps",
+      "label": "Debt-for-nature swaps",
+      "short": "Debt conversions for nature, climate, resilience, health and education",
+      "match": "\\b(debt[- ]for[- ][a-z]+|debt swaps?|debt conversions?)\\b"
     },
     {
       "key": "labelled",
-      "label": "Green, social and sustainability bonds",
-      "short": "Labelled bonds, loans and frameworks",
-      "match": "\\b(green|social|sustainab[a-z]*|blue|SDG|transition|sustainability-linked|climate|gender) (bonds?|sukuk|notes|gilts?|loans?|bond programme|bond framework|financing framework|finance framework)\\b"
+      "label": "GSS+ bonds",
+      "short": "GSS+ bonds, sukuk and their frameworks",
+      "match": "\\b(?:green|social|sustainab[a-z]*|sustainability-linked|SDG|blue|transition|climate|gender|biodiversity|conservation|outcome)\\b(?:[ -][A-Za-z0-9’'.%-]+){0,2}? (bonds?|sukuk|notes|gilts?|OATs?|bond programme|bond framework|sukuk framework|financing framework|finance framework|debt framework)\\b"
+    },
+    {
+      "key": "sloans",
+      "label": "Sustainable loans",
+      "short": "Sustainable loans and credit lines",
+      "match": "\\b(?:green|social|sustainab[a-z]*|sustainability-linked|SDG|blue|gender)\\b(?:[ -][A-Za-z0-9’'.%-]+){0,1}? (loans?|credit lines?|lines? of credit|on-lending facilit(y|ies))\\b"
+    },
+    {
+      "key": "equity",
+      "label": "Equity and impact funds",
+      "short": "Equity from development banks, fund commitments, cornerstone investments, first-loss and credit enhancement",
+      "match": "\\b(equity investments?|equity stakes?|equity participation|private equity|Series [A-F]|share offering|IPOs?|initial public offering|cornerstone investments?|anchor investments?|co-investments?|impact funds?|(Capital|Partners|Equity|Ventures?|Impact|Catalyst|Growth|Reconstruction|Investment|Opportunit(y|ies)) Fund|(?<!Green )Climate Fund|first-loss|risk-sharing|portfolio guarantees?|credit enhancement|blended finance|catalytic capital)\\b|, equity\\b",
+      "detail_match": "\\b(equity investments?|private equity|cornerstone investments?|anchor investments?|initial public offering|first-loss|risk-sharing|credit enhancement|blended finance|catalytic capital)\\b"
+    },
+    {
+      "key": "lm",
+      "label": "Buybacks, exchanges and restructurings",
+      "short": "Buybacks, exchanges and restructurings: treasury operations, left out",
+      "match": "\\b(buy-?backs?|bought back|tender offers?|exchange offers?|debt[- ]for[- ][a-z]+|debt swaps?|debt conversions?|liability management|consent solicitations?|(debt|bond|eurobond) restructuring|restructuring of (its|the) (debt|bonds|eurobonds?))\\b"
     },
     {
       "key": "bonds",
-      "label": "Bonds and funding plans",
-      "short": "Eurobonds, sukuk, agency bonds and sovereign borrowing plans",
-      "match": "\\b(eurobonds?|bonds?|sukuk|notes due|global notes|gilts?|samurai|panda|schuldschein|medium-term notes|debentures?|funding plan|borrowing plan|financing programme|financing remit|issuance programme|issuance calendar|borrowing programme)\\b"
+      "label": "Development bank bonds",
+      "short": "Bonds issued, guaranteed or bought by a development bank or export credit agency; general government bonds and funding plans are left out",
+      "match": "\\b(eurobonds?|bonds?|sukuk|notes due|global notes|gilts?|samurai|panda|schuldschein|medium-term notes|debentures?|funding plan|borrowing plan|financing programme|financing remit|issuance programme|issuance calendar|borrowing programme|debt management strateg(y|ies)|financing requirements?|borrowing requirements?)\\b"
     },
     {
       "key": "loans",
-      "label": "Guaranteed and commercial loans",
-      "short": "Loans that banks arrange behind a guarantee",
-      "match": "\\b(syndicated|commercial (bank )?loans?|term loans?|club loans?|bridge loans?|policy-based guarantees?|PBG|partial (credit|risk) guarantees?|MIGA|political risk insurance|export credit|ECA-backed|DFC|(debt-for-[a-z]+|bond) guarantees?|[0-9]+-year guarantees?|guaranteed (loan|facility))\\b"
+      "label": "Development bank loans and guarantees",
+      "short": "Loans with a development bank, guarantee agency or export credit agency; plain commercial loans are left out",
+      "match": "\\b(loans? (to|for)|financing for|development policy (financing|operations?|loans?)|DPF|DPO|DPL|Cat DDO|contingent (loans?|credit)|guarantees?( package| facility| programme)?|syndicated|commercial (bank )?loans?|term loans?|club loans?|bridge loans?|policy-based guarantees?|PBG|partial (credit|risk) guarantees?|MIGA|political risk insurance|export credit|ECA-backed|DFC|(debt-for-[a-z]+|bond) guarantees?|[0-9]+-year guarantees?|guaranteed (loan|facility))\\b"
     },
     {
       "key": "ppp",
       "label": "Project finance and PPPs",
-      "short": "Concessions, power projects, privatisations and listings",
+      "short": "Concessions, power projects and listings with a development bank, or for clean energy, water, health, education or housing",
       "match": "\\b(PPPs?|public-private partnerships?|concessions?|project finance|independent power|IPPs?|financial close|privati[sz][a-z]+|IPO|initial public offering|stake sale|build-operate-transfer)\\b"
     }
   ],
-  "exclude": "\\b(treasury bills?|T-bills?|UMOA-Titres|savings bonds?|retail bonds?|humanitarian|grants? for)\\b",
+  "exclude": "\\b(treasury bills?|T-bills?|UMOA-Titres|savings bonds?|retail bonds?|humanitarian|grants? for|readiness|country partnership framework|country engagement note)\\b",
   "coming": [
     "Pipeline",
     "Plan",
@@ -85,5 +104,30 @@
   ],
   "min_usd_m": 20,
   "short_term": "\\b(364|273|182|91)[- ]days?\\b|\\btreasury bills?\\b",
-  "not_due": "(repurchas|buy[- ]?back|bought back|tender|exchange|over (US )?Treasur|UST|swap)[^·]{0,40}$"
+  "not_due": "(repurchas|buy[- ]?back|bought back|tender|exchange|over (US )?Treasur|UST|swap)[^·]{0,40}$",
+  "pipeline": [
+    "labelled",
+    "sloans",
+    "swaps",
+    "equity",
+    "loans",
+    "ppp",
+    "bonds"
+  ],
+  "always": [
+    "labelled",
+    "sloans",
+    "swaps"
+  ],
+  "with_development": [
+    "bonds",
+    "loans"
+  ],
+  "with_development_or_purpose": [
+    "equity",
+    "ppp"
+  ],
+  "development": "\\b(World Bank|IBRD|IDA|IFC|MIGA|Multilateral Investment Guarantee|Inter-American Development Bank|IDB|IDB Invest|African Development (Bank|Fund)|AfDB|Asian Development Bank|ADB|AIIB|Asian Infrastructure Investment Bank|EBRD|European Bank for Reconstruction|EIB|European Investment Bank|Islamic Development Bank|IsDB|ICD|ITFC|CAF|Development Bank of Latin America|Caribbean Development Bank|CDB|CABEI|Afreximbank|TDB|Trade and Development Bank|New Development Bank|NDB|BOAD|ECOWAS Bank|Council of Europe Development Bank|CEB|Nordic Investment Bank|NIB|Development Bank of Southern Africa|DBSA|DFC|Development Finance Corporation|British International Investment|BII|Proparco|DEG|FMO|KfW|Agence Française de Développement|AFD|JICA|JBIC|NEXI|Swedfund|Finnfund|Norfund|BIO|IFU|OeEB|SIFEM|Cofides|Simest|Global Environment Facility|GEF|Green Climate Fund|GCF|Climate Investment Funds|IFAD|OPEC Fund|Arab Coordination Group|Kuwait Fund|Saudi Fund for Development|Abu Dhabi Fund for Development|ATIDI|African Trade (and|&) Investment Development Insurance|Africa Finance Corporation|AFC|Shelter Afrique|Africa50|InfraCo|Private Infrastructure Development Group|PIDG|GuarantCo|National Wealth Fund|Canada Infrastructure Bank|UK Export Finance|UKEF|Bpifrance Assurance Export|Euler Hermes|Atradius|EKN|Swedish Export Credit|KUKE|SACE|Sinosure|Export-Import Bank|EXIM|K-?EXIM|K-?SURE|Export Development Canada|Export Finance Australia|Development Bank of [A-Z][a-z]+|[A-Z][a-z]+ Development Bank|Fund for (International )?Development)\\b",
+  "esg_purpose": "\\b(solar|wind|hydro[a-z]*|renewables?|geothermal|batter(y|ies)|energy storage|clean (energy|cooking|power)|electrification|water|sanitation|wastewater|health[a-z]*|hospitals?|schools?|education|universit[a-z]+|student|housing|affordable|conservation|biodiversity|nature|climate|resilien[a-z]+|adaptation|women|gender|small (and medium[- ]sized )?(businesses|enterprises|firms)|SMEs?|micro[a-z]*|smallholders?|farmers?|agricultur[a-z]*|food|impact)\\b",
+  "not_esg": "\\b(oil|petroleum|crude|LNG|gas-fired|natural gas|gas (plants?|power|fields?)|gas turbines?|combined[- ]cycle|coal|refiner(y|ies)|upstream|Sonangol)\\b"
 }
