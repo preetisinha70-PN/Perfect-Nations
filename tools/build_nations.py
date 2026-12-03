@@ -1533,7 +1533,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.6'  # 16.6: Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.6'  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1656,6 +1656,21 @@ def dataroom_formal(d, p, flagship=False):
            ''.join('<li>%s<b>%s</b><span>%s</span><em>%s</em></li>' % (lock, ent(t), ent(s), ent(c)) for t, s, c in rooms), gov))
 
 
+SHOWN_ROWS = ('The challenge', 'The deal that shows it can work')
+
+
+def concept_rows(rows):
+    """v16.6 (Preeti Sinha, Founder, 3 Dec 2026: "Compact the concept note"): the challenge and the deal that shows it
+    can work stay in view; what Perfect Nations proposes, who could take it forward and the first step open with
+    Read the full Concept. Every word of the approved Concept stays on the page."""
+    dl = lambda rs: '<dl>%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (ent(t), v) for t, v in rs)
+    shown = [r for r in rows if r[0] in SHOWN_ROWS]
+    rest = [r for r in rows if r[0] not in SHOWN_ROWS]
+    if not rest:
+        return dl(rows)
+    return '%s<details class="bpf-con__more"><summary>Read the full Concept</summary>%s</details>' % (dl(shown), dl(rest))
+
+
 def concepts_formal(d, son):
     """v16.3 (Preeti Sinha, Founder, 30 Nov 2026): Concepts for <Nation>, the ideas Perfect Nations proposes for
     the nation, not yet in place, free to read. Only the Concepts she has approved (tools/concepts.py); none, no band."""
@@ -1695,14 +1710,14 @@ def concepts_formal(d, son):
             '<p class="bpf-con__k"><b>%s</b><span>No. %02d &#183; %s</span></p>'
             '<h3>%s</h3>%s'
             '<ol class="bpf-con__path" aria-label="Where this Concept stands">%s</ol></div>'
-            '<dl class="bpf-con__x">%s</dl>'
+            '<div class="bpf-con__x">%s</div>'
             '<div class="bpf-con__ft"><p>%s</p><div class="bpx-btns">'
             '<a class="bpx-btn" href="https://perfectnations.com/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a>'
             '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/state-of-nations/#concept-%02d">All Concepts</a></div></div>'
             '</article>'
             % (c['no'], ent(CONCEPTS.LABEL), c['no'], ent(short_date(c['approved'])), ent(c['title']),
                '<p class="bpf-con__i">%s</p>' % ent(c['standfirst']) if c.get('standfirst') else '', path,
-               ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (ent(t), v) for t, v in rows),
+               concept_rows(rows),
                ent(CONCEPTS.OPEN_LINE), c['solution'], q, c['no']))
     return (
         '<section class="bpx-band bpx-iv bpf-cons" id="bp-concepts" aria-labelledby="bp-con-h"><div class="bpx-in">'
@@ -1723,11 +1738,13 @@ def accord_formal(d, p, flagship=False):
     q = urllib.parse.quote(name)
     return (
         '<section class="bpx-band bpx-iv bpf-accord" aria-labelledby="bp-acc-h"><div class="bpx-in bpf-accord__in">'
-        '<p class="bpx-eb">The %s Accord &#183; convened by Perfect Nations</p>'
+        # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Remove one gap one solution one table... make it a Financing Basic
+        # Standards of Living for All. Make barbados accord as Barbados Blueprint"
+        '<p class="bpx-eb">The %s Blueprint &#183; convened by Perfect Nations</p>'
         '<div class="bpf-accord__row"><span>%s</span><svg class="bpf-logo" viewBox="12 12 488 488" role="img" aria-label="The Perfect Nations logo" focusable="false"><g>'
         '<use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/>'
         '</g></svg><span>Funders</span></div>'
-        '<h2 class="bpx-h2" id="bp-acc-h">One gap. One solution. One table.</h2>'
+        '<h2 class="bpx-h2" id="bp-acc-h">Financing Basic Standards of Living for All.</h2>'
         '<p class="bpx-lead">Perfect Nations convenes the Government of %s and the funders who can close %s.</p>'
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">I represent the Government</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?about=funders&amp;country=%s">I represent a funder</a></div>'
@@ -1880,7 +1897,8 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
     head = ('<!-- PERFECT NATIONS . NATIONAL BLUEPRINT . %s . v%s FORMAL . %s . Built by tools/build_nations.py: never edit by hand. -->\n'
             '<!-- v16.0 (29 November 2026), Preeti Sinha, Founder: the formal blueprint. The globe and the head of\n'
             '     government; the Newswire first; the assets; the national symbols; Concepts for the nation (v16.3, free); the gap\n'
-            '     and the Data Room (the capital already committed, the Living Line and the asset ledger); the %s Accord, convened by Perfect\n'
+            '     and the Data Room (the capital already committed, the Living Line and the asset ledger); the %s Blueprint (the Accord until\n'
+            '     v16.6), convened by Perfect\n'
             '     Nations; the Letter; the previous and next blueprints. Built only for the nations in FORMAL. -->\n'
             '%s'
             '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>\n'
@@ -1897,7 +1915,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         kit(),
     ] + ([
         # v16.5, the flagship: hero, leader and milestone, Newswire, the record, assets, symbols, the seven stars,
-        # Concepts, enterprises, the Data Room with Government Access, the Accord on the gap, the Letter and portrait
+        # Concepts, enterprises, the Data Room with Government Access, the Blueprint band on the gap, the Letter and portrait
         hero_formal(d, p),
         protocol_band(d, slug, milestone_formal(p)),
         newswire_formal(d, p),
