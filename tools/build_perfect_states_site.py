@@ -91,10 +91,12 @@ def open_states():
 # Glory Blue, so Perfect States reads as one family with Perfect Nations. tools/perfect_states_logo.svg is the source;
 # it is written to assets/ps-logo.svg and favicon.svg.
 LOGO = (ROOT / 'tools' / 'perfect_states_logo.svg').read_text(encoding='utf-8')
+# the same mark with no tile behind it, for the header and footer (Preeti, 3 Dec 2026: no square frame)
+MARK = re.sub(r'<rect[^>]*/>', '', LOGO, count=1).replace('scale(.86)', 'scale(1)')
 
 
 def mark(cls='ps-mark'):
-    return '<img class="%s" src="/assets/ps-logo.svg" alt="" width="40" height="40">' % cls
+    return '<img class="%s" src="/assets/ps-mark.svg" alt="" width="44" height="44">' % cls
 
 
 CHROME = r'''
@@ -106,7 +108,7 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-hd{ position:sticky; top:0; z-index:50; background:#0B3D45; color:#F4ECD8; border-bottom:1px solid rgba(227,194,88,.35); font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; }
 .ps-hd__in{ display:flex; align-items:center; gap:18px; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px); height:64px; }
 .ps-brand{ display:flex; align-items:center; gap:11px; color:#F4ECD8; text-decoration:none; margin-right:auto; min-width:0; }
-.ps-mark{ width:40px; height:40px; flex:none; display:block; border-radius:10px; box-shadow:0 0 0 1px rgba(244,236,216,.25); }
+.ps-mark{ width:44px; height:44px; flex:none; display:block; }
 .ps-brand__w{ display:flex; flex-direction:column; line-height:1; min-width:0; }
 .ps-brand__t{ font-size:1.42rem; font-weight:700; letter-spacing:.01em; white-space:nowrap; }
 .ps-brand__s{ margin-top:4px; font-size:.6rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.66); white-space:nowrap; }
@@ -128,7 +130,7 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-only-phone{ display:none; }
 @media (max-width:760px){
   .ps-hd__in{ height:56px; gap:8px; }
-  .ps-mark{ width:36px; height:36px; }
+  .ps-mark{ width:40px; height:40px; }
   .ps-brand__t{ font-size:1.22rem; }
   .ps-brand__s{ font-size:.52rem; letter-spacing:.16em; }
   .ps-only-laptop{ display:none !important; }
@@ -615,6 +617,7 @@ def main():
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     write('favicon.svg', LOGO)
     write('assets/ps-logo.svg', LOGO)
+    write('assets/ps-mark.svg', MARK)
     write('.htaccess', '''# perfectstates.com (built by tools/build_perfect_states_site.py; never edit by hand)
 Options -Indexes
 DirectoryIndex index.html
