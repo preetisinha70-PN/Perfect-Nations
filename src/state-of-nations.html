@@ -5,6 +5,9 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v11.5 (2 Dec 2026), Preeti Sinha, Founder: "The State of Nations page needs a search button too." A search bar with a
+  Search button sits under the dateline; the words typed open /search/?q= (every deal, Pipeline line, Deal Note and
+  Newswire item), on Return or on Search. The search of the wire, further down, still filters the wire in place.
 v11.4 (1 Dec 2026), Preeti Sinha, Founder: "make the concept a much tighter and differentiated part of the
   page", a "more elaborate vintage masthead on left and right of the top and the get it Monday box", and "more curvy
   masthead like old styled heavy frames". The ears sit in heavy frames with scooped corners, corner balls, scrolls and
@@ -571,6 +574,16 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son h1.sn-flag{ margin:0; padding:2px 0 0; text-align:center; font-family:var(--sf); font-weight:700; font-size:clamp(2.3rem,8.4vw,6.4rem); line-height:.98; letter-spacing:-.025em; color:#14110C !important; white-space:nowrap; }
 #pn-son .sn-dateline{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 18px; margin-top:8px; padding:6px 0 5px; border-top:1px solid var(--rule); border-bottom:3px double var(--rule); font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#14110C; }
 #pn-son .sn-dateline b{ font-weight:700; font-variant-numeric:tabular-nums; }
+/* v11.5: search every deal (Preeti Sinha, Founder, 2 Dec 2026: "The State of Nations page needs a search button too"):
+   the words typed open /search/?q=, every deal, Pipeline line, Deal Note and Newswire item; Return or Search */
+#pn-son .sn-find{ position:relative; display:flex; margin:10px 0; }
+#pn-son .sn-find svg{ position:absolute; left:14px; top:50%; width:17px; height:17px; margin-top:-8.5px; color:#14110C; opacity:.6; pointer-events:none; }
+#pn-son .sn-find input{ flex:1; min-width:0; min-height:48px; margin:0; padding:10px 14px 10px 40px; border:1px solid #14110C; border-right:0; border-radius:0; background:#FFFDF6; color:#14110C; font-family:var(--bd); font-size:16px; box-shadow:none; -webkit-appearance:none; appearance:none; }
+#pn-son .sn-find input::placeholder{ color:#6B6152; opacity:1; }
+#pn-son .sn-find input:focus{ outline:2px solid #0B3D45; outline-offset:-2px; }
+#pn-son .sn-find button{ flex:none; min-height:48px; margin:0; padding:0 24px; border:1px solid #0B3D45; border-radius:0; background:#0B3D45; color:#F4ECD8; cursor:pointer; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+#pn-son .sn-find button:hover,#pn-son .sn-find button:focus-visible{ background:#8A3A22; border-color:#8A3A22; }
+@media (max-width:640px){ #pn-son .sn-find button{ padding:0 16px; } }
 /* the tape: the ticker, ink on paper */
 #pn-son .sn-paper .sn-tick{ margin:0; border-top:0; border-bottom:1px solid var(--hair); background:transparent; }
 #pn-son .sn-paper .sn-tick__k{ padding:0 12px 0 0; background:#F6F0E2; color:#8A3A22; }
@@ -963,6 +976,12 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
         <span class="sn-ed">Edition of <!--pn:edition--></span>
         <span><b data-count-w><!--pn:n-wire--></b> deals &middot; <b data-count-wn><!--pn:n-wnat2--></b> nations</span>
       </div>
+      <form class="sn-find" action="https://perfectnations.com/search/" method="get" aria-label="Search every deal">
+        <label class="sn-sr" for="snFind">Search every deal, Deal Note and newswire</label>
+        <svg aria-hidden="true" focusable="false"><use href="#pnso-q"></use></svg>
+        <input id="snFind" type="search" name="q" placeholder="Search every deal, Deal Note and newswire" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="submit">Search</button>
+      </form>
       <div class="sn-tick" aria-label="Latest from State of Nations">
         <span class="sn-tick__k"><i aria-hidden="true"></i>Latest</span>
         <div class="sn-tick__track"><!--pn:tick--></div>

@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE NATIONS MENU - v3.2 - 2026-11-21
+PERFECT NATIONS - THE NATIONS MENU - v3.3 - 2026-12-02
+v3.3 (Preeti Sinha, Founder, 2 Dec 2026: "The search button is not doing anything when I hit return. It's just giving
+  the blueprint choice."): under the nations found, a last line opens every deal and mention of the words typed
+  (/search/?q=), and Return opens it. A nation is still one tap or arrow away.
 v3.2: Palestine opens its blueprint at /blueprints/state-of-palestine/, the address of its page (21 Nov 2026).
 v3.1: the close button of every pop-up is one design: a gold X drawn as two strokes, centred in a circle (the Steward-General, 9 Nov 2026); the search close too.
 One Elementor Custom HTML widget, directly under the header (homepage, and any page).
@@ -147,6 +150,8 @@ oc Australia and Oceania.
 #pn-nations .pnn-res a.is-live small{ color:var(--g); }
 #pn-nations .pnn-res a.is-live small::before{ content:"\2605  "; font-family:Arial,sans-serif; }
 #pn-nations .pnn-res a:hover,#pn-nations .pnn-res a.is-active{ background:rgba(227,194,88,.14); outline:none; }
+#pn-nations .pnn-res a.pnn-all{ margin-top:4px; border-top:1px solid rgba(227,194,88,.3); border-radius:0 0 10px 10px; color:var(--g); }
+#pn-nations .pnn-res a.pnn-all small{ color:var(--g); font-size:1rem; letter-spacing:0; }
 #pn-nations .pnn-res .pnn-none{ padding:10px 12px; font-family:var(--bd); font-size:.92rem; color:var(--iv2); }
 #pn-nations .pnn-pause{
   display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; flex:none;
@@ -1351,19 +1356,19 @@ oc Australia and Oceania.
       out.sort(function (a, b) { return a.r - b.r || (a.n.key < b.n.key ? -1 : 1); });
       return out.slice(0, 8).map(function (x) { return x.n; });
     }
+    /* v3.3: the last line opens every result for the words typed (/search/?q=), and Return opens it */
+    function allUrl() { return 'https://perfectnations.com/search/?q=' + encodeURIComponent(fq.value.replace(/^\s+|\s+$/g, '')); }
     function paintHits() {
       if (!res) { return; }
       if (!fq.value.replace(/\s+/g, '')) { res.hidden = true; fq.setAttribute('aria-expanded', 'false'); return; }
-      if (!hits.length) {
-        res.innerHTML = '<li class="pnn-none" role="option" aria-disabled="true">No nation matches &ldquo;' + esc(fq.value) + '&rdquo;. Try another spelling.</li>';
-      } else {
-        res.innerHTML = hits.map(function (n, i) {
-          return '<li role="presentation"><a role="option" id="pnn-hit-' + i + '" href="' + urlOf(n.slug) + '" data-s="' + esc(n.slug) + '"' +
-            (n.live ? ' class="is-live' + (i === active ? ' is-active' : '') + '" target="_blank" rel="noopener"' : (i === active ? ' class="is-active"' : '') + ' rel="nofollow"') +
-            ' aria-selected="' + (i === active ? 'true' : 'false') + '"><span>' + esc(n.name) + '</span><small>' +
-            (n.live ? 'Blueprint' : 'In preparation') + '</small></a></li>';
-        }).join('');
-      }
+      var all = '<li role="presentation"><a role="option" id="pnn-hit-' + hits.length + '" class="pnn-all' + (active === hits.length ? ' is-active' : '') + '" href="' + esc(allUrl()) + '"' +
+        ' aria-selected="' + (active === hits.length ? 'true' : 'false') + '"><span>Every deal and mention of &ldquo;' + esc(fq.value.replace(/^\s+|\s+$/g, '')) + '&rdquo;</span><small aria-hidden="true">&rarr;</small></a></li>';
+      res.innerHTML = (hits.length ? hits.map(function (n, i) {
+        return '<li role="presentation"><a role="option" id="pnn-hit-' + i + '" href="' + urlOf(n.slug) + '" data-s="' + esc(n.slug) + '"' +
+          (n.live ? ' class="is-live' + (i === active ? ' is-active' : '') + '" target="_blank" rel="noopener"' : (i === active ? ' class="is-active"' : '') + ' rel="nofollow"') +
+          ' aria-selected="' + (i === active ? 'true' : 'false') + '"><span>' + esc(n.name) + '</span><small>' +
+          (n.live ? 'Blueprint' : 'In preparation') + '</small></a></li>';
+      }).join('') : '<li class="pnn-none" role="presentation">No nation by that name.</li>') + all;
       res.hidden = false;
       fq.setAttribute('aria-expanded', 'true');
       if (active >= 0) { fq.setAttribute('aria-activedescendant', 'pnn-hit-' + active); } else { fq.removeAttribute('aria-activedescendant'); }
@@ -1375,18 +1380,19 @@ oc Australia and Oceania.
       root.classList.remove('is-finding');
     }
     if (fq && res) {
-      fq.addEventListener('input', function () { hits = findList(fq.value); active = hits.length ? 0 : -1; paintHits(); });
-      fq.addEventListener('focus', function () { if (fq.value) { hits = findList(fq.value); paintHits(); } });
+      fq.addEventListener('input', function () { hits = findList(fq.value); active = hits.length; paintHits(); });
+      fq.addEventListener('focus', function () { if (fq.value) { hits = findList(fq.value); active = hits.length; paintHits(); } });
       fq.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          if (!hits.length) { return; }
+          if (!fq.value.replace(/\s+/g, '')) { return; }
           e.preventDefault();
-          active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+          active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length + 1) % (hits.length + 1);
           paintHits();
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          var n = hits[active >= 0 ? active : 0];
-          if (!n) { return; }
+          if (!fq.value.replace(/\s+/g, '')) { return; }
+          var n = active >= 0 ? (hits[active] || null) : null;
+          if (!n) { window.location.href = allUrl(); return; }
           closeFind(); fq.blur();
           if (n.live) { openPage(n.slug); } else { openNation(n.slug, fq); }
         } else if (e.key === 'Escape') {
