@@ -1525,7 +1525,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.5'  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.6'  # 16.6: Join as a Deal Maker in place of Open the Data Room (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1543,7 +1543,8 @@ def hero_formal(d, p):
         '<div class="bpx-hero__head"><div class="bpx-kick"><span class="bpx-cup">%s</span><p class="bpx-eb">%s</p></div>'
         '<h1 class="bpx-h1%s" id="bp-h1">%s</h1><p class="bpx-hero__nation">%s</p>%s'
         '<div class="bpx-btns bpf-ctas"><a class="bpx-btn" href="#bp-newswire">Read the %s Newswire</a>'
-        '<a class="bpx-btn bpx-btn--line" href="#bp-dataroom">Open the Data Room</a></div></div>'
+        # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "open Data room should be join as a deal-maker"
+        '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/membership/">Join as a Deal Maker</a></div></div>'
         '<div class="bpx-globe-cell"><div class="bpx-globe" id="%s-globe" role="img" aria-label="%s, in gold on the globe">'
         '%s<canvas class="bpx-globe__still"></canvas><canvas class="bpx-globe__gl"></canvas></div></div>'
         '</div></section>'
@@ -1639,7 +1640,7 @@ def dataroom_formal(d, p, flagship=False):
         '<h2 class="bpx-h2" id="bp-dr-h">The full blueprint of %s.</h2>'
         '<p class="bpx-lead">For those who will finance %s. The Observer Portal shows a first look; the Deal Maker Portal shows everything.</p>'
         '<ul class="bpf-rooms">%s</ul>'
-        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Open the Data Room</a>'
+        '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/membership/">Join as a Deal Maker</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/subscribe/">Join the Observer Portal</a></div>%s</div></div>'
         '</div></section>'
         % (' bpf-dr__grid--solo' if not gap else '', gap, ent(name), ent(name),
