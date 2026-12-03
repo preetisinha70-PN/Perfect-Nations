@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.6 LIGHT - 2026-12-02
+PERFECT NATIONS - THE CONTACT PAGE - v8.7 LIGHT - 2026-12-03
+v8.7 (3 Dec 2026, Preeti Sinha, Founder: "create a suggested enterprise in the contact page"): Suggest an enterprise
+  is a topic of The data, beside Suggest an innovator. ?about=enterprise (also enterprises, suggest-enterprise), sent by
+  Suggest an enterprise under the blueprints' Already working in [nation], opens it with the nation filled in.
 v8.6 (2 Dec 2026, Preeti Sinha, Founder): the free route for officials reads Government Access (free
   when verified), as the fourth card on /membership/ v1.9; it asks for the official email address that is verified.
 v8.5 (2 Dec 2026, Preeti Sinha, Founder: "one free and one paid portal", for the individual, and the
@@ -606,6 +609,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     { id:'add',       fam:'data', label:'Add a deal to the record',   small:'With its source',  subject:'A deal for the record',   ask:'the deal, the nation, the funders, the amount and date, and a link to its primary source.' },
     { id:'correct',   fam:'data', label:'Correct a figure',           small:'',                 subject:'A correction',            ask:'the page, the figure as shown, the figure as it should be, and its primary source.' },
     { id:'innovator', fam:'data', label:'Suggest an innovator',       small:'Deployed or piloted', subject:'An innovator for Innovator Profiles', ask:'the innovator, what it does, where it works, and a link to a dated primary source for its results.' },
+    { id:'enterprise', fam:'data', label:'Suggest an enterprise',     small:'Already at work',  subject:'An enterprise already at work', ask:'the enterprise, the nation, the standard it serves (food, water, shelter, energy, education, health or livelihood), what it does, and a link to a dated source.' },
     { id:'speaking',  fam:'more', label:'Speaking or media',          small:'',                 subject:'Speaking and media',      ask:'the event or publication, the date, and the audience.' },
     { id:'other',     fam:'more', label:'Something else',             small:'',                 subject:'Enquiry',                 ask:'tell us what you have in mind.' }
   ];
@@ -617,6 +621,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     data:'data', 'league-tables':'data', league:'data', 'funder-profile':'data', 'funder-profiles':'data',
     add:'add', 'add-deal':'add', correct:'correct', correction:'correct', corrections:'correct',
     innovator:'innovator', innovators:'innovator', 'innovator-profiles':'innovator',
+    enterprise:'enterprise', enterprises:'enterprise', 'suggest-enterprise':'enterprise',
     funders:'pipeline', funder:'pipeline', fund:'pipeline', pipeline:'pipeline', 'deal-pipeline':'pipeline', investor:'pipeline', investors:'pipeline', match:'match',
     speaking:'speaking', media:'speaking', press:'speaking', podcast:'speaking', other:'other',
     /* v8.1: retired topics still land. The mandates and the blueprint requests open Discuss a Solution, with the
@@ -624,7 +629,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     studio:'solution', session:'solution', briefing:'solution', 'nation-briefing':'solution', lab:'solution', 'blueprint-lab':'solution', engagement:'solution',
     commission:'solution', mandate:'solution', advisory:'solution', sovereign:'solution', 'sovereign-mandate':'solution', blueprint:'solution', request:'solution',
     codesigner:'other', 'co-designer':'other', join:'other', writing:'other', story:'other', vision:'other', stories:'other',
-    voices:'other', 'nominate-self':'other', guest:'other', nominate:'other', enterprise:'other',
+    voices:'other', 'nominate-self':'other', guest:'other', nominate:'other',
     gallery:'other', artist:'other', artists:'other', submit:'other', print:'other', prints:'other', original:'other', painting:'other',
     book:'other', books:'other', portrait:'other', masterclass:'other', dispatches:'other'
   };
@@ -740,6 +745,8 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     var w = hasWork() ? workOf(el.work.value) : null;
     if (!w && kind.id === 'solution' && idea) { var c0 = cn(); return 'I would like to discuss ' + idea + (c0 ? ', a Perfect Nations Solution for ' + c0 : '') + '.'; }
     if (w && kind.id === 'solution') { return 'I would like to discuss Solution No. ' + w.no + ', ' + w.title + ', for ' + w.nation + '.'; }
+    /* v8.7: Suggest an enterprise names the nation it came from */
+    if (kind.id === 'enterprise') { var c1 = cn(); return 'I would like to suggest an enterprise already at work' + (c1 ? ' in ' + c1 : '') + ': '; }
     return '';
   }
   function grow(){
