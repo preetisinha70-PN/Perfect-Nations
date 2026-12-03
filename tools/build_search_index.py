@@ -10,10 +10,10 @@ WordPress, so no old page or post can turn up in a search. It holds, one line ea
 
   bp  the 195 National Blueprints                       data/blueprints.json, data/<nation>.json (hero line)
   dl  every deal in the capital instruments registers   data/<nation>.json capital.register (tools/deals_index.py)
-  pl  the PN Pipeline: coming to market, falling due,   data/pn-pipeline.json. The first 12 lines of each list are
-      comparable deals                                  open, as on /pipeline/; every other line is LOCKED: the
-                                                        index keeps its name, nation and product only, and it
-                                                        opens /membership/ (the Deal Maker Portal)
+  pl  the PN Pipeline: coming to market, falling due,   the free lines of pages/pipeline.html (five of each list
+      comparable deals                                  from v1.5, as on /pipeline/). The whole record is sealed
+                                                        (data/vault/pn-pipeline.sealed.json, from v1.4), so no
+                                                        other line is named in the index
   dn  the Deal Notes                                    data/state-of-nations.json deals
   wi  the Capital Wire of State of Nations              data/state-of-nations.json wire
   co  the Perfect Nations Concepts she has approved     data/state-of-nations.json dispatches with a concept
@@ -53,7 +53,6 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 
 SITE = 'https://perfectnations.com'
-OPEN_LINES = 12          # the lines of each Pipeline list an Observer sees on /pipeline/ (laptop)
 LINE = 150               # the longest line shown under a title
 MORE = 200               # the most hidden words kept for one line
 # a line on a blueprint keeps no address of its own: the page adds the nation's address and this section
@@ -83,7 +82,7 @@ ALIAS = {'cote-divoire': 'ivory coast', 'turkiye': 'turkey', 'eswatini': 'swazil
 PAGES = [
     ['Blueprints of Nations', '/blueprints/', 'all nations national blueprints map'],
     ['State of Nations', '/state-of-nations/', 'news newswire capital wire deal notes concepts'],
-    ['The Pipeline', '/pipeline/', 'pipeline deals coming to market sovereign bonds eurobonds issuance funding plan refinancing maturities falling due debt swaps buybacks guarantees comparable deals term sheets deal maker'],
+    ['The Pipeline', '/pipeline/', 'pipeline deals coming to market development finance esg gss+ green social sustainability sustainability-linked bonds loans debt-for-nature swaps guarantees project finance equity impact funds blended finance refinancing maturities falling due comparable deals term sheets deal maker'],
     ['League Tables', '/league-tables/', 'league tables rankings ranked funders investors lenders development banks deals by region'],
     ['Funder Profiles', '/funders/', 'funder profiles funders investors lenders development banks directory'],
     ['Innovator Profiles', '/innovators/', 'innovator profiles innovators technology ai artificial intelligence robotics drones enterprises social enterprises solar mobile money'],
@@ -190,8 +189,9 @@ def build():
         add('dl', ni, x['deal'], line, url, x['date'], x['amount'] if x['money'] or x['amount'] else '',
             extra=more(' '.join(x['funders']), cats.get(x['type'], x['type']), ' '.join(x['standards']), x['enabler']))
 
-    # pl: the PN Pipeline; the first 12 lines of each list are open, the rest are locked
-    p = load('data/pn-pipeline.json')
+    # pl: the PN Pipeline; only the free lines the page itself carries (the whole record is sealed since v1.4)
+    with open(os.path.join(ROOT, 'pages', 'pipeline.html'), encoding='utf-8') as f:
+        p = json.loads(re.search(r'<script type="application/json" id="pl-data">(.*?)</script>', f.read(), re.S).group(1))
     pnat = [byurl.get(u.rstrip('/'), ni_name(clean(nm))) for nm, u in p['n']]
     locked = 0
     for key in ('c', 'w', 'x'):
@@ -199,15 +199,10 @@ def build():
         for i, r in enumerate(p[key]):
             ni = pnat[r[0]] if r[0] < len(pnat) else -1
             product = p['k'].get(r[1], r[1])
-            if i < OPEN_LINES:
-                state = ('Falls due %s' % r[10]) if key == 'w' else clean(r[7])
-                line = ' · '.join(s for s in [label, product, state, clean(r[4])] if s)
-                add('pl', ni, r[3], line, SITE + '/pipeline/' + anchor, month(r[2]), r[5] if r[6] or r[5] else '',
-                    extra=more(r[8], r[9]))
-            else:
-                locked += 1
-                add('pl', ni, r[3], '%s · %s' % (label, product), SITE + '/membership/', month(r[2]), '', 1,
-                    extra=more(r[8], r[9]))
+            state = ('Falls due %s' % r[10]) if key == 'w' else clean(r[7])
+            line = ' · '.join(s for s in [label, product, state, clean(r[4])] if s)
+            add('pl', ni, r[3], line, SITE + '/pipeline/' + anchor, month(r[2]), r[5] if r[6] or r[5] else '',
+                extra=more(r[8], r[9]))
 
     # dn, co, wi: State of Nations
     son = load('data/state-of-nations.json')

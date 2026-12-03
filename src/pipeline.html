@@ -9,16 +9,25 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
   coming to market (sovereign bonds and funding plans; green, social and sustainability bonds; liability management and
   debt swaps; guaranteed and commercial loans; project finance and PPPs), filtered by product and by who announced
   them; the bonds on record falling due from 2027 to 2030; and the comparable deals, closed, with the terms each source
-  publishes. Observers see 12 lines of each; the Deal Maker Portal opens all. The newest comparable deals come with the
+  publishes. Observers see the first lines of each; the Deal Maker Portal opens all. The newest comparable deals come with the
   page and the full record, data/pn-pipeline.json, follows from GitHub. Counts, never sums. Kept by the Pipeline Steward.
 v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipeline and the other data that goes
   under the deal maker portal. But is then locked until the subscription is opened", with a real lock. The page now
-  carries only the first lines of each list (12; 8 on phones) and the count behind every filter; the full record is
+  carries only the first lines of each list (12; 8 on phones; five from v1.5) and the count behind every filter; the full record is
   sealed (data/vault/pn-pipeline.sealed.json) and opened by the Live Pages plugin 1.6 only for Deal Makers (Monthly
   and Annual), verified governments and administrators, who see every line. Below the free lines, three blurred
   rows (no data in them) and the lock: Join the Deal Maker Portal, and Sign in. Annual members, governments and
   administrators also get Download the spreadsheet (CSV) under each list. Search and filters work on the free lines;
   the counts on the lock always speak for the whole record.
+v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I want only 5 deals to be visible not 12 in pipeline, refinancing and
+  comparables"; and "I only want deals that have a development finance aspects. ESG products. Not the general bond or
+  treasury issuance of governments. Remove those."; "Sustainable debt market"; "And other financings equity, impact
+  funds, and more linked to development and esg". Each list (Coming to market, Falling due, Comparable deals) carries
+  five free lines, on laptops and phones alike, and holds development finance and ESG alone: GSS+ bonds (green, social,
+  sustainability and sustainability-linked) and their frameworks, sustainable loans, debt-for-nature and development
+  swaps, loans and bonds with a development bank, guarantee agency or export credit agency, project finance, equity,
+  impact funds and blended finance. General government bonds and funding plans, buybacks and restructurings, plain
+  commercial loans and oil, gas and coal are left out (the rules in data/pipeline-rules.json).
 =========================================================================== -->
 <style>
 /*pn:base*/
@@ -79,8 +88,8 @@ v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipelin
         <div>
           <p class="st-eb">The PN Pipeline &#183; For deal makers</p>
           <h1 class="st-h1">The Pipeline</h1>
-          <p class="st-line">The sovereign deals coming to market, and the debt falling due.</p>
-          <p class="st-lead">Bond issues and funding plans, green and social bonds, debt swaps and buybacks, guaranteed loans and project finance, read from the capital instruments registers of 195 nations. Each line carries its source.</p>
+          <p class="st-line">The development finance and ESG deals coming to market, and the debt falling due.</p>
+          <p class="st-lead">Green, social, sustainability and sustainability-linked bonds, sustainable loans, debt-for-nature swaps, development bank loans and guarantees, project finance, equity and impact funds, read from the capital instruments registers of 195 nations. General government bonds and treasury issuance are left out. Each line carries its source.</p>
         </div>
       </div>
       <div class="st-kpis"><!--pn:kpis--></div>
@@ -114,7 +123,7 @@ v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipelin
             <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
             <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
             <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> deals coming to market are in the Deal Maker Portal, with an alert the day each one moves.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> development finance and ESG deals coming to market are in the Deal Maker Portal, with an alert the day each one moves.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
           </tbody>
         </table>
       </div>
@@ -128,7 +137,7 @@ v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipelin
         <div>
           <p class="st-k">Falling due</p>
           <h2 class="st-h2" id="pl-wall-h">The refinancing wall.</h2>
-          <p class="st-sub"><!--pn:n-wall--> bonds on record that mature from 2027 to 2030, in <!--pn:n-wnat--> nations: each one a refinancing, a buyback or a swap to come.</p>
+          <p class="st-sub"><!--pn:n-wall--> GSS+ and development bank bonds on record that mature from 2027 to 2030, in <!--pn:n-wnat--> nations: each one a sustainable refinancing to come.</p>
         </div>
       </div>
       <div class="pl-tools">
@@ -142,11 +151,11 @@ v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipelin
             <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
             <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
             <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> bonds falling due, nation by nation, with their terms, are in the Deal Maker Portal.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> GSS+ and development bank bonds falling due, nation by nation, with their terms, are in the Deal Maker Portal.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="st-foot"><span data-note="w"></span><button type="button" class="pl-dl" data-dl="w" hidden>Download the spreadsheet</button><span>Read from the bonds in each capital instruments register.</span></div>
+      <div class="st-foot"><span data-note="w"></span><button type="button" class="pl-dl" data-dl="w" hidden>Download the spreadsheet</button><span>Read from the GSS+ and development bank bonds in each capital instruments register.</span></div>
     </div>
   </section>
 
@@ -155,7 +164,7 @@ v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipelin
       <div class="st-hrow">
         <div>
           <p class="st-k">Comparable deals</p>
-          <h2 class="st-h2" id="pl-comps-h"><!--pn:n-comps--> deals, closed, with their terms.</h2>
+          <h2 class="st-h2" id="pl-comps-h"><!--pn:n-comps--> development finance and ESG deals, closed, with their terms.</h2>
           <p class="st-sub">The coupon, tenor, spread and guarantee wherever the source publishes them: the terms to price the next deal against.</p>
         </div>
         <input class="st-q" id="pl-xq" type="search" placeholder="Search a nation, deal or term" aria-label="Search the comparable deals">
@@ -199,8 +208,7 @@ v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipelin
 (function () {
   var root = document.getElementById('__ROOTID__');
   if (!root) { return; }
-  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
-  var LIMIT = PHONE ? 8 : __LIMIT__;
+  var LIMIT = __LIMIT__;
   function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
   function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
   var D = null, full = false, canDl = false, drawers = [];

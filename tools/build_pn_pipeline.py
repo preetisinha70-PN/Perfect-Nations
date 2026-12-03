@@ -2,6 +2,18 @@
 """Build the PN Pipeline (pages/pipeline.html, root pn-pipeline, and the sealed data/vault/pn-pipeline.sealed.json)
 from the deal index.
 
+v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I only want deals that have a development finance aspects. ESG products.
+Not the general bond or treasury issuance of governments. Remove those."; "Sustainable debt market"; "And other
+financings equity, impact funds, and more linked to development and esg". The Pipeline now holds development finance and
+ESG alone (data/pipeline-rules.json): GSS+ bonds (green, social, sustainability and sustainability-linked, with blue,
+transition, SDG, gender, biodiversity, conservation and outcome bonds) and their frameworks, sustainable loans and
+debt-for-nature and development swaps, always; bonds and loans only with a development bank, guarantee agency or export
+credit agency named in the deal or among its funders; equity, impact funds, blended finance and project finance with
+such an institution or for clean energy, water, health, education, housing, nature, small firms or food; never oil, gas
+or coal. General government bonds and funding plans, buybacks and restructurings and plain commercial loans are still
+read, so that a funding plan that mentions a green gilt stays a funding plan, and then left out. Also "I want only 5
+deals to be visible not 12": five free lines in each list, on every screen.
+
 v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipeline ... but is then locked until
 the subscription is opened", with a real lock. The full record is no longer written in plain form (data/pn-pipeline.json
 is gone): tools/vault.py seals it for perfectnations.com alone, and the Live Pages plugin (1.6) opens it only for
@@ -11,10 +23,9 @@ first lines of each list and the counts for every filter.
 Preeti Sinha, Founder, 29 Nov 2026: "build the PN Pipeline of most interest to investment banks to earn fees
 and those announced by sovereigns from all the 195 open blueprints". Three views of the 195 capital instruments
 registers, for public-sector and ESG bankers:
-  1. Coming to market: the deals an investment bank arranges (sovereign bonds and funding plans; green, social and
-     sustainability bonds; liability management and debt swaps; guaranteed and commercial loans; project finance and
-     PPPs) whose status says they have not closed, or that a board approved in the last twelve months.
-  2. Falling due: the bonds on record that mature from 2027 to 2030, the refinancing wall, nation by nation.
+  1. Coming to market: the development finance and ESG deals (from v1.5; see above) whose status says they have not
+     closed, or that a board approved in the last twelve months.
+  2. Falling due: the GSS+ and development bank bonds on record that mature from 2027 to 2030, nation by nation.
   3. Comparable deals: the same products, closed, with the terms each source publishes.
 The rules live in data/pipeline-rules.json (kept by the Pipeline Steward). Adds no fact. Counts, never sums.
 
@@ -30,12 +41,15 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
-from build_standards import esc, plain, SVG, LIMIT  # noqa: E402
+from build_standards import esc, plain, SVG  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.4'
-ASOF = '2026-12-02'
+VERSION = '1.5'
+ASOF = '2026-12-03'
+# v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I want only 5 deals to be visible not 12": five free lines in each list, on every
+# screen; and development finance and ESG alone (see the v1.5 note above and data/pipeline-rules.json)
+LIMIT = 5
 ICON = SVG % ('<path d="M6 34h8l6-12 7 16 6-22 5 10h4"/><path d="M6 40h36"/>')
 MONTH = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?'
 DUE = [
@@ -53,8 +67,14 @@ def fold(t):
 def load_rules():
     r = di.load_json('data/pipeline-rules.json')
     r['_products'] = [(p['key'], p['label'], re.compile(p['match'], re.I)) for p in r['products']]
+    # v1.5: a product may read the detail with a narrower pattern (a fund named among the funders is not an equity deal)
+    r['_detail'] = {p['key']: re.compile(p['detail_match'], re.I) for p in r['products'] if p.get('detail_match')}
     r['_exclude'] = re.compile(r['exclude'], re.I)
     r['_coming'] = set(r['coming'])
+    r['_pipeline'] = set(r['pipeline'])  # v1.5: development finance and ESG only
+    r['_dev'] = re.compile(r['development'])  # institution names keep their capitals: matched as written
+    r['_purpose'] = re.compile(r['esg_purpose'], re.I)
+    r['_not_esg'] = re.compile(r['not_esg'], re.I)
     r['_short'] = re.compile(r['short_term'], re.I)
     r['_notdue'] = re.compile(r['not_due'], re.I)
     return r
@@ -76,11 +96,27 @@ def product_of(x, rules):
     """Name first, then the detail: a funding plan that mentions a green gilt is still a funding plan."""
     if rules['_exclude'].search(x['deal']):
         return None
-    for text in (x['deal'], '%s %s' % (x['deal'], x['detail'])):
+    for second, text in ((False, x['deal']), (True, '%s %s' % (x['deal'], x['detail']))):
         for key, label, rx in rules['_products']:
-            if rx.search(text):
+            if (rules['_detail'].get(key, rx) if second else rx).search(text):
                 return key
     return None
+
+
+def esg(x, p, rules):
+    """v1.5: development finance and ESG only. GSS+ bonds, sustainable loans and debt swaps always; bonds and loans with a
+    development bank, guarantee agency or export credit agency named in the deal or among its funders; equity, funds and
+    project finance with such an institution or for a purpose in esg_purpose; never oil, gas or coal."""
+    if p not in rules['_pipeline']:
+        return False
+    if p in rules['always']:
+        return True
+    name = '%s \u00b7 %s' % (x['deal'], ' \u00b7 '.join(b for b in x['by'] if b))
+    if rules['_not_esg'].search('%s \u00b7 %s' % (name, x['detail'])):
+        return False
+    if rules['_dev'].search(name):
+        return True
+    return p in rules['with_development_or_purpose'] and bool(rules['_purpose'].search('%s \u00b7 %s' % (x['deal'], x['detail'])))
 
 
 def small(x, rules):
@@ -118,14 +154,14 @@ def build_data():
     coming, closed, wall = [], [], []
     for x in deals:
         p = product_of(x, rules)
-        if not p or small(x, rules):
-            continue
+        if not p or not esg(x, p, rules) or small(x, rules):
+            continue  # v1.5: general bonds and funding plans, buybacks and plain commercial loans are read only to be left out
         s = stage_of(x, rules)
         if s is None:
             continue
         x = dict(x, product=p, stage=s)
         (closed if s == 'closed' else coming).append(x)
-        if p in ('bonds', 'labelled', 'lm') and s == 'closed' and x['status'] not in rules['wall_skip_status']:
+        if p in ('labelled', 'swaps', 'bonds') and s == 'closed' and x['status'] not in rules['wall_skip_status']:
             for y in due_years(x, rules):
                 wall.append(dict(x, due=y))
     wall.sort(key=lambda w: (w['due'], w['name_of_nation'], w['deal']))
@@ -156,7 +192,7 @@ def main():
     css, common = base_parts()
     d = ASOF.split('-')
     asof = '%d %s %s' % (int(d[2]), di.MONTHS[int(d[1]) - 1], d[0])
-    order = [p['key'] for p in rules['products']]
+    order = list(rules['pipeline'])  # v1.5: the filters in the order of the Pipeline, not of the reading
     klab = {k: esc(v) for k, v in labels.items()}
 
     coming.sort(key=lambda x: (0 if x['stage'] == 'coming' else 1, '' if not x['date'] else x['date']), reverse=False)
@@ -226,8 +262,8 @@ def main():
     cn = {x['nation'] for x in coming}
     kpis = ''.join([
         '<div class="st-kpi"><b>%d</b><span>deals coming to market, in %d nations</span></div>' % (len(coming), len(cn)),
-        '<div class="st-kpi"><b>%d</b><span>announced by the sovereign itself: funding plans, calendars and frameworks</span></div>' % sov,
-        '<div class="st-kpi"><b>%d</b><span>bonds on record falling due from 2027 to 2030, in %d nations</span></div>' % (len(wall), len(wn)),
+        '<div class="st-kpi"><b>%d</b><span>announced by the sovereign itself: GSS+ bonds, frameworks and swaps</span></div>' % sov,
+        '<div class="st-kpi"><b>%d</b><span>GSS+ and development bank bonds on record falling due from 2027 to 2030, in %d nations</span></div>' % (len(wall), len(wn)),
         '<div class="st-kpi"><b>%s</b><span>comparable deals, closed, with the terms each source publishes</span></div>' % '{:,}'.format(len(rx)),
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (a, t, n) for a, t, n in [
