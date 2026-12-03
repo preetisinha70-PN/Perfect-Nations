@@ -36,6 +36,35 @@ FONTS = [('Barlow Condensed', 'barlow-condensed', (400, 500, 600, 700, 800)),
          ('Barlow Semi Condensed', 'barlow-semi-condensed', (400, 500, 600, 700))]
 STAR = 'M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z'
 
+# Perfect States colors (Preeti, 3 Dec 2026): Old Glory Blue on ivory, with the Perfect Nations fonts and layout, and
+# flag red only as a small accent. The state pages are built in Perfect Nations colors (deep teal and gold), so every
+# page written here is recolored with this map; perfectnations.com keeps its own colors.
+OLD_GLORY_BLUE = '#0A3161'
+OLD_GLORY_RED = '#B31942'
+PALETTE = {
+    # teal -> Old Glory Blue
+    '#0B3D45': OLD_GLORY_BLUE, '#082A30': '#071F40', '#093741': '#0A2D59', '#093239': '#082951', '#082F37': '#08294F',
+    '#0F4C5C': '#14427A', '#12586A': '#1B4F8F', '#10262B': '#0E1B2E', '#34464A': '#3B475A', '#5C696C': '#5E6878',
+    # gold -> ivory and white on blue
+    '#E3C258': '#F4ECD8', '#F0D68F': '#FFFFFF', '#FBE7A6': '#FFFFFF', '#FFF1C2': '#FFFFFF', '#FFD45C': '#FFFFFF',
+    '#C9A85C': '#9FB1CF', '#1A140C': OLD_GLORY_BLUE,
+    # brick labels on ivory -> flag red, used only for small labels
+    '#8A3A22': OLD_GLORY_RED, '#B48A2C': OLD_GLORY_RED,
+    # dark gold lead text on ivory -> a lighter Old Glory Blue
+    '#8C6A12': '#1B4F8F',
+}
+RGB = {
+    '11,61,69': '10,49,97', '16,38,43': '14,27,46', '8,42,48': '7,31,64', '2,16,20': '2,10,26', '92,105,108': '94,104,120',
+    '227,194,88': '244,236,216', '201,168,92': '159,177,207', '138,58,34': '179,25,66', '26,20,12': '10,49,97',
+}
+_HEX = re.compile('|'.join(re.escape(k) for k in PALETTE), re.I)
+_RGB = re.compile(r'rgba?\(\s*(%s)\s*([,)])' % '|'.join(r'\s*,\s*'.join(k.split(',')) for k in RGB))
+
+
+def recolor(text):
+    text = _HEX.sub(lambda m: PALETTE[m.group(0).upper()], text)
+    return _RGB.sub(lambda m: m.group(0).replace(m.group(1), RGB[re.sub(r'\s', '', m.group(1))]), text)
+
 
 def ent(s):
     return us_extras.ent(s)
@@ -132,14 +161,16 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-ct input,.ps-ct select,.ps-ct textarea{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.02rem; letter-spacing:0; text-transform:none; color:#10262B; background:#fff; border:1px solid rgba(16,38,43,.25); border-radius:8px; padding:11px 12px; width:100%; box-sizing:border-box; }
 .ps-ct textarea{ min-height:150px; resize:vertical; }
 .ps-ct input:focus,.ps-ct select:focus,.ps-ct textarea:focus{ outline:2px solid #E3C258; outline-offset:1px; }
-.ps-ct button{ justify-self:start; border:0; cursor:pointer; padding:14px 26px 12px; border-radius:999px; background:#E3C258; color:#1A140C; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.pnst-btn:not(.pnst-btn--line),.pnus-btn:not(.pnus-btn--line){ background:#0A3161 !important; color:#F4ECD8 !important; box-shadow:none !important; }
+.pnst-hero .pnst-btn:not(.pnst-btn--line),.pnus-hero .pnus-btn:not(.pnus-btn--line){ background:#F4ECD8 !important; color:#0A3161 !important; }
+.ps-ct button{ justify-self:start; border:0; cursor:pointer; padding:14px 26px 12px; border-radius:999px; background:#0A3161; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .ps-ct .ps-ct__err{ color:#8A3A22; font-size:.95rem; margin:0; }
-.ps-ct .ps-ct__ok{ margin:18px 0 0; padding:14px 16px; background:#fff; border-left:4px solid #E3C258; border-radius:6px; }
+.ps-ct .ps-ct__ok{ margin:18px 0 0; padding:14px 16px; background:#fff; border-left:4px solid #B31942; border-radius:6px; }
 @media (max-width:640px){ .ps-ct form{ grid-template-columns:1fr; } }
 .ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
 .ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8A3A22; }
 .ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0B3D45; }
-.ps-404 a.ps-404__b{ display:inline-flex; margin-top:18px; padding:14px 26px 12px; border-radius:999px; background:#E3C258; color:#1A140C; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; }
+.ps-404 a.ps-404__b{ display:inline-flex; margin-top:18px; padding:14px 26px 12px; border-radius:999px; background:#0A3161; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; }
 '''
 
 SCRIPT = r'''
@@ -266,7 +297,7 @@ def document(path, title, desc, body, states):
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0B3D45">
+<meta name="theme-color" content="#0A3161">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -299,6 +330,8 @@ def write(rel, text):
     bad = [c for c in text if ord(c) > 126]
     if bad:
         sys.exit('%s: non-ASCII characters %r' % (rel, bad[:5]))
+    if rel.endswith(('.html', '.svg')):
+        text = recolor(text)
     p.write_text(text, encoding='utf-8')
 
 
