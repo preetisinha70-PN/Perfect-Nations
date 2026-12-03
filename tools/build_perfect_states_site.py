@@ -153,6 +153,14 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-about li{ margin:0 0 8px; }
 .ps-about p.ps-about__t{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.15; color:#8C6A12; margin:0 0 14px; }
 .ps-about a:not(.ps-404__b){ color:#0B3D45; }
+.ps-founder{ display:grid; grid-template-columns:220px 1fr; gap:28px; align-items:start; margin:8px 0 6px; }
+.ps-founder img{ width:100%; height:auto; border-radius:14px; box-shadow:0 18px 36px -18px rgba(16,38,43,.45); }
+.ps-about p.ps-founder__n{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.7rem; font-weight:700; line-height:1.1; color:#0B3D45; }
+.ps-about p.ps-founder__r{ margin:2px 0 14px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8A3A22; }
+.ps-about ul.ps-founder__f{ display:flex; flex-wrap:wrap; gap:10px 26px; margin:14px 0 0; padding:0; list-style:none; }
+.ps-about ul.ps-founder__f li{ margin:0; font-size:1rem; }
+.ps-about ul.ps-founder__f b{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:1.5rem; color:#0B3D45; }
+@media (max-width:640px){ .ps-founder{ grid-template-columns:1fr; } .ps-founder img{ max-width:240px; } }
 .ps-about__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; }
 .ps-404 a.ps-404__b--line{ background:transparent; box-shadow:inset 0 0 0 2px #0B3D45; color:#0B3D45; }
 .ps-ct form{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin:22px 0 0; }
@@ -411,10 +419,25 @@ def about():
   </ol>
   <h2>Every figure sourced.</h2>
   <p>Each figure comes from a primary publisher, such as the Census Bureau, the Bureau of Economic Analysis or the state itself, and carries its year and a link. Nothing is estimated.</p>
+  <h2>The Founder.</h2>
+  <div class="ps-founder">
+    <img src="%s/wp-content/uploads/2026/02/Preeti-BW.jpeg" alt="Preeti Sinha, Founder of Perfect States" width="900" height="1125" loading="lazy" decoding="async" onerror="this.style.display='none'">
+    <div>
+      <p class="ps-founder__n">Preeti Sinha</p>
+      <p class="ps-founder__r">Founder &middot; Perfect States and Perfect Nations</p>
+      <p>Preeti Sinha founded Perfect States to ask one question of every state: what would it take for every resident to have the seven basic standards of living? She also founded Perfect Nations, which asks the same question of every nation.</p>
+      <p>She has spent thirty years in finance. She began in investment banking at JP Morgan, Lehman Brothers, HSBC and Rabobank. At the African Development Bank she managed the thirteenth replenishment of the African Development Fund, which raised US$7.3 billion from 27 countries. From 2021 she led the United Nations Capital Development Fund in New York as its Executive Secretary.</p>
+      <ul class="ps-founder__f">
+        <li><b>30 years</b> in finance</li>
+        <li><b>US$7.3bn</b> raised from 27 countries</li>
+        <li><b>New York</b> where Perfect States is based</li>
+      </ul>
+    </div>
+  </div>
   <h2>A subsidiary of Perfect Nations LLC.</h2>
   <p>Perfect States is a subsidiary of Perfect Nations LLC. <a href="%s/">Perfect Nations</a> works with nations around the world on the same seven standards.</p>
   <div class="ps-about__ctas"><a class="ps-404__b" href="/">See all 50 states</a> <a class="ps-404__b ps-404__b--line" href="/contact/">Contact Perfect States</a></div>
-</section>''' % PN
+</section>''' % (PN, PN)
 
 
 CONTACT_TO = 'contact@perfectnations.com'
