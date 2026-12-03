@@ -1,5 +1,9 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.2 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.3 - 2026-12-02
+v9.3 (homepage v16.11, 2 Dec 2026), Preeti Sinha, Founder: "The search button is not doing anything when I hit return.
+  It's just giving the blueprint choice." The search under the line ends with "Every deal and mention of" the words
+  typed, which opens /search/?q= (every deal, Pipeline line, Deal Note and Newswire item), and Return opens it. The
+  nations, funders and standards found stay above it, one tap or arrow away.
 v9.2 (homepage v16.7, 2 Dec 2026), Preeti Sinha, Founder, asked that a tap on a deal circle open the deal itself,
   not only its amount. A tap now turns the planet to the nation (a little south of it, so the nation sits above the
   card), pins the figure and opens the deal card over the foot of the planet: the nation, date and signal, the figure
@@ -497,6 +501,8 @@ If the address differs, change it in the two places it appears (search for pn-ho
 #pn-hero .pnhg-res a b{ font-family:var(--hd); font-weight:600; font-size:1.06rem; color:#0B3D45; }
 #pn-hero .pnhg-res a span{ font-size:.8rem; color:rgba(19,38,42,.6); white-space:nowrap; }
 #pn-hero .pnhg-res a.is-on,#pn-hero .pnhg-res a:hover{ background:#F4ECD8; }
+#pn-hero .pnhg-res a.pnhg-all{ margin-top:4px; border-top:1px solid rgba(19,38,42,.12); border-radius:0 0 10px 10px; }
+#pn-hero .pnhg-res a.pnhg-all span{ color:#7E5A0C; font-weight:600; }
 #pn-hero .pnhg-res li.pnhg-none{ padding:12px 14px; color:rgba(19,38,42,.6); font-size:.92rem; }
 /* the deals on the Capital Wire, on the planet: a still Earthrise seal with a gold heart */
 #pn-hero .pnhg-deal{ position:relative; width:0; height:0; pointer-events:none; }
@@ -1558,13 +1564,16 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
   var at = -1;
   function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function find(t){ return typeof window.pnPlatformFind === 'function' ? window.pnPlatformFind(t) : []; }
+  /* v9.3: the last line opens every deal and mention of the words typed (/search/?q=); Return opens it */
+  function word(){ return q.value.replace(/^\s+|\s+$/g, ''); }
+  function allUrl(){ return 'https://perfectnations.com/search/?q=' + encodeURIComponent(word()); }
   function draw(){
     if (!q.value.replace(/\s/g, '')) { res.hidden = true; res.innerHTML = ''; at = -1; return; }
     var hits = find(q.value);
-    at = hits.length ? 0 : -1;
-    res.innerHTML = hits.length ? hits.map(function(h, i){
-      return '<li><a href="' + esc(h[1]) + '"' + (i === 0 ? ' class="is-on"' : '') + '><b>' + esc(h[0]) + '</b><span>' + esc(h[2]) + '</span></a></li>';
-    }).join('') : '<li class="pnhg-none">No nation, funder or standard by that name. Try a country, a bank or a standard such as water.</li>';
+    at = hits.length;
+    res.innerHTML = hits.map(function(h){
+      return '<li><a href="' + esc(h[1]) + '"><b>' + esc(h[0]) + '</b><span>' + esc(h[2]) + '</span></a></li>';
+    }).join('') + '<li><a class="pnhg-all is-on" href="' + esc(allUrl()) + '"><b>Every deal and mention of \u201c' + esc(word()) + '\u201d</b><span>All results \u2192</span></a></li>';
     res.hidden = false;
   }
   function move(d){
@@ -1582,8 +1591,10 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
       else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
       else if (e.key === 'Escape') { res.hidden = true; }
       else if (e.key === 'Enter') {
+        if (!word()) { return; }
+        e.preventDefault();
         var a = res.querySelectorAll('a');
-        if (a.length) { e.preventDefault(); window.location.href = a[Math.max(0, at)].href; }
+        window.location.href = (a.length ? a[Math.max(0, Math.min(at, a.length - 1))].href : allUrl());
       }
     });
     document.addEventListener('click', function(e){ if (!box.contains(e.target)) { res.hidden = true; } });

@@ -1,5 +1,7 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.5 - 2026-12-02
+PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.6 - 2026-12-02
+v1.6 (homepage v16.11, 2 Dec 2026): the search ends with "Every deal and mention of" the words typed, which opens
+  /search/?q=, and Return opens it (Preeti Sinha, Founder: "The search button is not doing anything when I hit return").
 v1.5 (homepage v16.1, 2 Dec 2026): the eyebrow reads "The development finance platform", the words of the hero.
 v1.4 (homepage v16.0, 2 Dec 2026), Preeti Sinha, Founder: the platform now follows State of Nations and
   comes before the Blueprints; its search index is shared with the search on the first screen
@@ -44,6 +46,8 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
 #pn-platform .pp-res a b{ font-family:var(--hd); font-weight:600; font-size:1.06rem; color:var(--e); }
 #pn-platform .pp-res a span{ font-size:.8rem; color:var(--ink3); white-space:nowrap; }
 #pn-platform .pp-res a.is-on, #pn-platform .pp-res a:hover{ background:var(--iv); }
+#pn-platform .pp-res a.pp-all{ margin-top:4px; border-top:1px solid var(--rule); border-radius:0 0 10px 10px; }
+#pn-platform .pp-res a.pp-all span{ color:var(--gd); font-weight:600; }
 #pn-platform .pp-res li.pp-none{ padding:12px 14px; color:var(--ink3); font-size:.92rem; }
 #pn-platform .pp-quick{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
 #pn-platform .pp-chip{ display:inline-flex; align-items:center; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--hair); color:var(--mut); font-family:var(--hd); font-size:.82rem; font-weight:600; letter-spacing:.06em; text-decoration:none; }
@@ -165,13 +169,16 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
     return out.slice(0, 8).map(function (x) { return IX[x[2]]; });
   }
   window.pnPlatformFind = find; /* the search on the homepage's first screen reads the same index (homepage v16.0) */
+  /* v1.6: the last line opens every deal and mention of the words typed (/search/?q=); Return opens it */
+  function word() { return q.value.replace(/^\s+|\s+$/g, ''); }
+  function allUrl() { return 'https://perfectnations.com/search/?q=' + encodeURIComponent(word()); }
   function draw() {
     var hits = find(q.value);
-    at = hits.length ? 0 : -1;
+    at = hits.length;
     if (!q.value.replace(/\s/g, '')) { res.hidden = true; res.innerHTML = ''; return; }
-    res.innerHTML = hits.length ? hits.map(function (h, i) {
-      return '<li><a href="' + esc(h[1]) + '"' + (i === 0 ? ' class="is-on"' : '') + '><b>' + esc(h[0]) + '</b><span>' + esc(h[2]) + '</span></a></li>';
-    }).join('') : '<li class="pp-none">No nation, funder or standard by that name. Try a country, a bank or a standard such as water.</li>';
+    res.innerHTML = hits.map(function (h) {
+      return '<li><a href="' + esc(h[1]) + '"><b>' + esc(h[0]) + '</b><span>' + esc(h[2]) + '</span></a></li>';
+    }).join('') + '<li><a class="pp-all is-on" href="' + esc(allUrl()) + '"><b>Every deal and mention of \\u201c' + esc(word()) + '\\u201d</b><span>All results \\u2192</span></a></li>';
     res.hidden = false;
   }
   function move(d) {
@@ -184,7 +191,7 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
     q.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
-      else if (e.key === 'Enter') { var a = res.querySelectorAll('a'); if (a.length) { e.preventDefault(); window.location.href = a[Math.max(0, at)].href; } }
+      else if (e.key === 'Enter') { if (!word()) { return; } e.preventDefault(); var a = res.querySelectorAll('a'); window.location.href = (a.length ? a[Math.max(0, Math.min(at, a.length - 1))].href : allUrl()); }
       else if (e.key === 'Escape') { res.hidden = true; }
     });
     document.addEventListener('click', function (e) { if (!root.querySelector('.pp-search').contains(e.target)) { res.hidden = true; } });

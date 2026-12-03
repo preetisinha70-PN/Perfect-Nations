@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.10'  # 16.10: Perfect States is one slim row again, with a small flag: the 50 state chips leave the homepage, every state stays on perfectstates.com (home-blueprints v7.5; Preeti Sinha, Founder, 2 Dec 2026: "make the section about the 50 states much slimmer like it used to be")
+VERSION = '16.11'  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
+# 16.10: Perfect States is one slim row again, with a small flag: the 50 state chips leave the homepage, every state stays on perfectstates.com (home-blueprints v7.5; Preeti Sinha, Founder, 2 Dec 2026: "make the section about the 50 states much slimmer like it used to be")
 # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, Founder, 2 Dec 2026)
