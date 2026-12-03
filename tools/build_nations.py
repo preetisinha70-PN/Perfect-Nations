@@ -1712,13 +1712,13 @@ def concepts_formal(d, son):
             '<ol class="bpf-con__path" aria-label="Where this Concept stands">%s</ol></div>'
             '<div class="bpf-con__x">%s</div>'
             '<div class="bpf-con__ft"><p>%s</p><div class="bpx-btns">'
-            '<a class="bpx-btn" href="https://perfectnations.com/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a>'
-            '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/state-of-nations/#concept-%02d">All Concepts</a></div></div>'
+            # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Remove all concepts": the All Concepts button is gone
+            '<a class="bpx-btn" href="https://perfectnations.com/contact/?about=solution-%d&amp;country=%s">Discuss this Concept</a></div></div>'
             '</article>'
             % (c['no'], ent(CONCEPTS.LABEL), c['no'], ent(short_date(c['approved'])), ent(c['title']),
                '<p class="bpf-con__i">%s</p>' % ent(c['standfirst']) if c.get('standfirst') else '', path,
                concept_rows(rows),
-               ent(CONCEPTS.OPEN_LINE), c['solution'], q, c['no']))
+               ent(CONCEPTS.OPEN_LINE), c['solution'], q))
     return (
         '<section class="bpx-band bpx-iv bpf-cons" id="bp-concepts" aria-labelledby="bp-con-h"><div class="bpx-in">'
         '<p class="bpx-eb">Concepts for %s</p>'
