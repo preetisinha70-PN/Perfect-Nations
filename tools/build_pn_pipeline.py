@@ -14,6 +14,12 @@ or coal. General government bonds and funding plans, buybacks and restructurings
 read, so that a funding plan that mentions a green gilt stays a funding plan, and then left out. Also "I want only 5
 deals to be visible not 12": five free lines in each list, on every screen.
 
+v1.6 (3 Dec 2026), Preeti Sinha, Founder: "I want as many development financing structures as possible": sixteen
+structures (data/pipeline-rules.json "pipeline"), among them guarantees and
+risk-sharing, results-based finance, disaster risk finance, climate and nature funds, carbon finance, credit lines and
+SME finance, development bank loans, grants, development programmes and IMF facilities; a deal named only as a project
+or programme of a development bank or donor counts as a development programme; the smallest deal kept is US$5 million.
+
 v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipeline ... but is then locked until
 the subscription is opened", with a real lock. The full record is no longer written in plain form (data/pn-pipeline.json
 is gone): tools/vault.py seals it for perfectnations.com alone, and the Live Pages plugin (1.6) opens it only for
@@ -45,7 +51,7 @@ from build_standards import esc, plain, SVG  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.5'
+VERSION = '1.6'
 ASOF = '2026-12-03'
 # v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I want only 5 deals to be visible not 12": five free lines in each list, on every
 # screen; and development finance and ESG alone (see the v1.5 note above and data/pipeline-rules.json)
@@ -147,6 +153,22 @@ def due_years(x, rules):
     return sorted(ys)
 
 
+ACT = re.compile(r'\b(?:approved|appraisal document of|board approval|signed|agreed|announced|launched|priced|issued)\b'
+                 r'[^\u00b7]{0,40}?(?:\d{1,2}\s+)?(' + '|'.join(di.MONTHS) + r')\s+(20\d\d)', re.I)
+
+
+def acted_on(x):
+    """v1.6: the date of the last act on record (approved, signed, announced, priced, issued), never a closing or
+    disbursement date: a project approved in 2021 whose closing date is December 2026 is not coming to market."""
+    upto = tuple(int(v) for v in ASOF.split('-')[:2])
+    best = None
+    for mon, y in ACT.findall(str(x['detail'])):
+        k = (int(y), [m.lower() for m in di.MONTHS].index(mon.lower()) + 1)
+        if k <= upto and (best is None or k > best):
+            best = k
+    return '%04d-%02d' % best if best else x['date']
+
+
 def build_data():
     rules = load_rules()
     labels = {p['key']: p['label'] for p in rules['products']}
@@ -156,12 +178,13 @@ def build_data():
         p = product_of(x, rules)
         if not p or not esg(x, p, rules) or small(x, rules):
             continue  # v1.5: general bonds and funding plans, buybacks and plain commercial loans are read only to be left out
+        x = dict(x, date=acted_on(x))
         s = stage_of(x, rules)
         if s is None:
             continue
         x = dict(x, product=p, stage=s)
         (closed if s == 'closed' else coming).append(x)
-        if p in ('labelled', 'swaps', 'bonds') and s == 'closed' and x['status'] not in rules['wall_skip_status']:
+        if p in ('labelled', 'swaps', 'bonds', 'disaster') and s == 'closed' and x['status'] not in rules['wall_skip_status']:
             for y in due_years(x, rules):
                 wall.append(dict(x, due=y))
     wall.sort(key=lambda w: (w['due'], w['name_of_nation'], w['deal']))
@@ -262,8 +285,8 @@ def main():
     cn = {x['nation'] for x in coming}
     kpis = ''.join([
         '<div class="st-kpi"><b>%d</b><span>deals coming to market, in %d nations</span></div>' % (len(coming), len(cn)),
-        '<div class="st-kpi"><b>%d</b><span>announced by the sovereign itself: GSS+ bonds, frameworks and swaps</span></div>' % sov,
-        '<div class="st-kpi"><b>%d</b><span>GSS+ and development bank bonds on record falling due from 2027 to 2030, in %d nations</span></div>' % (len(wall), len(wn)),
+        '<div class="st-kpi"><b>%d</b><span>announced by the sovereign itself: bonds, frameworks, swaps and plans</span></div>' % sov,
+        '<div class="st-kpi"><b>%d</b><span>GSS+, catastrophe and development bank bonds on record falling due from 2027 to 2030, in %d nations</span></div>' % (len(wall), len(wn)),
         '<div class="st-kpi"><b>%s</b><span>comparable deals, closed, with the terms each source publishes</span></div>' % '{:,}'.format(len(rx)),
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (a, t, n) for a, t, n in [
