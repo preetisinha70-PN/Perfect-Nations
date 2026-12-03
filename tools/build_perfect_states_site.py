@@ -87,10 +87,14 @@ def open_states():
     return out
 
 
+# The logo (Preeti Sinha, Founder, 3 Dec 2026): the Perfect Nations cup, laurels and seven stars, drawn in ivory on Old
+# Glory Blue, so Perfect States reads as one family with Perfect Nations. tools/perfect_states_logo.svg is the source;
+# it is written to assets/ps-logo.svg and favicon.svg.
+LOGO = (ROOT / 'tools' / 'perfect_states_logo.svg').read_text(encoding='utf-8')
+
+
 def mark(cls='ps-mark'):
-    return ('<svg class="%s" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0B3D45"/>'
-            '<circle cx="16" cy="16" r="11.2" fill="none" stroke="#E3C258" stroke-width="1.2" opacity=".7"/>'
-            '<path transform="translate(4 4)" d="%s" fill="#E3C258"/></svg>') % (cls, STAR)
+    return '<img class="%s" src="/assets/ps-logo.svg" alt="" width="40" height="40">' % cls
 
 
 CHROME = r'''
@@ -102,7 +106,7 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-hd{ position:sticky; top:0; z-index:50; background:#0B3D45; color:#F4ECD8; border-bottom:1px solid rgba(227,194,88,.35); font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; }
 .ps-hd__in{ display:flex; align-items:center; gap:18px; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px); height:64px; }
 .ps-brand{ display:flex; align-items:center; gap:11px; color:#F4ECD8; text-decoration:none; margin-right:auto; min-width:0; }
-.ps-mark{ width:34px; height:34px; flex:none; display:block; }
+.ps-mark{ width:40px; height:40px; flex:none; display:block; border-radius:10px; box-shadow:0 0 0 1px rgba(244,236,216,.25); }
 .ps-brand__w{ display:flex; flex-direction:column; line-height:1; min-width:0; }
 .ps-brand__t{ font-size:1.42rem; font-weight:700; letter-spacing:.01em; white-space:nowrap; }
 .ps-brand__s{ margin-top:4px; font-size:.6rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.66); white-space:nowrap; }
@@ -124,7 +128,7 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-only-phone{ display:none; }
 @media (max-width:760px){
   .ps-hd__in{ height:56px; gap:8px; }
-  .ps-mark{ width:30px; height:30px; }
+  .ps-mark{ width:36px; height:36px; }
   .ps-brand__t{ font-size:1.22rem; }
   .ps-brand__s{ font-size:.52rem; letter-spacing:.16em; }
   .ps-only-laptop{ display:none !important; }
@@ -158,6 +162,13 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
   .ps-pick__r{ display:grid; grid-template-columns:1fr auto; gap:8px; }
   .ps-pick select{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.05rem; padding:12px 14px; border-radius:12px; border:0; background:#F4ECD8; color:#0E1B2E; min-width:0; }
   .ps-pick button{ border:0; border-radius:12px; padding:0 18px; background:#B31942; color:#FFFFFF; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+}
+/* the home page map on phones: state initials large enough to read (Preeti, 3 Dec 2026) */
+@media (max-width:760px){
+  #pn-us .pnus-map .pnus-labels,#pn-us .pnus-map .pnus-leaders{ display:inline !important; }
+  #pn-us .pnus-map .pnus-lb{ font-size:21px; }
+  #pn-us .pnus-map .pnus-lb--s{ font-size:16px; }
+  #pn-us .pnus-map .pnus-lb--c{ font-size:19px; }
 }
 .ps-ft{ background:#082A30; color:rgba(244,236,216,.84); font-size:.95rem; line-height:1.5; }
 .ps-ft__in{ display:grid; gap:24px 40px; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); max-width:1336px; margin:0 auto; padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 18px; }
@@ -337,7 +348,7 @@ def header(states):
     return '''<a class="ps-skip" href="#main">Skip to the page</a>
 <header class="ps-hd">
   <div class="ps-hd__in">
-    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A subsidiary of Perfect Nations LLC</span></span></a>
+    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span></span></a>
     <nav class="ps-nav" aria-label="Perfect States">
       <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
       <details class="ps-drop ps-only-laptop">
@@ -602,7 +613,8 @@ def main():
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join(
         '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, today) for u in urls))
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
-    write('favicon.svg', mark('').replace(' class=""', '').replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"') + '\n')
+    write('favicon.svg', LOGO)
+    write('assets/ps-logo.svg', LOGO)
     write('.htaccess', '''# perfectstates.com (built by tools/build_perfect_states_site.py; never edit by hand)
 Options -Indexes
 DirectoryIndex index.html
