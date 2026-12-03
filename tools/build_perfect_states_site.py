@@ -134,6 +134,31 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
   .ps-drop{ position:static; }
   .ps-drop__p{ position:fixed; left:12px; right:12px; top:62px; width:auto; max-height:calc(100vh - 80px); overflow:auto; }
 }
+/* Phones (Preeti, 3 Dec 2026: "improve the design for mobile ... no menu on the top"): one Menu button opens a
+   panel with a state search, the main links and Contact; the home page offers a state picker instead of 50 chips. */
+.ps-menu > summary{ gap:9px; border:1px solid rgba(244,236,216,.35); }
+.ps-menu[open] > summary{ background:#F4ECD8; color:#0A3161; }
+.ps-menu__i{ display:inline-grid; gap:3px; width:16px; }
+.ps-menu__i i{ display:block; height:2px; border-radius:2px; background:currentColor; }
+.ps-menu__p{ padding:16px; }
+.ps-menu__k{ display:block; margin:0 0 6px; font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.7); }
+.ps-menu__q{ width:100%; box-sizing:border-box; font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.05rem; letter-spacing:0; text-transform:none; padding:11px 14px; border-radius:10px; border:0; background:#F4ECD8; color:#0E1B2E; }
+.ps-menu__s{ display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; margin:10px 0 0; padding:0; list-style:none; max-height:38vh; overflow:auto; }
+.ps-drop__p .ps-menu__s a{ padding:8px 6px; font-size:.98rem; }
+.ps-menu__none{ margin:10px 4px 0; font-size:.95rem; color:rgba(244,236,216,.75); }
+.ps-menu__l{ margin:12px 0 0; padding:10px 0 0; list-style:none; border-top:1px solid rgba(244,236,216,.14); }
+.ps-drop__p .ps-menu__l a{ padding:10px 6px; font-size:1.08rem; }
+.ps-drop__p a.ps-menu__c{ justify-content:center; margin-top:12px; padding:13px 16px 11px; border-radius:999px; background:#F4ECD8; color:#0A3161; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.ps-pick{ display:none; }
+@media (max-width:760px){
+  .ps-only-phone.ps-menu{ display:block; }
+  .pnfx-openk,.pnfx-opens{ display:none !important; }
+  .ps-pick{ display:grid; gap:8px; margin:6px 0 4px; }
+  .ps-pick label{ font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.75); }
+  .ps-pick__r{ display:grid; grid-template-columns:1fr auto; gap:8px; }
+  .ps-pick select{ font:inherit; font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.05rem; padding:12px 14px; border-radius:12px; border:0; background:#F4ECD8; color:#0E1B2E; min-width:0; }
+  .ps-pick button{ border:0; border-radius:12px; padding:0 18px; background:#B31942; color:#FFFFFF; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+}
 .ps-ft{ background:#082A30; color:rgba(244,236,216,.84); font-size:.95rem; line-height:1.5; }
 .ps-ft__in{ display:grid; gap:24px 40px; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); max-width:1336px; margin:0 auto; padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px) 18px; }
 .ps-ft__b p{ margin:10px 0 0; max-width:46ch; }
@@ -206,6 +231,27 @@ SCRIPT = r'''
       if (!/noopener/.test(a.rel || '')) { a.rel = ((a.rel || '') + ' noopener').trim(); }
     }
   });
+  /* phone menu: filter the states as the visitor types; the home page picker opens the chosen state */
+  var q = document.getElementById('ps-find');
+  if (q) {
+    q.addEventListener('input', function () {
+      var v = q.value.trim().toLowerCase(), shown = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('.ps-menu__s li'), function (li) {
+        var ok = !v || li.textContent.toLowerCase().indexOf(v) !== -1;
+        li.hidden = !ok; if (ok) { shown++; }
+      });
+      document.querySelector('.ps-menu__none').hidden = shown > 0;
+    });
+  }
+  var pick = document.getElementById('ps-pick');
+  if (pick) {
+    pick.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = pick.elements.state.value;
+      if (v) { window.location.href = '/' + v + '/'; }
+    });
+    pick.elements.state.addEventListener('change', function () { if (this.value) { window.location.href = '/' + this.value + '/'; } });
+  }
   var drops = document.querySelectorAll('.ps-drop');
   function closeAll(except) {
     Array.prototype.forEach.call(drops, function (d) { if (d !== except) { d.removeAttribute('open'); } });
@@ -278,13 +324,14 @@ def font_css():
 def header(states):
     items = ''.join('<li><a href="/%s/"><img src="%s" alt="" width="27" height="18" loading="lazy" decoding="async">%s</a></li>' % (
         s, us_extras.FLAGCDN % us_extras.symbols()['states'][s]['flag'], ent(n)) for s, n in states)
+    plain = ''.join('<li><a href="/%s/">%s</a></li>' % (s, ent(n)) for s, n in states)
     return '''<a class="ps-skip" href="#main">Skip to the page</a>
 <header class="ps-hd">
   <div class="ps-hd__in">
     <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">A subsidiary of Perfect Nations LLC</span></span></a>
     <nav class="ps-nav" aria-label="Perfect States">
       <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
-      <details class="ps-drop">
+      <details class="ps-drop ps-only-laptop">
         <summary>Blueprints</summary>
         <ul class="ps-drop__p">
           <li class="ps-drop__k">Open now</li>
@@ -296,10 +343,25 @@ def header(states):
       </details>
       <a class="ps-only-laptop" href="/about/">About</a>
       <a class="ps-only-laptop" href="%s/">Perfect Nations</a>
-      <a class="ps-cta" href="/contact/">Contact</a>
+      <a class="ps-cta ps-only-laptop" href="/contact/">Contact</a>
+      <details class="ps-drop ps-menu ps-only-phone">
+        <summary aria-label="Menu"><span class="ps-menu__i" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary>
+        <div class="ps-drop__p ps-menu__p">
+          <label class="ps-menu__k" for="ps-find">Find a state</label>
+          <input id="ps-find" class="ps-menu__q" type="search" placeholder="Type a state, such as Texas" autocomplete="off">
+          <ul class="ps-menu__s">%s</ul>
+          <p class="ps-menu__none" hidden>No state by that name.</p>
+          <ul class="ps-menu__l">
+            <li><a href="/#pnus-list">The 50 states</a></li>
+            <li><a href="/about/">About Perfect States</a></li>
+            <li><a href="%s/">Perfect Nations</a></li>
+          </ul>
+          <a class="ps-menu__c" href="/contact/">Contact Perfect States</a>
+        </div>
+      </details>
     </nav>
   </div>
-</header>''' % (mark(), items, PN, PN)
+</header>''' % (mark(), items, PN, PN, plain, PN)
 
 
 # The Wednesday letter (Preeti Sinha, Founder, 2 Dec 2026: "let's build a newsletter to send out on Wednesdays
@@ -499,6 +561,11 @@ def main():
         sys.exit('no open state blueprint (pn-us-<slug> in pages/manifest.json)')
     urls = ['/']
     home = strip_banner((PAGES / 'us-states.html').read_text(encoding='utf-8'))
+    opts = ''.join('<option value="%s">%s</option>' % (sl, ent(n)) for sl, n in states)
+    picker = ('<form class="ps-pick" id="ps-pick"><label for="ps-pick-s">Find your state</label><div class="ps-pick__r">'
+              '<select id="ps-pick-s" name="state"><option value="">Choose a state</option>%s</select>'
+              '<button type="submit">Open</button></div></form>\n      ' % opts)
+    home = home.replace('<p class="pnfx-openk">', picker + '<p class="pnfx-openk">', 1)
     write('index.html', document('/', 'Perfect States | Seven basic standards of living for every American',
                                  'What each of the 50 American states owns, what seven basic standards of living cost for every resident, '
                                  'and the steps that secure them. A Perfect Nations platform.', home, states))
