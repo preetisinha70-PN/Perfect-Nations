@@ -1202,24 +1202,24 @@ def solutions(d, p, sbn, son):
            ent(name), more, ' has-stack' if stack else '', cards, stack))
 
 
-def letter_blueprint(d, p):
-    """v16.12 (Preeti Sinha, Founder, 3 Dec 2026: "put the blueprint solution into the letter and give it a title like
-    the blueprint in the letter"): the Letter carries the nation's approved Concept as a blueprint panel, The <Nation>
-    Blueprint over the Concept's title, in the Letter's own words (letter.blueprint in tools/nation/<slug>.json:
-    concept, text, first), with Read the Concept to the Concept on the same page. No approved Concept, no panel."""
-    bp = (p.get('letter') or {}).get('blueprint') or {}
-    if not bp.get('text'):
+def letter_brief(d):
+    """v16.13 (Preeti Sinha, Founder, 3 Dec 2026: "add the blueprint in brief to the letter and remove the blueprint in
+    brief section. Take out the solution from the letter and leave it where it was"): the Letter carries the <Nation>
+    Blueprint in brief (data/<slug>.json, key brief) as a blueprint panel: the eyebrow, the heading, the paragraph, the
+    link to the Data Room and the sources. The band of its own is gone; the Concept stays in Concepts for <Nation>.
+    Empty if the nation has no brief."""
+    b = d.get('brief') or {}
+    if not (b.get('heading') and b.get('text')):
         return ''
-    import concepts as CONCEPTS
-    name = d['nation']
-    c = next((x for x in CONCEPTS.for_nation(name) if int(x['no']) == int(bp.get('concept') or 0)), None)
-    if not c:
-        return ''
-    first = ('<p class="bpf-lbp__f"><b>The first step</b>%s</p>' % ent(bp['first'])) if bp.get('first') else ''
-    return ('<aside class="bpf-lbp" aria-labelledby="bp-lbp-h"><p class="bpf-lbp__k"><span>The %s Blueprint</span><span>%s</span></p>'
-            '<h3 class="bpf-lbp__h" id="bp-lbp-h">%s</h3><p class="bpf-lbp__p">%s</p>%s'
-            '<a class="bpf-lbp__go" href="#%s">Read the Concept</a></aside>'
-            % (ent(name), ent(CONCEPTS.LABEL), ent(c['title']), ent(bp['text']), first, CONCEPTS.anchor(c['no'])))
+    eb = [x.strip() for x in (b.get('eyebrow') or 'The %s Blueprint \u00b7 In brief' % d['nation']).split('\u00b7')]
+    link = b.get('link') or {}
+    go = ('<a class="bpf-lbp__go" href="%s">%s</a>' % (ent(https(link['url'])), ent(link.get('text') or 'The Data Room'))) if ok_https(link.get('url')) else ''
+    srcs = ' &#183; '.join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(x['url'])), ent(x.get('text') or 'Source'))
+                           for x in b.get('sources') or [] if ok_https(x.get('url')))
+    return ('<aside class="bpf-lbp" id="bp-brief" aria-labelledby="bp-brief-h"><p class="bpf-lbp__k">%s</p>'
+            '<h3 class="bpf-lbp__h" id="bp-brief-h">%s</h3><p class="bpf-lbp__p">%s</p>%s%s</aside>'
+            % (''.join('<span>%s</span>' % ent(x) for x in eb), ent(b['heading']), ent(b['text']), go,
+               ('<p class="bpf-lbp__s">Sources: %s</p>' % srcs) if srcs else ''))
 
 
 def letter(d, p):
@@ -1254,7 +1254,7 @@ def letter(d, p):
         '%s</div></article></div>'
         '</div></section>'
         % ('' if fig else ' bpx-letter__grid--solo', fig,
-           ent(name), ent(name), paras, letter_blueprint(d, p), raw(p['letter']['quote']), full))
+           ent(name), ent(name), paras, letter_brief(d), raw(p['letter']['quote']), full))
 
 
 def codesigner(s):
@@ -1583,7 +1583,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.12'  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.13'  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1832,26 +1832,6 @@ def concepts_formal(d, son):
         % (ent(name), ent(the_name(name)), ''.join(cards)))
 
 
-def brief_formal(d):
-    """v16.11 (Preeti Sinha, Founder, 3 Dec 2026): the <Nation> Blueprint in brief, from data/<slug>.json (key brief),
-    on the flagship after the National Day band: one paragraph, a link to the Data Room and the sources. The Living
-    Line figures stay in the Data Room for members ("Hide them"). Empty if the nation has no brief."""
-    b = d.get('brief') or {}
-    if not (b.get('heading') and b.get('text')):
-        return ''
-    link = b.get('link') or {}
-    go = ('<a class="bpx-link" href="%s">%s</a>' % (ent(https(link['url'])), ent(link.get('text') or 'The Data Room'))) if ok_https(link.get('url')) else ''
-    srcs = ' &#183; '.join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(x['url'])), ent(x.get('text') or 'Source'))
-                           for x in b.get('sources') or [] if ok_https(x.get('url')))
-    return (
-        '<section class="bpx-band bpx-iv bpf-brief" id="bp-brief" aria-labelledby="bp-brief-h"><div class="bpx-in bpf-brief__in">'
-        '<div class="bpf-brief__head"><p class="bpx-eb">%s</p><h2 class="bpx-h2" id="bp-brief-h">%s</h2></div>'
-        '<div class="bpf-brief__body"><p class="bpf-brief__t">%s</p>%s%s</div>'
-        '</div></section>'
-        % (ent(b.get('eyebrow') or 'In brief'), ent(b['heading']), ent(b['text']), go,
-           ('<p class="bpf-src bpf-brief__s">Sources: %s</p>' % srcs) if srcs else ''))
-
-
 def accord_formal(d, p, flagship=False):
     name, slug = d['nation'], p['slug']
     the_gap = 'the gap'
@@ -2091,7 +2071,6 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         # Concepts, enterprises, the Data Room with Government Access, the Blueprint band on the gap, the Letter and portrait
         hero_formal(d, p),
         protocol_band(d, slug, milestone_formal(p)),
-        brief_formal(d),
         newswire_formal(d, p),
         record_formal(d),
         assets(d, False),
