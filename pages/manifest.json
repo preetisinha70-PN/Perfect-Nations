@@ -2167,6 +2167,12 @@
       "version": "1.2",
       "title": "Search (page 18862, /search/?q=): every deal in the capital instruments registers, the PN Pipeline (Deal Maker lines locked, leading to /membership/), the Deal Notes, the Capital Wire, the approved Concepts, every Newswire item, the instruments, funders, innovators, enterprises, assets, blueprints and main pages. Reads data/search-index.json, built by tools/build_search_index.py from the live data files only (never from WordPress) and rebuilt by the search-index workflow after every data push. Page built by tools/build_search.py.",
       "url": "https://perfectnations.com/search/"
+    },
+    "pn-dr-barbados": {
+      "file": "pages/data-room-barbados.html",
+      "version": "1.0",
+      "title": "The Barbados Data Room (root pn-dr-barbados): the capital already committed, the Living Line (coverage free; the cost of each standard and the Gap for members), the asset ledger and the PN Pipeline for Barbados with peer deals. The first three lines of each room are free; the whole room is sealed (data/vault/dr-barbados.sealed.json, members set dr-barbados). Built by tools/build_data_room.py from data/barbados.json, the PN Pipeline rules and the private input kept in the claude.ai Project (data-rooms/barbados.json).",
+      "url": "https://perfectnations.com/blueprints/barbados/data-room/"
     }
   },
   "redirects": {
@@ -2243,6 +2249,19 @@
         5
       ],
       "about": "The whole PN Pipeline. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 (Government Access) and administrators open it; levels 2 and 5 may download it."
+    },
+    "dr-barbados": {
+      "file": "data/vault/dr-barbados.sealed.json",
+      "levels": [
+        2,
+        3,
+        5
+      ],
+      "download": [
+        2,
+        5
+      ],
+      "about": "The whole Barbados Data Room. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 (Government Access) and administrators open it; levels 2 and 5 may download it."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>."
