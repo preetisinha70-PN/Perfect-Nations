@@ -11,6 +11,14 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
   them; the bonds on record falling due from 2027 to 2030; and the comparable deals, closed, with the terms each source
   publishes. Observers see 12 lines of each; the Deal Maker Portal opens all. The newest comparable deals come with the
   page and the full record, data/pn-pipeline.json, follows from GitHub. Counts, never sums. Kept by the Pipeline Steward.
+v1.4 (2 Dec 2026), Preeti Sinha, Founder: "each page gives a hint of the pipeline and the other data that goes
+  under the deal maker portal. But is then locked until the subscription is opened", with a real lock. The page now
+  carries only the first lines of each list (12; 8 on phones) and the count behind every filter; the full record is
+  sealed (data/vault/pn-pipeline.sealed.json) and opened by the Live Pages plugin 1.6 only for Deal Makers (Monthly
+  and Annual), verified governments and administrators, who see every line. Below the free lines, three blurred
+  rows (no data in them) and the lock: Join the Deal Maker Portal, and Sign in. Annual members, governments and
+  administrators also get Download the spreadsheet (CSV) under each list. Search and filters work on the free lines;
+  the counts on the lock always speak for the whole record.
 =========================================================================== -->
 <style>
 /*pn:base*/
@@ -22,6 +30,31 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
 #__ROOTID__ .pl-t .st-dn + .st-sm{ max-width:62ch; }
 #__ROOTID__ .pl-tools{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:12px; }
 #__ROOTID__ .pl-tools .st-tools{ margin:0; }
+#__ROOTID__ tr.pl-ghost td{ padding:14px 12px; border-bottom:1px solid var(--rule); }
+#__ROOTID__ tr.pl-ghost td span{ display:inline-block; height:12px; margin-right:18px; border-radius:6px; vertical-align:middle;
+  background:linear-gradient(90deg, rgba(11,61,69,.16), rgba(11,61,69,.07)); filter:blur(2.5px); }
+#__ROOTID__ tr.pl-ghost td span:nth-child(1){ width:14%; }
+#__ROOTID__ tr.pl-ghost td span:nth-child(2){ width:38%; }
+#__ROOTID__ tr.pl-ghost td span:nth-child(3){ width:12%; }
+#__ROOTID__ tr.pl-ghost td span:nth-child(4){ width:20%; }
+#__ROOTID__ tr.pl-ghost + tr.pl-ghost td span{ opacity:.75; }
+#__ROOTID__ tr.pl-ghost + tr.pl-ghost + tr.pl-ghost td span{ opacity:.5; }
+#__ROOTID__ .pl-lockgo{ display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; }
+#__ROOTID__ .pl-signin{ font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); border-bottom:1px solid currentColor; padding:2px 0; }
+#__ROOTID__.is-in .pl-signin{ display:none; }
+#__ROOTID__.is-member tr.pl-ghost, #__ROOTID__.is-member tr.st-lock{ display:none !important; }
+#__ROOTID__ .pl-dl{ margin-left:auto; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); background:none; border:1px solid var(--e); border-radius:999px; padding:7px 14px 6px; cursor:pointer; }
+#__ROOTID__ .pl-dl:hover{ background:var(--e); color:#F5F1E8; }
+#__ROOTID__ .pl-dl[hidden]{ display:none; }
+#__ROOTID__.is-member .pl-joinbtn{ display:none; }
+@media (max-width:720px){
+  #__ROOTID__ tr.st-lock, #__ROOTID__ tr.st-lock td{ display:block; width:auto; }
+  #__ROOTID__ .st-lockrow p{ flex:1 1 100%; min-width:0; white-space:normal; line-height:1.45; }
+  #__ROOTID__ .st-lockrow p b{ display:block; margin:0 0 4px; }
+  #__ROOTID__ tr.pl-ghost, #__ROOTID__ tr.pl-ghost td{ display:block; }
+  #__ROOTID__ tr.pl-ghost td{ padding:12px 18px; border-bottom:0; }
+  #__ROOTID__ tr.pl-ghost td::before{ display:none; }
+}
 @media (max-width:720px){
   #__ROOTID__ .pl-t tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; white-space:normal; }
   #__ROOTID__ .pl-t tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
@@ -35,8 +68,7 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
 }
 </style>
 
-<div id="__ROOTID__"
-  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/pn-pipeline.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/pn-pipeline.json">
+<div id="__ROOTID__" data-members="pipeline">
 
   <header class="st-top">
     <canvas class="st-wave" aria-hidden="true"></canvas>
@@ -79,11 +111,14 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
           <thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th><th>Status</th><th>Issuer or funders</th></tr></thead>
           <tbody>
             <tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> deals coming to market, with an alert the day each one moves.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> deals coming to market are in the Deal Maker Portal, with an alert the day each one moves.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="st-foot"><span data-note="c"></span><span>Amounts as each source states them, in their own currencies.</span></div>
+      <div class="st-foot"><span data-note="c"></span><button type="button" class="pl-dl" data-dl="c" hidden>Download the spreadsheet</button><span>Amounts as each source states them, in their own currencies.</span></div>
     </div>
   </section>
 
@@ -104,11 +139,14 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
           <thead><tr><th>Nation</th><th>Bond</th><th class="n">Amount</th><th>Due</th><th>Issuer</th></tr></thead>
           <tbody>
             <tr class="st-empty" hidden><td colspan="5">No bond falls due that year on record.</td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> bonds falling due, nation by nation, with their terms.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> bonds falling due, nation by nation, with their terms, are in the Deal Maker Portal.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="st-foot"><span data-note="w"></span><span>Read from the bonds in each capital instruments register.</span></div>
+      <div class="st-foot"><span data-note="w"></span><button type="button" class="pl-dl" data-dl="w" hidden>Download the spreadsheet</button><span>Read from the bonds in each capital instruments register.</span></div>
     </div>
   </section>
 
@@ -130,11 +168,14 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
           <thead><tr><th>Nation</th><th>Deal and terms</th><th class="n">Amount</th><th>Status</th><th>Issuer or funders</th></tr></thead>
           <tbody>
             <tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> comparable deals with their terms, and the spreadsheet to download.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a></div></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Deal Maker Portal</b>All <span data-n></span> comparable deals with their terms are in the Deal Maker Portal, with the spreadsheet to download.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="st-foot"><span data-note="x"></span><span>Not investment advice.</span></div>
+      <div class="st-foot"><span data-note="x"></span><button type="button" class="pl-dl" data-dl="x" hidden>Download the spreadsheet</button><span>Not investment advice.</span></div>
     </div>
     <script type="application/json" id="pl-data"><!--pn:data--></script>
   </section>
@@ -147,7 +188,7 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
         <p class="st-cl">The Deal Maker Portal opens the whole Pipeline, the refinancing wall and the comparable deals, with an alert the day a deal moves in the nations you follow.</p>
       </div>
       <div class="st-cta">
-        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>
+        <a class="st-btn is-gold pl-joinbtn" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>
         <a class="st-btn is-line" href="https://perfectnations.com/membership/">Compare the portals</a>
         <a class="st-btn is-line" href="https://perfectnations.com/league-tables/">League Tables</a>
       </div>
@@ -162,7 +203,7 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
   var LIMIT = PHONE ? 8 : __LIMIT__;
   function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
   function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
-  var D = null, full = false;
+  var D = null, full = false, canDl = false, drawers = [];
   try { var dn = document.getElementById('pl-data'); if (dn) { D = JSON.parse(dn.textContent); } } catch (e) { D = null; }
   if (!D) { return; }
   function fold(s) {
@@ -179,10 +220,18 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
       (wall ? '<td><span class="pl-due">' + r[10] + '</span></td>' : '<td><span class="st-stat">' + r[7] + '</span></td>') +
       '<td><span class="st-by">' + r[8] + '</span></td></tr>';
   }
+  /* how many lines the whole record holds behind a filter (the free page knows the counts, not the lines) */
+  function counted(key, f) {
+    var c = (D.cnt && D.cnt[key]) || {};
+    if (key === 'c') { return c[(f.p || 'all') + '|' + (f.o || 'all')] || 0; }
+    if (key === 'w') { return c[f.y || 'all'] || 0; }
+    return c[f.p || 'all'] || 0;
+  }
   /* a table: its rows, its filters and its search */
-  function Table(id, key, q, groups, wall, total) {
+  function Table(id, key, q, groups, wall) {
     var t = document.getElementById(id); if (!t) { return null; }
     var body = t.querySelector('tbody'), lock = t.querySelector('tr.st-lock'), empty = t.querySelector('tr.st-empty');
+    var ghosts = all('tr.pl-ghost', t);
     var note = root.querySelector('[data-note="' + key + '"]'), input = q ? document.getElementById(q) : null, f = {};
     function draw() {
       var s = fold(input && input.value), n = 0, out = [];
@@ -191,14 +240,18 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
         if (f.o && f.o !== 'all' && r[10] !== f.o) { return; }
         if (f.y && f.y !== 'all' && String(r[10]) !== f.y) { return; }
         if (s && r[9].indexOf(s) < 0) { return; }
-        n += 1; if (n <= LIMIT) { out.push(row(r, wall)); }
+        n += 1; if (full || n <= LIMIT) { out.push(row(r, wall)); }
       });
-      if (total && !full && !s) { n = (!f.p || f.p === 'all') ? D.xt : (D.xc[f.p] || n); }
+      var whole = full ? n : counted(key, f);
       all('tr.st-d', t).forEach(function (tr) { tr.parentNode.removeChild(tr); });
       body.insertAdjacentHTML('afterbegin', out.join(''));
-      if (empty) { empty.hidden = out.length > 0; }
-      if (lock) { lock.hidden = n <= LIMIT; var c = lock.querySelector('[data-n]'); if (c) { c.textContent = String(n); } }
-      if (note) { note.textContent = 'Showing ' + out.length + ' of ' + n + (n === 1 ? ' line.' : ' lines.') + (total && !full && s ? ' Searching the newest of each product while the full record loads.' : ''); }
+      if (empty) { empty.hidden = out.length > 0 || (!full && whole > 0); }
+      ghosts.forEach(function (g) { g.hidden = full || whole <= out.length; });
+      if (lock) { lock.hidden = full || whole <= out.length; var c = lock.querySelector('[data-n]'); if (c) { c.textContent = whole.toLocaleString('en-US'); } }
+      if (note) {
+        note.textContent = full ? 'All ' + out.length.toLocaleString('en-US') + (out.length === 1 ? ' line.' : ' lines.')
+          : 'Showing ' + out.length + ' of ' + whole.toLocaleString('en-US') + (whole === 1 ? ' line.' : ' lines.') + (s ? ' The search covers the free lines; the Deal Maker Portal searches them all.' : '');
+      }
     }
     groups.forEach(function (g) {
       var el = root.querySelector('[aria-label="' + g[1] + '"]'); if (!el) { return; }
@@ -209,20 +262,44 @@ v1.0 (30 Nov 2026), Preeti Sinha, Founder: "build the PN Pipeline of most intere
     });
     if (input) { input.addEventListener('input', draw); }
     draw();
+    drawers.push(draw);
     return draw;
   }
-  Table('pl-ct', 'c', 'pl-cq', [['p', 'Filter the deals coming to market by product'], ['o', 'Filter the deals coming to market by who announced them']], false, false);
-  Table('pl-wt', 'w', null, [['y', 'Filter the bonds falling due by year']], true, false);
-  var comps = Table('pl-xt', 'x', 'pl-xq', [['p', 'Filter the comparable deals by product']], false, true);
-  function feed(list, i) {
-    if (i >= list.length) { return; }
-    fetch(list[i], { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error('feed ' + r.status); } return r.json(); })
-      .then(function (j) { if (j && j.x && j.x.length) { D.x = j.x; D.n = j.n; full = true; if (comps) { comps(); } } })
-      .catch(function () { feed(list, i + 1); });
+  Table('pl-ct', 'c', 'pl-cq', [['p', 'Filter the deals coming to market by product'], ['o', 'Filter the deals coming to market by who announced them']], false);
+  Table('pl-wt', 'w', null, [['y', 'Filter the bonds falling due by year']], true);
+  Table('pl-xt', 'x', 'pl-xq', [['p', 'Filter the comparable deals by product']], false);
+  /* the spreadsheet: plain text of every line in a list, with its source */
+  function text(html) { var d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function href(html) { var m = /href="([^"]+)"/.exec(html || ''); return m ? m[1].replace(/&amp;/g, '&') : ''; }
+  function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var NAMES = { c: 'Coming to market', w: 'Falling due', x: 'Comparable deals' };
+  function download(key) {
+    var wall = key === 'w', lines = [['Nation', 'Product', 'When', 'Deal', 'Detail', 'Amount', wall ? 'Due' : 'Status', 'Issuer or funders', 'Source'].join(',')];
+    D[key].forEach(function (r) {
+      lines.push([text(D.n[r[0]][0]), text(D.k[r[1]]), text(r[2]), text(r[3]), text(r[4]), text(r[5]), wall ? r[10] : text(r[7]), text(r[8]), href(r[3])].map(cell).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Perfect Nations - PN Pipeline - ' + NAMES[key] + ' - ' + (D.updated || '') + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
   }
-  if (window.fetch) {
-    var go = function () { feed((root.getAttribute('data-feed') || '').split(/\s+/).filter(Boolean), 0); };
-    if (window.requestIdleCallback) { window.requestIdleCallback(go, { timeout: 2500 }); } else { setTimeout(go, 600); }
+  all('.pl-dl').forEach(function (b) { b.addEventListener('click', function () { if (full && canDl) { download(b.getAttribute('data-dl')); } }); });
+  /* members: the whole record, for Deal Makers, verified governments and administrators (Live Pages 1.6) */
+  var signedIn = document.body && document.body.classList.contains('logged-in');
+  if (signedIn) { root.classList.add('is-in'); }
+  if (signedIn && window.fetch) {
+    fetch('/wp-admin/admin-ajax.php?action=pn_members_data&set=' + encodeURIComponent(root.getAttribute('data-members') || 'pipeline'), { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.data || !j.data.c) { return; }
+        D = j.data; full = true; canDl = !!j.download;
+        root.classList.add('is-member');
+        all('.pl-dl').forEach(function (b) { b.hidden = !canDl; });
+        drawers.forEach(function (d) { d(); });
+      })
+      .catch(function () {});
   }
 /*pn:common*/
 })();

@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - MEMBERSHIP - v1.8 - 2026-12-02
+PERFECT NATIONS - MEMBERSHIP - v1.9 - 2026-12-02
+v1.9 (2 Dec 2026), Preeti Sinha, Founder ("the fourth membership column for government or ministries for
+  free when verified"): a fourth card, Government Access, free when verified (level 5, Deal Maker Portal (Nations
+  Access), assigned by hand after the official writes from an official email address through Contact
+  ?about=nations-access). It replaces the one line under the cards. Laptops: four columns; tablets: two by two;
+  phones: one column, in the same order.
 v1.8 (2 Dec 2026), Preeti Sinha, Founder ("3 columns - observer, deal maker monthly and deal maker annual
   with first 50 founding on deal maker annual"): three cards side by side, in that order. The Observer Portal (free,
   level 1); the Deal Maker Portal, Monthly (US$149 a month, level 3); the Deal Maker Portal, Annual (US$995 a year,
@@ -105,7 +110,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 
 /* 2. the tiers */
 #pn-membership .pnms-tiersec{ padding:clamp(10px,2vh,20px) 0 clamp(36px,6vh,64px); background:var(--er2); }
-#pn-membership ul.pnms-tiers{ list-style:none; margin:0 auto; padding:0; max-width:1240px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.8vw,22px); align-items:stretch; }
+#pn-membership ul.pnms-tiers{ list-style:none; margin:0 auto; padding:0; max-width:1320px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.4vw,18px); align-items:stretch; }
 #pn-membership .pnms-t{
   position:relative; margin:0; padding:clamp(22px,2.4vw,30px); border-radius:16px; border:1px solid var(--hair); background:rgba(245,241,232,.04);
   display:flex; flex-direction:column; gap:10px;
@@ -130,6 +135,9 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 }
 #pn-membership .pnms-found b{ display:block; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--g); }
 #pn-membership .pnms-found strong{ font-family:var(--hd); font-size:1.15rem; font-weight:700; color:var(--g); }
+#pn-membership .pnms-tiersec .pnms-in{ max-width:1400px; }
+#pn-membership .pnms-t .pnms-btn{ width:100%; margin-top:auto; letter-spacing:.12em; padding:13px 16px 11px; }
+#pn-membership .pnms-t .pnms-f{ margin-bottom:12px; }
 #pn-membership .pnms-rib{
   position:absolute; top:-13px; left:50%; transform:translateX(-50%); white-space:nowrap;
   padding:6px 16px 5px; border-radius:999px; background:var(--g); color:#1A140C;
@@ -229,6 +237,9 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-acts .pnms-btn{ margin-top:0; padding-left:28px; padding-right:28px; }
 #pn-membership .pnms-fine{ margin-top:16px; font-size:.86rem; color:var(--dim); }
 
+@media (max-width:1180px){
+  #pn-membership ul.pnms-tiers{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:900px; row-gap:30px; }
+}
 @media (max-width:900px){
   #pn-membership .pnms-topg{ grid-template-columns:minmax(0,1fr); }
   #pn-membership ul.pnms-tiers{ grid-template-columns:minmax(0,1fr); max-width:520px; margin:0 auto; gap:26px; }
@@ -289,10 +300,10 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
             <li>Every Perfect Nations Concept, in full</li>
             <li>The first lines of the PN Pipeline and of every Data Room</li>
           </ul>
-          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>
+          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join free</a>
         </li>
         <li class="pnms-t">
-          <p class="pnms-k">Deal Maker Portal &#183; Monthly</p>
+          <p class="pnms-k">Deal Maker &#183; Monthly</p>
           <h2 class="pnms-n">Deal Maker <span>Monthly</span></h2>
           <p class="pnms-pr"><b>US$149</b> a month<small>For one person. Cancel any time.</small></p>
           <p class="pnms-p">See the deal before it closes</p>
@@ -307,7 +318,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
         </li>
         <li class="pnms-t pnms-t--pro">
           <span class="pnms-rib">First 50: Founding Members</span>
-          <p class="pnms-k">Deal Maker Portal &#183; Annual</p>
+          <p class="pnms-k">Deal Maker &#183; Annual</p>
           <h2 class="pnms-n">Deal Maker <span>Annual</span></h2>
           <p class="pnms-pr"><b>US$995</b> a year<small>For one person. US$793 less than twelve months of Monthly.</small></p>
           <p class="pnms-p">Everything in Monthly, and the full record</p>
@@ -319,8 +330,19 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
           <p class="pnms-found"><b>Founding Members</b><strong>US$795</strong> for the first year, then US$995 a year. For the first 50 members.</p>
           <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2&amp;pmpro_discount_code=FOUNDINGMEMBER">Become a Founding Member</a>
         </li>
+        <li class="pnms-t">
+          <p class="pnms-k">Governments</p>
+          <h2 class="pnms-n">Government <span>Access</span></h2>
+          <p class="pnms-pr"><b>Free</b> when verified<small>For one official, from an official email address.</small></p>
+          <p class="pnms-p">The Deal Maker Portal, for nations</p>
+          <ul class="pnms-f">
+            <li>Everything in Deal Maker Annual</li>
+            <li>For officials of governments, ministries of finance and debt management offices of developing nations</li>
+            <li>Verified by Perfect Nations before access opens</li>
+          </ul>
+          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=nations-access">Request access</a>
+        </li>
       </ul>
-      <p class="pnms-nat">Ministries of finance and debt management offices of developing nations: the Deal Maker Portal is free for your officials. <a href="https://perfectnations.com/contact/?about=nations-access">Ask for access</a></p>
       <p class="pnms-sign">Already a member? <a href="https://perfectnations.com/login/">Sign in</a></p>
     </div>
   </section>

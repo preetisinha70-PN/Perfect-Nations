@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.5.1
+Version: 1.6.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -44,7 +44,21 @@ After installing: Settings > Perfect Nations Live > Send a test letter, then loo
 in Spam). If the test is missing or in Spam, install WP Mail SMTP (free) and connect it to the
 mailbox of perfectnations.com; the plugin then sends through it with no other change.
 
+== Members-only data (1.6) ==
+The full PN Pipeline is no longer public. The build seals it with this site's public key
+(data/vault/pn-pipeline.sealed.json); only this site can open it, and it hands it only to signed-in
+members on Deal Maker Annual (level 2), Deal Maker Monthly (level 3) or Government Access (level 5),
+and to administrators. Annual, Government Access and administrators may also download it.
+The site makes its own key pair on first use; the private key never leaves the site.
+After installing: Settings > Perfect Nations Live > Members-only data shows the public key and,
+for each sealed set, whether it opens on this site.
+
 == Changes ==
+1.6.0 (2 December 2026) - members-only data
+- New: sealed members-only data sets (pages/manifest.json "members"), opened on the site and served
+  at admin-ajax.php?action=pn_members_data&set=<name> to the Paid Memberships Pro levels listed.
+- New: Settings section Members-only data (public key, key id, and whether each set opens).
+
 1.5.1 (21 November 2026) - cleaner letters
 - The Reply-To line of a letter is written plainly (Cape Verde <name@example.org>), without the
   extra quotation marks of 1.5.0, which showed as "\"Cape Verde\"" on letters that landed in Spam.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.5.1
+ * Version:           1.6.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -44,6 +44,18 @@
  *    Spam), and a filled robot trap no longer pretends the letter was sent: the page opens the writer's own
  *    email instead, so a letter can never be dropped silently (for example if a browser's autofill fills the
  *    hidden field).
+ * 10. v1.6 (2 Dec 2026, Preeti Sinha, Founder: "each page gives a hint of the pipeline and the other data
+ *    that goes under the deal maker portal ... locked until the subscription is opened"; "real lock"): members-only
+ *    data. The full data sets (the PN Pipeline first) are no longer published in the repository in plain form. The
+ *    build seals each one for this site alone: a fresh AES-256-GCM key encrypts the gzipped data, and the site's own
+ *    RSA public key wraps that key (RSA-OAEP). The private key is made here, on the server, the first time
+ *    Settings > Perfect Nations Live is opened, and never leaves the site; the public key shown there is copied into
+ *    the repository as data/vault/site-public-key.pem. The manifest lists the sealed sets under "members", for
+ *    example {"pipeline": {"file": "data/vault/pn-pipeline.sealed.json", "levels": [2, 3, 5], "download": [2, 5]}}.
+ *    The refresh reads the sealed files like any page; admin-ajax.php?action=pn_members_data&set=pipeline then
+ *    answers: {"ok":false,"why":"signin"} to a visitor, {"ok":false,"why":"join"} to a signed-in member without one
+ *    of the levels (Paid Memberships Pro), and {"ok":true,"download":true|false,"data":{...}} to a member with one
+ *    of the levels and to administrators. Answers are never cached.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -52,7 +64,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.5.1';
+	const VERSION  = '1.6.0';
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
 	const MANIFEST = 'pages/manifest.json';
@@ -108,6 +120,9 @@ final class PN_Live_Pages {
 		// v1.3: the sitewide Additional CSS from GitHub.
 		add_filter( 'wp_get_custom_css', array( $this, 'filter_custom_css' ), 20, 2 );
 		add_action( 'admin_post_pn_live_css_reset', array( $this, 'handle_css_reset' ) );
+		// v1.6: members-only data.
+		add_action( 'wp_ajax_pn_members_data', array( $this, 'members_data' ) );
+		add_action( 'wp_ajax_nopriv_pn_members_data', array( $this, 'members_data' ) );
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -310,6 +325,23 @@ final class PN_Live_Pages {
 				}
 			}
 			$out['updated'] = isset( $data['updated'] ) ? (string) $data['updated'] : '';
+			$out['members'] = array();
+			if ( ! empty( $data['members'] ) && is_array( $data['members'] ) ) {
+				foreach ( $data['members'] as $set => $row ) {
+					$set = sanitize_key( $set );
+					if ( '' === $set || ! is_array( $row ) || empty( $row['file'] ) || ! is_string( $row['file'] ) ) {
+						continue;
+					}
+					if ( ! preg_match( '#^data/vault/[a-z0-9][a-z0-9-]{0,80}\.sealed\.json$#', $row['file'] ) ) {
+						continue;
+					}
+					$out['members'][ $set ] = array(
+						'file'     => $row['file'],
+						'levels'   => $this->level_ids( isset( $row['levels'] ) ? $row['levels'] : array() ),
+						'download' => $this->level_ids( isset( $row['download'] ) ? $row['download'] : array() ),
+					);
+				}
+			}
 			$out['css']     = '';
 			if ( ! empty( $data['additional_css']['file'] ) && is_string( $data['additional_css']['file'] ) && preg_match( '#^pages/[a-z0-9][a-z0-9-]{0,80}\.css$#', $data['additional_css']['file'] ) ) {
 				$out['css']         = $data['additional_css']['file'];
@@ -507,6 +539,14 @@ final class PN_Live_Pages {
 				$failed[] = $manifest['css'];
 			}
 		}
+		foreach ( ( isset( $manifest['members'] ) ? $manifest['members'] : array() ) as $set => $row ) {
+			$r = $this->fetch_into( $row['file'], $sha, array( $this, 'valid_sealed' ) );
+			if ( 'changed' === $r ) {
+				$changed[] = $row['file'];
+			} elseif ( 'failed' === $r ) {
+				$failed[] = $row['file'];
+			}
+		}
 		$meta            = get_option( self::OPT . 'meta', array() );
 		$meta            = is_array( $meta ) ? $meta : array();
 		$meta['checked'] = time();
@@ -602,6 +642,164 @@ final class PN_Live_Pages {
 	}
 
 	/* GitHub's call after a change to main. Open to anyone, but it can only start a check, at most once a minute. */
+	/* ------------------------------------------------------------------ */
+	/* v1.6: members-only data                                             */
+	/* ------------------------------------------------------------------ */
+
+	/**
+	 * Level ids from a manifest list.
+	 *
+	 * @param mixed $list Levels.
+	 * @return int[]
+	 */
+	private function level_ids( $list ) {
+		$out = array();
+		foreach ( (array) $list as $id ) {
+			$id = (int) $id;
+			if ( $id > 0 ) {
+				$out[] = $id;
+			}
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/**
+	 * A sealed file: JSON with the fields the build writes.
+	 *
+	 * @param string $body File.
+	 * @return bool
+	 */
+	public function valid_sealed( $body ) {
+		$d = json_decode( $body, true );
+		return is_array( $d ) && isset( $d['v'], $d['k'], $d['iv'], $d['t'], $d['c'] ) && 1 === (int) $d['v'];
+	}
+
+	/**
+	 * The site's key pair, made here the first time it is needed (by an administrator). The private key never
+	 * leaves the site.
+	 *
+	 * @param bool $make Make the pair when there is none.
+	 * @return array|null array( 'private' => PEM, 'public' => PEM, 'kid' => hex ) or null.
+	 */
+	private function vault_keys( $make = false ) {
+		$priv = (string) get_option( self::OPT . 'vault_priv', '' );
+		$pub  = (string) get_option( self::OPT . 'vault_pub', '' );
+		if ( ( '' === $priv || '' === $pub ) && $make && function_exists( 'openssl_pkey_new' ) ) {
+			$key = openssl_pkey_new( array( 'private_key_bits' => 3072, 'private_key_type' => OPENSSL_KEYTYPE_RSA ) );
+			if ( $key && openssl_pkey_export( $key, $out ) ) {
+				$det = openssl_pkey_get_details( $key );
+				if ( is_array( $det ) && ! empty( $det['key'] ) ) {
+					$priv = (string) $out;
+					$pub  = (string) $det['key'];
+					update_option( self::OPT . 'vault_priv', $priv, false );
+					update_option( self::OPT . 'vault_pub', $pub, false );
+				}
+			}
+		}
+		if ( '' === $priv || '' === $pub ) {
+			return null;
+		}
+		return array( 'private' => $priv, 'public' => $pub, 'kid' => $this->kid( $pub ) );
+	}
+
+	/**
+	 * The key id the build writes: the first 16 hex characters of the SHA-256 of the public key (DER).
+	 *
+	 * @param string $pem Public key.
+	 * @return string
+	 */
+	private function kid( $pem ) {
+		$b64 = preg_replace( '/-----[^-]+-----|\s+/', '', (string) $pem );
+		return substr( hash( 'sha256', (string) base64_decode( $b64 ) ), 0, 16 );
+	}
+
+	/**
+	 * Opens one sealed set and returns its JSON text, or null. The opened text is kept for an hour, keyed by the
+	 * sealed file, so a new seal is opened once.
+	 *
+	 * @param string $file Sealed file in the repository.
+	 * @return string|null
+	 */
+	private function vault_open( $file ) {
+		$body = $this->get_file( $file, array( $this, 'valid_sealed' ) );
+		if ( null === $body ) {
+			return null;
+		}
+		$cache = self::OPT . 'vo_' . substr( md5( $body ), 0, 20 );
+		$kept  = get_transient( $cache );
+		if ( is_string( $kept ) && '' !== $kept ) {
+			return $kept;
+		}
+		$keys = $this->vault_keys( false );
+		if ( null === $keys || ! function_exists( 'openssl_private_decrypt' ) ) {
+			return null;
+		}
+		$d = json_decode( $body, true );
+		if ( ! empty( $d['kid'] ) && $d['kid'] !== $keys['kid'] ) {
+			return null;
+		}
+		$aes = '';
+		if ( ! openssl_private_decrypt( (string) base64_decode( $d['k'] ), $aes, $keys['private'], OPENSSL_PKCS1_OAEP_PADDING ) || 32 !== strlen( $aes ) ) {
+			return null;
+		}
+		$plain = openssl_decrypt( (string) base64_decode( $d['c'] ), 'aes-256-gcm', $aes, OPENSSL_RAW_DATA, (string) base64_decode( $d['iv'] ), (string) base64_decode( $d['t'] ) );
+		if ( false === $plain ) {
+			return null;
+		}
+		if ( ! empty( $d['gz'] ) ) {
+			$plain = function_exists( 'gzdecode' ) ? gzdecode( $plain ) : false;
+			if ( false === $plain ) {
+				return null;
+			}
+		}
+		if ( ! is_array( json_decode( $plain, true ) ) ) {
+			return null;
+		}
+		set_transient( $cache, $plain, HOUR_IN_SECONDS );
+		return $plain;
+	}
+
+	/**
+	 * admin-ajax.php?action=pn_members_data&set=<set>: the whole set for a member with one of its levels (and for
+	 * administrators); otherwise only why not. Never cached.
+	 */
+	public function members_data() {
+		nocache_headers();
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header( 'Content-Type: application/json; charset=utf-8' );
+		$set      = isset( $_GET['set'] ) ? sanitize_key( wp_unslash( $_GET['set'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$manifest = $this->manifest();
+		$sets     = isset( $manifest['members'] ) ? $manifest['members'] : array();
+		if ( '' === $set || ! isset( $sets[ $set ] ) ) {
+			status_header( 404 );
+			echo '{"ok":false,"why":"unknown"}';
+			exit;
+		}
+		if ( ! is_user_logged_in() ) {
+			echo '{"ok":false,"why":"signin"}';
+			exit;
+		}
+		$row   = $sets[ $set ];
+		$uid   = get_current_user_id();
+		$admin = current_user_can( 'manage_options' );
+		$has   = function ( $levels ) use ( $uid ) {
+			return ! empty( $levels ) && function_exists( 'pmpro_hasMembershipLevel' ) && pmpro_hasMembershipLevel( $levels, $uid );
+		};
+		if ( ! $admin && ! $has( $row['levels'] ) ) {
+			echo '{"ok":false,"why":"join"}';
+			exit;
+		}
+		$plain = $this->vault_open( $row['file'] );
+		if ( null === $plain ) {
+			status_header( 503 );
+			echo '{"ok":false,"why":"later"}';
+			exit;
+		}
+		$download = $admin || $has( $row['download'] );
+		echo '{"ok":true,"download":' . ( $download ? 'true' : 'false' ) . ',"data":' . $plain . '}'; // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	}
+
 	public function rest_routes() {
 		register_rest_route( 'pn-live/v1', '/refresh', array(
 			'methods'             => 'POST',
@@ -876,6 +1074,26 @@ final class PN_Live_Pages {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0 0 16px 0">';
 		wp_nonce_field( 'pn_live_test_letter' );
 		echo '<input type="hidden" name="action" value="pn_live_test_letter"><button class="button">Send a test letter</button></form>';
+
+		echo '<h2>Members-only data</h2>';
+		$keys = $this->vault_keys( true );
+		if ( null === $keys ) {
+			echo '<p>This server could not make its key pair (the PHP OpenSSL extension is needed). Members-only data stays locked for everyone until it can.</p>';
+		} else {
+			echo '<p>The full data sets are sealed for this site alone. The build seals them with the public key below (copy it into the repository as <code>data/vault/site-public-key.pem</code>); only this site can open them, and it shows them only to members with the listed Paid Memberships Pro levels and to administrators. The private key never leaves the site. Key id: <code>' . esc_html( $keys['kid'] ) . '</code>.</p>';
+			echo '<textarea readonly rows="6" style="width:100%;max-width:760px;font-family:monospace;font-size:12px">' . esc_textarea( $keys['public'] ) . '</textarea>';
+			$sets = isset( $manifest['members'] ) ? $manifest['members'] : array();
+			if ( empty( $sets ) ) {
+				echo '<p>No members-only set is listed in the manifest yet.</p>';
+			} else {
+				echo '<table class="widefat striped" style="max-width:980px;margin-top:12px"><thead><tr><th>Set</th><th>File</th><th>Levels</th><th>Download</th><th>Opens on this site</th></tr></thead><tbody>';
+				foreach ( $sets as $set => $row ) {
+					$open = null !== $this->vault_open( $row['file'] );
+					echo '<tr><td><code>' . esc_html( $set ) . '</code></td><td><code>' . esc_html( $row['file'] ) . '</code></td><td>' . esc_html( implode( ', ', $row['levels'] ) ) . '</td><td>' . esc_html( implode( ', ', $row['download'] ) ) . '</td><td>' . ( $open ? 'Yes' : 'Not yet (sealed with another key, or not fetched yet)' ) . '</td></tr>';
+				}
+				echo '</tbody></table>';
+			}
+		}
 
 		echo '<h2>Live pages</h2>';
 		if ( empty( $manifest['pages'] ) ) {

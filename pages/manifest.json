@@ -4,7 +4,7 @@
   "pages": {
     "pn-hd": {
       "file": "pages/header.html",
-      "version": "22.9",
+      "version": "23.0",
       "title": "Header (every page)",
       "url": "https://perfectnations.com/"
     },
@@ -634,7 +634,7 @@
     },
     "pn-featured": {
       "file": "pages/home-blueprints.html",
-      "version": "7.4",
+      "version": "7.5",
       "title": "Homepage, National Blueprints (nation by nation)",
       "url": "https://perfectnations.com/"
     },
@@ -658,7 +658,7 @@
     },
     "pn-home": {
       "file": "pages/home.html",
-      "version": "16.9",
+      "version": "16.10",
       "title": "Homepage, the whole page in one file (paste once into one Custom HTML widget; built by tools/build_home.py): the development finance platform for every nation, the Capital Wire, State of Nations (the newswire for development finance), the platform, the Blueprints of Nations, the Concept of the week, Membership and Perfect Nations, the Convenor",
       "url": "https://perfectnations.com/"
     },
@@ -736,7 +736,7 @@
     },
     "pn-contact": {
       "file": "pages/contact.html",
-      "version": "8.5",
+      "version": "8.6",
       "title": "Contact page, the whole page in one file (root pn-contact, page 12711; five routes for the platform: Membership, For nations, Fund a nation, The data, Press and more; generated block by tools/build_contact.py; kept by the Contact Steward)",
       "url": "https://perfectnations.com/contact/"
     },
@@ -1816,7 +1816,7 @@
     },
     "pn-membership": {
       "file": "pages/membership.html",
-      "version": "1.8",
+      "version": "1.9",
       "title": "Membership: the Observer Portal (free), the Investor Portal (the Data Room) and the Deal Maker Portal (for institutions), with the Data Room shown for Albania",
       "url": "https://perfectnations.com/membership/"
     },
@@ -1882,8 +1882,8 @@
     },
     "pn-pipeline": {
       "file": "pages/pipeline.html",
-      "version": "1.3",
-      "title": "The PN Pipeline (page 18742), for deal makers: the sovereign deals coming to market (bonds and funding plans, labelled bonds, liability management and swaps, guaranteed loans, project finance), the bonds falling due from 2027 to 2030, and the comparable deals with their terms. The full record is data/pn-pipeline.json. Built by tools/build_pn_pipeline.py from the deal index and data/pipeline-rules.json; kept by the Pipeline Steward.",
+      "version": "1.4",
+      "title": "The PN Pipeline (page 18742), for deal makers: the sovereign deals coming to market (bonds and funding plans, labelled bonds, liability management and swaps, guaranteed loans, project finance), the bonds falling due from 2027 to 2030, and the comparable deals with their terms. v1.4: the page shows the first lines of each list and the count behind every filter; the full record is sealed (data/vault/pn-pipeline.sealed.json, members set 'pipeline') and opened by Live Pages 1.6 only for Deal Makers, verified governments and administrators. Built by tools/build_pn_pipeline.py from the deal index and data/pipeline-rules.json; kept by the Pipeline Steward.",
       "url": "https://perfectnations.com/pipeline/"
     },
     "pn-funders": {
@@ -2161,6 +2161,12 @@
       "version": "1.0",
       "title": "Perfect Wyoming (a Perfect States blueprint; built by tools/build_us_state.py from data/us/states/wyoming.json)",
       "url": "https://perfectstates.com/wyoming/"
+    },
+    "pn-search": {
+      "file": "pages/search.html",
+      "version": "1.0",
+      "title": "Search (page 18862, /search/?q=): every deal in the capital instruments registers, the PN Pipeline (Deal Maker lines locked, leading to /membership/), the Deal Notes, the Capital Wire, the approved Concepts, every Newswire item, the instruments, funders, innovators, enterprises, assets, blueprints and main pages. Reads data/search-index.json, built by tools/build_search_index.py from the live data files only (never from WordPress) and rebuilt by the search-index workflow after every data push. Page built by tools/build_search.py.",
+      "url": "https://perfectnations.com/search/"
     }
   },
   "redirects": {
@@ -2223,5 +2229,21 @@
     "file": "pages/additional.css",
     "version": "1.1",
     "title": "Sitewide Additional CSS, served in place of Appearance > Customize > Additional CSS (Live Pages 1.3)"
-  }
+  },
+  "members": {
+    "pipeline": {
+      "file": "data/vault/pn-pipeline.sealed.json",
+      "levels": [
+        2,
+        3,
+        5
+      ],
+      "download": [
+        2,
+        5
+      ],
+      "about": "The whole PN Pipeline. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 (Government Access) and administrators open it; levels 2 and 5 may download it."
+    }
+  },
+  "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>."
 }

@@ -6,6 +6,7 @@ This repository holds the live data that the Perfect Nations blueprints on perfe
 - `data/state-of-nations.json`: the State of Nations page (the wire of instruments and the Solutions, called dispatches until 7 November 2026). Kept current at 6:37 am and 6:37 pm New York time (the 7 am and 7 pm editions) by the Correspondent, Steward of the Wire.
 - `data/solutions-by-nation.json`: Solutions for every nation on the State of Nations page, built from the nation files by `tools/build_state_of_nations.py --data` (see The State of Nations page).
 - `archive/`: older Newswire items and dispatches, moved out of the nation files and never deleted (see The archive).
+- `data/search-index.json`: the site search (the header and perfectnations.com/search/). Built by `tools/build_search_index.py` from the live data files only, never from WordPress, and rebuilt by the `search-index` workflow after every push to main that changes the data. Pipeline lines beyond the 12 an Observer sees are kept locked: name, nation and product only, leading to the Deal Maker Portal. Do not edit by hand.
 - `figures/perfect-capita.json`: the live figures on the Perfect Capita page (perfectnations.com/perfect-capita/). Kept by the Perfect Capita Steward (see The Perfect Capita page). It is not a nation file, which is why it sits outside `data/`.
 
 Each page reads its file from

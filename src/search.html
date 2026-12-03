@@ -1,0 +1,434 @@
+<!-- ===========================================================================
+PERFECT NATIONS - SEARCH - v__VERSION__ - __DATE__
+Served live from GitHub (pages/search.html) by the Perfect Nations Live Pages plugin on /search/, in place of the
+Custom HTML block whose root id is pn-search. BUILT by tools/build_search.py from src/search.html and the design of
+src/standard.html; do not edit the built file.
+v1.0 (2 Dec 2026), Preeti Sinha, Founder: "The search function now on Perfect Nations needs to be revised to
+  give not only the blueprint, but any mention of the search word in the deals, etc. Don't take words from old pages
+  or old posts on WordPress." And: "Yes, do the locked lines for the members only deals."
+  The page reads ONE file, data/search-index.json (built by tools/build_search_index.py from the live data files only,
+  never from WordPress): every deal in the 195 capital instruments registers, the PN Pipeline, the Deal Notes, the
+  Capital Wire, the approved Concepts, every Newswire item, the instruments, funders, innovators, enterprises, assets,
+  blueprints and main pages. Every word of the query must start a word of the line. Results come grouped, with
+  filters by group and region, newest first or best match first, and the words found marked.
+  Pipeline lines beyond the 12 an Observer sees on /pipeline/ are LOCKED: the line shows the deal, the nation and the
+  product, and opens the Deal Maker Portal (/membership/); the index holds no amount or terms for them.
+  The address keeps the search: /search/?q=sukuk&g=dl&r=africa. The old WordPress search (/?s=) is sent here by the
+  header (v22.9).
+=========================================================================== -->
+<style>
+/*pn:base*/
+/* ---------- the search field, on Earthrise ---------- */
+#__ROOTID__ .sr-form{ display:flex; gap:0; margin-top:clamp(16px,2.6vh,24px); max-width:760px; }
+#__ROOTID__ .sr-form input{
+  flex:1; min-width:0; height:54px; margin:0; padding:0 20px; border-radius:999px 0 0 999px;
+  border:1px solid rgba(245,241,232,.32); border-right:0; background:rgba(245,241,232,.10) !important;
+  color:var(--fg) !important; -webkit-text-fill-color:var(--fg) !important; caret-color:var(--g);
+  font-family:var(--bd); font-size:17px; font-weight:500; box-shadow:none !important; -webkit-appearance:none; appearance:none;
+}
+#__ROOTID__ .sr-form input::placeholder{ color:var(--dim) !important; -webkit-text-fill-color:var(--dim) !important; opacity:1; }
+#__ROOTID__ .sr-form input:focus{ outline:none; border-color:rgba(var(--grgb),.8); background:rgba(245,241,232,.14) !important; }
+#__ROOTID__ .sr-form input::-webkit-search-cancel-button{ -webkit-appearance:none; appearance:none; }
+#__ROOTID__ .sr-form button{
+  flex:none; display:inline-flex; align-items:center; gap:8px; height:54px; margin:0; padding:0 24px; border-radius:0 999px 999px 0;
+  border:1px solid var(--g); background:var(--g); color:#1A140C; cursor:pointer;
+  font-family:var(--hd); font-size:.84rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+}
+#__ROOTID__ .sr-form button:hover{ background:#F0D68F; }
+#__ROOTID__ .sr-form button svg{ width:18px; height:18px; }
+#__ROOTID__ .sr-vh{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+#__ROOTID__ .sr-try{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+#__ROOTID__ .sr-try span{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--dim); margin-right:4px; }
+#__ROOTID__ .sr-try button{
+  min-height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--hair); background:transparent; color:var(--mut); cursor:pointer;
+  font-family:var(--hd); font-size:.84rem; font-weight:600; letter-spacing:.03em;
+}
+#__ROOTID__ .sr-try button:hover{ color:var(--fg); border-color:rgba(var(--grgb),.6); }
+
+/* ---------- the groups (the sticky bar) ---------- */
+#__ROOTID__ .sr-tab{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; min-height:48px; margin:0 0 -1px; padding:0 14px;
+  border:0; border-bottom:2px solid transparent; background:transparent; cursor:pointer;
+  font-family:var(--hd); font-size:.84rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--mut);
+}
+#__ROOTID__ .sr-tab em{ font-style:normal; font-size:.72rem; letter-spacing:.04em; padding:2px 7px; border-radius:999px; background:rgba(245,241,232,.1); color:var(--fg); }
+#__ROOTID__ .sr-tab:hover, #__ROOTID__ .sr-tab[aria-pressed="true"]{ color:var(--fg); border-bottom-color:var(--g); }
+#__ROOTID__ .sr-tab[hidden]{ display:none; }
+
+/* ---------- the results ---------- */
+#__ROOTID__ .sr-band{ padding-top:clamp(20px,3.4vh,34px); min-height:50vh; }
+#__ROOTID__ h2.sr-h2{ font-size:clamp(1.5rem,2.6vw,2.2rem); }
+#__ROOTID__ .sr-tools{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+#__ROOTID__ .sr-list{ background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; box-shadow:0 14px 34px -26px rgba(11,61,69,.45); }
+#__ROOTID__ .sr-list:empty{ display:none; }
+#__ROOTID__ a.sr-r{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 18px; align-items:start; padding:13px 16px;
+  border-bottom:1px solid var(--rule2); color:inherit; text-decoration:none;
+}
+#__ROOTID__ a.sr-r:last-child{ border-bottom:0; }
+#__ROOTID__ a.sr-r:hover, #__ROOTID__ a.sr-r:focus-visible{ background:rgba(244,236,216,.5); outline:none; }
+#__ROOTID__ a.sr-r:focus-visible{ box-shadow:inset 3px 0 0 var(--g); }
+#__ROOTID__ .sr-m{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 10px; font-size:.8rem; color:var(--ink3); line-height:1.3; }
+#__ROOTID__ .sr-k{
+  display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(11,61,69,.09); color:var(--e);
+  font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
+}
+#__ROOTID__ .sr-k.k-pl, #__ROOTID__ .sr-k.k-dn{ background:rgba(126,90,12,.12); color:var(--gd); }
+#__ROOTID__ .sr-k.k-wi, #__ROOTID__ .sr-k.k-nw{ background:rgba(138,58,34,.1); color:var(--tc); }
+#__ROOTID__ .sr-k.k-co{ background:rgba(138,58,34,.1); color:var(--tc); }
+#__ROOTID__ .sr-n{ font-weight:600; color:var(--ink2); }
+#__ROOTID__ .sr-x{ font-size:.72rem; letter-spacing:.04em; color:var(--ink3); }
+#__ROOTID__ .sr-t{ grid-column:1; font-family:var(--hd); font-weight:600; font-size:1.1rem; line-height:1.18; color:var(--e); margin-top:3px; }
+#__ROOTID__ .sr-l{ grid-column:1; font-size:.88rem; color:var(--ink2); line-height:1.4; max-width:92ch; }
+#__ROOTID__ .sr-a{ grid-column:2; grid-row:1 / span 3; align-self:center; font-family:var(--hd); font-weight:600; font-size:1.14rem; color:var(--gd); white-space:nowrap; text-align:right; }
+#__ROOTID__ .sr-r mark{ background:rgba(15,76,92,.14); color:inherit; font-weight:700; padding:0 1px; border-radius:2px; }
+/* a Deal Maker line: the deal, the nation and the product, then the Portal */
+#__ROOTID__ a.sr-r.is-lock{ background:linear-gradient(90deg, rgba(11,61,69,.05), rgba(var(--grgb),.12)); }
+#__ROOTID__ a.sr-r.is-lock:hover{ background:linear-gradient(90deg, rgba(11,61,69,.08), rgba(var(--grgb),.2)); }
+#__ROOTID__ .sr-lk{
+  display:inline-flex; align-items:center; gap:5px; padding:2px 9px 2px 7px; border-radius:999px; background:var(--e); color:var(--fg);
+  font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
+}
+#__ROOTID__ .sr-lk svg{ width:11px; height:11px; color:var(--g); }
+#__ROOTID__ .sr-join{
+  grid-column:2; grid-row:1 / span 3; align-self:center; display:inline-flex; align-items:center; min-height:36px; padding:0 14px; border-radius:999px;
+  background:var(--g); color:#1A140C; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; white-space:nowrap;
+}
+#__ROOTID__ .sr-st{ padding:18px 4px 4px; color:var(--ink2); font-size:.95rem; }
+#__ROOTID__ .sr-st[hidden]{ display:none; }
+#__ROOTID__ .sr-st b{ color:var(--ink); }
+#__ROOTID__ .sr-sugg{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+#__ROOTID__ .sr-sugg button{ min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--rule); background:#fff; color:var(--e); cursor:pointer; font-family:var(--hd); font-size:.86rem; font-weight:600; }
+#__ROOTID__ .sr-sugg button:hover{ border-color:var(--e); }
+#__ROOTID__ .sr-foot{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 18px; margin-top:12px; font-size:.82rem; color:var(--ink3); }
+#__ROOTID__ .sr-foot .st-more[hidden]{ display:none; }
+#__ROOTID__ .sr-wait{ display:inline-block; width:14px; height:14px; margin-right:8px; vertical-align:-2px; border-radius:50%; border:2px solid var(--rule); border-top-color:var(--e); animation:pnsr-spin .8s linear infinite; }
+@keyframes pnsr-spin{ to{ transform:rotate(360deg); } }
+
+@media (max-width:720px){
+  #__ROOTID__ .sr-form input{ height:50px; padding:0 16px; }
+  #__ROOTID__ .sr-form button{ height:50px; padding:0 16px; }
+  #__ROOTID__ .sr-form button span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  #__ROOTID__ .sr-try{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:calc(-1 * clamp(16px,3.4vw,40px)); padding-right:16px; }
+  #__ROOTID__ .sr-try::-webkit-scrollbar{ display:none; }
+  #__ROOTID__ .sr-try button{ flex:0 0 auto; }
+  #__ROOTID__ .sr-tools{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; width:100%; padding-bottom:2px; }
+  #__ROOTID__ .sr-tools::-webkit-scrollbar{ display:none; }
+  #__ROOTID__ .sr-tools .st-tools{ flex:0 0 auto; width:auto; overflow:visible; padding:0; }
+  #__ROOTID__ .sr-tools .st-f{ flex:0 0 auto; }
+  /* phones: the results come sooner (no icon, no figures; the as-of line stays) */
+  #__ROOTID__ .st-ico, #__ROOTID__ .st-kpis{ display:none; }
+  #__ROOTID__ .st-prof{ margin-top:12px; }
+  #__ROOTID__ a.sr-r{ padding:12px 14px; gap:3px 12px; }
+  #__ROOTID__ .sr-t{ font-size:1.02rem; }
+  #__ROOTID__ .sr-l{ font-size:.85rem; }
+  #__ROOTID__ .sr-a{ font-size:1rem; grid-row:1; align-self:start; }
+  #__ROOTID__ .sr-join{ grid-row:1; align-self:start; min-height:30px; padding:0 11px; font-size:.66rem; }
+}
+</style>
+
+<div id="__ROOTID__" data-feed="__FEED__">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><!--pn:nav--></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
+        <div>
+          <p class="st-eb">Search</p>
+          <h1 class="st-h1">Search every deal</h1>
+          <p class="st-line">Deals, the Pipeline, Deal Notes, the Capital Wire and every Newswire, across 195 nations.</p>
+        </div>
+      </div>
+      <form class="sr-form" id="sr-form" action="https://perfectnations.com/search/" method="get" aria-label="Search Perfect Nations">
+        <label class="sr-vh" for="sr-q">Search Perfect Nations</label>
+        <input id="sr-q" type="search" name="q" placeholder="A nation, a funder, an instrument, such as sukuk&#8230;"
+               autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="sr-status">
+        <button type="submit"><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9.5" cy="9.5" r="6.2"/><path d="M14.2 14.2 19 19"/></svg><span>Search</span></button>
+      </form>
+      <div class="sr-try" aria-label="Try a search"><span>Try</span><!--pn:try--></div>
+      <div class="st-kpis"><!--pn:kpis--></div>
+      <p class="st-asof" id="sr-asof">Built only from the live Perfect Nations record, updated __ASOF__. Every line opens where it lives on the site.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="Results by kind">
+    <div class="st-in" id="sr-tabs" role="group" aria-label="Show results of one kind"><!--pn:tabs--></div>
+  </nav>
+
+  <section class="st-band sr-band" id="sr-results" aria-labelledby="sr-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k" id="sr-k">The newest on record</p>
+          <h2 class="st-h2 sr-h2" id="sr-h">Type a word to search the record.</h2>
+        </div>
+        <div class="sr-tools">
+          <div class="st-tools" id="sr-regions" role="group" aria-label="Filter the results by region"><!--pn:regions--></div>
+          <div class="st-tools" id="sr-sort" role="group" aria-label="Order the results">
+            <button class="st-f" type="button" data-s="best" aria-pressed="true">Best match</button><button class="st-f" type="button" data-s="new" aria-pressed="false">Newest</button>
+          </div>
+        </div>
+      </div>
+      <div class="sr-list" id="sr-list" aria-live="polite"></div>
+      <div class="sr-st" id="sr-status" role="status"><span class="sr-wait" aria-hidden="true"></span>Opening the record&#8230;</div>
+      <div class="sr-foot"><span id="sr-note"></span><button class="st-more" type="button" id="sr-more" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section class="st-close" aria-labelledby="sr-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">The Deal Maker Portal</p>
+        <h2 id="sr-close-h">See the deal before it closes.</h2>
+        <p class="st-cl">The Deal Maker Portal opens every line of the Pipeline, the bonds falling due and the comparable deals with their terms, with an alert the day a deal moves in the nations you follow.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/subscribe/">Subscribe free</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('__ROOTID__');
+  if (!root || root.getAttribute('data-ready') === '1') { return; }
+  root.setAttribute('data-ready', '1');
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function $(id) { return document.getElementById(id); }
+
+  var SITE = 'https://perfectnations.com';
+  var PHONE = window.matchMedia && window.matchMedia('(max-width:720px)').matches;
+  var STEP = PHONE ? 20 : 40;
+  var KIND = { bp: 'Blueprint', dl: 'Deal', pl: 'Pipeline', dn: 'Deal Note', wi: 'Capital Wire', co: 'Concept', nw: 'Newswire',
+    'in': 'Instrument', fu: 'Funder', iv: 'Innovator', en: 'Enterprise', as: 'Asset', pg: 'Page' };
+  var FRESH = { dl: 1, pl: 1, dn: 1, wi: 1, co: 1, nw: 1 };   /* what the newest on record is made of */
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var LOCK = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="5.2" width="8" height="6" rx="1.2" fill="currentColor"/><path d="M3.9 5.2V3.8a2.1 2.1 0 0 1 4.2 0v1.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+
+  var form = $('sr-form'), input = $('sr-q'), list = $('sr-list'), status = $('sr-status'), note = $('sr-note'),
+      more = $('sr-more'), head = $('sr-h'), kick = $('sr-k'), tabs = $('sr-tabs');
+  var IX = null, ROWS = [], RANK = {};
+  var S = { q: '', g: 'all', r: 'all', s: 'best', shown: STEP };
+  var found = [];
+
+  function fold(s) {
+    s = String(s || '');
+    if (s.normalize) { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    return s.toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function day(d) {
+    var m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d || '');
+    if (!m) { return ''; }
+    if (!m[2]) { return m[1]; }
+    return (m[3] ? parseInt(m[3], 10) + ' ' : '') + MON[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+  function href(r) {
+    var u = r[4];
+    if (!u) { return IX.n[r[1]][2] + (IX.sections[r[0]] || ''); }
+    return u.charAt(0) === '/' ? SITE + u : u;
+  }
+
+  /* every line, ready to search: its words, and its title words apart */
+  function prepare() {
+    var g = IX.g, i, r, nat;
+    for (i = 0; i < g.length; i++) { RANK[g[i][0]] = i; }
+    ROWS = IX.r.map(function (r) {
+      nat = r[1] >= 0 ? IX.n[r[1]] : null;
+      return { r: r, t: ' ' + fold(r[2]) + ' ',
+        h: ' ' + fold(r[2]) + ' ' + fold(r[3]) + ' ' + (nat ? fold(nat[0]) + ' ' : '') + fold(r[6]) + ' ' + (r[8] || '') + ' ' + fold(KIND[r[0]]) + ' ',
+        reg: nat ? nat[3] : '' };
+    });
+  }
+
+  function terms(q) {
+    var out = [], seen = {};
+    fold(q).split(' ').forEach(function (w) { if (w && !seen[w]) { seen[w] = 1; out.push(w); } });
+    return out;
+  }
+  /* -1 the title is the query, 0 the title starts with or holds the phrase, 1 every word in the title, 2 the phrase in the line, 3 the words anywhere */
+  function score(x, ws, phrase) {
+    var i;
+    for (i = 0; i < ws.length; i++) { if (x.h.indexOf(' ' + ws[i]) < 0) { return 9; } }
+    if (x.t === ' ' + phrase + ' ') { return -1; }
+    if (x.t.indexOf(' ' + phrase) >= 0) { return 0; }
+    for (i = 0; i < ws.length; i++) { if (x.t.indexOf(' ' + ws[i]) < 0) { break; } }
+    if (i === ws.length) { return 1; }
+    return x.h.indexOf(' ' + phrase) >= 0 ? 2 : 3;
+  }
+  function byDate(a, b) { return a.r[5] < b.r[5] ? 1 : (a.r[5] > b.r[5] ? -1 : 0); }
+
+  function search() {
+    var ws = terms(S.q), phrase = ws.join(' '), out = [];
+    if (!ws.length) {
+      ROWS.forEach(function (x) { if (FRESH[x.r[0]] && x.r[5]) { x.sc = 0; out.push(x); } });
+      out.sort(function (a, b) { return byDate(a, b) || RANK[a.r[0]] - RANK[b.r[0]]; });
+      return out;
+    }
+    ROWS.forEach(function (x) { var s = score(x, ws, phrase); if (s < 9) { x.sc = s; out.push(x); } });
+    out.sort(S.s === 'new'
+      ? function (a, b) { return byDate(a, b) || a.sc - b.sc || RANK[a.r[0]] - RANK[b.r[0]]; }
+      : function (a, b) { return a.sc - b.sc || byDate(a, b) || RANK[a.r[0]] - RANK[b.r[0]]; });
+    return out;
+  }
+
+  /* the words of the query, marked where a word of the line starts with one */
+  function mark(text, ws) {
+    var h = esc(text);
+    if (!ws.length) { return h; }
+    var re = new RegExp('(^|[^A-Za-z0-9])(' + ws.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    return h.replace(re, '$1<mark>$2</mark>');
+  }
+
+  function line(x, ws) {
+    var r = x.r, nat = r[1] >= 0 ? IX.n[r[1]][0] : '', u = href(r), ext = u.indexOf(SITE) !== 0;
+    var m = '<span class="sr-m">' + (r[7] ? '<span class="sr-lk">' + LOCK + 'Deal Maker Portal</span>' : '<span class="sr-k k-' + r[0] + '">' + KIND[r[0]] + '</span>') +
+      (nat ? '<span class="sr-n">' + esc(nat) + '</span>' : '') + (r[5] ? '<span>' + day(r[5]) + '</span>' : '') +
+      (ext ? '<span class="sr-x">External article &#8599;</span>' : '') + '</span>';
+    var body = '<span class="sr-t">' + mark(r[2], ws) + '</span>' +
+      (r[3] ? '<span class="sr-l">' + mark(r[3], ws) + '</span>' : '') +
+      (r[7] ? '<span class="sr-l">Amount, terms, status and parties open in the Deal Maker Portal.</span>' : '');
+    var side = r[7] ? '<span class="sr-join">Join</span>' : (r[6] ? '<span class="sr-a">' + esc(r[6]) + '</span>' : '');
+    return '<a class="sr-r' + (r[7] ? ' is-lock' : '') + '" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + m + body + side + '</a>';
+  }
+
+  function counts() {
+    var c = { all: 0 };
+    found.forEach(function (x) { if (S.r === 'all' || x.reg === S.r) { c.all += 1; c[x.r[0]] = (c[x.r[0]] || 0) + 1; } });
+    all('.sr-tab', tabs).forEach(function (b) {
+      var g = b.getAttribute('data-g'), n = c[g] || 0;
+      b.querySelector('em').textContent = n.toLocaleString('en-US');
+      b.hidden = g !== 'all' && !n && g !== S.g;
+      b.setAttribute('aria-pressed', g === S.g ? 'true' : 'false');
+    });
+    return c;
+  }
+
+  function draw() {
+    var ws = terms(S.q), c = counts(), shown = [], n = 0;
+    found.forEach(function (x) {
+      if (S.r !== 'all' && x.reg !== S.r) { return; }
+      if (S.g !== 'all' && x.r[0] !== S.g) { return; }
+      n += 1; if (shown.length < S.shown) { shown.push(x); }
+    });
+    var what = S.g === 'all' ? '' : ' ' + (tabs.querySelector('[data-g="' + S.g + '"]') || { getAttribute: function () { return ''; } }).getAttribute('data-l');
+    if (ws.length) {
+      kick.textContent = 'Search';
+      head.innerHTML = n.toLocaleString('en-US') + (n === 1 ? ' result' : ' results') + esc(what ? ' in' + what : '') + ' for &#8220;' + esc(S.q.replace(/^\s+|\s+$/g, '')) + '&#8221;';
+    } else {
+      kick.textContent = 'The newest on record';
+      head.textContent = S.g === 'all' ? 'The latest deals, Pipeline lines and news.' : 'The latest' + what + '.';
+    }
+    list.innerHTML = shown.map(function (x) { return line(x, ws); }).join('');
+    more.hidden = n <= shown.length;
+    note.textContent = n ? 'Showing ' + shown.length.toLocaleString('en-US') + ' of ' + n.toLocaleString('en-US') + '.' : '';
+    if (!n && ws.length) {
+      status.hidden = false;
+      status.innerHTML = 'Nothing on record matches <b>&#8220;' + esc(S.q) + '&#8221;</b>' + (S.g !== 'all' || S.r !== 'all' ? ' with these filters' : '') +
+        '. Try a nation, a funder or an instrument:<div class="sr-sugg">' + ['Sukuk', 'Blue bond', 'Guarantee', 'World Bank', 'Kenya', 'Geothermal'].map(function (w) {
+          return '<button type="button" data-q="' + w + '">' + w + '</button>'; }).join('') + '</div>';
+    } else {
+      status.hidden = true;
+    }
+  }
+
+  function keep() {
+    var p = [];
+    if (S.q) { p.push('q=' + encodeURIComponent(S.q)); }
+    if (S.g !== 'all') { p.push('g=' + S.g); }
+    if (S.r !== 'all') { p.push('r=' + S.r); }
+    try { history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : '') + location.hash); } catch (e) {}
+  }
+  function run(keepPage) {
+    if (!IX) { return; }
+    if (!keepPage) { S.shown = STEP; }
+    found = search();
+    draw();
+    keep();
+  }
+  function ask(q) {
+    input.value = q; S.q = q; S.g = 'all'; run();
+    try { $('sr-results').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  /* the record arrives */
+  function ready(j) {
+    IX = j; prepare();
+    var c = j.count || {}, k = {
+      lines: c.lines, dl: c.dl, pl: c.pl, news: (c.nw || 0) + (c.wi || 0)
+    };
+    all('[data-k]').forEach(function (b) { var v = k[b.getAttribute('data-k')]; if (v) { b.textContent = v.toLocaleString('en-US'); } });
+    var t = j.updated ? new Date(String(j.updated)) : null;   /* the build time, UTC; shown as the visitor's own date */
+    if (t && !isNaN(t.getTime())) {
+      $('sr-asof').textContent = 'Built only from the live Perfect Nations record, updated ' + t.getDate() + ' ' + MON[t.getMonth()] + ' ' + t.getFullYear() + '. Every line opens where it lives on the site.';
+    }
+    status.hidden = true;
+    run(true);
+  }
+  function fail() {
+    status.hidden = false;
+    status.innerHTML = 'The record could not be opened just now. Please try again in a moment, or open the <a href="' + SITE + '/pipeline/">Pipeline</a> and <a href="' + SITE + '/state-of-nations/">State of Nations</a>.';
+  }
+  function feed(urls, i) {
+    if (i >= urls.length) { fail(); return; }
+    fetch(urls[i], { cache: 'default' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (j) { if (!j || j.page !== 'search' || !j.r) { throw new Error('format'); } ready(j); })
+      .catch(function () { feed(urls, i + 1); });
+  }
+
+  /* the address keeps the search */
+  (function () {
+    var m, qs = location.search.replace(/^\?/, '').split('&');
+    qs.forEach(function (p) {
+      var kv = p.split('='), v = '';
+      try { v = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); } catch (e) { v = ''; }
+      if (kv[0] === 'q' || kv[0] === 's') { S.q = v.slice(0, 120); }
+      if (kv[0] === 'g' && KIND[v]) { S.g = v; }
+      if (kv[0] === 'r' && /^[a-z-]{2,20}$/.test(v)) { S.r = v; }
+    });
+    if ((m = /^#q=(.+)$/.exec(location.hash))) { try { S.q = decodeURIComponent(m[1]); } catch (e) {} }
+    input.value = S.q;
+    all('#sr-regions button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-r') === S.r ? 'true' : 'false'); });
+  })();
+
+  var tick = 0;
+  input.addEventListener('input', function () { clearTimeout(tick); tick = setTimeout(function () { S.q = input.value; run(); }, 140); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); clearTimeout(tick); S.q = input.value; run();
+    try { input.blur(); } catch (x) {}
+  });
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.sr-tab') : null; if (!b) { return; }
+    S.g = b.getAttribute('data-g'); run();
+  });
+  $('sr-regions').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) { return; }
+    S.r = b.getAttribute('data-r');
+    all('#sr-regions button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    run();
+  });
+  $('sr-sort').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) { return; }
+    S.s = b.getAttribute('data-s');
+    all('#sr-sort button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    run();
+  });
+  more.addEventListener('click', function () { S.shown += STEP; draw(); });
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-q]') : null; if (!b) { return; }
+    ask(b.getAttribute('data-q'));
+  });
+
+  if (window.fetch) { feed((root.getAttribute('data-feed') || '').split(/\s+/).filter(Boolean), 0); } else { fail(); }
+
+  /* the shared look of the data pages (the water line behind the profile), in a scope of its own so that its names
+     (draw, run, tabs) never cover the names above */
+  (function () {
+/*pn:common*/
+  })();
+})();
+//--></script>
+</div>

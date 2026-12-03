@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.9'  # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
+VERSION = '16.10'  # 16.10: Perfect States is one slim row again, with a small flag: the 50 state chips leave the homepage, every state stays on perfectstates.com (home-blueprints v7.5; Preeti Sinha, Founder, 2 Dec 2026: "make the section about the 50 states much slimmer like it used to be")
+# 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.7: a tap on a deal circle opens the deal card on the planet: figure, Deal Note and source (hero v9.2, State of Nations v1.4; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.6: the Perfect States plate opens perfectstates.com, its own website (blueprints v7.4; 2 Dec 2026). 16.5: Perfect States under the flag of the United States, with the open states as flag chips (blueprints v7.3; Preeti Sinha, Founder, 2 Dec 2026). 16.4: a key explains the deal circles on the planet, and a tap on a circle no longer opens the blueprint beneath it (hero v9.1; Preeti Sinha, Founder, 2 Dec 2026)
@@ -373,7 +374,8 @@ def write_concept():
 
 def write_states():
     """v16.3: the number of American states with an open blueprint (pn-us-<state> in pages/manifest.json).
-    v16.5: also the flag of the United States (drawn to scale by tools/us_extras.py) and the open states as flag chips."""
+    v16.5: also the flag of the United States (drawn to scale by tools/us_extras.py) and the open states as flag chips.
+    v16.10: the slim row keeps the flag and the count; the chips are written only where GENERATED:US-STATES remains."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import us_extras
     part = PAGES / 'home-blueprints.html'
@@ -385,7 +387,8 @@ def write_states():
     code = part.read_text(encoding='utf-8')
     code = put(code, 'US-OPEN', str(n), inline=True)
     code = put(code, 'US-FLAG', us_extras.us_flag('pnfb-us__svg'), inline=True)
-    code = put(code, 'US-STATES', chips, inline=True)
+    if '<!-- GENERATED:US-STATES' in code:  # v16.10: the slim row carries no state chips; the list returns only if its marker does
+        code = put(code, 'US-STATES', chips, inline=True)
     part.write_text(code, encoding='utf-8')
     return n
 
