@@ -208,3 +208,24 @@
   #R .bpf-dr__grid--solo ul.bpf-rooms{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   #R .bpf-gov{ padding:12px 14px; }
 }
+
+/* v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Compact the concept note". The challenge and the deal stay in view;
+   the rest of the Concept opens with Read the full Concept; tighter card and type */
+#R .bpf-con{ padding:clamp(16px,1.8vw,22px); gap:8px clamp(18px,2.8vw,40px); }
+#R .bpf-con h3{ font-size:clamp(1.6rem,2.6vw,2.3rem); }
+#R .bpf-con__i{ margin-top:8px; font-size:1rem; }
+#R .bpf-con__path{ margin-top:12px; }
+#R .bpf-con__x dl{ margin:0; display:grid; grid-template-columns:minmax(0,1fr); }
+#R .bpf-con__x dd{ font-size:.96rem; line-height:1.45; }
+#R details.bpf-con__more{ border-top:1px solid var(--ihair); }
+#R details.bpf-con__more > summary{ display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; list-style:none; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--er); }
+#R details.bpf-con__more > summary::-webkit-details-marker{ display:none; }
+#R details.bpf-con__more > summary::after{ content:"+"; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border:1.5px solid currentColor; border-radius:50%; font-size:.9rem; letter-spacing:0; }
+#R details.bpf-con__more[open] > summary::after{ content:"\2212"; }
+#R details.bpf-con__more > dl > div:first-child{ padding-top:2px; }
+#R .bpf-con__ft{ padding-top:10px; }
+@media (max-width:600px){
+  #R .bpf-con h3{ font-size:1.7rem; }
+  #R .bpf-con__i{ font-size:.96rem; }
+  #R .bpf-con__ft .bpx-btns .bpx-btn{ min-height:44px; }
+}
