@@ -98,6 +98,19 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-ct .ps-ct__err{ color:#8A3A22; font-size:.95rem; margin:0; }
 .ps-ct .ps-ct__ok{ margin:18px 0 0; padding:14px 16px; background:#fff; border-left:4px solid #E3C258; border-radius:6px; }
 @media (max-width:640px){ .ps-ct form{ grid-template-columns:1fr; } }
+.ps-nl{ background:#0B3D45; color:#F4ECD8; }
+.ps-nl__in{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px 40px; align-items:center; max-width:1336px; margin:0 auto; padding:clamp(26px,4vw,40px) clamp(16px,4vw,48px); }
+.ps-nl p.ps-nl__k{ margin:0 0 6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#E3C258; }
+.ps-nl h2{ margin:0 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.05; color:#F4ECD8; }
+.ps-nl p{ margin:0; font-size:1.02rem; line-height:1.5; color:rgba(244,236,216,.84); max-width:52ch; }
+.ps-nl form{ display:flex; flex-wrap:wrap; gap:10px; }
+.ps-nl input{ flex:1 1 220px; min-width:0; font:inherit; font-size:1.02rem; color:#10262B; background:#fff; border:0; border-radius:999px; padding:13px 18px; }
+.ps-nl input:focus{ outline:2px solid #E3C258; outline-offset:2px; }
+.ps-nl button{ flex:none; border:0; cursor:pointer; padding:14px 24px 12px; border-radius:999px; background:#E3C258; color:#1A140C; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.ps-nl button:hover{ background:#F0D68F; }
+.ps-nl__fine{ flex-basis:100%; font-size:.82rem !important; color:rgba(244,236,216,.62) !important; }
+.ps-nl__msg{ flex-basis:100%; font-size:.95rem !important; color:#E3C258 !important; }
+@media (max-width:760px){ .ps-nl__in{ grid-template-columns:1fr; } }
 .ps-404{ max-width:760px; margin:0 auto; padding:clamp(48px,10vh,110px) clamp(16px,4vw,48px); }
 .ps-404 p.ps-404__k{ margin:0 0 10px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8A3A22; }
 .ps-404 h1{ margin:0 0 12px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); line-height:1; color:#0B3D45; }
@@ -136,6 +149,22 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
   <a class="ps-404__b" href="/">See all 50 states</a>
 </section>
 </main>
+<section class="ps-nl" id="newsletter" aria-labelledby="ps-nl-h">
+  <div class="ps-nl__in">
+    <div>
+      <p class="ps-nl__k">The Wednesday letter</p>
+      <h2 id="ps-nl-h">Perfect States, every Wednesday.</h2>
+      <p>One letter a week, at 9 in the morning Eastern: what the state blueprints show about the seven basic standards of living, and what changed.</p>
+    </div>
+    <form class="ps-nl__f" method="post" action="" data-reach-form novalidate>
+      <label class="ps-skip" for="ps-nl-email">Your email</label>
+      <input id="ps-nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required data-reach-field="email">
+      <button type="submit" data-reach-submit>Subscribe</button>
+      <p class="ps-nl__msg" role="status" hidden></p>
+      <p class="ps-nl__fine">Free. One email a week. Unsubscribe at any time from any letter.</p>
+    </form>
+  </div>
+</section>
 <footer class="ps-ft">
   <div class="ps-ft__in">
     <div class="ps-ft__b">
@@ -172,6 +201,29 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
     closeAll(d);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(null); } });
+  /* the Wednesday letter: send the address to Hostinger Reach; until the Reach form is set, write the request by email */
+  Array.prototype.forEach.call(document.querySelectorAll('.ps-nl__f'), function (f) {
+    var msg = f.querySelector('.ps-nl__msg');
+    function say(t) { msg.textContent = t; msg.hidden = false; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = f.email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('Please enter a valid email address.'); f.email.focus(); return; }
+      var to = f.getAttribute('action');
+      if (!to) {
+        say('Your email is opening with the request filled in. Send it and we will add you.');
+        location.href = 'mailto:contact@perfectnations.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
+        return;
+      }
+      var data = new FormData(); data.append('email', em);
+      f.querySelector('button').disabled = true;
+      fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
+        say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
+      }).catch(function () {
+        say('That did not go through. Please try again, or write to contact@perfectnations.com.');
+      }).then(function () { f.querySelector('button').disabled = false; });
+    });
+  });
 })();</script>
 </body>
 </html>
