@@ -773,8 +773,16 @@ def ext_link(w):
             '<i>External article</i> %s</a>') % (ent(https(w['url'])), ent(src), ent(src))
 
 
+MONEY_IN = re.compile(r'(?:US\$|\$|\u20ac|\u00a3|EUR ?|BBD ?)\d[\d.,]*(?: ?(?:billion|million|bn|m)\b)?')
+
+
 def wire_title(t, hl):
     t, hl = curl(t), curl(hl) if hl else None
+    # v16.6: a Deal Note headline writes its sum in words ("US$600 million") where its figure is short ("US$600m"):
+    # the first sum of money in the headline is then the one shown in gold
+    if hl and hl not in t:
+        m = MONEY_IN.search(t)
+        hl = m.group(0) if m else hl
     if hl and hl in t:
         i = t.index(hl)
         return ent(t[:i]) + '<span class="bpx-money">%s</span>' % ent(hl) + ent(t[i + len(hl):])
@@ -1525,7 +1533,7 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.6'  # 16.6: Join as a Deal Maker in place of Open the Data Room (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.6'  # 16.6: Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1572,17 +1580,18 @@ def newswire_formal(d, p):
         rows = ['<li><b>The first sourced news for %s is in review.</b></li>' % ent(name)]
     more = ('<button type="button" class="bpf-all" data-more="%d">All %d stories</button>' % (len(rows), len(rows))) if len(rows) > 4 else ''
     # v16.4 (Preeti Sinha, 30 Nov 2026): Perfect Nations Intelligence, the seal of the logo, in place of the Nation Steward
-    stew = ('<div class="bpx-stew bpf-stew bpx-pni">%s<p><b>Perfect Nations Intelligence</b><span>Every figure sourced and audited '
-            '&#183; updated %s &#183; <a href="%s">How we research</a></span></p></div>' % (pni_seal(), ent(long_date(d.get('updated'))), HOW_URL))
+    # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Just say Perfect Nations (R) Intelligence"
+    stew = '<div class="bpx-stew bpf-stew bpx-pni">%s<p><b>Perfect Nations&#174; Intelligence</b></p></div>' % pni_seal()
     disclose = ''
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
         '<div class="bpf-nw__top"><div><p class="bpx-eb">The %s Newswire</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
         '<p class="bpx-lead">Every development loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>'
         '<ul class="bpf-wire">%s</ul>'
-        '<div class="bpf-nw__foot">%s<a class="bpx-btn" href="https://perfectnations.com/subscribe/">Follow %s &#183; free</a></div>%s'
+        # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Follow Barbados should be Get State of Nations - Free"
+        '<div class="bpf-nw__foot">%s<a class="bpx-btn" href="https://perfectnations.com/subscribe/">Get State of Nations &#183; free</a></div>%s'
         '</div></section>'
-        % (ent(name), ent(name), ent(name), stew, ''.join(rows), more, ent(name), disclose))
+        % (ent(name), ent(name), ent(name), stew, ''.join(rows), more, disclose))
 
 
 def symbols_formal(d):
