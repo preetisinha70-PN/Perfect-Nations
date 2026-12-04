@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - FOOTER - v12.3 SLIM - 2026-12-03
+PERFECT NATIONS - FOOTER - v12.4 SLIM - 2026-12-04
+v12.4 (Preeti Sinha, Founder, 4 Dec 2026, with header v23.5: "I want to make the header and footer better"): six groups,
+  as the header menu: The Story (Blueprints, State of Nations), The Comparables (The Pipeline, Funders, Innovators,
+  League Tables), The Structure (Perfect Capita, Capital Architecture), Subsidiaries (Perfect States, Childhood
+  Capital), Membership (Subscribe free, Membership) and Who we are (About, Contact). On a laptop the six stand as columns
+  under the name and the email; on a tablet each is one fine-ruled line; on a phone each group keeps its name above its links.
 v12.3 (Preeti Sinha, Founder, 3 Dec 2026: "have one page Perfect Capita in the header and footer"): Perfect Capita
   (/perfect-capita/, which now carries BASE, the seven standards) joins the platform links, after State of Nations, in the
   order of the header menu.
@@ -127,13 +132,25 @@ Gold is used only for the call to action and the email address.
   #pn-ft .pnft-mail{ order:2; }
   #pn-ft .pnft-nav{ order:3; flex-basis:100%; }
 }
+/* v12.4: on a laptop the six groups stand as columns under the name and the email, each name above its links */
+@media (min-width:1101px){
+  #pn-ft .pnft-brand{ order:1; }
+  #pn-ft .pnft-mail{ order:2; }
+  #pn-ft .pnft-nav{ order:3; flex-basis:100%; display:grid; grid-template-columns:repeat(6,auto); justify-content:space-between; gap:0 28px; padding-top:14px; }
+  #pn-ft .pnft-grp{ padding:0; gap:7px; }
+  #pn-ft .pnft-grp + .pnft-grp{ border-left:0; }
+  #pn-ft .pnft-gl{ font-size:.62rem; color:var(--g); }
+  #pn-ft .pnft-nav ul{ flex-direction:column; align-items:flex-start; gap:1px; }
+  #pn-ft .pnft-nav li + li::before{ display:none; }
+  #pn-ft .pnft-nav a{ padding:4px 0; }
+}
 /* tablets (v11.0): each group is one fine-ruled line, its name before its links */
 @media (max-width:1100px){
   #pn-ft .pnft-row{ padding-bottom:0; border-bottom:0; }
   #pn-ft .pnft-nav{ flex-direction:column; align-items:stretch; gap:0; border-top:1px solid var(--hair); }
   #pn-ft .pnft-grp{ flex-direction:row; align-items:center; justify-content:flex-start; gap:16px; padding:0; border-bottom:1px solid var(--hair); }
   #pn-ft .pnft-grp + .pnft-grp{ border-left:0; }
-  #pn-ft .pnft-gl{ flex:none; width:104px; }
+  #pn-ft .pnft-gl{ flex:none; width:124px; }
   #pn-ft .pnft-nav a{ padding:8px 0 7px; }
 }
 /* phones (v11.0): the name and the email on one line, then each group as one fine-ruled line, then the legal line */
@@ -147,7 +164,10 @@ Gold is used only for the call to action and the email address.
   #pn-ft .pnft-nav{ flex-direction:column; align-items:stretch; gap:0; border-top:1px solid var(--hair); }
   #pn-ft .pnft-grp{ flex-direction:column; padding:0; border-left:0; border-bottom:1px solid var(--hair); align-items:center; }
   #pn-ft .pnft-grp + .pnft-grp{ border-left:0; }
-  #pn-ft .pnft-gl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+  /* v12.4: each group keeps its name, small, above its links */
+  #pn-ft .pnft-gl{ width:auto; padding-top:9px; font-size:.54rem; text-align:center; }
+  #pn-ft .pnft-grp{ gap:0; }
+  #pn-ft .pnft-nav a{ padding-top:6px; }
   #pn-ft .pnft-grp{ justify-content:center; }
   #pn-ft .pnft-nav ul{ justify-content:center; gap:0; }
   #pn-ft .pnft-nav li + li::before{ height:10px; margin:0 9px; }
@@ -189,13 +209,33 @@ html:has(#pn-ft), html:has(#pn-ft) body{ overflow-x:clip; }
       </a>
       <nav class="pnft-nav" aria-label="Footer navigation">
         <div class="pnft-grp">
-          <span class="pnft-gl">The intelligence</span>
-          <ul aria-label="The intelligence">
-            <li><a href="https://perfectnations.com/state-of-nations/">State of Nations</a></li>
-            <li><a href="https://perfectnations.com/perfect-capita/">Perfect Capita</a></li>
+          <span class="pnft-gl">The Story</span>
+          <ul aria-label="The Story">
             <li><a href="https://perfectnations.com/blueprints/">Blueprints</a></li>
-            <li><a href="https://perfectstates.com/">Perfect States</a></li>
+            <li><a href="https://perfectnations.com/state-of-nations/">State of Nations</a></li>
+          </ul>
+        </div>
+        <div class="pnft-grp">
+          <span class="pnft-gl">The Comparables</span>
+          <ul aria-label="The Comparables">
+            <li><a href="https://perfectnations.com/pipeline/">The Pipeline</a></li>
+            <li><a href="https://perfectnations.com/funders/">Funders</a></li>
+            <li><a href="https://perfectnations.com/innovators/">Innovators</a></li>
+            <li><a href="https://perfectnations.com/league-tables/">League Tables</a></li>
+          </ul>
+        </div>
+        <div class="pnft-grp">
+          <span class="pnft-gl">The Structure</span>
+          <ul aria-label="The Structure">
+            <li><a href="https://perfectnations.com/perfect-capita/">Perfect Capita</a></li>
             <li><a href="https://perfectnations.com/capital-architecture/">Capital Architecture</a></li>
+          </ul>
+        </div>
+        <div class="pnft-grp">
+          <span class="pnft-gl">Subsidiaries</span>
+          <ul aria-label="Subsidiaries">
+            <li><a href="https://perfectstates.com/">Perfect States</a></li>
+            <li><a href="https://childhoodcapital.org/">Childhood Capital</a></li>
           </ul>
         </div>
         <div class="pnft-grp">
