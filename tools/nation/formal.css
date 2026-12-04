@@ -345,7 +345,8 @@
 
 /* v16.17 (Preeti Sinha, Founder, 4 Dec 2026): the Nation Portrait slightly larger (300 px on a laptop, 190 on a phone),
    with one poetic line on the symbols and assets it portrays; the flag edition opens Who is financing the nation */
-#R .bpx-frame__cap .bpx-frame__line{ display:block; max-width:34ch; margin:5px auto 6px; font-family:var(--bd); font-style:italic; font-weight:400; font-size:.92rem; line-height:1.42; letter-spacing:0; text-transform:none; text-wrap:pretty; color:#3E4C4F; }
+/* v16.18 (Preeti Sinha, Founder, 4 Dec 2026): the line set like a subheading, one size smaller and tighter: "less line spacing and one level smaller font" */
+#R .bpx-frame__cap .bpx-frame__line{ display:block; max-width:40ch; margin:3px auto 5px; font-family:var(--bd); font-style:italic; font-weight:400; font-size:.8rem; line-height:1.28; letter-spacing:0; text-transform:none; text-wrap:pretty; color:#3E4C4F; }
 @media (min-width:960px){ #R .bpx-letter__grid{ grid-template-columns:300px minmax(0,1fr); } }
 @media (max-width:959px){ #R .bpx-letter .bpx-frame{ width:min(50vw,190px); } }
 #R .bpf-nw__top.bpf-nw__top--port{ grid-template-columns:minmax(0,1fr) 250px; align-items:center; gap:14px clamp(24px,4vw,56px); }
