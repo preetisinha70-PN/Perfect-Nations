@@ -1,5 +1,14 @@
 <!-- ===========================================================================
-PERFECT NATIONS - MEMBERSHIP - v1.11 - 2026-12-03
+PERFECT NATIONS - MEMBERSHIP - v1.12 - 2026-12-03
+v1.12 (3 Dec 2026), Preeti Sinha, Founder ("this on the membership page to outline everything that the Dealmaker
+  portal offers"): section 3 becomes Inside the Deal Maker Portal, "Everything the Deal Maker Portal opens." Twelve
+  things in three groups, each group a card with a link to the page where the first lines are free:
+  See the deal before it closes (the PN Pipeline, the refinancing wall, comparable deals, alerts; /pipeline/), The Data
+  Room of every nation (capital already committed, the Living Line, the asset ledger, the nation in the Pipeline;
+  /blueprints/) and Every deal on record (Funder Profiles, League Tables, BASE and the enablers, Innovator Profiles;
+  /league-tables/). Every line follows the lock copy on those pages, so nothing is promised here that the pages do not
+  open. The Albania sheet stays below as "A first look: Albania". Laptops: three cards; tablets: one card a row, the
+  items two by two; phones: one column, compact rows. No counts in the cards, so nothing goes stale.
 v1.11 (3 Dec 2026): the Perfect Nations(R) Wire in place of the newswire.
 v1.10 (3 Dec 2026), Preeti Sinha, Founder ("Write everything in Observer Portal as first line of benefit"): Deal
   Maker Monthly opens its list with "Everything in the Observer Portal" (Annual already opens with Everything in
@@ -27,7 +36,8 @@ v1.7 (2 Dec 2026), Preeti Sinha, Founder ("one free and one paid portal"; "these
   with the discount code FOUNDINGMEMBER (?pmpro_level=2&pmpro_discount_code=FOUNDINGMEMBER). When the 50 uses are
   gone, point that button at ?pmpro_level=2 and drop the Founding line. Officials of ministries of finance and debt
   management offices of developing nations get the Deal Maker Portal free on request (Contact ?about=nations-access;
-  level 4, assigned by hand). Each membership is for one person.
+  level 5, assigned by hand; first written here as level 4, the test level deleted on 2 Dec 2026). Each membership
+  is for one person.
 v1.6 (2 Dec 2026), Preeti Sinha, Founder ("make the memberships page get linked to the paid memberships pro
   pages"): the three portals are Paid Memberships Pro levels on this site. Join the Observer Portal opens the free
   sign-up (/membership-checkout/?pmpro_level=1), Join the Investor Portal the US$995 a year checkout (level 2) and
@@ -57,7 +67,8 @@ v1.0 (28 Nov 2026), Preeti Sinha, Founder: "a membership and subscription. They 
      until the Founder sets one) and Institutions (Ask about team seats).
   3. Inside the Data Room, shown for Albania: what Pro opens, and the teaser a free member sees. Three of the
      22 lines of capital already committed for Albania are open (data/albania.json, capital.register, each with
-     its source); the other lines are locked bars that carry no data.
+     its source); the other lines are locked bars that carry no data. (From v1.12: Inside the Deal Maker Portal,
+     the twelve things it opens, with the Albania sheet below as the first look.)
   4. Why members trust it, then the two actions again.
 Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, Lagoon for the close. Gold only for
   money figures and the actions. Phones: one column, Free first, buttons across the full width, the table as cards.
@@ -173,7 +184,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-btn--gold,#pn-membership .pnms-t--pro .pnms-btn{ background:var(--g); color:#1A140C; border-color:var(--g); box-shadow:0 14px 36px rgba(227,194,88,.26); }
 #pn-membership .pnms-btn--gold:hover,#pn-membership .pnms-t--pro .pnms-btn:hover{ background:var(--gs); }
 
-/* 3. inside the Data Room (ivory) */
+/* 3. inside the Deal Maker Portal (ivory): three cards of four, then the Albania sheet (v1.12) */
 #pn-membership .pnms-dr{
   padding:clamp(38px,7vh,72px) 0; color:var(--ink);
   background:linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
@@ -184,16 +195,55 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
   margin-top:12px; font-family:var(--hd); font-weight:600; font-size:clamp(2.2rem,4.4vw,4rem); line-height:.95; letter-spacing:-.02em;
   color:var(--er) !important; text-transform:none; text-wrap:balance;
 }
-#pn-membership .pnms-dline{ margin-top:12px; max-width:60ch; font-size:clamp(1.02rem,1.25vw,1.15rem); color:var(--ink2); }
-#pn-membership ul.pnms-room{
-  list-style:none; margin:clamp(20px,3vh,30px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+#pn-membership .pnms-dline{ margin-top:12px; max-width:62ch; font-size:clamp(1.02rem,1.25vw,1.15rem); color:var(--ink2); }
+#pn-membership ul.pnms-grps{
+  list-style:none; margin:clamp(20px,3vh,30px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch;
 }
-#pn-membership .pnms-room li{
-  margin:0; padding:18px; border-radius:12px; background:rgba(255,255,255,.55); border:1px solid var(--inkh);
+#pn-membership .pnms-g{
+  margin:0; display:flex; flex-direction:column; border-radius:14px; overflow:hidden;
+  background:#FFFDF7; border:1px solid var(--inkh); box-shadow:0 14px 36px rgba(11,61,69,.08);
+  transition:transform .3s ease, box-shadow .3s ease;
 }
-#pn-membership .pnms-room b{ display:block; font-family:var(--hd); font-size:1.35rem; font-weight:600; line-height:1.05; color:var(--er); }
-#pn-membership .pnms-room span{ display:block; margin-top:6px; font-size:.92rem; line-height:1.35; color:var(--ink2); }
-#pn-membership .pnms-room i{ display:block; margin-bottom:10px; font-style:normal; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); }
+#pn-membership .pnms-g:hover{ transform:translateY(-3px); box-shadow:0 22px 50px rgba(11,61,69,.15); }
+#pn-membership .pnms-gh{
+  position:relative; overflow:hidden; padding:16px 20px 15px; color:var(--fg);
+  background:radial-gradient(70% 140% at 100% 0%, rgba(227,194,88,.16) 0%, transparent 62%), linear-gradient(135deg, var(--er) 0%, var(--lg) 100%);
+}
+/* a slow light across the head of the card, on hover only */
+#pn-membership .pnms-gh::after{
+  content:""; position:absolute; top:0; bottom:0; left:-60%; width:45%; pointer-events:none;
+  background:linear-gradient(100deg, transparent 0%, rgba(245,241,232,.14) 50%, transparent 100%);
+  transform:skewX(-18deg); transition:left .9s ease;
+}
+#pn-membership .pnms-g:hover .pnms-gh::after{ left:120%; }
+#pn-membership .pnms-gh small{ display:block; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); }
+#pn-membership h3.pnms-gt{ margin-top:4px; font-family:var(--hd); font-weight:600; font-size:clamp(1.4rem,1.75vw,1.65rem); line-height:1.02; color:var(--fg) !important; text-transform:none; }
+#pn-membership ul.pnms-gi{ list-style:none; margin:0; padding:4px 20px; flex:1 1 auto; }
+#pn-membership .pnms-gi li{
+  display:grid; grid-template-columns:28px minmax(0,1fr) 18px; gap:0 10px; align-items:start;
+  margin:0; padding:12px 0; border-bottom:1px solid var(--inkh);
+}
+#pn-membership .pnms-gi li:last-child{ border-bottom:0; }
+#pn-membership .pnms-gi i{ padding-top:4px; font-style:normal; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.12em; color:var(--tc); }
+#pn-membership .pnms-gi b{ display:block; font-family:var(--hd); font-size:1.22rem; font-weight:600; line-height:1.05; color:var(--er); }
+#pn-membership .pnms-gi span{ display:block; margin-top:3px; font-size:.93rem; line-height:1.35; color:var(--ink2); }
+/* the open lock: what the Deal Maker Portal opens; the shackle lifts on hover */
+#pn-membership .pnms-gi svg{ width:17px; height:17px; margin-top:3px; fill:none; stroke:var(--tc); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:.7; }
+#pn-membership .pnms-gi svg path{ transition:transform .3s ease; transform-origin:8px 11px; }
+#pn-membership .pnms-gi li:hover svg path{ transform:translateY(-2px) rotate(-12deg); }
+#pn-membership a.pnms-go{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:14px 20px; min-height:48px;
+  border-top:1px solid var(--inkh); background:rgba(244,236,216,.55); color:var(--er);
+  font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  transition:background .25s ease;
+}
+#pn-membership a.pnms-go::after{ content:"\2192"; letter-spacing:0; transition:transform .25s ease; }
+#pn-membership a.pnms-go:hover{ background:rgba(227,194,88,.2); }
+#pn-membership a.pnms-go:hover::after{ transform:translateX(5px); }
+#pn-membership .pnms-first{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin-top:clamp(28px,4.4vh,44px); }
+#pn-membership h3.pnms-ft{ font-family:var(--hd); font-weight:600; font-size:clamp(1.5rem,2.2vw,2rem); line-height:1; color:var(--er) !important; text-transform:none; }
+#pn-membership .pnms-first p{ max-width:62ch; font-size:.98rem; line-height:1.4; color:var(--ink2); }
+#pn-membership .pnms-first + .pnms-sheet{ margin-top:14px; }
 
 #pn-membership .pnms-sheet{
   position:relative; margin-top:clamp(22px,3.4vh,34px); border-radius:14px; overflow:hidden;
@@ -245,11 +295,14 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 @media (max-width:1180px){
   #pn-membership ul.pnms-tiers{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:900px; row-gap:30px; }
 }
+@media (max-width:1020px){
+  #pn-membership ul.pnms-grps{ grid-template-columns:minmax(0,1fr); max-width:760px; }
+  #pn-membership ul.pnms-gi{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; }
+  #pn-membership .pnms-gi li:nth-last-child(2){ border-bottom:0; }
+}
 @media (max-width:900px){
   #pn-membership .pnms-topg{ grid-template-columns:minmax(0,1fr); }
   #pn-membership ul.pnms-tiers{ grid-template-columns:minmax(0,1fr); max-width:520px; margin:0 auto; gap:26px; }
-  #pn-membership ul.pnms-room{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #pn-membership .pnms-room li:nth-child(3):last-child{ grid-column:1 / -1; }
   #pn-membership ul.pnms-trust{ grid-template-columns:minmax(0,1fr); max-width:520px; }
 }
 @media (max-width:600px){
@@ -258,8 +311,16 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
   #pn-membership .pnms-rec{ padding:12px 0 12px 18px; }
   #pn-membership .pnms-rec b{ font-size:3.2rem; }
   #pn-membership h2.pnms-dh{ font-size:2.2rem; }
-  #pn-membership .pnms-room li{ padding:14px; }
-  #pn-membership .pnms-room b{ font-size:1.15rem; }
+  #pn-membership ul.pnms-grps{ gap:12px; }
+  #pn-membership .pnms-gh{ padding:13px 16px 12px; }
+  #pn-membership h3.pnms-gt{ font-size:1.35rem; }
+  #pn-membership ul.pnms-gi{ display:block; padding:2px 16px; }
+  #pn-membership .pnms-gi li{ grid-template-columns:24px minmax(0,1fr) 16px; gap:0 8px; padding:10px 0; }
+  #pn-membership .pnms-gi li:nth-last-child(2){ border-bottom:1px solid var(--inkh); }
+  #pn-membership .pnms-gi b{ font-size:1.12rem; }
+  #pn-membership .pnms-gi span{ font-size:.9rem; }
+  #pn-membership a.pnms-go{ padding:12px 16px; }
+  #pn-membership .pnms-first p{ font-size:.94rem; }
   #pn-membership .pnms-tb thead{ display:none; }
   #pn-membership .pnms-tb tr{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:12px 16px; border-bottom:1px solid var(--inkh); }
   #pn-membership .pnms-tb td{ display:block; padding:0; border:0; }
@@ -274,6 +335,9 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 }
 @media (prefers-reduced-motion:reduce){
   #pn-membership .pnms-btn,#pn-membership .pnms-btn::after{ transition:none; }
+  #pn-membership .pnms-g,#pn-membership .pnms-gh::after,#pn-membership .pnms-gi svg path,#pn-membership a.pnms-go::after{ transition:none; }
+  #pn-membership .pnms-g:hover{ transform:none; }
+  #pn-membership .pnms-gh::after{ display:none; }
 }
 </style>
 
@@ -353,17 +417,48 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
     </div>
   </section>
 
-  <section class="pnms-dr" aria-labelledby="pnms-dh">
+  <section class="pnms-dr" id="pnms-inside" aria-labelledby="pnms-dh">
     <div class="pnms-in">
-      <p class="pnms-eb">Inside the Data Room</p>
-      <h2 class="pnms-dh" id="pnms-dh">What the Deal Maker Portal shows, for Albania.</h2>
-      <p class="pnms-dline">Each nation has its own Data Room. The Observer Portal shows the first lines; the Deal Maker Portal opens every line, and the annual plan downloads the spreadsheet.</p>
-      <ul class="pnms-room">
-        <li><i>01</i><b>Capital already committed</b><span>Who finances the nation, line by line, to download.</span></li>
-        <li><i>02</i><b>The Living Line</b><span>Food, water, shelter, energy, education, health and livelihood.</span></li>
-        <li><i>03</i><b>The asset ledger</b><span>What the nation owns, with its source.</span></li>
+      <p class="pnms-eb">Inside the Deal Maker Portal</p>
+      <h2 class="pnms-dh" id="pnms-dh">Everything the Deal Maker Portal opens.</h2>
+      <p class="pnms-dline">Every deal before it closes, the Data Room of every nation and every deal on record, each line with its source. The Observer Portal shows the first lines; the Deal Maker Portal opens them all.</p>
+      <ul class="pnms-grps">
+        <li class="pnms-g">
+          <div class="pnms-gh"><small>Deal flow</small><h3 class="pnms-gt">See the deal before it closes</h3></div>
+          <ul class="pnms-gi">
+            <li><i>01</i><div><b>The PN Pipeline</b><span>Every development finance and ESG deal coming to market, nation by nation.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>02</i><div><b>The refinancing wall</b><span>GSS+, catastrophe and development bank bonds falling due, with their terms.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>03</i><div><b>Comparable deals</b><span>The deals priced before, with their terms, beside each new one.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>04</i><div><b>Alerts</b><span>An alert the day a deal moves in the nations you follow.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+          </ul>
+          <a class="pnms-go" href="https://perfectnations.com/pipeline/">Open the PN Pipeline</a>
+        </li>
+        <li class="pnms-g">
+          <div class="pnms-gh"><small>195 nations</small><h3 class="pnms-gt">The Data Room of every nation</h3></div>
+          <ul class="pnms-gi">
+            <li><i>05</i><div><b>Capital already committed</b><span>Who finances the nation, line by line, with terms, funders and sources.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>06</i><div><b>The Living Line</b><span>What the seven standards cost a person a year, and the Gap, with the method.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>07</i><div><b>The asset ledger</b><span>What the nation owns, including what the balance sheet does not count.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>08</i><div><b>The nation in the Pipeline</b><span>What is coming to market for the nation, and its comparable deals.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+          </ul>
+          <a class="pnms-go" href="https://perfectnations.com/blueprints/">Open the blueprints</a>
+        </li>
+        <li class="pnms-g">
+          <div class="pnms-gh"><small>The record</small><h3 class="pnms-gt">Every deal on record</h3></div>
+          <ul class="pnms-gi">
+            <li><i>09</i><div><b>Funder Profiles</b><span>Each funder with its full list of deals, and the source of each.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>10</i><div><b>League Tables</b><span>Every deal behind the tables: by funder, standard, region and nation.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>11</i><div><b>BASE and the enablers</b><span>Every deal for each of the seven standards, and for the enablers.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>12</i><div><b>Innovator Profiles</b><span>The deals and the funders behind each innovator.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+          </ul>
+          <a class="pnms-go" href="https://perfectnations.com/league-tables/">See the League Tables</a>
+        </li>
       </ul>
 
+      <div class="pnms-first">
+        <h3 class="pnms-ft">A first look: Albania.</h3>
+        <p>Every list opens like this one. The first lines are free; Deal Makers see every line, and the annual plan downloads the spreadsheet.</p>
+      </div>
       <div class="pnms-sheet">
         <div class="pnms-sh"><p>Albania: capital already committed</p><small>3 of 22 lines open</small></div>
         <table class="pnms-tb">
