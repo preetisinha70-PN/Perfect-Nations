@@ -58,13 +58,30 @@ v1.3 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
 #__ROOTID__ .iv-also li{ font-size:.92rem; line-height:1.45; color:var(--ink); }
 #__ROOTID__ .iv-also li span{ display:block; font-size:.8rem; color:var(--ink3); }
 #__ROOTID__ .iv-also a{ color:var(--e); text-decoration:underline; text-underline-offset:2px; }
+#__ROOTID__ .ia-pane[hidden]{ display:none !important; }
+#__ROOTID__ .ia-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px; margin:12px 0 10px; }
+#__ROOTID__ .ia-head h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.05; color:var(--e) !important; margin:0; text-shadow:none !important; }
+#__ROOTID__ .ia-head a{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); text-decoration:underline; text-underline-offset:3px; }
+#__ROOTID__ .ia-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+#__ROOTID__ .ia-card{ display:grid; align-content:start; gap:6px; background:#fff; border:1px solid var(--rule); border-radius:12px; padding:13px 14px; }
+#__ROOTID__ .ia-top{ display:flex; flex-wrap:wrap; gap:5px; }
+#__ROOTID__ .ia-card b{ font-family:var(--hd); font-weight:600; font-size:1.06rem; line-height:1.15; color:var(--e); }
+#__ROOTID__ .ia-card small{ font-size:.8rem; line-height:1.35; color:var(--ink3); }
+#__ROOTID__ .ia-card p{ font-size:.9rem; line-height:1.45; color:var(--ink); margin:0; }
+#__ROOTID__ .ia-card .iv-fig{ margin-top:2px; }
+#__ROOTID__ .ia-src{ font-size:.78rem; color:var(--ink3); }
+#__ROOTID__ .ia-src a{ color:var(--e); text-decoration:underline; text-underline-offset:2px; }
+#__ROOTID__ .ia-note{ font-size:.8rem; line-height:1.4; color:var(--ink3); margin:12px 0 0; }
 @media (max-width:900px){
   #__ROOTID__ .iv-grid{ grid-template-columns:repeat(2,1fr); }
+  #__ROOTID__ .ia-grid{ grid-template-columns:repeat(2,1fr); }
   #__ROOTID__ .fp-body{ grid-template-columns:1fr; }
   #__ROOTID__ .fp-col + .fp-col{ border-left:0; border-top:1px solid var(--rule); }
 }
 @media (max-width:720px){
   #__ROOTID__ .iv-grid{ grid-template-columns:1fr; gap:8px; }
+  #__ROOTID__ .ia-grid{ grid-template-columns:1fr; gap:8px; }
+  #__ROOTID__ .ia-card{ padding:11px 12px; }
   #__ROOTID__ .iv-card{ padding:11px 12px; }
   #__ROOTID__ .iv-big{ grid-template-columns:1fr; padding:14px 16px; }
   #__ROOTID__ .fp-head{ padding:16px; }
@@ -92,7 +109,7 @@ v1.3 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
   </header>
 
   <nav class="st-tabs" aria-label="On this page">
-    <div class="st-in"><a class="st-tab" href="#iv-dir">Directory<em><!--pn:n-innovators--></em></a><a class="st-tab" href="#iv-profile">Profile</a></div>
+    <div class="st-in"><a class="st-tab" href="#iv-dir">Directory<em><!--pn:n-innovators--></em></a><a class="st-tab" href="#iv-profile">Profile</a><a class="st-tab" href="#iv-ai">AI by nation<em><!--pn:n-ai--></em></a></div>
   </nav>
 
   <section class="st-band" id="iv-dir" aria-labelledby="iv-dir-h">
@@ -117,6 +134,23 @@ v1.3 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
   <section class="st-band alt" id="iv-profile" aria-live="polite">
     <div class="st-in">
       <div class="fp" id="ivp"><div class="fp-head"><div><p class="st-eb">Profile</p><h3>Choose an innovator</h3></div></div></div>
+    </div>
+  </section>
+
+  <!-- v1.4 (Preeti Sinha, Founder, 4 Dec 2026): "For the innovator profiles, add the AI for development of each nation to
+       the innovator profiles page." Built from "ai" in each data/<slug>.json, the same programmes each blueprint shows. -->
+  <section class="st-band" id="iv-ai" aria-labelledby="iv-ai-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">AI for development</p>
+          <h2 class="st-h2" id="iv-ai-h">How AI is helping each nation develop.</h2>
+          <p class="st-sub">Programmes already using AI for the seven standards in a nation, each deployed or piloted, with its dated source, as each blueprint shows them.</p>
+        </div>
+      </div>
+      <div class="st-tools" role="group" aria-label="Choose a nation"><!--pn:ai-nations--></div>
+      <!--pn:ai-panes-->
+      <p class="ia-note">Other people&#8217;s programmes, named for reference; none is a partner of Perfect Nations. More nations join as their blueprints are completed.</p>
     </div>
   </section>
 
@@ -196,6 +230,9 @@ v1.3 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
   function fromHash(scroll) { var h = (location.hash || '').replace('#', ''); if (h && h.indexOf('iv-') !== 0 && h.indexOf('st-') !== 0) { show(h, scroll); return true; } return false; }
   window.addEventListener('hashchange', function () { fromHash(true); });
   if (!fromHash(true)) { show(DB && DB.p[0] ? DB.p[0].s : '', false); }
+  /* AI by nation: one nation at a time */
+  var ain = root.querySelector('[aria-label="Choose a nation"]');
+  if (ain) { ain.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(ain, b); var k = b.getAttribute('data-n'); all('.ia-pane').forEach(function (p) { p.hidden = p.getAttribute('data-n') !== k; }); }); }
 /*pn:common*/
 })();
 //--></script>

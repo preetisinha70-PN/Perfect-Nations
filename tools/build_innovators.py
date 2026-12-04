@@ -20,7 +20,7 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, nav, fill, MIN_NATIONS  # noqa: E402
 
-VERSION = '1.3'  # 1.3: the Pipeline in the data menu (30 Nov 2026). 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
+VERSION = '1.4'  # 1.4: AI by nation, the programmes each blueprint shows under How AI is helping <Nation> develop (Preeti Sinha, Founder, 4 Dec 2026). 1.3: the Pipeline in the data menu (30 Nov 2026). 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
 ASOF = '2026-11-29'
 STD = di.STANDARDS
 KINDS = ['AI', 'Robotics', 'Solar', 'Mobile money', 'Enterprise', 'Social enterprise', 'Public programme']
@@ -119,6 +119,31 @@ def main():
         if sc[s]:
             std_btns.append('<button type="button" class="st-f" data-std="%s" aria-pressed="false">%s<em>%d</em></button>' % (s.lower(), s, sc[s]))
 
+    # v1.4 (Preeti Sinha, Founder, 4 Dec 2026): "add the AI for development of each nation to the innovator profiles page"
+    ai_rows = []
+    for s, j in di.nations().items():
+        a = j.get('ai') or {}
+        items = [x for x in a.get('items') or [] if x.get('name') and x.get('text') and str(x.get('url', '')).startswith('https://')]
+        if items:
+            name = di.nation_name(j)
+            url = (by_name.get(name) or (s, 'https://perfectnations.com/blueprints/%s/' % s))[1]
+            ai_rows.append((name, s, url, items))
+    ai_rows.sort(key=lambda r: (-len(r[3]), r[0]))
+    n_ai = sum(len(r[3]) for r in ai_rows)
+    ai_btns, ai_panes = [], []
+    for i, (name, s, url, items) in enumerate(ai_rows):
+        ai_btns.append('<button type="button" class="st-f" data-n="%s" aria-pressed="%s">%s<em>%d</em></button>'
+                       % (esc(s), 'true' if i == 0 else 'false', esc(name), len(items)))
+        cards_ = []
+        for x in items:
+            fig = ('<div class="iv-fig"><strong>%s</strong><span>%s</span></div>' % (esc(x['figure']), esc(x.get('label', '')))) if x.get('figure') else ''
+            cards_.append('<article class="ia-card"><div class="ia-top"><span class="iv-tag is-ai">%s</span><span class="iv-tag">%s</span></div>'
+                          '<b>%s</b><small>%s</small><p>%s</p>%s<span class="ia-src">Source: <a href="%s" target="_blank" rel="noopener noreferrer">%s</a></span></article>'
+                          % (esc(x.get('standard', '')), esc(x.get('status', '')), esc(x['name']), esc(x.get('who', '')), esc(x['text']), fig,
+                             esc(x['url']), esc(x.get('source', ''))))
+        ai_panes.append('<div class="ia-pane" data-n="%s"%s><div class="ia-head"><h3>%s</h3><a href="%s#bp-ai">Open the %s blueprint</a></div>'
+                        '<div class="ia-grid">%s</div></div>' % (esc(s), '' if i == 0 else ' hidden', esc(name), esc(url), esc(name), ''.join(cards_)))
+
     kpis = ''.join([
         '<div class="st-kpi"><b>%d</b><span>innovators, each deployed or piloted</span></div>' % len(inv),
         '<div class="st-kpi"><b>%d</b><span>using AI</span></div>' % kc['AI'],
@@ -132,11 +157,12 @@ def main():
     page = page.replace('/*pn:base*/', css).replace('/*pn:common*/', common).replace('/*pn:data*/null', data)
     page = fill(page, {'__ROOTID__': 'pn-innovators', '__VERSION__': VERSION, '__DATE__': ASOF, '__ASOF__': asof},
                 {'nav': nav('innovators'), 'icon': ICON, 'kpis': kpis, 'n-innovators': str(len(inv)),
-                 'kinds': ''.join(kind_btns), 'stds': ''.join(std_btns), 'cards': ''.join(cards)}, 'pn-innovators')
+                 'kinds': ''.join(kind_btns), 'stds': ''.join(std_btns), 'cards': ''.join(cards),
+                 'n-ai': str(len(ai_rows)), 'ai-nations': ''.join(ai_btns), 'ai-panes': ''.join(ai_panes)}, 'pn-innovators')
     with open(os.path.join(ROOT, 'pages', 'innovators.html'), 'w', encoding='utf-8') as f:
         f.write(page)
-    print('pages/innovators.html v%s: %d profiles, %d with funders matched, %d characters'
-          % (VERSION, len(profiles), sum(1 for p in profiles if p['fun']), len(page)))
+    print('pages/innovators.html v%s: %d profiles, %d with funders matched, AI by nation: %d nations, %d programmes, %d characters'
+          % (VERSION, len(profiles), sum(1 for p in profiles if p['fun']), len(ai_rows), n_ai, len(page)))
 
 
 if __name__ == '__main__':
