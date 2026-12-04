@@ -285,6 +285,9 @@
 #R .bpx-wire a b{ font-weight:600; font-size:.92rem; line-height:1.3; color:var(--fg); }
 #R .bpx-wire a:hover b{ text-decoration:underline; }
 #R .bpx-src{ grid-column:2; grid-row:1; text-align:right; font-size:.68rem; color:var(--dim); }
+/* v15.8 a headline in another language: the source's own words under the English (Preeti Sinha, Founder, 3 Dec 2026) */
+#R .bpx-wire .bpx-orig{ grid-column:1 / -1; font-size:.72rem; line-height:1.3; color:var(--dim); }
+#R .bpx-wire .bpx-orig b{ font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-right:2px; }
 #R .bpx-wire__none b{ font-size:.9rem; color:var(--mut); }
 #R .bpx-nw .bpx-showall{ margin:4px 0 8px; }
 #R .bpx-nw.is-js:not(.is-open) > .bpx-wire:not(#bp-wire-more) > li:nth-child(n+4){ display:none; }
