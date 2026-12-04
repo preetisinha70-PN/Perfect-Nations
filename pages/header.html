@@ -1,5 +1,9 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v23.6 EARTHRISE - 2026-12-04
+PERFECT NATIONS - CUSTOM HEADER - v23.7 EARTHRISE - 2026-12-04
+v23.7 (Preeti Sinha, Founder, 4 Dec 2026: "I don't see the story on the phone"): signed in, the WordPress bar pushed the
+  header down and covered The Story, the first heading of the menu. The menu now always starts below the bar. The bar
+  itself now fits every phone from 320 px, signed in or not, with the registered mark: tighter gaps, a smaller name
+  below 381 px, and the name on two lines below 336 px (before, My account pushed the menu button off narrow screens).
 v23.6 (Preeti Sinha, Founder, 4 Dec 2026: "Can you put (R) registered trademark symbol everywhere Perfect Nations"):
   the name in the bar reads Perfect Nations(R), and on every page the header adds (R) after every "Perfect Nations" in
   the visible text that does not carry it yet, including text a page loads later (the live data, the search, the
@@ -175,6 +179,10 @@ aria-label (not role="search"), and everything works with the script removed.
 .pn-hd--float.pn-hd--scrolled{ background:rgba(11,61,69,.97); }
 body.admin-bar .pn-hd--float{ top:32px; }
 @media screen and (max-width:782px){ body.admin-bar .pn-hd--float{ top:46px; } }
+/* v23.7: with the WordPress bar of a signed-in account above the header, the menu starts lower (the script fits it exactly) */
+body.admin-bar .pn-hd__panel{ padding-top:136px; }
+@media screen and (max-width:899px){ body.admin-bar .pn-hd__panel{ padding-top:124px; } }
+@media screen and (max-width:560px){ body.admin-bar .pn-hd__panel{ padding-top:130px; } }
 
 .pn-hd *,.pn-hd *::before,.pn-hd *::after{ box-sizing:border-box; margin:0; padding:0; }
 .pn-hd a{ text-decoration:none; }
@@ -540,6 +548,26 @@ svg[class*="laurel"]:not([data-pn-cup]) > *{ display:none !important; }
   .pn-hd__word{ font-size:18px; letter-spacing:.02em; }
   .pn-hd__logo{ width:34px; height:34px; }
 }
+/* v23.7: the bar fits every phone, signed in (My account) or not, with the registered mark: tighter gaps on phones,
+   a smaller name below 381 px, and the name on two lines below 336 px */
+@media (max-width:560px){
+  .pn-hd__in{ gap:12px; }
+  .pn-hd__brand{ gap:10px; }
+  .pn-hd__right{ gap:6px; }
+}
+@media (max-width:380px){
+  .pn-hd__in{ padding:8px 10px; gap:8px; }
+  .pn-hd__brand{ gap:8px; }
+  .pn-hd__logo{ width:34px; height:34px; }
+  .pn-hd__word{ font-size:18px; letter-spacing:.03em; }
+  .pn-hd__signin{ min-height:38px; padding:0 9px; font-size:11px; letter-spacing:.06em; }
+  .pn-hd__menubtn{ padding:9px; }
+  .pn-hd__burger{ width:26px; }
+}
+@media (max-width:335px){
+  .pn-hd__br{ display:inline; }
+  .pn-hd__word{ font-size:17px; line-height:.98; letter-spacing:.05em; }
+}
 @media (prefers-reduced-motion:reduce){
   .pn-hd *{ transition:none !important; }
 }
@@ -711,8 +739,21 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  // v23.7: the menu always starts below the bar, also when the WordPress bar of a signed-in account sits above it
+  function fitPanel(){
+    if(!panel) return;
+    panel.style.paddingTop = '';
+    var bar = hd.querySelector('.pn-hd__in');
+    if(!bar || !(toggle && toggle.checked)) return;
+    var base = parseFloat(window.getComputedStyle(panel).paddingTop) || 0;
+    var need = Math.round(bar.getBoundingClientRect().bottom) + 16;
+    if(need > base) panel.style.paddingTop = need + 'px';
+  }
+  window.addEventListener('resize', fitPanel, {passive:true});
+
   function syncPanel(){
     var open = !!(toggle && toggle.checked);
+    fitPanel();
     document.documentElement.style.overflow = open ? 'hidden' : '';
     document.body.style.overflow = open ? 'hidden' : '';
     if(menubtn) menubtn.setAttribute('aria-expanded', open ? 'true' : 'false');
