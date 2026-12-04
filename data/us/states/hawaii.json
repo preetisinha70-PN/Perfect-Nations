@@ -3,10 +3,11 @@
   "name": "Hawaii",
   "abbr": "HI",
   "fips": "15",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-04",
   "about": "The blueprint of Hawaii (perfectstates.com/hawaii/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/hawaii/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.1: Perfect States Steward, 4 Dec 2026: the Employees’ Retirement System is now $26.6bn at 30 June 2026 (was $25.7bn at 31 March 2026), from the ERS Investment Committee’s second quarter 2026 performance report.",
     "v1.0: Perfect Hawaii, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
   "hero": {
@@ -21,8 +22,8 @@
         "src": "gdp"
       },
       {
-        "value": "$25.7bn",
-        "label": "The Employees’ Retirement System, 31 March 2026",
+        "value": "$26.6bn",
+        "label": "The Employees’ Retirement System, 30 June 2026",
         "money": true,
         "src": "ers"
       },
@@ -39,7 +40,7 @@
     "line": "Each belongs to the people of Hawaii today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$25.7bn",
+        "figure": "$26.6bn",
         "money": true,
         "name": "The pension fund",
         "line": "The Employees’ Retirement System of the State of Hawaii, invested for teachers, state and county workers and retirees.",
@@ -280,8 +281,8 @@
       "short": "HUD, 2025"
     },
     "ers": {
-      "label": "Employees’ Retirement System of the State of Hawaii, Holomua newsletter, Summer 2026: total ERS assets of about $25.7 billion at 31 March 2026",
-      "url": "https://ers.ehawaii.gov/wp-content/uploads/2026/06/ERS-Holomua-Summer-2026.pdf",
+      "label": "Employees’ Retirement System of the State of Hawaii, Investment Committee meeting of 24 August 2026, Meketa 2026 second quarter performance report: Total Fund ending market value of $26,590,316,790 at 30 June 2026",
+      "url": "https://ers.ehawaii.gov/wp-content/uploads/2026/08/August-24-2026-Meeting-1.pdf",
       "short": "Hawaii ERS, 2026"
     },
     "ebrf": {

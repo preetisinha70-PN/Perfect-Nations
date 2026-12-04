@@ -3,10 +3,11 @@
   "name": "Indiana",
   "abbr": "IN",
   "fips": "18",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-04",
   "about": "The blueprint of Indiana (perfectstates.com/indiana/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/indiana/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.1: Perfect States Steward, 4 Dec 2026: the Indiana Public Retirement System is now $62.5bn and 563,483 members at 30 June 2026 (was $54.9bn and 553,534 at 30 June 2025), from the fiscal 2026 Annual Comprehensive Financial Report.",
     "v1.0: Perfect Indiana, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
   "hero": {
@@ -21,8 +22,8 @@
         "src": "gdp"
       },
       {
-        "value": "$54.9bn",
-        "label": "The Indiana Public Retirement System, 30 June 2025",
+        "value": "$62.5bn",
+        "label": "The Indiana Public Retirement System, 30 June 2026",
         "money": true,
         "src": "inprs"
       },
@@ -39,10 +40,10 @@
     "line": "Each belongs to Hoosiers today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$54.9bn",
+        "figure": "$62.5bn",
         "money": true,
         "name": "The public retirement fund",
-        "line": "The Indiana Public Retirement System, serving 553,534 teachers, public employees and their families at 30 June 2025.",
+        "line": "The Indiana Public Retirement System, serving 563,483 teachers, public employees and their families at 30 June 2026.",
         "src": "inprs",
         "lead": true
       },
@@ -280,9 +281,9 @@
       "short": "HUD, 2025"
     },
     "inprs": {
-      "label": "Indiana Public Retirement System, Annual Comprehensive Financial Report, fiscal year ended 30 June 2025: total fund value $54.9 billion, 553,534 members",
-      "url": "https://secure.in.gov/inprs/files/annual-reports/INPRS-Annual-Report-FY25.pdf",
-      "short": "INPRS, 2025"
+      "label": "Indiana Public Retirement System, 2026 Annual Comprehensive Financial Report, fiscal year ended 30 June 2026 (24 November 2026): total fund fair value $62.5 billion, 563,483 members",
+      "url": "https://www.in.gov/inprs/files/annual-reports/INPRSAnnualReport2026.pdf",
+      "short": "INPRS, 2026"
     },
     "in_reserves": {
       "label": "Indiana Comptroller and State Budget Agency, fiscal year 2026 close (15 July 2026): total reserves $3.99 billion, Rainy Day Fund $1.14 billion",
