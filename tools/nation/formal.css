@@ -342,3 +342,16 @@
   #R .bpf-ai__ft{ justify-content:flex-start; gap:0 24px; margin-top:6px; }
 }
 @media (prefers-reduced-motion:reduce){ #R .bpf-ai__ln path,#R .bpf-ai__nd circle,#R .bpf-ai__c::before{ animation:none; } }
+
+/* v16.17 (Preeti Sinha, Founder, 4 Dec 2026): the Nation Portrait slightly larger (300 px on a laptop, 190 on a phone),
+   with one poetic line on the symbols and assets it portrays; the flag edition opens Who is financing the nation */
+#R .bpx-frame__cap .bpx-frame__line{ display:block; max-width:34ch; margin:5px auto 6px; font-family:var(--bd); font-style:italic; font-weight:400; font-size:.92rem; line-height:1.42; letter-spacing:0; text-transform:none; text-wrap:pretty; color:#3E4C4F; }
+@media (min-width:960px){ #R .bpx-letter__grid{ grid-template-columns:300px minmax(0,1fr); } }
+@media (max-width:959px){ #R .bpx-letter .bpx-frame{ width:min(50vw,190px); } }
+#R .bpf-nw__top.bpf-nw__top--port{ grid-template-columns:minmax(0,1fr) 250px; align-items:center; gap:14px clamp(24px,4vw,56px); }
+#R .bpf-nw__head{ display:grid; gap:14px; align-content:center; min-width:0; }
+#R .bpf-nw__top--port .bpx-port--flag{ width:250px; margin:0; }
+@media (max-width:899px){
+  #R .bpf-nw__top.bpf-nw__top--port{ grid-template-columns:minmax(0,1fr); }
+  #R .bpf-nw__top--port .bpx-port--flag{ order:-1; width:min(52vw,190px); margin:0 auto 2px; }
+}
