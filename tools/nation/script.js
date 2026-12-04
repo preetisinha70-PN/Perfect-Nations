@@ -665,7 +665,8 @@
     var c = d.capital, a = d.assets, e2 = d.enterprises;
     if (c) { head('bp-cap-h', c.heading); try { record(c.record); } catch (e) {} try { register(c.register); } catch (e) {} }
     if (a) { head('bp-assets-h', a.heading); try { assets(a.items, a.pictures); } catch (e) {} }
-    if (e2) { head('bp-ent-h', e2.heading); try { enterprises(e2.items); } catch (e) {} }
+    /* v16.17 (Preeti Sinha, Founder, 4 Dec 2026): "Innovators already working in <Nation>", with its own eyebrow */
+    if (e2) { head('bp-ent-h', T(e2.heading) ? String(e2.heading).replace(/^Already working in /, 'Innovators already working in ') : e2.heading); try { enterprises(e2.items); } catch (e) {} }
     try { newswire(d); } catch (e) {}
     near(q('#bp-solutions'), loadSolutions, '900px 0px');
   }
