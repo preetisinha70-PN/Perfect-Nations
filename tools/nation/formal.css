@@ -283,3 +283,62 @@
   #R .bpf-lbp__k{ font-size:.56rem; letter-spacing:.14em; }
   #R .bpf-lbp__p{ font-size:.88rem; line-height:1.5; }
 }
+
+/* v16.16 (Preeti Sinha, Founder, 3 Dec 2026): How AI is helping the nation develop, before Already working in the nation.
+   An Earthrise band between the light Concepts and enterprise bands; lagoon teal marks the AI (status, standard,
+   the network drawing), gold stays for money and links. Cards are a grid on a laptop and a swipe rail on a phone. */
+#R .bpx-band.bpf-ai{ --fg:#F5F1E8; --mut:rgba(245,241,232,.84); --dim:rgba(245,241,232,.62); --hair:rgba(245,241,232,.15); --ai:#6EC8C4;
+  color:var(--fg); overflow:hidden;
+  background:radial-gradient(42% 70% at 100% 0%, rgba(110,200,196,.2) 0%, transparent 70%), radial-gradient(40% 60% at 0% 100%, rgba(227,194,88,.08) 0%, transparent 70%), linear-gradient(180deg,#0B3D45 0%,#082A30 100%); }
+#R .bpx-band.bpf-ai h2.bpx-h2{ color:#F5F1E8 !important; }
+#R .bpx-band.bpf-ai .bpx-eb{ color:var(--ai) !important; }
+#R .bpx-band.bpf-ai .bpx-eb::before{ background:var(--ai); opacity:.7; }
+#R .bpx-band.bpf-ai .bpx-lead{ max-width:58ch; color:var(--mut) !important; }
+#R .bpf-ai__h{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px 32px; margin-bottom:clamp(14px,2.2vh,20px); }
+#R .bpf-ai__h > div{ min-width:0; flex:1 1 auto; }
+#R .bpf-ai__net{ flex:none; width:clamp(150px,16vw,220px); height:auto; margin-bottom:6px; overflow:visible; }
+#R .bpf-ai__ln path{ fill:none; stroke:rgba(110,200,196,.45); stroke-width:1.2; stroke-dasharray:4 6; animation:bpfAiFlow 6s linear infinite; }
+#R .bpf-ai__nd circle{ fill:#0B3D45; stroke:var(--ai); stroke-width:1.6; transform-box:fill-box; transform-origin:center; animation:bpfAiPulse 3.2s ease-in-out infinite; }
+#R .bpf-ai__nd circle:nth-child(2n){ animation-delay:-1.1s; }
+#R .bpf-ai__nd circle:nth-child(3n){ animation-delay:-2.2s; }
+#R .bpf-ai__nd circle:nth-child(4){ fill:var(--ai); }
+@keyframes bpfAiFlow{ to{ stroke-dashoffset:-60; } }
+@keyframes bpfAiPulse{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.35); opacity:.7; } }
+#R ul.bpf-ai__l{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+#R ul.bpf-ai__l--n3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+#R ul.bpf-ai__l--n2{ grid-template-columns:repeat(2,minmax(0,400px)); }
+#R ul.bpf-ai__l--n1{ grid-template-columns:minmax(0,400px); }
+@media (max-width:1100px) and (min-width:641px){ #R ul.bpf-ai__l--n3,#R ul.bpf-ai__l--n4{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+#R .bpf-ai__c{ position:relative; display:flex; flex-direction:column; gap:5px; min-width:0; margin:0; padding:14px 16px 13px; border-radius:14px;
+  background:linear-gradient(180deg,rgba(245,241,232,.07) 0%,rgba(245,241,232,.03) 100%); border:1px solid rgba(110,200,196,.24); overflow:hidden;
+  transition:border-color .25s ease, transform .25s ease; }
+#R .bpf-ai__c::before{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg,transparent 0%,var(--ai) 50%,transparent 100%);
+  background-size:200% 100%; animation:bpfAiScan 5s linear infinite; opacity:.8; }
+@keyframes bpfAiScan{ from{ background-position:100% 0; } to{ background-position:-100% 0; } }
+#R .bpf-ai__c:hover{ border-color:rgba(110,200,196,.55); transform:translateY(-2px); }
+#R .bpf-ai__k{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0; }
+#R .bpf-ai__k span{ font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ai); }
+#R .bpf-ai__st{ font-style:normal; padding:2px 9px; border-radius:999px; font-family:var(--hd); font-size:.6rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
+#R .bpf-ai__st--on{ background:var(--ai); color:#082A30; }
+#R .bpf-ai__st--go{ border:1px solid rgba(110,200,196,.6); color:var(--ai); }
+#R .bpf-ai__c h3{ margin:2px 0 0; font-family:var(--hd); font-weight:600; font-size:clamp(1.12rem,1.4vw,1.3rem); line-height:1.08; letter-spacing:0; color:var(--fg); }
+#R .bpf-ai__w{ margin:0; font-size:.76rem; line-height:1.3; color:var(--dim); }
+#R .bpf-ai__t{ margin:0; font-size:.86rem; line-height:1.42; color:var(--mut); }
+#R .bpf-ai__f{ margin:3px 0 0; font-size:.76rem; line-height:1.3; color:var(--dim); }
+#R .bpf-ai__f b{ display:block; font-family:var(--hd); font-weight:700; font-size:1.55rem; line-height:1; letter-spacing:-.01em; color:var(--fg); }
+#R .bpf-ai__f b.bpx-money{ color:var(--g); }
+#R .bpf-ai__c > a{ margin-top:auto; padding-top:6px; font-size:.72rem; color:var(--g); text-decoration:underline; text-underline-offset:3px; }
+#R .bpf-ai__ft{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 24px; margin-top:12px; }
+#R .bpx-band.bpf-ai .bpx-link{ color:var(--g); }
+#R .bpx-band.bpf-ai .bpx-link:hover{ color:var(--gs); }
+#R .bpx-band.bpf-ai a:focus-visible{ outline-color:#F0D68F; }
+#R .bpx-band.bpf-ai .bpx-swipe{ color:var(--dim); }
+@media (max-width:640px){
+  #R .bpf-ai__net{ display:none; }
+  #R ul.bpf-ai__l.bpx-rail{ grid-template-columns:none; grid-auto-columns:80%; }
+  #R ul.bpf-ai__l--n1{ grid-template-columns:minmax(0,1fr); }
+  #R .bpf-ai__c h3{ font-size:1.08rem; }
+  #R .bpf-ai__t{ font-size:.82rem; }
+  #R .bpf-ai__ft{ justify-content:flex-start; gap:0 24px; margin-top:6px; }
+}
+@media (prefers-reduced-motion:reduce){ #R .bpf-ai__ln path,#R .bpf-ai__nd circle,#R .bpf-ai__c::before{ animation:none; } }
