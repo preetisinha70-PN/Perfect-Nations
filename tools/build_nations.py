@@ -1822,8 +1822,11 @@ def dataroom_formal(d, p, flagship=False):
         rooms = fixed
     if flagship:
         q = urllib.parse.quote(name)
-        gov = ('<p class="bpf-gov"><b>Government Access</b><span>Ministries and agencies of the Government of %s: the full Data Room, free once verified.</span>'
-               '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (ent(name), q))
+        # v16.17 (Preeti Sinha, Founder, 4 Dec 2026): where a nation's government is not recognised, the panel is written
+        # to the nation, naming no authority (tools/nation/<slug>.json "gov_access", Afghanistan first)
+        who = raw(p['gov_access']) if p.get('gov_access') else 'Ministries and agencies of the Government of %s' % ent(name)
+        gov = ('<p class="bpf-gov"><b>Government Access</b><span>%s: the full Data Room, free once verified.</span>'
+               '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (who, q))
     # v16.8 (Preeti Sinha, Founder, 3 Dec 2026: "on the Barbados blueprint, there should be a button for me to enter the
     # data room"): where the nation has its own Data Room page (pn-dr-<slug>, built by tools/build_data_room.py), the
     # band opens it first. Everyone may enter: the first lines of each room are free, and members and administrators
