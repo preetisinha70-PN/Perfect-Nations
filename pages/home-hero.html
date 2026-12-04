@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.4 - 2026-12-03
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - THE DEVELOPMENT FINANCE PLATFORM - v9.5 - 2026-12-04
+v9.5 (4 Dec 2026), Preeti Sinha, Founder: "Remove the circles from the globe in the hero homepage as one cannot click
+  on the circles." The deal circles (the seals of v9.0) and their key under the planet are gone; the planet still
+  turns, every nation still opens its blueprint, and the Capital Wire still turns the planet to a nation and shows its figure.
 v9.4 (3 Dec 2026), State of Nations v12.0: the deal card says "Analysis No. N" and Read the Analysis for a deal read by a
   Perfect Nations Analysis.
 v9.3 (homepage v16.11, 2 Dec 2026), Preeti Sinha, Founder: "The search button is not doing anything when I hit return.
@@ -615,7 +618,6 @@ If the address differs, change it in the two places it appears (search for pn-ho
   <h1 class="pnhg-h1" id="pnhg-h">The <b>development finance platform</b> for every nation</h1>
 
   <div class="pnhg-globe" id="pnhgGlobe">
-    <p class="pnhg-key" id="pnhgKey" hidden><i aria-hidden="true"></i>Latest deals: tap a circle to open the deal</p>
     <div class="pnhg-dc" id="pnhgDeal" role="region" aria-label="The chosen deal" aria-live="polite" hidden>
       <div class="pnhg-dc__in"></div>
       <button class="pnhg-dc__x" type="button" aria-label="Close the deal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1410,7 +1412,8 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
         seen[s] = true;
         out.push({ kind: 'deal', slug: s, lat: r[2], lng: r[3], name: r[0], figure: x.figure ? String(x.figure).slice(0, 24) : '' });
       });
-      deals = out;
+      /* v9.5 (Founder, 4 Dec 2026): no circles on the planet; the deals stay known for the deal card */
+      deals = [];
       dealsBy = by;
       syncMarks();
       var key = document.getElementById('pnhgKey');
