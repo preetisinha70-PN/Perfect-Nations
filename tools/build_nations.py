@@ -1498,6 +1498,67 @@ def firms(d):
            ent(https('https://perfectnations.com/contact/?about=enterprise&country=%s' % urllib.parse.quote(name, safe=''))), ents))
 
 
+# v16.16 (Preeti Sinha, Founder, 3 Dec 2026): "In each blueprint, I want to add a section to show how AI is helping
+# with development. Put it before the enterprises section."
+AI_STANDARDS = ('Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood', 'Enablers')
+AI_STATUS = {'At scale': 'on', 'In use': 'on', 'Rolling out': 'go', 'Under way': 'go', 'Pilot': 'go'}
+AI_ORDER = {s: i for i, s in enumerate(AI_STANDARDS)}
+AI_NET = ('<svg class="bpf-ai__net" viewBox="0 0 220 120" aria-hidden="true" focusable="false">'
+          '<g class="bpf-ai__ln"><path d="M18 86 62 40 112 70 158 22 204 58"/><path d="M62 40 84 104 112 70 150 96 204 58"/>'
+          '<path d="M18 86 84 104"/><path d="M112 70 158 22"/><path d="M150 96 158 22"/></g>'
+          '<g class="bpf-ai__nd"><circle cx="18" cy="86" r="4"/><circle cx="62" cy="40" r="5"/><circle cx="84" cy="104" r="4"/>'
+          '<circle cx="112" cy="70" r="7"/><circle cx="150" cy="96" r="4"/><circle cx="158" cy="22" r="5"/><circle cx="204" cy="58" r="4"/></g></svg>')
+
+
+def ai_formal(d):
+    """How AI is helping <Nation> develop (v16.16): programmes already using artificial intelligence for the seven
+    basic standards of living (and Enablers, for public services that serve no one standard), deployed or piloted
+    only, each with its dated source. Data key ai.items in data/<slug>.json: standard, name, who, status
+    (At scale, In use, Rolling out, Under way or Pilot), text, figure and label (optional, from the source), source,
+    url. Other people's programmes, so the band says AI; Perfect Nations Intelligence is never named here. A nation
+    without items has no band yet. Placed before Already working in <Nation>; an Earthrise band between the light
+    Concepts and enterprise bands."""
+    name = d['nation']
+    a = d.get('ai') or {}
+    items = [x for x in a.get('items') or [] if x.get('name') and x.get('text') and ok_https(x.get('url'))]
+    if not items:
+        return ''
+    for x in items:
+        if x.get('standard') not in AI_STANDARDS:
+            sys.exit('%s: ai item %r has the standard %r, not one of %s' % (name, x['name'], x.get('standard'), ', '.join(AI_STANDARDS)))
+        if x.get('status') not in AI_STATUS:
+            sys.exit('%s: ai item %r has the status %r, not one of %s' % (name, x['name'], x.get('status'), ', '.join(AI_STATUS)))
+    items.sort(key=lambda x: AI_ORDER[x['standard']])
+    cards = []
+    for x in items:
+        fig = ''
+        if x.get('figure'):
+            m = re.match(r'^(?:~|Up to |About )?(?:[A-Z]{1,3}\s?)?[$€£]', x['figure'])
+            fig = '<p class="bpf-ai__f"><b%s>%s</b> %s</p>' % (' class="bpx-money"' if m else '', ent(x['figure']), ent(x.get('label') or ''))
+        cards.append(
+            '<li class="bpf-ai__c"><p class="bpf-ai__k"><span>%s</span><i class="bpf-ai__st bpf-ai__st--%s">%s</i></p>'
+            '<h3>%s</h3>%s<p class="bpf-ai__t">%s</p>%s'
+            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>'
+            % (ent(x['standard']), AI_STATUS[x['status']], ent(x['status']), ent(x['name']),
+               '<p class="bpf-ai__w">%s</p>' % ent(x['who']) if x.get('who') else '', ent(x['text']), fig,
+               ent(https(x['url'])), ent(x.get('source') or 'Source')))
+    many = len(items) > 1
+    return (
+        '<section class="bpx-band bpf-ai" id="bp-ai" aria-labelledby="bp-ai-h"><div class="bpx-in">'
+        '<div class="bpf-ai__h"><div><p class="bpx-eb">AI for development &#183; %s</p>'
+        '<h2 class="bpx-h2" id="bp-ai-h">%s</h2>'
+        '<p class="bpx-lead">%s</p></div>%s</div>'
+        '%s<ul class="bpf-ai__l bpf-ai__l--n%d%s">%s</ul>'
+        '<div class="bpf-ai__ft"><a class="bpx-link" href="https://perfectnations.com/innovators/">AI at work in every nation</a>'
+        '<a class="bpx-link" href="%s" target="_blank" rel="noopener noreferrer">Suggest an AI programme</a></div>'
+        '</div></section>'
+        % (ent(name), ent(a.get('heading') or 'How AI is helping %s develop.' % the_name(name)),
+           ent(a.get('lead') or 'Artificial intelligence already at work for food, water, shelter, energy, education, health and livelihood, each programme with its source.'),
+           AI_NET, '<p class="bpx-swipe" aria-hidden="true">Swipe for every programme</p>' if many else '',
+           min(len(items), 4), ' bpx-rail' if many else '', ''.join(cards),
+           ent(https('https://perfectnations.com/contact/?about=innovator&country=%s' % urllib.parse.quote(name, safe='')))))
+
+
 # The second Nation Portrait, the flag edition (painted 31 October 2026; the Steward-General, 8 Nov 2026: "a
 # second set of the 40 nations portraits with the flag imagery ... for other parts in the blueprints").
 # It closes the page, beside "Design Perfect <Nation> with us". The file is uploaded to the Media Library in
@@ -1614,7 +1675,7 @@ FLAGSHIP = {'barbados'}
 # alphabetically without a second layout.
 FORMAL = FLAGSHIP = {f.stem for f in (Path(__file__).resolve().parent / 'nation').glob('*.json')
                      if (Path(__file__).resolve().parent.parent / 'data' / (f.stem + '.json')).exists()}
-FORMAL_VERSION = '16.15'  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.16'  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -2113,6 +2174,8 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         letter(d, p),
         stars_formal(d, p),
         concepts_formal(d, son),
+        # v16.16 (Preeti Sinha, Founder, 3 Dec 2026): how AI is helping the nation develop, before the enterprises
+        ai_formal(d),
         firms(d),
         dataroom_formal(d, p, True),
         accord_formal(d, p, True),
@@ -2125,6 +2188,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         symbols_formal(d),
         RULE,
         concepts_formal(d, son),
+        ai_formal(d),
         dataroom_formal(d, p),
         accord_formal(d, p),
         letter(d, p),
