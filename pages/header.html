@@ -1,5 +1,11 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v23.5 EARTHRISE - 2026-12-04
+PERFECT NATIONS - CUSTOM HEADER - v23.6 EARTHRISE - 2026-12-04
+v23.6 (Preeti Sinha, Founder, 4 Dec 2026: "Can you put (R) registered trademark symbol everywhere Perfect Nations"):
+  the name in the bar reads Perfect Nations(R), and on every page the header adds (R) after every "Perfect Nations" in
+  the visible text that does not carry it yet, including text a page loads later (the live data, the search, the
+  ticker). The mark is set small and raised, as in print; a mark already typed is set the same way. Never after the
+  company name Perfect Nations LLC, and never inside links' addresses, form fields, code or page titles. One rule in
+  the header covers every page, every builder and every Steward's text.
 v23.5 (Preeti Sinha, Founder, 4 Dec 2026: "I want to make the header and footer better. Use The Story and have blueprints
   and State of nations. Then Use The Comparables and have pipeline, funders innovators and league under it. Use
   Subsidiaries and put Perfect States and Childhood Capital under it. Keep membership. Keep who we are. Not sure how and
@@ -225,6 +231,8 @@ body.admin-bar .pn-hd--float{ top:32px; }
   transition:color .2s ease;
 }
 .pn-hd__brand:hover .pn-hd__word{ color:#F0D68F; }
+.pn-hd__word .pn-hd__reg{ font-size:.42em; letter-spacing:0; margin-left:2px; vertical-align:super; line-height:0; }
+sup.pn-reg{ font-size:.5em !important; font-weight:inherit; letter-spacing:0 !important; margin-left:.06em; vertical-align:super !important; line-height:0 !important; text-decoration:none; }
 .pn-hd__br{ display:none; }
 
 /* ---------- the menu control ---------- */
@@ -576,7 +584,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
            alt="" width="48" height="48"
            onerror="this.onerror=function(){this.onerror=null;this.style.display='none'};this.src='https://perfectnations.com/wp-content/uploads/2026/08/pnlogoe3c258.png'">
       <span class="pn-hd__monogram" aria-hidden="true">PN</span>
-      <span class="pn-hd__word">Perfect<br class="pn-hd__br"> Nations</span>
+      <span class="pn-hd__word">Perfect<br class="pn-hd__br"> Nations<sup class="pn-hd__reg">&reg;</sup></span>
     </a>
 
     <div class="pn-hd__right">
@@ -1073,5 +1081,71 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     routed.__pn = 1;
     window.open = routed;
   }
+})();
+//--></script>
+<script><!--
+/* v23.6 (Preeti Sinha, Founder, 4 Dec 2026): Perfect Nations(R) everywhere. Every "Perfect Nations" in the text of the
+   page gets the registered mark when it does not carry it yet, also in text the page adds later. Not after
+   "Perfect Nations LLC" (the company), and not inside scripts, styles, form fields, code, SVG or elements marked
+   data-no-reg. Each mark is a small raised sup.pn-reg; a mark already typed after the name is set the same way.
+   Only text changes; addresses, alt text and titles stay as they are. */
+(function(){
+  if (window.__pnReg) { return; }
+  window.__pnReg = 1;
+  var REG = '\u00AE';
+  var RX = /Perfect Nations(\u00AE)?/gi;
+  var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|TITLE|SVG|TEXT|SUP)$/i;
+  function skip(el){
+    for (var e = el; e && e.nodeType === 1; e = e.parentNode) {
+      if (SKIP.test(e.nodeName) || e.isContentEditable || e.hasAttribute('data-no-reg')) { return true; }
+    }
+    return false;
+  }
+  function mark(){
+    var s = document.createElement('sup');
+    s.className = 'pn-reg';
+    s.textContent = REG;
+    return s;
+  }
+  function fix(t){
+    var v = t.nodeValue;
+    if (!v || v.length < 15 || v.toLowerCase().indexOf('perfect nations') === -1 || !t.parentNode) { return; }
+    var m, last = 0, frag = null, end, nx;
+    RX.lastIndex = 0;
+    while ((m = RX.exec(v))) {
+      end = m.index + 15;
+      if (/^\u00AE?\s*LLC\b/i.test(v.slice(end))) { continue; }
+      if (!m[1] && end === v.length) {
+        nx = t.nextSibling;
+        if (nx && String(nx.textContent || '').charAt(0) === REG) { continue; }
+      }
+      frag = frag || document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(v.slice(last, end)));
+      frag.appendChild(mark());
+      last = end + (m[1] ? 1 : 0);
+    }
+    if (!frag) { return; }
+    if (last < v.length) { frag.appendChild(document.createTextNode(v.slice(last))); }
+    t.parentNode.replaceChild(frag, t);
+  }
+  function walk(root){
+    if (!root) { return; }
+    if (root.nodeType === 3) { if (root.parentNode && !skip(root.parentNode)) { fix(root); } return; }
+    if (root.nodeType !== 1 || skip(root)) { return; }
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, found = [];
+    while ((n = w.nextNode())) { if (n.nodeValue && n.nodeValue.length > 14) { found.push(n); } }
+    found.forEach(function(x){ if (!skip(x.parentNode)) { fix(x); } });
+  }
+  function start(){
+    walk(document.body);
+    if (!window.MutationObserver) { return; }
+    new MutationObserver(function(list){
+      list.forEach(function(m){
+        if (m.type === 'characterData') { walk(m.target); }
+        else { for (var i = 0; i < m.addedNodes.length; i++) { walk(m.addedNodes[i]); } }
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
 //--></script>
