@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE DATA ROOM - Barbados - v1.3 - 2026-12-03
+PERFECT NATIONS - THE DATA ROOM - Barbados - v1.4 - 2026-12-03
 Served live from GitHub (pages/data-room-barbados.html) by the Perfect Nations Live Pages plugin on
 /blueprints/barbados/data-room/, in place of the Custom HTML block whose root id is pn-dr-barbados. BUILT by
 tools/build_data_room.py from src/data-room.html, the design of src/standard.html, the nation file
@@ -12,6 +12,9 @@ v1.0 (3 Dec 2026), Preeti Sinha, Founder: the Data Room promised on the blueprin
   (data/vault/dr-barbados.sealed.json, members set dr-barbados) and opened by the Live Pages plugin only for Deal
   Makers (levels 2 and 3), verified governments (level 5) and administrators; levels 2 and 5 may download each room
   as a spreadsheet.
+v1.4 (3 Dec 2026), Preeti Sinha, Founder: "The barbados analysis in the data room is too long and complicated": the five findings
+  become one recommendation to the Government on one screen: Finance food next, three numbers, three moves, one number to
+  track. The evidence folds into four lines for members and Government Access.
 v1.3 (3 Dec 2026), Preeti Sinha, Founder: "draw some analysis, perfect nations analysis based on all the information provided":
   Perfect Nations Analysis opens the room, five findings with a chart, a guideline for the Blueprint and a comparable for
   other nations each. The headlines are free; the findings are sealed with the rest of the room.
@@ -343,76 +346,55 @@ body.admin-bar #pn-dr-barbados .st-tabs{ top:32px; }
 #pn-dr-barbados .dr-calc .dr-notes li::marker{ color:var(--g); }
 #pn-dr-barbados.is-member .dr-calc__go{ display:none; }
 #pn-dr-barbados .dr-h4{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); margin:16px 0 8px; }
-/* v1.3: Perfect Nations Analysis */
-#pn-dr-barbados .dr-an{ position:relative; padding:clamp(28px,5vh,52px) 0; color:#F5F1E8; overflow:hidden;
+/* v1.4: the recommendation to the Government */
+#pn-dr-barbados .dr-an{ position:relative; padding:clamp(26px,4.4vh,46px) 0; color:#F5F1E8; overflow:hidden;
   background:linear-gradient(rgba(245,241,232,.045) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, rgba(245,241,232,.045) 1px, transparent 1px) 0 0/28px 28px, radial-gradient(90% 70% at 100% 0%, rgba(227,194,88,.12) 0%, transparent 55%), linear-gradient(165deg,#0F4C5C 0%,#0B3D45 45%,#082A30 100%); }
-#pn-dr-barbados .dr-an__top{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:10px clamp(24px,4vw,56px); align-items:end; }
-#pn-dr-barbados .dr-an__k{ margin:0; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:#E3C258; }
-#pn-dr-barbados h2.dr-an__h2{ margin:6px 0 0; font-family:var(--hd); font-weight:600; font-size:clamp(2.1rem,4vw,3.4rem); line-height:.95; letter-spacing:-.02em; color:#FFFFFF !important; text-shadow:none !important; }
-#pn-dr-barbados .dr-an__lead{ margin:0; font-size:clamp(.96rem,1.1vw,1.06rem); line-height:1.5; color:rgba(245,241,232,.78); }
-#pn-dr-barbados .dr-an__grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:clamp(16px,2.6vh,24px); counter-reset:an; }
-#pn-dr-barbados .dr-an__c{ position:relative; padding:16px 18px 16px; border-radius:14px; background:rgba(245,241,232,.055); border:1px solid rgba(245,241,232,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
-#pn-dr-barbados .dr-an__c:first-child{ grid-column:1 / -1; }
-#pn-dr-barbados .dr-an__n{ margin:0; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; color:#E3C258; }
-#pn-dr-barbados h3.dr-an__h{ margin:4px 0 0; font-family:var(--hd); font-weight:600; font-size:clamp(1.3rem,1.9vw,1.7rem); line-height:1.08; color:#FFFFFF !important; text-transform:none; letter-spacing:-.005em; text-shadow:none !important; }
-#pn-dr-barbados .dr-an__b{ margin-top:10px; }
-#pn-dr-barbados .dr-an__lk{ margin:0; }
-#pn-dr-barbados .dr-an__lk span{ display:block; height:10px; margin:0 0 8px; border-radius:6px; background:linear-gradient(90deg, rgba(245,241,232,.22), rgba(245,241,232,.06)); filter:blur(2.5px); }
-#pn-dr-barbados .dr-an__lk span:nth-child(2){ width:86%; } #pn-dr-barbados .dr-an__lk span:nth-child(3){ width:62%; }
-#pn-dr-barbados .dr-an__lk em{ display:inline-flex; align-items:center; gap:7px; margin-top:2px; font-style:normal; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#E3C258; }
-#pn-dr-barbados .dr-an__lk em::before{ content:""; width:10px; height:12px; border:1.6px solid currentColor; border-radius:2px 2px 3px 3px; box-shadow:0 -5px 0 -2.6px currentColor; }
-#pn-dr-barbados .dr-an__t{ margin:12px 0 0; font-size:.94rem; line-height:1.55; color:rgba(245,241,232,.88); }
-#pn-dr-barbados .dr-an__g{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 0; }
-#pn-dr-barbados .dr-an__g div{ padding:10px 12px; border-radius:10px; background:rgba(8,42,48,.55); border-left:3px solid #E3C258; }
-#pn-dr-barbados .dr-an__g div + div{ border-left-color:rgba(245,241,232,.45); }
-#pn-dr-barbados .dr-an__g dt{ font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#E3C258; }
-#pn-dr-barbados .dr-an__g div + div dt{ color:rgba(245,241,232,.7); }
-#pn-dr-barbados .dr-an__g dd{ margin:4px 0 0; font-size:.88rem; line-height:1.5; color:#F5F1E8; }
-#pn-dr-barbados .dr-an__s{ margin:10px 0 0; font-size:.72rem; line-height:1.5; color:rgba(245,241,232,.55); }
-#pn-dr-barbados .dr-an__s a, #pn-dr-barbados .dr-an__c table a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
-#pn-dr-barbados .dr-key{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 6px; font-family:var(--hd); font-size:.66rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(245,241,232,.7); }
-#pn-dr-barbados .dr-key span::before{ content:""; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:2px; vertical-align:-1px; }
-#pn-dr-barbados .dr-key .is-gap::before, #pn-dr-barbados .dr-bar__t.is-gap i{ background:#D9785A; }
-#pn-dr-barbados .dr-key .is-cap::before, #pn-dr-barbados .dr-bar__t.is-cap i{ background:#7FC4C9; }
-#pn-dr-barbados .dr-bars{ display:grid; gap:6px; margin-top:12px; }
-#pn-dr-barbados .dr-key + .dr-bars{ margin-top:4px; }
-#pn-dr-barbados .dr-bar{ display:grid; grid-template-columns:minmax(0,190px) minmax(0,1fr); gap:10px; align-items:center; }
-#pn-dr-barbados .dr-bar__l{ font-size:.84rem; line-height:1.2; color:rgba(245,241,232,.82); }
-#pn-dr-barbados .dr-bar__l small{ font-size:.7rem; color:rgba(245,241,232,.5); }
-#pn-dr-barbados .dr-bar.is-hi .dr-bar__l{ color:#FFFFFF; font-weight:700; }
-#pn-dr-barbados .dr-bar__v{ display:grid; gap:3px; }
-#pn-dr-barbados .dr-bar__t{ position:relative; display:flex; align-items:center; gap:8px; height:14px; }
-#pn-dr-barbados .dr-bar__t i{ display:block; height:100%; min-width:2px; border-radius:3px; }
-#pn-dr-barbados .dr-bar__t b{ font-family:var(--hd); font-size:.8rem; font-weight:600; color:#F5F1E8; white-space:nowrap; }
-#pn-dr-barbados .dr-bar__t.is-food i{ background:rgba(127,196,201,.75); }
-#pn-dr-barbados .dr-bar.is-hi .dr-bar__t.is-food i{ background:#D9785A; }
-#pn-dr-barbados .dr-tiles{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:12px 0 0; padding:0; list-style:none; }
-#pn-dr-barbados .dr-tiles li{ padding:10px 12px; border-radius:10px; background:rgba(8,42,48,.55); border:1px solid rgba(245,241,232,.1); }
-#pn-dr-barbados .dr-tiles b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.2rem,1.6vw,1.45rem); line-height:1.05; color:#FFFFFF; }
-#pn-dr-barbados .dr-tiles span{ display:block; margin-top:4px; font-size:.78rem; line-height:1.35; color:rgba(245,241,232,.72); }
-#pn-dr-barbados .dr-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; }
-#pn-dr-barbados .dr-chip{ display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; background:rgba(127,196,201,.16); border:1px solid rgba(127,196,201,.35); font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#F5F1E8; }
-#pn-dr-barbados .dr-chip em{ font-style:normal; color:#7FC4C9; }
-#pn-dr-barbados .dr-chip.is-none{ background:rgba(217,120,90,.16); border-color:rgba(217,120,90,.55); }
-#pn-dr-barbados .dr-chip.is-none em{ color:#D9785A; }
-#pn-dr-barbados .dr-mini{ width:100%; margin-top:10px; border-collapse:collapse; font-size:.8rem; }
-#pn-dr-barbados .dr-mini th{ text-align:left; padding:6px 8px; font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(245,241,232,.55); border-bottom:1px solid rgba(245,241,232,.18); }
-#pn-dr-barbados .dr-mini td{ padding:6px 8px; border-bottom:1px solid rgba(245,241,232,.08); color:rgba(245,241,232,.86); vertical-align:top; }
-#pn-dr-barbados .dr-mini td small{ color:rgba(245,241,232,.5); white-space:nowrap; }
-#pn-dr-barbados .dr-mini tr.is-hi td{ color:#FFFFFF; background:rgba(227,194,88,.08); }
-#pn-dr-barbados .dr-an__go{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:16px; }
-#pn-dr-barbados .dr-an__go span{ font-size:.76rem; color:rgba(245,241,232,.55); }
+#pn-dr-barbados .dr-rec{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:16px clamp(24px,4vw,56px); align-items:start; }
+#pn-dr-barbados .dr-rec__top, #pn-dr-barbados .dr-rec__n{ grid-column:1; }
+#pn-dr-barbados .dr-rec__m{ grid-column:2; grid-row:1 / span 2; }
+#pn-dr-barbados .dr-rec__why{ grid-column:1 / -1; }
+#pn-dr-barbados .dr-an__k{ margin:0; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#E3C258; }
+#pn-dr-barbados h2.dr-rec__h{ margin:8px 0 0; font-family:var(--hd); font-weight:600; font-size:clamp(2.6rem,5.4vw,4.6rem); line-height:.92; letter-spacing:-.025em; color:#FFFFFF !important; text-shadow:none !important; }
+#pn-dr-barbados .dr-rec__lead{ margin:12px 0 0; max-width:34em; font-size:clamp(1rem,1.15vw,1.1rem); line-height:1.5; color:rgba(245,241,232,.82); }
+#pn-dr-barbados .dr-rec__n{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+#pn-dr-barbados .dr-rec__n li{ padding:12px 12px 11px; border-radius:12px; background:rgba(245,241,232,.06); border:1px solid rgba(245,241,232,.14); }
+#pn-dr-barbados .dr-rec__n b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,2.8vw,2.5rem); line-height:1; color:#FFFFFF; }
+#pn-dr-barbados .dr-rec__n li:first-child b{ color:#F0A383; }
+#pn-dr-barbados .dr-rec__n span{ display:block; margin-top:5px; font-size:.8rem; line-height:1.35; color:rgba(245,241,232,.74); }
+#pn-dr-barbados .dr-rec__n span a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+#pn-dr-barbados .dr-rec__n b.is-lk i{ display:inline-block; width:64%; height:.62em; border-radius:6px; background:linear-gradient(90deg, rgba(245,241,232,.4), rgba(245,241,232,.12)); filter:blur(3px); vertical-align:middle; }
+#pn-dr-barbados .dr-rec__m{ margin:0; padding:0; list-style:none; counter-reset:mv; display:grid; gap:8px; }
+#pn-dr-barbados .dr-rec__m li{ position:relative; padding:14px 16px 14px 62px; border-radius:14px; background:rgba(8,42,48,.55); border:1px solid rgba(227,194,88,.22); counter-increment:mv; }
+#pn-dr-barbados .dr-rec__m li::before{ content:"0" counter(mv); position:absolute; left:16px; top:13px; font-family:var(--hd); font-weight:700; font-size:1.5rem; line-height:1; color:#E3C258; }
+#pn-dr-barbados .dr-rec__m b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.15rem,1.6vw,1.4rem); line-height:1.1; color:#FFFFFF; }
+#pn-dr-barbados .dr-rec__m span{ display:block; margin-top:5px; font-size:.9rem; line-height:1.5; color:rgba(245,241,232,.84); }
+#pn-dr-barbados .dr-rec__why{ padding:12px 16px; border-radius:12px; border:1px dashed rgba(245,241,232,.22); }
+#pn-dr-barbados .dr-rec__lk{ display:flex; align-items:center; gap:8px; margin:0; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#E3C258; }
+#pn-dr-barbados .dr-rec__lk::before{ content:""; flex:none; width:10px; height:12px; border:1.6px solid currentColor; border-radius:2px 2px 3px 3px; box-shadow:0 -5px 0 -2.6px currentColor; }
+#pn-dr-barbados .dr-rec__wh{ margin:0; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#E3C258; }
+#pn-dr-barbados .dr-rec__w{ margin:6px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 28px; }
+#pn-dr-barbados .dr-rec__w li{ font-size:.86rem; line-height:1.45; color:rgba(245,241,232,.84); }
+#pn-dr-barbados .dr-rec__w b{ color:#FFFFFF; font-weight:700; }
+#pn-dr-barbados .dr-rec__s{ margin:8px 0 0; font-size:.7rem; line-height:1.45; color:rgba(245,241,232,.5); }
+#pn-dr-barbados .dr-an__go{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:18px; }
+#pn-dr-barbados .dr-an__go span{ font-size:.74rem; color:rgba(245,241,232,.55); }
+#pn-dr-barbados .dr-an__go .st-btn.is-line{ color:#F5F1E8; border-color:rgba(245,241,232,.5); }
 #pn-dr-barbados .dr-signin.is-light{ color:#F5F1E8; }
 #pn-dr-barbados.is-member .dr-an__go .dr-signin, #pn-dr-barbados.is-member .dr-an__go .dr-joinbtn{ display:none; }
+#pn-dr-barbados.is-member .dr-rec__why{ border-style:solid; background:rgba(245,241,232,.04); }
 @media (max-width:900px){
-  #pn-dr-barbados .dr-an__top, #pn-dr-barbados .dr-an__grid, #pn-dr-barbados .dr-an__g{ grid-template-columns:minmax(0,1fr); }
-  #pn-dr-barbados .dr-tiles{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pn-dr-barbados .dr-rec{ grid-template-columns:minmax(0,1fr); }
+  #pn-dr-barbados .dr-rec__w{ grid-template-columns:minmax(0,1fr); }
+  #pn-dr-barbados .dr-rec__top, #pn-dr-barbados .dr-rec__n, #pn-dr-barbados .dr-rec__m, #pn-dr-barbados .dr-rec__why{ grid-column:1; grid-row:auto; }
 }
 @media (max-width:640px){
-  #pn-dr-barbados .dr-an__c{ padding:14px 14px; }
-  #pn-dr-barbados .dr-bar{ grid-template-columns:minmax(0,1fr); gap:3px; }
-  #pn-dr-barbados .dr-mini th:nth-child(1), #pn-dr-barbados .dr-mini td:nth-child(1){ display:none; }
-  #pn-dr-barbados .dr-mini td small{ display:block; }
+  #pn-dr-barbados .dr-an__k{ font-size:.64rem; letter-spacing:.14em; }
+  #pn-dr-barbados .dr-rec__n{ gap:6px; }
+  #pn-dr-barbados .dr-rec__n li{ padding:10px 9px; }
+  #pn-dr-barbados .dr-rec__n span{ font-size:.72rem; }
+  #pn-dr-barbados .dr-rec__m li{ padding:12px 13px 12px 50px; }
+  #pn-dr-barbados .dr-rec__m li::before{ left:13px; font-size:1.25rem; }
+  #pn-dr-barbados .dr-rec__m span{ font-size:.86rem; }
 }
 @media (max-width:900px){
   #pn-dr-barbados .dr-sets, #pn-dr-barbados .dr-unc{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -475,20 +457,13 @@ body.admin-bar #pn-dr-barbados .st-tabs{ top:32px; }
   </header>
 
   <nav class="st-tabs" aria-label="The rooms">
-    <div class="st-in"><a class="st-tab" href="#dr-an">Analysis<em>5</em></a><a class="st-tab" href="#dr-cap">Capital committed<em>30</em></a><a class="st-tab" href="#dr-ll">The Living Line<em>7</em></a><a class="st-tab" href="#dr-al">The Asset Ledger<em>29</em></a><a class="st-tab" href="#dr-pl">The PN Pipeline<em>34</em></a></div>
+    <div class="st-in"><a class="st-tab" href="#dr-an">The recommendation</a><a class="st-tab" href="#dr-cap">Capital committed<em>30</em></a><a class="st-tab" href="#dr-ll">The Living Line<em>7</em></a><a class="st-tab" href="#dr-al">The Asset Ledger<em>29</em></a><a class="st-tab" href="#dr-pl">The PN Pipeline<em>34</em></a></div>
   </nav>
 
   <section class="dr-an" id="dr-an" aria-labelledby="dr-an-h">
     <div class="st-in">
-      <div class="dr-an__top">
-        <div>
-          <p class="dr-an__k">Perfect Nations Analysis &#183; Barbados</p>
-          <h2 class="dr-an__h2" id="dr-an-h">What the numbers say.</h2>
-        </div>
-        <p class="dr-an__lead">Five findings drawn by Perfect Nations from every room below and from the blueprints of Barbados&#8217;s peers: where the money goes, how Barbados compares, and what it means for the next deal.</p>
-      </div>
-      <div class="dr-an__grid"><article class="dr-an__c"><p class="dr-an__n">01</p><h3 class="dr-an__h">Food carries most of the Gap and none of the capital dedicated to a standard.</h3><div class="dr-an__b" data-an="0"><p class="dr-an__lk"><span></span><span></span><span></span><em>The finding, the chart and the guideline in the Deal Maker Portal</em></p></div></article><article class="dr-an__c"><p class="dr-an__n">02</p><h3 class="dr-an__h">First of fourteen CARICOM members on health; eighth on food.</h3><div class="dr-an__b" data-an="1"><p class="dr-an__lk"><span></span><span></span><span></span><em>The finding, the chart and the guideline in the Deal Maker Portal</em></p></div></article><article class="dr-an__c"><p class="dr-an__n">03</p><h3 class="dr-an__h">Twelve debt conversions on record; none yet bound to food.</h3><div class="dr-an__b" data-an="2"><p class="dr-an__lk"><span></span><span></span><span></span><em>The finding, the chart and the guideline in the Deal Maker Portal</em></p></div></article><article class="dr-an__c"><p class="dr-an__n">04</p><h3 class="dr-an__h">The sea is the asset that can carry food.</h3><div class="dr-an__b" data-an="3"><p class="dr-an__lk"><span></span><span></span><span></span><em>The finding, the chart and the guideline in the Deal Maker Portal</em></p></div></article><article class="dr-an__c"><p class="dr-an__n">05</p><h3 class="dr-an__h">Food can be financed, not spent: its Gap is 2.4% of GDP a year.</h3><div class="dr-an__b" data-an="4"><p class="dr-an__lk"><span></span><span></span><span></span><em>The finding, the chart and the guideline in the Deal Maker Portal</em></p></div></article></div>
-      <div class="dr-an__go"><a class="st-btn is-gold dr-joinbtn" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="dr-signin is-light" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fbarbados%2Fdata-room%2F">Sign in</a><span>Each finding is a Perfect Nations reading of sourced figures. Not investment advice.</span></div>
+      <div class="dr-rec"><div class="dr-rec__top"><p class="dr-an__k">Perfect Nations &#183; Our recommendation to the Government of Barbados</p><h2 class="dr-rec__h" id="dr-an-h">Finance food next.</h2><p class="dr-rec__lead">Barbados has financed its ocean, its water and its health. Food is the one standard still out of reach, and the next to finance.</p></div><ul class="dr-rec__n"><li><b>31%</b><span>of Barbadians are food insecure (<a href="https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=BB" target="_blank" rel="noopener">FAO</a>, 2022)</span></li><li data-an="gap"><b class="is-lk" aria-label="In the Deal Maker Portal"><i></i></b><span>of the Gap is food</span></li><li data-an="cap"><b class="is-lk" aria-label="In the Deal Maker Portal"><i></i></b><span>of the capital dedicated to a standard goes to food</span></li></ul><ol class="dr-rec__m"><li><b>Bind the next debt conversion to food.</b><span>Ask the four development banks behind the 2026 health operation to price a food conversion, with the savings bound by contract to farms, fisheries and sea farming: the Blue Food Swap.</span></li><li><b>Start with the sea.</b><span>Rebuild and grow the fishing fleet and landing sites first (Hurricane Beryl damaged 240 vessels), then finance farms on the arable sixth of the island.</span></li><li><b>Track one number.</b><span>The share of Barbadians who are food insecure, 31% today: report it every year beside the debt ratio, until it reaches zero.</span></li></ol><div class="dr-rec__why" data-an="why"><p class="dr-rec__lk">Why food, and the evidence: in the Deal Maker Portal and Government Access</p></div></div>
+      <div class="dr-an__go"><a class="st-btn is-gold dr-joinbtn" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a><a class="st-btn is-line dr-joinbtn" href="https://perfectnations.com/contact/?about=nations-access&amp;country=Barbados">Request Government Access</a><a class="dr-signin is-light" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fbarbados%2Fdata-room%2F">Sign in</a><span>A Perfect Nations reading of sourced figures. Not investment advice.</span></div>
     </div>
   </section>
 
@@ -718,7 +693,7 @@ body.admin-bar #pn-dr-barbados .st-tabs{ top:32px; }
         root.classList.add('is-member');
         all('.dr-dl').forEach(function (b) { b.hidden = !canDl; });
         drawers.forEach(function (d) { d(); });
-        if (D.an) { all('[data-an]').forEach(function (el) { var h = D.an[+el.getAttribute('data-an')]; if (h) { el.innerHTML = h; } }); }
+        if (D.an) { all('[data-an]').forEach(function (el) { var h = D.an[el.getAttribute('data-an')]; if (h) { el.innerHTML = h; } }); }
         more();
       })
       .catch(function () {});
