@@ -100,7 +100,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.7'  # 15.7: 03 Perfect Capita, the seven stars, in place of 03 Solutions (Assets. Capital. Perfect Capita.), with BASE, the Basic Standards for Everyone (Preeti Sinha, Founder, 3 Dec 2026: "Anything called solutions as the page should now be called perfect capita")  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
+VERSION = '15.8'  # 15.8: a Newswire headline in another language shows in English, with the original under it (Preeti Sinha, Founder, 3 Dec 2026)  # 15.7: 03 Perfect Capita, the seven stars, in place of 03 Solutions (Assets. Capital. Perfect Capita.), with BASE, the Basic Standards for Everyone (Preeti Sinha, Founder, 3 Dec 2026: "Anything called solutions as the page should now be called perfect capita")  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, Founder, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
@@ -788,6 +788,29 @@ def ext_link(w):
 MONEY_IN = re.compile(r'(?:US\$|\$|\u20ac|\u00a3|EUR ?|BBD ?)\d[\d.,]*(?: ?(?:billion|million|bn|m)\b)?')
 
 
+# v16.15 (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines"):
+# a Newswire headline written in another language shows in English (title_en, translated by Perfect Nations, with
+# highlight_en for its gold figure), and the source's own words in small type under it, named by their language
+# (lang, an ISO 639-1 code). The link still opens the article as its publisher wrote it.
+LANGS = {'ar': 'Arabic', 'ca': 'Catalan', 'cs': 'Czech', 'da': 'Danish', 'de': 'German', 'el': 'Greek', 'es': 'Spanish',
+         'fr': 'French', 'hr': 'Croatian', 'hu': 'Hungarian', 'id': 'Indonesian', 'it': 'Italian', 'ja': 'Japanese',
+         'ko': 'Korean', 'nl': 'Dutch', 'pl': 'Polish', 'pt': 'Portuguese', 'ro': 'Romanian', 'ru': 'Russian',
+         'sk': 'Slovak', 'sl': 'Slovenian', 'sr': 'Serbian', 'sv': 'Swedish', 'tr': 'Turkish', 'uk': 'Ukrainian',
+         'vi': 'Vietnamese', 'zh': 'Chinese'}
+
+
+def wire_head(w, cls):
+    """v16.15: the headline to show (English first) and, for a headline in another language, its original line."""
+    en = plain(w.get('title_en'))
+    if not en:
+        return wire_title(w['title'], w.get('highlight')), ''
+    lang = plain(w.get('lang')).lower()
+    code = lang if re.match(r'^[a-z]{2,3}$', lang) else ''
+    orig = '<span class="%s"><b>%s</b> <i%s>%s</i></span>' % (
+        cls, ent(LANGS.get(code, 'Original')), (' lang="%s"' % code) if code else '', ent(curl(w['title'])))
+    return wire_title(en, w.get('highlight_en') or None), orig
+
+
 def wire_title(t, hl):
     t, hl = curl(t), curl(hl) if hl else None
     # v16.6: a Deal Note headline writes its sum in words ("US$600 million") where its figure is short ("US$600m"):
@@ -867,9 +890,10 @@ def capital(d, p):
                         '<p class="bpx-wx"><b class="bpx-dn">%s</b>%s</p></li>'
                         % (tm, SON_URL, dn_href(w), wire_title(w['dn_title'], w.get('dn_figure')), dn_label(w), ext_link(w)))
         else:
-            wire.append('<li>%s<a href="%s" target="_blank" rel="noopener noreferrer"><b>%s</b></a><span class="bpx-src">%s</span>'
+            head, orig = wire_head(w, 'bpx-orig')
+            wire.append('<li>%s<a href="%s" target="_blank" rel="noopener noreferrer"><b>%s</b></a>%s<span class="bpx-src">%s</span>'
                         '<p class="bpx-wx"><i class="bpx-xl">External article</i></p></li>'
-                        % (tm, ent(https(w['url'])), wire_title(w['title'], w.get('highlight')), ent(w.get('source', ''))))
+                        % (tm, ent(https(w['url'])), head, orig, ent(w.get('source', ''))))
     if not wire:
         wire = ['<li class="bpx-wire__none"><b>The first sourced news for %s is in review.</b></li>' % ent(name)]
     return (
@@ -1583,7 +1607,14 @@ FORMAL = {'albania', 'barbados'}
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
-FORMAL_VERSION = '16.13'  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+# v16.14 (Preeti Sinha, Founder, 3 Dec 2026: "Ok I am satisfied with the Barbados blueprint. Now build up all the other 195
+# blueprints to the standard of the Barbados blueprint. Start alphabetically."): every nation is built on the flagship
+# layout. Each band shows when the nation has its content (the record of landmarks, the symbols, the milestone, the
+# Blueprint in brief in the Letter, Concepts, the Data Room page) and stays out until it does, so the nations fill in
+# alphabetically without a second layout.
+FORMAL = FLAGSHIP = {f.stem for f in (Path(__file__).resolve().parent / 'nation').glob('*.json')
+                     if (Path(__file__).resolve().parent.parent / 'data' / (f.stem + '.json')).exists()}
+FORMAL_VERSION = '16.15'  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1624,8 +1655,9 @@ def newswire_formal(d, p):
             rows.append('<li%s>%s<a href="%s%s">%s</a><span class="bpf-src"><b class="bpx-dn">%s</b>%s</span></li>'
                         % (cls, tm, SON_URL, dn_href(w), wire_title(w['dn_title'], w.get('dn_figure')), dn_label(w), ext_link(w)))
         else:
-            rows.append('<li%s>%s<a href="%s" target="_blank" rel="noopener noreferrer">%s</a><span class="bpf-src"><i class="bpx-xl">External article</i> %s</span></li>'
-                        % (cls, tm, ent(https(w['url'])), wire_title(w['title'], w.get('highlight')), ent(w.get('source', ''))))
+            head, orig = wire_head(w, 'bpf-orig')
+            rows.append('<li%s>%s<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>%s<span class="bpf-src"><i class="bpx-xl">External article</i> %s</span></li>'
+                        % (cls, tm, ent(https(w['url'])), head, orig, ent(w.get('source', ''))))
     if not rows:
         rows = ['<li><b>The first sourced news for %s is in review.</b></li>' % ent(name)]
     more = ('<button type="button" class="bpf-all" data-more="%d">All %d stories</button>' % (len(rows), len(rows))) if len(rows) > 4 else ''
@@ -1904,12 +1936,13 @@ def record_formal(d):
     return (
         '<section class="bpx-band bpx-lg bpf-rec" id="bp-record" aria-labelledby="bp-rec-h"><div class="bpx-in">'
         '<div class="bpx-head bpf-rec__head"><div>%s<h2 class="bpx-h2" id="bp-rec-h">%s</h2></div>'
-        '<div><p class="bpx-lead">%s landmarks in how %s finances its future, from %s to %s, each with its source.</p>'
+        '<div><p class="bpx-lead">%s</p>'
         '<a class="bpx-link" href="https://perfectnations.com/capital-architecture/" target="_blank" rel="noopener noreferrer">Capital Architecture</a></div></div>'
         '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p><ol class="bpf-tl bpx-rail" data-n="%d">%s</ol>'
         '</div></section>'
         % (step_eb('02', 'Capital', 'The laurels', 'The %s Record' % name), ent(c.get('heading') or 'The record of %s.' % name),
-           WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last),
+           ent(c['lead']) if c.get('lead') else '%s landmarks in how %s finances its future, from %s to %s, each with its source.' % (
+               WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last)),
            WORDS[len(items)].lower() if len(items) < len(WORDS) else len(items), len(items), ''.join(lis)))
 
 

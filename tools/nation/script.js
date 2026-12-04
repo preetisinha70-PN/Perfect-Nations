@@ -334,6 +334,9 @@
   /* v15.4 (Preeti Sinha, Founder, 30 Nov 2026): a deal with a Deal Note shows the Perfect Nations headline
      and opens the Deal Note on State of Nations; every link to another publisher says External article. */
   var SON_URL = 'https://perfectnations.com/state-of-nations/';
+  var LANGS = { ar: 'Arabic', ca: 'Catalan', cs: 'Czech', da: 'Danish', de: 'German', el: 'Greek', es: 'Spanish', fr: 'French', hr: 'Croatian', hu: 'Hungarian',
+    id: 'Indonesian', it: 'Italian', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', pl: 'Polish', pt: 'Portuguese', ro: 'Romanian', ru: 'Russian', sk: 'Slovak',
+    sl: 'Slovenian', sr: 'Serbian', sv: 'Swedish', tr: 'Turkish', uk: 'Ukrainian', vi: 'Vietnamese', zh: 'Chinese' };
   function titleB(t, hl) {
     var b = el('b'), at = hl ? t.indexOf(hl) : -1;
     if (at >= 0) { b.appendChild(document.createTextNode(t.slice(0, at))); b.appendChild(el('span', 'bpx-money', hl)); b.appendChild(document.createTextNode(t.slice(at + hl.length))); } else b.textContent = t;
@@ -355,7 +358,9 @@
       li.appendChild(el('span', 'bpx-src', ''));
       x.appendChild(el('b', 'bpx-dn', an ? 'Analysis No. ' + an : 'Deal Note No. ' + pad(n))); x.appendChild(extA(w));
     } else {
-      a = link(el('a'), w.url); a.appendChild(titleB(w.title, w.highlight)); li.appendChild(a);
+      /* v15.8 (Preeti Sinha, Founder, 3 Dec 2026): a headline in another language shows in English, the original under it */
+      a = link(el('a'), w.url); a.appendChild(T(w.title_en) ? titleB(w.title_en, w.highlight_en || '') : titleB(w.title, w.highlight)); li.appendChild(a);
+      if (T(w.title_en)) { var o = el('span', 'bpx-orig'), oi = el('i', '', w.title); o.appendChild(el('b', '', LANGS[w.lang] || 'Original')); o.appendChild(document.createTextNode(' ')); if (/^[a-z]{2,3}$/.test(w.lang || '')) oi.setAttribute('lang', w.lang); o.appendChild(oi); li.appendChild(o); }
       li.appendChild(el('span', 'bpx-src', w.source || ''));
       x.appendChild(el('i', 'bpx-xl', 'External article'));
     }

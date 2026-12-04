@@ -242,8 +242,10 @@ def build():
             if not https(u) or u in seen_url:
                 continue
             seen_url.add(u)
-            add('wi', ni, it.get('title', ''), it.get('source', ''), u, it.get('date', ''),  # the Perfect Nations(R) Wire, by nation (3 Dec 2026)
-                extra=more(it.get('dn_title', ''), 'deal note %s' % it['dn'] if it.get('dn') else ''))
+            # 3 Dec 2026 (Preeti Sinha, Founder): a headline in another language is found by its English (title_en)
+            # and by its own words
+            add('wi', ni, it.get('title_en') or it.get('title', ''), it.get('source', ''), u, it.get('date', ''),  # the Perfect Nations(R) Wire, by nation (3 Dec 2026)
+                extra=more(it.get('title', '') if it.get('title_en') else '', it.get('dn_title', ''), 'deal note %s' % it['dn'] if it.get('dn') else ''))
     for s in sorted(nations):
         newswire(s, nations[s].get('newswire', []))
     adir = os.path.join(ROOT, 'archive', 'newswire')
