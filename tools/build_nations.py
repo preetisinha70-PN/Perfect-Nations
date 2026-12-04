@@ -1575,10 +1575,16 @@ FLAG_EDITION = ('angola', 'bangladesh', 'barbados', 'botswana', 'brazil', 'burun
 FLAG_DIR = 'https://perfectnations.com/wp-content/uploads/2026/12/'
 
 
-def flag_fig(name, slug, title):
-    if slug not in FLAG_EDITION:
+def flag_fig(name, slug, title, fp=None):
+    # v16.17: a nation painted later carries its own flag edition in tools/nation/<slug>.json as "flag_portrait"
+    # {"image": the 768 px copy, ending -768x768.png}, so no list needs editing when the scheduled task adds one
+    img = (fp or {}).get('image') or ''
+    if ok_https(img) and img.endswith('-768x768.png'):
+        u = img[:-len('-768x768.png')]
+    elif slug in FLAG_EDITION:
+        u = FLAG_DIR + 'pn-portrait-flag-' + slug
+    else:
         return ''
-    u = FLAG_DIR + 'pn-portrait-flag-' + slug
     return (
         '<figure class="bpx-port bpx-port--flag"><span class="bpx-frame">'
         '<img src="%s-768x768.png" srcset="%s-300x300.png 300w, %s-768x768.png 768w" sizes="(min-width:960px) 250px, 190px" '
@@ -1734,7 +1740,7 @@ def newswire_formal(d, p):
     disclose = ''
     # v16.17 (Preeti Sinha, Founder, 4 Dec 2026): the flag edition of the Nation Portrait "On the top above or with who
     # is financing [nation]": beside the heading on a laptop, above it on a phone. Only where the flag edition is painted.
-    flag = flag_fig(name, p.get('slug') or '', (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name))
+    flag = flag_fig(name, p.get('slug') or '', (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name), p.get('flag_portrait'))
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
         '<div class="bpf-nw__top%s"><div class="bpf-nw__head"><div><p class="bpx-eb">The Perfect Nations&#174; Wire &#183; %s</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
