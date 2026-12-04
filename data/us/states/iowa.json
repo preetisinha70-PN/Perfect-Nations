@@ -3,10 +3,11 @@
   "name": "Iowa",
   "abbr": "IA",
   "fips": "19",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-04",
   "about": "The blueprint of Iowa (perfectstates.com/iowa/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/iowa/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.1: Perfect States Steward, 4 Dec 2026: IPERS is now $51.4bn at 30 June 2026 (was $48.9bn at 31 March 2026), from IPERS’s own quarterly report.",
     "v1.0: Perfect Iowa, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
   "hero": {
@@ -21,8 +22,8 @@
         "src": "gdp"
       },
       {
-        "value": "$48.9bn",
-        "label": "The public pension fund, 31 March 2026",
+        "value": "$51.4bn",
+        "label": "The public pension fund, 30 June 2026",
         "money": true,
         "src": "ipers"
       },
@@ -39,7 +40,7 @@
     "line": "Each belongs to Iowans today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$48.9bn",
+        "figure": "$51.4bn",
         "money": true,
         "name": "The pension fund",
         "line": "The Iowa Public Employees’ Retirement System, invested for teachers, state and local workers.",
@@ -271,8 +272,8 @@
       "short": "HUD, 2025"
     },
     "ipers": {
-      "label": "IPERS, Quarter ending 31 March 2026: the investment portfolio had a market value of $48.87 billion",
-      "url": "https://ipers.org/quarter-ending-march-31-2026",
+      "label": "IPERS, Quarter ending 30 June 2026: the investment portfolio had a market value of $51.40 billion; 12.88% return for fiscal 2026",
+      "url": "https://ipers.org/quarter-ending-june-30-2026",
       "short": "IPERS, 2026"
     },
     "lsa": {
