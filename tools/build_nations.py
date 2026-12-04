@@ -1253,12 +1253,16 @@ def letter(d, p):
     m = re.search(r'-(\d+)x(\d+)\.(?:png|jpe?g|webp)$', img)
     w, h = (int(m.group(1)), int(m.group(2))) if m else (768, 768)
     note = ('%s &#183; ' % ent(pt_['note'])) if pt_.get('note') else ''
+    # v16.17 (Preeti Sinha, Founder, 4 Dec 2026): "after the nation portrait, can you add one short line describing what
+    # the portrait portrays in terms of the national symbols or national assets of the nation"; "description should be
+    # poetic"; "The nation portrait can be slightly larger on each blueprint" (240 to 300 px on a laptop, 150 to 190 on a phone)
+    line = ('<span class="bpx-frame__line">%s</span>' % raw(pt_['line'])) if pt_.get('line') else ''
     # v12.3 (10 Nov 2026), the first edition of a new blueprint: until its Nation Portrait is painted, the Letter
     # stands alone (no empty frame), and without a Letter page of its own the button is left out
     fig = ('<figure class="bpx-port"><span class="bpx-frame">'
            '<img src="%s"%s alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></span>'
-           '<figcaption class="bpx-frame__cap">%s<small>Nation Portrait &#183; %s<a href="https://perfectnations.com/art-of-nations/" target="_blank" rel="noopener noreferrer">Art of Nations</a></small></figcaption></figure>'
-           % (ent(https(img)), img_attrs(img, (300, 600, 768), '(min-width:960px) 240px, 150px'), ent(pt_.get('alt') or ''), w, h, ent(pt_.get('title') or ''), note)
+           '<figcaption class="bpx-frame__cap">%s%s<small>Nation Portrait &#183; %s<a href="https://perfectnations.com/art-of-nations/" target="_blank" rel="noopener noreferrer">Art of Nations</a></small></figcaption></figure>'
+           % (ent(https(img)), img_attrs(img, (300, 600, 768), '(min-width:960px) 300px, 190px'), ent(pt_.get('alt') or ''), w, h, ent(pt_.get('title') or ''), line, note)
            if ok_https(img) else '')
     full = ('<a class="bpx-btn" href="%s" target="_blank" rel="noopener noreferrer">Read the full letter</a>' % ent(https(p['letter']['url']))
             if ok_https(p['letter'].get('url')) else '')
@@ -1565,17 +1569,25 @@ def ai_formal(d):
 # November 2026 as pn-portrait-flag-<slug>.png (1264 px square, from its Canva link in the Project doc
 # claude/nation-portraits-v4-canva.md); until it is there, the figure removes itself and the close keeps
 # one column. Afghanistan, Barbados, Kenya and Rwanda keep their own portraits and have no flag edition.
-FLAG_EDITION = ('angola', 'bangladesh', 'botswana', 'brazil', 'burundi', 'colombia', 'cote-divoire', 'dr-congo', 'ecuador', 'egypt', 'eswatini', 'ethiopia', 'fiji', 'ghana', 'india', 'indonesia', 'jamaica', 'jordan', 'lesotho', 'madagascar', 'malawi', 'mexico', 'morocco', 'mozambique', 'namibia', 'nigeria', 'pakistan', 'philippines', 'republic-of-congo', 'senegal', 'somalia', 'south-africa', 'south-sudan', 'sri-lanka', 'tanzania', 'uganda', 'ukraine', 'vietnam', 'zambia', 'zimbabwe')
-FLAG_DIR = 'https://perfectnations.com/wp-content/uploads/2026/11/'
+FLAG_EDITION = ('angola', 'bangladesh', 'barbados', 'botswana', 'brazil', 'burundi', 'colombia', 'cote-divoire', 'dr-congo', 'ecuador', 'egypt', 'eswatini', 'ethiopia', 'fiji', 'ghana', 'india', 'indonesia', 'jamaica', 'jordan', 'lesotho', 'madagascar', 'malawi', 'mexico', 'morocco', 'mozambique', 'namibia', 'nigeria', 'pakistan', 'philippines', 'republic-of-congo', 'senegal', 'somalia', 'south-africa', 'south-sudan', 'sri-lanka', 'tanzania', 'uganda', 'ukraine', 'vietnam', 'zambia', 'zimbabwe')
+# v16.17 (4 Dec 2026): the 41 flag editions were uploaded to the Media Library on 4 Dec 2026 (ids 18949 to 18989),
+# so they live in the December 2026 folder; Barbados (painted 14 Nov 2026) joins the 40.
+FLAG_DIR = 'https://perfectnations.com/wp-content/uploads/2026/12/'
 
 
-def flag_fig(name, slug, title):
-    if slug not in FLAG_EDITION:
+def flag_fig(name, slug, title, fp=None):
+    # v16.17: a nation painted later carries its own flag edition in tools/nation/<slug>.json as "flag_portrait"
+    # {"image": the 768 px copy, ending -768x768.png}, so no list needs editing when the scheduled task adds one
+    img = (fp or {}).get('image') or ''
+    if ok_https(img) and img.endswith('-768x768.png'):
+        u = img[:-len('-768x768.png')]
+    elif slug in FLAG_EDITION:
+        u = FLAG_DIR + 'pn-portrait-flag-' + slug
+    else:
         return ''
-    u = FLAG_DIR + 'pn-portrait-flag-' + slug
     return (
         '<figure class="bpx-port bpx-port--flag"><span class="bpx-frame">'
-        '<img src="%s-768x768.png" srcset="%s-300x300.png 300w, %s-768x768.png 768w" sizes="(min-width:960px) 260px, 180px" '
+        '<img src="%s-768x768.png" srcset="%s-300x300.png 300w, %s-768x768.png 768w" sizes="(min-width:960px) 250px, 190px" '
         'alt="%s, flag edition: the nation portrait of %s painted with its flag" width="768" height="768" loading="lazy" decoding="async" '
         'onerror="var f=this.closest(\'figure\');if(f){f.remove();}"></span>'
         '<figcaption class="bpx-frame__cap">%s<small>Nation Portrait, flag edition &#183; '
@@ -1675,7 +1687,7 @@ FLAGSHIP = {'barbados'}
 # alphabetically without a second layout.
 FORMAL = FLAGSHIP = {f.stem for f in (Path(__file__).resolve().parent / 'nation').glob('*.json')
                      if (Path(__file__).resolve().parent.parent / 'data' / (f.stem + '.json')).exists()}
-FORMAL_VERSION = '16.16'  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.17'  # 16.17: the Nation Portrait is larger and carries one poetic line on the national symbols and assets it portrays; the flag edition (41 nations) opens Who is financing <Nation> (Preeti Sinha, Founder, 4 Dec 2026)  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1726,15 +1738,18 @@ def newswire_formal(d, p):
     # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Just say Perfect Nations (R) Intelligence"
     stew = '<div class="bpx-stew bpf-stew bpx-pni">%s<p><b>Perfect Nations&#174; Intelligence</b></p></div>' % pni_seal()
     disclose = ''
+    # v16.17 (Preeti Sinha, Founder, 4 Dec 2026): the flag edition of the Nation Portrait "On the top above or with who
+    # is financing [nation]": beside the heading on a laptop, above it on a phone. Only where the flag edition is painted.
+    flag = flag_fig(name, p.get('slug') or '', (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name), p.get('flag_portrait'))
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
-        '<div class="bpf-nw__top"><div><p class="bpx-eb">The Perfect Nations&#174; Wire &#183; %s</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
-        '<p class="bpx-lead">Every development loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>'
+        '<div class="bpf-nw__top%s"><div class="bpf-nw__head"><div><p class="bpx-eb">The Perfect Nations&#174; Wire &#183; %s</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
+        '<p class="bpx-lead">Every development loan, bond, grant and guarantee for %s, as it is announced, each dated and sourced.</p></div>%s</div>%s</div>'
         '<ul class="bpf-wire">%s</ul>'
         # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "Follow Barbados should be Get State of Nations - Free"
         '<div class="bpf-nw__foot">%s<a class="bpx-btn" href="https://perfectnations.com/subscribe/">Get State of Nations &#183; free</a></div>%s'
         '</div></section>'
-        % (ent(name), ent(name), ent(name), stew, ''.join(rows), more, disclose))
+        % (' bpf-nw__top--port' if flag else '', ent(name), ent(name), ent(name), stew, flag, ''.join(rows), more, disclose))
 
 
 def symbols_formal(d):
@@ -1807,8 +1822,11 @@ def dataroom_formal(d, p, flagship=False):
         rooms = fixed
     if flagship:
         q = urllib.parse.quote(name)
-        gov = ('<p class="bpf-gov"><b>Government Access</b><span>Ministries and agencies of the Government of %s: the full Data Room, free once verified.</span>'
-               '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (ent(name), q))
+        # v16.17 (Preeti Sinha, Founder, 4 Dec 2026): where a nation's government is not recognised, the panel is written
+        # to the nation, naming no authority (tools/nation/<slug>.json "gov_access", Afghanistan first)
+        who = raw(p['gov_access']) if p.get('gov_access') else 'Ministries and agencies of the Government of %s' % ent(name)
+        gov = ('<p class="bpf-gov"><b>Government Access</b><span>%s: the full Data Room, free once verified.</span>'
+               '<a href="https://perfectnations.com/contact/?about=nations-access&amp;country=%s">Request Government Access</a></p>' % (who, q))
     # v16.8 (Preeti Sinha, Founder, 3 Dec 2026: "on the Barbados blueprint, there should be a button for me to enter the
     # data room"): where the nation has its own Data Room page (pn-dr-<slug>, built by tools/build_data_room.py), the
     # band opens it first. Everyone may enter: the first lines of each room are free, and members and administrators
