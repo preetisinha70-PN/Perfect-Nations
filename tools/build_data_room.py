@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.3'  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.4'  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -209,9 +209,6 @@ def ratings(d):
             '<ul>%s</ul>%s</div>' % (''.join(cards), ('<p class="dr-rt__n">%s</p>' % esc(r['note'])) if r.get('note') else ''))
 
 
-STD_GAP = ['Food', 'Livelihood', 'Health', 'Education', 'Water', 'Energy']
-
-
 def pct(a, b):
     return 100.0 * a / b if b else 0.0
 
@@ -227,10 +224,16 @@ def r0(v):
 
 WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
          'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh',
+       'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth']
 
 
 def words(n):
     return WORDS[n] if 0 <= n < len(WORDS) else '{:,}'.format(n)
+
+
+def ordn(k):
+    return ORD[k - 1] if 1 <= k <= len(ORD) else '%dth' % k
 
 
 def and_list(xs):
@@ -238,171 +241,109 @@ def and_list(xs):
     return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
 
 
-def bars(rows, scale=100.0):
-    """A row of labelled bars: rows of (label, [(value, class, text)], highlight)."""
-    out = []
-    for lab, vals, hi in rows:
-        out.append('<div class="dr-bar%s"><span class="dr-bar__l">%s</span><span class="dr-bar__v">%s</span></div>'
-                   % (' is-hi' if hi else '', lab, ''.join(
-                       '<span class="dr-bar__t %s"><i style="width:%.1f%%"></i><b>%s</b></span>' % (c, max(0.0, min(100.0, pct(v, scale))), t)
-                       for v, c, t in vals)))
-    return '<div class="dr-bars">%s</div>' % ''.join(out)
+LOCKNUM = ('<b class="is-lk" aria-label="In the Deal Maker Portal"><i></i></b>')
 
 
-def tiles(items):
-    return '<ul class="dr-tiles">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (a, b) for a, b in items)
-
-
-def body(chart, shows, blueprint, others, sources):
-    src = ' &#183; '.join(link(u, t) for t, u in sources if u)
-    return ('%s<p class="dr-an__t">%s</p><dl class="dr-an__g"><div><dt>For the Blueprint</dt><dd>%s</dd></div>'
-            '<div><dt>For other nations</dt><dd>%s</dd></div></dl>%s'
-            % (chart, shows, blueprint, others, ('<p class="dr-an__s">Sources: %s</p>' % src) if src else ''))
-
-
-def analysis(d, private):
-    """v1.3 (Preeti Sinha, Founder, 3 Dec 2026: "draw some analysis, perfect nations analysis based on all the
-    information provided ... proprietary data or comparables or analysis, which could be guidelines for Barbados for its
-    blueprints or information comparables for other nations"): five findings, each computed from the rooms of this Data
-    Room and the blueprints of its peers, with what it means for the nation's Blueprint and what other nations can take
-    from it. The headlines are free; the findings, charts and guidelines are sealed for members. The readings (which
-    capital is dedicated to which standard, what each conversion binds its savings to) are Perfect Nations judgements,
-    kept in the private input (key analysis) and labelled as such."""
+def recommendation(d, private):
+    """v1.4 (Preeti Sinha, Founder, 3 Dec 2026: "The barbados analysis in the data room is too long and complicated.
+    best recommendation what that should look like to help the government of Barbados move in the right direction of
+    achieving basic standard of living for all its citizens"): the five findings of v1.3 become one recommendation to the
+    Government, on one screen: the recommendation in four words, three numbers that make the case, three moves, and one
+    number to track. The evidence behind it folds into four lines for members. Every figure is computed from the rooms
+    of this Data Room, the nation file and the blueprints of its peers; the readings (which capital is dedicated to which
+    standard, what each conversion pays for) are Perfect Nations judgements kept in the private input (key analysis).
+    Returns (the free markup, what members see in place of the locked parts)."""
     an = private.get('analysis') or {}
     ll = private.get('living_line') or {}
     if not (an and ll.get('rows')):
-        return [], []
+        return '', {}
     name = d['nation']
     pop = float(d.get('population') or 0)
     reg = {x['name']: x for x in (d.get('capital') or {}).get('register') or []}
+    g = {x['name'].rstrip('s'): x for x in d.get('guarantees') or []}
     gap = {r[0]: float(r[2] or 0) for r in ll['rows']}
     gap_all = sum(gap.values())
+    top = max(gap, key=gap.get)
     cap = Counter()
-    for n, std, amt, why in an.get('capital_reading') or []:
+    for n_, std, amt, why in an.get('capital_reading') or []:
         cap[std] += float(amt)
     cap_all = sum(cap.values())
-    heads, bodies = [], []
+    std = g.get(top) or {}
+    insecure = 100.0 - float(std.get('value') or 0)
+    yr = re.search(r'(20\d\d)', std.get('source', ''))
+    health_op = next((k for k in reg if k.startswith('Debt-for-Resilience')), '')
+    guarantors = [b for b in (reg.get(health_op) or {}).get('by') or [] if b][:4]
+    beryl_txt = (reg.get(next((k for k in reg if k.startswith('Hurricane Beryl')), ''), {}) or {}).get('text', '')
+    beryl = re.search(r'damaged (\d+) fishing vessels', beryl_txt)
+    led = {r[1]: r[2] for r in private.get('ledger') or []}
+    word = {'Food': 'food', 'Livelihood': 'livelihoods'}.get(top, top.lower())
 
-    # 1. where the money goes, and where the Gap is
-    top = max(gap, key=gap.get)
-    rows = []
-    for s in STD_GAP:
-        g, c = pct(gap.get(s, 0), gap_all), pct(cap.get(s, 0), cap_all)
-        lab = 'Livelihood, with shelter' if s == 'Livelihood' else s
-        rows.append((esc(lab), [(g, 'is-gap', r0(g) + '%'), (c, 'is-cap', r0(c) + '%')], s == top))
-    chart = ('<p class="dr-key"><span class="is-gap">Share of the Gap</span><span class="is-cap">Share of capital dedicated to the standard</span></p>' + bars(rows))
-    touch = [t for t in an.get('touch_food') or [] if t in reg]
-    led = sorted(((s, pct(v, cap_all)) for s, v in cap.items()), key=lambda x: -x[1])
-    shares = ['%s %.0f%%' % (s.lower(), v) for s, v in led]
-    shares = '%s holds %s' % (shares[0].split(' ')[0], ', '.join([shares[0].split(' ', 1)[1]] + shares[1:-1]) + ' and ' + shares[-1]) if len(shares) > 1 else shares[0]
-    heads.append('%s carries most of the Gap and none of the capital dedicated to a standard.' % top)
-    bodies.append(body(chart,
-        esc('Of %s of development finance on record that Perfect Nations reads as dedicated to one of the seven standards, %s. %s %s, yet it is %.0f%% of the Gap: %s of %s a year.%s'
-            % (money(cap_all), shares, top, 'holds none' if not cap.get(top) else 'holds %.0f%%' % pct(cap[top], cap_all), pct(gap[top], gap_all), money(gap[top]), money(gap_all),
-               (' %s touch it in part: %s.' % ({1: 'One instrument does', 2: 'Two instruments', 3: 'Three instruments'}.get(len(touch), '%d instruments' % len(touch)), '; '.join(touch))) if touch else '')).replace('One instrument does touch', 'One instrument touches'),
-        esc('Make %s the next standard %s finances: the next conversion, programme or guarantee should name farms, fisheries and the cost of a basket in its use of proceeds.' % (top.lower(), name)),
-        esc('Set the capital already committed against the Gap, standard by standard, before choosing the next instrument. Money tends to follow the last crisis, not the largest gap.'),
-        [('Room 1, the capital instruments register', '#dr-cap'), ('Room 2, the Living Line', '#dr-ll')]))
+    # the free markup: the recommendation, the case, the moves
+    moves = [
+        ('Bind the next debt conversion to %s.' % word,
+         'Ask the %s development banks behind the 2026 health operation to price a %s conversion, with the savings bound by contract to farms, fisheries and sea farming: the Blue Food Swap.'
+         % (words(len(guarantors)) if guarantors else 'same', word)),
+        ('Start with the sea.',
+         'Rebuild and grow the fishing fleet and landing sites first%s, then finance farms on the arable sixth of the island.'
+         % (' (Hurricane Beryl damaged %s vessels)' % beryl.group(1) if beryl else '')),
+        ('Track one number.',
+         'The share of %s who are food insecure, %s%% today: report it every year beside the debt ratio, until it reaches zero.' % (
+             'Barbadians' if name == 'Barbados' else 'citizens', r0(insecure))),
+    ]
+    free = (
+        '<div class="dr-rec__top"><p class="dr-an__k">Perfect Nations &#183; Our recommendation to the Government of %s</p>'
+        '<h2 class="dr-rec__h" id="dr-an-h">Finance %s next.</h2>'
+        '<p class="dr-rec__lead">%s has financed its ocean, its water and its health. %s is the one standard still out of reach, and the next to finance.</p></div>'
+        '<ul class="dr-rec__n">'
+        '<li><b>%s%%</b><span>of %s are food insecure %s</span></li>'
+        '<li data-an="gap">%s<span>of the Gap is %s</span></li>'
+        '<li data-an="cap">%s<span>of the capital dedicated to a standard goes to %s</span></li></ul>'
+        '<ol class="dr-rec__m">%s</ol>'
+        '<div class="dr-rec__why" data-an="why"><p class="dr-rec__lk">Why %s, and the evidence: in the Deal Maker Portal and Government Access</p></div>'
+        % (esc(name), word, esc(name), word.capitalize(), r0(insecure), 'Barbadians' if name == 'Barbados' else 'citizens',
+           ('(%s, %s)' % (link(std.get('url'), 'FAO'), yr.group(1))) if yr else '', LOCKNUM, word, LOCKNUM, word,
+           ''.join('<li><b>%s</b><span>%s</span></li>' % (esc(h), esc(t)) for h, t in moves), word))
 
-    # 2. how the nation compares with its peers
+    # what members see: the two numbers and the evidence
+    member = {
+        'gap': '<b>%s%%</b><span>of the Gap is %s: %s of %s a year</span>' % (r0(pct(gap[top], gap_all)), word, money(gap[top]), money(gap_all)),
+        'cap': '<b>%s%%</b><span>of the %s dedicated to a standard goes to %s</span>' % (r0(pct(cap.get(top, 0), cap_all)), money(cap_all), word),
+    }
+    why = []
     peers = []
     for slug in an.get('peers') or []:
         try:
             pd_ = di.load_json('data/%s.json' % slug)
         except Exception:
             continue
-        g = {x['name']: x for x in pd_.get('guarantees') or []}
-        if g.get('Food', {}).get('value') is None or g.get('Health', {}).get('value') is None:
-            continue
-        yr = re.search(r'(20\d\d)', g['Food'].get('source', ''))
-        peers.append((pd_['nation'], float(g['Food']['value']), yr.group(1) if yr else '', float(g['Health']['value']), g['Food'].get('url', '')))
-    if len(peers) > 2:
-        n = len(peers)
-        food = sorted(peers, key=lambda r: -r[1])
-        health = sorted(peers, key=lambda r: -r[3])
-        fr = [r[0] for r in food].index(name) + 1
-        hr = [r[0] for r in health].index(name) + 1
-        ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh',
-               'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth']
-        ordn = lambda k: ORD[k - 1] if k <= len(ORD) else '%dth' % k
-        word = ordn(hr).capitalize()
-        below = [r for r in food if r[1] < dict((r[0], r[1]) for r in peers)[name]]
-        chart = bars([('%s <small>%s</small>' % (esc(r[0]), r[2]), [(r[1], 'is-food', r0(r[1]) + '%')], r[0] == name) for r in food])
-        heads.append('%s of %s %s members on health; %s on food.' % (word, words(n), an.get('peer_group', 'peer'), ordn(fr)))
-        bodies.append(body(chart,
-            esc('On the WHO service coverage index %s scores %s, %s of %s %s members. On food it is %s%% food secure (FAO), %s of %s: %s stand above it.'
-                % (name, r0(dict((r[0], r[3]) for r in peers)[name]), ordn(hr) if hr > 1 else 'the highest', words(n), an.get('peer_group', ''),
-                   r0(dict((r[0], r[1]) for r in peers)[name]), ordn(fr), words(n), and_list(r[0] for r in food[:fr - 1]))),
-            esc('The health record shows the state can deliver a standard at scale. The Blueprint should put that capacity, and the finance behind it, to work on food.'),
-            esc('%s members share the food gap: %s. A regional food instrument could serve them together.'
-                % (words(len(below)).capitalize(), and_list('%s (%s%%)' % (r[0], r0(r[1])) for r in below))),
-            [('FAO, through the World Bank, food insecurity (each nation’s latest year)', 'https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS'),
-             ('WHO, UHC service coverage index, 2023', 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/uhc-index-of-service-coverage')]))
-
-    # 3. the debt conversions on record, and what they bind their savings to
+        pg = {x['name']: x for x in pd_.get('guarantees') or []}
+        if pg.get('Food', {}).get('value') is not None and pg.get('Health', {}).get('value') is not None:
+            peers.append((pd_['nation'], float(pg['Food']['value']), float(pg['Health']['value'])))
+    if len(peers) > 2 and any(p[0] == name for p in peers):
+        fr = [p[0] for p in sorted(peers, key=lambda p: -p[1])].index(name) + 1
+        hr = [p[0] for p in sorted(peers, key=lambda p: -p[2])].index(name) + 1
+        why.append(('The state can deliver.', '%s is %s of %s %s members on health (WHO) and %s on food (FAO).'
+                    % (name, ordn(hr), words(len(peers)), an.get('peer_group', ''), ordn(fr))))
     conv = an.get('conversions') or []
     if conv:
         bound = Counter(r[4] for r in conv)
-        mine = [r for r in conv if r[0] == name]
-        groups = sorted([('Ocean', 'Nature'), ('Energy',), ('Education',), ('Water',), ('Health',), ('Development',)], key=lambda g: -sum(bound[x] for x in g))
-        chips = ''.join('<span class="dr-chip">%s<em>%d</em></span>' % (esc(' or '.join(g).lower().capitalize() if len(g) > 1 else g[0]), sum(bound[x] for x in g))
-                        for g in groups if sum(bound[x] for x in g))
-        chips += '<span class="dr-chip is-none">Food<em>0</em></span>'
-        table = ('<table class="dr-mini"><thead><tr><th>Year</th><th>Nation</th><th>Conversion</th><th>Savings bound to</th></tr></thead><tbody>%s</tbody></table>'
-                 % ''.join('<tr%s><td>%s</td><td>%s</td><td>%s <small>%s</small></td><td>%s</td></tr>'
-                           % (' class="is-hi"' if r[0] == name else '', esc(r[1]), esc(r[0]), link(r[6], r[2]), esc(r[3]), esc(r[4])) for r in conv))
-        heads.append('%s debt conversions on record; none yet bound to food.' % words(len(conv)).capitalize())
-        bodies.append(body('<p class="dr-chips">%s</p>%s' % (chips, table),
-            esc('Since %s, Perfect Nations records %s debt conversions: %s by %s and %s in %s other nations. Their savings are bound to %s. None is bound to food.'
-                % (min(r[1] for r in conv), words(len(conv)), words(len(mine)), name, words(len(conv) - len(mine)), words(len({r[0] for r in conv if r[0] != name})),
-                   and_list('%s (%d)' % (('the ocean or nature' if g == ('Ocean', 'Nature') else g[0].lower()), sum(bound[x] for x in g)) for g in groups if sum(bound[x] for x in g)))),
-            esc('A food conversion would be the first on record. %s already works with the guarantors it would need: the Inter-American Development Bank, the World Bank Group, CAF, the Caribbean Development Bank and The Nature Conservancy.' % name),
-            esc('The template travels: a guarantee from a development bank or an insurer, a cheaper commercial refinancing, and the savings bound by contract to one standard.'),
-            []))
-
-    # 4. the asset that can carry the weakest standard
-    led_ = {r[1]: r[2] for r in private.get('ledger') or []}
-    eez, land = led_.get('Exclusive economic zone', ''), led_.get('Land area', '')
-    m1, m2 = re.search(r'([\d,]+)', eez), re.search(r'([\d,]+)', land)
-    if m1 and m2 and led_.get('Fisheries'):
-        ratio = float(m1.group(1).replace(',', '')) / float(m2.group(1).replace(',', ''))
-        beryl = re.search(r'damaged (\d+) fishing vessels', (reg.get(next((k for k in reg if k.startswith('Hurricane Beryl')), ''), {}) or {}).get('text', ''))
-        items = [('%d times' % round(ratio), 'more sea than land: %s of exclusive economic zone' % esc(eez)),
-                 ('Over two-thirds', 'of landings are flying fish'),
-                 ('1,000+', 'registered fishing vessels, at about 30 landing sites')]
-        if beryl:
-            items.append((beryl.group(1), 'fishing vessels damaged by Hurricane Beryl in 2024'))
-        heads.append('The sea is the asset that can carry food.')
-        bodies.append(body(tiles(items),
-            esc('%s governs about %d times more sea than land. Its fishery lands 1.4 to 3.2 thousand tonnes a year (2000 to 2016), most of it flying fish, from over 1,000 registered vessels; Hurricane Beryl damaged %s of them. On land, %s is arable.'
-                % (name, round(ratio), beryl.group(1) if beryl else 'many', led_.get('Arable land', '').replace(' of land', ' of the island'))),
-            esc('Bind food finance to the fleet, the landing sites and sea farming first, where the asset is largest and the damage most recent; then to farms on the arable sixth of the island.'),
-            esc('Island nations can read their exclusive economic zone as a food asset, not only a conservation one: six of the conversions on record bound their savings to the ocean or nature, and none to food from the sea.'),
-            [('UNCTAD, Barbados country profile', 'https://dgff2021.unctad.org/wp-content/uploads/pdf/Dgff2021_Cp_052.pdf'),
-             ('UNCTAD, Oceans Economy and Trade Strategy, Barbados', 'https://unctad.org/node/22306'),
-             ('Room 1: Hurricane Beryl Emergency Recovery Operation', '#dr-cap')]))
-
-    # 5. financed, not spent
+        why.append(('No one has done it yet.', 'Of %s debt conversions on record since %s, %s pay for the ocean or nature and none for food.'
+                    % (words(len(conv)), min(r[1] for r in conv), words(bound['Ocean'] + bound['Nature']))))
     gdp = an.get('gdp') or {}
     if gdp.get('per_capita') and pop:
         gdp_all = float(gdp['per_capita']) * pop
-        debt = led_.get('Public debt', '')
-        rts = (d.get('ratings') or {}).get('items') or []
-        health = next((v for k, v in [(r[0], r[2]) for r in an.get('capital_reading') or []] if k.startswith('Debt-for-Resilience')), 0)
-        items = [('%.1f%%' % pct(gap[top], gdp_all), 'of GDP a year: the %s Gap' % top.lower()),
-                 ('%.1f%%' % pct(gap_all, gdp_all), 'of GDP a year: the whole Gap, an upper bound'),
-                 (esc(debt.split(' of GDP')[0]) if debt else '', 'of GDP in public debt%s' % ((', from %s' % re.search(r'from ([\d.]+%)', debt).group(1)) if re.search(r'from ([\d.]+%)', debt) else '')),
-                 (' &#183; '.join(esc(r['rating']) for r in rts), 'Fitch, Moody’s and S&amp;P')]
-        heads.append('%s can be financed, not spent: its Gap is %.1f%% of GDP a year.' % (top, pct(gap[top], gdp_all)))
-        bodies.append(body(tiles([i for i in items if i[0]]),
-            esc('The %s Gap, %s a year, is %.1f%% of GDP (%s: GDP per person of US$%s times %s people). Public debt is %s, every agency rates %s in the B range, and the 2026 health conversion funds %s without adding to the debt.'
-                % (top.lower(), money(gap[top]), pct(gap[top], gdp_all), money(gdp_all), '{:,.2f}'.format(float(gdp['per_capita'])), '{:,}'.format(int(pop)),
-                   debt.split(' at ')[0] if debt else 'falling', name, money(health) if health else 'health investment')),
-            esc('Finance %s through a conversion and results-based programmes rather than the budget, so debt keeps falling while the Gap closes. A conversion on the 2026 scale funds about %s in all, less than one year of the %s Gap: pair it with private capital in fisheries and farms.'
-                % (top.lower(), money(health), top.lower()) if health else 'Finance it through a conversion and results-based programmes rather than the budget.'),
-            esc('Price the Gap as a share of GDP before choosing between the budget and a financing structure, and set it against what one conversion can fund.'),
-            [(gdp.get('source', 'World Bank'), gdp.get('url', '')), ('Room 2, the Living Line', '#dr-ll'), ('The Asset Ledger: Central Bank of Barbados', 'https://www.centralbank.org.bb/news/economic-reviews/economic-review-january-june-2026')]))
-    return heads, bodies
+        health = next((r[2] for r in an.get('capital_reading') or [] if r[0].startswith('Debt-for-Resilience')), 0)
+        why.append(('It can be financed, not spent.', 'The %s Gap is %s%% of GDP a year; the 2026 health conversion funds %s, so one %s conversion starts the work and private capital carries the rest.'
+                    % (word, '%.1f' % pct(gap[top], gdp_all), money(health), word)))
+    m1, m2 = re.search(r'([\d,]+)', led.get('Exclusive economic zone', '')), re.search(r'([\d,]+)', led.get('Land area', ''))
+    if m1 and m2:
+        why.append(('The sea is the asset.', '%s governs %d times more sea than land, and flying fish are over two-thirds of the catch.'
+                    % (name, round(float(m1.group(1).replace(',', '')) / float(m2.group(1).replace(',', ''))))))
+    member['why'] = ('<p class="dr-rec__wh">Why %s</p><ul class="dr-rec__w">%s</ul><p class="dr-rec__s">From the four rooms below and the blueprints of the %s members. '
+                     'Which capital is dedicated to which standard is a Perfect Nations reading of each line.</p>'
+                     % (word, ''.join('<li><b>%s</b> %s</li>' % (esc(h), esc(t)) for h, t in why), an.get('peer_group', 'peer')))
+    return free, member
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -434,10 +375,10 @@ def main():
     d_ = ASOF.split('-')
     asof = '%d %s %s' % (int(d_[2]), di.MONTHS[int(d_[1]) - 1], d_[0])
     heads = dict(HEADS, ll=['Standard', 'Where %s stands' % name, 'Cost a person a year', 'The Gap a year'])
-    an_heads, an_bodies = analysis(d, private)
+    rec_free, rec_member = recommendation(d, private)
     full = {'about': 'The %s Data Room, built by tools/build_data_room.py; do not edit by hand.' % name,
             'nation': esc(name), 'updated': ASOF, 'heads': heads, 'names': NAMES,
-            'cap': cap, 'll': ll_full, 'al': al, 'pl': pl, 'sum': sumd, 'unc': unc, 'open': open_, 'an': an_bodies}
+            'cap': cap, 'll': ll_full, 'al': al, 'pl': pl, 'sum': sumd, 'unc': unc, 'open': open_, 'an': rec_member}
     print('data/vault/%s.sealed.json: %s' % (mset, seal(
         'data/vault/%s.sealed.json' % mset, json.dumps(full, ensure_ascii=True, separators=(',', ':')),
         'The %s Data Room, sealed for perfectnations.com (members only). Built by tools/build_data_room.py; do not edit.' % name)))
@@ -457,12 +398,8 @@ def main():
         '<div class="st-kpi"><b>%d</b><span>assets in the asset ledger, in %d classes</span></div>' % (len(al), len({r[0] for r in al})),
         '<div class="st-kpi"><b>%d</b><span>deals for %s in the PN Pipeline, and %d peer deals to price the next one against</span></div>' % (n_b, esc(name), n_p),
     ])
-    an_cards = ''.join(
-        '<article class="dr-an__c"><p class="dr-an__n">%02d</p><h3 class="dr-an__h">%s</h3><div class="dr-an__b" data-an="%d">'
-        '<p class="dr-an__lk"><span></span><span></span><span></span>%s</p></div></article>'
-        % (i + 1, esc(h), i, '<em>The finding, the chart and the guideline in the Deal Maker Portal</em>') for i, h in enumerate(an_heads))
-    tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (h, t, n) for h, t, n in ([
-        ('dr-an', 'Analysis', len(an_heads))] if an_heads else []) + [
+    tabs = ''.join('<a class="st-tab" href="#%s">%s%s</a>' % (h, t, ('<em>%s</em>' % n) if n != '' else '') for h, t, n in ([
+        ('dr-an', 'The recommendation', '')] if rec_free else []) + [
         ('dr-cap', 'Capital committed', len(cap)), ('dr-ll', 'The Living Line', len(ll_free)),
         ('dr-al', 'The Asset Ledger', len(al)), ('dr-pl', 'The PN Pipeline', len(pl))])
     nav = ('<a class="st-chip" href="%s">The %s Blueprint</a><span class="st-chip" aria-current="page">Data Room</span>'
@@ -485,7 +422,7 @@ def main():
                 {'nav': nav, 'icon': ICON, 'kpis': kpis, 'ratings': ratings(d), 'tabs': tabs, 'n-cap': str(len(cap)), 'n-al': str(len(al)),
                  'capbtn': btns(cnt['cap'], cap_lab, len(cap)), 'albtn': btns(cnt['al'], al_lab, len(al)),
                  'plbtn': btns(cnt['pl'], pl_lab, len(pl)), 'sets': setcards, 'data': page_data,
-                 'an': an_cards, 'n-an': words(len(an_heads)).capitalize()}, rootid)
+                 'an': rec_free}, rootid)
     out = os.path.join(ROOT, 'pages', 'data-room-%s.html' % slug)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
