@@ -1911,12 +1911,13 @@ def record_formal(d):
     return (
         '<section class="bpx-band bpx-lg bpf-rec" id="bp-record" aria-labelledby="bp-rec-h"><div class="bpx-in">'
         '<div class="bpx-head bpf-rec__head"><div>%s<h2 class="bpx-h2" id="bp-rec-h">%s</h2></div>'
-        '<div><p class="bpx-lead">%s landmarks in how %s finances its future, from %s to %s, each with its source.</p>'
+        '<div><p class="bpx-lead">%s</p>'
         '<a class="bpx-link" href="https://perfectnations.com/capital-architecture/" target="_blank" rel="noopener noreferrer">Capital Architecture</a></div></div>'
         '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p><ol class="bpf-tl bpx-rail" data-n="%d">%s</ol>'
         '</div></section>'
         % (step_eb('02', 'Capital', 'The laurels', 'The %s Record' % name), ent(c.get('heading') or 'The record of %s.' % name),
-           WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last),
+           ent(c['lead']) if c.get('lead') else '%s landmarks in how %s finances its future, from %s to %s, each with its source.' % (
+               WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last)),
            WORDS[len(items)].lower() if len(items) < len(WORDS) else len(items), len(items), ''.join(lis)))
 
 
