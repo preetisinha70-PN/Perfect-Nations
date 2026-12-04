@@ -46,7 +46,7 @@ Last weekly review: 4 December 2026.
 - **Ministry of Finance:** the Mid-Year Fiscal Position Report 2026 and the third-quarter debt bulletin; Domestic Dollar Bonds 2026 (offer document of 12 October 2026 and pre-bid meeting of 16 October 2026 on the Ministry’s listing; results not yet read).
 
 ## Open gaps
-- The seven standards could not be re-read at source: the World Bank data pages and Our World in Data do not open in these reviews, and the World Bank API did not open on 4 December 2026. Energy (31% cook with clean fuels and technology, World Bank, 2024) sets Coverage at 31.
+- The six World Bank tiles were re-read at the World Bank API on 4 December 2026 (data last updated 11 November 2026): no newer value than those shown (food insecurity 10.1%, 2024; safely managed drinking water 46.9%, 2024; urban slums 44.7%, 2022; clean cooking 31%, 2024; learning poverty 14.8%, 2015; below US$8.30 a day 53.3%, 2019). The WHO service coverage index (Health) was not re-read: Our World in Data does not open in these reviews. Energy (31% cook with clean fuels and technology, World Bank, 2024) sets Coverage at 31.
 - The 92% lower-secondary completion figure in the hero is not yet read at a primary source.
 - No water, shelter or education enterprise verified yet. Community-based organisations that run rural water supply schemes and levy tariffs in Anuradhapura and Polonnaruwa are named in an ADB working paper of June 2020 (https://www.adb.org/sites/default/files/publication/613116/sawp-071-women-entrepreneurship-rural-water-supply-sri-lanka.pdf), not yet confirmed as operating now.
 - The series amounts of the bonds issued in the December 2024 exchange (the Ministry’s final-results release is a scanned document).

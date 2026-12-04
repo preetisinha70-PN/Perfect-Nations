@@ -75,7 +75,7 @@ Furthest from reach: Energy (99%). Of Central Africans still cook without clean 
 - No CAR-specific primary page found for the Global Fund, Gavi or the European Union; the IFAD Executive Board document EB 2025/146/R.7 did not open.
 - Funding received against the 2026 Humanitarian Response Plan not read at source.
 - No enterprise yet for shelter, education or health.
-- The seven standards and the asset figures were not re-read at source on 16 November 2026, nor on 4 December 2026 (the World Bank API did not open).
+- The six World Bank tiles were re-read at the World Bank API on 4 December 2026 (data last updated 11 November 2026): no newer value than those shown (food insecurity 88.1%, 2022; safely managed drinking water 6.2%, 2024; safely managed sanitation 13.5%, 2024; clean cooking 1%, 2024; lower secondary completion 8.9%, 2016; below US$3.00 a day 71.6%, 2021). The WHO service coverage index (Health) and the asset figures were not re-read.
 
 Last weekly review: 4 December 2026.
 
