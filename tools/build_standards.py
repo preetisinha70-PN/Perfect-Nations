@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
 import concepts as CONCEPTS  # noqa: E402  (the Concepts Perfect Nations proposes, tools/concepts.py)
-VERSION = '1.5'  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
+VERSION = '1.6'  # 1.6: only finance instruments are Solutions; the rest are AI innovations, robotics, innovations and innovative enterprises, in a band named What works (Preeti Sinha, Founder, 5 Dec 2026)  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -65,6 +65,45 @@ ICONS = {
 DEFAULT_ICON = ('<svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4"><circle cx="24" cy="24" '
                 'r="15"/></svg>')
 
+
+
+# v1.6 (Preeti Sinha, Founder, 5 Dec 2026): "I don't want to call these solutions, I want to call these AI innovations or
+# innovative enterprises or social enterprises." Only finance instruments keep the word Solution. Shared with
+# tools/build_innovators.py, so both pages name each item the same way.
+AI_RX = re.compile(r'\bAI\b|artificial intelligence|machine learning|computer vision|chatbot', re.I)
+ROBOT_RX = re.compile(r'\bdrones?\b|\brobot', re.I)
+LABELS = ['Finance solution', 'AI innovation', 'Robotics', 'Innovation', 'Innovative enterprise', 'Social enterprise', 'Public programme']
+PLURAL = {'Finance solution': 'Finance solutions', 'AI innovation': 'AI innovations', 'Robotics': 'Robotics',
+          'Innovation': 'Innovations', 'Innovative enterprise': 'Innovative enterprises',
+          'Social enterprise': 'Social enterprises', 'Public programme': 'Public programmes'}
+
+
+def label_of(item):
+    """The label a visitor reads for one item of a standard's list: Finance solution, AI innovation, Robotics, Innovation
+    or Innovative enterprise (a `label_as` field in the data overrides it)."""
+    if item.get('label_as') in LABELS:
+        return item['label_as']
+    k = item.get('kind')
+    if k == 'Finance':
+        return 'Finance solution'
+    if k == 'Enterprise':
+        return 'Innovative enterprise'
+    words = ' '.join([item.get('name', ''), item.get('how', '')])
+    if AI_RX.search(words):
+        return 'AI innovation'
+    if ROBOT_RX.search(words):
+        return 'Robotics'
+    return 'Innovation'
+
+
+def lslug(label):
+    return re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-')
+
+
+def count_of(n, label):
+    if label == 'Robotics':
+        return '%d in robotics' % n
+    return '%d %s' % (n, (PLURAL[label] if n != 1 else label).lower().replace('ai ', 'AI '))
 
 def esc(s):
     """HTML-escape, curl straight apostrophes, and write every non-ASCII character as an entity."""
@@ -140,7 +179,9 @@ def build(slug):
             if r.get('slug') in nations:
                 r.setdefault('where', nation_name(nations[r['slug']]))
         sols.append(r)
-    kinds = [k for k in ('Finance', 'Technology', 'Enterprise') if any(s['kind'] == k for s in sols)]
+    for r in sols:
+        r['label'] = label_of(r)
+    kinds = [k for k in LABELS if any(s['label'] == k for s in sols)]
     sol_rows = []
     for i, s in enumerate(sols, 1):
         where = esc(s.get('where', ''))
@@ -153,13 +194,13 @@ def build(slug):
             '<td class="r">%s<span class="st-sm">%s</span></td>'
             '<td class="n"><span class="%s">%s</span><span class="st-sm">%s</span></td>'
             '<td><a class="st-src" href="%s" target="_blank" rel="noopener">%s</a></td></tr>'
-            % (s['kind'].lower(), esc(s['name']), esc(s.get('how', '')), s['kind'].lower(), esc(s['kind']), where,
+            % (lslug(s['label']), esc(s['name']), esc(s.get('how', '')), s['kind'].lower(), esc(s['label']), where,
                esc(s.get('year', '')), fig_cls, esc(s.get('figure', '')), esc(s.get('label', '')),
                esc(s.get('url', '')), esc(s.get('source', ''))))
     kind_btns = ['<button type="button" class="st-f" data-k="all" aria-pressed="true">All<em>%d</em></button>' % len(sols)]
     for k in kinds:
         kind_btns.append('<button type="button" class="st-f" data-k="%s" aria-pressed="false">%s<em>%d</em></button>'
-                         % (k.lower(), k, sum(1 for s in sols if s['kind'] == k)))
+                         % (lslug(k), PLURAL[k], sum(1 for s in sols if s['label'] == k)))
 
     # ---- the deals ----
     rx, rxn = re.compile(std['match'], re.I), re.compile(std['not'], re.I) if std.get('not') else None
@@ -296,13 +337,13 @@ def build(slug):
         '<div class="st-kpi"><b>%s</b><span>%s</span><a href="%s" target="_blank" rel="noopener">%s</a></div>'
         % (esc(gap['figure']), esc(gap['label']), esc(gap['url']), esc(gap['source'])),
         '<div class="st-kpi"><b>%d</b><span>%s deals on record, in %d nations</span></div>' % (len(deals), lower, len(dnat)),
-        '<div class="st-kpi"><b>%d</b><span>Solutions proven: %s</span></div>'
-        % (len(sols), ', '.join('%d %s' % (sum(1 for s in sols if s['kind'] == k), k.lower()) for k in kinds)),
+        '<div class="st-kpi"><b>%d</b><span>proven: %s</span></div>'
+        % (len(sols), ', '.join(count_of(sum(1 for s in sols if s['label'] == k), k) for k in kinds)),
         '<div class="st-kpi"><b>%d</b><span>nations where %s is the standard furthest from reach</span></div>'
         % (furthest, lower),
     ])
     tabs = ''.join('<a class="st-tab" href="#st-%s">%s<em>%d</em></a>' % (k, t, n) for k, t, n in [
-        ('solutions', 'Solutions', len(sols)), ('deals', 'Deals', len(deals)), ('investors', 'Investors', len(league)),
+        ('solutions', 'What works', len(sols)), ('deals', 'Deals', len(deals)), ('investors', 'Investors', len(league)),
         ('nations', 'Nations', len(rows))])
 
     d = std['updated'].split('-')
