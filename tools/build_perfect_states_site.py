@@ -87,7 +87,7 @@ def open_states():
     return out
 
 
-# The logo (Preeti Sinha, Founder, 3 Dec 2026): the Perfect Nations cup, laurels and seven stars, drawn in ivory on Old
+# The logo (Preeti Sinha, Founder, 3 Dec 2026): the Perfect Nations cup, laurels and stars, drawn in ivory on Old
 # Glory Blue, so Perfect States reads as one family with Perfect Nations. tools/perfect_states_logo.svg is the source;
 # it is written to assets/ps-logo.svg and favicon.svg.
 LOGO = (ROOT / 'tools' / 'perfect_states_logo.svg').read_text(encoding='utf-8')
@@ -400,7 +400,7 @@ def signup(h='h2'):
     <div>
       <p class="ps-nl__k">The Wednesday letter</p>
       <%s id="ps-nl-h">Perfect States, every Wednesday.</%s>
-      <p>One letter a week, at 9 in the morning Eastern: what the state blueprints show about the seven basic standards of living, and what changed.</p>
+      <p>One letter a week, at 9 in the morning Eastern: what the state blueprints show about the BASE standards, and what changed.</p>
     </div>
     <form class="ps-nl__f" method="post" action="%s" data-reach-form novalidate>
       <label class="ps-skip" for="ps-nl-email">Your email</label>
@@ -418,7 +418,7 @@ def footer(states):
   <div class="ps-ft__in">
     <div class="ps-ft__b">
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
-      <p>Seven basic standards of living for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
+      <p>The BASE standards for every American: food, water, shelter, energy, education, health and a livelihood, state by state, in the wealthiest nation on earth.</p>
     </div>
     <div><p class="ps-ft__k">Perfect States</p><ul><li><a href="/#pnus-list">The 50 state blueprints</a></li><li><a href="/statehouse-wire/">The Statehouse Wire</a></li><li><a href="/about/">About Perfect States</a></li><li><a href="/contact/">Contact Perfect States</a></li></ul></div>
     <div><p class="ps-ft__k">Perfect Nations</p><ul>
@@ -506,12 +506,12 @@ def about():
     return '''<section class="ps-404 ps-about">
   <p class="ps-404__k">About Perfect States</p>
   <h1>Perfect States</h1>
-  <p class="ps-about__t">Seven basic standards of living for every American.</p>
+  <p class="ps-about__t">The BASE standards for every American.</p>
   <p>The United States is the wealthiest nation on earth and its largest economy. Perfect States asks a simple question of each of the fifty states: what would it take for every resident to have food, water, shelter, energy, education, health and a livelihood?</p>
   <h2>A blueprint for each state.</h2>
   <ol>
     <li><b>Strengths.</b> What the state already owns: its land, water, funds, universities and, above all, its people.</li>
-    <li><b>The seven standards.</b> Where residents stand on each one, measured from official sources. Where no official measure is published, the page says so.</li>
+    <li><b>The BASE standards.</b> Where residents stand on each one, measured from official sources. Where no official measure is published, the page says so.</li>
     <li><b>Proposals.</b> The steps, in order, that would secure every standard for everyone, built on what the state already invests.</li>
   </ol>
   <h2>Every figure sourced.</h2>
@@ -522,7 +522,7 @@ def about():
     <div>
       <p class="ps-founder__n">Preeti Sinha</p>
       <p class="ps-founder__r">Founder, Perfect States</p>
-      <p>Preeti Sinha founded Perfect States to ask one question of every state: what would it take for every resident to have the seven basic standards of living? She also founded Perfect Nations, which asks the same question of every nation.</p>
+      <p>Preeti Sinha founded Perfect States to ask one question of every state: what would it take for every resident to have the BASE standards? She also founded Perfect Nations, which asks the same question of every nation.</p>
       <p>She has spent thirty years in finance. She began in investment banking at JP Morgan, Lehman Brothers, HSBC and Rabobank. At the African Development Bank she managed the thirteenth replenishment of the African Development Fund, which raised US$7.3 billion from 27 countries. From 2021 to 2024 she led the United Nations Capital Development Fund in New York as its Executive Secretary.</p>
       <ul class="ps-founder__f">
         <li><b>30 years</b> in finance</li>
@@ -532,7 +532,7 @@ def about():
     </div>
   </div>
   <h2>A subsidiary of Perfect Nations LLC.</h2>
-  <p>Perfect States is a subsidiary of Perfect Nations LLC. <a href="%s/">Perfect Nations</a> works with nations around the world on the same seven standards.</p>
+  <p>Perfect States is a subsidiary of Perfect Nations LLC. <a href="%s/">Perfect Nations</a> works with nations around the world on the same the BASE standards.</p>
   <div class="ps-about__ctas"><a class="ps-404__b" href="/">See all 50 states</a> <a class="ps-404__b ps-404__b--line" href="/contact/">Contact Perfect States</a></div>
 </section>''' % (PN, PN)
 
@@ -707,7 +707,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 <section class="psw" aria-label="The Statehouse Wire">
   <div class="psw-cs" role="group" aria-label="Show">%s</div>
   %s
-  <p class="psw-note">Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the seven basic standards of living, is on its blueprint.</p>
+  <p class="psw-note">Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the BASE standards, is on its blueprint.</p>
 </section>
 <script>(function(){
   var chips = document.querySelectorAll('.psw-c');
@@ -736,19 +736,19 @@ def main():
               '<select id="ps-pick-s" name="state"><option value="">Choose a state</option>%s</select>'
               '<button type="submit">Open</button></div></form>\n      ' % opts)
     home = home.replace('<p class="pnfx-openk">', picker + '<p class="pnfx-openk">', 1)
-    write('index.html', document('/', 'Perfect States | Seven basic standards of living for every American',
-                                 'What each of the 50 American states owns, what seven basic standards of living cost for every resident, '
+    write('index.html', document('/', 'Perfect States | The BASE standards for every American',
+                                 'What each of the 50 American states owns, what the BASE standards cost for every resident, '
                                  'and the steps that secure them. A Perfect Nations platform.', home, states))
     for slug, name in states:
         page = strip_banner((PAGES / ('us-%s.html' % slug)).read_text(encoding='utf-8'))
         m = re.search(r'<p class="pnst-line">(.*?)</p>', page, re.S)
         line = text_of(m.group(1)) if m else ''
-        desc = ('%s Perfect %s: what the state owns, what seven basic standards of living cost for every resident, '
+        desc = ('%s Perfect %s: what the state owns, what the BASE standards cost for every resident, '
                 'and the steps that secure them.' % (line, name)).strip()
         write('%s/index.html' % slug, document('/%s/' % slug, 'Perfect %s | Perfect States' % name, desc, page, states))
         urls.append('/%s/' % slug)
-    write('about/index.html', document('/about/', 'About Perfect States | Seven basic standards of living for every American',
-                                       'Perfect States asks what it would take for every resident of each of the fifty states to have seven basic standards of living.',
+    write('about/index.html', document('/about/', 'About Perfect States | The BASE standards for every American',
+                                       'Perfect States asks what it would take for every resident of each of the fifty states to have the BASE standards.',
                                        about(), states))
     urls.append('/about/')
     write('contact/index.html', document('/contact/', 'Contact Perfect States', 'Write to Perfect States about a state blueprint, a briefing or a partnership.', contact(), states))
