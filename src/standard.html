@@ -18,6 +18,9 @@ v1.2 (29 Nov 2026), Preeti Sinha, Founder: the seven standards are BASE, Basic S
 v1.5 (3 Dec 2026), Preeti Sinha, Founder: Perfect Capita and BASE are one page in the header and footer: the word BASE
   at the start of the strip of standards opens BASE on the Perfect Capita page (/perfect-capita/#pq-base).
 Ground: Earthrise profile, ivory data, Earthrise Depth close. Gold only for actions and sourced money figures.
+v1.6 (Preeti Sinha, Founder, 5 Dec 2026): "I don't want to call these solutions, I want to call these AI innovations
+  or innovative enterprises or social enterprises." Only finance instruments are Finance solutions; the rest are AI
+  innovations, Robotics, Innovations and Innovative enterprises; the band is What works.
 =========================================================================== -->
 <style>
 #__ROOTID__{
@@ -292,15 +295,15 @@ body.admin-bar #__ROOTID__ .st-tabs{ top:32px; }
     <div class="st-in">
       <div class="st-hrow">
         <div>
-          <p class="st-k">Solutions</p>
+          <p class="st-k">What works</p>
           <h2 class="st-h2" id="st-solutions-h">Proven for __LOWER__.</h2>
-          <p class="st-sub">Finance, technology and enterprise already at work, each with the nation, the year, the figure and the source. No forecasts.</p>
+          <p class="st-sub">Finance solutions, AI innovations and enterprises already at work, each with the nation, the year, the figure and the source. No forecasts.</p>
         </div>
-        <div class="st-tools" role="group" aria-label="Filter the Solutions"><!--pn:kinds--></div>
+        <div class="st-tools" role="group" aria-label="Filter what works"><!--pn:kinds--></div>
       </div>
       <div class="st-tw">
         <table class="st-t" id="st-sol">
-          <thead><tr><th>Solution</th><th>Type</th><th>Proven in</th><th class="n">Figure</th><th>Source</th></tr></thead>
+          <thead><tr><th>What works</th><th>Type</th><th>Proven in</th><th class="n">Figure</th><th>Source</th></tr></thead>
           <tbody><!--pn:solutions--></tbody>
         </table>
       </div>
@@ -393,7 +396,7 @@ body.admin-bar #__ROOTID__ .st-tabs{ top:32px; }
   function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
 
   /* the Solutions, by type */
-  var kinds = root.querySelector('[aria-label="Filter the Solutions"]');
+  var kinds = root.querySelector('[aria-label="Filter what works"]');
   if (kinds) {
     kinds.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) { return; }
