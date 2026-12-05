@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / 'tools' / 'mandates'
 PAGES = ROOT / 'pages'
-VERSION = '2.3'  # v2.3: Kenya, priced (floors/kenya.md, audited 25 Nov 2026) and locked like Barbados; the Sovereign Mandate links to contact/?about=commission
+VERSION = '2.4'  # 2.4: the turning word ends "every standard", and the Sovereign chip reads "Every BASE standard below 100%" (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # v2.3: Kenya, priced (floors/kenya.md, audited 25 Nov 2026) and locked like Barbados; the Sovereign Mandate links to contact/?about=commission
 # v2.2: v2.2: shared on request: the site shows the hero and a request dialog (Preeti Sinha, Founder, 24 Nov 2026)
 # v2.1: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
 KINDS = {
@@ -54,7 +54,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          'family=Barlow+Semi+Condensed:wght@400;500;600&amp;display=swap" rel="stylesheet">')
 
 
-# The seven stars of the logo, left to right, as the blueprints draw them (tools/build_nations.py STARS):
+# The stars of the logo, left to right, as the blueprints draw them (tools/build_nations.py STARS):
 # (standard, star of the logo kit, centre x, centre y, the crown). Food is the larger centre star.
 STARS = [('Water', 0, 69.5, 171.2, False), ('Shelter', 1, 138.3, 114.2, False), ('Energy', 2, 219.7, 77.2, False),
          ('Food', 3, 319.6, 75.9, True), ('Education', 4, 420.2, 77.2, False), ('Health', 5, 501.6, 114.2, False),
@@ -63,7 +63,7 @@ STAR_T = 'translate(43.0 30.0) scale(1.85) translate(-105.9 -19.8)'
 
 
 def stars(slug):
-    """The seven stars of the logo, each filled with gold to the nation's coverage on that standard, as published on
+    """The stars of the logo, each filled with gold to the nation's coverage on that standard, as published on
     its blueprint (data/<slug>.json, guarantees). The standard furthest from reach carries the pulsing ring."""
     kit = (PAGES / 'home-logo-kit.html').read_text(encoding='utf-8')
     g = {('Livelihood' if x['name'].startswith('Livelihood') else x['name']): x
@@ -85,7 +85,7 @@ def stars(slug):
                     % (' class="%s"' % cls if cls else '', cx, ly, name.upper(), cx, vy, g[name]['display']))
     k = [s for s in STARS if s[0] == far][0]
     ring = '<circle class="md-far" cx="%s" cy="%s" r="%d"/>' % (k[2], k[3], 44 if k[4] else 27)
-    label = ('%s: the seven stars of the logo, one for each basic standard of living, each filled with gold to its '
+    label = ('%s: the stars of the logo, one for each BASE standard, each filled with gold to its '
              'coverage: %s. %s is furthest from reach.' % (NAMES[slug], ', '.join('%s %s' % (s[0], g[s[0]]['display']) for s in STARS), far))
     return ('<svg class="md-stars" viewBox="0 8 640 250" role="img" aria-label="%s" focusable="false"><defs>%s</defs>%s<g transform="%s">%s</g>%s</svg>'
             % (label, ''.join(defs), ring, STAR_T, ''.join(use), ''.join(text)))
@@ -175,7 +175,7 @@ def build(slug, standalone=None, links=None, full=False):
                   'opens a dialog to contact@perfectnations.com; the rest is not in this file (Preeti Sinha, Founder:\n'
                   '"I am not ready to share these for free yet"). Built %s.\n'
                   'v2.0 (24 Nov 2026): lighter and livelier in the same look: the answer in one gold figure that counts up, the\n'
-                  'live tape of the nation\'s deals, the seven stars of the logo filling to each standard, deal tombstones that turn\n'
+                  'live tape of the nation\'s deals, the stars of the logo filling to each standard, deal tombstones that turn\n'
                   'over, steps on a drawn gold line, tap to open, a light that follows the cursor, rows that swipe on phones (Preeti\n'
                   'Sinha, Founder: "I find the whole site a bit word heavy ... Less wordy"; "Okay, let\'s go live").\n'
                   'v1.1 (24 Nov 2026): the section links keep their width on phones (they overlapped), and the theme no longer\n'

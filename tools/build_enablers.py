@@ -21,7 +21,7 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, plain, SVG, LIMIT  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 
-VERSION = '1.1'  # 1.1: BASE in the strip opens Perfect Capita (3 Dec 2026)
+VERSION = '1.2'  # 1.2: the lead reads "the ground the BASE standards stand on" (Preeti Sinha, Founder, 5 Dec 2026: reduce any emphasis on seven).  # 1.1: BASE in the strip opens Perfect Capita (3 Dec 2026)
 ASOF = '2026-11-29'
 ICON = SVG % ('<path d="M6 40h36"/><path d="M10 40V30h28v10"/><path d="M14 30V22h20v8"/><path d="M18 22v-8h12v8"/>')
 
