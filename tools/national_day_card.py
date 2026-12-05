@@ -85,7 +85,7 @@ def card(slug, fonts):
             '<svg width="%.0f" height="%.0f" viewBox="0 0 %.1f %.1f"><path d="%s" fill="rgba(227,194,88,.09)" stroke="#E3C258" stroke-width="2.4" stroke-linejoin="round"/></svg>'
             '<div class="m">Perfect Nations&#174;</div><div class="cal"><b>%d</b><i>%s</i></div>'
             '<div class="k">%s</div><h1>%s,<br><em>%s.</em></h1>'
-            '<p>Perfect Nations honours %s and its people. Our blueprint shows what %s owns, and how it can secure seven basic standards of living for all.</p>'
+            '<p>Perfect Nations honours %s and its people. Our blueprint shows what %s owns, and how it can secure the BASE standards for all.</p>'
             '<div class="u">Read <b>Perfect %s</b> &#183; %s</div></div></body></html>'
             % (font_css(fonts), CSS, w, h, v, ow, oh, ow, oh, d, nd['day'], MONTH[nd['month'] - 1], kicker, greet,
                escape(name), honour, escape(the_name(name)), escape(name), escape(short)))

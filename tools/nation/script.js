@@ -17,7 +17,7 @@
        a Solution reads 01 The challenge, 02 What Perfect Nations advises; the Solution for the nation reads
        01 The challenge, 02 The deal, 03 What Perfect Nations advises (as tools/build_nations.py writes them).
      - On load it reads data/<nation>.json (raw.githubusercontent.com, then jsDelivr) for the nation line and
-       the figures at a glance, the seven stars, the register, the record, the assets, the enterprises and
+       the figures at a glance, the stars, the register, the record, the assets, the enterprises and
        the Newswire.
      - Near the Solutions it reads data/solutions-by-nation.json and data/state-of-nations.json for the
        Solution for this nation and every State of Nations Solution about it.
@@ -148,7 +148,7 @@
     l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap'; document.head.appendChild(l);
   }, '600px 0px');
 
-  /* ---------- the seven stars: a star opens its figure and source in the card beneath ---------- */
+  /* ---------- the stars: a star opens its figure and source in the card beneath ---------- */
   var sky = q('.bpx-stars'), stars = sky ? sky.querySelectorAll('.bpx-star') : [];
   function starAt(pos) { for (var s = 0; s < stars.length; s++) if (+stars[s].getAttribute('data-pos') === pos) return stars[s]; return null; }
   function pick(i) {
@@ -210,7 +210,7 @@
     var on = sky && sky.querySelector('.bpx-star.is-on');
     pick(on ? +on.getAttribute('data-i') : ORDER.indexOf(bind));
     var t3 = q('.bpx-t[href="#bp-pc"] .bpx-t__q');
-    if (t3 && bind) t3.textContent = 'Seven basic standards of living, star by star. ' + lab(bind) + ' is furthest from reach today.';
+    if (t3 && bind) t3.textContent = 'The BASE standards, star by star. ' + lab(bind) + ' is furthest from reach today.';
     return bind;
   }
 

@@ -294,7 +294,7 @@ def record(doc):
         '<div class="pca-rec__foot"><button class="pca-btn pca-btn--line pca-more-n" type="button" '
         'aria-expanded="false" hidden>Show all nations</button></div></div></section>'
         % (ent(r['eyebrow']), '{:,}'.format(r['count']), r['nations'], '{:,}'.format(multi), pi,
-           read_more(['Closing it brings private capital to the seven basic living standards.', ent(r['note'])]), bars, nats))
+           read_more(['Closing it brings private capital to the BASE standards.', ent(r['note'])]), bars, nats))
 
 
 def funders(doc):
@@ -393,7 +393,7 @@ v6.2: each of the 13 families pairs the finance with the AI that makes it work: 
 family line, and the toolkit lead says so first (Preeti Sinha, Founder, 24 Nov 2026).
 v6.3: a new instrument designed by Perfect Nations, the Sovereign AI Dividend Fund, in Equity and funds after the
 Sovereign Wealth Fund: a nation that offers its land, energy, water and spectrum to AI data centres takes a share of
-their gains into a ring-fenced fund that finances the seven standards and a dividend for every citizen, after Alaska's
+their gains into a ring-fenced fund that finances the BASE standards and a dividend for every citizen, after Alaska's
 Permanent Fund (Preeti Sinha, Founder, 24 Nov 2026, after Peter Diamandis's proposal for a per-citizen
 dividend in exchange for public inputs).
 v6.4: Who finances the Living Line grows from six networks to fifteen sources of capital in three families: public

@@ -123,7 +123,7 @@ def living_line(d, private):
     ll = private.get('living_line') or {}
     sumd = None
     if ll:
-        sumd = {'figs': [[esc(ll['perfect_capita']), 'a person a year: the cost of the seven standards for one citizen'],
+        sumd = {'figs': [[esc(ll['perfect_capita']), 'a person a year: the cost of the BASE standards for one citizen'],
                          [esc(ll['price']), 'a year: the price of the Living Line for every citizen'],
                          [esc(ll['gap']), 'a year at most: the Gap, %s' % esc(ll['gap_share'])]],
                 'notes': [esc(n) for n in ll.get('notes') or []] + [esc('Population %s; %s.' % (ll['population'], ll['currency']))]}
