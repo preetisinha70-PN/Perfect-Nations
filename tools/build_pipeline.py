@@ -123,7 +123,7 @@ def main():
             lines.append({
                 'id': '%s-%d' % (slug, k), 'kind': 'more',
                 'nation': v['nation'], 'slug': slug, 'region': REGIONS[b['region']],
-                # more-solutions.json writes "Livelihoods"; the seven standards say "Livelihood"
+                # more-solutions.json writes "Livelihoods"; the BASE standards say "Livelihood"
                 'standard': {'Livelihoods': 'Livelihood'}.get(c['standard'], c['standard']),
                 'finance': c['finance'], 'title': plain(c['title']),
                 'challenge': plain(c['challenge']), 'advises': plain(c['advises']),

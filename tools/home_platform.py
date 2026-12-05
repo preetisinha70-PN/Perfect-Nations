@@ -209,7 +209,7 @@ def build():
     # the search index: [label, url, kind, order, extra words]
     ix = []
     for s, v in stds.items():
-        ix.append([s, 'https://perfectnations.com/%s/' % s.lower(), 'BASE %d &#183; %d deals' % (v['no'], std_deals[s]), 0,
+        ix.append([s, 'https://perfectnations.com/%s/' % s.lower(), 'BASE &#183; %d deals' % std_deals[s], 0,
                    v['line'] + ' base ' + v.get('sdg', '').lower()])
     enb = di.load_json('data/enablers.json')
     n_enb = sum(1 for x in deals if x['enabler'])
@@ -224,7 +224,7 @@ def build():
         ix.append([x['name'], 'https://perfectnations.com/innovators/#%s' % x['slug'],
                    'Innovator &#183; %s' % ', '.join(s for s in di.STANDARDS if s in x['standards']), 2,
                    ' '.join([x.get('where', '')] + list(x.get('tech', [])) + [x['org']]).lower()])
-    for label, url, words in [('BASE: the seven standards', 'food', 'base basic standards for everyone seven standards sdgs pillars'),
+    for label, url, words in [('The BASE standards', 'food', 'base basic standards for everyone sdgs pillars'),
                               ('The Pipeline', 'pipeline', 'pipeline coming to market issuance eurobonds refinancing maturities swaps guarantees comparable deals'),
                               ('League Tables', 'league-tables', 'rankings ranked league funders investors'),
                               ('Funder Profiles', 'funders', 'funders investors directory profiles'),
@@ -239,9 +239,9 @@ def build():
 
     tiles = []
     for s, v in stds.items():
-        tiles.append('<a class="pp-tile" href="https://perfectnations.com/%s/"><i>%s</i><em>BASE %d</em><strong>%s</strong>'
+        tiles.append('<a class="pp-tile" href="https://perfectnations.com/%s/"><i>%s</i><em>BASE</em><strong>%s</strong>'
                      '<b>%s</b><small>%s</small><span>%d deals &#183; %d Solutions</span></a>'
-                     % (s.lower(), ICONS.get(s.lower(), ''), v['no'], s, esc(v['gap']['figure']), esc(v['gap']['label']),
+                     % (s.lower(), ICONS.get(s.lower(), ''), s, esc(v['gap']['figure']), esc(v['gap']['label']),
                         std_deals[s], len(v['solutions'])))
 
     feat = ['zipline', 'digital-green', 'sun-king', 'water-org']
@@ -269,7 +269,9 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.6 - 2026-12-02\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.7 - 2026-12-05\n'
+        'v1.7 (homepage v16.16, Preeti Sinha, Founder, 5 Dec 2026: "reduce any emphasis on 7 or seven standards"): the tiles\n'
+        '  read BASE, with no number, and the heading reads "The BASE standards. A market in each."\n'
         'v1.6 (homepage v16.11, 2 Dec 2026): the search ends with "Every deal and mention of" the words typed, which opens\n'
         '  /search/?q=, and Return opens it (Preeti Sinha, Founder: "The search button is not doing anything when I hit return").\n'
         'v1.5 (homepage v16.1, 2 Dec 2026): the eyebrow reads "The development finance platform", the words of the hero.\n'
@@ -285,7 +287,7 @@ def build():
         '  innovator in the search.\n'
         'v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the home page and the overall\n'
         '  website in the model of PitchBook". One search across every nation, funder and standard; the platform in four\n'
-        '  numbers; the seven standards as data tiles; and the League Tables in brief. WRITTEN by tools/home_platform.py\n'
+        '  numbers; the BASE standards as data tiles; and the League Tables in brief. WRITTEN by tools/home_platform.py\n'
         '  (called by tools/build_home.py) from the deal index and the standard files; do not edit by hand.\n'
         '=========================================================================== -->\n'
         '<style>%s</style>\n'
@@ -305,10 +307,10 @@ def build():
         '    <div class="pp-kpis"><div class="pp-kpi"><b>%s</b><span>deals on record, each with its source</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>nations, each with a blueprint</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>funders profiled</span></div>'
-        '<div class="pp-kpi"><b>%d</b><span>Solutions proven across the BASE standards</span></div></div>\n'
+        '<div class="pp-kpi"><b>%d</b><span>finance solutions and innovations proven across BASE</span></div></div>\n'
         '  </div></div>\n'
         '  <div class="pp-body"><div class="pp-in">\n'
-        '    <div class="pp-row"><div><p class="pp-k">BASE &#183; Basic Standards for Everyone</p><h3 class="pp-h3">Seven standards of living. Seven markets.</h3></div>'
+        '    <div class="pp-row"><div><p class="pp-k">BASE &#183; Basic Standards for Everyone</p><h3 class="pp-h3">The BASE standards. A market in each.</h3></div>'
         '<a class="pp-more" href="https://perfectnations.com/food/">Open BASE &#8594;</a></div>\n'
         '    <div class="pp-std">%s</div>\n'
         '    <a class="pp-enb" href="https://perfectnations.com/enablers/"><em>+ Enablers</em><b>%s</b><span>development deals that build the '
