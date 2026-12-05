@@ -15,7 +15,7 @@ def W(date, title, url, source, highlight=''):
 
 
 WDI = 'World Bank, World Development Indicators (API, last updated 8 October 2026), accessed 10 November 2026: population 2025, ages 0 to 14 2025, land area and agricultural and forest land 2024, renewable fresh water per person 2022, natural resource rents 2021, renewable electricity output 2021, electricity access and clean cooking 2024.'
-STD = 'The seven standards: FAO food insecurity, WHO/UNICEF JMP water and sanitation, UN-Habitat urban slums, World Bank clean cooking, learning poverty and lower-secondary completion, and poverty headcounts (all via the World Bank); WHO UHC service coverage index, 2023.'
+STD = 'The BASE standards: FAO food insecurity, WHO/UNICEF JMP water and sanitation, UN-Habitat urban slums, World Bank clean cooking, learning poverty and lower-secondary completion, and poverty headcounts (all via the World Bank); WHO UHC service coverage index, 2023.'
 
 IMF_DZA_1 = 'https://www.imf.org/en/news/articles/2026/07/06/pr26236-algeria-imf-staff-completes-2026-article-iv-mission'
 IMF_DZA_2 = 'https://www.imf.org/en/news/articles/2026/09/21/pr26290-algeria-imf-concludes-2026-aiv-consultation'

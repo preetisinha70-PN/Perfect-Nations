@@ -384,8 +384,8 @@ def blueprint_panel(root, manifest_keys):
       </div>
       <div class="bps-b">
         <p class="bps-eb"><span class="bps-new">New website</span>Perfect States &middot; The United States of America</p>
-        <h2 class="bps-h" id="bp-ps-h">Seven basic standards of living for every American.</h2>
-        <p class="bps-t">Perfect Nations also works across the United States, on its own website, perfectstates.com. Each Perfect States blueprint shows where a state&rsquo;s residents stand on seven basic standards of living, what the state already owns, and the steps that would secure every standard for everyone, from Albany to Austin.</p>
+        <h2 class="bps-h" id="bp-ps-h">The BASE standards for every American.</h2>
+        <p class="bps-t">Perfect Nations also works across the United States, on its own website, perfectstates.com. Each Perfect States blueprint shows where a state&rsquo;s residents stand on the BASE standards, what the state already owns, and the steps that would secure every standard for everyone, from Albany to Austin.</p>
         <ul class="bps-facts">
           <li><b>%d</b><span>of 50 state blueprints open</span></li>
           <li><b>%d</b><span>investment stories on the state wire</span></li>

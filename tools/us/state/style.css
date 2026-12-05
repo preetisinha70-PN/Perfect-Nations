@@ -111,7 +111,7 @@
 #ROOT .pnst-as__mark{ position:absolute; right:16px; top:16px; width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle at 35% 30%,#12586A 0%,#0B3D45 60%,#082A30 100%); box-shadow:0 0 0 2px rgba(var(--grgb),.55); }
 #ROOT .pnst-as__mark svg{ width:38px; height:38px; fill:#E3C258; }
 
-/* ---------- 02 the seven standards and the county map ---------- */
+/* ---------- 02 the BASE standards and the county map ---------- */
 #ROOT .pnst-pc{ display:grid; gap:18px 36px; grid-template-columns:minmax(0,1fr); }
 @media (min-width:1000px){ #ROOT .pnst-pc{ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); align-items:start; } }
 #ROOT .pnst-stds{ margin:0; padding:0; list-style:none; border-top:1px solid var(--ihair); }
