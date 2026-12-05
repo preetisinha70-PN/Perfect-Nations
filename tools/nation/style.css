@@ -292,7 +292,7 @@
 #R .bpx-nw .bpx-showall{ margin:4px 0 8px; }
 #R .bpx-nw.is-js:not(.is-open) > .bpx-wire:not(#bp-wire-more) > li:nth-child(n+4){ display:none; }
 
-/* ---------- 03 Solutions (Earthrise Depth): the seven stars, the price, the Solutions ---------- */
+/* ---------- 03 Solutions (Earthrise Depth): the stars, the price, the Solutions ---------- */
 #R .bpx-pc__grid{ display:grid; gap:14px clamp(24px,4vw,64px); grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "sky" "rest"; align-items:center; }
 #R .bpx-pc__head{ grid-area:head; }
 #R .bpx-pc__sky{ grid-area:sky; display:flex; flex-direction:column; align-items:center; }
@@ -467,7 +467,7 @@
 #R .bpx-tier .bpx-btn{ margin-top:auto; align-self:flex-start; }
 #R .bpx-tier--top{ background:linear-gradient(170deg,rgba(227,194,88,.16) 0%,rgba(8,42,48,.5) 70%); border-color:rgba(var(--grgb),.6); box-shadow:0 18px 40px rgba(0,0,0,.25); }
 /* v15.2 the three mandates (Preeti Sinha, Founder, 24 Nov 2026): See the gap. Build one solution. Close
-   every gap. Each card opens with the seven stars of the logo: the Briefing outlines all seven, the Lab lights its one
+   every gap. Each card opens with the stars of the logo: the Briefing outlines all seven, the Lab lights its one
    standard, the Sovereign Mandate lights all seven. The stars light in turn as the band comes into view, and the bars
    of the Sovereign Mandate grow (no motion for visitors who ask for none). Phones: a swipe rail, with 01 See, 02 Build
    and 03 Close above it. */
@@ -789,7 +789,7 @@
      ivory: What we do, 02 Capital, 03 Solutions, Work with us; paper: 01 Assets, Already working, the Letter, the close.
    Type on light: headlines Earthrise, body ink, muted #5C696C, terracotta eyebrows; numbers, arrows, small numerals,
    outline buttons and active dots Earthrise; money a deep gold (#8C6A12). Gold stays for button fills, the logo
-   (always on Earthrise: the What we do tiles, the seal, the laurels on a disc, the seven stars on a panel) and the
+   (always on Earthrise: the What we do tiles, the seal, the laurels on a disc, the stars on a panel) and the
    money inside Earthrise cards. The Earthrise accent cards keep their light-on-dark variables (reset below). */
 #R .bpx-band:not(.bpx-hero){
   --fg:#10262B; --mut:#34464A; --dim:#5C696C; --hair:rgba(16,38,43,.13);
@@ -893,7 +893,7 @@
 #R .bpx-band:not(.bpx-hero) .bpx-ents h3{ color:#0B3D45; }
 #R .bpx-band:not(.bpx-hero) .bpx-ents a{ color:#0B3D45; }
 
-/* 03 Solutions: the seven stars of the logo on an Earthrise panel; the price, the figures and the Solutions on light */
+/* 03 Solutions: the stars of the logo on an Earthrise panel; the price, the figures and the Solutions on light */
 #R .bpx-band:not(.bpx-hero) .bpx-pc__def b{ color:#8A3A22; }
 #R .bpx-band:not(.bpx-hero) .bpx-pc__sky{
   padding:clamp(14px,1.8vw,24px) clamp(12px,1.6vw,22px) clamp(12px,1.4vw,18px); border-radius:22px;
