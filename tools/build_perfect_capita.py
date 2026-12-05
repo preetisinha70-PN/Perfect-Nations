@@ -42,7 +42,7 @@ def main():
     gold = re.search(r'<linearGradient id="pnk-gold".*?</linearGradient>', kit, re.S)
     stars = re.findall(r'<path id="pnk-s[0-6]"[^>]*/>', kit)
     if not gold or len(stars) != 7:
-        sys.exit('the seven stars or pnk-gold were not found in pages/home-logo-kit.html')
+        sys.exit('the stars or pnk-gold were not found in pages/home-logo-kit.html')
     if '<!--@STARS-KIT-->' not in html:
         sys.exit('the source has no <!--@STARS-KIT--> marker')
     html = html.replace('<!--@STARS-KIT-->', '    ' + gold.group(0) + ''.join(stars), 1)

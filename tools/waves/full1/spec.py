@@ -100,7 +100,7 @@ GAPS['algeria'] = [
 # ------------------------------------------------------------------ Benin
 REGISTER['benin'] = [
     W('P513143', 'Public Resource Management for Jobs and Growth', '30 September 2026', '$70M',
-      'Raises domestic revenue and makes public spending go further, so the budget can carry more of the seven standards itself.'),
+      'Raises domestic revenue and makes public spending go further, so the budget can carry more of the BASE standards itself.'),
     W('P510638', 'First Accelerated Economic Transformation and Jobs operation', '27 February 2026', '$200M',
       'Budget support for rules that open sectors to private investment, and for investment in people.', extra='Development policy financing'),
     W('P511454', 'Benin Youth Inclusion Project', '25 June 2025', '$41.3M',

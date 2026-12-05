@@ -1,7 +1,7 @@
 /* The three mandates of the ReDesign Studio, as a nation receives them (v2.2, 24 Nov 2026; v2.2: shared on request, see the end).
    v2.0: lighter (about a quarter of the words) and livelier, in the same look (Preeti Sinha, Founder:
    "Keep the overall current great style ... Less wordy"): the answer first in one gold figure that counts up, the live
-   tape of the nation's own deals, the seven stars of the logo filling to each standard, deal tombstones that turn over,
+   tape of the nation's own deals, the stars of the logo filling to each standard, deal tombstones that turn over,
    steps on a drawn gold line, tap to open for the detail, a soft light that follows the cursor, swipe rows on phones.
    Palette: Earthrise hero, ivory and paper reading bands, Earthrise Depth for the stars and the close, Lagoon for the
    structure. Gold only for actions, sourced money and the logo; terracotta for eyebrows on ivory and for the standard
@@ -65,7 +65,7 @@
 #R .md-chips li.is-far{ border-color:rgba(242,165,140,.55); color:var(--tcl); }
 #R .md-ill{ margin:clamp(18px,3vh,26px) 0 0; max-width:92ch; font-size:.78rem; line-height:1.45; color:var(--tvd); }
 
-/* the turning word: one word turns through the seven standards */
+/* the turning word: one word turns through the BASE standards */
 #R .md-slot{ display:inline-block; height:1.06em; overflow:hidden; vertical-align:bottom; color:var(--g); }
 #R .md-slot > span{ display:block; }
 #R .md-slot b{ display:block; height:1.06em; line-height:1.06em; font-weight:inherit; }
@@ -118,7 +118,7 @@
 #R .md-figs b{ display:block; margin-top:4px; font-family:var(--hd); font-size:1.16rem; font-weight:600; line-height:1.1; color:var(--ink); }
 #R .md-figs li > span{ display:block; margin-top:3px; font-size:.86rem; line-height:1.35; color:var(--im); }
 
-/* ---------- the seven stars of the logo, filling to each standard ---------- */
+/* ---------- the stars of the logo, filling to each standard ---------- */
 #R .md-starband{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr); gap:24px clamp(28px,4vw,56px); align-items:center; }
 #R .md-stars{ display:block; width:100%; max-width:640px; height:auto; overflow:visible; }
 #R .md-stars .md-star0{ fill:rgba(227,194,88,.14); stroke:rgba(227,194,88,.6); stroke-width:.5; }
