@@ -305,7 +305,7 @@ def build():
         '    <div class="pp-kpis"><div class="pp-kpi"><b>%s</b><span>deals on record, each with its source</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>nations, each with a blueprint</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>funders profiled</span></div>'
-        '<div class="pp-kpi"><b>%d</b><span>Solutions proven across the BASE standards</span></div></div>\n'
+        '<div class="pp-kpi"><b>%d</b><span>finance solutions and innovations proven across BASE</span></div></div>\n'
         '  </div></div>\n'
         '  <div class="pp-body"><div class="pp-in">\n'
         '    <div class="pp-row"><div><p class="pp-k">BASE &#183; Basic Standards for Everyone</p><h3 class="pp-h3">Seven standards of living. Seven markets.</h3></div>'
