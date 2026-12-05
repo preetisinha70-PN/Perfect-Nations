@@ -59,7 +59,7 @@ def dated(yr):
     return yr <= 2020
 
 
-# ---------------------------------------------------------------- the seven standards (strict measures)
+# ---------------------------------------------------------------- the BASE standards (strict measures)
 LINES = {'LIC': ('SI.POV.DDAY', 'US$3.00'), 'LMIC': ('SI.POV.LMIC', 'US$4.20'), 'UMIC': ('SI.POV.UMIC', 'US$8.30')}
 
 
@@ -268,13 +268,13 @@ def page_words(n, cov, lat, lng):
             ['The five sovereign assets on this page, walked through.',
              '%s, the standard furthest from reach, and the Gap, explained.' % bind,
              'The instruments that could close the Gap, shortlisted.', 'The path to market, outlined.'],
-            ['The asset ledger tested against your ministries’ own data.', 'Each of the seven standards costed in local prices.',
+            ['The asset ledger tested against your ministries’ own data.', 'Each of the BASE standards costed in local prices.',
              'One financing structure, drawn with your team.', 'A term sheet and the partners to approach.'],
             ['A full sovereign asset ledger, valued and verified.', 'Perfect Capita set and agreed with government, with a monitoring plan.',
              'The full structure: legal form, credit enhancement, guarantees and pricing.',
              'Taken to investors and development partners, through to close.']],
             'terms': 'For the Government of %s, its development partners and investors. Scope and fees are agreed in writing before any work begins.' % (n.get('gov') or name)},
-        'capita': {'pc_text': 'The yearly cost, per person, of lifting everyone above the Living Line in all seven basic living standards, set with %s in its own prices.' % name,
+        'capita': {'pc_text': 'The yearly cost, per person, of lifting everyone above the Living Line in all the BASE standards, set with %s in its own prices.' % name,
                    'price_text': 'Perfect Capita times the population: the national bill, each year.',
                    'est': 'Perfect Nations estimate, to be confirmed with %s. Figures marked dated rest on surveys more than five years old; lenient measures are marked as such.' % name,
                    'measures': MEASURES},
@@ -333,7 +333,7 @@ def main():
         L = ['# %s: notes of the Nation Steward' % n['name'], '',
              '%s, AI Nation Steward of %s. Public notes: sources and facts only.' % (n['steward'], n['name']), '',
              'First edition: 10 November 2026 (wave 1 of the remaining 151 nations). The weekly review adds the register, the Newswire and the enterprises.', '',
-             '## The seven standards', '']
+             '## The BASE standards', '']
         for x in g:
             L.append('- **%s, %s:** %s. %s, %s' % (x['name'], x['display'], x['note'], x['source'], x['url']))
         L += ['', 'Furthest from reach: %s (%s). %s' % (cov['set_by'], cov['gap'], cov['gap_text']), '', '## The Sovereign Assets', '']
