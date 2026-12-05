@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.15'  # 16.15: the Cup carries the new Vision and Mission, and What we mean by development finance (home-cup v1.4; Preeti Sinha, Founder, 5 Dec 2026).  # 16.14: no deal circles on the planet (hero v9.5; Preeti Sinha, Founder, 4 Dec 2026: 'Remove the circles from the globe in the hero homepage as one cannot click on the circles')  # 16.13: the Perfect Nations(R) Wire in place of the newswire and the Capital Wire (home-newswire v1.6, home-capital-wire v2.3; Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 16.12: a deal read by a Perfect Nations Analysis says Analysis No. N on the newswire and the deal card (home-newswire v1.5, hero v9.4; State of Nations v12.0, Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
+VERSION = '16.16'  # 16.16: the Cup carries the Vision and Mission of 5 Dec 2026 (home-cup v1.5); the platform tiles read BASE, not BASE 1 to 7, and "A market in each" (home-platform v1.7); Imagine ends "stands above the Living Line" (home-imagine v2.2) (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 16.15: 16.15: the Cup carries the new Vision and Mission, and What we mean by development finance (home-cup v1.4; Preeti Sinha, Founder, 5 Dec 2026).  # 16.14: no deal circles on the planet (hero v9.5; Preeti Sinha, Founder, 4 Dec 2026: 'Remove the circles from the globe in the hero homepage as one cannot click on the circles')  # 16.13: the Perfect Nations(R) Wire in place of the newswire and the Capital Wire (home-newswire v1.6, home-capital-wire v2.3; Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 16.12: a deal read by a Perfect Nations Analysis says Analysis No. N on the newswire and the deal card (home-newswire v1.5, hero v9.4; State of Nations v12.0, Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.10: Perfect States is one slim row again, with a small flag: the 50 state chips leave the homepage, every state stays on perfectstates.com (home-blueprints v7.5; Preeti Sinha, Founder, 2 Dec 2026: "make the section about the 50 states much slimmer like it used to be")
 # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, Founder, 2 Dec 2026)
@@ -37,7 +37,7 @@ VERSION = '16.15'  # 16.15: the Cup carries the new Vision and Mission, and What
 # 15.6: the Data Room has three rooms; the Solutions leave it as Perfect Nations Concepts, free on State of Nations (home-dataroom v1.2; Preeti Sinha, 30 Nov 2026)
 # 15.5: the Pipeline in the platform section, and the Deal Maker Portal for deal makers (30 Nov 2026)
 # 15.4: State of Nations and the Blueprints sit directly under the Capital Wire, before the platform; the hero line names Perfect Nations a new-age sovereign advisory firm (hero v8.4; Preeti Sinha, Founder, 30 Nov 2026)
-# 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the seven standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
+# 15.3: BASE and the Enablers in the platform section (29 Nov 2026). 15.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 15.1: 15.1: Innovator Profiles in the platform section (29 Nov 2026). 15.0: the platform (home-platform): one search across nations, funders and standards, the BASE standards and the League Tables in brief, in the PitchBook model; Preeti Sinha, 29 Nov 2026
 # 14.1: Membership names its three levels Observer, Envoy and Delegation (home-membership v1.1; Preeti Sinha, 29 Nov 2026)
 # 14.0: for banks, funders and governments: Subscribe free first, the newswire leads (home-newswire), the Solutions
 # move to the Data Room, then the Blueprints, Membership (home-membership) and Perfect Nations, the Convenor (home-convenor).
@@ -72,7 +72,7 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 # v11.1 (9 Nov 2026): every element of the logo in one gold, #E3C258, with no dimmed parts (the Steward-General).
 # v11.0 (9 Nov 2026), the Steward-General: "Make the site lively, exciting and easy to understand."
 # After the hero and the Capital Wire, the story "Imagine a Perfect Nation" (home-imagine.html, new):
-# the world today, then a nation with all seven standards, then how it is reached; the dots build
+# the world today, then a nation with all the BASE standards, then how it is reached; the dots build
 # the logo. Every section keeps one headline and one line, with the detail one click away.
 # v10.1 (9 Nov 2026): What Perfect Nations advises.
 # Each Solution card reads The challenge, then What Perfect Nations advises (the field "advises").
@@ -84,7 +84,7 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 # move to the About page (tools/build_about.py copies the parts there); their part files stay.
 # v9.0.1 (8 Nov 2026): the Capital laurels show again (no class name may contain "laurel": header v19.1
 # replaces any such drawing with the cup mark).
-# v9.0 (8 Nov 2026): Assets. Capital. Solutions. (the gold, the laurels, the seven stars).
+# v9.0 (8 Nov 2026): Assets. Capital. Solutions. (the gold, the laurels, the stars).
 ORDER = [
     'nations-menu.html',          # the moving list of 195 nations (also on other pages)
     'home-hero.html',             # 01 The development finance platform for every nation, over the golden planet, with the search (v9.0)

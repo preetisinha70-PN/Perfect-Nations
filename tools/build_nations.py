@@ -100,11 +100,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
-VERSION = '15.8'  # 15.8: a Newswire headline in another language shows in English, with the original under it (Preeti Sinha, Founder, 3 Dec 2026)  # 15.7: 03 Perfect Capita, the seven stars, in place of 03 Solutions (Assets. Capital. Perfect Capita.), with BASE, the Basic Standards for Everyone (Preeti Sinha, Founder, 3 Dec 2026: "Anything called solutions as the page should now be called perfect capita")  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
+VERSION = '15.9'  # 15.9: the BASE standards, never seven: "Every BASE standard, with its source" in place of "All seven, with their sources", and the mandate caption "Every BASE standard, every gap closed" (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 15.8: 15.8: a Newswire headline in another language shows in English, with the original under it (Preeti Sinha, Founder, 3 Dec 2026)  # 15.7: 03 Perfect Capita, the seven stars, in place of 03 Solutions (Assets. Capital. Perfect Capita.), with BASE, the Basic Standards for Everyone (Preeti Sinha, Founder, 3 Dec 2026: "Anything called solutions as the page should now be called perfect capita")  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, Founder, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.2: the three mandates: See the gap. Build one solution. Close every gap. (Preeti Sinha, Founder, 24 Nov 2026)
 # 15.1: Now possible with Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
-# 15.0: the seven stars fill with gold to each standard's coverage; the furthest still pulses (Preeti Sinha, Founder, 24 Nov 2026)
+# 15.0: the stars fill with gold to each standard's coverage; the furthest still pulses (Preeti Sinha, Founder, 24 Nov 2026)
 # 14.8: the October pictures switched on for the first 44 blueprints (Preeti Sinha, 21 Nov 2026)
 # 14.7.1: the pictures carry no AI illustration mark (Preeti Sinha, 21 Nov 2026)
 # 14.7: picture cards for the assets, switched on per nation by assets.pictures (Austria first; Preeti Sinha, 21 Nov 2026)
@@ -166,7 +166,7 @@ MANDATES = [
      'The sovereign blueprint: every gap with its instrument, price and date', 'Discuss a Sovereign Mandate', 'commission'),
 ]
 NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven']
-# The seven stars of the logo, left to right, as the homepage draws them (home-perfect-capita.html v6.1):
+# The stars of the logo, left to right, as the homepage draws them (home-perfect-capita.html v6.1):
 # (index in ORDER, star of the logo kit, centre x, centre y, the crown). Food is the larger centre star.
 STARS = [(1, 's0', 69.5, 171.2, False), (2, 's1', 138.3, 114.2, False), (3, 's2', 219.7, 77.2, False),
          (0, 's3', 319.6, 75.9, True), (4, 's4', 420.2, 77.2, False), (5, 's5', 501.6, 114.2, False),
@@ -315,7 +315,7 @@ def _stars(cls=''):
 
 
 # v11.3: the logo in one gold (#E3C258, pnk-gold in the logo kit) and nothing dimmed: each tile draws its own part
-# alone, framed to fit (the cup, the laurels, the seven stars), as What we do does on the homepage and About.
+# alone, framed to fit (the cup, the laurels, the stars), as What we do does on the homepage and About.
 ART = {
     'cup': '<svg class="bpx-art bpx-art--cup" viewBox="82.5 153 346 346" aria-hidden="true" focusable="false">'
            '<g class="lit"><use href="#pnk-cl" clip-path="url(#pnk-cc)"/></g></svg>',
@@ -358,10 +358,10 @@ BASE_LINE = ('<p class="bpf-base"><b>BASE</b><span>Basic Standards for Everyone:
 
 
 def step_pc():
-    return '<p class="bpx-eb bpx-eb--step">%s<span><b>Perfect Capita</b> &#183; The seven stars</span></p>' % chip('03', 'Perfect Capita')
+    return '<p class="bpx-eb bpx-eb--step">%s<span><b>Perfect Capita</b> &#183; The BASE standards</span></p>' % chip('03', 'Perfect Capita')
 
 
-# ---------------------------------------------------------------- the seven standards
+# ---------------------------------------------------------------- the BASE standards
 
 def num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100
@@ -387,11 +387,11 @@ def pop_fmt(n):
 
 
 def standards(d):
-    """The seven standards and the one furthest from reach: the Nation Steward's set_by when it names one
+    """The BASE standards and the one furthest from reach: the Nation Steward's set_by when it names one
     of the seven, otherwise the lowest figure. No composite score is computed or shown."""
     g = {x['name']: x for x in d.get('guarantees') or [] if x.get('name') in ORDER}
     if len(g) != 7:
-        sys.exit('%s: the file does not hold the seven standards' % d.get('nation'))
+        sys.exit('%s: the file does not hold the BASE standards' % d.get('nation'))
     scored = [n for n in ORDER if num(g[n].get('value'))]
     cov = d.get('coverage') or {}
     set_by = cov.get('set_by')
@@ -693,10 +693,10 @@ def what_we_do(d):
     # v11.3: one short line a tile; the kinds of source are the filters of the register, so they are not repeated here
     q2 = (('One instrument on record, sourced.' if len(lines) == 1 else '%d instruments and investments on record, every one sourced.' % len(lines)) if lines
           else 'The instruments that raise capital against those assets, from every source.')
-    q3 = 'Seven basic standards of living, star by star.%s' % ((' %s is furthest from reach today.' % lab(bind)) if bind else '')
+    q3 = 'The BASE standards, star by star.%s' % ((' %s is furthest from reach today.' % lab(bind)) if bind else '')
     tiles = [('01', 'Assets', 'The cup', '#bp-assets', ART['cup'], q1),
              ('02', 'Capital', 'The laurels', '#bp-capital', ART['wreath'], q2),
-             ('03', 'Perfect Capita', 'The seven stars', '#bp-pc', ART['stars'], q3)]  # v15.7: Perfect Capita, not Solutions
+             ('03', 'Perfect Capita', 'The stars', '#bp-pc', ART['stars'], q3)]  # v15.7: Perfect Capita, not Solutions
     lis = ''.join(
         '<li style="--i:%d"><a class="bpx-t" href="%s" aria-label="Step %s, %s: %s. %s">%s<span class="bpx-t__top"><span class="bpx-n">%s</span>'
         '<span class="bpx-t__v">%s</span></span><span class="bpx-t__p">%s</span><span class="bpx-t__q">%s</span></a></li>'
@@ -707,7 +707,7 @@ def what_we_do(d):
         '<h2 class="bpx-h2 bpx-do__h" id="bp-do-h"><span>Assets.</span> <span>Capital.</span> <span>Perfect Capita.</span></h2></div>'
         '<p class="bpx-lead">Perfect Nations is a development finance platform.</p></div>'
         '<ol class="bpx-map" aria-label="The three steps for %s, one for each part of the logo">%s</ol>'
-        '<div class="bpx-all">%s<p><b>The whole logo:</b> a Perfect Nation, where every citizen has all seven basic standards '
+        '<div class="bpx-all">%s<p><b>The whole logo:</b> a Perfect Nation, where every citizen has all the BASE standards '
         'of living, led by good governance.</p></div>'
         '</div></section>' % (ent(name), ent(name), lis, SEAL))
 
@@ -740,7 +740,7 @@ def assets(d, ledger=True):
     # v14.1: Perfect Nations values every sovereign asset a nation owns; the cards show the ones that lead
     n = len(cards)
     lead = ('Perfect Nations values every sovereign asset %s owns. These %s lead: each is owned today, earns today and can carry '
-            'the nation toward seven basic standards of living for every citizen.' % (ent(the_name(name)), WORDS[n].lower() if n < len(WORDS) else n)) if n > 1 else (
+            'the nation toward the BASE standards for every citizen.' % (ent(the_name(name)), WORDS[n].lower() if n < len(WORDS) else n)) if n > 1 else (
             'Perfect Nations values every sovereign asset %s owns, from its people to its land.' % ent(the_name(name)))
     if not cards:
         cards = ['<li class="bpx-acard"><span class="bpx-acard__n" aria-hidden="true">01</span><h3>The ledger of %s is in preparation.</h3>'
@@ -924,14 +924,14 @@ def capital(d, p):
 
 def stars_svg(name, g, bind):
     parts = ['<svg class="bpx-stars has-on" viewBox="0 0 640 452" role="group" aria-labelledby="bp-stars-t" focusable="false">'
-             '<title id="bp-stars-t">%s: the seven stars of the logo, one for each basic standard of living, rising from the cup; '
+             '<title id="bp-stars-t">%s: the stars of the logo, one for each BASE standard, rising from the cup; '
              'Food is the larger centre star. Each star carries the figure for %s.</title>'
              '<g class="bpx-stars__cup" transform="translate(161.3 128.2) scale(0.62)"><use href="#pnk-cl"/></g><g class="bpx-stars__rays">' % (ent(name), ent(name))]
     for k, s, cx, cy, crown in STARS:
         parts.append('<line x1="320.0" y1="232.4" x2="%.1f" y2="%.1f"/>' % (cx, cy + (43.4 if crown else 23.7)))
     parts.append('</g>')
     # v15.0: each star fills with gold to the nation's coverage on its standard (Preeti Sinha, Founder,
-    # 24 Nov 2026, choosing the seven stars over rings: "What will happen to the stars?"). A clip rises from the
+    # 24 Nov 2026, choosing the stars over rings: "What will happen to the stars?"). A clip rises from the
     # foot of each star to the published figure; a standard not measured stays an outline.
     kit_src = (PAGES / 'home-logo-kit.html').read_text(encoding='utf-8')
     clips = []
@@ -1162,7 +1162,7 @@ def solution_cards(d, p, sbn, son):
     more = ('<button type="button" class="bpx-showall bpx-solmore" aria-expanded="false">Show all %d Solutions</button>' % len(cards)) if len(cards) > 3 else ''
     if not cards:
         cards = ['<li class="bpx-sol"><p class="bpx-sol__k"><b>Solutions</b></p><h3>The first Solution for %s is in preparation.</h3>'
-                 '<p>Every Solution names the challenge to the seven standards, the deal that meets it and what Perfect Nations advises.</p></li>' % ent(name)]
+                 '<p>Every Solution names the challenge to the BASE standards, the deal that meets it and what Perfect Nations advises.</p></li>' % ent(name)]
     return ''.join(cards), more
 
 
@@ -1326,7 +1326,7 @@ def usd_short(v):
 
 
 def md_stars(kind, lit, label):
-    """The seven stars of the logo for one mandate: 'outline' (all seven measured), 'one' (the Lab's standard lit) or
+    """The stars of the logo for one mandate: 'outline' (all seven measured), 'one' (the Lab's standard lit) or
     'all' (every gap closed). Each star is the logo kit's own (pnk-s0..pnk-s6), left to right as in the logo."""
     uses = []
     for pos, (k, s, cx, cy, crown) in enumerate(STARS):
@@ -1374,7 +1374,7 @@ def md_cover(name, g, bind):
     rows += [md_row(lab(n), None, 'Met', 'is-met') for n in ORDER if num(g[n].get('value')) and g[n]['value'] >= 100]
     rows += [md_row(lab(n), None, 'Not measured', 'is-met') for n in ORDER if n != bind and not num(g[n].get('value'))]
     return ('<p class="bpx-md__gh">Every standard below 100%%, furthest first</p>'
-            '<ul class="bpx-md__g bpx-md__g--cov" role="list" aria-label="%s: the seven standards, out of 100">%s</ul>'
+            '<ul class="bpx-md__g bpx-md__g--cov" role="list" aria-label="%s: the BASE standards, out of 100">%s</ul>'
             % (ent(name), ''.join(rows)))
 
 
@@ -1396,11 +1396,11 @@ def three_mandates(d, p, contact):
     # Mandate 01: the Briefing. Figures only from an audited Floor.
     if fl:
         k = fl['below']
-        brief = ['%s measured against the seven standards of the Living Line: <b>%s fall%s short</b>.'
+        brief = ['%s measured against the BASE standards of the Living Line: <b>%s fall%s short</b>.'
                  % (cap, NUMBER[k], 's' if k == 1 else ''),
                  'The Gap: up to <span class="bpx-money">%s</span> a year, %s of GDP.' % (usd_words(fl['gap_usd']), ent(fl['gap_gdp']))]
     else:
-        brief = ['%s measured against the seven standards of the Living Line.' % cap,
+        brief = ['%s measured against the BASE standards of the Living Line.' % cap,
                  'The Gap sized in US dollars a year, standard by standard.']
     brief += ['The instruments that could close each gap, shortlisted.',
               'The sovereign blueprint in outline: what comes first, and why.']
@@ -1417,7 +1417,7 @@ def three_mandates(d, p, contact):
     # Mandate 03: the Sovereign Mandate. Every standard below 100%.
     sov_pts = ['The full set of instruments, backed by the asset ledger of %s, taken to investors and development partners through to close.' % nin,
                'Perfect Capita agreed with %s, and monitored.' % wth]
-    caps = ['All seven standards measured', ('One standard solved: %s' % weak) if bind else 'One standard solved', 'All seven, every gap closed']
+    caps = ['All the BASE standards measured', ('One standard solved: %s' % weak) if bind else 'One standard solved', 'Every BASE standard, every gap closed']
     kinds = ['outline', 'one', 'all']
     where = ('in ' + ent(md['where'])) if md.get('where') else 'in-country'
     cards = []
@@ -1435,7 +1435,7 @@ def three_mandates(d, p, contact):
                ''.join('<li>%s</li>' % x for x in pts), leave, '' if t == 2 else ' bpx-btn--line', ent(contact(about)), cta))
     steps = ''.join('<button type="button"%s aria-pressed="%s">%s</button>'
                     % (' class="is-on"' if t == 0 else '', 'true' if t == 0 else 'false', m[0]) for t, m in enumerate(MANDATES))
-    note = ((ent(fl['note']) + ' ') if fl else 'Figures: the seven standards on this page, each with its source. ') + \
+    note = ((ent(fl['note']) + ' ') if fl else 'Figures: the BASE standards on this page, each with its source. ') + \
         'Scope and fees are agreed in writing before any work begins.'
     return (
         '<div class="bpx-head"><div><p class="bpx-eb">The Perfect %s ReDesign Studio</p>'
@@ -1682,7 +1682,7 @@ def open_slugs():
 FORMAL = {'albania', 'barbados'}
 # v16.5 (Preeti Sinha, Founder, 3 Dec 2026: "take out the co-designers ... and the redesign studio mandate options ... leave all
 # the attractive elements in there and make it ... extremely attractive to the government of Barbados ... as well as all the
-# funders and investors"): the flagship formal blueprint. On top of the formal bands it keeps the seven stars, the
+# funders and investors"): the flagship formal blueprint. On top of the formal bands it keeps the stars, the
 # enterprises and the Nation Portrait, and adds the nation's record of landmarks (capital.landmarks), a milestone in the
 # National Day band (milestone in tools/nation/<slug>.json) and Government Access in the Data Room.
 FLAGSHIP = {'barbados'}
@@ -1693,7 +1693,7 @@ FLAGSHIP = {'barbados'}
 # alphabetically without a second layout.
 FORMAL = FLAGSHIP = {f.stem for f in (Path(__file__).resolve().parent / 'nation').glob('*.json')
                      if (Path(__file__).resolve().parent.parent / 'data' / (f.stem + '.json')).exists()}
-FORMAL_VERSION = '16.18'  # 16.18: Innovators already working in <Nation> with its own eyebrow; the portrait line one size smaller and tighter, like a subheading (Preeti Sinha, Founder, 4 Dec 2026)  # 16.17: Innovators already working in <Nation>, with its own eyebrow; the Nation Portrait is larger and carries one poetic line on the national symbols and assets it portrays; the flag edition (41 nations) opens Who is financing <Nation> (Preeti Sinha, Founder, 4 Dec 2026)  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the seven stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.19'  # 16.19: the BASE standards, never a count of seven: the stars panel reads "Every BASE standard, with its source" (Preeti Sinha, Founder, 5 Dec 2026).  # 16.18: Innovators already working in <Nation> with its own eyebrow; the portrait line one size smaller and tighter, like a subheading (Preeti Sinha, Founder, 4 Dec 2026)  # 16.17: Innovators already working in <Nation>, with its own eyebrow; the Nation Portrait is larger and carries one poetic line on the national symbols and assets it portrays; the flag edition (41 nations) opens Who is financing <Nation> (Preeti Sinha, Founder, 4 Dec 2026)  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1795,11 +1795,11 @@ def dataroom_formal(d, p, flagship=False):
     lock = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
     # v16.3: the Solutions leave the Data Room: the approved ones are Concepts, free (concepts_formal)
     rooms = [('Capital already committed', 'Who already finances %s, line by line, as a spreadsheet' % name, '%d lines' % n_lines),
-             ('The Living Line', 'Food, water, shelter, energy, education, health and livelihood', '7 standards'),
+             ('The Living Line', 'Food, water, shelter, energy, education, health and livelihood', 'BASE standards'),
              ('The Asset Ledger', 'What %s owns, with its source' % name, '%d assets' % n_assets)]  # v16.11: "Capitalize A and L" (Preeti Sinha, 3 Dec 2026)
     gov = ''
     if flagship:
-        # v16.5: on the flagship the seven stars carry the gap, so the Data Room opens with its rooms alone
+        # v16.5: on the flagship the stars carry the gap, so the Data Room opens with its rooms alone
         gap = ''
         pc = pipeline_counts(name)
         if pc:
@@ -2051,8 +2051,8 @@ def strength_line(g, bind):
 
 
 def stars_formal(d, p):
-    """Perfect <Nation>, star by star, on the flagship: the seven stars of the logo filling to the nation's figure on
-    each standard, a line that leads with what is met, and the card beneath; the seven figures and their sources one
+    """Perfect <Nation>, star by star, on the flagship: the stars of the logo filling to the nation's figure on
+    each standard, a line that leads with what is met, and the card beneath; the figures and their sources one
     click away. The price, the method and the Gap are in the Data Room (the Living Line)."""
     name = d['nation']
     g, bind = standards(d)
@@ -2081,7 +2081,7 @@ def stars_formal(d, p):
         '<a class="bpx-link" href="#bp-dataroom">The Living Line, in the Data Room</a></div></div>'
         '<div class="bpx-pc__sky">%s%s<p class="bpx-pc__cap">Tap a star for its figure and source.</p></div>'
         '<div class="bpx-pc__rest">'
-        '<details class="bpx-more bpx-how"><summary aria-label="Read more: the seven figures and their sources">All seven, with their sources</summary>'
+        '<details class="bpx-more bpx-how"><summary aria-label="Read more: every BASE standard, with its source">Every BASE standard, with its source</summary>'
         '<div class="bpx-more__b"><ul class="bpx-std" aria-label="%s: each standard, with its source">%s</ul>'
         '<p><a href="https://perfectnations.com/perfect-capita/#pq-measures" target="_blank" rel="noopener noreferrer">The strict measures</a></p></div></details>'
         '</div></div></div></section>'
@@ -2177,7 +2177,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
             '<link rel="preload" as="image" href="%s" media="(max-width:767px)" crossorigin>\n'
             % (d['nation'].upper().encode('ascii', 'xmlcharrefreplace').decode('ascii'), FORMAL_VERSION, today, ent(d['nation']),
                ('<!-- v16.5 (3 December 2026), Preeti Sinha, Founder: the flagship formal blueprint. The ReDesign Studio, the three\n'
-                '     mandates and the Co-designers are gone; the nation\'s record of landmarks, the seven stars, the enterprises,\n'
+                '     mandates and the Co-designers are gone; the nation\'s record of landmarks, the stars, the enterprises,\n'
                 '     Government Access in the Data Room and the Nation Portrait stay. -->\n') if slug in FLAGSHIP else '',
                EARTH['lg'][0], EARTH['sm'][0]))
     body = '\n'.join([
@@ -2185,7 +2185,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         '<div id="%s" class="bpx bpf" data-version="%s">' % (rid, FORMAL_VERSION),
         kit(),
     ] + ([
-        # v16.5, the flagship: hero, leader and milestone, Newswire, the record, assets, symbols, the seven stars,
+        # v16.5, the flagship: hero, leader and milestone, Newswire, the record, assets, symbols, the stars,
         # Concepts, enterprises, the Data Room with Government Access, the Blueprint band on the gap, the Letter and portrait
         hero_formal(d, p),
         protocol_band(d, slug, milestone_formal(p)),
@@ -2247,7 +2247,7 @@ def build(slug, sbn, son, today):
         '     states it (Preeti Sinha, Founder: "development finance platform across, like PitchBook"). -->\n'
         '<!-- v15.2 (24 November 2026): the three mandates, each with its own outcome (Preeti Sinha, Founder):\n'
         '     See the gap (The Nation Briefing), Build one solution (The Blueprint Lab), Close every gap (The Sovereign Mandate).\n'
-        '     The seven stars of the logo replace the depth dots; figures only from an audited Floor (floors/<slug>.md). -->\n'
+        '     The stars of the logo replace the depth dots; figures only from an audited Floor (floors/<slug>.md). -->\n'
         '<!-- v14.8 (21 November 2026): the asset pictures made in October are switched on for the first 44 blueprints. -->\n'
         '<!-- v14.7.1 (21 November 2026): the asset pictures carry no AI illustration mark (the Founder). -->\n'
         '<!-- v14.7 (21 November 2026): picture cards for the assets where the nation switches them on (Austria first): each asset opens with its picture; phones swipe the cards. -->\n'
@@ -2279,7 +2279,7 @@ def build(slug, sbn, son, today):
         '     (through FfD) with the nation at a glance in sourced figures; What we do for the nation (Assets. Capital.\n'
         '     Solutions., drawn from the logo kit, with the cup of good governance in one line and the whole logo as a\n'
         '     seal); 01 Assets as typographic cards (no photographs); 02 Capital (the record, the register and the\n'
-        '     Newswire side by side, the laurels as its mark); 03 Solutions last (the seven stars of the logo in place\n'
+        '     Newswire side by side, the laurels as its mark); 03 Solutions last (the stars of the logo in place\n'
         '     of the wheel, each star the nation\'s own figure with its source, no composite score, the price of Perfect\n'
         '     <Nation> where the data has it, and the Solutions); the Letter; Work with us (the three mandates, Writings,\n'
         '     Voices, the Co-designers and the Enterprises); the close and the Sources. Gold hairlines, not painted seams. -->\n'
