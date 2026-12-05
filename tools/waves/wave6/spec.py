@@ -233,10 +233,10 @@ NATIONS = [
                     'text': 'An institute that holds the savings of religious orders and serves the works of the Holy See.', 'src': 'IOR annual report 2025, read in ANSA'},
                    {'name': 'The Property', 'figure': '4,281', 'money': False, 'label': 'Property units managed by APSA in Italy, 2025',
                     'text': 'Homes and buildings whose rents sustain the Holy See.', 'src': 'APSA, Bilancio 2025, read in ACI Prensa'}],
-        'letter': 'You hold a patrimony of €2.69 billion, relations with 184 states and the attention of millions of pilgrims. The seven standards are not measured for the Holy See itself; your reach is measured in the lives of others. Let your patrimony and your diplomacy carry the Living Line to every nation that has not yet reached it.',
+        'letter': 'You hold a patrimony of €2.69 billion, relations with 184 states and the attention of millions of pilgrims. The BASE standards are not measured for the Holy See itself; your reach is measured in the lives of others. Let your patrimony and your diplomacy carry the Living Line to every nation that has not yet reached it.',
         'quote': 'Carry the Living Line to every nation that has not yet reached it.',
         'sources': ['APSA: Bilancio 2025 (Holy See Press Office) and Vatican News, July 2026.', 'Holy See Press Office: informative note on diplomatic relations, 9 January 2026.'],
-        'gaps': ['The Holy See is not a member of the IMF or the World Bank: none of the seven standards is measured, and no IMF debt or growth figures.', 'The IOR figures are read in ANSA (11 May 2026); to cite the IOR annual report.', 'The pilgrim count is read in CP24 (AP); the property count in ACI Prensa; to cite the primary documents.', 'No population figure is published by the World Bank.'],
+        'gaps': ['The Holy See is not a member of the IMF or the World Bank: none of the BASE standards is measured, and no IMF debt or growth figures.', 'The IOR figures are read in ANSA (11 May 2026); to cite the IOR annual report.', 'The pilgrim count is read in CP24 (AP); the property count in ACI Prensa; to cite the primary documents.', 'No population figure is published by the World Bank.'],
     },
     {
         'slug': 'iceland', 'demonym': 'Icelanders', 'steward': 'Sigrún Jónsdóttir',

@@ -64,7 +64,7 @@ def dated(yr):
     return yr <= 2020
 
 
-# ---------------------------------------------------------------- the seven standards (strict measures)
+# ---------------------------------------------------------------- the BASE standards (strict measures)
 LINES = {'LIC': ('SI.POV.DDAY', 'US$3.00'), 'LMIC': ('SI.POV.LMIC', 'US$4.20'), 'UMIC': ('SI.POV.UMIC', 'US$8.30'),
          'HIC': ('SI.POV.UMIC', 'US$8.30')}
 
@@ -331,7 +331,7 @@ MEASURES = ('Strict measures. Food: share not moderately or severely food insecu
 WDI = ('World Bank, World Development Indicators (API), accessed 10 November 2026: population and ages 0 to 14, 2025; land area and '
        'agricultural and forest land; renewable fresh water per person, 2022; natural resource, oil, gas and mineral rents, 2021; '
        'renewable electricity output, 2021; tourism receipts; personal remittances; electricity access and clean cooking.')
-STD = ('The seven standards: FAO food insecurity, WHO/UNICEF JMP water and sanitation, UN-Habitat urban slums, World Bank clean cooking, '
+STD = ('The BASE standards: FAO food insecurity, WHO/UNICEF JMP water and sanitation, UN-Habitat urban slums, World Bank clean cooking, '
        'learning poverty and lower-secondary completion, and poverty headcounts (all via the World Bank); WHO UHC service coverage index, 2023.')
 IMFS = 'IMF, World Economic Outlook, October 2026 (DataMapper, accessed 10 November 2026): general government gross debt, 2025, and real GDP growth projected for 2026.'
 
@@ -349,15 +349,15 @@ def page_words(n, cov, lat, lng, outline):
         'mandates': {'moves': [
             ['The five sovereign assets on this page, walked through.',
              ('%s, the standard furthest from reach, and the Gap, explained.' % cov['set_by']) if cov.get('gap') else
-             'The seven standards measured with your own data, and the Gap, found.',
+             'The BASE standards measured with your own data, and the Gap, found.',
              'The instruments that could close the Gap, shortlisted.', 'The path to market, outlined.'],
-            ['The asset ledger tested against your ministries’ own data.', 'Each of the seven standards costed in local prices.',
+            ['The asset ledger tested against your ministries’ own data.', 'Each of the BASE standards costed in local prices.',
              'One financing structure, drawn with your team.', 'A term sheet and the partners to approach.'],
             ['A full sovereign asset ledger, valued and verified.', 'Perfect Capita set and agreed with government, with a monitoring plan.',
              'The full structure: legal form, credit enhancement, guarantees and pricing.',
              'Taken to investors and development partners, through to close.']],
             'terms': 'For %s, its development partners and investors. Scope and fees are agreed in writing before any work begins.' % (n.get('gov') or 'the Government of %s' % nin)},
-        'capita': {'pc_text': 'The yearly cost, per person, of lifting everyone above the Living Line in all seven basic living standards, set with %s in its own prices.' % nin,
+        'capita': {'pc_text': 'The yearly cost, per person, of lifting everyone above the Living Line in all the BASE standards, set with %s in its own prices.' % nin,
                    'price_text': 'Perfect Capita times the population: the national bill, each year.',
                    'est': 'Perfect Nations estimate, to be confirmed with %s. Figures marked dated rest on surveys more than five years old; lenient measures are marked as such.' % nin,
                    'measures': MEASURES},
@@ -417,7 +417,7 @@ def build(n, w, wave):
     L = ['# %s: notes of the Nation Steward' % n['name'], '',
          '%s, AI Nation Steward of %s. Public notes: sources and facts only.' % (n['steward'], n['name']), '',
          'First edition: %s (%s of the remaining nations). The weekly review adds the enterprises, more of the capital already committed and the Newswire.' % ('10 November 2026', wave), '',
-         '## The seven standards', '']
+         '## The BASE standards', '']
     for gg in g:
         L.append('- **%s, %s:** %s. %s, %s' % (gg['name'], gg['display'], gg['note'], gg['source'], gg['url']))
     L += ['', 'Furthest from reach: %s (%s). %s' % (cov['set_by'], cov['gap'], cov['gap_text']), '', '## The Sovereign Assets', '']
