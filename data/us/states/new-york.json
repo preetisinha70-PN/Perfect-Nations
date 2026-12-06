@@ -3,8 +3,8 @@
   "name": "New York",
   "abbr": "NY",
   "fips": "36",
-  "version": "1.5",
-  "updated": "2026-11-25",
+  "version": "1.6",
+  "updated": "2026-12-06",
   "about": "The blueprint of New York State (perfectnations.com/perfect-states/new-york/). Words and the figures found on official pages are written here, each with its source id; the Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from the official files in data/us/raw/new-york/ and data/us-states.json. No figure is estimated.",
   "hero": {
     "eyebrow": "Perfect New York · Perfect States",
@@ -18,8 +18,8 @@
         "src": "gdp"
       },
       {
-        "value": "$309.7bn",
-        "label": "The State’s pension fund, 30 June 2026",
+        "value": "$307.4bn",
+        "label": "The State’s pension fund, 30 September 2026",
         "money": true,
         "src": "crf"
       },
@@ -36,10 +36,10 @@
     "line": "Each belongs to New Yorkers today, earns or saves every year, and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$309.7bn",
+        "figure": "$307.4bn",
         "money": true,
         "name": "The pension fund",
-        "line": "The New York State Common Retirement Fund, invested for the State’s public workers and retirees (estimated value, 30 June 2026).",
+        "line": "The New York State Common Retirement Fund, invested for the State’s public workers and retirees (estimated value, 30 September 2026).",
         "src": "crf",
         "lead": true
       },
@@ -222,7 +222,8 @@
     "v1.3: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, Founder, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
     "v1.2: Perfect States (Preeti Sinha, Founder, 25 Nov 2026): the section is renamed Perfect States at /perfect-states/, and band 05, Perfect Nations Intelligence, shows the State’s SNAP bill and the AI already running elsewhere.",
     "v1.0-1.1: the first state blueprint (10 Nov 2026). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
-    "v1.5: the tone of perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording."
+    "v1.5: the tone of perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording.",
+    "v1.6: the Daily Steward, 6 Dec 2026: the State’s pension fund $309.7bn (30 June 2026) to $307.4bn (estimated, 30 September 2026; State Comptroller, 24 November 2026)."
   ],
   "intelligence": {
     "title": "A $1.15bn SNAP bill that accuracy can cut.",
@@ -275,8 +276,8 @@
       "short": "Census Bureau, ACS 2025"
     },
     "crf": {
-      "label": "Office of the New York State Comptroller, State Pension Fund Valued at $309.7 Billion at End of First Quarter, 17 August 2026",
-      "url": "https://www.osc.ny.gov/press/releases/2026/08/dinapoli-state-pension-fund-valued-3097-billion-end-first-quarter",
+      "label": "Office of the New York State Comptroller, State Pension Fund Valued at $307.4 Billion at End of Second Quarter, 24 November 2026 (estimated value, 30 September 2026)",
+      "url": "https://www.osc.ny.gov/press/releases/2026/11/dinapoli-state-pension-fund-valued-307-point-4-billion-end-second-quarter",
       "short": "State Comptroller, 2026"
     },
     "apa": {
