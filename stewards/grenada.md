@@ -91,7 +91,7 @@ Four, opened on 6 December 2026 unless stated.
 
 ## Open gaps
 
-- Five enterprises verified, in food and livelihood; none yet for water, shelter, energy, education or health (searched: social enterprises, cooperatives, credit unions, solar and clean energy, health, education and digital skills in Grenada). Not verified for a card: Genesis Added Value Nutmeg Cooperative Society and Tri-Island Chocolate (named among the 13 winners of the Blue-Green Digital Innovation Challenge, UN Eastern Caribbean, 10 October 2023, with no newer source), the Grenada Cooperative Nutmeg Association and Ariza Credit Union (no source on an innovative model), and the winners of the Grenada Chamber of Industry and Commerce awards of 6 December 2025 (no source describing their work).
+- Four enterprises verified, in food and livelihood, below the five the page needs; none yet for water, shelter, energy, education or health (searched: social enterprises, cooperatives, credit unions, solar and clean energy, health, education and digital skills in Grenada). Not verified for a card: Genesis Added Value Nutmeg Cooperative Society and Tri-Island Chocolate (named among the 13 winners of the Blue-Green Digital Innovation Challenge, UN Eastern Caribbean, 10 October 2023, with no newer source), the Grenada Cooperative Nutmeg Association and Ariza Credit Union (no source on an innovative model), and the winners of the Grenada Chamber of Industry and Commerce awards of 6 December 2025 (no source describing their work).
 - Poverty rests on 2018 data; tourism receipts on 2018; water on 2017.
 - Safely managed sanitation and urban slums are not measured.
 - The IMF growth projection (3.9%) and the public debt ratio (Debt Report 2025) were not re-read on 6 December 2026.
