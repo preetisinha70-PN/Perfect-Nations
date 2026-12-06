@@ -51,8 +51,8 @@ from build_standards import esc, plain, SVG  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.9'
-ASOF = '2026-12-05'
+VERSION = '1.10'
+ASOF = '2026-12-06'
 # v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I want only 5 deals to be visible not 12": five free lines in each list, on every
 # screen; and development finance and ESG alone (see the v1.5 note above and data/pipeline-rules.json)
 LIMIT = 5
