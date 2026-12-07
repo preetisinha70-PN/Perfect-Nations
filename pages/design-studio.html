@@ -1,5 +1,11 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE PERFECT NATIONS DESIGN STUDIO - v9.0 - 2026-12-06
+PERFECT NATIONS - THE PERFECT NATIONS DESIGN STUDIO - v10.0 - 2026-12-06
+v10.0 (6 Dec 2026), Preeti Sinha, Founder and Chief Designer: "like the design of the design studio to be very
+  attractive, colorful, and with imagery. You can use some of the nation's portraits". The page takes the colours of
+  the Nation Portraits (saffron, coral, rose, lilac, cobalt, sky, leaf): the hero becomes a drifting wall of Nation
+  Portraits (GENERATED:WALL) in place of the invitation chain, with "together." in the portraits' colours; each step of
+  How it works has its own colour; A studio for every nation becomes a gallery of twelve studios, each with its
+  portrait (GENERATED:GALLERY); each principle has its colour; the spectrum runs under the hero and over the close.
 v9.0 (6 Dec 2026), Preeti Sinha, Founder and Chief Designer: "I'm going to invite co-designers into the community. I
   would like to build a community page. Can we build something like Mighty Networks or a community page where people
   can message each other? So my ultimate ambition of a Facebook of selfless people on WordPress." The page becomes the
@@ -53,6 +59,8 @@ request; refresh the GENERATED blocks with: python3 tools/build_studio.py
   --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
   --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
   --gut:clamp(18px,4vw,48px);
+  --saffron:#F2B517; --coral:#F26B4F; --rose:#EE6F8E; --lilac:#A996E6; --cobalt:#2449C9; --sky:#69BFEF; --leaf:#22A36F;
+  --spectrum:linear-gradient(90deg,#F2B517 0 14.3%,#F26B4F 0 28.6%,#EE6F8E 0 42.9%,#A996E6 0 57.1%,#2449C9 0 71.4%,#69BFEF 0 85.7%,#22A36F 0 100%);
   position:relative; width:100vw; margin-left:calc(50% - 50vw); box-sizing:border-box;
   overflow-x:hidden; overflow-x:clip; color:var(--tx); background:var(--dp);
   font-family:var(--bd); line-height:1.5; text-align:left;
@@ -69,8 +77,8 @@ request; refresh the GENERATED blocks with: python3 tools/build_studio.py
 #pn-ds h1,#pn-ds h2,#pn-ds h3,#pn-ds p{ margin:0; text-shadow:none !important; text-transform:none; }
 #pn-ds a{ text-decoration:none; }
 #pn-ds .ds-in{ position:relative; width:100%; max-width:1200px; margin:0 auto; padding:0 var(--gut); }
-#pn-ds .ds-eb{ display:inline-flex; align-items:center; gap:12px; font-family:var(--hd); font-size:.74rem; font-weight:700; line-height:1; letter-spacing:.3em; text-transform:uppercase; color:var(--g); }
-#pn-ds .ds-eb::before{ content:""; width:26px; height:1px; flex:none; background:rgba(var(--grgb),.7); }
+#pn-ds .ds-eb{ display:block; font-family:var(--hd); font-size:.74rem; font-weight:700; line-height:1.3; letter-spacing:.3em; text-transform:uppercase; color:var(--g); }
+#pn-ds .ds-eb::before{ content:""; display:inline-block; vertical-align:middle; width:26px; height:1px; margin:0 12px 3px 0; background:rgba(var(--grgb),.7); }
 
 /* who sees what: visitors by default; a signed-in Co-Designer (Live Pages 1.9 adds body.pn-co-designer) */
 #pn-ds [data-for="member"]{ display:none !important; }
@@ -93,24 +101,34 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 #pn-ds .ds-btn:focus-visible,#pn-ds a:focus-visible,#pn-ds select:focus-visible{ outline:2px solid var(--gs); outline-offset:3px; }
 #pn-ds .ds-acts{ display:flex; flex-wrap:wrap; gap:12px 14px; margin-top:22px; }
 
-/* 1. the hero: the invitation chain, drawn live */
+/* 1. the hero: v10.0, a drifting wall of Nation Portraits in their own colours */
 #pn-ds .ds-hero{
-  position:relative; isolation:isolate; overflow:hidden; min-height:min(78vh,700px);
-  display:flex; align-items:center; padding:clamp(48px,9vh,96px) 0 clamp(40px,7vh,72px);
-  background:radial-gradient(60% 80% at 78% 40%, rgba(15,76,92,.9) 0%, transparent 70%), linear-gradient(180deg, var(--er) 0%, var(--dp) 100%);
+  position:relative; isolation:isolate; overflow:hidden; min-height:min(80vh,720px);
+  display:flex; align-items:center; padding:clamp(48px,9vh,96px) 0 clamp(44px,7vh,76px);
+  background:radial-gradient(46% 70% at 0% 100%, rgba(34,163,111,.32) 0%, transparent 64%), radial-gradient(40% 60% at 30% 0%, rgba(242,107,79,.26) 0%, transparent 62%),
+    radial-gradient(40% 70% at 100% 100%, rgba(36,73,201,.36) 0%, transparent 62%), linear-gradient(180deg, var(--er) 0%, var(--dp) 100%);
 }
-#pn-ds .ds-net{ position:absolute; z-index:-1; top:0; right:0; bottom:0; width:min(62%,820px); height:100%; display:block; }
+#pn-ds .ds-wall{ position:absolute; z-index:-1; top:0; right:0; bottom:0; width:min(60%,960px); overflow:hidden; pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 12%, #000 46%); mask-image:linear-gradient(90deg, transparent 0%, transparent 12%, #000 46%); }
+#pn-ds .ds-wall__tilt{ position:absolute; top:-30%; bottom:-30%; left:-8%; right:-14%; display:flex; flex-direction:column; justify-content:center; gap:18px; transform:rotate(-8deg); }
+#pn-ds .ds-wall__run{ display:flex; width:max-content; animation:ds-drift 95s linear infinite; will-change:transform; }
+#pn-ds .ds-wall__row--2 .ds-wall__run{ animation-direction:reverse; animation-duration:120s; margin-left:-90px; }
+#pn-ds .ds-wall__row--3 .ds-wall__run{ animation-duration:80s; margin-left:-170px; }
+#pn-ds .ds-wall img{ display:block; flex:none; width:clamp(130px,13vw,200px); height:clamp(130px,13vw,200px); max-width:none; margin:0 18px 0 0;
+  object-fit:cover; border-radius:22px; border:2px solid rgba(245,241,232,.16); box-shadow:0 26px 50px -24px rgba(0,0,0,.75); }
+#pn-ds .ds-hero:hover .ds-wall__run{ animation-play-state:paused; }
+@keyframes ds-drift{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
+#pn-ds .ds-spec{ position:absolute; z-index:2; left:0; right:0; bottom:0; height:6px; background:var(--spectrum); }
 #pn-ds .ds-hero__t{ max-width:640px; }
 #pn-ds h1.ds-h1{
   margin-top:16px; font-family:var(--hd); font-weight:600; font-size:clamp(3rem,7vw,6.4rem); line-height:.9; letter-spacing:-.03em;
   color:var(--tx) !important; text-wrap:balance;
 }
-#pn-ds h1.ds-h1 em{ font-style:normal; color:var(--g); }
+#pn-ds h1.ds-h1 em{ font-style:normal; color:var(--g); background:linear-gradient(90deg, #F7D774 0%, #F2B517 28%, #F26B4F 58%, #EE6F8E 82%, #A996E6 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 #pn-ds .ds-lead{ margin-top:18px; max-width:44ch; font-size:clamp(1.05rem,1.45vw,1.28rem); line-height:1.45; color:var(--tm); }
 #pn-ds .ds-hero__note{ margin-top:16px; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--td); }
 #pn-ds .ds-hero__note b{ color:var(--tx); font-weight:700; }
-#pn-ds .ds-chain{ position:absolute; right:var(--gut); bottom:clamp(14px,3vh,28px); display:flex; align-items:center; gap:10px; font-size:.86rem; color:var(--td); }
-#pn-ds .ds-chain i{ width:8px; height:8px; border-radius:50%; background:var(--tx); box-shadow:0 0 12px rgba(245,241,232,.7); }
 
 /* 2. how it works (ivory) */
 #pn-ds .ds-how{ padding:clamp(40px,7vh,76px) 0; color:var(--ink); background:linear-gradient(180deg, var(--iv) 0%, var(--iv2) 100%); }
@@ -121,12 +139,17 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 #pn-ds .ds-sub{ margin-top:12px; max-width:60ch; font-size:clamp(1rem,1.25vw,1.14rem); line-height:1.45; color:var(--im); }
 #pn-ds ol.ds-steps{ list-style:none; margin:clamp(22px,3.4vh,34px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:none; }
 #pn-ds .ds-step{
-  position:relative; margin:0; padding:20px 20px 22px; border-radius:14px; background:#FFFDF7; border:1px solid var(--ihair);
+  --c:var(--saffron); position:relative; overflow:hidden; margin:0; padding:24px 20px 22px; border-radius:18px; background:#FFFDF7; border:1px solid var(--ihair);
   box-shadow:0 14px 36px rgba(11,61,69,.08); transition:transform .3s ease, box-shadow .3s ease;
 }
+#pn-ds .ds-step::before{ content:""; position:absolute; top:0; left:0; right:0; height:6px; background:var(--c); }
+#pn-ds .ds-step:nth-child(2){ --c:var(--coral); }
+#pn-ds .ds-step:nth-child(3){ --c:var(--leaf); }
+#pn-ds .ds-step:nth-child(4){ --c:var(--sky); }
 #pn-ds .ds-step:hover{ transform:translateY(-3px); box-shadow:0 22px 50px rgba(11,61,69,.15); }
 #pn-ds .ds-step i{ display:block; font-style:normal; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; color:var(--terra); }
-#pn-ds .ds-step svg{ display:block; width:34px; height:34px; margin:12px 0 10px; fill:none; stroke:var(--er); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+#pn-ds .ds-step svg{ display:block; width:50px; height:50px; margin:12px 0 12px; padding:9px; border-radius:50%; background:color-mix(in srgb, var(--c) 22%, #FFFFFF);
+  fill:none; stroke:var(--er); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 #pn-ds .ds-step h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.35rem,1.7vw,1.6rem); line-height:1.02; color:var(--er) !important; }
 #pn-ds .ds-step p{ margin-top:6px; font-size:.95rem; line-height:1.4; color:var(--im); }
 #pn-ds .ds-open{
@@ -137,10 +160,20 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 #pn-ds .ds-open a{ margin-left:auto; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--er); border-bottom:1px solid rgba(11,61,69,.35); }
 
 /* 3. a studio for every nation (Earthrise depth) */
-#pn-ds .ds-nat{ padding:clamp(40px,7vh,76px) 0; background:radial-gradient(50% 90% at 0% 0%, rgba(15,76,92,.75) 0%, transparent 70%), var(--dp); }
+#pn-ds .ds-nat{ padding:clamp(40px,7vh,76px) 0; background:radial-gradient(40% 70% at 100% 0%, rgba(238,111,142,.2) 0%, transparent 64%), radial-gradient(50% 90% at 0% 0%, rgba(15,76,92,.75) 0%, transparent 70%), var(--dp); }
 #pn-ds .ds-nat__g{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:24px clamp(28px,5vw,72px); align-items:end; }
+#pn-ds .ds-nat h2.ds-h2 em{ font-style:normal; background:linear-gradient(90deg, #F2B517, #F26B4F 45%, #EE6F8E 75%, #A996E6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 #pn-ds .ds-nat .ds-sub{ color:var(--tm); }
 #pn-ds .ds-flag{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+#pn-ds .ds-gal{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; margin-top:clamp(8px,2vh,18px); }
+#pn-ds .ds-gal a.ds-card{ --c:var(--saffron); display:flex; flex-direction:column; gap:8px; min-height:0; padding:0; border:0; border-radius:0; background:none; color:var(--tx); }
+#pn-ds .ds-gal a.ds-card:nth-child(6n+2){ --c:var(--coral); } #pn-ds .ds-gal a.ds-card:nth-child(6n+3){ --c:var(--rose); }
+#pn-ds .ds-gal a.ds-card:nth-child(6n+4){ --c:var(--lilac); } #pn-ds .ds-gal a.ds-card:nth-child(6n+5){ --c:var(--sky); } #pn-ds .ds-gal a.ds-card:nth-child(6n+6){ --c:var(--leaf); }
+#pn-ds .ds-gal a.ds-card:hover{ background:none; border:0; }
+#pn-ds .ds-card img{ display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:18px; box-shadow:0 0 0 3px var(--dp), 0 0 0 5px var(--c), 0 20px 36px -22px rgba(0,0,0,.8); transition:transform .35s ease; }
+#pn-ds .ds-card:hover img{ transform:translateY(-5px) rotate(-1.5deg); }
+#pn-ds .ds-card span{ font-family:var(--hd); font-size:.72rem; font-weight:700; line-height:1.15; letter-spacing:.14em; text-transform:uppercase; color:var(--td); }
+#pn-ds .ds-card b{ display:block; font-size:1.05rem; font-weight:600; letter-spacing:.01em; text-transform:none; color:var(--tx); }
 #pn-ds .ds-flag a{
   display:inline-flex; align-items:center; min-height:40px; padding:9px 14px 8px; border-radius:999px; border:1px solid var(--hair);
   font-family:var(--hd); font-size:.98rem; font-weight:600; letter-spacing:.02em; color:var(--tx); transition:border-color .25s ease, background .25s ease;
@@ -158,9 +191,10 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 #pn-ds .ds-find small a{ color:var(--g); border-bottom:1px solid rgba(var(--grgb),.45); }
 
 /* 4. the principles and the close */
-#pn-ds .ds-close{ padding:clamp(40px,7vh,72px) 0 clamp(44px,7vh,80px); text-align:center; background:radial-gradient(50% 80% at 50% 0%, rgba(var(--grgb),.12) 0%, transparent 66%), linear-gradient(180deg, var(--lg) 0%, var(--er) 100%); }
+#pn-ds .ds-close{ position:relative; padding:clamp(40px,7vh,72px) 0 clamp(44px,7vh,80px); text-align:center; background:radial-gradient(50% 80% at 50% 0%, rgba(var(--grgb),.12) 0%, transparent 66%), linear-gradient(180deg, var(--lg) 0%, var(--er) 100%); }
 #pn-ds ul.ds-prin{ list-style:none; margin:0 auto; padding:0; max-width:1100px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; text-align:left; }
-#pn-ds .ds-prin li{ margin:0; padding:16px 16px 4px; border-top:1px solid rgba(var(--grgb),.6); font-size:.98rem; line-height:1.4; color:var(--tm); }
+#pn-ds .ds-prin li{ --c:var(--saffron); margin:0; padding:16px 16px 4px; border-top:4px solid var(--c); font-size:.98rem; line-height:1.4; color:var(--tm); }
+#pn-ds .ds-prin li:nth-child(2){ --c:var(--coral); } #pn-ds .ds-prin li:nth-child(3){ --c:var(--sky); } #pn-ds .ds-prin li:nth-child(4){ --c:var(--leaf); }
 #pn-ds .ds-prin b{ display:block; margin-bottom:4px; font-family:var(--hd); font-size:1.3rem; font-weight:600; line-height:1.05; color:var(--tx); }
 #pn-ds h2.ds-ch{ margin-top:clamp(30px,5vh,48px); font-family:var(--hd); font-weight:600; font-size:clamp(2.1rem,4.4vw,3.8rem); line-height:.95; color:var(--tx) !important; text-wrap:balance; }
 #pn-ds .ds-close .ds-acts{ justify-content:center; }
@@ -171,13 +205,18 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
   #pn-ds ol.ds-steps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   #pn-ds ul.ds-prin{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   #pn-ds .ds-nat__g{ grid-template-columns:minmax(0,1fr); }
+  #pn-ds .ds-gal{ grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 @media (max-width:760px){
-  #pn-ds .ds-hero{ min-height:0; align-items:flex-start; padding-top:clamp(200px,52vw,280px); }
-  #pn-ds .ds-net{ width:100%; height:clamp(210px,58vw,300px); bottom:auto; }
+  #pn-ds .ds-hero{ min-height:0; flex-direction:column; align-items:stretch; padding-top:0; }
+  #pn-ds .ds-wall{ position:relative; z-index:0; top:auto; right:auto; bottom:auto; width:auto; height:clamp(170px,48vw,230px); margin:0 0 4px;
+    -webkit-mask-image:linear-gradient(180deg, #000 60%, transparent 100%); mask-image:linear-gradient(180deg, #000 60%, transparent 100%); }
+  #pn-ds .ds-wall__tilt{ top:-40%; bottom:-40%; left:-14%; right:-14%; gap:12px; }
+  #pn-ds .ds-wall img{ width:clamp(84px,24vw,110px); height:clamp(84px,24vw,110px); margin-right:12px; border-radius:15px; }
+  #pn-ds .ds-gal{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  #pn-ds .ds-card b{ font-size:.95rem; }
   #pn-ds h1.ds-h1{ font-size:clamp(2.6rem,12vw,3.4rem); }
   #pn-ds .ds-lead{ font-size:1.02rem; }
-  #pn-ds .ds-chain{ display:none; }
   #pn-ds .ds-acts{ flex-direction:column; }
   #pn-ds .ds-btn{ width:100%; }
   #pn-ds ol.ds-steps{ grid-template-columns:minmax(0,1fr); gap:10px; }
@@ -191,15 +230,22 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
   #pn-ds .ds-prin li{ padding:12px 4px 4px; }
 }
 @media (prefers-reduced-motion:reduce){
-  #pn-ds .ds-btn,#pn-ds .ds-btn::after,#pn-ds .ds-step,#pn-ds .ds-flag a{ transition:none; }
+  #pn-ds .ds-btn,#pn-ds .ds-btn::after,#pn-ds .ds-step,#pn-ds .ds-flag a,#pn-ds .ds-card img{ transition:none; }
+  #pn-ds .ds-wall__run{ animation:none; }
   #pn-ds .ds-step:hover,#pn-ds .ds-btn:hover{ transform:none; }
 }
 </style>
 
-<div id="pn-ds" data-version="9.0">
+<div id="pn-ds" data-version="10.0">
 
   <section class="ds-hero" aria-labelledby="ds-h1">
-    <canvas class="ds-net" id="ds-net" aria-hidden="true"></canvas>
+<!-- GENERATED:WALL (from tools/nation/*.json; do not edit here) -->
+    <div class="ds-wall" aria-hidden="true"><div class="ds-wall__tilt">
+      <div class="ds-wall__row ds-wall__row--1"><div class="ds-wall__run"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-uganda-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-ghana-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-antigua-and-barbuda-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-morocco-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-mozambique-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-angola-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-tanzania-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-uganda-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-ghana-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-antigua-and-barbuda-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-morocco-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-mozambique-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-angola-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-tanzania-300x300.png" alt="" width="300" height="300" decoding="async"></div></div>
+      <div class="ds-wall__row ds-wall__row--2"><div class="ds-wall__run"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-brazil-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-madagascar-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-somalia-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-india-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-bulgaria-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-belgium-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-colombia-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-brazil-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-madagascar-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-somalia-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-india-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-bulgaria-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-belgium-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-colombia-300x300.png" alt="" width="300" height="300" decoding="async"></div></div>
+      <div class="ds-wall__row ds-wall__row--3"><div class="ds-wall__run"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-algeria-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-azerbaijan-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-benin-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-nigeria-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-albania-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-south-sudan-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-bangladesh-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-algeria-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-azerbaijan-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-benin-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-nigeria-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-albania-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-south-sudan-300x300.png" alt="" width="300" height="300" decoding="async"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-bangladesh-300x300.png" alt="" width="300" height="300" decoding="async"></div></div>
+    </div></div>
+<!-- /GENERATED:WALL -->
     <div class="ds-in">
       <div class="ds-hero__t">
         <p class="ds-eb">The Perfect Nations Design Studio</p>
@@ -217,7 +263,7 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
         <p class="ds-hero__note"><b>No fees.</b> By invitation only.</p>
       </div>
     </div>
-    <p class="ds-chain" aria-hidden="true"><i></i>Each light is a Co-Designer, joined to the one who invited them.</p>
+    <span class="ds-spec" aria-hidden="true"></span>
   </section>
 
   <section class="ds-how" aria-labelledby="ds-how-h">
@@ -239,16 +285,8 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
     <div class="ds-in ds-nat__g">
       <div>
         <p class="ds-eb">A studio for every nation</p>
-        <h2 class="ds-h2" id="ds-nat-h">Perfect Barbados. Perfect Kenya. <span>Every nation.</span></h2>
+        <h2 class="ds-h2" id="ds-nat-h">Perfect Barbados. Perfect Kenya. <em>Every nation.</em></h2>
         <p class="ds-sub">Each nation has its own Design Studio, joined to its blueprint. Co-Designers go straight into the studio; visitors see a first look on each blueprint.</p>
-        <div class="ds-flag">
-          <a href="https://perfectnations.com/blueprints/afghanistan/#bp-dataroom" data-n="afghanistan">Perfect Afghanistan</a>
-          <a href="https://perfectnations.com/blueprints/barbados/#bp-dataroom" data-n="barbados">Perfect Barbados</a>
-          <a href="https://perfectnations.com/blueprints/brazil/#bp-dataroom" data-n="brazil">Perfect Brazil</a>
-          <a href="https://perfectnations.com/blueprints/india/#bp-dataroom" data-n="india">Perfect India</a>
-          <a href="https://perfectnations.com/blueprints/kenya/#bp-dataroom" data-n="kenya">Perfect Kenya</a>
-          <a href="https://perfectnations.com/blueprints/rwanda/#bp-dataroom" data-n="rwanda">Perfect Rwanda</a>
-        </div>
       </div>
       <form class="ds-find" action="https://perfectnations.com/blueprints/" method="get">
 <!-- GENERATED:NATIONS (from pages/manifest.json; do not edit here) -->
@@ -455,6 +493,22 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
         <button class="ds-btn ds-btn--gold" type="submit">Open the studio</button>
         <small data-for="guest">Co-Designers go straight to the nation&#8217;s studio. <a href="https://perfectnations.com/design-studio/?go=nations">All the studios</a></small>
       </form>
+      <div class="ds-flag ds-gal">
+<!-- GENERATED:GALLERY (from tools/nation/*.json; do not edit here) -->
+          <a class="ds-card" href="https://perfectnations.com/blueprints/barbados/#bp-dataroom" data-n="barbados"><img src="https://perfectnations.com/wp-content/uploads/2026/07/barbado-trident-in-bloom-768x768.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Barbados</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/kenya/#bp-dataroom" data-n="kenya"><img src="https://perfectnations.com/wp-content/uploads/2026/10/vibrant-floral-artwork-mountain-768x960.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Kenya</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/rwanda/#bp-dataroom" data-n="rwanda"><img src="https://perfectnations.com/wp-content/uploads/2026/08/Thousand-Hills-in-Bloom-Rwanda-1-768x1020.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Rwanda</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/afghanistan/#bp-dataroom" data-n="afghanistan"><img src="https://perfectnations.com/wp-content/uploads/2026/07/afghanistan-hindu-kush-in-bloom.png-768x768.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Afghanistan</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/brazil/#bp-dataroom" data-n="brazil"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-brazil-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Brazil</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/india/#bp-dataroom" data-n="india"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-india-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect India</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/albania/#bp-dataroom" data-n="albania"><img src="https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-albania-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Albania</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/ghana/#bp-dataroom" data-n="ghana"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-ghana-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Ghana</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/jamaica/#bp-dataroom" data-n="jamaica"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-jamaica-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Jamaica</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/mexico/#bp-dataroom" data-n="mexico"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-mexico-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Mexico</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/morocco/#bp-dataroom" data-n="morocco"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-morocco-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Morocco</b> Design Studio</span></a>
+          <a class="ds-card" href="https://perfectnations.com/blueprints/ukraine/#bp-dataroom" data-n="ukraine"><img src="https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-ukraine-300x300.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span><b>Perfect Ukraine</b> Design Studio</span></a>
+<!-- /GENERATED:GALLERY -->
+      </div>
     </div>
   </section>
 
@@ -513,73 +567,5 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
     });
   }
 
-  /* the invitation chain: each new light joins the one who invited it */
-  var cv = document.getElementById('ds-net');
-  if (!cv || !cv.getContext) { return; }
-  var cx = cv.getContext('2d');
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, R = 1, nodes = [], born = 0, seen = true, raf = 0, last = 0, seed = 7;
-  var MAX = 96;
-  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  function size() {
-    var b = cv.getBoundingClientRect();
-    R = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.max(1, b.width); H = Math.max(1, b.height);
-    cv.width = Math.round(W * R); cv.height = Math.round(H * R);
-  }
-  function place(parent) {
-    var a = rnd() * Math.PI * 2, d = 34 + rnd() * 96;
-    var x = parent ? parent.x + Math.cos(a) * d / W : 0.56, y = parent ? parent.y + Math.sin(a) * d / H : 0.5;
-    x = Math.min(0.96, Math.max(0.06, x)); y = Math.min(0.94, Math.max(0.06, y));
-    return { x: x, y: y, p: parent, t: 0, r: parent ? 1.4 + rnd() * 1.6 : 4, ph: rnd() * 6.3 };
-  }
-  function grow() {
-    if (nodes.length >= MAX) { return; }
-    var parent = nodes.length ? nodes[Math.floor(Math.pow(rnd(), 1.6) * nodes.length)] : null;
-    nodes.push(place(parent));
-  }
-  function draw(now) {
-    cx.setTransform(R, 0, 0, R, 0, 0);
-    cx.clearRect(0, 0, W, H);
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      if (n.t < 1) { n.t = still ? 1 : Math.min(1, n.t + 0.03); }
-      if (n.p) {
-        var px = n.p.x * W, py = n.p.y * H, nx = px + (n.x * W - px) * n.t, ny = py + (n.y * H - py) * n.t;
-        cx.strokeStyle = 'rgba(245,241,232,' + (0.1 + 0.18 * n.t) + ')';
-        cx.lineWidth = 1;
-        cx.beginPath(); cx.moveTo(px, py); cx.lineTo(nx, ny); cx.stroke();
-      }
-    }
-    for (var j = 0; j < nodes.length; j++) {
-      var m = nodes[j], tw = still ? 1 : 0.75 + 0.25 * Math.sin(now / 900 + m.ph);
-      var x = m.x * W, y = m.y * H, a = m.t * tw;
-      cx.fillStyle = 'rgba(245,241,232,' + (0.14 * a) + ')';
-      cx.beginPath(); cx.arc(x, y, m.r * 3.2, 0, 6.2832); cx.fill();
-      cx.fillStyle = 'rgba(245,241,232,' + (0.92 * a) + ')';
-      cx.beginPath(); cx.arc(x, y, m.r * m.t, 0, 6.2832); cx.fill();
-    }
-  }
-  function tick(now) {
-    raf = 0;
-    if (!seen || document.hidden) { return; }
-    if (now - last > 420 && nodes.length < MAX) { grow(); last = now; }
-    draw(now);
-    raf = window.requestAnimationFrame(tick);
-  }
-  function start() { if (!raf && !still) { raf = window.requestAnimationFrame(tick); } }
-  size();
-  grow();
-  if (still) { while (nodes.length < MAX) { grow(); } draw(0); }
-  else { for (var k = 0; k < 14; k++) { grow(); nodes[nodes.length - 1].t = 1; } start(); }
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) { start(); } }, { threshold: 0.05 }).observe(cv);
-  }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { start(); } });
-  var rz = 0;
-  window.addEventListener('resize', function () {
-    window.clearTimeout(rz);
-    rz = window.setTimeout(function () { size(); draw(performance.now()); }, 150);
-  });
 })();
 //--></script>

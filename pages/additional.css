@@ -1,4 +1,9 @@
-/* Perfect Nations - Additional CSS - v1.6 - 6 December 2026
+/* Perfect Nations - Additional CSS - v1.7 - 6 December 2026
+   v1.7 (6 Dec 2026): section 24e, a Co-Designer's page more striking (Live Pages 1.12; Preeti Sinha, Founder and
+   Chief Designer: "The name is not visible and I need more attractive design"): the name on the cover of Nation
+   Portraits, which pan slowly; a row of numbers; the nations being designed as a strip of portraits; a prompt to
+   complete one's own profile. The ring around each face is gold (Preeti Sinha: "Make the circle around the photo
+   gold instead of colorful"). Every field in the Studio types dark ink on white.
    v1.6 (6 Dec 2026): section 24d, the Design Studio in colour (Live Pages 1.11; Preeti Sinha, Founder and Chief
    Designer: "very attractive, colorful, and with imagery"): the band's drifting wall of Nation Portraits and its
    spectrum, a colour for each place in the Studio menu, Nation Studios as a gallery of portraits, each nation's
@@ -937,7 +942,7 @@ body.buddypress #buddypress .pn-ds-nav a.is-on{border-bottom-color: var(--ds-gol
 body.buddypress{--ds-saffron: #F2B517; --ds-coral: #F26B4F; --ds-rose: #EE6F8E; --ds-lilac: #A996E6; --ds-cobalt: #2449C9; --ds-sky: #69BFEF; --ds-leaf: #22A36F;
   --ds-gold-ink: #7E5A0C;
   --ds-spectrum: linear-gradient(90deg, #F2B517 0 14.3%, #F26B4F 0 28.6%, #EE6F8E 0 42.9%, #A996E6 0 57.1%, #2449C9 0 71.4%, #69BFEF 0 85.7%, #22A36F 0 100%);
-  --ds-ring: conic-gradient(from 200deg, #F2B517, #F26B4F, #EE6F8E, #A996E6, #2449C9, #69BFEF, #22A36F, #F2B517);
+  --ds-ring: conic-gradient(from 210deg, #B48A2C, #E3C258, #FBE7A6, #E3C258, #B48A2C, #E3C258, #FBE7A6, #E3C258, #B48A2C);
   --ds-pad: clamp(16px,4vw,40px);}
 
 /* the band: colour light, the wall of Nation Portraits, the spectrum */
@@ -1184,3 +1189,120 @@ body.buddypress #buddypress #whats-new-form::before{content: ""; position: absol
   body.buddypress #buddypress #groups-list .item-avatar img{transition: none;}
 }
 body.buddypress .pn-ds-head:hover .pn-ds-wall__run{animation-play-state: paused;}
+
+/* =========================================================================
+   24e. A CO-DESIGNER'S PAGE, MORE STRIKING (Live Pages 1.12) - v1.7 - 6 December 2026
+   Preeti Sinha, Founder and Chief Designer: "The name is not visible and I need more
+   attractive design". The name stands on the cover of Nation Portraits, which pan
+   slowly; a row of numbers; the nations being designed as a strip of portraits; and
+   a prompt to complete one's own profile.
+   ========================================================================= */
+body.buddypress #buddypress .users-header #cover-image-container{--hc: clamp(190px,26vw,330px); --av: clamp(108px,12.6vw,170px); --gap: clamp(16px,2.6vw,30px); --px: clamp(16px,3vw,34px);}
+body.buddypress #buddypress .users-header #header-cover-image{height: var(--hc) !important;}
+body.buddypress #buddypress .users-header .pn-mh__cover{height: var(--hc) !important;}
+body.buddypress #buddypress .users-header #item-header-cover-image{--ov: calc(var(--av) * 0.56);}
+body.buddypress #buddypress .users-header #header-cover-image::after{background: linear-gradient(180deg, rgba(8,42,48,0) 28%, rgba(8,42,48,0.55) 68%, rgba(8,42,48,0.9) 100%);}
+body.buddypress #buddypress .pn-mh__cover{overflow: hidden;}
+body.buddypress #buddypress .pn-mh__cover img{animation: pn-mh-pan 18s ease-in-out infinite alternate;}
+body.buddypress #buddypress .pn-mh__cover img:nth-child(2n){animation-duration: 23s; animation-direction: alternate-reverse;}
+body.buddypress #buddypress .pn-mh__cover img:nth-child(3n){animation-duration: 27s;}
+@keyframes pn-mh-pan{from{object-position: 20% 50%;} to{object-position: 80% 50%;}}
+body.buddypress #buddypress .users-header #item-header-content .pn-mh__plate{position: absolute; z-index: 3; left: calc(var(--px) + var(--av) + 10px + var(--gap)); right: var(--px); top: calc(var(--hc) - 20px);
+  transform: translateY(-100%); margin: 0 !important;}
+body.buddypress #buddypress .users-header .pn-mh__plate .pn-mh__name{color: #FFFCF2 !important; font-size: clamp(2.6rem,5.8vw,5rem) !important; line-height: 0.92 !important;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.45);}
+body.buddypress #buddypress .pn-mh__eb{display: inline-flex; align-items: center; gap: 10px; margin: 0 0 10px !important; padding: 6px 12px 5px; border-radius: 999px;
+  background: rgba(8,42,48,0.82); font-family: var(--ds-hd); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.24em; line-height: 1.2; text-transform: uppercase; color: #F7D774 !important; text-shadow: none;}
+body.buddypress #buddypress .pn-mh__eb::before{content: ""; flex: none; width: 30px; height: 3px; border-radius: 3px; background: var(--ds-spectrum);}
+body.buddypress #buddypress .users-header .pn-mh__role{margin: 0 !important; font-size: clamp(1.05rem,1.4vw,1.24rem);}
+body.buddypress #buddypress .users-header .pn-mh__chips{margin: 10px 0 0 !important;}
+body.buddypress #buddypress .users-header .pn-mh > :first-child + *{margin-top: 0 !important;}
+
+/* the numbers */
+body.buddypress #buddypress .pn-mh__stats{display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0 !important; padding: 0 !important; list-style: none;}
+body.buddypress #buddypress .pn-stat{--c: var(--ds-saffron); display: flex; align-items: baseline; gap: 9px; margin: 0; padding: 10px 16px 9px; border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 14%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);}
+body.buddypress #buddypress .pn-stat--b{--c: var(--ds-coral);}
+body.buddypress #buddypress .pn-stat--c{--c: var(--ds-sky);}
+body.buddypress #buddypress .pn-stat strong{font-family: var(--ds-hd); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: color-mix(in srgb, var(--c) 62%, #0B3D45);}
+body.buddypress #buddypress .pn-stat span{font-family: var(--ds-hd); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ds-ink2);}
+
+/* across the whole card: the prompt, what they bring, the nations they design */
+body.buddypress #buddypress .users-header #item-header-content > .pn-mh-more{order: 5; display: flex; flex-direction: column; gap: 18px; width: calc(100% + var(--av) + 10px + var(--gap)) !important;
+  margin: 12px 0 0 calc(-1 * (var(--av) + 10px + var(--gap))) !important; padding: 18px 0 0; border-top: 1px solid var(--ds-hair);}
+body.buddypress #buddypress .pn-mh__ask{display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; border-radius: 18px;
+  background: linear-gradient(100deg, rgba(242,181,23,0.18), rgba(238,111,142,0.14) 50%, rgba(105,191,239,0.18)); border: 1px dashed color-mix(in srgb, var(--ds-coral) 55%, transparent);}
+body.buddypress #buddypress .pn-mh__ask p{margin: 0 !important; max-width: 70ch; font-size: 1rem; line-height: 1.45; color: var(--ds-ink);}
+body.buddypress #buddypress .pn-mh__ask strong{display: block; margin: 0 0 2px; font-family: var(--ds-hd); font-size: 1.3rem; font-weight: 600; line-height: 1.1; color: var(--ds-er);}
+body.buddypress #buddypress a.pn-mh__btn{flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 11px 22px 10px; border-radius: 999px; border: 0 !important;
+  background: var(--ds-gold); color: #1A140C !important; font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  box-shadow: 0 12px 24px -14px rgba(126,90,12,0.7);}
+body.buddypress #buddypress a.pn-mh__btn:hover{background: var(--ds-gold-hi);}
+body.buddypress #buddypress .pn-mh-more .pn-mh__bring{margin: 0 !important; max-width: none;}
+body.buddypress #buddypress .pn-mh__q{margin: 0 0 4px !important; font-family: var(--ds-hd); font-size: 0.74rem !important; font-style: normal !important; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #B4472E !important;}
+body.buddypress #buddypress .pn-mh__nh{display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px;}
+body.buddypress #buddypress .pn-mh__h2{margin: 0 !important; font-size: clamp(1.6rem,2.6vw,2.2rem) !important;}
+body.buddypress #buddypress .pn-mh__h2 span{color: #C4472C !important;}
+body.buddypress #buddypress a.pn-mh__all{border: 0 !important; font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-er) !important;}
+body.buddypress #buddypress a.pn-mh__all::after{content: " \2192";}
+body.buddypress #buddypress .pn-mh__row{display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 14px;}
+body.buddypress #buddypress a.pn-mh__nation{--c: var(--ds-saffron); display: flex; flex-direction: column; gap: 8px; min-width: 0; border: 0 !important; color: var(--ds-er) !important;}
+body.buddypress #buddypress a.pn-mh__nation:nth-child(6n+2){--c: var(--ds-coral);}
+body.buddypress #buddypress a.pn-mh__nation:nth-child(6n+3){--c: var(--ds-rose);}
+body.buddypress #buddypress a.pn-mh__nation:nth-child(6n+4){--c: var(--ds-lilac);}
+body.buddypress #buddypress a.pn-mh__nation:nth-child(6n+5){--c: var(--ds-sky);}
+body.buddypress #buddypress a.pn-mh__nation:nth-child(6n+6){--c: var(--ds-leaf);}
+body.buddypress #buddypress a.pn-mh__nation img{display: block; width: 100% !important; height: auto !important; max-width: none !important; aspect-ratio: 1 / 1; object-fit: cover; margin: 0 !important;
+  border-radius: 18px !important; box-shadow: 0 0 0 3px var(--ds-card), 0 0 0 6px var(--c), 0 18px 30px -20px rgba(8,42,48,0.7); transition: transform .35s ease;}
+body.buddypress #buddypress a.pn-mh__nation:hover img{transform: translateY(-5px) rotate(-1.5deg);}
+body.buddypress #buddypress a.pn-mh__nation span{padding: 0 2px; font-family: var(--ds-hd); font-size: 1rem; font-weight: 600; line-height: 1.1; color: var(--ds-er);}
+@media (max-width: 1000px){
+  body.buddypress #buddypress .pn-mh__row{grid-template-columns: repeat(4, minmax(0,1fr));}
+  body.buddypress #buddypress a.pn-mh__nation:nth-child(n+9){display: none;}
+}
+@media (max-width: 720px){
+  body.buddypress #buddypress .users-header #item-header-content .pn-mh__plate{position: static; transform: none; margin: 0 !important;}
+  body.buddypress #buddypress .users-header .pn-mh__plate .pn-mh__name{color: var(--ds-er) !important; font-size: 2.4rem !important; text-shadow: none;}
+  body.buddypress #buddypress .pn-mh__eb{font-size: 0.68rem; letter-spacing: 0.18em;}
+  body.buddypress #buddypress .users-header .pn-mh__role{margin-top: 6px !important;}
+  body.buddypress #buddypress .users-header #item-header-content > .pn-mh-more{width: 100% !important; margin: 10px 0 0 !important; padding-top: 14px; gap: 14px;}
+  body.buddypress #buddypress .pn-mh__ask{flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px;}
+  body.buddypress #buddypress .pn-mh__ask strong{font-size: 1.15rem;}
+  body.buddypress #buddypress .pn-mh__ask p{font-size: 0.95rem;}
+  body.buddypress #buddypress .pn-stat{padding: 8px 12px 7px; gap: 7px;}
+  body.buddypress #buddypress .pn-stat strong{font-size: 1.55rem;}
+  body.buddypress #buddypress .pn-stat span{font-size: 0.66rem;}
+  body.buddypress #buddypress .pn-mh__row{display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 108px; gap: 12px;
+    overflow-x: auto; margin: 0 -4px; padding: 6px 4px 10px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;}
+  body.buddypress #buddypress .pn-mh__row::-webkit-scrollbar{display: none;}
+  body.buddypress #buddypress a.pn-mh__nation{scroll-snap-align: start;}
+  body.buddypress #buddypress a.pn-mh__nation:nth-child(n+9){display: flex;}
+  body.buddypress #buddypress a.pn-mh__nation span{font-size: 0.88rem;}
+  body.buddypress #buddypress .pn-mh__h2{font-size: 1.5rem !important;}
+}
+@media (prefers-reduced-motion: reduce){
+  body.buddypress #buddypress .pn-mh__cover img{animation: none;}
+  body.buddypress #buddypress a.pn-mh__nation img{transition: none;}
+}
+
+/* the ring around each face: gold (Preeti Sinha, 6 Dec 2026: "Make the circle around the photo gold instead of colorful") */
+body.buddypress #buddypress #item-header-avatar a{box-shadow: 0 0 0 1px rgba(126,90,12,0.35), 0 22px 44px -18px rgba(8,42,48,0.65);}
+
+/* every field in the Design Studio: dark ink on white, as typed (Preeti Sinha, 6 Dec 2026: "Make sure all typing is
+   visible with dark font on white or vis a versa"; the sitewide rule for textareas paints typed text ivory for dark forms) */
+body.buddypress #buddypress textarea,
+body.buddypress #buddypress select,
+body.buddypress #buddypress input:is([type="text"],[type="email"],[type="password"],[type="search"],[type="url"],[type="number"],[type="tel"],:not([type])),
+body.buddypress #buddypress [contenteditable="true"]{background-color: #FFFFFF !important; color: #16252A !important; -webkit-text-fill-color: #16252A !important; caret-color: #0B3D45 !important;
+  border: 1px solid rgba(22,37,42,0.28) !important; opacity: 1 !important;}
+body.buddypress #buddypress textarea:focus,
+body.buddypress #buddypress select:focus,
+body.buddypress #buddypress input:focus{border-color: #0B3D45 !important; outline: 2px solid rgba(11,61,69,0.35) !important; outline-offset: 1px;}
+body.buddypress #buddypress textarea::placeholder,
+body.buddypress #buddypress input::placeholder{color: #5A676B !important; -webkit-text-fill-color: #5A676B !important; opacity: 1 !important;}
+body.buddypress #buddypress select option{background: #FFFFFF; color: #16252A;}
+body.buddypress #buddypress :is(textarea,input,select):disabled{background-color: #F1ECE0 !important; color: #4A585C !important; -webkit-text-fill-color: #4A585C !important;}
+body.buddypress #buddypress input#aw-whats-new-reset,
+body.buddypress #buddypress .text-button{color: #0B3D45 !important; -webkit-text-fill-color: #0B3D45 !important; background: transparent !important; border: 0 !important;}
+body.buddypress .atwho-view, body.buddypress .atwho-view li{background: #FFFFFF !important; color: #16252A !important; -webkit-text-fill-color: #16252A !important;}
