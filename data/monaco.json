@@ -1,7 +1,7 @@
 {
  "nation": "Monaco",
  "page_version": "1.0",
- "updated": "2026-11-19",
+ "updated": "2026-12-07",
  "steward": {
   "name": "Isabelle Rinaldi",
   "role": "Nation Steward of Monaco"
@@ -61,11 +61,27 @@
     "cat": "govt",
     "status": "Enacted",
     "tone": "annual",
+    "name": "Budget for 2026, rectified (Law No. 1.599)",
+    "detail": "Law No. 1.599 of 19 October 2026 · Journal de Monaco of 23 October 2026 · adopted by the Conseil National on 15 October 2026 · revenue €2,148.7M · expenditure ceiling €2,142.9M: €1,455.9M ordinary, €686.9M equipment and investment · revenue above the ceiling by €5.9M",
+    "amount": "€2.14bn",
+    "money": true,
+    "note": "Revises the general primitive budget for 2026 (Law No. 1.586): revenue lowered by €67.9M; Special Treasury Accounts revenue €72.5M, expenditure ceiling €70.6M",
+    "text": "The rectified State budget of the Principality for 2026, adopted by the Conseil National on 15 October 2026 and promulgated on 19 October 2026, with revenue of €2,148.7 million against an expenditure ceiling of €2,142.9 million. Its equipment and investment section, which pays for the State’s housing and hospital works, is set at €686.9 million, against €794.4 million in the primitive budget, serving the shelter and health standards.",
+    "by": [
+     "Government of the Principality of Monaco",
+     "Conseil National"
+    ],
+    "url": "https://journaldemonaco.gouv.mc/Journaux/2026/Journal-8822/Loi-n-1.599-du-19-octobre-2026-portant-fixation-du-budget-de-l-exercice-2026-rectificatif"
+   },
+   {
+    "cat": "govt",
+    "status": "Enacted",
+    "tone": "annual",
     "name": "General primitive budget, 2026 (Law No. 1.586)",
     "detail": "Law No. 1.586 of 19 December 2025 · Journal de Monaco of 26 December 2025 · revenue €2,216.7M · expenditure ceiling €2,207.9M: €1,413.5M ordinary, €794.4M equipment and investment · revenue above the ceiling by €8.8M",
     "amount": "€2.21bn",
     "money": true,
-    "note": "A rectified budget for 2026 (bill No. 1.127, deposited 30 June 2026: revenue €2,144.7M, expenditure €2,138.9M) was withdrawn by the Government on 18 September 2026",
+    "note": "Rectified by Law No. 1.599 of 19 October 2026: revenue €2,148.7M, expenditure ceiling €2,142.9M; an earlier rectified bill (No. 1.127) was withdrawn by the Government on 18 September 2026",
     "text": "The State budget of the Principality for 2026, voted by the Conseil National and promulgated on 19 December 2025, with revenue of €2,216.7 million against an expenditure ceiling of €2,207.9 million. Its €794.4 million of equipment and investment carries the State-built housing and the new hospital set out in its multi-year programme of works, serving the shelter and health standards.",
     "by": [
      "Government of the Principality of Monaco",
@@ -123,15 +139,15 @@
     "status": "Held",
     "tone": "active",
     "name": "Fonds de Réserve Constitutionnel (Constitutional Reserve Fund)",
-    "detail": "Article 41 of the Constitution · each budget surplus paid in, any excess of spending drawn from it · investment securities, equity securities, investment property and gold",
-    "amount": "",
-    "money": false,
-    "note": "Its 2025 self-assessment against the Santiago Principles (IFSWF) reports €2.3 billion of assets under management at the end of 2023, across 57 investment funds or mandates",
+    "detail": "Article 41 of the Constitution · each budget surplus paid in, any excess of spending drawn from it · assets of €8.0bn at the end of December 2025, up €729M (10.0%) · gold about €676M, financial part €2.7bn, illiquid part €4.6bn including €2.1bn of property",
+    "amount": "€8.0bn",
+    "money": true,
+    "note": "Asset value from IMSEE, Monaco en Chiffres 2026; the fund’s 2025 self-assessment against the Santiago Principles (IFSWF) counted €2.3 billion in 57 investment funds or mandates at the end of 2023",
     "text": "The Principality’s reserve, held like a sovereign fund, into which each budget surplus is paid and from which any deficit is drawn; the Government states that Monaco is one of the very few countries in the world with no public debt. It underwrites the public finances as a whole rather than any one of the BASE standards.",
     "by": [
      "Government of the Principality of Monaco"
     ],
-    "url": "https://www.gouv.mc/en/policy-practice/ensuring-economic-policy-is-fit-for-the-challenges-ahead/defining-and-managing-the-national-budget-strategy"
+    "url": "https://www.gouv.mc/content/download/d11f740cafa68bf557f55b4596295054/file/IMSEE_Magazine_Monaco%20en%20Chiffres%202026_160x240mm_0226-82690-DH_Interactif_Complet%20Light.pdf?inLanguage=fre-FR&version=2"
    },
    {
     "cat": "govt",
@@ -156,7 +172,7 @@
     "detail": "Special Treasury Account · primitive budget 2024 · forecast spending €32.3M: nearly €16.4M for equipment or investment, €15.1M for subsidies and public interventions · topped up by €19.2M through the Transition Énergétique article",
     "amount": "€32.3M",
     "money": true,
-    "note": "The rectified 2026 bill, later withdrawn, raised the fund’s revenue by €3.7M; no newer total was read at source",
+    "note": "The first rectified bill for 2026 (No. 1.127), later withdrawn, raised the fund’s revenue by €3.7M; no newer total was read at source",
     "text": "A special account of the State budget that finances sustainable development projects aimed at reducing greenhouse gas emissions and developing renewable energy. It serves the energy standard.",
     "by": [
      "Government of the Principality of Monaco"
@@ -184,7 +200,7 @@
     "name": "The Land",
     "figure": "2 km²",
     "money": false,
-    "label": "Land area, 2023",
+    "label": "Land area, 2024",
     "text": "Two square kilometres between the mountains and the sea.",
     "images": [
      "https://perfectnations.com/wp-content/uploads/2026/12/the-land-monaco-768x576.jpg"
@@ -209,7 +225,22 @@
  },
  "enterprises": {
   "heading": "Already working in Monaco.",
-  "items": []
+  "items": [
+   {
+    "standard": "Livelihood",
+    "name": "AMAPEI",
+    "text": "An association founded by families in 1966 whose adapted enterprise in Fontvieille, CAPS 1, employs 25 workers with disabilities, and whose protected workshops sell packaging, green-space upkeep, laser engraving and distribution services in the Principality.",
+    "source": "AMAPEI, 2026",
+    "url": "https://www.amapei.org/"
+   },
+   {
+    "standard": "Shelter",
+    "name": "Fondation Hector Otto",
+    "text": "A foundation that runs residences for older people in Monaco: private apartments for independent people aged over 60 and under 85 at the Charles et Marcelle Bellando de Castro residence, and the Giaume and Chamot-Drappier residences for people over 60 who have lost some autonomy.",
+    "source": "Government of Monaco, 2024",
+    "url": "https://monservicepublic.gouv.mc/en/themes/social-health-and-families/establishments/seniors/care-homes-for-the-elderly"
+   }
+  ]
  },
  "coverage": {
   "set_by": "Water",
@@ -349,5 +380,5 @@
  ],
  "dispatches": [],
  "checked": "2026-11-17T04:31Z",
- "reviewed": "2026-11-19T07:32Z"
+ "reviewed": "2026-12-07T10:58Z"
 }
