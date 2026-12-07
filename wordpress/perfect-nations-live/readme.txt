@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.9.0
+Version: 1.9.1
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,12 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.9.1 (6 December 2026) - the Design Studio band
+- Every page of the Design Studio opens with its own band: The Perfect Nations Design Studio, the
+  page title and the Studio menu (The Studio, Nation Studios, Co-Designers, Messages, Invite, Your
+  profile), since the theme shows no page title there. The invitation sign-up reads Join the Perfect
+  Nations Design Studio.
+
 1.9.0 (6 December 2026) - the Perfect Nations Design Studio
 - New: the Co-Designer level (manifest "community"), given on accepting a Co-Designer's invitation;
   the Design Studio's pages, actions, REST routes and messages open to Co-Designers alone; the
