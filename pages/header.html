@@ -1,5 +1,11 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v23.9 EARTHRISE - 2026-12-06
+PERFECT NATIONS - CUSTOM HEADER - v24.0 EARTHRISE - 2026-12-07
+v24.0 (Preeti Sinha, Founder and Chief Designer, 7 Dec 2026: "the registered trademark R sign is not nicely placed next to
+  perfect nations... where the R is not nicely placed, you can remove the R. Leave it where it is nicely placed"): in
+  capitals (buttons, eyebrows and labels) the name goes without the mark, and a mark typed there is taken out; in
+  letter-spaced text the mark is pulled tight against the S; in a heading set out as a row (The Perfect Nations(R)
+  Wire on State of Nations) the mark stays beside the name instead of drifting to the middle. The logo in the bar and
+  the footer keeps its mark.
 v23.9 (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026: "Move Design Studio to under The Story after blueprints and
   state... and add to footer as well"): Design Studio is 03 in The Story, after Blueprints of Nations and State of
   Nations; The Comparables and The Structure number on from 04 to 09; Membership keeps Subscribe free, Membership and
@@ -1150,16 +1156,34 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     }
     return false;
   }
-  function mark(){
+  /* v24.0 (Preeti Sinha, Founder and Chief Designer, 7 Dec 2026: "the registered trademark R sign is not nicely
+     placed... where the R is not nicely placed, you can remove the R. Leave it where it is nicely placed"): in
+     capitals (buttons, eyebrows, labels such as READ THE PERFECT NATIONS WIRE or A PERFECT NATIONS CALCULATION)
+     a raised mark is too small to read and sits apart like a degree sign, so there the name goes without it, and
+     a mark typed in the text is taken out. Everywhere else the mark stays, pulled tight against the last letter
+     when the text is letter-spaced. The hand-set marks of the logo in the bar and the footer are untouched. */
+  function look(el, word){
+    var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+    var fs = cs ? parseFloat(cs.fontSize) || 16 : 16;
+    var ls = cs ? parseFloat(cs.letterSpacing) : 0;
+    if (!(ls > 0)) { ls = 0; }
+    var tt = cs ? String(cs.textTransform || '') : '';
+    var fv = cs ? String(cs.fontVariantCaps || cs.fontVariant || '') : '';
+    var caps = tt === 'uppercase' || fv.indexOf('small-caps') !== -1 || (word === word.toUpperCase() && ls > 0);
+    var box = cs ? String(cs.display || '') : '';
+    return { drop: caps || fs < 11, pull: ls, box: box.indexOf('flex') !== -1 || box.indexOf('grid') !== -1 };
+  }
+  function mark(pull){
     var s = document.createElement('sup');
     s.className = 'pn-reg';
     s.textContent = REG;
+    if (pull > 0.5) { s.style.marginLeft = (-pull + 1).toFixed(1) + 'px'; }
     return s;
   }
   function fix(t){
     var v = t.nodeValue;
     if (!v || v.length < 15 || v.toLowerCase().indexOf('perfect nations') === -1 || !t.parentNode) { return; }
-    var m, last = 0, frag = null, end, nx;
+    var m, last = 0, frag = null, end, nx, st = null;
     RX.lastIndex = 0;
     while ((m = RX.exec(v))) {
       end = m.index + 15;
@@ -1168,13 +1192,28 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         nx = t.nextSibling;
         if (nx && String(nx.textContent || '').charAt(0) === REG) { continue; }
       }
+      st = st || look(t.parentNode, m[0]);
+      if (st.drop) {
+        if (!m[1]) { continue; }
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(v.slice(last, end)));
+        last = end + 1;
+        continue;
+      }
       frag = frag || document.createDocumentFragment();
       frag.appendChild(document.createTextNode(v.slice(last, end)));
-      frag.appendChild(mark());
+      frag.appendChild(mark(st.pull));
       last = end + (m[1] ? 1 : 0);
     }
     if (!frag) { return; }
     if (last < v.length) { frag.appendChild(document.createTextNode(v.slice(last))); }
+    if (st && st.box) {
+      /* In a flex or grid box each piece would become its own item and drift apart (The Perfect Nations   (R)   Wire
+         on State of Nations), so the text and its mark stay together in one inline run, as the plain text was. */
+      var run = document.createElement('pn-r');
+      run.appendChild(frag);
+      frag = run;
+    }
     t.parentNode.replaceChild(frag, t);
   }
   function walk(root){
