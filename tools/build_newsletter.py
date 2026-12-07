@@ -6,6 +6,10 @@ me for approval." Each issue is drawn only from data/state-of-nations.json (the 
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
 carries its sources.
 
+v2.1 (7 Dec 2026): the vintage masthead (an image, Media Library 19296), the ears (the wire; Est. 2026; In this edition), the
+Vol. and No. dateline, and the wire with the nation on the left (Preeti Sinha, Founder: "I meant vintage masthead for newspaper";
+"Instead of the $amount I would prefer name of nation in the left side of the wire column"; "Say something other than free on
+the top right masthead").
 v2.0 (7 Dec 2026), Preeti Sinha, Founder: "make the style of the newsletter a bit more decorative with vintage
 frames and resembling a newspaper. Use earthrise color for the green." The issue is a broadsheet on ivory, like
 the State of Nations page: a framed sheet (a hairline and a double rule), ears either side of the Earthrise seal,
@@ -49,6 +53,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://perfectnations.com'
 SON = SITE + '/state-of-nations/'
 LOGO = SITE + '/wp-content/uploads/2026/11/pn-logo-7-stars-e3c258.png'
+# v2.1: the vintage masthead (Media Library 19296; drawn by tools/build_newsletter_masthead.py, 2400 x 660)
+MASTHEAD = SITE + '/wp-content/uploads/2026/12/pn-state-of-nations-masthead-1024x282.png'
 
 PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 EARTH, EARTH_DEEP, TERRA, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#8A3A22', '#7E5A0C', '#C9A13F', '#CFC2A4'
@@ -143,25 +149,32 @@ def body(spec):
              '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:640px;background:%s;border:1px solid %s"><tr><td style="padding:5px">'
              '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td class="pn-p" style="padding:18px 24px 24px">'
              % (DESK, PAPER, INK, INK))
-    # the ears and the seal
-    ear = ('<td width="38%%" valign="middle" style="border:1px solid %s;padding:6px 8px;%s">'
+    # the ears: the wire on the left, the date of founding in the middle, this edition on the right
+    d0 = date.fromisoformat(spec['date'])
+    extra = []
+    if spec.get('analysis'):
+        extra.append('an Analysis')
+    if spec.get('portrait'):
+        extra.append('a Nation Portrait')
+    edition = '%d deals for %d nations%s' % (len(wire) + 1, len(nations), (', ' + ' and '.join(extra)) if extra else '')
+    if len(extra) == 2:
+        edition = '%d deals for %d nations, an Analysis and a Nation Portrait' % (len(wire) + 1, len(nations))
+    ear = ('<td width="40%%" valign="middle" style="border:1px solid %s;padding:6px 8px;%s">'
            '<p style="margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p>'
            '<p class="pn-ear" style="margin:2px 0 0;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p></td>')
     B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
     B.append(ear % (HAIR, 'text-align:left', CAPS, INK, 'The Perfect Nations&#174; Wire', SERIF, TM, 'Development finance, nation by nation, as it is announced'))
-    B.append('<td width="24%%" align="center" valign="middle" style="padding:0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-             '<td style="background:%s;border:2px solid %s;border-radius:50%%;padding:7px;line-height:0"><img src="%s" width="44" height="44" alt="Perfect Nations" style="display:block;width:44px;height:44px;border:0"></td>'
-             '</tr></table></td>' % (EARTH, FILLET, LOGO))
-    B.append(ear % (EARTH, 'text-align:right;background:#E8EEE9', CAPS, EARTH, 'Free by email', SERIF, TM,
-                    '<a href="%s/subscribe/" style="color:%s">Every morning, in five minutes</a>' % (SITE, TM)))
+    B.append('<td width="20%%" align="center" valign="middle" style="padding:0 6px;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:%s;line-height:1.4">'
+             '<span style="color:%s">&#9670;</span><br>Est. 2026<br><span style="color:%s">&#9670;</span></td>' % (CAPS, INK, EARTH, EARTH))
+    B.append(ear % (EARTH, 'text-align:right;background:#E8EEE9', CAPS, EARTH, 'In this edition', SERIF, TM, e(edition)))
     B.append('</tr></table>')
-    # the nameplate and the dateline
-    B.append('<p class="pn-flag" style="margin:12px 0 0;text-align:center;font-family:%s;font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>' % (SERIF, INK))
-    B.append('<p style="margin:4px 0 0;text-align:center;font-family:%s;font-size:15px;font-style:italic;color:%s">The daily briefing on how nations finance their future</p>' % (SERIF, TM))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr>'
-             '<td style="border-top:1px solid %s;border-bottom:3px double %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
-             '%s &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %d deals, %d nations</td></tr></table>'
-             % (INK, INK, CAPS, INK, e(day), issue, len(wire) + 1, len(nations)))
+    # the vintage masthead (an image, so it looks the same in every mail program) and the dateline
+    B.append('<p style="margin:12px 0 0;line-height:0"><img src="%s" width="592" alt="State of Nations, the daily briefing on how nations finance their future. Perfect Nations." '
+             'style="display:block;width:100%%;max-width:592px;height:auto;border:0"></p>' % MASTHEAD)
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:6px 0 0"><tr>'
+             '<td style="border-bottom:3px double %s;padding:4px 0 6px;text-align:center;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+             'Vol. I &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %s Morning, %s %d, %d</td></tr></table>'
+             % (INK, SERIF, INK, issue, d0.strftime('%A'), d0.strftime('%B'), d0.day, d0.year))
     # the intro, with a drop cap
     intro = spec['intro']
     B.append('<p style="margin:16px 0 0;font-family:%s;font-size:17px;line-height:1.6;color:%s">'
@@ -200,13 +213,16 @@ def body(spec):
         B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
         for d in wire:
             nm, u = source(d)
-            B.append('<tr><td width="104" valign="top" style="width:104px;padding:11px 10px 11px 0;border-bottom:1px dotted %s;font-family:%s;font-size:19px;line-height:1.15;font-weight:700;color:%s">%s</td>'
-                     '<td valign="top" style="padding:11px 0;border-bottom:1px dotted %s">'
-                     '<p style="margin:0 0 2px;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">%s</p>'
+            kind = (d.get('kicker') or '').split(' · ')[0].split(' &middot; ')[0]
+            place = '<br>'.join(e(x) for x in where(d).split(', '))
+            B.append('<tr><td class="pn-nat" width="124" valign="top" style="width:124px;padding:11px 12px 11px 0;border-bottom:1px dotted %s;font-family:%s;font-size:17px;line-height:1.2;font-weight:700;color:%s">%s</td>'
+                     '<td valign="top" style="padding:11px 0;border-bottom:1px dotted %s;border-left:1px solid %s;padding-left:12px">'
+                     '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+                     '<span style="color:%s;font-family:%s;font-size:14px;letter-spacing:0;text-transform:none">%s</span> &nbsp;&middot;&nbsp; %s</p>'
                      '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
                      '<p style="margin:3px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s;font-style:normal;font-weight:700">Deal Note &rarr;</a></p></td></tr>'
-                     % (INK, SERIF, MONEY, e(money(d['figure'])), INK, CAPS, TERRA, e(where(d)), SERIF, INK, e(href(d)), INK, e(d['title']),
-                        SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH))
+                     % (INK, SERIF, EARTH, place, INK, HAIR, CAPS, TERRA, MONEY, SERIF, e(money(d['figure'])), e(kind),
+                        SERIF, INK, e(href(d)), INK, e(d['title']), SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH))
         B.append('</table>')
 
     # III. the analysis, in a double-ruled frame
@@ -283,7 +299,7 @@ def build(spec):
              '<meta name="color-scheme" content="light"><title>%s</title>'
              '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
              '<style>@media (max-width:620px){.pn-p{padding:14px 14px 20px!important}.pn-flag{font-size:34px!important;letter-spacing:-.5px!important}'
-             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}}</style></head>'
+             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}}</style></head>'
              '<body style="margin:0;padding:0;background:%s">'
              '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
              % (e(meta['title']), DESK, e(lead['standfirst'][:180]), sheet))
