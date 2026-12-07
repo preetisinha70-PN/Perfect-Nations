@@ -88,7 +88,7 @@ v1.6 (Preeti Sinha, Founder, 5 Dec 2026): "I don't want to call these solutions,
 
 /* ---------- the tab bar (sticky) ---------- */
 #pn-std-energy .st-tabs{ position:sticky; top:0; z-index:20; background:rgba(9,50,57,.97); border-bottom:1px solid rgba(var(--grgb),.35); }
-body.admin-bar #pn-std-energy .st-tabs{ top:32px; }
+body.admin-bar #pn-std-energy .st-tabs{ top:32px; } /* phones: the admin bar is 46px tall up to 782px, and scrolls away under 600px */ @media (max-width:782px){ body.admin-bar #pn-std-energy .st-tabs{ top:46px; } } @media (max-width:600px){ body.admin-bar #pn-std-energy .st-tabs{ top:0; } }
 #pn-std-energy .st-tabs .st-in{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
 #pn-std-energy .st-tabs .st-in::-webkit-scrollbar{ display:none; }
 #pn-std-energy .st-tab{
