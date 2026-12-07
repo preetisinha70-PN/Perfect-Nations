@@ -736,9 +736,14 @@ body.admin-bar #pn-dr-albania .st-tabs{ top:32px; }
         cx.lineWidth = i % 4 === 0 ? 1.2 : 1;
         cx.stroke();
       }
+      /* the lines fade to clear at their left edge, so the Earthrise ground shows through unchanged (Preeti Sinha,
+         Founder, 6 Dec 2026: "Make it a uniform color"). They were painted over in flat Earthrise, which showed as a
+         lighter panel with a straight edge on the deeper ground. */
+      cx.globalCompositeOperation = 'destination-out';
       var g = cx.createLinearGradient(0, 0, w * 0.45, 0);
-      g.addColorStop(0, 'rgba(11,61,69,1)'); g.addColorStop(1, 'rgba(11,61,69,0)');
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       cx.fillStyle = g; cx.fillRect(0, 0, w * 0.45, h);
+      cx.globalCompositeOperation = 'source-over';
     }
     function loop(t) { if (!run || !seen) { raf = 0; return; } draw(t); raf = requestAnimationFrame(loop); }
     function go() { if (!raf && run && seen && !still) { raf = requestAnimationFrame(loop); } }
