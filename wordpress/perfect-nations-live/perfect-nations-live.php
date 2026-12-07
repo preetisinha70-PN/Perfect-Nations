@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.11.0
+ * Version:           1.12.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -109,6 +109,12 @@
  *    An invitation opened in a browser where someone else is signed in no longer lands on the homepage without a
  *    word: a short page says whom it is for, with Sign out and accept the invitation (Preeti Sinha, 6 Dec 2026:
  *    "When Bill clicks on the link to Join it just opens on homepage?"); one opened by its own invitee is accepted.
+ * 17. v1.12 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: "The name is not visible and I need more attractive
+ *    design"): a Co-Designer's page carries the name on the cover of Nation Portraits, under Co-Designer since; a row
+ *    of numbers (Nation Studios, Co-Designers invited, Connections); the nations the Co-Designer is designing, as a
+ *    strip of Nation Portraits; and, on one's own page while it is incomplete, a prompt to complete the profile.
+ *    A new profile field, Nations on my cover (Set up the Design Studio adds it), lets each Co-Designer choose the
+ *    nations behind them (Preeti Sinha: "Which nations did u pick behind me in my profile?").
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -117,7 +123,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.11.0';
+	const VERSION  = '1.12.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1455,6 +1461,7 @@ final class PN_Design_Studio {
 		array( 'Role and organisation', 'textbox', 'Your role, and the organisation you serve.' ),
 		array( 'Based in', 'textbox', 'The city and nation you work from.' ),
 		array( 'What I bring to the Design Studio', 'textarea', 'The nations you would co-design, and what you bring to them.' ),
+		array( 'Nations on my cover', 'textbox', 'Up to six nations for the cover of your page, separated by commas, for example: India, Barbados, Kenya.' ),  // v1.12
 	);
 
 	/** @var PN_Design_Studio|null */
@@ -1677,7 +1684,8 @@ final class PN_Design_Studio {
 
 	/**
 	 * Up to $n portraits at 300 px, colours and flag editions mixed, at most one for each nation, in an order that
-	 * changes with $seed (the day, or the Co-Designer). $first, a nation's slug, leads when it has a portrait.
+	 * changes with $seed (the day, or the Co-Designer). $first, a nation's slug (v1.12: or a list of them, each
+	 * "<slug>" or "<slug>+flag"), leads when it has a portrait.
 	 */
 	private function tiles( $n, $seed, $first = '' ) {
 		$pics = array();
@@ -1696,9 +1704,13 @@ final class PN_Design_Studio {
 				return crc32( $a . '|' . $seed ) <=> crc32( $b . '|' . $seed );
 			}
 		);
-		if ( '' !== $first ) {
-			array_unshift( $keys, $first . '+flag', $first );
+		$lead = array();
+		foreach ( array_reverse( array_filter( (array) $first ) ) as $f ) {
+			$f = (string) $f;
+			// v1.12: a nation chosen with "+flag" leads with its flag edition; otherwise its colours edition, then the flag
+			$lead = array_merge( '+flag' === substr( $f, -5 ) ? array( $f, substr( $f, 0, -5 ) ) : array( $f, $f . '+flag' ), $lead );
 		}
+		$keys = array_merge( $lead, $keys );
 		$out  = array();
 		$used = array();
 		foreach ( $keys as $k ) {
@@ -1923,6 +1935,10 @@ final class PN_Design_Studio {
 	 * v1.11: the head of a Co-Designer's page: a cover of Nation Portraits (the nation named under Based in first),
 	 * the name, the role, the chips (Co-Designer since, Based in, Invited by) and what the Co-Designer brings.
 	 * It replaces the Invited by line of v1.9.
+	 * v1.12 (Preeti Sinha, 6 Dec 2026: "I need more attractive design"): the name stands on the cover, with Co-Designer
+	 * since over it; a row of numbers (Nation Studios, Co-Designers invited, Connections); the nations the Co-Designer
+	 * is designing, as a strip of Nation Portraits; and, on one's own page while it is incomplete, a prompt to add the
+	 * role, Based in and What I bring.
 	 */
 	public function member_head() {
 		if ( ! function_exists( 'bp_displayed_user_id' ) || ! bp_displayed_user_id() ) {
@@ -1933,16 +1949,28 @@ final class PN_Design_Studio {
 		$based = $this->field( 'Based in', $uid );
 		$bring = $this->field( 'What I bring to the Design Studio', $uid );
 		$home  = $this->nation_in( $based );
+		$mine  = function_exists( 'bp_is_my_profile' ) && bp_is_my_profile();
 		$cover = '';
 		if ( ! ( function_exists( 'bp_attachments_get_user_has_cover_image' ) && bp_attachments_get_user_has_cover_image( $uid ) ) ) {
 			$imgs = '';
-			foreach ( $this->tiles( 6, 'u' . $uid, $home ) as $src ) {
+			// v1.12: the nations a Co-Designer chose for the cover (the field Nations on my cover, then the user meta
+			// pn_cover_nations, "india, barbados+flag, kenya"), then the nation named under Based in
+			$chosen = array();
+			foreach ( preg_split( '/[,;\n]+/', $this->field( 'Nations on my cover', $uid ) ) as $part ) {
+				$slug = $this->nation_in( $part );
+				if ( '' !== $slug ) {
+					$chosen[] = $slug;
+				}
+			}
+			$chosen = array_merge( $chosen, array_filter( array_map( 'trim', explode( ',', strtolower( (string) get_user_meta( $uid, 'pn_cover_nations', true ) ) ) ) ) );
+			foreach ( $this->tiles( 6, 'u' . $uid, array_merge( $chosen, array( $home ) ) ) as $src ) {
 				$imgs .= '<img src="' . esc_url( $src ) . '" alt="" width="300" height="300" decoding="async">';
 			}
 			$cover = '' !== $imgs ? '<div class="pn-mh__cover" aria-hidden="true">' . $imgs . '</div>' : '';
 		}
 		$since = (string) get_user_meta( $uid, 'pn_co_designer_since', true );
-		$chips = '<li class="pn-chip pn-chip--co">' . ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $since ) ? 'Co-Designer since ' . esc_html( date_i18n( 'F Y', strtotime( $since . ' 12:00:00' ) ) ) : 'Co-Designer' ) . '</li>';
+		$eb    = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $since ) ? 'Co-Designer since ' . date_i18n( 'F Y', strtotime( $since . ' 12:00:00' ) ) : 'Co-Designer';
+		$chips = '';
 		if ( '' !== $based ) {
 			$chips .= '<li class="pn-chip pn-chip--home">' . ( '' !== $home ? '<a href="' . esc_url( $this->studio_url( $home ) ) . '">Based in ' . esc_html( $based ) . '</a>' : 'Based in ' . esc_html( $based ) ) . '</li>';
 		}
@@ -1950,11 +1978,80 @@ final class PN_Design_Studio {
 		if ( $by > 0 && get_userdata( $by ) ) {
 			$chips .= '<li class="pn-chip pn-chip--by">Invited by <a href="' . esc_url( bp_members_get_user_url( $by ) ) . '">' . esc_html( bp_core_get_user_displayname( $by ) ) . '</a></li>';
 		}
-		echo $cover . '<div class="pn-mh"><h1 class="pn-mh__name">' . esc_html( bp_core_get_user_displayname( $uid ) ) . '</h1>' // phpcs:ignore WordPress.Security.EscapeOutput
+		$nations = $this->member_nations( $uid );
+		$stats   = '<li class="pn-stat pn-stat--a"><strong>' . esc_html( number_format_i18n( count( $nations ) ) ) . '</strong><span>' . ( 1 === count( $nations ) ? 'Nation Studio' : 'Nation Studios' ) . '</span></li>';
+		$asked   = count( get_users( array( 'meta_key' => 'pn_invited_by', 'meta_value' => $uid, 'fields' => 'ID', 'number' => 500 ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		if ( $asked > 0 ) {
+			$stats .= '<li class="pn-stat pn-stat--b"><strong>' . esc_html( number_format_i18n( $asked ) ) . '</strong><span>' . ( 1 === $asked ? 'Co-Designer invited' : 'Co-Designers invited' ) . '</span></li>';
+		}
+		$friends = ( function_exists( 'bp_is_active' ) && bp_is_active( 'friends' ) && function_exists( 'friends_get_total_friend_count' ) ) ? (int) friends_get_total_friend_count( $uid ) : 0;
+		if ( $friends > 0 ) {
+			$stats .= '<li class="pn-stat pn-stat--c"><strong>' . esc_html( number_format_i18n( $friends ) ) . '</strong><span>' . ( 1 === $friends ? 'Connection' : 'Connections' ) . '</span></li>';
+		}
+		echo $cover . '<div class="pn-mh"><div class="pn-mh__plate"><p class="pn-mh__eb">' . esc_html( $eb ) . '</p><h1 class="pn-mh__name">' . esc_html( bp_core_get_user_displayname( $uid ) ) . '</h1></div>' // phpcs:ignore WordPress.Security.EscapeOutput
 			. ( '' !== $role ? '<p class="pn-mh__role">' . esc_html( $role ) . '</p>' : '' )
-			. '<ul class="pn-mh__chips">' . $chips . '</ul>'
-			. ( '' !== $bring ? '<blockquote class="pn-mh__bring">' . wpautop( esc_html( $bring ) ) . '</blockquote>' : '' )
-			. '</div>';
+			. ( '' !== $chips ? '<ul class="pn-mh__chips">' . $chips . '</ul>' : '' )
+			. '<ul class="pn-mh__stats">' . $stats . '</ul></div>';
+
+		$more = '';
+		if ( $mine && ( '' === $role || '' === $based || '' === $bring ) ) {
+			$edit  = function_exists( 'bp_get_profile_slug' ) ? bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_profile_slug(), 'edit' ) ) ) : bp_members_get_user_url( $uid );
+			$more .= '<div class="pn-mh__ask"><p><strong>Tell the Co-Designers who you are.</strong> Add your role, where you are based and what you bring to the Design Studio. Co-Designers find each other by it, and your own nation leads your cover.</p><a class="pn-mh__btn" href="' . esc_url( $edit ) . '">Complete your profile</a></div>';
+		}
+		if ( '' !== $bring ) {
+			$more .= '<blockquote class="pn-mh__bring"><p class="pn-mh__q">What I bring to the Design Studio</p>' . wpautop( esc_html( $bring ) ) . '</blockquote>';
+		}
+		if ( $nations ) {
+			$p     = $this->portraits();
+			$names = PN_Live_Pages::instance()->blueprint_nations();
+			$slugs = array_keys( $nations );
+			usort(
+				$slugs,
+				function ( $a, $b ) use ( $p, $uid, $home ) {
+					$ka = ( $a === $home ? 0 : ( ! empty( $p[ $a ] ) ? 1 : 2 ) ) . sprintf( '%010u', crc32( $a . '|' . $uid ) );
+					$kb = ( $b === $home ? 0 : ( ! empty( $p[ $b ] ) ? 1 : 2 ) ) . sprintf( '%010u', crc32( $b . '|' . $uid ) );
+					return strcmp( $ka, $kb );
+				}
+			);
+			$cards = '';
+			foreach ( array_slice( $slugs, 0, 12 ) as $slug ) {
+				$src    = ! empty( $p[ $slug ]['p3'] ) ? esc_url( $p[ $slug ]['p3'] ) : ( ! empty( $p[ $slug ]['f3'] ) ? esc_url( $p[ $slug ]['f3'] ) : $this->tile( $slug ) );
+				$cards .= '<a class="pn-mh__nation" href="' . esc_url( $this->studio_url( $slug ) ) . '"><img src="' . $src . '" alt="" width="300" height="300" loading="lazy" decoding="async"><span>Perfect ' . esc_html( isset( $names[ $slug ] ) ? $names[ $slug ] : $slug ) . '</span></a>';
+			}
+			$all   = function_exists( 'bp_get_groups_slug' ) ? bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_groups_slug() ) ) ) : '';
+			$n     = count( $nations );
+			$more .= '<section class="pn-mh__nations" aria-label="The nations ' . esc_attr( bp_core_get_user_displayname( $uid ) ) . ' is designing"><div class="pn-mh__nh"><h2 class="pn-mh__h2">Designing <span>' . esc_html( number_format_i18n( $n ) ) . ' ' . ( 1 === $n ? 'nation' : 'nations' ) . '</span></h2>'
+				. ( '' !== $all && $n > 12 ? '<a class="pn-mh__all" href="' . esc_url( $all ) . '">See all ' . esc_html( number_format_i18n( $n ) ) . '</a>' : '' ) . '</div><div class="pn-mh__row">' . $cards . '</div></section>';
+		} elseif ( $mine ) {
+			$more .= '<div class="pn-mh__ask pn-mh__ask--nations"><p><strong>Choose the nations you will design.</strong> Join their Design Studios, and their portraits gather here.</p><a class="pn-mh__btn" href="' . esc_url( function_exists( 'bp_get_groups_directory_url' ) ? bp_get_groups_directory_url() : home_url( '/nation-studios/' ) ) . '">Open Nation Studios</a></div>';
+		}
+		if ( '' !== $more ) {
+			echo '<div class="pn-mh-more">' . $more . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	}
+
+	/** v1.12: the nations' studios a Co-Designer has joined, as slug => group id (one query for all of them). */
+	private function member_nations( $uid ) {
+		if ( ! function_exists( 'groups_get_user_groups' ) || ! function_exists( 'buddypress' ) || empty( buddypress()->groups->table_name ) ) {
+			return array();
+		}
+		$mine = groups_get_user_groups( $uid );
+		$ids  = isset( $mine['groups'] ) ? array_filter( array_map( 'intval', (array) $mine['groups'] ) ) : array();
+		if ( ! $ids ) {
+			return array();
+		}
+		global $wpdb;
+		$table   = buddypress()->groups->table_name;
+		$rows    = $wpdb->get_results( "SELECT id, slug FROM {$table} WHERE id IN (" . implode( ',', $ids ) . ')' ); // phpcs:ignore WordPress.DB
+		$nations = PN_Live_Pages::instance()->blueprint_nations();
+		$out     = array();
+		foreach ( (array) $rows as $r ) {
+			$slug = preg_replace( '/^perfect-/', '', (string) $r->slug );
+			if ( isset( $nations[ $slug ] ) ) {
+				$out[ $slug ] = (int) $r->id;
+			}
+		}
+		return $out;
 	}
 
 	/** v1.11: an empty feed invites the first post, in place of BuddyPress's "Sorry, there was no activity found". */

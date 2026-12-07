@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.11.0
+Version: 1.12.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,13 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.12.0 (6 December 2026) - A Co-Designer's page, more striking
+- The name stands on the cover of Nation Portraits, under Co-Designer since; a row of numbers (Nation
+  Studios, Co-Designers invited, Connections); the nations the Co-Designer is designing, as a strip of
+  Nation Portraits with See all; on one's own page while it is incomplete, Complete your profile.
+- A new profile field, Nations on my cover (Settings > Perfect Nations Live > Set up the Design Studio
+  adds it), lets each Co-Designer choose the nations behind them.
+
 1.11.0 (6 December 2026) - The Design Studio in colour
 - The band of The Studio, Nation Studios, Co-Designers and the sign-up carries a slowly drifting wall
   of Nation Portraits, a new mix each day. The portraits are found in the Media Library by file name
