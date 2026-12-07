@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.12.0
+ * Version:           1.12.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -115,6 +115,9 @@
  *    strip of Nation Portraits; and, on one's own page while it is incomplete, a prompt to complete the profile.
  *    A new profile field, Nations on my cover (Set up the Design Studio adds it), lets each Co-Designer choose the
  *    nations behind them (Preeti Sinha: "Which nations did u pick behind me in my profile?").
+ * 18. v1.12.1 (6 Dec 2026, Preeti Sinha: "I don't like these multi colors.. use different shades of gold"): the tiles of
+ *    nations not yet painted, and their studios' covers, are Earthrise teal with a sun, a frond and dots in shades of
+ *    gold; a new profile field (Nations on my cover) is created once by itself, without pressing Set up.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -123,7 +126,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.12.0';
+	const VERSION  = '1.12.1';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1494,6 +1497,7 @@ final class PN_Design_Studio {
 		add_filter( 'bp_core_fetch_avatar_no_grav', array( $this, 'group_no_grav' ), 10, 2 );  // v1.11
 		add_filter( 'bp_core_default_avatar_group', array( $this, 'group_avatar' ), 10, 2 );  // v1.11
 		add_filter( 'bp_nouveau_feedback_messages', array( $this, 'feedback' ) );  // v1.11
+		add_action( 'bp_init', array( $this, 'fields_once' ), 99 );  // v1.12.1
 		add_action( 'add_attachment', array( $this, 'portraits_reset' ) );  // v1.11
 		add_action( 'delete_attachment', array( $this, 'portraits_reset' ) );
 		add_action( 'admin_post_pn_live_studio_setup', array( $this, 'handle_setup' ) );
@@ -1611,8 +1615,8 @@ final class PN_Design_Studio {
 
 	/* ---- v1.11: the Design Studio in colour, with the Nation Portraits --------------------------------- */
 
-	/** The colours of the Nation Portraits: saffron, coral, rose, lilac, cobalt, sky, leaf and marigold. */
-	const PALETTE = array( '#F2B517', '#F26B4F', '#EE6F8E', '#A996E6', '#2449C9', '#69BFEF', '#22A36F', '#E8A317' );
+	/** v1.12.1 (Preeti Sinha: "use different shades of gold"): the Studio's shades of gold, from champagne to deep gold. */
+	const PALETTE = array( '#E3C258', '#C9A13F', '#F0D68F', '#B48A2C', '#8E6A14', '#EDD27C', '#D4AF37', '#A67C1E' );
 
 	/** The four Nation Portraits painted before the series took the name pn-portrait-<slug> (their 768 px copies). */
 	const OWN_PORTRAITS = array(
@@ -1856,7 +1860,7 @@ final class PN_Design_Studio {
 		}
 		$c  = $this->colours( '' !== $slug ? $slug : (string) $g->slug );
 		$bg = ( '' !== $img ? 'url("' . $this->css_url( $img ) . '") center 42%/cover no-repeat,' : '' )
-			. 'radial-gradient(60% 120% at 85% 20%,' . $c[1] . ' 0,transparent 60%),linear-gradient(120deg,' . $c[0] . ',' . $c[2] . ')';
+			. 'radial-gradient(60% 120% at 85% 20%,' . $c[0] . ' 0,transparent 62%),radial-gradient(50% 90% at 10% 100%,' . $c[1] . ' 0,transparent 60%),linear-gradient(120deg,#0B3D45,#0F4C5C)';
 		return '<style id="pn-ds-cover">body.buddypress #buddypress #header-cover-image{background:' . $bg . ' !important}</style>';
 	}
 
@@ -2164,14 +2168,16 @@ final class PN_Design_Studio {
 				$dots .= '<circle cx="' . ( 214 + 16 * $i ) . '" cy="' . ( 226 + 16 * $j ) . '" r="3.4"/>';
 			}
 		}
+		// v1.12.1: the Earthrise teal of the site, with a sun, a frond and dots in shades of gold
 		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">'
-			. '<rect width="300" height="300" fill="' . $c[0] . '"/>'
-			. '<circle cx="' . $sx . '" cy="' . $sy . '" r="' . $sr . '" fill="' . $c[1] . '"/>'
-			. '<circle cx="' . $sx . '" cy="' . $sy . '" r="' . ( $sr + 14 ) . '" fill="none" stroke="#F5F1E8" stroke-opacity=".7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'
+			. '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F4C5C"/><stop offset="1" stop-color="#082A30"/></linearGradient></defs>'
+			. '<rect width="300" height="300" fill="url(#g)"/>'
+			. '<circle cx="' . $sx . '" cy="' . $sy . '" r="' . $sr . '" fill="' . $c[0] . '" fill-opacity=".9"/>'
+			. '<circle cx="' . $sx . '" cy="' . $sy . '" r="' . ( $sr + 14 ) . '" fill="none" stroke="#FBE7A6" stroke-opacity=".75" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'
 			. '<g transform="rotate(' . $rot . ' 150 150)">'
-			. '<path d="M40 260C110 196 190 124 262 38" fill="none" stroke="#0B3D45" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>'
-			. '<g fill="' . $c[2] . '" stroke="#0B3D45" stroke-opacity=".55" stroke-width="2.5">' . $lf . '</g></g>'
-			. '<g fill="#F5F1E8" fill-opacity=".8">' . $dots . '</g>'
+			. '<path d="M40 260C110 196 190 124 262 38" fill="none" stroke="#FBE7A6" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>'
+			. '<g fill="' . $c[1] . '" stroke="#082A30" stroke-opacity=".6" stroke-width="2.5">' . $lf . '</g></g>'
+			. '<g fill="#E3C258" fill-opacity=".85">' . $dots . '</g>'
 			. '</svg>';
 		return 'data:image/svg+xml;base64,' . base64_encode( $svg );
 	}
@@ -2463,23 +2469,40 @@ final class PN_Design_Studio {
 	}
 
 	/** @return array{fields:int,groups:int} */
+	/** v1.12.1: a profile field added in a new version (Nations on my cover) is created once, without pressing Set up. */
+	public function fields_once() {
+		$want = md5( wp_json_encode( wp_list_pluck( self::FIELDS, 0 ) ) );
+		if ( get_option( 'pn_live_studio_fields' ) === $want || ! function_exists( 'bp_is_active' ) || ! bp_is_active( 'xprofile' ) || ! function_exists( 'xprofile_insert_field' ) ) {
+			return;
+		}
+		update_option( 'pn_live_studio_fields', $want, true );
+		$this->setup_fields();
+	}
+
+	/** The profile fields of the Design Studio, in the base group; each one added only if missing. */
+	private function setup_fields() {
+		$made = 0;
+		$have = array();
+		foreach ( (array) bp_xprofile_get_groups( array( 'profile_group_id' => 1, 'fetch_fields' => true ) ) as $g ) {
+			foreach ( (array) $g->fields as $f ) {
+				$have[ strtolower( $f->name ) ] = true;
+			}
+		}
+		foreach ( self::FIELDS as $i => $f ) {
+			if ( isset( $have[ strtolower( $f[0] ) ] ) ) {
+				continue;
+			}
+			if ( xprofile_insert_field( array( 'field_group_id' => 1, 'type' => $f[1], 'name' => $f[0], 'description' => $f[2], 'field_order' => 10 + $i, 'can_delete' => true ) ) ) {
+				++$made;
+			}
+		}
+		return $made;
+	}
+
 	public function setup() {
 		$made = array( 'fields' => 0, 'groups' => 0 );
 		if ( bp_is_active( 'xprofile' ) && function_exists( 'xprofile_insert_field' ) ) {
-			$have = array();
-			foreach ( (array) bp_xprofile_get_groups( array( 'profile_group_id' => 1, 'fetch_fields' => true ) ) as $g ) {
-				foreach ( (array) $g->fields as $f ) {
-					$have[ strtolower( $f->name ) ] = true;
-				}
-			}
-			foreach ( self::FIELDS as $i => $f ) {
-				if ( isset( $have[ strtolower( $f[0] ) ] ) ) {
-					continue;
-				}
-				if ( xprofile_insert_field( array( 'field_group_id' => 1, 'type' => $f[1], 'name' => $f[0], 'description' => $f[2], 'field_order' => 10 + $i, 'can_delete' => true ) ) ) {
-					++$made['fields'];
-				}
-			}
+			$made['fields'] = $this->setup_fields();
 		}
 		if ( bp_is_active( 'groups' ) && function_exists( 'groups_create_group' ) ) {
 			$creator = get_current_user_id();
