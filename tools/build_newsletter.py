@@ -6,27 +6,50 @@ me for approval." Each issue is drawn only from data/state-of-nations.json (the 
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
 carries its sources.
 
+v2.3 (7 Dec 2026): each ear is an ornate cartouche: a crest of acanthus scrollwork, a palmette and corner rosettes over a
+double Earthrise frame that runs down both sides of the text and closes in a pendant below (Preeti Sinha, Founder: "No ornate
+left and right ears in newsletter masthead?").
+v2.2 (7 Dec 2026): ornate ears, each framed by a crest of scrollwork above and a rule with a hanging ornament below, either
+side of the Earthrise seal; the serif nameplate as in v2.0 (Preeti Sinha, Founder: "Not happy with newsletter masthead. Try again.
+The left and right ears should be ornate. State of nations can be as before").
+v2.1 (7 Dec 2026): the vintage masthead (an image, Media Library 19296), the ears (the wire; Est. 2026; In this edition), the
+Vol. and No. dateline, and the wire with the nation on the left (Preeti Sinha, Founder: "I meant vintage masthead for newspaper";
+"Instead of the $amount I would prefer name of nation in the left side of the wire column"; "Say something other than free on
+the top right masthead").
+v2.0 (7 Dec 2026), Preeti Sinha, Founder: "make the style of the newsletter a bit more decorative with vintage
+frames and resembling a newspaper. Use earthrise color for the green." The issue is a broadsheet on ivory, like
+the State of Nations page: a framed sheet (a hairline and a double rule), ears either side of the Earthrise seal,
+the serif nameplate, a dateline between a rule and a double rule, Roman-numbered sections between rules, a drop
+cap, the Perfect Nations view in an Earthrise box, the Analysis in a double-ruled frame, the Nation Portrait in an
+Earthrise picture frame with a gold fillet and a brass plate, and the close as a cut-out coupon. Earthrise
+(#0B3D45) is the green; terracotta (#8A3A22) the kickers; deep gold (#7E5A0C) only for money; ink on ivory.
+The layout is fluid (one column, max 640 px) and every style is inline, so the same markup serves the approval
+email and the WordPress post that Jetpack sends to subscribers (as one Custom HTML block).
+
     python3 tools/build_newsletter.py SPEC.json OUTDIR
 
 SPEC.json holds the editorial choices of the day:
     {"date": "2026-12-07", "issue": 1,
      "intro": "two sentences, full forms only",
      "lead": 121,                      Deal Note number of the Deal of the Day
-     "wire": [130, 122, ...],          Deal Note numbers for the Capital Wire, in order
+     "wire": [130, 122, ...],          Deal Note numbers for the Perfect Nations(R) Wire, in order
      "analysis": 14,                   Perfect Nations Analysis number (optional)
      "portrait": "bulgaria",           nation slug for the Nation Portrait (optional)
      "portrait_note": "one sentence",  (optional)
      "where": {"130": "Kazakhstan, Kyrgyzstan"},  (optional: names for a note filed under "Four nations")
-     "subject": "the email subject"}  (optional)
+     "subject": "the email subject",   (optional)
+     "draft_id": 19289}                (optional: the WordPress draft, linked from the approval copy)
 
 Writes to OUTDIR:
-    email.html   the issue as an email (table layout, inline styles), for approval and for reading
-    post.html    the same issue as WordPress block markup, for the post Jetpack sends to subscribers
-    issue.json   title, subject, excerpt and the Deal Notes used (so the next issue does not repeat them)
-Voice: full forms, curly quotes; gold marks only sourced monetary values and actionable elements.
+    email.html     the issue as an email
+    post.html      the same issue as WordPress block markup (one Custom HTML block), for the post Jetpack sends
+    approval.html  the email with a gold "For your approval" band, and approval.txt, its plain-text part
+    issue.json     title, subject, excerpt and the Deal Notes used (so the next issue does not repeat them)
+Voice: full forms, curly quotes; gold marks only sourced monetary values.
 """
 import html
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -36,10 +59,18 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://perfectnations.com'
 SON = SITE + '/state-of-nations/'
 LOGO = SITE + '/wp-content/uploads/2026/11/pn-logo-7-stars-e3c258.png'
+# v2.1: the vintage masthead (Media Library 19296; drawn by tools/build_newsletter_masthead.py, 2400 x 660)
+MASTHEAD = SITE + '/wp-content/uploads/2026/12/pn-state-of-nations-masthead-1024x282.png'  # v2.1 only, retired in v2.2
+# v2.3: the cartouche of the ears, top and bottom pieces (drawn by tools/build_newsletter_ears.py, 600 px wide at 2x;
+# v2.2's simpler frames, Media Library 19297 and 19298, are retired)
+EAR_TOP = SITE + '/wp-content/uploads/2026/12/pn-son-cartouche-top.png'
+EAR_BOTTOM = SITE + '/wp-content/uploads/2026/12/pn-son-cartouche-bottom.png'
 
-INK, MUTED, GOLD, GOLD_LINE, IVORY, TEAL, CARD = '#16252A', '#5A676B', '#8E6A14', '#C9A13F', '#F6F1E7', '#0F2226', '#FFFFFF'
-HEAD = "'Barlow Condensed','Arial Narrow',Arial,sans-serif"
-BODY = "'Barlow Semi Condensed','Segoe UI',Arial,sans-serif"
+PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
+EARTH, EARTH_DEEP, TERRA, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#8A3A22', '#7E5A0C', '#C9A13F', '#CFC2A4'
+SERIF = "Georgia,'Times New Roman',serif"
+CAPS = "'Barlow Condensed','Arial Narrow',sans-serif"
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
 
 PRIMARY = ('iadb.org', 'adb.org', 'afdb.org', 'eib.org', 'ebrd.com', 'ifc.org', 'worldbank.org', 'imf.org', 'aiib.org',
            'isdb.org', 'ndb.int', 'gov', 'gob', 'gouv', 'europa.eu', 'un.org', 'finance.gov.mv')
@@ -57,6 +88,11 @@ def money(f):
     return f
 
 
+def name(label):
+    """The publisher of a source label, without the reporter or the title."""
+    return label.split(',')[0].split('“')[0].split(' (')[0].strip()
+
+
 def source(d):
     """The first primary source of a Deal Note, else its first source: (short name, url)."""
     srcs = d.get('sources') or []
@@ -71,11 +107,6 @@ def source(d):
     return name(s['label']), s['url']
 
 
-def name(label):
-    """The publisher of a source label, without the reporter or the title."""
-    return label.split(',')[0].split('“')[0].split(' (')[0].strip()
-
-
 def href(d):
     return SON + ('#analysis-%d' % d['an'] if d.get('an') else '#deal-%02d' % int(d['no']))
 
@@ -85,20 +116,29 @@ def long_date(iso):
     return '%s %d %s %d' % (d.strftime('%A'), d.day, d.strftime('%B'), d.year)
 
 
-def button(text, url, dark=False):
-    bg, fg = (GOLD_LINE, TEAL) if dark else (TEAL, '#FBE7A6')
+# ---- the pieces of the broadsheet ----------------------------------------------------------------------------------
+def button(text, url):
     return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0"><tr>'
-            '<td style="background:%s;border-radius:3px"><a href="%s" style="display:inline-block;padding:11px 20px;'
-            'font-family:%s;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:%s;'
-            'text-decoration:none">%s &rarr;</a></td></tr></table>' % (bg, e(url), HEAD, fg, e(text)))
+            '<td style="background:%s;border:1px solid %s;outline:1px solid %s;outline-offset:2px"><a href="%s" style="display:inline-block;padding:10px 18px;'
+            'font-family:%s;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F4ECD8;text-decoration:none">%s &rarr;</a></td></tr></table>'
+            % (EARTH, EARTH, FILLET, e(url), CAPS, e(text)))
 
 
-def eyebrow(n, text, color=GOLD):
-    return ('<p style="margin:0 0 8px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.18em;'
-            'text-transform:uppercase;color:%s">%s &middot; %s</p>' % (HEAD, color, n, e(text)))
+def section(n, title):
+    """A section head between rules, with a Roman numeral and Earthrise diamonds."""
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:26px 0 14px"><tr>'
+            '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:13px;'
+            'font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">'
+            '<span style="color:%s">&#9670;</span>&nbsp; %s &middot; %s &nbsp;<span style="color:%s">&#9670;</span></td></tr></table>'
+            % (INK, INK, CAPS, INK, EARTH, ROMAN[n - 1], e(title), EARTH))
 
 
-def build(spec):
+def kicker(text):
+    return ('<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p>'
+            % (CAPS, TERRA, text))
+
+
+def body(spec):
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
@@ -106,192 +146,211 @@ def build(spec):
     issue = int(spec.get('issue', 1))
     lead = by[int(spec['lead'])]
     wire = [by[int(n)] for n in spec.get('wire', [])]
+    where = lambda d: (spec.get('where') or {}).get(str(d['no'])) or d.get('nation') or ''
     nations = []
     for d in [lead] + wire:
-        w = (spec.get('where') or {}).get(str(d['no']))
-        for n in (w.split(', ') if w else (d.get('nations') or [d.get('nation')])):
-            if n and n not in nations and 'nation' not in n.lower():
+        for n in where(d).split(', '):
+            if n and n not in nations:
                 nations.append(n)
-    title = 'State of Nations · %s' % day
-    subject = spec.get('subject') or 'State of Nations · %s' % day
 
-    # ---- the email -------------------------------------------------------------------------------------------
-    E = []
-    E.append('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-             '<meta name="color-scheme" content="light"><title>%s</title>'
-             '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@400;600&display=swap" rel="stylesheet">'
-             '<style>@media (max-width:620px){.pn-w{width:100%%!important}.pn-p{padding-left:18px!important;padding-right:18px!important}'
-             '.pn-h1{font-size:30px!important}.pn-h2{font-size:24px!important}.pn-big{font-size:38px!important}'
-             '.pn-fig{display:block!important;width:auto!important;padding:14px 0 2px!important;border-bottom:0!important}.pn-row{display:block!important;width:auto!important;padding-top:0!important}.pn-date{letter-spacing:.08em!important;font-size:12px!important}'
-             'p,li{font-size:16px!important}}</style></head>' % e(title))
-    E.append('<body style="margin:0;padding:0;background:%s">' % IVORY)
-    E.append('<div style="display:none;max-height:0;overflow:hidden">%s</div>' % e(lead['standfirst'][:180]))
-    E.append('<!--APPROVAL-->')
-    E.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td align="center" style="padding:0 0 28px">' % IVORY)
-    E.append('<table role="presentation" class="pn-w" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:640px">')
+    B = []
+    # the sheet: a hairline, then a double rule
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s"><tr><td align="center" style="padding:18px 10px 28px">'
+             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:640px;background:%s;border:1px solid %s"><tr><td style="padding:5px">'
+             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td class="pn-p" style="padding:18px 24px 24px">'
+             % (DESK, PAPER, INK, INK))
+    # the ears: the wire on the left, the date of founding in the middle, this edition on the right
+    d0 = date.fromisoformat(spec['date'])
+    extra = []
+    if spec.get('analysis'):
+        extra.append('an Analysis')
+    if spec.get('portrait'):
+        extra.append('a Nation Portrait')
+    edition = '%d deals for %d nations%s' % (len(wire) + 1, len(nations), (', ' + ' and '.join(extra)) if extra else '')
+    if len(extra) == 2:
+        edition = '%d deals for %d nations, an Analysis and a Nation Portrait' % (len(wire) + 1, len(nations))
+    def ear(kicker_, line_, colour):
+        # a cartouche: the ornate top piece, the text between the 3px double Earthrise border that carries on
+        # the frame lines drawn at the very sides of both pieces, and the ornate bottom piece, all one width
+        return ('<td width="38%%" valign="middle" style="padding:0">'
+                '<table role="presentation" width="100%%" align="center" cellpadding="0" cellspacing="0" border="0" style="max-width:216px;margin:0 auto">'
+                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
+                '<tr><td style="padding:2px 6px 3px;border-left:3px double %s;border-right:3px double %s;text-align:center">'
+                '<p style="margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.25;text-transform:uppercase;color:%s">%s</p>'
+                '<p class="pn-ear" style="margin:2px 0 0;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p></td></tr>'
+                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
+                '</table></td>'
+                % (EAR_TOP, EARTH, EARTH, CAPS, colour, kicker_, SERIF, TM, line_, EAR_BOTTOM))
+    B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
+    B.append(ear('The Perfect Nations&#174; Wire', 'Development finance, nation by nation, as it is announced', INK))
+    B.append('<td width="24%%" align="center" valign="middle" style="padding:0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+             '<td style="background:%s;border:2px solid %s;border-radius:50%%;padding:8px;line-height:0"><img src="%s" width="48" height="48" alt="Perfect Nations" style="display:block;width:48px;height:48px;border:0"></td>'
+             '</tr></table><p style="margin:5px 0 0;font-family:%s;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Est. 2026</p></td>'
+             % (EARTH, FILLET, LOGO, CAPS, EARTH))
+    B.append(ear('In this edition', e(edition), EARTH))
+    B.append('</tr></table>')
+    # the nameplate and the dateline
+    B.append('<p class="pn-flag" style="margin:10px 0 0;text-align:center;font-family:%s;font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>' % (SERIF, INK))
+    B.append('<p style="margin:4px 0 0;text-align:center;font-family:%s;font-size:15px;font-style:italic;color:%s">The daily briefing on how nations finance their future</p>' % (SERIF, TM))
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr>'
+             '<td style="border-top:1px solid %s;border-bottom:3px double %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+             'Vol. I &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %s Morning, %s %d, %d</td></tr></table>'
+             % (INK, INK, SERIF, INK, issue, d0.strftime('%A'), d0.strftime('%B'), d0.day, d0.year))
+    # the intro, with a drop cap
+    intro = spec['intro']
+    B.append('<p style="margin:16px 0 0;font-family:%s;font-size:17px;line-height:1.6;color:%s">'
+             '<span style="float:left;font-family:%s;font-size:54px;line-height:44px;font-weight:700;color:%s;padding:4px 8px 0 0">%s</span>%s</p>'
+             '<div style="clear:both;height:0;line-height:0;font-size:0">&nbsp;</div>'
+             % (SERIF, INK, SERIF, EARTH, e(intro[0]), e(intro[1:])))
 
-    # masthead
-    E.append('<tr><td class="pn-p" style="background:%s;padding:26px 36px 24px;border-bottom:3px solid %s">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr>'
-             '<td width="64" valign="middle"><img src="%s" width="54" height="54" alt="Perfect Nations" style="display:block;border:0;width:54px;height:54px"></td>'
-             '<td valign="middle" style="padding-left:14px"><p class="pn-h1" style="margin:0;font-family:%s;font-size:38px;line-height:1;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FBF6EA">State of Nations</p>'
-             '<p style="margin:6px 0 0;font-family:%s;font-size:14px;letter-spacing:.04em;color:#E3C258">The daily briefing on how nations finance their future</p></td></tr></table>'
-             '<p class="pn-date" style="margin:16px 0 0;font-family:%s;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C8D3D1">%s &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; Perfect Nations</p></td></tr>'
-             % (TEAL, GOLD_LINE, LOGO, HEAD, BODY, HEAD, e(day), issue))
-    # intro
-    E.append('<tr><td class="pn-p" style="background:%s;padding:24px 36px 6px"><p style="margin:0;font-family:%s;font-size:17px;line-height:1.55;color:%s">%s</p></td></tr>'
-             % (CARD, BODY, INK, e(spec['intro'])))
-
-    # 01 the deal of the day
+    # I. the deal of the day
+    n = 1
     s_name, s_url = source(lead)
     std = ', '.join(lead.get('standards') or [])
-    E.append('<tr><td class="pn-p" style="background:%s;padding:22px 36px 26px">' % CARD)
-    E.append(eyebrow('01', 'The Deal of the Day'))
-    E.append('<p style="margin:0 0 6px;font-family:%s;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:%s">%s &middot; %s%s</p>'
-             % (HEAD, MUTED, e(lead.get('kicker', '')), e(lead.get('nation', '')), (' &middot; ' + e(std)) if std else ''))
-    E.append('<h2 class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:28px;line-height:1.12;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></h2>'
-             % (HEAD, INK, e(href(lead)), INK, e(lead['title'])))
-    E.append('<p class="pn-big" style="margin:0;font-family:%s;font-size:46px;line-height:1;font-weight:700;color:%s">%s</p>'
-             '<p style="margin:2px 0 12px;font-family:%s;font-size:13px;color:%s">%s</p>'
-             % (HEAD, GOLD, e(money(lead['figure'])), BODY, MUTED, e(lead.get('caption', ''))))
-    E.append('<p style="margin:0 0 12px;font-family:%s;font-size:16px;line-height:1.55;color:%s">%s</p>' % (BODY, INK, e(lead['standfirst'])))
+    B.append(section(n, 'The Deal of the Day'))
+    B.append(kicker('%s &middot; %s%s' % (e(lead.get('kicker', '')), e(lead.get('nation', '')), (' &middot; ' + e(std)) if std else '')))
+    B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:30px;line-height:1.12;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+             % (SERIF, INK, e(href(lead)), INK, e(lead['title'])))
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:4px 0 12px"><tr>'
+             '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:8px 0">'
+             '<span class="pn-big" style="font-family:%s;font-size:42px;line-height:1;font-weight:700;color:%s">%s</span>'
+             '<span style="font-family:%s;font-size:14px;font-style:italic;color:%s">&nbsp;&nbsp;%s</span></td></tr></table>'
+             % (HAIR, HAIR, SERIF, MONEY, e(money(lead['figure'])), SERIF, TD, e(lead.get('caption', ''))))
+    B.append('<p style="margin:0 0 14px;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(lead['standfirst'])))
     if lead.get('view'):
-        E.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-left:3px solid %s;background:#FBF6EA;padding:12px 16px">'
-                 '<p style="margin:0 0 4px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">The Perfect Nations view</p>'
-                 '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.5;color:%s">%s</p></td></tr></table>'
-                 % (GOLD_LINE, HEAD, MUTED, BODY, INK, e(lead['view'])))
-    E.append('<p style="margin:10px 0 0;font-family:%s;font-size:13px;color:%s">Source: <a href="%s" style="color:%s">%s</a></p>' % (BODY, MUTED, e(s_url), MUTED, e(s_name)))
-    E.append(button('Read the Deal Note', href(lead)))
-    E.append('</td></tr>')
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s"><tr><td style="padding:4px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid %s"><tr><td style="padding:14px 16px">'
+                 '<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3C258">&#9670;&nbsp; The Perfect Nations view</p>'
+                 '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:#F4ECD8">%s</p></td></tr></table></td></tr></table>'
+                 % (EARTH, FILLET, CAPS, SERIF, e(lead['view'])))
+    B.append('<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p>' % (SERIF, TD, e(s_url), TD, e(s_name)))
+    B.append(button('Read the Deal Note', href(lead)))
 
-    # 02 the capital wire
+    # II. the wire
     if wire:
-        E.append('<tr><td class="pn-p" style="background:%s;padding:24px 36px 14px;border-top:1px solid #E7DFCC">' % CARD)
-        E.append(eyebrow('02', 'The Capital Wire'))
-        E.append('<p style="margin:0 0 6px;font-family:%s;font-size:15px;color:%s">%d more financings, each with its Deal Note and sources.</p>' % (BODY, MUTED, len(wire)))
-        E.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
-        for d in wire:
-            n, u = source(d)
-            where = (spec.get('where') or {}).get(str(d['no'])) or d.get('nation') or ''
-            E.append('<tr><td class="pn-fig" width="118" valign="top" style="width:118px;padding:12px 12px 12px 0;border-bottom:1px solid #EFE8D8;font-family:%s;font-size:21px;line-height:1.1;font-weight:700;color:%s">%s</td>'
-                     '<td class="pn-row" valign="top" style="padding:12px 0;border-bottom:1px solid #EFE8D8">'
-                     '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">%s</p>'
-                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.4;color:%s"><a href="%s" style="color:%s;text-decoration:none;font-weight:600">%s</a></p>'
-                     '<p style="margin:3px 0 0;font-family:%s;font-size:13px;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s;font-weight:600">Deal Note &rarr;</a></p></td></tr>'
-                     % (HEAD, GOLD, e(money(d['figure'])), HEAD, MUTED, e(where), BODY, INK, e(href(d)), INK, e(d['title']),
-                        BODY, MUTED, e(u), MUTED, e(n), e(href(d)), GOLD))
-        E.append('</table></td></tr>')
-
-    # 03 the analysis
-    n = 3
-    if spec.get('analysis'):
-        a = an[int(spec['analysis'])]
-        E.append('<tr><td class="pn-p" style="background:%s;padding:24px 36px 26px;border-top:1px solid #E7DFCC">' % CARD)
-        E.append(eyebrow('%02d' % n, 'The Analysis'))
-        E.append('<p style="margin:0 0 6px;font-family:%s;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:%s">Perfect Nations Analysis No. %d &middot; %s</p>' % (HEAD, MUTED, int(a['an']), e(a.get('nation', ''))))
-        E.append('<h2 class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:26px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></h2>' % (HEAD, INK, e(href(a)), INK, e(a['title'])))
-        E.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;color:%s">%s</p>' % (BODY, INK, e(a['standfirst'])))
-        if a.get('kick'):
-            E.append('<p style="margin:12px 0 0;font-family:%s;font-size:20px;line-height:1.3;font-style:italic;color:%s">“%s”</p>' % (HEAD, INK, e(a['kick'].rstrip('.')) + '.'))
-        E.append(button('Read the Analysis', href(a)))
-        E.append('</td></tr>')
         n += 1
+        B.append(section(n, 'The Perfect Nations® Wire'))
+        B.append('<p style="margin:0 0 4px;font-family:%s;font-size:15px;font-style:italic;color:%s">%d more financings, each with its Deal Note and sources.</p>' % (SERIF, TD, len(wire)))
+        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
+        for d in wire:
+            nm, u = source(d)
+            kind = (d.get('kicker') or '').split(' · ')[0].split(' &middot; ')[0]
+            place = '<br>'.join(e(x) for x in where(d).split(', '))
+            B.append('<tr><td class="pn-nat" width="124" valign="top" style="width:124px;padding:11px 12px 11px 0;border-bottom:1px dotted %s;font-family:%s;font-size:17px;line-height:1.2;font-weight:700;color:%s">%s</td>'
+                     '<td valign="top" style="padding:11px 0;border-bottom:1px dotted %s;border-left:1px solid %s;padding-left:12px">'
+                     '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+                     '<span style="color:%s;font-family:%s;font-size:14px;letter-spacing:0;text-transform:none">%s</span> &nbsp;&middot;&nbsp; %s</p>'
+                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                     '<p style="margin:3px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s;font-style:normal;font-weight:700">Deal Note &rarr;</a></p></td></tr>'
+                     % (INK, SERIF, EARTH, place, INK, HAIR, CAPS, TERRA, MONEY, SERIF, e(money(d['figure'])), e(kind),
+                        SERIF, INK, e(href(d)), INK, e(d['title']), SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH))
+        B.append('</table>')
 
-    # 04 the nation portrait
+    # III. the analysis, in a double-ruled frame
+    if spec.get('analysis'):
+        n += 1
+        a = an[int(spec['analysis'])]
+        B.append(section(n, 'The Analysis'))
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td style="padding:16px 18px 18px">' % EARTH)
+        B.append(kicker('Perfect Nations Analysis No. %d &middot; %s' % (int(a['an']), e(a.get('nation', '')))))
+        B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:26px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                 % (SERIF, INK, e(href(a)), INK, e(a['title'])))
+        B.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(a['standfirst'])))
+        if a.get('kick'):
+            B.append('<p style="margin:14px 0 0;padding:10px 0 0;border-top:1px solid %s;text-align:center;font-family:%s;font-size:21px;line-height:1.35;font-style:italic;color:%s">'
+                     '<span style="color:%s">&ldquo;</span>%s<span style="color:%s">&rdquo;</span></p>'
+                     % (HAIR, SERIF, INK, EARTH, e(a['kick'].rstrip('.')) + '.', EARTH))
+        B.append('%s</td></tr></table>' % button('Read the Analysis', href(a)))
+
+    # IV. the nation portrait, in an Earthrise picture frame with a gold fillet and a brass plate
     if spec.get('portrait'):
+        n += 1
         slug = spec['portrait']
         p = json.loads((ROOT / ('tools/nation/%s.json' % slug)).read_text(encoding='utf-8'))
         bp = next((x for x in json.loads((ROOT / 'data/blueprints.json').read_text(encoding='utf-8'))['open'] if x['slug'] == slug), None)
         port = p['portrait']
         line = html.unescape(port.get('line', ''))
-        E.append('<tr><td class="pn-p" style="background:%s;padding:26px 36px 28px">' % TEAL)
-        E.append(eyebrow('%02d' % n, 'The Nation Portrait', '#E3C258'))
-        E.append('<a href="%s"><img src="%s" width="568" alt="%s" style="display:block;width:100%%;max-width:568px;height:auto;border:2px solid %s"></a>'
-                 % (e(bp['url'] if bp else SITE), e(port['image']), e(html.unescape(port.get('alt', ''))), GOLD_LINE))
-        E.append('<p style="margin:14px 0 4px;font-family:%s;font-size:24px;font-weight:700;color:#FBF6EA">%s</p>' % (HEAD, e(html.unescape(port['title']))))
-        E.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.5;font-style:italic;color:#D9E2E0">%s</p>' % (BODY, e(line)))
+        burl = bp['url'] if bp else SITE
+        B.append(section(n, 'The Nation Portrait'))
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s"><tr><td style="padding:12px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:2px solid %s;background:%s"><tr><td style="padding:3px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid %s;background:%s"><tr><td style="padding:12px;line-height:0">'
+                 '<a href="%s"><img src="%s" width="540" alt="%s" style="display:block;width:100%%;max-width:540px;height:auto;border:0"></a></td></tr></table>'
+                 '</td></tr></table></td></tr></table>'
+                 % (EARTH, EARTH_DEEP, FILLET, EARTH_DEEP, FILLET, PAPER, e(burl), e(port['image']), e(html.unescape(port.get('alt', '')))))
+        B.append('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:12px auto 0"><tr>'
+                 '<td style="border:1px solid %s;outline:1px solid %s;outline-offset:2px;background:#F1E4BE;padding:7px 18px;text-align:center">'
+                 '<p style="margin:0;font-family:%s;font-size:19px;font-weight:700;color:%s">%s</p>'
+                 '<p style="margin:2px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Nation Portrait &middot; Art of Nations</p></td></tr></table>'
+                 % (MONEY, FILLET, SERIF, INK, e(html.unescape(port['title'])), CAPS, TD))
+        B.append('<p style="margin:12px 0 0;text-align:center;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:%s">%s</p>' % (SERIF, TM, e(line)))
         if spec.get('portrait_note'):
-            E.append('<p style="margin:10px 0 0;font-family:%s;font-size:15px;line-height:1.5;color:#C8D3D1">%s</p>' % (BODY, e(spec['portrait_note'])))
-        E.append(button('See the %s blueprint' % p.get('name', slug.title()), bp['url'] if bp else SITE, dark=True))
-        E.append('</td></tr>')
+            B.append('<p style="margin:10px 0 0;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">%s</p>' % (SERIF, INK, e(spec['portrait_note'])))
+        B.append('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
+                 % button('See the %s blueprint' % p.get('name', slug.title()), burl))
 
-    # close
-    E.append('<tr><td class="pn-p" style="background:%s;padding:24px 36px 26px;border-top:3px solid %s">'
+    # the close: a cut-out coupon
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;border:2px dashed %s"><tr><td style="padding:14px 18px 18px">'
+             '<p style="margin:0 0 4px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">&#9986;&nbsp; The Design Studio is open</p>'
              '<p style="margin:0 0 6px;font-family:%s;font-size:24px;font-weight:700;color:%s">Design Perfect Nations with us.</p>'
              '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;color:%s">Perfect Nations designs how nations can finance a basic standard of living for every citizen. Bring your ideas, your capital or your nation&#8217;s story to the Design Studio.</p>'
-             '%s</td></tr>' % (CARD, GOLD_LINE, HEAD, INK, BODY, INK, button('Enter the Design Studio', SITE + '/design-studio/')))
-    E.append('<tr><td class="pn-p" style="padding:18px 36px 0"><p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;color:%s">'
+             '%s</td></tr></table>' % (INK, CAPS, TERRA, SERIF, INK, SERIF, INK, button('Enter the Design Studio', SITE + '/design-studio/')))
+    # the foot of the sheet
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td style="border-top:3px double %s;padding:10px 0 0;text-align:center">'
+             '<p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;font-style:italic;color:%s">'
              'State of Nations is the daily newsletter of Perfect Nations. Every figure links to a Deal Note on '
              '<a href="%s" style="color:%s">perfectnations.com/state-of-nations</a>, with its sources and dates. '
-             'Institutions are named for reference only; none is a partner of Perfect Nations.<br>'
-             '&copy; %d Perfect Nations &middot; <a href="%s/contact/" style="color:%s">Write to us</a></p></td></tr>'
-             % (BODY, MUTED, SON, MUTED, date.fromisoformat(spec['date']).year, SITE, MUTED))
-    E.append('</table></td></tr></table></body></html>')
-    email = ''.join(E)
+             'Institutions are named for reference only; none is a partner of Perfect Nations.</p>'
+             '<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
+             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %d Perfect Nations &nbsp;&middot;&nbsp; <a href="%s/contact/" style="color:%s">Write to us</a></p>'
+             '</td></tr></table>'
+             % (INK, SERIF, TD, SON, TD, CAPS, INK, SITE, EARTH, date.fromisoformat(spec['date']).year, SITE, INK))
+    B.append('</td></tr></table></td></tr></table></td></tr></table>')
 
-    # ---- the WordPress post (block markup; Jetpack emails it on publish) -------------------------------------------
-    P = []
-    def para(t, extra=''):
-        P.append('<!-- wp:paragraph %s--><p%s>%s</p><!-- /wp:paragraph -->' % (extra and (extra + ' ') or '', '', t))
-    def h(t, lvl=2):
-        P.append('<!-- wp:heading {"level":%d} --><h%d class="wp-block-heading">%s</h%d><!-- /wp:heading -->' % (lvl, lvl, t, lvl))
-    def btn(t, u):
-        P.append('<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button">'
-                 '<a class="wp-block-button__link wp-element-button" href="%s">%s</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' % (e(u), e(t)))
-    def sep():
-        P.append('<!-- wp:separator --><hr class="wp-block-separator has-alpha-channel-opacity"/><!-- /wp:separator -->')
-
-    para('<strong>%s · No. %d</strong>' % (e(day), issue))
-    para(e(spec['intro']))
-    sep()
-    h('01 · The Deal of the Day')
-    h('<a href="%s">%s</a>' % (e(href(lead)), e(lead['title'])), 3)
-    para('<strong>%s</strong> · %s' % (e(money(lead['figure'])), e(lead.get('caption', ''))))
-    para(e(lead['standfirst']))
-    if lead.get('view'):
-        P.append('<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p><strong>The Perfect Nations view.</strong> %s</p><!-- /wp:paragraph --></blockquote><!-- /wp:quote -->' % e(lead['view']))
-    para('Source: <a href="%s">%s</a>' % (e(s_url), e(s_name)))
-    btn('Read the Deal Note', href(lead))
-    if wire:
-        sep()
-        h('02 · The Capital Wire')
-        items = []
-        for d in wire:
-            nm, u = source(d)
-            where = (spec.get('where') or {}).get(str(d['no'])) or d.get('nation') or ''
-            items.append('<!-- wp:list-item --><li><strong>%s</strong> · %s: <a href="%s">%s</a> (source: <a href="%s">%s</a>)</li><!-- /wp:list-item -->'
-                         % (e(money(d['figure'])), e(where), e(href(d)), e(d['title']), e(u), e(nm)))
-        P.append('<!-- wp:list --><ul class="wp-block-list">%s</ul><!-- /wp:list -->' % ''.join(items))
-    k = 3
-    if spec.get('analysis'):
-        a = an[int(spec['analysis'])]
-        sep()
-        h('%02d · The Analysis' % k)
-        h('<a href="%s">%s</a>' % (e(href(a)), e(a['title'])), 3)
-        para('<em>Perfect Nations Analysis No. %d · %s</em>' % (int(a['an']), e(a.get('nation', ''))))
-        para(e(a['standfirst']))
-        btn('Read the Analysis', href(a))
-        k += 1
-    if spec.get('portrait'):
-        sep()
-        h('%02d · The Nation Portrait' % k)
-        P.append('<!-- wp:image {"sizeSlug":"large","linkDestination":"custom"} --><figure class="wp-block-image size-large"><a href="%s"><img src="%s" alt="%s"/></a>'
-                 '<figcaption class="wp-element-caption"><strong>%s</strong>. %s</figcaption></figure><!-- /wp:image -->'
-                 % (e(bp['url'] if bp else SITE), e(port['image']), e(html.unescape(port.get('alt', ''))), e(html.unescape(port['title'])), e(line)))
-        if spec.get('portrait_note'):
-            para(e(spec['portrait_note']))
-        btn('See the %s blueprint' % p.get('name', slug.title()), bp['url'] if bp else SITE)
-    sep()
-    h('Design Perfect Nations with us.', 3)
-    para('Perfect Nations designs how nations can finance a basic standard of living for every citizen. Bring your ideas, your capital or your nation’s story to the Design Studio.')
-    btn('Enter the Design Studio', SITE + '/design-studio/')
-    para('<em>Every figure links to a Deal Note on <a href="%s">State of Nations</a>, with its sources and dates. Institutions are named for reference only; none is a partner of Perfect Nations.</em>' % SON)
-    post = '\n\n'.join(P)
-
-    meta = {'title': title, 'subject': subject, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
+    title = 'State of Nations · %s' % day
+    meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
             'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations}
+    return ''.join(B), meta, lead
+
+
+def build(spec):
+    sheet, meta, lead = body(spec)
+    email = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+             '<meta name="color-scheme" content="light"><title>%s</title>'
+             '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
+             '<style>@media (max-width:620px){.pn-p{padding:14px 14px 20px!important}.pn-flag{font-size:34px!important;letter-spacing:-.5px!important}'
+             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}}</style></head>'
+             '<body style="margin:0;padding:0;background:%s">'
+             '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
+             % (e(meta['title']), DESK, e(lead['standfirst'][:180]), sheet))
+    post = '<!-- wp:html -->\n%s\n<!-- /wp:html -->' % sheet
     return email, post, meta
+
+
+def approval(email, spec):
+    """The copy sent to the Founder for approval: the issue with a gold band on top, and a plain-text part."""
+    draft = spec.get('draft_id')
+    link = (' <a href="%s/wp-admin/post.php?post=%d&amp;action=edit" style="color:#14110C;font-weight:700">Open the WordPress draft</a>'
+            % (SITE, int(draft))) if draft else ''
+    band = ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#FBE7A6"><tr><td align="center" style="padding:14px 16px">'
+            '<p style="margin:0;max-width:600px;font-family:%s;font-size:15px;line-height:1.5;color:#14110C">'
+            '<strong>FOR YOUR APPROVAL.</strong> This is State of Nations No. %d as subscribers would read it. Nothing has gone to anyone else. '
+            'To send it to subscribers, press Publish on the WordPress draft, or tell Claude &ldquo;approved&rdquo;. To change it, tell Claude what to change.%s</p></td></tr></table>'
+            % (SERIF, int(spec.get('issue', 1)), link))
+    appr = email.replace('<!--APPROVAL-->', band)
+    t = re.sub(r'<head>.*?</head>', '', email, flags=re.S)
+    t = re.sub(r'<div style="display:none.*?</div>', '', t, flags=re.S)
+    t = re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>', lambda m: m.group(2) + (' (' + html.unescape(m.group(1)) + ')' if m.group(2).strip() and 'img' not in m.group(2) else ''), t, flags=re.S)
+    t = re.sub(r'<span style="float:left[^>]*>(.)</span>', r'\1', t)
+    t = re.sub(r'</(p|tr)>', '\n', t)
+    t = html.unescape(re.sub(r'<[^>]+>', '', t))
+    t = re.sub(r'[ \t ]+', ' ', t)
+    t = re.sub(r'\n\s*\n+', '\n\n', t).strip()
+    head = ('FOR YOUR APPROVAL. This is State of Nations No. %d as subscribers would read it. To send it to subscribers, press Publish '
+            'on the WordPress draft%s, or tell Claude "approved".\n\n' % (int(spec.get('issue', 1)),
+            (' (%s/wp-admin/post.php?post=%d&action=edit)' % (SITE, int(draft))) if draft else ''))
+    return appr, head + t
 
 
 def main():
@@ -304,6 +363,9 @@ def main():
     (out / 'email.html').write_text(email, encoding='utf-8')
     (out / 'post.html').write_text(post, encoding='utf-8')
     (out / 'issue.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
+    appr, text = approval(email, spec)
+    (out / 'approval.html').write_text(appr, encoding='utf-8')
+    (out / 'approval.txt').write_text(text, encoding='utf-8')
     print('%s: email %d bytes, post %d bytes, %d nations' % (meta['title'], len(email), len(post), len(meta['nations'])))
 
 
