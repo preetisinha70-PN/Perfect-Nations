@@ -83,6 +83,9 @@ Co-Designer's invitation receives it at once, and with it every members-only set
 - A member who accepts an invitation appears among the Co-Designers at once (BuddyPress lists a member
   only after a first visit); the sign-up and welcome pages are never kept in the page cache, since
   their form carries a security code that expires; an empty feed invites the first post.
+- An invitation link opened in a browser where someone else is signed in (BuddyPress sends them to the
+  homepage) shows a short page instead: whom the invitation is for, and Sign out and accept the
+  invitation. Opened by the invitee's own signed-in account, the invitation is accepted at once.
 
 1.10.0 (6 December 2026) - Approve and invite, in one click
 - A request for an invitation from the Contact page (An invitation to the Design Studio, or An

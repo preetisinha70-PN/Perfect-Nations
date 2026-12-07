@@ -106,6 +106,9 @@
  *    in, Invited by and Co-Designer since, and what the Co-Designer brings to the Studio. Also: a member who accepts
  *    an invitation appears among the Co-Designers at once (BuddyPress lists a member only after a first visit), and
  *    the sign-up and welcome pages are never kept in the page cache (their form carries a code that expires).
+ *    An invitation opened in a browser where someone else is signed in no longer lands on the homepage without a
+ *    word: a short page says whom it is for, with Sign out and accept the invitation (Preeti Sinha, 6 Dec 2026:
+ *    "When Bill clicks on the link to Join it just opens on homepage?"); one opened by its own invitee is accepted.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -2186,6 +2189,9 @@ final class PN_Design_Studio {
 			nocache_headers();
 			header( 'X-LiteSpeed-Cache-Control: no-cache' );
 			do_action( 'litespeed_control_set_nocache', 'Perfect Nations Live: the Design Studio sign-up' );
+			if ( is_user_logged_in() && function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) {
+				$this->invite_signed_in();
+			}
 			return;
 		}
 		nocache_headers();
@@ -2255,6 +2261,41 @@ final class PN_Design_Studio {
 		}
 		$this->ids = null;
 		$this->seen( $user->ID );
+	}
+
+	/**
+	 * v1.11 (Preeti Sinha, 6 Dec 2026: "When Bill clicks on the link to Join it just opens on homepage?"): BuddyPress
+	 * sends anyone signed in away from the sign-up page, to the homepage, without a word, so an invitation opened in a
+	 * browser where someone else is signed in seems broken. When the address carries a valid invitation, say what is
+	 * happening instead: sign out (the link brings the invitation straight back) or open it in a private window. If the
+	 * invitation is for the account that is signed in, it is accepted here and the Studio opens.
+	 */
+	private function invite_signed_in() {
+		if ( empty( $_GET['inv'] ) || empty( $_GET['ih'] ) || ! function_exists( 'bp_get_members_invitation_from_request' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$invite = bp_get_members_invitation_from_request();
+		if ( empty( $invite->id ) || empty( $invite->invitee_email ) ) {
+			return;
+		}
+		$me     = wp_get_current_user();
+		$studio = home_url( '/design-studio/' );
+		if ( 0 === strcasecmp( (string) $me->user_email, (string) $invite->invitee_email ) ) {
+			if ( empty( $invite->accepted ) && class_exists( 'BP_Members_Invitation_Manager' ) ) {
+				$manager = new BP_Members_Invitation_Manager();
+				$manager->accept_invitation( array( 'id' => (int) $invite->id ) );
+			}
+			wp_safe_redirect( add_query_arg( 'go', 'studio', $studio ) );
+			exit;
+		}
+		if ( ! empty( $invite->accepted ) ) {
+			$this->approve_done( 'This invitation has been accepted', 'The account it opened signs in at perfectnations.com/login/. This browser is signed in as ' . $me->display_name . '.', array( 'Back to the Design Studio' => $studio ) );
+		}
+		$this->approve_done(
+			'This invitation is for ' . $invite->invitee_email,
+			'This browser is signed in to Perfect Nations as ' . $me->display_name . ', so the sign-up form cannot open here. Sign out, and the invitation opens straight away; or open the invitation link in a private window, or on the invitee' . "\u{2019}" . 's own computer or phone.',
+			array( 'Sign out and accept the invitation' => wp_logout_url( $this->current_url() ), 'Back to the Design Studio' => $studio )
+		);
 	}
 
 	/** v1.11: BuddyPress lists a member only once they have a last activity; a new Co-Designer is listed at once. */
