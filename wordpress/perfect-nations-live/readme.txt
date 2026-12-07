@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.10.0
+Version: 1.11.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,20 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.11.0 (6 December 2026) - The Design Studio in colour
+- The band of The Studio, Nation Studios, Co-Designers and the sign-up carries a slowly drifting wall
+  of Nation Portraits, a new mix each day. The portraits are found in the Media Library by file name
+  (pn-portrait-<slug>, pn-portrait-flag-<slug>), so each new painting joins by itself.
+- Each nation's studio shows its Nation Portrait as its picture, in Nation Studios and at the head of
+  its page, with its flag edition as the cover; a nation not yet painted has a tile in the portraits'
+  colours. Its head reads Design Perfect <Nation>, together; Perfect <Nation> Design Studio; Open the
+  blueprint (and Enter Perfect <Nation> where its Data Room is live).
+- Each Co-Designer's page opens with a cover of Nation Portraits (the nation named under Based in
+  first), the name, the role, Co-Designer since, Based in, Invited by, and what they bring.
+- A member who accepts an invitation appears among the Co-Designers at once (BuddyPress lists a member
+  only after a first visit); the sign-up and welcome pages are never kept in the page cache, since
+  their form carries a security code that expires; an empty feed invites the first post.
+
 1.10.0 (6 December 2026) - Approve and invite, in one click
 - A request for an invitation from the Contact page (An invitation to the Design Studio, or An
   invitation for governments) arrives at contact@perfectnations.com with an Approve and invite link.
