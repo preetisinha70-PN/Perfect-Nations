@@ -1,4 +1,6 @@
-/* Perfect Nations - Additional CSS - v1.3 - 6 December 2026
+/* Perfect Nations - Additional CSS - v1.4 - 6 December 2026
+   v1.4 (6 Dec 2026): section 24 adds the Design Studio band (Live Pages 1.9.1: the Studio, the page title and the
+   Studio menu, since the theme shows no page title there) and keeps the post box white with ink text.
    v1.3 (6 Dec 2026): section 24 styles the Perfect Nations Design Studio (BuddyPress, the community of Co-Designers):
    the Studio feed, Co-Designers, the nation Design Studios, profiles, messages, invitations and the invitation sign-up.
    v1.2 (6 Dec 2026): section 23 mends the Reset Password form (Preeti Sinha, Founder: "set password box is all messed up"):
@@ -878,3 +880,30 @@ body.buddypress #buddypress .bp-feedback{border-radius: 12px; border: 1px solid 
   body.buddypress #buddypress .bp-list > li,
   body.buddypress #buddypress .activity-list > li{padding: 13px 14px !important;}
 }
+
+/* 24b. the band that opens every page of the Design Studio (Live Pages 1.9.1), and the post box */
+body.buddypress .pn-ds-head{position: relative; box-sizing: border-box; width: 100vw; margin: 0 0 clamp(16px,3vh,28px) calc(50% - 50vw);
+  padding: clamp(28px,5vh,56px) clamp(16px,4vw,40px) 0; color: #F5F1E8; text-align: left;
+  background: radial-gradient(55% 140% at 85% 0%, rgba(var(--ds-grgb),0.16) 0%, transparent 62%), linear-gradient(180deg, var(--ds-er) 0%, var(--ds-er2) 100%);
+  border-bottom: 1px solid rgba(var(--ds-grgb),0.38);}
+body.buddypress .pn-ds-head__in{max-width: 1180px; margin: 0 auto;}
+body.buddypress .pn-ds-head .pn-ds-eb{display: flex; align-items: center; gap: 12px; margin: 0;
+  font-family: var(--ds-hd); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.3em; line-height: 1.2; text-transform: uppercase;}
+body.buddypress .pn-ds-head .pn-ds-eb::before{content: ""; width: 26px; height: 1px; flex: none; background: rgba(var(--ds-grgb),0.7);}
+body.buddypress .pn-ds-head .pn-ds-eb a{color: var(--ds-gold); text-decoration: none; border: 0;}
+body.buddypress .pn-ds-head .pn-ds-title{margin: 10px 0 0 !important; max-width: 24ch; font-family: var(--ds-hd) !important; font-weight: 600 !important;
+  font-size: clamp(2.1rem,5vw,3.8rem) !important; line-height: 0.95 !important; letter-spacing: -0.02em; color: #F5F1E8 !important; text-transform: none !important; text-shadow: none !important;}
+body.buddypress .pn-ds-head .pn-ds-line{margin: 12px 0 0; max-width: 56ch; font-size: 1.05rem; line-height: 1.45; color: rgba(245,241,232,0.84);}
+body.buddypress .pn-ds-nav{display: flex; gap: 2px 6px; margin-top: clamp(16px,3vh,26px); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;}
+body.buddypress .pn-ds-nav::-webkit-scrollbar{display: none;}
+body.buddypress .pn-ds-nav a{flex: none; padding: 12px 12px 11px; border-bottom: 2px solid transparent; color: rgba(245,241,232,0.76) !important; text-decoration: none;
+  font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;}
+body.buddypress .pn-ds-nav a:hover,
+body.buddypress .pn-ds-nav a.is-on{color: #F5F1E8 !important; border-bottom-color: var(--ds-gold);}
+body.buddypress .pn-ds-head:not(:has(.pn-ds-nav)){padding-bottom: clamp(24px,4vh,40px);}
+body.buddypress #buddypress textarea,
+body.buddypress #buddypress #whats-new,
+body.buddypress #buddypress #whats-new-form textarea{background: #FFFFFF !important; color: var(--ds-ink) !important; border: 1px solid var(--ds-hair2) !important; border-radius: 12px !important;}
+body.buddypress #buddypress textarea::placeholder,
+body.buddypress #buddypress input::placeholder{color: var(--ds-ink2) !important; opacity: 1;}
+body.buddypress #buddypress .bp-navs ul li a{border-bottom: 1px solid var(--ds-hair2) !important;}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.9.0
+ * Version:           1.9.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -83,6 +83,11 @@
  *    Design Studio adds the profile fields and one Design Studio for each published blueprint ("Perfect Barbados
  *    Design Studio", /<groups>/perfect-barbados/). /design-studio/?go=studio|messages|invite|profile|nations, and
  *    ?go=nation&n=<slug>, open the signed-in Co-Designer's own page, whatever the BuddyPress addresses are.
+ * 14. v1.9.1 (6 Dec 2026): the theme shows no page title on the Design Studio's pages, so each one opens with its own
+ *    band: The Perfect Nations Design Studio, the page's title (the nation's studio, the Co-Designer, The Studio) and
+ *    the Studio's own menu (The Studio, Nation Studios, Co-Designers, Messages, Invite, Your profile). The invitation
+ *    sign-up opens with Join the Perfect Nations Design Studio. The newsletter line on the settings page sits with the
+ *    newsletter again.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -91,7 +96,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.9.0';
+	const VERSION  = '1.9.1';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1240,8 +1245,8 @@ final class PN_Live_Pages {
 
 		echo '<h2>Newsletter for new members</h2>';
 		echo '<p>Whoever joins the Observer Portal or becomes a Co-Designer is subscribed once to State of Nations, the Jetpack newsletter. Jetpack sends its own confirmation email; every newsletter keeps its unsubscribe link.</p>';
-		PN_Design_Studio::instance()->admin_section();
 		echo '<p>Jetpack newsletter: <strong>' . ( $this->newsletter_ready() ? 'reachable' : 'not reachable (turn on Jetpack &gt; Settings &gt; Newsletter)' ) . '</strong>. Members subscribed so far: <strong>' . (int) get_option( self::OPT . 'news_count', 0 ) . '</strong>. Not subscribed (Jetpack unreachable at the time): <strong>' . (int) get_option( self::OPT . 'news_missed', 0 ) . '</strong>.</p>';
+		PN_Design_Studio::instance()->admin_section();
 
 		echo '<h2>Members-only data</h2>';
 		$keys = $this->vault_keys( true );
@@ -1444,6 +1449,49 @@ final class PN_Design_Studio {
 		add_action( 'messages_message_before_save', array( $this, 'message_before_save' ) );
 		add_action( 'bp_before_member_header_meta', array( $this, 'invited_by' ) );
 		add_action( 'admin_post_pn_live_studio_setup', array( $this, 'handle_setup' ) );
+		add_filter( 'bp_replace_the_content', array( $this, 'studio_head' ), 99 );  // v1.9.1
+	}
+
+	/** v1.9.1: the band that opens every page of the Design Studio: its name, the page's title and the Studio's menu. */
+	public function studio_head( $content ) {
+		if ( ! $this->ready() || ! function_exists( 'is_buddypress' ) || ! is_buddypress() ) {
+			return $content;
+		}
+		$join  = ( function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) || ( function_exists( 'bp_is_activation_page' ) && bp_is_activation_page() );
+		$title = $join ? 'Join the Perfect Nations Design Studio' : wp_strip_all_tags( (string) get_the_title() );
+		$nav   = '';
+		if ( ! $join && $this->is_co_designer() ) {
+			$uid   = get_current_user_id();
+			$links = array();
+			if ( bp_is_active( 'activity' ) ) {
+				$links[] = array( 'The Studio', bp_get_activity_directory_permalink() );
+			}
+			if ( bp_is_active( 'groups' ) ) {
+				$links[] = array( 'Nation Studios', bp_get_groups_directory_url() );
+			}
+			$links[] = array( 'Co-Designers', bp_get_members_directory_permalink() );
+			if ( bp_is_active( 'messages' ) ) {
+				$links[] = array( 'Messages', bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_messages_slug() ) ) ) );
+			}
+			if ( function_exists( 'bp_get_members_invitations_send_invites_permalink' ) && bp_get_members_invitations_allowed() ) {
+				$links[] = array( 'Invite', bp_get_members_invitations_send_invites_permalink( $uid ) );
+			}
+			$links[] = array( 'Your profile', bp_members_get_user_url( $uid ) );
+			$here    = $this->current_url();
+			$best    = '';
+			foreach ( $links as $l ) {
+				if ( 0 === strpos( $here, untrailingslashit( $l[1] ) ) && strlen( $l[1] ) > strlen( $best ) ) {
+					$best = $l[1];
+				}
+			}
+			foreach ( $links as $l ) {
+				$nav .= '<a href="' . esc_url( $l[1] ) . '"' . ( $l[1] === $best ? ' class="is-on" aria-current="page"' : '' ) . '>' . esc_html( $l[0] ) . '</a>';
+			}
+			$nav = '<nav class="pn-ds-nav" aria-label="The Design Studio">' . $nav . '</nav>';
+		}
+		$line = $join ? '<p class="pn-ds-line">A Co-Designer invited you. Choose your name and password, and every nation opens to you in full.</p>' : '';
+		return '<header class="pn-ds-head"><div class="pn-ds-head__in"><p class="pn-ds-eb"><a href="' . esc_url( home_url( '/design-studio/' ) ) . '">The Perfect Nations Design Studio</a></p>'
+			. '<h1 class="pn-ds-title">' . esc_html( $title ) . '</h1>' . $line . $nav . '</div></header>' . $content;
 	}
 
 	private function ready() {
