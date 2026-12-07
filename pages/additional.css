@@ -1,4 +1,9 @@
-/* Perfect Nations - Additional CSS - v1.5 - 6 December 2026
+/* Perfect Nations - Additional CSS - v1.6 - 6 December 2026
+   v1.6 (6 Dec 2026): section 24d, the Design Studio in colour (Live Pages 1.11; Preeti Sinha, Founder and Chief
+   Designer: "very attractive, colorful, and with imagery"): the band's drifting wall of Nation Portraits and its
+   spectrum, a colour for each place in the Studio menu, Nation Studios as a gallery of portraits, each nation's
+   studio and each Co-Designer under a cover of portraits, faces in a ring of the portraits' colours, chips, and
+   two cards a row on phones.
    v1.5 (6 Dec 2026): the Design Studio band sits right under the site header, and its title and gold line read in
    ivory and gold (the Studio's own ink rules for #buddypress had won over them).
    v1.4 (6 Dec 2026): section 24 adds the Design Studio band (Live Pages 1.9.1: the Studio, the page title and the
@@ -920,3 +925,262 @@ body.buddypress #buddypress .pn-ds-head .pn-ds-line{color: rgba(245,241,232,0.84
 body.buddypress #buddypress .pn-ds-nav a{border-bottom-width: 2px !important; border-bottom-style: solid !important; border-bottom-color: transparent !important;}
 body.buddypress #buddypress .pn-ds-nav a:hover,
 body.buddypress #buddypress .pn-ds-nav a.is-on{border-bottom-color: var(--ds-gold) !important;}
+
+/* =========================================================================
+   24d. THE DESIGN STUDIO IN COLOUR (Live Pages 1.11) - v1.6 - 6 December 2026
+   Preeti Sinha, Founder and Chief Designer: "very attractive, colorful, and with
+   imagery. You can use some of the nation's portraits". The colours are the Nation
+   Portraits' own: saffron, coral, rose, lilac, cobalt, sky, leaf. The band carries a
+   drifting wall of portraits; each nation's studio its portrait; each Co-Designer a
+   cover of portraits, a ring in the portraits' colours and chips.
+   ========================================================================= */
+body.buddypress{--ds-saffron: #F2B517; --ds-coral: #F26B4F; --ds-rose: #EE6F8E; --ds-lilac: #A996E6; --ds-cobalt: #2449C9; --ds-sky: #69BFEF; --ds-leaf: #22A36F;
+  --ds-gold-ink: #7E5A0C;
+  --ds-spectrum: linear-gradient(90deg, #F2B517 0 14.3%, #F26B4F 0 28.6%, #EE6F8E 0 42.9%, #A996E6 0 57.1%, #2449C9 0 71.4%, #69BFEF 0 85.7%, #22A36F 0 100%);
+  --ds-ring: conic-gradient(from 200deg, #F2B517, #F26B4F, #EE6F8E, #A996E6, #2449C9, #69BFEF, #22A36F, #F2B517);
+  --ds-pad: clamp(16px,4vw,40px);}
+
+/* the band: colour light, the wall of Nation Portraits, the spectrum */
+body.buddypress .pn-ds-head{overflow: hidden; isolation: isolate; padding-bottom: 6px;
+  background: radial-gradient(48% 120% at 0% 100%, rgba(34,163,111,0.30) 0%, transparent 62%), radial-gradient(40% 110% at 38% 0%, rgba(242,107,79,0.24) 0%, transparent 60%),
+    radial-gradient(40% 120% at 100% 100%, rgba(36,73,201,0.34) 0%, transparent 60%), linear-gradient(180deg, var(--ds-er) 0%, var(--ds-er2) 100%);}
+body.buddypress .pn-ds-head .pn-ds-head__in{position: relative; z-index: 2;}
+body.buddypress .pn-ds-head--wall{min-height: clamp(300px,40vh,400px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: clamp(48px,8vh,88px);}
+body.buddypress .pn-ds-head--wall .pn-ds-head__in{width: 100%;}
+body.buddypress .pn-ds-head--wall .pn-ds-title{font-size: clamp(2.4rem,5.6vw,4.6rem) !important; max-width: 13ch;}
+body.buddypress .pn-ds-head--wall .pn-ds-line{max-width: 40ch; font-size: clamp(1rem,1.3vw,1.18rem);}
+body.buddypress .pn-ds-wall{position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: min(66%,980px); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%);}
+body.buddypress .pn-ds-wall::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,42,48,0) 55%, rgba(8,42,48,0.78) 100%);}
+body.buddypress .pn-ds-wall__tilt{position: absolute; top: -34%; bottom: -34%; left: -8%; right: -12%; display: flex; flex-direction: column; justify-content: center; gap: 14px; transform: rotate(-8deg);}
+body.buddypress .pn-ds-wall__run{display: flex; width: max-content; animation: pn-ds-drift 90s linear infinite; will-change: transform;}
+body.buddypress .pn-ds-wall__row--2 .pn-ds-wall__run{animation-direction: reverse; animation-duration: 110s; margin-left: -60px;}
+body.buddypress .pn-ds-wall__row--3 .pn-ds-wall__run{animation-duration: 76s; margin-left: -130px;}
+body.buddypress .pn-ds-wall img{display: block; flex: none; width: clamp(108px,10.5vw,150px) !important; height: clamp(108px,10.5vw,150px) !important; max-width: none !important; margin: 0 14px 0 0;
+  object-fit: cover; border-radius: 18px; border: 2px solid rgba(245,241,232,0.16); box-shadow: 0 22px 40px -22px rgba(0,0,0,0.7);}
+@keyframes pn-ds-drift{from{transform: translate3d(0,0,0);} to{transform: translate3d(-50%,0,0);}}
+body.buddypress .pn-ds-spectrum{position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 5px; background: var(--ds-spectrum);}
+body.buddypress .pn-ds-head--item{padding-top: clamp(16px,2.6vh,26px);}
+body.buddypress .pn-ds-head--item .pn-ds-nav{margin-top: clamp(8px,1.4vh,14px);}
+
+/* the Studio's menu: a colour for each place */
+body.buddypress .pn-ds-nav{gap: 2px 4px;}
+body.buddypress .pn-ds-nav{box-shadow: none !important; border: 0 !important; background: transparent !important;}
+body.buddypress .pn-ds-nav a{--c: var(--ds-saffron); display: inline-flex; align-items: center; gap: 9px;}
+body.buddypress .pn-ds-nav a:nth-child(2){--c: var(--ds-coral);}
+body.buddypress .pn-ds-nav a:nth-child(3){--c: var(--ds-rose);}
+body.buddypress .pn-ds-nav a:nth-child(4){--c: var(--ds-sky);}
+body.buddypress .pn-ds-nav a:nth-child(5){--c: var(--ds-leaf);}
+body.buddypress .pn-ds-nav a:nth-child(6){--c: var(--ds-lilac);}
+body.buddypress .pn-ds-nav a::before{content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px rgba(245,241,232,0.08);}
+body.buddypress #buddypress .pn-ds-nav a:hover,
+body.buddypress #buddypress .pn-ds-nav a.is-on{border-bottom-color: var(--c) !important; color: #F5F1E8 !important;}
+body.buddypress #buddypress .pn-ds-nav a.is-on::before{box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent);}
+
+/* the head of a Co-Designer's page and of a nation's studio */
+body.buddypress #buddypress #item-header.users-header,
+body.buddypress #buddypress #item-header.groups-header{position: relative; padding: 0 !important; margin: 0 0 clamp(16px,2.6vh,26px) !important; border: 0 !important; background: transparent !important; box-shadow: none !important;}
+body.buddypress #buddypress #cover-image-container{position: relative !important; min-height: 0 !important; padding: 0 !important; border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: var(--ds-card); border: 1px solid var(--ds-hair); box-shadow: 0 34px 70px -46px rgba(8,42,48,0.6);}
+body.buddypress #buddypress #header-cover-image{--h: clamp(150px,22vw,260px); position: relative !important; top: auto !important; left: auto !important; width: 100% !important; height: var(--h) !important;
+  margin: 0 !important; background-color: var(--ds-er); background-size: cover; background-position: center;}
+body.buddypress #buddypress #header-cover-image::after{content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(8,42,48,0) 50%, rgba(8,42,48,0.45) 100%);}
+body.buddypress #buddypress #item-header-cover-image{--ov: clamp(54px,6.4vw,92px); position: static !important; display: flex; align-items: flex-start; gap: clamp(16px,2.6vw,30px);
+  min-height: 0 !important; margin: calc(-1 * var(--ov)) 0 0 !important; padding: 0 clamp(16px,3vw,34px) clamp(18px,2.6vw,28px) !important;}
+body.buddypress #buddypress #item-header-avatar{position: relative !important; z-index: 4; flex: none; float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; top: auto !important; left: auto !important;}
+body.buddypress #buddypress #item-header-avatar a{display: block; padding: 5px; border-radius: 50%; background: var(--ds-ring); box-shadow: 0 22px 44px -18px rgba(8,42,48,0.65); border: 0 !important;}
+body.buddypress #buddypress #item-header-avatar img{display: block; float: none !important; position: static !important; width: clamp(108px,12.6vw,170px) !important; height: clamp(108px,12.6vw,170px) !important; max-width: none !important; margin: 0 !important;
+  border: 5px solid var(--ds-card) !important; border-radius: 50% !important; background: var(--ds-card); object-fit: cover;}
+body.buddypress #buddypress .groups-header #item-header-avatar a,
+body.buddypress #buddypress .groups-header #item-header-avatar img{border-radius: 26px !important;}
+body.buddypress #buddypress #item-header-content{position: static !important; z-index: 3; flex: 1; min-width: 0; float: none !important; width: auto !important; margin: 0 !important;
+  padding: calc(var(--ov) + 14px) 0 0 !important; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left !important;}
+body.buddypress #buddypress #item-header-content > *{margin: 0 !important;}
+body.buddypress #buddypress #item-header-content .pn-mh,
+body.buddypress #buddypress #item-header-content .pn-gh{order: -2; width: 100%;}
+body.buddypress #buddypress #item-header-content .user-nicename{order: -1; font-family: var(--ds-bd) !important; font-size: 0.95rem !important; font-weight: 600 !important; letter-spacing: 0.02em; color: var(--ds-ink2) !important;}
+body.buddypress #buddypress #item-header-content .item-meta,
+body.buddypress #buddypress #item-header-content .activity{order: 1; display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--ds-ink2);}
+body.buddypress #buddypress #item-header-content .item-meta::before,
+body.buddypress #buddypress #item-header-content > .activity::before{content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ds-leaf); box-shadow: 0 0 0 3px rgba(34,163,111,0.18);}
+body.buddypress #buddypress #item-header-content .member-header-actions,
+body.buddypress #buddypress #item-header-content .group-button,
+body.buddypress #buddypress #item-header-content .groups-header-actions{order: 2;}
+body.buddypress #buddypress #item-header-content .highlight.group-status{order: 0; display: inline-flex; padding: 4px 11px; border-radius: 999px; background: rgba(34,163,111,0.12); border: 1px solid rgba(34,163,111,0.35);}
+body.buddypress #buddypress #item-header-content .highlight.group-status strong{font-family: var(--ds-hd); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #13684A;}
+body.buddypress #buddypress #item-header-content .member-header-actions{display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none;}
+body.buddypress #buddypress #item-header-content .member-header-actions .generic-button{margin: 0;}
+body.buddypress #buddypress #item-header-cover-image .header-item-actions,
+body.buddypress #buddypress #item-header .group-item-actions{order: 3; flex: none; align-self: flex-end; float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important;}
+
+/* a Co-Designer: the cover of Nation Portraits, the name, the role, the chips, what they bring */
+body.buddypress #buddypress .pn-mh__cover{position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: var(--h, clamp(150px,22vw,260px)); display: grid; grid-template-columns: repeat(6,1fr); gap: 4px;
+  background: var(--ds-er); pointer-events: none;}
+body.buddypress #buddypress .pn-mh__cover img{display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; border-radius: 0 !important; margin: 0 !important;}
+body.buddypress #buddypress .users-header #cover-image-container{--h: clamp(150px,22vw,260px);}
+body.buddypress #buddypress .pn-mh__name,
+body.buddypress #buddypress .pn-gh__name{margin: 0 !important; font-family: var(--ds-hd) !important; font-size: clamp(2rem,4.2vw,3.3rem) !important; font-weight: 600 !important; line-height: 0.95 !important; letter-spacing: -0.02em; color: var(--ds-er) !important;}
+body.buddypress #buddypress .pn-mh__role{margin: 8px 0 0 !important; font-size: clamp(1rem,1.3vw,1.14rem); font-weight: 600; line-height: 1.35; color: var(--ds-ink);}
+body.buddypress #buddypress .pn-mh__chips{display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0 !important; padding: 0 !important; list-style: none;}
+body.buddypress #buddypress .pn-chip{--c: var(--ds-sky); display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px 5px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 15%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  font-family: var(--ds-hd); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.13em; line-height: 1.2; text-transform: uppercase; color: var(--ds-ink);}
+body.buddypress #buddypress .pn-chip--co{--c: var(--ds-saffron); background: linear-gradient(90deg, #F7D774, #F2B517); border-color: #D9A10F; color: #2A1E05;}
+body.buddypress #buddypress .pn-chip--home{--c: var(--ds-leaf);}
+body.buddypress #buddypress .pn-chip--by{--c: var(--ds-rose);}
+body.buddypress #buddypress .pn-chip a{color: inherit !important; border-bottom: 1px solid currentColor !important;}
+body.buddypress #buddypress .pn-mh__bring{position: relative; margin: 14px 0 0 !important; padding: 14px 18px 14px 20px; max-width: 66ch; border: 0; border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(242,107,79,0.10), rgba(242,181,23,0.06)); border-left: 4px solid var(--ds-coral);}
+body.buddypress #buddypress .pn-mh__bring p{margin: 0 !important; font-size: 1.04rem; line-height: 1.5; font-style: italic; color: var(--ds-ink);}
+body.buddypress #buddypress .pn-gh__eb{display: flex; align-items: center; gap: 10px; margin: 0 0 8px !important; font-family: var(--ds-hd); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.26em; text-transform: uppercase; color: var(--ds-gold-ink) !important;}
+body.buddypress #buddypress .pn-gh__eb::before{content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--ds-spectrum);}
+body.buddypress #buddypress .pn-gh__go{display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0 !important;}
+body.buddypress #buddypress .pn-gh__link{display: inline-flex; align-items: center; min-height: 40px; padding: 9px 18px 8px; border-radius: 999px; border: 1px solid var(--ds-er) !important;
+  font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-er) !important; background: transparent;}
+body.buddypress #buddypress .pn-gh__link:hover{background: var(--ds-er); color: #F5F1E8 !important;}
+body.buddypress #buddypress .groups-header #item-header-content .pn-gh + *{margin-top: 4px !important;}
+body.buddypress #buddypress .desc-wrap{margin: 0 0 16px !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;}
+body.buddypress #buddypress .group-description,
+body.buddypress #buddypress #item-header .group-description{margin: 0 !important; padding: 14px 18px; border-radius: 14px; background: var(--ds-card); border: 1px solid var(--ds-hair); box-shadow: none; color: var(--ds-ink2);}
+body.buddypress #buddypress nav.bp-navs,
+body.buddypress #buddypress .bp-navs{box-shadow: none !important; border-top: 0 !important; border-bottom: 0 !important;}
+
+/* the tabs under a head: a colour for each */
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+1) a{--c: var(--ds-saffron);}
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+2) a{--c: var(--ds-coral);}
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+3) a{--c: var(--ds-rose);}
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+4) a{--c: var(--ds-lilac);}
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+5) a{--c: var(--ds-cobalt);}
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+6) a{--c: var(--ds-sky);}
+body.buddypress #buddypress #object-nav ul li:nth-child(7n+7) a{--c: var(--ds-leaf);}
+body.buddypress #buddypress #object-nav ul li a::before{content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ds-saffron));}
+body.buddypress #buddypress #object-nav ul li.selected a::before,
+body.buddypress #buddypress #object-nav ul li.current a::before{box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #F2B517) 40%, transparent);}
+
+/* Nation Studios: a gallery of Nation Portraits */
+body.buddypress #buddypress #groups-list,
+body.buddypress #buddypress #members-list{display: grid !important; grid-template-columns: repeat(auto-fill, minmax(232px,1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; list-style: none;}
+body.buddypress #buddypress #groups-list::before,
+body.buddypress #buddypress #groups-list::after,
+body.buddypress #buddypress #members-list::before,
+body.buddypress #buddypress #members-list::after{display: none !important;}
+body.buddypress #buddypress #groups-list > li,
+body.buddypress #buddypress #members-list > li{--c: var(--ds-saffron); position: relative; display: flex; flex-direction: column; float: none !important; width: auto !important; min-width: 0; margin: 0 !important; padding: 0 !important;
+  overflow: hidden; border-radius: 22px !important; border: 1px solid var(--ds-hair) !important; background: var(--ds-card) !important; box-shadow: 0 22px 44px -32px rgba(8,42,48,0.55) !important;
+  transition: transform .3s ease, box-shadow .3s ease;}
+body.buddypress #buddypress #groups-list > li:hover,
+body.buddypress #buddypress #members-list > li:hover{transform: translateY(-4px); box-shadow: 0 30px 54px -30px rgba(8,42,48,0.6) !important;}
+body.buddypress #buddypress #groups-list > li:nth-child(7n+2),
+body.buddypress #buddypress #members-list > li:nth-child(7n+2){--c: var(--ds-coral);}
+body.buddypress #buddypress #groups-list > li:nth-child(7n+3),
+body.buddypress #buddypress #members-list > li:nth-child(7n+3){--c: var(--ds-rose);}
+body.buddypress #buddypress #groups-list > li:nth-child(7n+4),
+body.buddypress #buddypress #members-list > li:nth-child(7n+4){--c: var(--ds-lilac);}
+body.buddypress #buddypress #groups-list > li:nth-child(7n+5),
+body.buddypress #buddypress #members-list > li:nth-child(7n+5){--c: var(--ds-cobalt);}
+body.buddypress #buddypress #groups-list > li:nth-child(7n+6),
+body.buddypress #buddypress #members-list > li:nth-child(7n+6){--c: var(--ds-sky);}
+body.buddypress #buddypress #groups-list > li:nth-child(7n+7),
+body.buddypress #buddypress #members-list > li:nth-child(7n+7){--c: var(--ds-leaf);}
+body.buddypress #buddypress #groups-list .list-wrap,
+body.buddypress #buddypress #members-list .list-wrap{display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important;}
+body.buddypress #buddypress #groups-list .item-avatar{position: relative; float: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden;}
+body.buddypress #buddypress #groups-list .item-avatar::after{content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--c);}
+body.buddypress #buddypress #groups-list .item-avatar a{display: block; aspect-ratio: 5 / 4; border: 0 !important;}
+body.buddypress #buddypress #groups-list .item-avatar img{display: block; float: none !important; position: static !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; object-fit: cover;
+  border-radius: 0 !important; border: 0 !important; transition: transform .7s ease;}
+body.buddypress #buddypress #groups-list > li:hover .item-avatar img{transform: scale(1.06);}
+body.buddypress #buddypress #groups-list .item,
+body.buddypress #buddypress #members-list .item{display: flex; flex-direction: column; flex: 1; float: none !important; width: auto !important; margin: 0 !important; padding: 14px 16px 16px !important; text-align: left;}
+body.buddypress #buddypress #groups-list .item-block,
+body.buddypress #buddypress #members-list .item-block{display: flex; flex-direction: column; gap: 5px; flex: 1; width: auto !important; float: none !important; margin: 0 !important; padding: 0 !important;}
+body.buddypress #buddypress #groups-list .list-title,
+body.buddypress #buddypress #members-list .list-title{margin: 0 !important; font-size: 1.32rem !important; line-height: 1.02 !important;}
+body.buddypress #buddypress #groups-list .list-title a,
+body.buddypress #buddypress #members-list .list-title a{border: 0 !important; color: var(--ds-er) !important;}
+body.buddypress #buddypress #groups-list .item-meta,
+body.buddypress #buddypress #members-list .item-meta{margin: 0 !important; font-size: 0.84rem;}
+body.buddypress #buddypress #groups-list .group-desc{display: none;}
+body.buddypress #buddypress #groups-list .groups-loop-buttons,
+body.buddypress #buddypress #groups-list .group-button,
+body.buddypress #buddypress #members-list .members-action-buttons,
+body.buddypress #buddypress #members-list ul.member-buttons{margin: auto 0 0 !important; padding: 10px 0 0 !important; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; float: none !important; position: static !important;}
+
+/* Co-Designers: a portrait over each card, the face in a ring of colour */
+body.buddypress #buddypress #members-list > li{padding-top: 0 !important;}
+body.buddypress #buddypress #members-list .pn-mc__art{position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 92px; overflow: hidden; background: var(--c);}
+body.buddypress #buddypress #members-list .pn-mc__art img{display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: center 40%; border-radius: 0 !important; margin: 0 !important;}
+body.buddypress #buddypress #members-list .pn-mc__art::after{content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--c);}
+body.buddypress #buddypress #members-list .item-avatar{position: relative; z-index: 1; float: none !important; width: auto !important; margin: 44px 0 0 16px !important; padding: 0 !important; align-self: flex-start;}
+body.buddypress #buddypress #members-list:not(:has(.pn-mc__art)) .item-avatar{margin-top: 18px !important;}
+body.buddypress #buddypress #members-list .item-avatar a{display: block; padding: 4px; border-radius: 50%; background: var(--ds-ring); border: 0 !important;}
+body.buddypress #buddypress #members-list .item-avatar img{display: block; float: none !important; position: static !important; width: 88px !important; height: 88px !important; max-width: none !important; margin: 0 !important; border: 4px solid var(--ds-card) !important; border-radius: 50% !important; object-fit: cover;}
+body.buddypress #buddypress #members-list .item-extra-content{display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0 !important;}
+body.buddypress #buddypress #members-list .pn-mc__role{font-weight: 600; line-height: 1.3; color: var(--ds-ink);}
+body.buddypress #buddypress #members-list .pn-mc__home{font-size: 0.86rem; color: var(--ds-ink2);}
+body.buddypress #buddypress #members-list .pn-mc__home::before{content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 7px 1px 0; border-radius: 50%; background: var(--ds-leaf);}
+
+/* The Studio: each post a card with a stripe of colour, each face in a ring */
+body.buddypress #buddypress .activity-list > li{--c: var(--ds-saffron); position: relative; overflow: hidden; padding-left: 22px !important;}
+body.buddypress #buddypress .activity-list > li::before{content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5px; background: var(--c);}
+body.buddypress #buddypress .activity-list > li:nth-child(7n+2){--c: var(--ds-coral);}
+body.buddypress #buddypress .activity-list > li:nth-child(7n+3){--c: var(--ds-rose);}
+body.buddypress #buddypress .activity-list > li:nth-child(7n+4){--c: var(--ds-lilac);}
+body.buddypress #buddypress .activity-list > li:nth-child(7n+5){--c: var(--ds-cobalt);}
+body.buddypress #buddypress .activity-list > li:nth-child(7n+6){--c: var(--ds-sky);}
+body.buddypress #buddypress .activity-list > li:nth-child(7n+7){--c: var(--ds-leaf);}
+body.buddypress #buddypress .activity-list .activity-avatar a,
+body.buddypress #buddypress #whats-new-avatar a{display: inline-block; padding: 3px; border-radius: 50%; background: var(--ds-ring);}
+body.buddypress #buddypress .activity-list .activity-avatar img,
+body.buddypress #buddypress #whats-new-avatar img{display: block; float: none !important; position: static !important; margin: 0 !important; border: 3px solid var(--ds-card) !important; border-radius: 50% !important;}
+body.buddypress #buddypress #bp-nouveau-activity-form{margin: 0 0 16px; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;}
+body.buddypress #buddypress #whats-new-form{position: relative; overflow: hidden; border-radius: 20px !important;}
+body.buddypress #buddypress #whats-new-form::before{content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--ds-spectrum);}
+
+/* phones: the wall above the title, the head stacked, two cards a row */
+@media (max-width: 720px){
+  body.buddypress .pn-ds-head--wall{min-height: 0; padding-top: 0;}
+  body.buddypress .pn-ds-wall{position: relative; top: auto; right: auto; bottom: auto; width: auto; height: 150px; margin: 0 calc(-1 * var(--ds-pad)) 4px;
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 60%, transparent 100%);}
+  body.buddypress .pn-ds-wall::after{display: none;}
+  body.buddypress .pn-ds-wall__tilt{top: -40%; bottom: -40%; left: -12%; right: -12%; gap: 10px;}
+  body.buddypress .pn-ds-wall img{width: 76px !important; height: 76px !important; margin-right: 10px; border-radius: 13px;}
+  body.buddypress .pn-ds-head--wall .pn-ds-title{font-size: 2.35rem !important;}
+  body.buddypress #buddypress #item-header-cover-image{flex-direction: column; gap: 10px;}
+  body.buddypress #buddypress #item-header-content{padding-top: 0 !important; width: 100% !important;}
+  body.buddypress #buddypress .pn-mh__cover{grid-template-columns: repeat(3,1fr);}
+  body.buddypress #buddypress .pn-mh__cover img:nth-child(n+4){display: none;}
+  body.buddypress #buddypress .pn-mh__name,
+  body.buddypress #buddypress .pn-gh__name{font-size: 2.1rem !important;}
+  body.buddypress #buddypress .pn-mh__bring{padding: 11px 14px 11px 16px;}
+  body.buddypress #buddypress .pn-mh__bring p{font-size: 0.97rem;}
+  body.buddypress #buddypress .pn-chip{font-size: 0.68rem; padding: 5px 10px 4px;}
+  body.buddypress #buddypress #groups-list,
+  body.buddypress #buddypress #members-list{grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px;}
+  body.buddypress #buddypress #groups-list > li,
+  body.buddypress #buddypress #members-list > li{border-radius: 16px !important;}
+  body.buddypress #buddypress #groups-list .item,
+  body.buddypress #buddypress #members-list .item{padding: 10px 11px 12px !important;}
+  body.buddypress #buddypress #groups-list .list-title,
+  body.buddypress #buddypress #members-list .list-title{font-size: 1.06rem !important;}
+  body.buddypress #buddypress #groups-list .item-meta,
+  body.buddypress #buddypress #members-list .item-meta{font-size: 0.76rem;}
+  body.buddypress #buddypress #groups-list .last-activity{display: none;}
+  body.buddypress #buddypress #members-list .pn-mc__art{height: 64px;}
+  body.buddypress #buddypress #members-list .item-avatar{margin: 26px 0 0 11px !important;}
+  body.buddypress #buddypress #members-list .item-avatar img{width: 64px !important; height: 64px !important; border-width: 3px !important;}
+  body.buddypress #buddypress #groups-list .button,
+  body.buddypress #buddypress #members-list .button{min-height: 36px; padding: 8px 12px 7px !important; font-size: 0.7rem !important;}
+}
+@media (max-width: 360px){
+  body.buddypress #buddypress #groups-list,
+  body.buddypress #buddypress #members-list{grid-template-columns: minmax(0,1fr);}
+}
+@media (prefers-reduced-motion: reduce){
+  body.buddypress .pn-ds-wall__run{animation: none;}
+  body.buddypress #buddypress #groups-list > li,
+  body.buddypress #buddypress #members-list > li,
+  body.buddypress #buddypress #groups-list .item-avatar img{transition: none;}
+}
+body.buddypress .pn-ds-head:hover .pn-ds-wall__run{animation-play-state: paused;}

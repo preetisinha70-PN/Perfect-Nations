@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.10.0
+ * Version:           1.11.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -95,6 +95,20 @@
  *    Co-Designer at once and sends a short welcome). The link carries the person's name and email signed with the
  *    site's own secret (HMAC-SHA256), is good for 30 days, and does nothing for anyone who is not an administrator,
  *    so a mail scanner that opens it changes nothing. The result shows on a short page with the next step.
+ * 16. v1.11 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: "like the design of the design studio to be very
+ *    attractive, colorful, and with imagery. You can use some of the nation's portraits or elements of those. And can
+ *    you make the member page more attractive as well?"): the Design Studio in colour. The Nation Portraits in the
+ *    Media Library (pn-portrait-<slug> and pn-portrait-flag-<slug>, found by file name, so every new painting joins
+ *    by itself) make a slowly drifting wall in the band of The Studio, Nation Studios, Co-Designers and the sign-up.
+ *    Each nation's studio shows its portrait as its picture, in the directory and at the head of its page, with its
+ *    flag edition as the cover; a nation not yet painted has a tile in the portraits' colours. Each Co-Designer's
+ *    page opens with a cover of Nation Portraits (the nation named under Based in first), the name, the role, Based
+ *    in, Invited by and Co-Designer since, and what the Co-Designer brings to the Studio. Also: a member who accepts
+ *    an invitation appears among the Co-Designers at once (BuddyPress lists a member only after a first visit), and
+ *    the sign-up and welcome pages are never kept in the page cache (their form carries a code that expires).
+ *    An invitation opened in a browser where someone else is signed in no longer lands on the homepage without a
+ *    word: a short page says whom it is for, with Sign out and accept the invitation (Preeti Sinha, 6 Dec 2026:
+ *    "When Bill clicks on the link to Join it just opens on homepage?"); one opened by its own invitee is accepted.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -103,7 +117,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.10.0';
+	const VERSION  = '1.11.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -188,6 +202,12 @@ final class PN_Live_Pages {
 			}
 		}
 		return $out;
+	}
+
+	/** v1.11: the address of a live page, by its root id in the manifest (for example pn-dr-barbados), or ''. */
+	public function page_url( $root ) {
+		$m = $this->manifest();
+		return ( isset( $m['pages'][ $root ]['url'] ) && is_string( $m['pages'][ $root ]['url'] ) ) ? $m['pages'][ $root ]['url'] : '';
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -1461,7 +1481,14 @@ final class PN_Design_Studio {
 		add_filter( 'bp_after_has_members_parse_args', array( $this, 'directory_args' ) );
 		add_filter( 'bp_members_suggestions_query_args', array( $this, 'suggestion_args' ) );
 		add_action( 'messages_message_before_save', array( $this, 'message_before_save' ) );
-		add_action( 'bp_before_member_header_meta', array( $this, 'invited_by' ) );
+		add_action( 'bp_before_member_header_meta', array( $this, 'member_head' ) );  // v1.11 (was invited_by)
+		add_action( 'bp_before_group_header_meta', array( $this, 'group_head' ) );  // v1.11
+		add_action( 'bp_directory_members_item', array( $this, 'member_card' ) );  // v1.11
+		add_filter( 'bp_core_fetch_avatar_no_grav', array( $this, 'group_no_grav' ), 10, 2 );  // v1.11
+		add_filter( 'bp_core_default_avatar_group', array( $this, 'group_avatar' ), 10, 2 );  // v1.11
+		add_filter( 'bp_nouveau_feedback_messages', array( $this, 'feedback' ) );  // v1.11
+		add_action( 'add_attachment', array( $this, 'portraits_reset' ) );  // v1.11
+		add_action( 'delete_attachment', array( $this, 'portraits_reset' ) );
 		add_action( 'admin_post_pn_live_studio_setup', array( $this, 'handle_setup' ) );
 		add_filter( 'bp_replace_the_content', array( $this, 'studio_head' ), 99 );  // v1.9.1
 		add_action( 'template_redirect', array( $this, 'approve' ), 1 );  // v1.10
@@ -1524,6 +1551,7 @@ final class PN_Design_Studio {
 		}
 		nocache_headers();
 		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		do_action( 'litespeed_control_set_nocache', 'Perfect Nations Live: Approve and invite' );
 		if ( ! is_user_logged_in() ) {
 			wp_safe_redirect( wp_login_url( $this->current_url() ) );
 			exit;
@@ -1552,6 +1580,7 @@ final class PN_Design_Studio {
 			update_user_meta( $user->ID, 'pn_invited_by', $me );
 			update_user_meta( $user->ID, 'pn_co_designer_since', gmdate( 'Y-m-d' ) );
 			$this->ids = null;
+			$this->seen( $user->ID );
 			wp_mail(
 				$email,
 				'You are now a Co-Designer of the Perfect Nations Design Studio',
@@ -1573,12 +1602,160 @@ final class PN_Design_Studio {
 		$this->approve_done( 'Invitation sent to ' . $who, 'An invitation from you is on its way to ' . $email . '. When ' . $who . ' accepts, they choose a name and password and become a Co-Designer at once.', array( 'Your invitations' => $list, 'Back to the Design Studio' => $studio ) );
 	}
 
-	/** v1.9.1: the band that opens every page of the Design Studio: its name, the page's title and the Studio's menu. */
+	/* ---- v1.11: the Design Studio in colour, with the Nation Portraits --------------------------------- */
+
+	/** The colours of the Nation Portraits: saffron, coral, rose, lilac, cobalt, sky, leaf and marigold. */
+	const PALETTE = array( '#F2B517', '#F26B4F', '#EE6F8E', '#A996E6', '#2449C9', '#69BFEF', '#22A36F', '#E8A317' );
+
+	/** The four Nation Portraits painted before the series took the name pn-portrait-<slug> (their 768 px copies). */
+	const OWN_PORTRAITS = array(
+		'afghanistan' => '2026/07/afghanistan-hindu-kush-in-bloom.png-768x768.png',
+		'barbados'    => '2026/07/barbado-trident-in-bloom-768x768.png',
+		'kenya'       => '2026/10/vibrant-floral-artwork-mountain-768x960.png',
+		'rwanda'      => '2026/08/Thousand-Hills-in-Bloom-Rwanda-1-768x1020.png',
+	);
+
+	/** @var array|null */
+	private $portraits = null;
+
+	/**
+	 * Every Nation Portrait in the Media Library, as slug => array( 'p' => the colours edition (768 px), 'p3' => the
+	 * same at 300 px, 'f' => the flag edition (1024 px), 'f3' => the same at 300 px ). Found by file name
+	 * (pn-portrait-<slug>, pn-portrait-flag-<slug>), so each new painting joins by itself; kept for twelve hours,
+	 * and forgotten whenever a file is added to or deleted from the Media Library.
+	 */
+	public function portraits() {
+		if ( null !== $this->portraits ) {
+			return $this->portraits;
+		}
+		$got = get_transient( 'pn_live_portraits' );
+		if ( is_array( $got ) ) {
+			$this->portraits = $got;
+			return $got;
+		}
+		global $wpdb;
+		$rows    = $wpdb->get_results( "SELECT p.ID AS id, m.meta_value AS file FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_wp_attached_file' WHERE p.post_type = 'attachment' AND m.meta_value LIKE '%pn-portrait-%' ORDER BY p.ID ASC" ); // phpcs:ignore WordPress.DB
+		$nations = PN_Live_Pages::instance()->blueprint_nations();
+		$out     = array();
+		foreach ( (array) $rows as $r ) {
+			$base = strtolower( (string) pathinfo( (string) $r->file, PATHINFO_FILENAME ) );
+			if ( ! preg_match( '/^pn-portrait-(flag-)?([a-z0-9-]+?)(?:-scaled)?(?:-\d+)?$/', $base, $m ) ) {
+				continue;
+			}
+			$slug = $m[2];
+			if ( $nations && ! isset( $nations[ $slug ] ) ) {
+				continue;
+			}
+			$id    = (int) $r->id;
+			$small = wp_get_attachment_image_url( $id, 'medium' );
+			$big   = wp_get_attachment_image_url( $id, $m[1] ? 'large' : 'medium_large' );
+			$big   = $big ? $big : wp_get_attachment_url( $id );
+			if ( ! $big ) {
+				continue;
+			}
+			$k                        = $m[1] ? 'f' : 'p';
+			$out[ $slug ][ $k ]       = $big;
+			$out[ $slug ][ $k . '3' ] = $small ? $small : $big;
+		}
+		$up = wp_get_upload_dir();
+		foreach ( self::OWN_PORTRAITS as $slug => $file ) {
+			if ( empty( $out[ $slug ]['p'] ) && ! empty( $up['baseurl'] ) && ( ! $nations || isset( $nations[ $slug ] ) ) ) {
+				$out[ $slug ]['p']  = trailingslashit( $up['baseurl'] ) . $file;
+				$out[ $slug ]['p3'] = $out[ $slug ]['p'];
+			}
+		}
+		set_transient( 'pn_live_portraits', $out, 12 * HOUR_IN_SECONDS );
+		$this->portraits = $out;
+		return $out;
+	}
+
+	/** A file added to or deleted from the Media Library may be a new Nation Portrait. */
+	public function portraits_reset() {
+		delete_transient( 'pn_live_portraits' );
+		$this->portraits = null;
+	}
+
+	/**
+	 * Up to $n portraits at 300 px, colours and flag editions mixed, at most one for each nation, in an order that
+	 * changes with $seed (the day, or the Co-Designer). $first, a nation's slug, leads when it has a portrait.
+	 */
+	private function tiles( $n, $seed, $first = '' ) {
+		$pics = array();
+		foreach ( $this->portraits() as $slug => $p ) {
+			if ( ! empty( $p['p3'] ) ) {
+				$pics[ $slug ] = $p['p3'];
+			}
+			if ( ! empty( $p['f3'] ) ) {
+				$pics[ $slug . '+flag' ] = $p['f3'];
+			}
+		}
+		$keys = array_keys( $pics );
+		usort(
+			$keys,
+			function ( $a, $b ) use ( $seed ) {
+				return crc32( $a . '|' . $seed ) <=> crc32( $b . '|' . $seed );
+			}
+		);
+		if ( '' !== $first ) {
+			array_unshift( $keys, $first . '+flag', $first );
+		}
+		$out  = array();
+		$used = array();
+		foreach ( $keys as $k ) {
+			$slug = str_replace( '+flag', '', $k );
+			if ( count( $out ) >= $n || isset( $used[ $slug ] ) || ! isset( $pics[ $k ] ) ) {
+				continue;
+			}
+			$out[ $k ]     = $pics[ $k ];
+			$used[ $slug ] = true;
+		}
+		return $out;
+	}
+
+	/** The wall of Nation Portraits in the band: three rows that drift, a new mix each day. */
+	private function wall() {
+		$pics = array_values( $this->tiles( 21, gmdate( 'Y-m-d' ) ) );
+		if ( count( $pics ) < 9 ) {
+			return '';
+		}
+		$html = '';
+		foreach ( array_chunk( $pics, (int) ceil( count( $pics ) / 3 ) ) as $i => $row ) {
+			$imgs = '';
+			foreach ( $row as $src ) {
+				$imgs .= '<img src="' . esc_url( $src ) . '" alt="" width="300" height="300" decoding="async">';
+			}
+			$html .= '<div class="pn-ds-wall__row pn-ds-wall__row--' . ( $i + 1 ) . '"><div class="pn-ds-wall__run">' . $imgs . $imgs . '</div></div>';
+		}
+		return '<div class="pn-ds-wall" aria-hidden="true"><div class="pn-ds-wall__tilt">' . $html . '</div></div>';
+	}
+
+	/** The line under the title of The Studio, Nation Studios and Co-Designers. */
+	private function lead() {
+		if ( function_exists( 'bp_is_activity_directory' ) && bp_is_activity_directory() ) {
+			return "Every Co-Designer\u{2019}s news, from every nation, in one place.";
+		}
+		if ( function_exists( 'bp_is_groups_directory' ) && bp_is_groups_directory() ) {
+			$n = count( PN_Live_Pages::instance()->blueprint_nations() );
+			return $n > 0 ? sprintf( 'A Design Studio for each of the %d nations. Join the ones you will help design.', $n ) : 'A Design Studio for every nation. Join the ones you will help design.';
+		}
+		if ( function_exists( 'bp_is_members_directory' ) && bp_is_members_directory() ) {
+			return 'The people designing Perfect Nations, each one invited by a member.';
+		}
+		return '';
+	}
+
+	/**
+	 * v1.9.1: the band that opens every page of the Design Studio: its name, the page's title and the Studio's menu.
+	 * v1.11: in colour. The Studio, Nation Studios, Co-Designers and the sign-up carry the wall of Nation Portraits
+	 * and a line of their own. A Co-Designer's page and a nation's studio keep the band slim (their own head carries
+	 * the name), and a nation's studio takes its flag edition as its cover.
+	 */
 	public function studio_head( $content ) {
 		if ( ! $this->ready() || ! function_exists( 'is_buddypress' ) || ! is_buddypress() ) {
 			return $content;
 		}
 		$join  = ( function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) || ( function_exists( 'bp_is_activation_page' ) && bp_is_activation_page() );
+		$item  = ! $join && ( ( function_exists( 'bp_is_user' ) && bp_is_user() ) || ( function_exists( 'bp_is_group' ) && bp_is_group() ) );
 		$title = $join ? 'Join the Perfect Nations Design Studio' : wp_strip_all_tags( (string) get_the_title() );
 		$nav   = '';
 		if ( ! $join && $this->is_co_designer() ) {
@@ -1610,9 +1787,296 @@ final class PN_Design_Studio {
 			}
 			$nav = '<nav class="pn-ds-nav" aria-label="The Design Studio">' . $nav . '</nav>';
 		}
-		$line = $join ? '<p class="pn-ds-line">A Co-Designer invited you. Choose your name and password, and every nation opens to you in full.</p>' : '';
-		return '<header class="pn-ds-head"><div class="pn-ds-head__in"><p class="pn-ds-eb"><a href="' . esc_url( home_url( '/design-studio/' ) ) . '">The Perfect Nations Design Studio</a></p>'
-			. '<h1 class="pn-ds-title">' . esc_html( $title ) . '</h1>' . $line . $nav . '</div></header>' . $content;
+		$line = $join ? 'A Co-Designer invited you. Choose your name and password, and every nation opens to you in full.' : ( $item ? '' : $this->lead() );
+		$wall = $item ? '' : $this->wall();
+		$head = $item ? '' : '<h1 class="pn-ds-title">' . esc_html( $title ) . '</h1>' . ( '' !== $line ? '<p class="pn-ds-line">' . esc_html( $line ) . '</p>' : '' );
+		$cls  = 'pn-ds-head' . ( $item ? ' pn-ds-head--item' : '' ) . ( '' !== $wall ? ' pn-ds-head--wall' : '' );
+		return ( $item ? $this->cover_style() : '' )
+			. '<header class="' . $cls . '">' . $wall . '<div class="pn-ds-head__in"><p class="pn-ds-eb"><a href="' . esc_url( home_url( '/design-studio/' ) ) . '">The Perfect Nations Design Studio</a></p>'
+			. $head . $nav . '</div><span class="pn-ds-spectrum" aria-hidden="true"></span></header>' . $content;
+	}
+
+	/** A nation's studio (perfect-<slug>), as the nation's blueprint slug, or '' for any other group. */
+	private function group_nation( $group ) {
+		if ( empty( $group->slug ) ) {
+			return '';
+		}
+		$slug    = preg_replace( '/^perfect-/', '', (string) $group->slug );
+		$nations = PN_Live_Pages::instance()->blueprint_nations();
+		return isset( $nations[ $slug ] ) ? $slug : '';
+	}
+
+	/** Three colours of the Nation Portraits, the same each time for the same key. */
+	private function colours( $key ) {
+		$h = crc32( 'pn|' . $key );
+		$c = self::PALETTE;
+		$n = count( $c );
+		$a = $h % $n;
+		$b = ( $a + 1 + ( $h >> 4 ) % ( $n - 1 ) ) % $n;
+		$d = ( $b + 1 + ( $h >> 8 ) % ( $n - 1 ) ) % $n;
+		if ( $d === $a ) {
+			$d = ( $d + 1 ) % $n;
+		}
+		return array( $c[ $a ], $c[ $b ], $c[ $d ] );
+	}
+
+	/** A URL made safe inside a CSS url(""). */
+	private function css_url( $u ) {
+		return str_replace( array( '"', "'", '(', ')', '\\', ' ' ), '', esc_url_raw( (string) $u ) );
+	}
+
+	/** v1.11: a nation's studio takes its flag edition (else its portrait, else its colours) as its cover, unless one was uploaded. */
+	private function cover_style() {
+		if ( ! function_exists( 'bp_is_group' ) || ! bp_is_group() || ! function_exists( 'groups_get_current_group' ) ) {
+			return '';
+		}
+		$g = groups_get_current_group();
+		if ( empty( $g->id ) || ( function_exists( 'bp_attachments_get_group_has_cover_image' ) && bp_attachments_get_group_has_cover_image( $g->id ) ) ) {
+			return '';
+		}
+		$slug = $this->group_nation( $g );
+		$p    = $this->portraits();
+		$img  = '';
+		if ( '' !== $slug && ! empty( $p[ $slug ]['f'] ) ) {
+			$img = $p[ $slug ]['f'];
+		} elseif ( '' !== $slug && ! empty( $p[ $slug ]['p'] ) ) {
+			$img = $p[ $slug ]['p'];
+		}
+		$c  = $this->colours( '' !== $slug ? $slug : (string) $g->slug );
+		$bg = ( '' !== $img ? 'url("' . $this->css_url( $img ) . '") center 42%/cover no-repeat,' : '' )
+			. 'radial-gradient(60% 120% at 85% 20%,' . $c[1] . ' 0,transparent 60%),linear-gradient(120deg,' . $c[0] . ',' . $c[2] . ')';
+		return '<style id="pn-ds-cover">body.buddypress #buddypress #header-cover-image{background:' . $bg . ' !important}</style>';
+	}
+
+	/** A Co-Designer's profile field, as plain text, when the viewer may see it. */
+	private function field( $name, $uid ) {
+		if ( ! function_exists( 'xprofile_get_field_data' ) || ! function_exists( 'xprofile_get_field_id_from_name' ) ) {
+			return '';
+		}
+		$fid = (int) xprofile_get_field_id_from_name( $name );
+		if ( $fid <= 0 ) {
+			return '';
+		}
+		if ( function_exists( 'bp_xprofile_get_hidden_fields_for_user' ) && in_array( $fid, array_map( 'intval', (array) bp_xprofile_get_hidden_fields_for_user( $uid, bp_loggedin_user_id() ) ), true ) ) {
+			return '';
+		}
+		$v = xprofile_get_field_data( $fid, $uid, 'comma' );
+		$v = is_array( $v ) ? implode( ', ', $v ) : (string) $v;
+		return trim( html_entity_decode( wp_strip_all_tags( $v ), ENT_QUOTES, 'UTF-8' ) );
+	}
+
+	/** Words made comparable: no accents, no capitals, words between single spaces. */
+	private function plain_words( $text ) {
+		$text = strtolower( remove_accents( html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' ) ) );
+		return ' ' . trim( preg_replace( '/[^a-z0-9]+/', ' ', $text ) ) . ' ';
+	}
+
+	/** v1.11: the nation named in a line of text (Based in), as its blueprint slug, or ''. The longest name wins. */
+	private function nation_in( $text ) {
+		$text = $this->plain_words( $text );
+		if ( '  ' === $text ) {
+			return '';
+		}
+		$names = PN_Live_Pages::instance()->blueprint_nations();
+		$also  = array(
+			'usa'           => 'united-states',
+			'u s a'         => 'united-states',
+			'us'            => 'united-states',
+			'ny'            => 'united-states',
+			'new york'      => 'united-states',
+			'uk'            => 'united-kingdom',
+			'england'       => 'united-kingdom',
+			'scotland'      => 'united-kingdom',
+			'wales'         => 'united-kingdom',
+			'great britain' => 'united-kingdom',
+			'uae'           => 'united-arab-emirates',
+			'drc'           => 'dr-congo',
+			'turkey'        => 'turkiye',
+			'ivory coast'   => 'cote-divoire',
+		);
+		$best = '';
+		$len  = 0;
+		foreach ( $names as $slug => $name ) {
+			$n = preg_replace( '/^ the /', ' ', $this->plain_words( $name ) );
+			if ( strlen( $n ) > $len && false !== strpos( $text, $n ) ) {
+				$best = $slug;
+				$len  = strlen( $n );
+			}
+		}
+		foreach ( $also as $a => $slug ) {
+			$a = ' ' . $a . ' ';
+			if ( strlen( $a ) > $len && isset( $names[ $slug ] ) && false !== strpos( $text, $a ) ) {
+				$best = $slug;
+				$len  = strlen( $a );
+			}
+		}
+		return $best;
+	}
+
+	/** The address of a nation's studio. */
+	private function studio_url( $slug ) {
+		$dir = function_exists( 'bp_get_groups_directory_url' ) ? bp_get_groups_directory_url() : home_url( '/nation-studios/' );
+		return trailingslashit( $dir ) . 'perfect-' . $slug . '/';
+	}
+
+	/**
+	 * v1.11: the head of a Co-Designer's page: a cover of Nation Portraits (the nation named under Based in first),
+	 * the name, the role, the chips (Co-Designer since, Based in, Invited by) and what the Co-Designer brings.
+	 * It replaces the Invited by line of v1.9.
+	 */
+	public function member_head() {
+		if ( ! function_exists( 'bp_displayed_user_id' ) || ! bp_displayed_user_id() ) {
+			return;
+		}
+		$uid   = (int) bp_displayed_user_id();
+		$role  = $this->field( 'Role and organisation', $uid );
+		$based = $this->field( 'Based in', $uid );
+		$bring = $this->field( 'What I bring to the Design Studio', $uid );
+		$home  = $this->nation_in( $based );
+		$cover = '';
+		if ( ! ( function_exists( 'bp_attachments_get_user_has_cover_image' ) && bp_attachments_get_user_has_cover_image( $uid ) ) ) {
+			$imgs = '';
+			foreach ( $this->tiles( 6, 'u' . $uid, $home ) as $src ) {
+				$imgs .= '<img src="' . esc_url( $src ) . '" alt="" width="300" height="300" decoding="async">';
+			}
+			$cover = '' !== $imgs ? '<div class="pn-mh__cover" aria-hidden="true">' . $imgs . '</div>' : '';
+		}
+		$since = (string) get_user_meta( $uid, 'pn_co_designer_since', true );
+		$chips = '<li class="pn-chip pn-chip--co">' . ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $since ) ? 'Co-Designer since ' . esc_html( date_i18n( 'F Y', strtotime( $since . ' 12:00:00' ) ) ) : 'Co-Designer' ) . '</li>';
+		if ( '' !== $based ) {
+			$chips .= '<li class="pn-chip pn-chip--home">' . ( '' !== $home ? '<a href="' . esc_url( $this->studio_url( $home ) ) . '">Based in ' . esc_html( $based ) . '</a>' : 'Based in ' . esc_html( $based ) ) . '</li>';
+		}
+		$by = (int) get_user_meta( $uid, 'pn_invited_by', true );
+		if ( $by > 0 && get_userdata( $by ) ) {
+			$chips .= '<li class="pn-chip pn-chip--by">Invited by <a href="' . esc_url( bp_members_get_user_url( $by ) ) . '">' . esc_html( bp_core_get_user_displayname( $by ) ) . '</a></li>';
+		}
+		echo $cover . '<div class="pn-mh"><h1 class="pn-mh__name">' . esc_html( bp_core_get_user_displayname( $uid ) ) . '</h1>' // phpcs:ignore WordPress.Security.EscapeOutput
+			. ( '' !== $role ? '<p class="pn-mh__role">' . esc_html( $role ) . '</p>' : '' )
+			. '<ul class="pn-mh__chips">' . $chips . '</ul>'
+			. ( '' !== $bring ? '<blockquote class="pn-mh__bring">' . wpautop( esc_html( $bring ) ) . '</blockquote>' : '' )
+			. '</div>';
+	}
+
+	/** v1.11: an empty feed invites the first post, in place of BuddyPress's "Sorry, there was no activity found". */
+	public function feedback( $messages ) {
+		if ( is_array( $messages ) && isset( $messages['activity-loop-none'] ) && is_array( $messages['activity-loop-none'] ) ) {
+			$messages['activity-loop-none']['message'] = 'Nothing here yet. Post the first update: a nation you are designing, a question for the Co-Designers, or a find worth sharing.';
+		}
+		return $messages;
+	}
+
+	/** v1.9: the Co-Designer who sent the invitation (kept for other themes; v1.11 shows it in member_head). */
+	public function invited_by() {
+		if ( ! function_exists( 'bp_displayed_user_id' ) ) {
+			return;
+		}
+		$by = (int) get_user_meta( bp_displayed_user_id(), 'pn_invited_by', true );
+		if ( $by <= 0 || ! get_userdata( $by ) ) {
+			return;
+		}
+		echo '<p class="pn-invited-by">Invited by <a href="' . esc_url( bp_members_get_user_url( $by ) ) . '">' . esc_html( bp_core_get_user_displayname( $by ) ) . '</a></p>';
+	}
+
+	/** v1.11: each card among the Co-Designers: a Nation Portrait (their own nation first), the role and Based in. */
+	public function member_card() {
+		if ( ! function_exists( 'bp_get_member_user_id' ) ) {
+			return;
+		}
+		$uid = (int) bp_get_member_user_id();
+		if ( $uid <= 0 ) {
+			return;
+		}
+		$role  = $this->field( 'Role and organisation', $uid );
+		$based = $this->field( 'Based in', $uid );
+		$pics  = $this->tiles( 1, 'u' . $uid, $this->nation_in( $based ) );
+		$src   = $pics ? reset( $pics ) : '';
+		echo ( '' !== $src ? '<span class="pn-mc__art" aria-hidden="true"><img src="' . esc_url( $src ) . '" alt="" width="300" height="300" loading="lazy" decoding="async"></span>' : '' ) // phpcs:ignore WordPress.Security.EscapeOutput
+			. ( '' !== $role ? '<span class="pn-mc__role">' . esc_html( $role ) . '</span>' : '' )
+			. ( '' !== $based ? '<span class="pn-mc__home">' . esc_html( $based ) . '</span>' : '' );
+	}
+
+	/** v1.11: the head of a nation's studio: Design Perfect <Nation>, together; Perfect <Nation> Design Studio; the way to its blueprint. */
+	public function group_head() {
+		if ( ! function_exists( 'groups_get_current_group' ) ) {
+			return;
+		}
+		$g = groups_get_current_group();
+		if ( empty( $g->id ) ) {
+			return;
+		}
+		$slug = $this->group_nation( $g );
+		if ( '' === $slug ) {
+			echo '<div class="pn-gh"><h1 class="pn-gh__name">' . esc_html( $g->name ) . '</h1></div>';
+			return;
+		}
+		$names = PN_Live_Pages::instance()->blueprint_nations();
+		$name  = $names[ $slug ];
+		$room  = PN_Live_Pages::instance()->page_url( 'pn-dr-' . $slug );
+		echo '<div class="pn-gh"><p class="pn-gh__eb">Design Perfect ' . esc_html( $name ) . ', together</p>'
+			. '<h1 class="pn-gh__name">Perfect ' . esc_html( $name ) . ' Design Studio</h1>'
+			. '<p class="pn-gh__go"><a class="pn-gh__link" href="' . esc_url( home_url( '/blueprints/' . $slug . '/' ) ) . '">Open the blueprint</a>'
+			. ( '' !== $room ? '<a class="pn-gh__link" href="' . esc_url( $room ) . '">Enter Perfect ' . esc_html( $name ) . '</a>' : '' )
+			. '</p></div>';
+	}
+
+	/** v1.11: a group without a picture of its own never asks Gravatar for one, so a nation's studio shows its Nation Portrait. */
+	public function group_no_grav( $no_grav, $params = array() ) {
+		return ( is_array( $params ) && isset( $params['object'] ) && 'group' === $params['object'] ) ? true : $no_grav;
+	}
+
+	/** v1.11: a nation's studio shows its Nation Portrait as its picture; a nation not yet painted, a tile in their colours. */
+	public function group_avatar( $default, $params = array() ) {
+		$gid = isset( $params['item_id'] ) ? (int) $params['item_id'] : 0;
+		if ( $gid <= 0 || ! function_exists( 'groups_get_group' ) ) {
+			return $default;
+		}
+		$slug = $this->group_nation( groups_get_group( $gid ) );
+		if ( '' === $slug ) {
+			return $default;
+		}
+		$p     = $this->portraits();
+		$small = empty( $params['width'] ) || (int) $params['width'] <= 320;
+		foreach ( array( 'p', 'f' ) as $k ) {
+			if ( ! empty( $p[ $slug ][ $k ] ) ) {
+				return esc_url( $small ? $p[ $slug ][ $k . '3' ] : $p[ $slug ][ $k ] );
+			}
+		}
+		return $this->tile( $slug );
+	}
+
+	/** A nation not yet painted: a frond, a sun and dots in the colours of the Nation Portraits, the same each time. */
+	private function tile( $slug ) {
+		$h   = crc32( 'tile|' . $slug );
+		$c   = $this->colours( $slug );
+		$sx  = 80 + ( $h >> 3 ) % 140;
+		$sy  = 70 + ( $h >> 9 ) % 120;
+		$sr  = 52 + ( $h >> 15 ) % 30;
+		$rot = ( $h >> 5 ) % 360;
+		$lf  = '';
+		for ( $i = 1; $i <= 6; $i++ ) {
+			$t   = $i / 7;
+			$x   = round( 40 + 220 * $t, 1 );
+			$y   = round( 260 - 220 * $t, 1 );
+			$len = 34 + 10 * ( $i % 3 );
+			$lf .= '<path transform="translate(' . $x . ' ' . $y . ') rotate(-100)" d="M0 0C' . round( $len * 0.3 ) . ' -15 ' . round( $len * 0.7 ) . ' -15 ' . $len . ' 0C' . round( $len * 0.7 ) . ' 15 ' . round( $len * 0.3 ) . ' 15 0 0Z"/>'
+				. '<path transform="translate(' . $x . ' ' . $y . ') rotate(10)" d="M0 0C' . round( $len * 0.3 ) . ' -15 ' . round( $len * 0.7 ) . ' -15 ' . $len . ' 0C' . round( $len * 0.7 ) . ' 15 ' . round( $len * 0.3 ) . ' 15 0 0Z"/>';
+		}
+		$dots = '';
+		for ( $i = 0; $i < 4; $i++ ) {
+			for ( $j = 0; $j < 3; $j++ ) {
+				$dots .= '<circle cx="' . ( 214 + 16 * $i ) . '" cy="' . ( 226 + 16 * $j ) . '" r="3.4"/>';
+			}
+		}
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">'
+			. '<rect width="300" height="300" fill="' . $c[0] . '"/>'
+			. '<circle cx="' . $sx . '" cy="' . $sy . '" r="' . $sr . '" fill="' . $c[1] . '"/>'
+			. '<circle cx="' . $sx . '" cy="' . $sy . '" r="' . ( $sr + 14 ) . '" fill="none" stroke="#F5F1E8" stroke-opacity=".7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'
+			. '<g transform="rotate(' . $rot . ' 150 150)">'
+			. '<path d="M40 260C110 196 190 124 262 38" fill="none" stroke="#0B3D45" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>'
+			. '<g fill="' . $c[2] . '" stroke="#0B3D45" stroke-opacity=".55" stroke-width="2.5">' . $lf . '</g></g>'
+			. '<g fill="#F5F1E8" fill-opacity=".8">' . $dots . '</g>'
+			. '</svg>';
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg );
 	}
 
 	private function ready() {
@@ -1721,6 +2185,13 @@ final class PN_Design_Studio {
 			return;
 		}
 		if ( ( function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) || ( function_exists( 'bp_is_activation_page' ) && bp_is_activation_page() ) ) {
+			// v1.11: the sign-up form carries a security code that expires within a day, so the page is never cached
+			nocache_headers();
+			header( 'X-LiteSpeed-Cache-Control: no-cache' );
+			do_action( 'litespeed_control_set_nocache', 'Perfect Nations Live: the Design Studio sign-up' );
+			if ( is_user_logged_in() && function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) {
+				$this->invite_signed_in();
+			}
 			return;
 		}
 		nocache_headers();
@@ -1789,6 +2260,49 @@ final class PN_Design_Studio {
 			pmpro_changeMembershipLevel( $this->level(), $user->ID );
 		}
 		$this->ids = null;
+		$this->seen( $user->ID );
+	}
+
+	/**
+	 * v1.11 (Preeti Sinha, 6 Dec 2026: "When Bill clicks on the link to Join it just opens on homepage?"): BuddyPress
+	 * sends anyone signed in away from the sign-up page, to the homepage, without a word, so an invitation opened in a
+	 * browser where someone else is signed in seems broken. When the address carries a valid invitation, say what is
+	 * happening instead: sign out (the link brings the invitation straight back) or open it in a private window. If the
+	 * invitation is for the account that is signed in, it is accepted here and the Studio opens.
+	 */
+	private function invite_signed_in() {
+		if ( empty( $_GET['inv'] ) || empty( $_GET['ih'] ) || ! function_exists( 'bp_get_members_invitation_from_request' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$invite = bp_get_members_invitation_from_request();
+		if ( empty( $invite->id ) || empty( $invite->invitee_email ) ) {
+			return;
+		}
+		$me     = wp_get_current_user();
+		$studio = home_url( '/design-studio/' );
+		if ( 0 === strcasecmp( (string) $me->user_email, (string) $invite->invitee_email ) ) {
+			if ( empty( $invite->accepted ) && class_exists( 'BP_Members_Invitation_Manager' ) ) {
+				$manager = new BP_Members_Invitation_Manager();
+				$manager->accept_invitation( array( 'id' => (int) $invite->id ) );
+			}
+			wp_safe_redirect( add_query_arg( 'go', 'studio', $studio ) );
+			exit;
+		}
+		if ( ! empty( $invite->accepted ) ) {
+			$this->approve_done( 'This invitation has been accepted', 'The account it opened signs in at perfectnations.com/login/. This browser is signed in as ' . $me->display_name . '.', array( 'Back to the Design Studio' => $studio ) );
+		}
+		$this->approve_done(
+			'This invitation is for ' . $invite->invitee_email,
+			'This browser is signed in to Perfect Nations as ' . $me->display_name . ', so the sign-up form cannot open here. Sign out, and the invitation opens straight away; or open the invitation link in a private window, or on the invitee' . "\u{2019}" . 's own computer or phone.',
+			array( 'Sign out and accept the invitation' => wp_logout_url( $this->current_url() ), 'Back to the Design Studio' => $studio )
+		);
+	}
+
+	/** v1.11: BuddyPress lists a member only once they have a last activity; a new Co-Designer is listed at once. */
+	private function seen( $user_id ) {
+		if ( function_exists( 'bp_update_user_last_activity' ) && function_exists( 'bp_get_user_last_activity' ) && '' === (string) bp_get_user_last_activity( $user_id ) ) {
+			bp_update_user_last_activity( $user_id );
+		}
 	}
 
 	/** Only Co-Designers send invitations. */
@@ -1836,17 +2350,6 @@ final class PN_Design_Studio {
 		$message->recipients = $keep;
 	}
 
-	/** Each profile shows who invited the Co-Designer. */
-	public function invited_by() {
-		if ( ! function_exists( 'bp_displayed_user_id' ) ) {
-			return;
-		}
-		$by = (int) get_user_meta( bp_displayed_user_id(), 'pn_invited_by', true );
-		if ( $by <= 0 || ! get_userdata( $by ) ) {
-			return;
-		}
-		echo '<p class="pn-invited-by">Invited by <a href="' . esc_url( bp_members_get_user_url( $by ) ) . '">' . esc_html( bp_core_get_user_displayname( $by ) ) . '</a></p>';
-	}
 
 	/** Settings > Perfect Nations Live > Set up the Design Studio: the profile fields and one studio for each blueprint. */
 	public function handle_setup() {
