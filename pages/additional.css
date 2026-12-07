@@ -1,4 +1,7 @@
-/* Perfect Nations - Additional CSS - v1.7 - 6 December 2026
+/* Perfect Nations - Additional CSS - v1.8 - 6 December 2026
+   v1.8 (6 Dec 2026): the Design Studio in shades of gold (Preeti Sinha, Founder and Chief Designer: "I don't like these
+   multi colors.. use different shades of gold"): the accents of 24d and 24e run from deep gold to champagne; section 24f
+   keeps the photo in the feed in a round gold ring on phones.
    v1.7 (6 Dec 2026): section 24e, a Co-Designer's page more striking (Live Pages 1.12; Preeti Sinha, Founder and
    Chief Designer: "The name is not visible and I need more attractive design"): the name on the cover of Nation
    Portraits, which pan slowly; a row of numbers; the nations being designed as a strip of portraits; a prompt to
@@ -939,16 +942,16 @@ body.buddypress #buddypress .pn-ds-nav a.is-on{border-bottom-color: var(--ds-gol
    drifting wall of portraits; each nation's studio its portrait; each Co-Designer a
    cover of portraits, a ring in the portraits' colours and chips.
    ========================================================================= */
-body.buddypress{--ds-saffron: #F2B517; --ds-coral: #F26B4F; --ds-rose: #EE6F8E; --ds-lilac: #A996E6; --ds-cobalt: #2449C9; --ds-sky: #69BFEF; --ds-leaf: #22A36F;
+body.buddypress{--ds-saffron: #E3C258; --ds-coral: #C9A13F; --ds-rose: #F0D68F; --ds-lilac: #B48A2C; --ds-cobalt: #8E6A14; --ds-sky: #EDD27C; --ds-leaf: #D4AF37;
   --ds-gold-ink: #7E5A0C;
-  --ds-spectrum: linear-gradient(90deg, #F2B517 0 14.3%, #F26B4F 0 28.6%, #EE6F8E 0 42.9%, #A996E6 0 57.1%, #2449C9 0 71.4%, #69BFEF 0 85.7%, #22A36F 0 100%);
+  --ds-spectrum: linear-gradient(90deg, #7E5A0C 0%, #B48A2C 18%, #E3C258 38%, #FBE7A6 50%, #E3C258 62%, #B48A2C 82%, #7E5A0C 100%);
   --ds-ring: conic-gradient(from 210deg, #B48A2C, #E3C258, #FBE7A6, #E3C258, #B48A2C, #E3C258, #FBE7A6, #E3C258, #B48A2C);
   --ds-pad: clamp(16px,4vw,40px);}
 
 /* the band: colour light, the wall of Nation Portraits, the spectrum */
 body.buddypress .pn-ds-head{overflow: hidden; isolation: isolate; padding-bottom: 6px;
-  background: radial-gradient(48% 120% at 0% 100%, rgba(34,163,111,0.30) 0%, transparent 62%), radial-gradient(40% 110% at 38% 0%, rgba(242,107,79,0.24) 0%, transparent 60%),
-    radial-gradient(40% 120% at 100% 100%, rgba(36,73,201,0.34) 0%, transparent 60%), linear-gradient(180deg, var(--ds-er) 0%, var(--ds-er2) 100%);}
+  background: radial-gradient(48% 120% at 0% 100%, rgba(227,194,88,0.16) 0%, transparent 62%), radial-gradient(40% 110% at 38% 0%, rgba(227,194,88,0.12) 0%, transparent 60%),
+    radial-gradient(40% 120% at 100% 100%, rgba(180,138,44,0.22) 0%, transparent 60%), linear-gradient(180deg, var(--ds-er) 0%, var(--ds-er2) 100%);}
 body.buddypress .pn-ds-head .pn-ds-head__in{position: relative; z-index: 2;}
 body.buddypress .pn-ds-head--wall{min-height: clamp(300px,40vh,400px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: clamp(48px,8vh,88px);}
 body.buddypress .pn-ds-head--wall .pn-ds-head__in{width: 100%;}
@@ -1007,12 +1010,12 @@ body.buddypress #buddypress #item-header-content .user-nicename{order: -1; font-
 body.buddypress #buddypress #item-header-content .item-meta,
 body.buddypress #buddypress #item-header-content .activity{order: 1; display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--ds-ink2);}
 body.buddypress #buddypress #item-header-content .item-meta::before,
-body.buddypress #buddypress #item-header-content > .activity::before{content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ds-leaf); box-shadow: 0 0 0 3px rgba(34,163,111,0.18);}
+body.buddypress #buddypress #item-header-content > .activity::before{content: ""; width: 8px; height: 8px; border-radius: 50%; background: #D4AF37; box-shadow: 0 0 0 3px rgba(227,194,88,0.28);}
 body.buddypress #buddypress #item-header-content .member-header-actions,
 body.buddypress #buddypress #item-header-content .group-button,
 body.buddypress #buddypress #item-header-content .groups-header-actions{order: 2;}
-body.buddypress #buddypress #item-header-content .highlight.group-status{order: 0; display: inline-flex; padding: 4px 11px; border-radius: 999px; background: rgba(34,163,111,0.12); border: 1px solid rgba(34,163,111,0.35);}
-body.buddypress #buddypress #item-header-content .highlight.group-status strong{font-family: var(--ds-hd); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #13684A;}
+body.buddypress #buddypress #item-header-content .highlight.group-status{order: 0; display: inline-flex; padding: 4px 11px; border-radius: 999px; background: rgba(227,194,88,0.16); border: 1px solid rgba(180,138,44,0.45);}
+body.buddypress #buddypress #item-header-content .highlight.group-status strong{font-family: var(--ds-hd); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6B4C0A;}
 body.buddypress #buddypress #item-header-content .member-header-actions{display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none;}
 body.buddypress #buddypress #item-header-content .member-header-actions .generic-button{margin: 0;}
 body.buddypress #buddypress #item-header-cover-image .header-item-actions,
@@ -1030,12 +1033,12 @@ body.buddypress #buddypress .pn-mh__chips{display: flex; flex-wrap: wrap; gap: 6
 body.buddypress #buddypress .pn-chip{--c: var(--ds-sky); display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px 5px; border-radius: 999px;
   background: color-mix(in srgb, var(--c) 15%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
   font-family: var(--ds-hd); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.13em; line-height: 1.2; text-transform: uppercase; color: var(--ds-ink);}
-body.buddypress #buddypress .pn-chip--co{--c: var(--ds-saffron); background: linear-gradient(90deg, #F7D774, #F2B517); border-color: #D9A10F; color: #2A1E05;}
+body.buddypress #buddypress .pn-chip--co{--c: var(--ds-saffron); background: linear-gradient(90deg, #FBE7A6, #E3C258); border-color: #B48A2C; color: #2A1E05;}
 body.buddypress #buddypress .pn-chip--home{--c: var(--ds-leaf);}
 body.buddypress #buddypress .pn-chip--by{--c: var(--ds-rose);}
 body.buddypress #buddypress .pn-chip a{color: inherit !important; border-bottom: 1px solid currentColor !important;}
 body.buddypress #buddypress .pn-mh__bring{position: relative; margin: 14px 0 0 !important; padding: 14px 18px 14px 20px; max-width: 66ch; border: 0; border-radius: 0 14px 14px 0;
-  background: linear-gradient(90deg, rgba(242,107,79,0.10), rgba(242,181,23,0.06)); border-left: 4px solid var(--ds-coral);}
+  background: linear-gradient(90deg, rgba(227,194,88,0.18), rgba(251,231,166,0.12)); border-left: 4px solid var(--ds-coral);}
 body.buddypress #buddypress .pn-mh__bring p{margin: 0 !important; font-size: 1.04rem; line-height: 1.5; font-style: italic; color: var(--ds-ink);}
 body.buddypress #buddypress .pn-gh__eb{display: flex; align-items: center; gap: 10px; margin: 0 0 8px !important; font-family: var(--ds-hd); font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.26em; text-transform: uppercase; color: var(--ds-gold-ink) !important;}
@@ -1061,7 +1064,7 @@ body.buddypress #buddypress #object-nav ul li:nth-child(7n+6) a{--c: var(--ds-sk
 body.buddypress #buddypress #object-nav ul li:nth-child(7n+7) a{--c: var(--ds-leaf);}
 body.buddypress #buddypress #object-nav ul li a::before{content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ds-saffron));}
 body.buddypress #buddypress #object-nav ul li.selected a::before,
-body.buddypress #buddypress #object-nav ul li.current a::before{box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #F2B517) 40%, transparent);}
+body.buddypress #buddypress #object-nav ul li.current a::before{box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #E3C258) 40%, transparent);}
 
 /* Nation Studios: a gallery of Nation Portraits */
 body.buddypress #buddypress #groups-list,
@@ -1225,14 +1228,14 @@ body.buddypress #buddypress .pn-stat{--c: var(--ds-saffron); display: flex; alig
   background: color-mix(in srgb, var(--c) 14%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);}
 body.buddypress #buddypress .pn-stat--b{--c: var(--ds-coral);}
 body.buddypress #buddypress .pn-stat--c{--c: var(--ds-sky);}
-body.buddypress #buddypress .pn-stat strong{font-family: var(--ds-hd); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: color-mix(in srgb, var(--c) 62%, #0B3D45);}
+body.buddypress #buddypress .pn-stat strong{font-family: var(--ds-hd); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: #7E5A0C;}
 body.buddypress #buddypress .pn-stat span{font-family: var(--ds-hd); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ds-ink2);}
 
 /* across the whole card: the prompt, what they bring, the nations they design */
 body.buddypress #buddypress .users-header #item-header-content > .pn-mh-more{order: 5; display: flex; flex-direction: column; gap: 18px; width: calc(100% + var(--av) + 10px + var(--gap)) !important;
   margin: 12px 0 0 calc(-1 * (var(--av) + 10px + var(--gap))) !important; padding: 18px 0 0; border-top: 1px solid var(--ds-hair);}
 body.buddypress #buddypress .pn-mh__ask{display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; border-radius: 18px;
-  background: linear-gradient(100deg, rgba(242,181,23,0.18), rgba(238,111,142,0.14) 50%, rgba(105,191,239,0.18)); border: 1px dashed color-mix(in srgb, var(--ds-coral) 55%, transparent);}
+  background: linear-gradient(100deg, rgba(227,194,88,0.20), rgba(251,231,166,0.34) 50%, rgba(227,194,88,0.18)); border: 1px dashed color-mix(in srgb, var(--ds-coral) 55%, transparent);}
 body.buddypress #buddypress .pn-mh__ask p{margin: 0 !important; max-width: 70ch; font-size: 1rem; line-height: 1.45; color: var(--ds-ink);}
 body.buddypress #buddypress .pn-mh__ask strong{display: block; margin: 0 0 2px; font-family: var(--ds-hd); font-size: 1.3rem; font-weight: 600; line-height: 1.1; color: var(--ds-er);}
 body.buddypress #buddypress a.pn-mh__btn{flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 11px 22px 10px; border-radius: 999px; border: 0 !important;
@@ -1240,10 +1243,10 @@ body.buddypress #buddypress a.pn-mh__btn{flex: none; display: inline-flex; align
   box-shadow: 0 12px 24px -14px rgba(126,90,12,0.7);}
 body.buddypress #buddypress a.pn-mh__btn:hover{background: var(--ds-gold-hi);}
 body.buddypress #buddypress .pn-mh-more .pn-mh__bring{margin: 0 !important; max-width: none;}
-body.buddypress #buddypress .pn-mh__q{margin: 0 0 4px !important; font-family: var(--ds-hd); font-size: 0.74rem !important; font-style: normal !important; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #B4472E !important;}
+body.buddypress #buddypress .pn-mh__q{margin: 0 0 4px !important; font-family: var(--ds-hd); font-size: 0.74rem !important; font-style: normal !important; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #7E5A0C !important;}
 body.buddypress #buddypress .pn-mh__nh{display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px;}
 body.buddypress #buddypress .pn-mh__h2{margin: 0 !important; font-size: clamp(1.6rem,2.6vw,2.2rem) !important;}
-body.buddypress #buddypress .pn-mh__h2 span{color: #C4472C !important;}
+body.buddypress #buddypress .pn-mh__h2 span{color: #9A6F12 !important;}
 body.buddypress #buddypress a.pn-mh__all{border: 0 !important; font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-er) !important;}
 body.buddypress #buddypress a.pn-mh__all::after{content: " \2192";}
 body.buddypress #buddypress .pn-mh__row{display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 14px;}
@@ -1306,3 +1309,21 @@ body.buddypress #buddypress :is(textarea,input,select):disabled{background-color
 body.buddypress #buddypress input#aw-whats-new-reset,
 body.buddypress #buddypress .text-button{color: #0B3D45 !important; -webkit-text-fill-color: #0B3D45 !important; background: transparent !important; border: 0 !important;}
 body.buddypress .atwho-view, body.buddypress .atwho-view li{background: #FFFFFF !important; color: #16252A !important; -webkit-text-fill-color: #16252A !important;}
+
+/* =========================================================================
+   24f. THE DESIGN STUDIO IN SHADES OF GOLD - v1.8 - 6 December 2026
+   Preeti Sinha, Founder and Chief Designer: "I don't like these multi colors.. use different
+   shades of gold." Every accent of 24d and 24e (the menu, the bars, the chips, the numbers, the
+   cards) now runs from deep gold to champagne; the Nation Portraits keep their own colours.
+   The photo in the feed sits in a round gold ring (it had stretched into an oval on phones).
+   ========================================================================= */
+body.buddypress #buddypress .activity-list .activity-avatar{flex: none; width: auto !important; max-width: none !important;}
+body.buddypress #buddypress .activity-list .activity-avatar a,
+body.buddypress #buddypress #whats-new-avatar a{display: inline-block !important; width: max-content !important; height: auto !important; max-width: none !important; line-height: 0;
+  align-self: flex-start; padding: 3px; border-radius: 50%; background: var(--ds-ring);}
+body.buddypress #buddypress .activity-list .activity-avatar img{width: 52px !important; height: 52px !important; max-width: none !important; object-fit: cover;}
+body.buddypress #buddypress #whats-new-avatar img{width: 56px !important; height: 56px !important; max-width: none !important; object-fit: cover;}
+@media (max-width: 720px){
+  body.buddypress #buddypress .activity-list .activity-avatar{margin: 0 auto 6px !important; text-align: center;}
+  body.buddypress #buddypress .activity-list .activity-avatar a{margin: 0 auto;}
+}

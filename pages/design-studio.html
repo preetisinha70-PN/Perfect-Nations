@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE PERFECT NATIONS DESIGN STUDIO - v10.0 - 2026-12-06
+PERFECT NATIONS - THE PERFECT NATIONS DESIGN STUDIO - v10.1 - 2026-12-06
+v10.1 (6 Dec 2026), Preeti Sinha, Founder and Chief Designer: "I don't like these multi colors.. use different shades of
+  gold." Every accent of v10.0 (the light behind the hero, "together." and "Every nation.", the steps, the gallery rings,
+  the principles and the band under the hero) runs from deep gold to champagne; the Nation Portraits keep their colours.
 v10.0 (6 Dec 2026), Preeti Sinha, Founder and Chief Designer: "like the design of the design studio to be very
   attractive, colorful, and with imagery. You can use some of the nation's portraits". The page takes the colours of
   the Nation Portraits (saffron, coral, rose, lilac, cobalt, sky, leaf): the hero becomes a drifting wall of Nation
@@ -59,8 +62,8 @@ request; refresh the GENERATED blocks with: python3 tools/build_studio.py
   --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
   --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
   --gut:clamp(18px,4vw,48px);
-  --saffron:#F2B517; --coral:#F26B4F; --rose:#EE6F8E; --lilac:#A996E6; --cobalt:#2449C9; --sky:#69BFEF; --leaf:#22A36F;
-  --spectrum:linear-gradient(90deg,#F2B517 0 14.3%,#F26B4F 0 28.6%,#EE6F8E 0 42.9%,#A996E6 0 57.1%,#2449C9 0 71.4%,#69BFEF 0 85.7%,#22A36F 0 100%);
+  --saffron:#E3C258; --coral:#C9A13F; --rose:#F0D68F; --lilac:#B48A2C; --cobalt:#8E6A14; --sky:#EDD27C; --leaf:#D4AF37;
+  --spectrum:linear-gradient(90deg,#7E5A0C 0%,#B48A2C 18%,#E3C258 38%,#FBE7A6 50%,#E3C258 62%,#B48A2C 82%,#7E5A0C 100%);
   position:relative; width:100vw; margin-left:calc(50% - 50vw); box-sizing:border-box;
   overflow-x:hidden; overflow-x:clip; color:var(--tx); background:var(--dp);
   font-family:var(--bd); line-height:1.5; text-align:left;
@@ -105,8 +108,8 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 #pn-ds .ds-hero{
   position:relative; isolation:isolate; overflow:hidden; min-height:min(80vh,720px);
   display:flex; align-items:center; padding:clamp(48px,9vh,96px) 0 clamp(44px,7vh,76px);
-  background:radial-gradient(46% 70% at 0% 100%, rgba(34,163,111,.32) 0%, transparent 64%), radial-gradient(40% 60% at 30% 0%, rgba(242,107,79,.26) 0%, transparent 62%),
-    radial-gradient(40% 70% at 100% 100%, rgba(36,73,201,.36) 0%, transparent 62%), linear-gradient(180deg, var(--er) 0%, var(--dp) 100%);
+  background:radial-gradient(46% 70% at 0% 100%, rgba(227,194,88,.16) 0%, transparent 64%), radial-gradient(40% 60% at 30% 0%, rgba(227,194,88,.12) 0%, transparent 62%),
+    radial-gradient(40% 70% at 100% 100%, rgba(180,138,44,.22) 0%, transparent 62%), linear-gradient(180deg, var(--er) 0%, var(--dp) 100%);
 }
 #pn-ds .ds-wall{ position:absolute; z-index:-1; top:0; right:0; bottom:0; width:min(60%,960px); overflow:hidden; pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 12%, #000 46%); mask-image:linear-gradient(90deg, transparent 0%, transparent 12%, #000 46%); }
@@ -124,7 +127,7 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
   margin-top:16px; font-family:var(--hd); font-weight:600; font-size:clamp(3rem,7vw,6.4rem); line-height:.9; letter-spacing:-.03em;
   color:var(--tx) !important; text-wrap:balance;
 }
-#pn-ds h1.ds-h1 em{ font-style:normal; color:var(--g); background:linear-gradient(90deg, #F7D774 0%, #F2B517 28%, #F26B4F 58%, #EE6F8E 82%, #A996E6 100%);
+#pn-ds h1.ds-h1 em{ font-style:normal; color:var(--g); background:linear-gradient(90deg, #FBE7A6 0%, #E3C258 34%, #C9A13F 62%, #F0D68F 100%);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 #pn-ds .ds-lead{ margin-top:18px; max-width:44ch; font-size:clamp(1.05rem,1.45vw,1.28rem); line-height:1.45; color:var(--tm); }
 #pn-ds .ds-hero__note{ margin-top:16px; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--td); }
@@ -160,9 +163,9 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 #pn-ds .ds-open a{ margin-left:auto; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--er); border-bottom:1px solid rgba(11,61,69,.35); }
 
 /* 3. a studio for every nation (Earthrise depth) */
-#pn-ds .ds-nat{ padding:clamp(40px,7vh,76px) 0; background:radial-gradient(40% 70% at 100% 0%, rgba(238,111,142,.2) 0%, transparent 64%), radial-gradient(50% 90% at 0% 0%, rgba(15,76,92,.75) 0%, transparent 70%), var(--dp); }
+#pn-ds .ds-nat{ padding:clamp(40px,7vh,76px) 0; background:radial-gradient(40% 70% at 100% 0%, rgba(227,194,88,.14) 0%, transparent 64%), radial-gradient(50% 90% at 0% 0%, rgba(15,76,92,.75) 0%, transparent 70%), var(--dp); }
 #pn-ds .ds-nat__g{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:24px clamp(28px,5vw,72px); align-items:end; }
-#pn-ds .ds-nat h2.ds-h2 em{ font-style:normal; background:linear-gradient(90deg, #F2B517, #F26B4F 45%, #EE6F8E 75%, #A996E6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+#pn-ds .ds-nat h2.ds-h2 em{ font-style:normal; background:linear-gradient(90deg, #FBE7A6, #E3C258 40%, #C9A13F 70%, #F0D68F); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 #pn-ds .ds-nat .ds-sub{ color:var(--tm); }
 #pn-ds .ds-flag{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
 #pn-ds .ds-gal{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; margin-top:clamp(8px,2vh,18px); }
@@ -236,7 +239,7 @@ body.pn-co-designer #pn-ds p[data-for="member"]{ display:block !important; }
 }
 </style>
 
-<div id="pn-ds" data-version="10.0">
+<div id="pn-ds" data-version="10.1">
 
   <section class="ds-hero" aria-labelledby="ds-h1">
 <!-- GENERATED:WALL (from tools/nation/*.json; do not edit here) -->
