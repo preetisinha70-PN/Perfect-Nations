@@ -30,6 +30,7 @@ THE WORLD BANK FILE (written by the Data Room Steward from the World Bank API, a
     ...                                   one line per indicator and year: CODE,YEAR,VALUE
 
     python3 tools/living_line.py albania --wb /tmp/wb-albania.txt [--asof 2026-12-07]
+    python3 tools/living_line.py albania --repo      # from data/world-bank/indicators.json (tools/fetch_world_bank.py)
 
 It writes "living_line" (method one) and "wb" (the inputs, for the audit) into .local-dr/<slug>.json, and adds the
 World Bank lines of the asset ledger (LEDGER below) that the input does not already carry. It prints every step of
@@ -210,15 +211,34 @@ def ledger_lines(meta, vals):
     return out
 
 
+def read_repo(slug):
+    """The nation's figures from data/world-bank/indicators.json, written by tools/fetch_world_bank.py."""
+    with open(os.path.join(ROOT, 'data', 'world-bank', 'indicators.json'), encoding='utf-8') as f:
+        wb = json.load(f)
+    iso3 = (wb.get('slugs') or {}).get(slug)
+    c = (wb.get('countries') or {}).get(iso3 or '')
+    if not c:
+        sys.exit('The World Bank publishes no figures for %s in data/world-bank/indicators.json: price it by hand or leave it '
+                 'unpriced. Nothing was written.' % slug)
+    vals = {code: {y: float(v) for y, v in ys.items()} for code, ys in c['values'].items()}
+    return {'iso3': iso3, 'iso2': c['iso2'], 'income': c['income'], 'income_name': c.get('income_name', '')}, vals, wb.get('read')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slug')
-    ap.add_argument('--wb', required=True, help='the World Bank file (CODE,YEAR,VALUE lines)')
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument('--wb', help='a World Bank file (CODE,YEAR,VALUE lines)')
+    src.add_argument('--repo', action='store_true', help='read data/world-bank/indicators.json')
     ap.add_argument('--asof', help='the date the inputs were read (YYYY-MM-DD)')
     a = ap.parse_args()
     with open(os.path.join(ROOT, 'data', '%s.json' % a.slug), encoding='utf-8') as f:
         d = json.load(f)
-    meta, vals = read_wb(a.wb)
+    if a.repo:
+        meta, vals, read = read_repo(a.slug)
+        a.asof = a.asof or read
+    else:
+        meta, vals = read_wb(a.wb)
     path = os.path.join(ROOT, '.local-dr', '%s.json' % a.slug)
     private = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {
         'nation': d['nation'], 'slug': a.slug, 'version': 1, 'ledger': [], 'uncounted': {}, 'gaps': [], 'open': []}
