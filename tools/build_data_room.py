@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.6'  # 1.6: the two 1.5s of 6 Dec 2026 together, the Data Room engine for every nation (#431) and the uniform Earthrise behind the profile (#430)  # 1.5 (engine): every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the private input may come locked from data/vault/private/ (tools/private_store.py), the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.5 (look): one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.6'  # 1.6: the two 1.5s of 6 Dec 2026 together, the Data Room engine for every nation (#431) and the uniform Earthrise behind the profile (#430)  # 1.5 (engine): every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.5 (look): one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -384,7 +384,7 @@ def main():
     slug = a.slug
     src = a.input or os.path.join(ROOT, '.local-dr', '%s.json' % slug)
     if not os.path.exists(src):
-        sys.exit('No private Data Room input at %s: run python3 tools/private_store.py pull %s (or copy data-rooms/%s.json from the '
+        sys.exit('No private Data Room input at %s: run python3 tools/living_line.py %s --repo (or copy data-rooms/%s.json from the '
                  'claude.ai Project for Barbados) first. Nothing was written.' % (src, slug, slug))
     with open(src, encoding='utf-8') as f:
         private = json.load(f)
