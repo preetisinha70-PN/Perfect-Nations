@@ -167,7 +167,7 @@ def build(spec):
     # 02 the capital wire
     if wire:
         E.append('<tr><td class="pn-p" style="background:%s;padding:24px 36px 14px;border-top:1px solid #E7DFCC">' % CARD)
-        E.append(eyebrow('02', 'The Capital Wire'))
+        E.append(eyebrow('02', 'The Perfect Nations® Wire'))
         E.append('<p style="margin:0 0 6px;font-family:%s;font-size:15px;color:%s">%d more financings, each with its Deal Note and sources.</p>' % (BODY, MUTED, len(wire)))
         E.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
         for d in wire:
@@ -224,8 +224,9 @@ def build(spec):
              'State of Nations is the daily newsletter of Perfect Nations. Every figure links to a Deal Note on '
              '<a href="%s" style="color:%s">perfectnations.com/state-of-nations</a>, with its sources and dates. '
              'Institutions are named for reference only; none is a partner of Perfect Nations.<br>'
+             'Forwarded to you? <a href="%s/subscribe/" style="color:%s;font-weight:700">Subscribe free</a> &middot; '
              '&copy; %d Perfect Nations &middot; <a href="%s/contact/" style="color:%s">Write to us</a></p></td></tr>'
-             % (BODY, MUTED, SON, MUTED, date.fromisoformat(spec['date']).year, SITE, MUTED))
+             % (BODY, MUTED, SON, MUTED, SITE, GOLD, date.fromisoformat(spec['date']).year, SITE, MUTED))
     E.append('</table></td></tr></table></body></html>')
     email = ''.join(E)
 
@@ -254,7 +255,7 @@ def build(spec):
     btn('Read the Deal Note', href(lead))
     if wire:
         sep()
-        h('02 · The Capital Wire')
+        h('02 · The Perfect Nations® Wire')
         items = []
         for d in wire:
             nm, u = source(d)
@@ -285,13 +286,38 @@ def build(spec):
     h('Design Perfect Nations with us.', 3)
     para('Perfect Nations designs how nations can finance a basic standard of living for every citizen. Bring your ideas, your capital or your nation’s story to the Design Studio.')
     btn('Enter the Design Studio', SITE + '/design-studio/')
-    para('<em>Every figure links to a Deal Note on <a href="%s">State of Nations</a>, with its sources and dates. Institutions are named for reference only; none is a partner of Perfect Nations.</em>' % SON)
+    para('<em>Every figure links to a Deal Note on <a href="%s">State of Nations</a>, with its sources and dates. Institutions are named for reference only; none is a partner of Perfect Nations. Forwarded to you? <a href="%s/subscribe/">Subscribe free</a>.</em>' % (SON, SITE))
     post = '\n\n'.join(P)
 
     meta = {'title': title, 'subject': subject, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
             'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations}
     return email, post, meta
+
+
+def approval(email, spec):
+    """The copy sent to the Founder for approval: the issue with a gold band on top, and a plain-text part."""
+    draft = spec.get('draft_id')
+    link = (' <a href="%s/wp-admin/post.php?post=%d&amp;action=edit" style="color:#16252A;font-weight:700">Open the WordPress draft</a>'
+            % (SITE, int(draft))) if draft else ''
+    band = ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:#FBE7A6"><tr><td align="center" style="padding:14px 16px">'
+            '<p style="margin:0;max-width:600px;font-family:%s;font-size:15px;line-height:1.5;color:#16252A">'
+            '<strong>FOR YOUR APPROVAL.</strong> This is State of Nations No. %d as subscribers would read it. Nothing has gone to anyone else. '
+            'To send it to subscribers, press Publish on the WordPress draft, or tell Claude &ldquo;approved&rdquo;. To change it, tell Claude what to change.%s</p></td></tr></table>'
+            % (BODY, int(spec.get('issue', 1)), link))
+    appr = email.replace('<!--APPROVAL-->', band)
+    import re
+    t = re.sub(r'<head>.*?</head>', '', email, flags=re.S)
+    t = re.sub(r'<div style="display:none.*?</div>', '', t, flags=re.S)
+    t = re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>', lambda m: m.group(2) + (' (' + html.unescape(m.group(1)) + ')' if m.group(2).strip() and 'img' not in m.group(2) else ''), t, flags=re.S)
+    t = re.sub(r'</(p|h2|tr)>', '\n', t)
+    t = html.unescape(re.sub(r'<[^>]+>', '', t))
+    t = re.sub(r'[ \t]+', ' ', t)
+    t = re.sub(r'\n\s*\n+', '\n\n', t).strip()
+    head = ('FOR YOUR APPROVAL. This is State of Nations No. %d as subscribers would read it. To send it to subscribers, press Publish '
+            'on the WordPress draft%s, or tell Claude "approved".\n\n' % (int(spec.get('issue', 1)),
+            (' (%s/wp-admin/post.php?post=%d&action=edit)' % (SITE, int(draft))) if draft else ''))
+    return appr, head + t
 
 
 def main():
@@ -304,6 +330,9 @@ def main():
     (out / 'email.html').write_text(email, encoding='utf-8')
     (out / 'post.html').write_text(post, encoding='utf-8')
     (out / 'issue.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
+    appr, text = approval(email, spec)
+    (out / 'approval.html').write_text(appr, encoding='utf-8')
+    (out / 'approval.txt').write_text(text, encoding='utf-8')
     print('%s: email %d bytes, post %d bytes, %d nations' % (meta['title'], len(email), len(post), len(meta['nations'])))
 
 
