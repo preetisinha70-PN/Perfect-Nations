@@ -42,8 +42,8 @@ def main():
 
     kpis = ''.join('<div class="st-kpi"><b data-k="%s">%s</b><span>%s</span></div>' % (k, '{:,}'.format(v), esc(t)) for k, v, t in [
         ('lines', c['lines'], 'lines on record, all searchable'),
-        ('dl', c['dl'], 'deals on record; their terms in the Deal Maker Portal'),
-        ('pl', c['pl'], 'Pipeline lines free; every line in the Deal Maker Portal'),
+        ('dl', c['dl'], 'deals on record; their terms open to Co-Designers'),
+        ('pl', c['pl'], 'Pipeline lines free; every line open to Co-Designers'),
         ('news', c.get('nw', 0) + c['wi'], 'Perfect Nations® Wire items'),
     ])
     tabs = ['<button class="sr-tab" type="button" data-g="all" data-l="all" aria-pressed="true">All <em>%s</em></button>'

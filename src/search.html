@@ -184,12 +184,12 @@ v1.0 (2 Dec 2026), Preeti Sinha, Founder: "The search function now on Perfect Na
   <section class="st-close" aria-labelledby="sr-close-h">
     <div class="st-in">
       <div>
-        <p class="st-eb">The Deal Maker Portal</p>
+        <p class="st-eb">Co-Designers</p>
         <h2 id="sr-close-h">See the deal before it closes.</h2>
-        <p class="st-cl">The Deal Maker Portal opens every line of the Pipeline, the bonds falling due and the comparable deals with their terms, with an alert the day a deal moves in the nations you follow.</p>
+        <p class="st-cl">Co-Designers open every line of the Pipeline, the bonds falling due and the comparable deals with their terms, with an alert the day a deal moves in the nations you follow.</p>
       </div>
       <div class="st-cta">
-        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Join the Deal Maker Portal</a>
+        <a class="st-btn is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a>
         <a class="st-btn is-line" href="https://perfectnations.com/subscribe/">Subscribe free</a>
       </div>
     </div>
@@ -289,12 +289,12 @@ v1.0 (2 Dec 2026), Preeti Sinha, Founder: "The search function now on Perfect Na
 
   function line(x, ws) {
     var r = x.r, nat = r[1] >= 0 ? IX.n[r[1]][0] : '', u = href(r), ext = u.indexOf(SITE) !== 0;
-    var m = '<span class="sr-m">' + (r[7] ? '<span class="sr-lk">' + LOCK + 'Deal Maker Portal</span>' : '<span class="sr-k k-' + r[0] + '">' + KIND[r[0]] + '</span>') +
+    var m = '<span class="sr-m">' + (r[7] ? '<span class="sr-lk">' + LOCK + 'Co-Designers</span>' : '<span class="sr-k k-' + r[0] + '">' + KIND[r[0]] + '</span>') +
       (nat ? '<span class="sr-n">' + esc(nat) + '</span>' : '') + (r[5] ? '<span>' + day(r[5]) + '</span>' : '') +
       (ext ? '<span class="sr-x">External article &#8599;</span>' : '') + '</span>';
     var body = '<span class="sr-t">' + mark(r[2], ws) + '</span>' +
       (r[3] ? '<span class="sr-l">' + mark(r[3], ws) + '</span>' : '') +
-      (r[7] ? '<span class="sr-l">Amount, terms, status and parties open in the Deal Maker Portal.</span>' : '');
+      (r[7] ? '<span class="sr-l">Amount, terms, status and parties open to Co-Designers.</span>' : '');
     var side = r[7] ? '<span class="sr-join">Join</span>' : (r[6] ? '<span class="sr-a">' + esc(r[6]) + '</span>' : '');
     return '<a class="sr-r' + (r[7] ? ' is-lock' : '') + '" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + m + body + side + '</a>';
   }

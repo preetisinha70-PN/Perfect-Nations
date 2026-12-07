@@ -344,7 +344,7 @@ def std_chips(stds):
 
 
 LOCK_ROW = ('<div class="sn-lock"><dt>What Perfect Nations advises</dt><dd><span class="sn-lockbar" aria-hidden="true"></span>'
-            '<a href="https://perfectnations.com/membership/">In the Data Room</a></dd></div>')
+            '<a href="https://perfectnations.com/membership/">Open to Co-Designers</a></dd></div>')
 
 
 def solution_card(s):

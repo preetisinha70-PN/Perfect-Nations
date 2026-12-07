@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.6'  # 1.6: the two 1.5s of 6 Dec 2026 together, the Data Room engine for every nation (#431) and the uniform Earthrise behind the profile (#430)  # 1.5 (engine): every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.5 (look): one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.7'  # 1.7: Perfect <Nation> under the Perfect Nations Design Studio, in place of the <Nation> Data Room; Co-Designers (free, by invitation) open every line (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026)  # 1.6: the two 1.5s of 6 Dec 2026 together, the Data Room engine for every nation (#431) and the uniform Earthrise behind the profile (#430)  # 1.5 (engine): every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.5 (look): one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -241,7 +241,7 @@ def and_list(xs):
     return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
 
 
-LOCKNUM = ('<b class="is-lk" aria-label="In the Deal Maker Portal"><i></i></b>')
+LOCKNUM = ('<b class="is-lk" aria-label="Open to Co-Designers"><i></i></b>')
 
 
 def recommendation(d, private):
@@ -299,7 +299,7 @@ def recommendation(d, private):
         '<li data-an="gap">%s<span>of the Gap is %s</span></li>'
         '<li data-an="cap">%s<span>of the capital dedicated to a standard goes to %s</span></li></ul>'
         '<ol class="dr-rec__m">%s</ol>'
-        '<div class="dr-rec__why" data-an="why"><p class="dr-rec__lk">Why %s, and the evidence: in the Deal Maker Portal and Government Access</p></div>'
+        '<div class="dr-rec__why" data-an="why"><p class="dr-rec__lk">Why %s, and the evidence: open to Co-Designers</p></div>'
         % (esc(name), word, esc(name), word.capitalize(), r0(insecure), 'Barbadians' if name == 'Barbados' else 'citizens',
            ('(%s, %s)' % (link(std.get('url'), 'FAO'), yr.group(1))) if yr else '', LOCKNUM, word, LOCKNUM, word,
            ''.join('<li><b>%s</b><span>%s</span></li>' % (esc(h), esc(t)) for h, t in moves), word))
@@ -355,7 +355,7 @@ def write_manifest(slug, name, page_url, n_cap, n_ll, priced, n_al, n_pl):
     key, mset = 'pn-dr-%s' % slug, 'dr-%s' % slug
     old = m['pages'].get(key) or {}
     row = OrderedDict([('file', 'pages/data-room-%s.html' % slug), ('version', VERSION),
-                       ('title', 'The %s Data Room (root %s): the capital already committed (%d lines), the Living Line (%d standards, %s), '
+                       ('title', 'Perfect %s \u00b7 Perfect Nations Design Studio (root %s): the capital already committed (%d lines), the Living Line (%d standards, %s), '
                                  'the asset ledger (%d lines) and the PN Pipeline (%d lines). The first three lines of each room are free; the whole '
                                  'room is sealed (data/vault/%s.sealed.json, members set %s). Built by tools/build_data_room.py from data/%s.json '
                                  'and the locked private input (data/vault/private/%s.json.enc).'
@@ -367,9 +367,11 @@ def write_manifest(slug, name, page_url, n_cap, n_ll, priced, n_al, n_pl):
         row['title'] = old['title']
     m['pages'][key] = row
     members = m.setdefault('members', OrderedDict())
-    members[mset] = OrderedDict([('file', 'data/vault/%s.sealed.json' % mset), ('levels', [2, 3, 5]), ('download', [2, 5]),
-                                 ('about', 'The whole %s Data Room. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 '
-                                           '(Government Access) and administrators open it; levels 2 and 5 may download it.' % name)])
+    # v1.7 (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026): the Co-Designer (level 6, manifest "community") opens
+    # and downloads every set; 2, 3 and 5, closed to new sign-ups, stay for anyone still on them
+    members[mset] = OrderedDict([('file', 'data/vault/%s.sealed.json' % mset), ('levels', [2, 3, 5, 6]), ('download', [2, 5, 6]),
+                                 ('about', 'The whole of Perfect %s. Level 6 (Co-Designer) and administrators open it and may '
+                                           'download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them.' % name)])
     with open(path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
     print('pages/manifest.json: %s v%s%s, members set %s' % (key, VERSION, ' (virtual)' if row.get('virtual') else '', mset))
@@ -434,9 +436,9 @@ def main():
         ('dr-an', 'The recommendation', '')] if rec_free else []) + [
         ('dr-cap', 'Capital committed', len(cap)), ('dr-ll', 'The Living Line', len(ll_free)),
         ('dr-al', 'The Asset Ledger', len(al)), ('dr-pl', 'The PN Pipeline', len(pl))])
-    nav = ('<a class="st-chip" href="%s">The %s Blueprint</a><span class="st-chip" aria-current="page">Data Room</span>'
+    nav = ('<a class="st-chip" href="%s">The %s Blueprint</a><span class="st-chip" aria-current="page">Perfect %s</span>'
            '<a class="st-chip" href="%s/pipeline/">Pipeline</a><a class="st-chip" href="%s/league-tables/">League Tables</a>'
-           '<a class="st-chip" href="%s/state-of-nations/">State of Nations</a>' % (esc(blueprint), esc(name), SITE, SITE, SITE))
+           '<a class="st-chip" href="%s/state-of-nations/">State of Nations</a>' % (esc(blueprint), esc(name), esc(name), SITE, SITE, SITE))
     cap_lab = [(k, v) for k, v in CAT.items()]
     al_lab = [(key_of(c), c) for c in CLASSES]
     pl_lab = [(k, v % name if '%s' in v else v) for k, v in SETS.items()]

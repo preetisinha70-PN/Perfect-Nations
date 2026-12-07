@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.8.0
+ * Version:           1.9.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -69,6 +69,20 @@
  *    redirect): status 200, the site's own header and footer, and the page's live code in between, with the title
  *    taken from the manifest ("The Albania Data Room"). A real WordPress page at the same address always wins, so the
  *    Barbados Data Room keeps its page. Only addresses under /blueprints/ may be virtual.
+ * 13. v1.9 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: "remove the fees ... create a second category called
+ *    co-designer, in which they can become a participant in the Perfect Nations Design Studio, and all the data
+ *    mentioned is available to them. They have to sign in and become a member of the community. To become a member
+ *    of the community, they must be invited by an existing member."): the Perfect Nations Design Studio, on
+ *    BuddyPress (profiles, the Studio feed, a Design Studio for each nation as a BuddyPress group, private messages,
+ *    member invitations). The manifest names the Co-Designer level of Paid Memberships Pro under
+ *    {"community": {"level": 6}}. A person who accepts a Co-Designer's invitation (BuddyPress member invitations,
+ *    with public registration closed) receives that level at once, and with it every members-only set that lists it.
+ *    Only Co-Designers and administrators may send invitations, open the Design Studio's pages, post, join a nation's
+ *    studio, send or receive messages or appear among the Co-Designers; everyone else is shown the way in (sign in,
+ *    or /membership/). Each profile shows who invited the Co-Designer. Settings > Perfect Nations Live > Set up the
+ *    Design Studio adds the profile fields and one Design Studio for each published blueprint ("Perfect Barbados
+ *    Design Studio", /<groups>/perfect-barbados/). /design-studio/?go=studio|messages|invite|profile|nations, and
+ *    ?go=nation&n=<slug>, open the signed-in Co-Designer's own page, whatever the BuddyPress addresses are.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -77,8 +91,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.8.0';
-	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access
+	const VERSION  = '1.9.0';
+	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
 	const MANIFEST = 'pages/manifest.json';
@@ -142,6 +156,28 @@ final class PN_Live_Pages {
 		add_action( 'pmpro_after_change_membership_level', array( $this, 'newsletter_on_level' ), 20, 2 );
 	}
 
+	/** v1.9: the Co-Designer level of Paid Memberships Pro, from the manifest (community.level, 6 by default). */
+	public function co_level() {
+		$m = $this->manifest();
+		return isset( $m['community']['level'] ) ? (int) $m['community']['level'] : 6;
+	}
+
+	/** v1.9: the published blueprints, as slug => nation name, from the manifest. */
+	public function blueprint_nations() {
+		$m   = $this->manifest();
+		$out = array();
+		foreach ( $m['pages'] as $key => $row ) {
+			if ( false !== strpos( $key, '@' ) || empty( $row['file'] ) || ! preg_match( '#^pages/blueprint-([a-z0-9-]+)\.html$#', $row['file'], $mm ) ) {
+				continue;
+			}
+			$name = isset( $row['title'] ) ? trim( preg_replace( '/\s*blueprint\b.*$/i', '', (string) $row['title'] ) ) : '';
+			if ( '' !== $name ) {
+				$out[ $mm[1] ] = $name;
+			}
+		}
+		return $out;
+	}
+
 	/* ------------------------------------------------------------------ */
 	/* v1.7: joining a portal subscribes the member to the newsletter      */
 	/* ------------------------------------------------------------------ */
@@ -158,7 +194,7 @@ final class PN_Live_Pages {
 	public function newsletter_on_level( $level_id, $user_id ) {
 		$level_id = (int) $level_id;
 		$user_id  = (int) $user_id;
-		if ( $user_id <= 0 || ! in_array( $level_id, self::NEWS_LEVELS, true ) ) {
+		if ( $user_id <= 0 || ! ( in_array( $level_id, self::NEWS_LEVELS, true ) || $level_id === $this->co_level() ) ) {
 			return;
 		}
 		if ( get_user_meta( $user_id, self::OPT . 'newsletter', true ) ) {
@@ -413,6 +449,14 @@ final class PN_Live_Pages {
 						'levels'   => $this->level_ids( isset( $row['levels'] ) ? $row['levels'] : array() ),
 						'download' => $this->level_ids( isset( $row['download'] ) ? $row['download'] : array() ),
 					);
+				}
+			}
+			// v1.9: the Design Studio. The Co-Designer level of Paid Memberships Pro.
+			$out['community'] = array( 'level' => 6 );
+			if ( ! empty( $data['community'] ) && is_array( $data['community'] ) && isset( $data['community']['level'] ) ) {
+				$lv = (int) $data['community']['level'];
+				if ( $lv > 0 ) {
+					$out['community']['level'] = $lv;
 				}
 			}
 			$out['css']     = '';
@@ -1195,7 +1239,8 @@ final class PN_Live_Pages {
 		echo '<input type="hidden" name="action" value="pn_live_test_letter"><button class="button">Send a test letter</button></form>';
 
 		echo '<h2>Newsletter for new members</h2>';
-		echo '<p>Whoever joins the Observer Portal or the Deal Maker Portal, or receives Government Access, is subscribed once to State of Nations, the Jetpack newsletter. Jetpack sends its own confirmation email; every newsletter keeps its unsubscribe link.</p>';
+		echo '<p>Whoever joins the Observer Portal or becomes a Co-Designer is subscribed once to State of Nations, the Jetpack newsletter. Jetpack sends its own confirmation email; every newsletter keeps its unsubscribe link.</p>';
+		PN_Design_Studio::instance()->admin_section();
 		echo '<p>Jetpack newsletter: <strong>' . ( $this->newsletter_ready() ? 'reachable' : 'not reachable (turn on Jetpack &gt; Settings &gt; Newsletter)' ) . '</strong>. Members subscribed so far: <strong>' . (int) get_option( self::OPT . 'news_count', 0 ) . '</strong>. Not subscribed (Jetpack unreachable at the time): <strong>' . (int) get_option( self::OPT . 'news_missed', 0 ) . '</strong>.</p>';
 
 		echo '<h2>Members-only data</h2>';
@@ -1359,6 +1404,371 @@ final class PN_Live_Pages {
 }
 
 PN_Live_Pages::instance();
+
+/**
+ * v1.9: the Perfect Nations Design Studio, the community of Co-Designers (BuddyPress).
+ * Everything here waits for BuddyPress and Paid Memberships Pro; without them it does nothing.
+ */
+final class PN_Design_Studio {
+
+	const AJAX_PREFIXES = array( 'activity_', 'get_single_activity_content', 'delete_activity', 'new_activity_comment', 'post_update', 'bp_', 'blogs_filter', 'groups_', 'friends_', 'messages_', 'members_', 'notifications_', 'xprofile_' );
+	const FIELDS        = array(
+		array( 'Role and organisation', 'textbox', 'Your role, and the organisation you serve.' ),
+		array( 'Based in', 'textbox', 'The city and nation you work from.' ),
+		array( 'What I bring to the Design Studio', 'textarea', 'The nations you would co-design, and what you bring to them.' ),
+	);
+
+	/** @var PN_Design_Studio|null */
+	private static $instance = null;
+
+	/** @var array|null */
+	private $ids = null;
+
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	private function __construct() {
+		add_filter( 'body_class', array( $this, 'body_class' ) );
+		add_action( 'template_redirect', array( $this, 'go' ), 2 );
+		add_action( 'template_redirect', array( $this, 'gate' ), 3 );
+		add_action( 'admin_init', array( $this, 'ajax_gate' ), 1 );
+		add_filter( 'rest_pre_dispatch', array( $this, 'rest_gate' ), 10, 3 );
+		add_action( 'bp_invitations_accepted_invite', array( $this, 'invitation_accepted' ), 20 );
+		add_filter( 'bp_user_can', array( $this, 'user_can' ), 20, 5 );
+		add_filter( 'bp_after_has_members_parse_args', array( $this, 'directory_args' ) );
+		add_filter( 'bp_members_suggestions_query_args', array( $this, 'suggestion_args' ) );
+		add_action( 'messages_message_before_save', array( $this, 'message_before_save' ) );
+		add_action( 'bp_before_member_header_meta', array( $this, 'invited_by' ) );
+		add_action( 'admin_post_pn_live_studio_setup', array( $this, 'handle_setup' ) );
+	}
+
+	private function ready() {
+		return function_exists( 'buddypress' ) && function_exists( 'pmpro_hasMembershipLevel' );
+	}
+
+	private function level() {
+		return PN_Live_Pages::instance()->co_level();
+	}
+
+	/** A Co-Designer: an administrator, or a member with the Co-Designer level. */
+	public function is_co_designer( $user_id = 0 ) {
+		$user_id = $user_id ? (int) $user_id : get_current_user_id();
+		if ( $user_id <= 0 ) {
+			return false;
+		}
+		if ( user_can( $user_id, 'manage_options' ) ) {
+			return true;
+		}
+		return function_exists( 'pmpro_hasMembershipLevel' ) && pmpro_hasMembershipLevel( $this->level(), $user_id );
+	}
+
+	/** Every Co-Designer's user id: the active Co-Designer level, and the administrators. */
+	public function co_designer_ids() {
+		if ( null !== $this->ids ) {
+			return $this->ids;
+		}
+		global $wpdb;
+		$ids   = array();
+		$table = $wpdb->prefix . 'pmpro_memberships_users';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$ids = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT user_id FROM {$table} WHERE membership_id = %d AND status = 'active'", $this->level() ) ) ); // phpcs:ignore WordPress.DB
+		}
+		foreach ( get_users( array( 'role__in' => array( 'administrator' ), 'fields' => 'ID' ) ) as $id ) {
+			$ids[] = (int) $id;
+		}
+		$this->ids = array_values( array_unique( array_filter( $ids ) ) );
+		return $this->ids;
+	}
+
+	/** body.pn-co-designer lets every page show Co-Designers their own way in (CSS only, nothing cached for them). */
+	public function body_class( $classes ) {
+		if ( $this->ready() && $this->is_co_designer() ) {
+			$classes[] = 'pn-co-designer';
+		}
+		return $classes;
+	}
+
+	/** Where a non-Co-Designer is sent: sign in first, then the Co-Designer on /membership/. */
+	private function way_in( $back = '' ) {
+		if ( ! is_user_logged_in() ) {
+			return wp_login_url( $back ? $back : home_url( '/design-studio/' ) );
+		}
+		return home_url( '/membership/#pnms-co' );
+	}
+
+	private function current_url() {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore
+		return home_url( (string) $uri );
+	}
+
+	/** /design-studio/?go=studio|messages|invite|profile|nations, or ?go=nation&n=<slug>: the Co-Designer's own page. */
+	public function go() {
+		if ( is_admin() || empty( $_GET['go'] ) || ! $this->ready() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$go = sanitize_key( wp_unslash( $_GET['go'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! in_array( $go, array( 'studio', 'messages', 'invite', 'profile', 'nations', 'nation', 'members' ), true ) ) {
+			return;
+		}
+		nocache_headers();
+		if ( ! $this->is_co_designer() ) {
+			wp_safe_redirect( $this->way_in( $this->current_url() ) );
+			exit;
+		}
+		$uid = get_current_user_id();
+		$me  = function_exists( 'bp_members_get_user_url' ) ? bp_members_get_user_url( $uid ) : home_url( '/' );
+		$to  = home_url( '/design-studio/' );
+		if ( 'studio' === $go && function_exists( 'bp_get_activity_directory_permalink' ) && bp_is_active( 'activity' ) ) {
+			$to = bp_get_activity_directory_permalink();
+		} elseif ( 'messages' === $go && bp_is_active( 'messages' ) ) {
+			$to = function_exists( 'bp_members_get_path_chunks' ) ? bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_messages_slug() ) ) ) : trailingslashit( $me ) . 'messages/';
+		} elseif ( 'invite' === $go && function_exists( 'bp_get_members_invitations_send_invites_permalink' ) ) {
+			$to = bp_get_members_invitations_send_invites_permalink( $uid );
+		} elseif ( 'profile' === $go ) {
+			$to = $me;
+		} elseif ( 'members' === $go && function_exists( 'bp_get_members_directory_permalink' ) ) {
+			$to = bp_get_members_directory_permalink();
+		} elseif ( ( 'nations' === $go || 'nation' === $go ) && bp_is_active( 'groups' ) ) {
+			$to = function_exists( 'bp_get_groups_directory_url' ) ? bp_get_groups_directory_url() : home_url( '/' );
+			$n  = isset( $_GET['n'] ) ? sanitize_title( wp_unslash( $_GET['n'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+			if ( 'nation' === $go && '' !== $n ) {
+				$gid = groups_get_id( 'perfect-' . $n );
+				if ( $gid ) {
+					$to = bp_get_group_url( groups_get_group( $gid ) );
+				}
+			}
+		}
+		wp_safe_redirect( $to );
+		exit;
+	}
+
+	/** The Design Studio's pages open to Co-Designers alone; the invitation sign-up and activation stay open. */
+	public function gate() {
+		if ( is_admin() || ! $this->ready() || ! function_exists( 'is_buddypress' ) || ! is_buddypress() ) {
+			return;
+		}
+		if ( ( function_exists( 'bp_is_register_page' ) && bp_is_register_page() ) || ( function_exists( 'bp_is_activation_page' ) && bp_is_activation_page() ) ) {
+			return;
+		}
+		nocache_headers();
+		if ( ! $this->is_co_designer() ) {
+			wp_safe_redirect( $this->way_in( $this->current_url() ) );
+			exit;
+		}
+		// Only Co-Designers have a profile in the Design Studio.
+		if ( function_exists( 'bp_is_user' ) && bp_is_user() && ! $this->is_co_designer( bp_displayed_user_id() ) ) {
+			wp_safe_redirect( function_exists( 'bp_get_members_directory_permalink' ) ? bp_get_members_directory_permalink() : home_url( '/design-studio/' ) );
+			exit;
+		}
+	}
+
+	/** The Design Studio's actions through admin-ajax.php (posting, joining, messages): Co-Designers alone. */
+	public function ajax_gate() {
+		if ( ! wp_doing_ajax() || ! $this->ready() || empty( $_REQUEST['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$action = sanitize_key( wp_unslash( $_REQUEST['action'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$hit    = false;
+		foreach ( self::AJAX_PREFIXES as $prefix ) {
+			if ( 0 === strpos( $action, $prefix ) ) {
+				$hit = true;
+				break;
+			}
+		}
+		if ( $hit && ! $this->is_co_designer() ) {
+			wp_send_json_error( array( 'feedback' => 'The Design Studio is open to Co-Designers.' ), 403 );
+		}
+	}
+
+	/** BuddyPress's REST routes: Co-Designers alone. */
+	public function rest_gate( $result, $server, $request ) {
+		if ( null !== $result || ! $this->ready() || ! is_object( $request ) || ! method_exists( $request, 'get_route' ) ) {
+			return $result;
+		}
+		if ( 0 === strpos( (string) $request->get_route(), '/buddypress/' ) && ! $this->is_co_designer() ) {
+			return new WP_Error( 'pn_co_designers', 'The Design Studio is open to Co-Designers.', array( 'status' => is_user_logged_in() ? 403 : 401 ) );
+		}
+		return $result;
+	}
+
+	/** A Co-Designer's invitation accepted: the new member becomes a Co-Designer, and the profile remembers who invited them. */
+	public function invitation_accepted( $r ) {
+		if ( ! $this->ready() || ! is_array( $r ) || empty( $r['class'] ) || 'BP_Members_Invitation_Manager' !== $r['class'] || empty( $r['id'] ) ) {
+			return;
+		}
+		$invite = class_exists( 'BP_Invitation' ) ? new BP_Invitation( (int) $r['id'] ) : null;
+		if ( ! $invite || empty( $invite->invitee_email ) ) {
+			return;
+		}
+		$user = get_user_by( 'email', $invite->invitee_email );
+		if ( ! $user ) {
+			return;
+		}
+		$inviter = isset( $invite->inviter_id ) ? (int) $invite->inviter_id : 0;
+		if ( $inviter && ! $this->is_co_designer( $inviter ) ) {
+			return;  // only a Co-Designer's invitation makes a Co-Designer
+		}
+		if ( $inviter ) {
+			update_user_meta( $user->ID, 'pn_invited_by', $inviter );
+		}
+		update_user_meta( $user->ID, 'pn_co_designer_since', gmdate( 'Y-m-d' ) );
+		if ( function_exists( 'pmpro_changeMembershipLevel' ) && ! pmpro_hasMembershipLevel( $this->level(), $user->ID ) ) {
+			pmpro_changeMembershipLevel( $this->level(), $user->ID );
+		}
+		$this->ids = null;
+	}
+
+	/** Only Co-Designers send invitations. */
+	public function user_can( $retval, $user_id, $capability, $site_id = 0, $args = array() ) {
+		if ( in_array( $capability, array( 'bp_members_send_invitation', 'bp_members_invitations_view_send_screen', 'bp_members_invitations_view_screens' ), true ) && ! $this->is_co_designer( $user_id ) ) {
+			return false;
+		}
+		return $retval;
+	}
+
+	/** The Co-Designers' directory lists Co-Designers alone. */
+	public function directory_args( $r ) {
+		if ( $this->ready() && is_array( $r ) && empty( $r['include'] ) ) {
+			$ids          = $this->co_designer_ids();
+			$r['include'] = $ids ? $ids : array( 0 );
+		}
+		return $r;
+	}
+
+	/** Mentions and message recipients are suggested from the Co-Designers alone. */
+	public function suggestion_args( $args ) {
+		if ( $this->ready() && is_array( $args ) ) {
+			$ids             = $this->co_designer_ids();
+			$args['include'] = $ids ? $ids : array( 0 );
+		}
+		return $args;
+	}
+
+	/** Messages go from a Co-Designer to Co-Designers. */
+	public function message_before_save( $message ) {
+		if ( ! $this->ready() || ! is_object( $message ) ) {
+			return;
+		}
+		if ( ! $this->is_co_designer( (int) $message->sender_id ) ) {
+			$message->recipients = array();
+			return;
+		}
+		$keep = array();
+		foreach ( (array) $message->recipients as $k => $rec ) {
+			$uid = is_object( $rec ) && isset( $rec->user_id ) ? (int) $rec->user_id : (int) $rec;
+			if ( $this->is_co_designer( $uid ) ) {
+				$keep[ $k ] = $rec;
+			}
+		}
+		$message->recipients = $keep;
+	}
+
+	/** Each profile shows who invited the Co-Designer. */
+	public function invited_by() {
+		if ( ! function_exists( 'bp_displayed_user_id' ) ) {
+			return;
+		}
+		$by = (int) get_user_meta( bp_displayed_user_id(), 'pn_invited_by', true );
+		if ( $by <= 0 || ! get_userdata( $by ) ) {
+			return;
+		}
+		echo '<p class="pn-invited-by">Invited by <a href="' . esc_url( bp_members_get_user_url( $by ) ) . '">' . esc_html( bp_core_get_user_displayname( $by ) ) . '</a></p>';
+	}
+
+	/** Settings > Perfect Nations Live > Set up the Design Studio: the profile fields and one studio for each blueprint. */
+	public function handle_setup() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'pn_live_studio_setup' );
+		$made = array( 'fields' => 0, 'groups' => 0 );
+		if ( $this->ready() ) {
+			$made = $this->setup();
+		}
+		wp_safe_redirect( add_query_arg( array( 'page' => 'pn-live', 'pn-studio' => $made['fields'] . '-' . $made['groups'] ), admin_url( 'options-general.php' ) ) );
+		exit;
+	}
+
+	/** @return array{fields:int,groups:int} */
+	public function setup() {
+		$made = array( 'fields' => 0, 'groups' => 0 );
+		if ( bp_is_active( 'xprofile' ) && function_exists( 'xprofile_insert_field' ) ) {
+			$have = array();
+			foreach ( (array) bp_xprofile_get_groups( array( 'profile_group_id' => 1, 'fetch_fields' => true ) ) as $g ) {
+				foreach ( (array) $g->fields as $f ) {
+					$have[ strtolower( $f->name ) ] = true;
+				}
+			}
+			foreach ( self::FIELDS as $i => $f ) {
+				if ( isset( $have[ strtolower( $f[0] ) ] ) ) {
+					continue;
+				}
+				if ( xprofile_insert_field( array( 'field_group_id' => 1, 'type' => $f[1], 'name' => $f[0], 'description' => $f[2], 'field_order' => 10 + $i, 'can_delete' => true ) ) ) {
+					++$made['fields'];
+				}
+			}
+		}
+		if ( bp_is_active( 'groups' ) && function_exists( 'groups_create_group' ) ) {
+			$creator = get_current_user_id();
+			foreach ( PN_Live_Pages::instance()->blueprint_nations() as $slug => $name ) {
+				if ( groups_get_id( 'perfect-' . $slug ) ) {
+					continue;
+				}
+				$gid = groups_create_group( array(
+					'creator_id'  => $creator,
+					'name'        => 'Perfect ' . $name . ' Design Studio',
+					'slug'        => 'perfect-' . $slug,
+					'description' => 'The Design Studio of Perfect ' . $name . ': the Co-Designers who design and finance basic standards of living for everyone in ' . $name . '. The blueprint: ' . home_url( '/blueprints/' . $slug . '/' ),
+					'status'      => 'public',
+				) );
+				if ( $gid ) {
+					groups_update_groupmeta( $gid, 'total_member_count', 1 );
+					groups_update_groupmeta( $gid, 'last_activity', bp_core_current_time() );
+					++$made['groups'];
+				}
+			}
+		}
+		return $made;
+	}
+
+	/** The Design Studio, on Settings > Perfect Nations Live. */
+	public function admin_section() {
+		echo '<h2>The Perfect Nations Design Studio (Co-Designers)</h2>';
+		$done = isset( $_GET['pn-studio'] ) ? sanitize_text_field( wp_unslash( $_GET['pn-studio'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( '' !== $done ) {
+			$p = array_map( 'intval', explode( '-', $done ) );
+			echo '<div class="notice notice-success"><p>Set up: ' . (int) $p[0] . ' profile fields and ' . (int) ( isset( $p[1] ) ? $p[1] : 0 ) . ' nation Design Studios added (those already there were left as they are).</p></div>';
+		}
+		$bp    = function_exists( 'buddypress' );
+		$pm    = function_exists( 'pmpro_hasMembershipLevel' );
+		$level = $this->level();
+		$lobj  = ( $pm && function_exists( 'pmpro_getLevel' ) ) ? pmpro_getLevel( $level ) : null;
+		echo '<p>Co-Designers join by invitation from a Co-Designer and receive the Paid Memberships Pro level named in the manifest (<code>community.level</code> = <strong>' . (int) $level . '</strong>' . ( $lobj ? ', &ldquo;' . esc_html( $lobj->name ) . '&rdquo;' : ', <strong>not found: create a free level with new sign-ups off, then set its id in the manifest</strong>' ) . '). Only Co-Designers and administrators open the Design Studio&rsquo;s pages, post, message or invite.</p>';
+		$rows = array(
+			'BuddyPress'                        => $bp ? 'active' : 'not active (Plugins &gt; Add New &gt; BuddyPress)',
+			'Member invitations'                => ( $bp && function_exists( 'bp_get_members_invitations_allowed' ) ) ? ( bp_get_members_invitations_allowed() ? 'on' : 'off (Settings &gt; BuddyPress &gt; Options)' ) : '&mdash;',
+			'Public registration'               => get_option( 'users_can_register' ) ? 'open (turn off: Settings &gt; General &gt; Membership), so that invitations are the only way in' : 'closed: invitations are the only way in',
+			'Components'                        => $bp ? implode( ', ', array_keys( (array) bp_get_option( 'bp-active-components', array() ) ) ) : '&mdash;',
+			'Co-Designers (with administrators)' => $pm ? (string) count( $this->co_designer_ids() ) : '&mdash;',
+		);
+		echo '<table class="widefat striped" style="max-width:980px"><tbody>';
+		foreach ( $rows as $k => $v ) {
+			echo '<tr><th style="width:280px">' . esc_html( $k ) . '</th><td>' . wp_kses_post( $v ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		if ( $bp ) {
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:12px 0 16px 0">';
+			wp_nonce_field( 'pn_live_studio_setup' );
+			echo '<input type="hidden" name="action" value="pn_live_studio_setup"><button class="button button-primary">Set up the Design Studio</button> <span class="description">Adds the profile fields (Role and organisation, Based in, What I bring to the Design Studio) and one Design Studio for each published blueprint. Safe to press again.</span></form>';
+		}
+	}
+}
+
+PN_Design_Studio::instance();
 
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'pn_live_refresh_event' );
