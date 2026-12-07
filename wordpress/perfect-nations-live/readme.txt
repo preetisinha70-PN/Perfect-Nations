@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.12.1
+Version: 1.13.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,13 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.13.0 (7 December 2026) - The Membership Account page names your level
+- The Membership Account page says, in one card under My Account, the level you are signed in at:
+  Administrator, Co-Designer, Observer, or the level's own name, with one line on what is open to you.
+- Paid Memberships Pro's My Memberships and Order History no longer show there (they read "You do not
+  have an active membership" to an administrator, who holds no level).
+- Works with the [pmpro_account] shortcode and with the Paid Memberships Pro account blocks.
+
 1.12.1 (6 December 2026) - Shades of gold
 - The tiles of nations not yet painted, and their studios' covers, are Earthrise teal with a sun, a
   frond and dots in shades of gold, in place of the many colours.
