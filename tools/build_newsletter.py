@@ -9,8 +9,10 @@ carries its sources.
 v2.4 (7 Dec 2026): five new parts every day (Preeti Sinha, Founder: "Do 3, 4,5 and 7 and 8 everyday", choosing from the
 alternatives to a Wire that reads as one deal after another): In their words (a short quote from an official release,
 credited and linked), The Thread (one paragraph linking the day's deals into a trend), The Instrument, explained (plain
-words on the instrument behind one deal), Coming up (dated events, each with its source) and The League Table (the banks
-that arranged the year's deals on the Perfect Nations(R) Wire, counted by the builder from data/state-of-nations.json).
+words on the instrument behind one deal), Coming up (dated events, each with its source) and The League Table (the
+investment and commercial banks that arranged the year's deals on the Perfect Nations(R) Wire, each with its deals as
+bullets, counted by the builder from data/state-of-nations.json; development banks are left out. The Founder, 7 Dec:
+"bullet point the name of the deals under them, under the name of the bank").
 v2.3 (7 Dec 2026): each ear is an ornate cartouche: a crest of acanthus scrollwork, a palmette and corner rosettes over a
 double Earthrise frame that runs down both sides of the text and closes in a pendant below (Preeti Sinha, Founder: "No ornate
 left and right ears in newsletter masthead?").
@@ -160,9 +162,16 @@ SAME_BANK = {'JPMorgan': 'J.P. Morgan', 'JP Morgan': 'J.P. Morgan', 'J.P.Morgan'
              'BofA Securities': 'Bank of America', 'HSBC Bank': 'HSBC', 'Standard Chartered Bank': 'Standard Chartered'}
 
 
+# development finance institutions are lenders, not arranging banks: they stay out of the League Table
+DFI = ('IFC', 'International Finance Corporation', 'IDB Invest', 'World Bank', 'MIGA', 'AfDB', 'African Development Bank', 'ADB',
+       'Asian Development Bank', 'EBRD', 'EIB', 'BII', 'British International Investment', 'DFC', 'Proparco', 'FMO', 'DEG', 'AIIB',
+       'IsDB', 'CAF', 'Afreximbank', 'TDB', 'NDB')
+
+
 def league(data, year):
-    """The banks that arranged the year's deals on the Perfect Nations(R) Wire, as the issuers published them:
-    [(bank, deals, latest wire item)], most deals first. A bank named only as paying, settlement or fiscal agent, trustee
+    """The investment and commercial banks that arranged the year's deals on the Perfect Nations(R) Wire, as the issuers
+    published them: [(bank, number of deals, the deals newest first)], most deals first. Development finance
+    institutions (DFI) are lenders, not arranging banks, and are left out. A bank named only as paying, settlement or fiscal agent, trustee
     or registrar is not counted as arranging."""
     tally = {}
     for x in data.get('wire') or []:
@@ -176,14 +185,12 @@ def league(data, year):
                 continue
             bank = re.sub(r'\s*\([^)]*\)', '', a).strip()
             bank = SAME_BANK.get(bank, bank)
-            if bank in seen:
+            if bank in DFI or bank in seen:
                 continue
             seen.add(bank)
-            t = tally.setdefault(bank, [0, None])
-            t[0] += 1
-            if t[1] is None or x['date'] > t[1]['date']:
-                t[1] = x
-    return sorted(((b, n, last) for b, (n, last) in tally.items()), key=lambda r: (-r[1], -int(r[2]['date'].replace('-', '')), r[0]))
+            tally.setdefault(bank, []).append(x)
+    rows = [(b, len(xs), sorted(xs, key=lambda x: x['date'], reverse=True)) for b, xs in tally.items()]
+    return sorted(rows, key=lambda r: (-r[1], -int(r[2][0]['date'].replace('-', '')), r[0]))
 
 
 # ---- the pieces of the broadsheet ----------------------------------------------------------------------------------
@@ -376,34 +383,38 @@ def body(spec):
                         INK, HAIR, CAPS, TERRA, e(c.get('nation', '')), SERIF, INK, e(c['what']), SERIF, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
         B.append('</table>')
 
-    # the league table: the banks that arranged the year's deals on the wire
+    # the league table: the investment and commercial banks behind the year's deals, each with its deals
     yr = date.fromisoformat(spec['date']).year
     table = league(data, yr)
     if table:
         n += 1
         B.append(section(n, 'The League Table'))
-        B.append('<p style="margin:0 0 6px;font-family:%s;font-size:15px;font-style:italic;color:%s">The banks that arranged the %d deals on the Perfect Nations&reg; Wire, as the issuers named them.</p>' % (SERIF, TD, yr))
-        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
-        B.append('<tr><td style="padding:4px 8px 4px 0;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">No.</td>'
-                 '<td style="padding:4px 8px;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Bank</td>'
-                 '<td style="padding:4px 8px;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s;text-align:center">Deals</td>'
-                 '<td class="pn-last" style="padding:4px 0 4px 8px;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Latest</td></tr>'
-                 % (INK, CAPS, TD, INK, CAPS, TD, INK, CAPS, TD, INK, CAPS, TD))
+        B.append('<p style="margin:0 0 8px;font-family:%s;font-size:15px;line-height:1.5;font-style:italic;color:%s">The investment and commercial banks that arranged '
+                 'the %d deals on the Perfect Nations&reg; Wire, as the issuers named them, ranked by the number of deals.</p>' % (SERIF, TD, yr))
         rank, prev = 0, None
-        for i, (bank, cnt, last) in enumerate(table[:8]):
+        for i, (bank, cnt, deals) in enumerate(table[:8]):
             if cnt != prev:
                 rank, prev = i + 1, cnt
-            place = ', '.join(last.get('nations') or [last.get('where', '')])
-            B.append('<tr><td valign="top" style="padding:7px 8px 7px 0;border-bottom:1px dotted %s;font-family:%s;font-size:18px;font-weight:700;color:%s">%d</td>'
-                     '<td valign="top" style="padding:7px 8px;border-bottom:1px dotted %s;font-family:%s;font-size:16px;font-weight:700;color:%s">%s</td>'
-                     '<td valign="top" style="padding:7px 8px;border-bottom:1px dotted %s;font-family:%s;font-size:18px;font-weight:700;color:%s;text-align:center">%d</td>'
-                     '<td class="pn-last" valign="top" style="padding:7px 0 7px 8px;border-bottom:1px dotted %s;font-family:%s;font-size:13px;line-height:1.35;color:%s">'
-                     '<a href="%s" style="color:%s">%s</a><br><span style="font-style:italic;color:%s">%s</span></td></tr>'
-                     % (INK, SERIF, EARTH, rank, INK, SERIF, INK, e(bank), INK, SERIF, INK, cnt, INK, SERIF, INK,
-                        e(last['url']), INK, e(place), TD, e(long_date(last['date']).split(' ', 1)[1])))
-        B.append('</table>')
-        B.append('<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">Counted from the lead managers, bookrunners and structuring agents that issuers publish; '
-                 'domestic auctions have no arranger. Banks are named for reference only; none is a partner of Perfect Nations.</p>' % (SERIF, TD))
+            items = ''.join(
+                '<li style="margin:0 0 3px;font-family:%s;font-size:14px;line-height:1.4;color:%s">'
+                '<span style="font-family:%s;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:%s">%s</span> &middot; '
+                '<a href="%s" style="color:%s;text-decoration:none">%s</a> <span style="font-style:italic;color:%s">(%s)</span></li>'
+                % (SERIF, INK, CAPS, TERRA, e(', '.join(x.get('nations') or [x.get('where', '')])), e(x['url']), INK, e(x['title']), TD,
+                   e(long_date(x['date']).split(' ', 1)[1])) for x in deals)
+            B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border-bottom:1px dotted %s"><tr>'
+                     '<td width="34" valign="top" style="width:34px;padding:9px 6px 8px 0;font-family:%s;font-size:20px;font-weight:700;color:%s">%d</td>'
+                     '<td valign="top" style="padding:9px 0 8px">'
+                     '<p style="margin:0 0 4px;font-family:%s;font-size:17px;font-weight:700;color:%s">%s <span style="font-family:%s;font-size:12px;font-weight:700;'
+                     'letter-spacing:.12em;text-transform:uppercase;color:%s">&nbsp;%d deal%s</span></p>'
+                     '<ul style="margin:0;padding:0 0 0 18px">%s</ul></td></tr></table>'
+                     % (INK, SERIF, EARTH, rank, SERIF, INK, e(bank), CAPS, TD, cnt, '' if cnt == 1 else 's', items))
+        rest = [b for b, c, _ in table[8:]]
+        if rest:
+            B.append('<p style="margin:8px 0 0;font-family:%s;font-size:14px;line-height:1.45;color:%s"><strong>Also arranging:</strong> %s.</p>'
+                     % (SERIF, INK, e(', '.join(rest[:-1]) + (' and ' if len(rest) > 1 else '') + rest[-1])))
+        B.append('<p style="margin:8px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">Counted from the lead managers, bookrunners and structuring agents '
+                 'that issuers publish. Development banks that lend alongside them, paying and settlement agents, and domestic auctions (which have no arranger) are '
+                 'not counted. Banks are named for reference only; none is a partner of Perfect Nations.</p>' % (SERIF, TD))
 
     # III. the analysis, in a double-ruled frame
     if spec.get('analysis'):
