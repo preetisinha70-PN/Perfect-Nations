@@ -52,7 +52,7 @@
     },
     "pn-bp-angola": {
       "file": "pages/blueprint-angola.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Angola blueprint",
       "url": "https://perfectnations.com/blueprints/angola/"
     },
@@ -742,7 +742,7 @@
     },
     "pn-bp-algeria": {
       "file": "pages/blueprint-algeria.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Algeria blueprint",
       "url": "https://perfectnations.com/blueprints/algeria/"
     },
@@ -1210,7 +1210,7 @@
     },
     "pn-bp-antigua-and-barbuda": {
       "file": "pages/blueprint-antigua-and-barbuda.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Antigua and Barbuda blueprint",
       "url": "https://perfectnations.com/blueprints/antigua-and-barbuda/"
     },
@@ -1384,7 +1384,7 @@
     },
     "pn-bp-andorra": {
       "file": "pages/blueprint-andorra.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Andorra blueprint",
       "url": "https://perfectnations.com/blueprints/andorra/"
     },
@@ -2208,6 +2208,34 @@
       "title": "Perfect Australia · Perfect Nations Design Studio (root pn-dr-australia): the capital already committed (9 lines), the Living Line (7 standards, priced), the asset ledger (44 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-australia.sealed.json, members set dr-australia). Built by tools/build_data_room.py from data/australia.json and the locked private input (data/vault/private/australia.json.enc).",
       "url": "https://perfectnations.com/blueprints/australia/data-room/",
       "virtual": true
+    },
+    "pn-dr-algeria": {
+      "file": "pages/data-room-algeria.html",
+      "version": "1.7",
+      "title": "Perfect Algeria · Perfect Nations Design Studio (root pn-dr-algeria): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (39 lines) and the PN Pipeline (18 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-algeria.sealed.json, members set dr-algeria). Built by tools/build_data_room.py from data/algeria.json and the locked private input (data/vault/private/algeria.json.enc).",
+      "url": "https://perfectnations.com/blueprints/algeria/data-room/",
+      "virtual": true
+    },
+    "pn-dr-andorra": {
+      "file": "pages/data-room-andorra.html",
+      "version": "1.7",
+      "title": "Perfect Andorra · Perfect Nations Design Studio (root pn-dr-andorra): the capital already committed (5 lines), the Living Line (7 standards, not yet priced), the asset ledger (39 lines) and the PN Pipeline (17 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-andorra.sealed.json, members set dr-andorra). Built by tools/build_data_room.py from data/andorra.json and the locked private input (data/vault/private/andorra.json.enc).",
+      "url": "https://perfectnations.com/blueprints/andorra/data-room/",
+      "virtual": true
+    },
+    "pn-dr-angola": {
+      "file": "pages/data-room-angola.html",
+      "version": "1.7",
+      "title": "Perfect Angola · Perfect Nations Design Studio (root pn-dr-angola): the capital already committed (31 lines), the Living Line (7 standards, priced), the asset ledger (44 lines) and the PN Pipeline (37 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-angola.sealed.json, members set dr-angola). Built by tools/build_data_room.py from data/angola.json and the locked private input (data/vault/private/angola.json.enc).",
+      "url": "https://perfectnations.com/blueprints/angola/data-room/",
+      "virtual": true
+    },
+    "pn-dr-antigua-and-barbuda": {
+      "file": "pages/data-room-antigua-and-barbuda.html",
+      "version": "1.7",
+      "title": "Perfect Antigua and Barbuda · Perfect Nations Design Studio (root pn-dr-antigua-and-barbuda): the capital already committed (11 lines), the Living Line (7 standards, priced), the asset ledger (37 lines) and the PN Pipeline (21 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-antigua-and-barbuda.sealed.json, members set dr-antigua-and-barbuda). Built by tools/build_data_room.py from data/antigua-and-barbuda.json and the locked private input (data/vault/private/antigua-and-barbuda.json.enc).",
+      "url": "https://perfectnations.com/blueprints/antigua-and-barbuda/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2376,6 +2404,66 @@
         6
       ],
       "about": "The whole of Perfect Australia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-algeria": {
+      "file": "data/vault/dr-algeria.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Algeria. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-andorra": {
+      "file": "data/vault/dr-andorra.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Andorra. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-angola": {
+      "file": "data/vault/dr-angola.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Angola. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-antigua-and-barbuda": {
+      "file": "data/vault/dr-antigua-and-barbuda.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Antigua and Barbuda. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
