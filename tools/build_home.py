@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
-VERSION = '16.16'  # 16.16: the Cup carries the Vision and Mission of 5 Dec 2026 (home-cup v1.5); the platform tiles read BASE, not BASE 1 to 7, and "A market in each" (home-platform v1.7); Imagine ends "stands above the Living Line" (home-imagine v2.2) (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 16.15: 16.15: the Cup carries the new Vision and Mission, and What we mean by development finance (home-cup v1.4; Preeti Sinha, Founder, 5 Dec 2026).  # 16.14: no deal circles on the planet (hero v9.5; Preeti Sinha, Founder, 4 Dec 2026: 'Remove the circles from the globe in the hero homepage as one cannot click on the circles')  # 16.13: the Perfect Nations(R) Wire in place of the newswire and the Capital Wire (home-newswire v1.6, home-capital-wire v2.3; Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 16.12: a deal read by a Perfect Nations Analysis says Analysis No. N on the newswire and the deal card (home-newswire v1.5, hero v9.4; State of Nations v12.0, Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
+VERSION = '16.17'  # 16.17: Perfect States in old navy, with 50 stars that light in gold for the open state blueprints and the stripes along its foot (home-blueprints v7.6; Preeti Sinha, Founder, 6 Dec 2026: "Make the Perfect States USA band in old navy blue and make it a little bit more interesting"); the Convenor reads "Convening the nations that know the gap and the capital that can close it" and "One nation, one deal, one gap closed at a time" (home-convenor v1.3; 6 Dec 2026: "There is no accord").  # 16.16: the Cup carries the Vision and Mission of 5 Dec 2026 (home-cup v1.5); the platform tiles read BASE, not BASE 1 to 7, and "A market in each" (home-platform v1.7); Imagine ends "stands above the Living Line" (home-imagine v2.2) (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 16.15: 16.15: the Cup carries the new Vision and Mission, and What we mean by development finance (home-cup v1.4; Preeti Sinha, Founder, 5 Dec 2026).  # 16.14: no deal circles on the planet (hero v9.5; Preeti Sinha, Founder, 4 Dec 2026: 'Remove the circles from the globe in the hero homepage as one cannot click on the circles')  # 16.13: the Perfect Nations(R) Wire in place of the newswire and the Capital Wire (home-newswire v1.6, home-capital-wire v2.3; Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 16.12: a deal read by a Perfect Nations Analysis says Analysis No. N on the newswire and the deal card (home-newswire v1.5, hero v9.4; State of Nations v12.0, Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: Return in every homepage search opens every deal and mention of the words typed (/search/?q=), never only the blueprint (hero v9.3, home-platform v1.6, Nations Menu v3.3; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.10: Perfect States is one slim row again, with a small flag: the 50 state chips leave the homepage, every state stays on perfectstates.com (home-blueprints v7.5; Preeti Sinha, Founder, 2 Dec 2026: "make the section about the 50 states much slimmer like it used to be")
 # 16.9: Membership on the homepage is one bright gold band that opens /membership/; the portal cards and sign-up buttons leave the homepage (home-membership v2.0; Preeti Sinha, Founder, 2 Dec 2026)
 # 16.8: Membership has two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year or US$149 a month, one person), with a Founding Member offer (home-membership v1.6; Preeti Sinha, Founder, 2 Dec 2026)
@@ -374,6 +374,29 @@ def write_concept():
     return no, c['title']
 
 
+def us_stars(n, total=50):
+    """v16.17: 50 stars in two staggered rows, as on the canton of the flag; the first n (the open state
+    blueprints) carry the class on and light in gold. --i orders them left to right for the lighting."""
+    import math
+    pts = []
+    for k in range(10):
+        r = 4.0 if k % 2 == 0 else 1.62
+        a = math.radians(-90 + 36 * k)
+        pts.append('%.2f %.2f' % (r * math.cos(a), r * math.sin(a)))
+    star = 'M' + 'L'.join(pts) + 'Z'
+    cols = (total + 1) // 2
+    uses = []
+    for i in range(total):
+        c, row = divmod(i, 2)
+        x = 5 + 10 * c + 5 * row
+        y = 5 + 10 * row
+        cls = ' class="on"' if i < n else ''
+        uses.append('<use href="#pnfbStar" x="%d" y="%d"%s style="--i:%d"/>' % (x, y, cls, i))
+    w = 10 * cols + 10
+    return ('<svg class="pnfb-us__stars" viewBox="0 0 %d 20" aria-hidden="true" focusable="false">'
+            '<defs><path id="pnfbStar" d="%s"/></defs>%s</svg>' % (w, star, ''.join(uses)))
+
+
 def write_states():
     """v16.3: the number of American states with an open blueprint (pn-us-<state> in pages/manifest.json).
     v16.5: also the flag of the United States (drawn to scale by tools/us_extras.py) and the open states as flag chips.
@@ -389,6 +412,8 @@ def write_states():
     code = part.read_text(encoding='utf-8')
     code = put(code, 'US-OPEN', str(n), inline=True)
     code = put(code, 'US-FLAG', us_extras.us_flag('pnfb-us__svg'), inline=True)
+    if '<!-- GENERATED:US-STARS' in code:  # v16.17: the 50 stars of the old navy row, gold for the open states
+        code = put(code, 'US-STARS', us_stars(n), inline=True)
     if '<!-- GENERATED:US-STATES' in code:  # v16.10: the slim row carries no state chips; the list returns only if its marker does
         code = put(code, 'US-STATES', chips, inline=True)
     part.write_text(code, encoding='utf-8')
