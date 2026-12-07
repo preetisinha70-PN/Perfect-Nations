@@ -3,11 +3,12 @@
   "name": "Virginia",
   "abbr": "VA",
   "fips": "51",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-07",
   "about": "The blueprint of Virginia (perfectstates.com/virginia/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/virginia/ and data/us-states.json. No figure is estimated.",
   "notes": [
-    "v1.0: Perfect Virginia, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+    "v1.0: Perfect Virginia, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
+    "v1.1: the Daily Steward, 7 Dec 2026: the Revenue Stabilization Fund $2.88bn (close of fiscal 2025) to $3.00bn (June 2026), and the Revenue Reserve Fund $1.87bn to $1.26bn (preliminary; Secretary of Finance, 19 August 2026)."
   ],
   "hero": {
     "eyebrow": "Perfect Virginia · Perfect States",
@@ -47,10 +48,10 @@
         "lead": true
       },
       {
-        "figure": "$2.88bn",
+        "figure": "$3.00bn",
         "money": true,
         "name": "The rainy day fund",
-        "line": "The Revenue Stabilization Fund at the close of fiscal 2025, with a further $1.87bn held in the Revenue Reserve Fund.",
+        "line": "The Revenue Stabilization Fund at the close of fiscal 2026 (preliminary), with a further $1.26bn held in the Revenue Reserve Fund.",
         "src": "va_rsf"
       },
       {
@@ -281,9 +282,9 @@
       "short": "CMS, 2025"
     },
     "va_rsf": {
-      "label": "Virginia House Appropriations Committee staff, Revenue Stabilization and Revenue Reserve Funds (14 January 2026): Revenue Stabilization Fund balance of $2,882.2 million and Revenue Reserve Fund balance of $1,867.1 million at the close of fiscal 2025",
-      "url": "https://hac.virginia.gov/wp-content/uploads/2026/01/2-Revenue-Reserves-1.pdf",
-      "short": "House Appropriations Committee, 2026"
+      "label": "Virginia Secretary of Finance, Review of General Fund Revenues and the Virginia Economy for Fiscal Year 2026, to the Joint Money Committees (19 August 2026): Revenue Stabilization Fund June 2026 ending balance of $3,000,618,011 (appendix) and Revenue Reserve Fund balance of $1,257,430 thousand (slide 14, preliminary General Fund balance sheet)",
+      "url": "https://sfac.virginia.gov/pdf/committee_meeting_presentations/2026/Interim%20Meetings%202026/August%20Joint%20Money/JMC%20Aug%202026_08_19%20%28WEB%20POST%29.pdf",
+      "short": "Secretary of Finance, 2026"
     },
     "va_dof": {
       "label": "Virginia Department of Forestry, State Forests: the Department manages 26 state forests totaling 75,785 acres",

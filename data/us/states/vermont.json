@@ -3,11 +3,12 @@
   "name": "Vermont",
   "abbr": "VT",
   "fips": "50",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-07",
   "about": "The blueprint of Vermont (perfectstates.com/vermont/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/vermont/ and data/us-states.json. No figure is estimated.",
   "notes": [
-    "v1.0: Perfect Vermont, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+    "v1.0: Perfect Vermont, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
+    "v1.1: the Daily Steward, 7 Dec 2026: the teachers’ and employees’ pension funds $6.1bn (30 June 2025) to $6.9bn (30 June 2026; State Treasurer’s actuarial valuation reports, October 2026)."
   ],
   "hero": {
     "eyebrow": "Perfect Vermont · Perfect States",
@@ -21,8 +22,8 @@
         "src": "gdp"
       },
       {
-        "value": "$6.1bn",
-        "label": "The State’s teachers’ and employees’ pension funds, 30 June 2025",
+        "value": "$6.9bn",
+        "label": "The State’s teachers’ and employees’ pension funds, 30 June 2026",
         "money": true,
         "src": "vt_pension"
       },
@@ -39,7 +40,7 @@
     "line": "Each belongs to Vermonters today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$6.1bn",
+        "figure": "$6.9bn",
         "money": true,
         "name": "The pension funds",
         "line": "The Vermont State Teachers’ and State Employees’ Retirement Systems, invested by the Vermont Pension Investment Commission.",
@@ -285,9 +286,9 @@
       "short": "CMS, 2025"
     },
     "vt_pension": {
-      "label": "Vermont Joint Fiscal Office, FY25 VSERS and VSTRS Pension Update (19 November 2025): market value of assets on 30 June 2025 of $2,944,071,035 (State Employees) and $3,125,986,373 (State Teachers)",
-      "url": "https://ljfo.vermont.gov/assets/Subjects/Presentations-and-Analysis/FY25-VSERS_and_VSTRS_Pension_Update.pdf",
-      "short": "Vermont JFO, 2025"
+      "label": "Vermont State Treasurer, actuarial valuation reports as of 30 June 2026 (Segal, October 2026): market value of assets on 30 June 2026 of $3,586,002,603 (State Teachers’ Retirement System, 16 October 2026) and $3,354,983,960 (State Employees’ Retirement System, 19 October 2026), together $6,940,986,563",
+      "url": "https://www.vermonttreasurer.gov/sites/treasurer/files/documents/14794%20-%20VSTRS%206_30_2026%20Valuation%20Report.pdf",
+      "short": "Vermont Treasurer, 2026"
     },
     "vt_fpr": {
       "label": "Vermont Department of Forests, Parks and Recreation, State Lands Management: the Agency of Natural Resources owns approximately 360,000 acres of land in 200 towns",

@@ -3,11 +3,12 @@
   "name": "Tennessee",
   "abbr": "TN",
   "fips": "47",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-07",
   "about": "The blueprint of Tennessee (perfectstates.com/tennessee/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/tennessee/ and data/us-states.json. No figure is estimated.",
   "notes": [
-    "v1.0: Perfect Tennessee, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+    "v1.0: Perfect Tennessee, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
+    "v1.1: the Daily Steward, 7 Dec 2026: the Tennessee Consolidated Retirement System $74.9bn (30 June 2025) to $83.4bn (30 June 2026; Tennessee Treasury, 13 October 2026), with the fiscal 2026 return of 14.18%."
   ],
   "hero": {
     "eyebrow": "Perfect Tennessee · Perfect States",
@@ -21,8 +22,8 @@
         "src": "gdp"
       },
       {
-        "value": "$74.9bn",
-        "label": "The Tennessee Consolidated Retirement System, 30 June 2025",
+        "value": "$83.4bn",
+        "label": "The Tennessee Consolidated Retirement System, 30 June 2026",
         "money": true,
         "src": "tcrs"
       },
@@ -39,10 +40,10 @@
     "line": "Each belongs to Tennesseans today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$74.9bn",
+        "figure": "$83.4bn",
         "money": true,
         "name": "The pension fund",
-        "line": "The Tennessee Consolidated Retirement System, invested for teachers, state and local workers, with a 10.2% return in fiscal 2025.",
+        "line": "The Tennessee Consolidated Retirement System, invested for teachers, state and local workers, with a 14.18% return in fiscal 2026.",
         "src": "tcrs",
         "lead": true
       },
@@ -289,9 +290,9 @@
       "short": "HUD, 2025"
     },
     "tcrs": {
-      "label": "Tennessee Department of Treasury, Tennessee Consolidated Retirement System reports strong 10.2% investment return for FY25: total assets of $74.9 billion at 30 June 2025",
-      "url": "https://treasury.tn.gov/tennessee-consolidated-retirement-system-reports-strong-102-investment-return-for-fy25",
-      "short": "Tennessee Treasury, 2025"
+      "label": "Tennessee Department of Treasury, Tennessee Consolidated Retirement System reports strong 14.18% investment return for FY26 (13 October 2026): total value of the TCRS portfolio of $83.4 billion at 30 June 2026",
+      "url": "https://treasury.tn.gov/tennessee-consolidated-retirement-system-reports-strong-1418-investment-return-for-fy26",
+      "short": "Tennessee Treasury, 2026"
     },
     "tn_session": {
       "label": "Office of the Governor of Tennessee, Gov. Lee marks the close of the 2026 legislative session (23 April 2026): $20 million to the Rainy Day Fund, bringing reserves to more than $2.2 billion; $125 million for targeted capital projects expanding Rural Health Transformation Program models; $20.5 million for Rural Health Clinics; $20 million to the Tennessee Housing Development Agency for workforce housing; $15 million for the Rural Development Fund",

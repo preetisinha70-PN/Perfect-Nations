@@ -3,11 +3,12 @@
   "name": "South Dakota",
   "abbr": "SD",
   "fips": "46",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-07",
   "about": "The blueprint of South Dakota (perfectstates.com/south-dakota/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/south-dakota/ and data/us-states.json. No figure is estimated.",
   "notes": [
-    "v1.0: Perfect South Dakota, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
+    "v1.0: Perfect South Dakota, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
+    "v1.1: the Daily Steward, 7 Dec 2026: South Dakota Investment Council fair values moved from 30 June 2026 to 30 September 2026 (unaudited): Retirement System $16.4bn to $16.2bn, Education Enhancement Trust $842.5m to $813.5m, School and Public Lands $457.8m to $458.7m, Dakota Cement Trust $392.3m to $392.6m."
   ],
   "hero": {
     "eyebrow": "Perfect South Dakota · Perfect States",
@@ -21,8 +22,8 @@
         "src": "gdp"
       },
       {
-        "value": "$16.4bn",
-        "label": "The South Dakota Retirement System, 30 June 2026",
+        "value": "$16.2bn",
+        "label": "The South Dakota Retirement System, 30 September 2026",
         "money": true,
         "src": "sdic"
       },
@@ -39,7 +40,7 @@
     "line": "Each belongs to South Dakotans today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$16.4bn",
+        "figure": "$16.2bn",
         "money": true,
         "name": "The public retirement fund",
         "line": "The South Dakota Retirement System, invested by the South Dakota Investment Council for teachers and public employees across the State.",
@@ -47,21 +48,21 @@
         "lead": true
       },
       {
-        "figure": "$842.5m",
+        "figure": "$813.5m",
         "money": true,
         "name": "The Education Enhancement Trust",
         "line": "A permanent trust fund held for South Dakota’s students, invested by the South Dakota Investment Council.",
         "src": "sdic"
       },
       {
-        "figure": "$457.8m",
+        "figure": "$458.7m",
         "money": true,
         "name": "The school and public lands fund",
         "line": "The permanent fund of the State’s school and public lands, invested for South Dakota’s public schools.",
         "src": "sdic"
       },
       {
-        "figure": "$392.3m",
+        "figure": "$392.6m",
         "money": true,
         "name": "The Dakota Cement Trust",
         "line": "A permanent State trust invested by the South Dakota Investment Council, earning for the State every year.",
@@ -278,8 +279,8 @@
       "short": "HUD, 2025"
     },
     "sdic": {
-      "label": "South Dakota Investment Council, Assets Managed as of 30 June 2026: South Dakota Retirement System $16,384.6 million, Education Enhancement Trust $842.5 million, School and Public Lands $457.8 million, Dakota Cement Trust $392.3 million, total $21,615.8 million",
-      "url": "https://sdic.sd.gov/docs/Assets-Managed-asof_09-14-26.pdf",
+      "label": "South Dakota Investment Council, Returns and Fair Values, fiscal year to date as of 30 September 2026 (unaudited): South Dakota Retirement System $16,248,406,022, Education Enhancement Trust $813,540,715, School and Public Lands $458,689,229, Dakota Cement Trust $392,568,860",
+      "url": "https://sdic.sd.gov/assets/performance-update.aspx",
       "short": "SD Investment Council, 2026"
     },
     "rht": {
