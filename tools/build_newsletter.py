@@ -6,6 +6,11 @@ me for approval." Each issue is drawn only from data/state-of-nations.json (the 
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
 carries its sources.
 
+v2.4 (7 Dec 2026): five new parts every day (Preeti Sinha, Founder: "Do 3, 4,5 and 7 and 8 everyday", choosing from the
+alternatives to a Wire that reads as one deal after another): In their words (a short quote from an official release,
+credited and linked), The Thread (one paragraph linking the day's deals into a trend), The Instrument, explained (plain
+words on the instrument behind one deal), Coming up (dated events, each with its source) and The League Table (the banks
+that arranged the year's deals on the Perfect Nations(R) Wire, counted by the builder from data/state-of-nations.json).
 v2.3 (7 Dec 2026): each ear is an ornate cartouche: a crest of acanthus scrollwork, a palmette and corner rosettes over a
 double Earthrise frame that runs down both sides of the text and closes in a pendant below (Preeti Sinha, Founder: "No ornate
 left and right ears in newsletter masthead?").
@@ -37,6 +42,13 @@ SPEC.json holds the editorial choices of the day:
      "portrait": "bulgaria",           nation slug for the Nation Portrait (optional)
      "portrait_note": "one sentence",  (optional)
      "where": {"130": "Kazakhstan, Kyrgyzstan"},  (optional: names for a note filed under "Four nations")
+     "words": {"quote": "15 words or fewer, exactly as published", "who": "Name", "role": "title, institution",
+               "source": "the publisher", "url": "the page the quote is read on", "deal": 121},
+     "thread": {"head": "a short headline", "text": "one paragraph, 110 words or fewer, only from the Deal Notes' facts",
+                "deals": [122, 124]},
+     "explainer": {"term": "Counter-guarantee", "text": "70 words or fewer, plain language", "deal": 130},
+     "coming": [{"date": "2026-12-10", "nation": "Kenya", "what": "one line", "source": "publisher", "url": "..."}],
+                                       (dated events after the issue date, each read on its source; up to 6)
      "subject": "the email subject",   (optional)
      "draft_id": 19289}                (optional: the WordPress draft, linked from the approval copy)
 
@@ -70,7 +82,7 @@ PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 EARTH, EARTH_DEEP, TERRA, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#8A3A22', '#7E5A0C', '#C9A13F', '#CFC2A4'
 SERIF = "Georgia,'Times New Roman',serif"
 CAPS = "'Barlow Condensed','Arial Narrow',sans-serif"
-ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 PRIMARY = ('iadb.org', 'adb.org', 'afdb.org', 'eib.org', 'ebrd.com', 'ifc.org', 'worldbank.org', 'imf.org', 'aiib.org',
            'isdb.org', 'ndb.int', 'gov', 'gob', 'gouv', 'europa.eu', 'un.org', 'finance.gov.mv')
@@ -116,6 +128,64 @@ def long_date(iso):
     return '%s %d %s %d' % (d.strftime('%A'), d.day, d.strftime('%B'), d.year)
 
 
+def words(t):
+    return len(re.findall(r"[\w\u2019'%$\u20ac\u00a3.,-]+", t))
+
+
+def check_spec(spec):
+    """Refuse an issue whose new parts break the rules: a quote over 15 words, a long thread or explainer, an undated event."""
+    w = spec.get('words')
+    if w:
+        for k in ('quote', 'who', 'source', 'url'):
+            if not w.get(k):
+                sys.exit('words.%s is missing' % k)
+        if words(w['quote']) > 15:
+            sys.exit('In their words: the quote has %d words; 15 at most.' % words(w['quote']))
+        if '"' in w['quote']:
+            sys.exit('In their words: no straight quotation marks inside the quote.')
+    t = spec.get('thread')
+    if t and words(t.get('text', '')) > 110:
+        sys.exit('The Thread: %d words; 110 at most.' % words(t['text']))
+    x = spec.get('explainer')
+    if x and words(x.get('text', '')) > 70:
+        sys.exit('The Instrument, explained: %d words; 70 at most.' % words(x['text']))
+    for c in spec.get('coming') or []:
+        date.fromisoformat(c['date'])
+        if not c.get('url') or not c.get('what'):
+            sys.exit('Coming up: every event needs what and url.')
+
+
+NOT_ARRANGING = ('paying agent', 'settlement agent', 'fiscal agent', 'trustee', 'registrar', 'listing agent', 'calculation agent')
+SAME_BANK = {'JPMorgan': 'J.P. Morgan', 'JP Morgan': 'J.P. Morgan', 'J.P.Morgan': 'J.P. Morgan', 'Citigroup': 'Citi',
+             'BofA Securities': 'Bank of America', 'HSBC Bank': 'HSBC', 'Standard Chartered Bank': 'Standard Chartered'}
+
+
+def league(data, year):
+    """The banks that arranged the year's deals on the Perfect Nations(R) Wire, as the issuers published them:
+    [(bank, deals, latest wire item)], most deals first. A bank named only as paying, settlement or fiscal agent, trustee
+    or registrar is not counted as arranging."""
+    tally = {}
+    for x in data.get('wire') or []:
+        if not str(x.get('date', '')).startswith(str(year)):
+            continue
+        seen = set()
+        for a in x.get('arrangers') or []:
+            a = (a or '').strip()
+            role = (re.search(r'\(([^)]*)\)', a) or [None, ''])[1].lower()
+            if not a or a.lower().startswith('not published') or any(r in role for r in NOT_ARRANGING):
+                continue
+            bank = re.sub(r'\s*\([^)]*\)', '', a).strip()
+            bank = SAME_BANK.get(bank, bank)
+            if bank in seen:
+                continue
+            seen.add(bank)
+            t = tally.setdefault(bank, [0, None])
+            t[0] += 1
+            if t[1] is None or x['date'] > t[1]['date']:
+                t[1] = x
+    return sorted(((b, n, last) for b, (n, last) in tally.items()), key=lambda r: (-r[1], -int(r[2]['date'].replace('-', '')), r[0]))
+
+
 # ---- the pieces of the broadsheet ----------------------------------------------------------------------------------
 def button(text, url):
     return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0"><tr>'
@@ -139,6 +209,7 @@ def kicker(text):
 
 
 def body(spec):
+    check_spec(spec)
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
@@ -226,6 +297,33 @@ def body(spec):
     B.append('<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p>' % (SERIF, TD, e(s_url), TD, e(s_name)))
     B.append(button('Read the Deal Note', href(lead)))
 
+    # in their words: a short quote from the official release, credited and linked
+    w = spec.get('words')
+    if w:
+        who = e(w['who']) + ((', ' + e(w['role'])) if w.get('role') else '')
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr>'
+                 '<td style="border-top:3px double %s;border-bottom:1px solid %s;padding:12px 6px 12px;text-align:center">'
+                 '<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">In their words</p>'
+                 '<p class="pn-q" style="margin:0;font-family:%s;font-size:25px;line-height:1.3;font-style:italic;color:%s">'
+                 '<span style="color:%s;font-size:34px;line-height:0">&ldquo;</span>%s<span style="color:%s;font-size:34px;line-height:0">&rdquo;</span></p>'
+                 '<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
+                 '<p style="margin:2px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s"><a href="%s" style="color:%s">%s</a>%s</p></td></tr></table>'
+                 % (INK, INK, CAPS, TERRA, SERIF, INK, EARTH, e(w['quote']), EARTH, CAPS, INK, who, SERIF, TD, e(w['url']), TD, e(w['source']),
+                    (' &middot; <a href="%s" style="color:%s">Deal Note &rarr;</a>' % (e(href(by[int(w['deal'])])), EARTH)) if w.get('deal') and int(w['deal']) in by else ''))
+
+    # the thread: the day's deals, read together
+    t = spec.get('thread')
+    if t:
+        n += 1
+        B.append(section(n, 'The Thread'))
+        if t.get('head'):
+            B.append('<p class="pn-h2" style="margin:0 0 8px;font-family:%s;font-size:24px;line-height:1.2;font-weight:700;color:%s">%s</p>' % (SERIF, INK, e(t['head'])))
+        B.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.65;color:%s">%s</p>' % (SERIF, INK, e(t['text'])))
+        links = [by[int(x)] for x in t.get('deals') or [] if int(x) in by]
+        if links:
+            B.append('<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">The Deal Notes: %s</p>'
+                     % (SERIF, TD, ' &middot; '.join('<a href="%s" style="color:%s">%s</a>' % (e(href(d)), EARTH, e(where(d) or d['title'])) for d in links)))
+
     # II. the wire
     if wire:
         n += 1
@@ -245,6 +343,67 @@ def body(spec):
                      % (INK, SERIF, EARTH, place, INK, HAIR, CAPS, TERRA, MONEY, SERIF, e(money(d['figure'])), e(kind),
                         SERIF, INK, e(href(d)), INK, e(d['title']), SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH))
         B.append('</table>')
+
+    # the instrument, explained: a glossary card
+    x = spec.get('explainer')
+    if x:
+        n += 1
+        B.append(section(n, 'The Instrument, Explained'))
+        seen = by.get(int(x['deal'])) if x.get('deal') else None
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#EFE6D0;border-left:4px solid %s"><tr><td style="padding:14px 16px">'
+                 '<p style="margin:0 0 6px;font-family:%s;font-size:22px;font-weight:700;color:%s">%s</p>'
+                 '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>%s</td></tr></table>'
+                 % (EARTH, SERIF, EARTH, e(x['term']), SERIF, INK, e(x['text']),
+                    ('<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Seen today: <a href="%s" style="color:%s">%s</a></p>'
+                     % (SERIF, TD, e(href(seen)), EARTH, e(seen['title']))) if seen else ''))
+
+    # coming up: dated events after the issue date, each with its source
+    cs = sorted((c for c in spec.get('coming') or [] if c['date'] > spec['date']), key=lambda c: c['date'])[:6]
+    if cs:
+        n += 1
+        B.append(section(n, 'Coming Up'))
+        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
+        for c in cs:
+            dd = date.fromisoformat(c['date'])
+            B.append('<tr><td width="64" valign="top" style="width:64px;padding:9px 10px 9px 0;border-bottom:1px dotted %s;text-align:center">'
+                     '<p style="margin:0;font-family:%s;font-size:24px;line-height:1;font-weight:700;color:%s">%d</p>'
+                     '<p style="margin:2px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p></td>'
+                     '<td valign="top" style="padding:9px 0 9px 12px;border-bottom:1px dotted %s;border-left:1px solid %s">'
+                     '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
+                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.4;color:%s">%s</p>'
+                     '<p style="margin:2px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p></td></tr>'
+                     % (INK, SERIF, EARTH, dd.day, CAPS, TERRA, dd.strftime('%b %Y').upper() if dd.year != date.fromisoformat(spec['date']).year else dd.strftime('%b').upper(),
+                        INK, HAIR, CAPS, TERRA, e(c.get('nation', '')), SERIF, INK, e(c['what']), SERIF, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
+        B.append('</table>')
+
+    # the league table: the banks that arranged the year's deals on the wire
+    yr = date.fromisoformat(spec['date']).year
+    table = league(data, yr)
+    if table:
+        n += 1
+        B.append(section(n, 'The League Table'))
+        B.append('<p style="margin:0 0 6px;font-family:%s;font-size:15px;font-style:italic;color:%s">The banks that arranged the %d deals on the Perfect Nations&reg; Wire, as the issuers named them.</p>' % (SERIF, TD, yr))
+        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
+        B.append('<tr><td style="padding:4px 8px 4px 0;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">No.</td>'
+                 '<td style="padding:4px 8px;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Bank</td>'
+                 '<td style="padding:4px 8px;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s;text-align:center">Deals</td>'
+                 '<td class="pn-last" style="padding:4px 0 4px 8px;border-bottom:1px solid %s;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Latest</td></tr>'
+                 % (INK, CAPS, TD, INK, CAPS, TD, INK, CAPS, TD, INK, CAPS, TD))
+        rank, prev = 0, None
+        for i, (bank, cnt, last) in enumerate(table[:8]):
+            if cnt != prev:
+                rank, prev = i + 1, cnt
+            place = ', '.join(last.get('nations') or [last.get('where', '')])
+            B.append('<tr><td valign="top" style="padding:7px 8px 7px 0;border-bottom:1px dotted %s;font-family:%s;font-size:18px;font-weight:700;color:%s">%d</td>'
+                     '<td valign="top" style="padding:7px 8px;border-bottom:1px dotted %s;font-family:%s;font-size:16px;font-weight:700;color:%s">%s</td>'
+                     '<td valign="top" style="padding:7px 8px;border-bottom:1px dotted %s;font-family:%s;font-size:18px;font-weight:700;color:%s;text-align:center">%d</td>'
+                     '<td class="pn-last" valign="top" style="padding:7px 0 7px 8px;border-bottom:1px dotted %s;font-family:%s;font-size:13px;line-height:1.35;color:%s">'
+                     '<a href="%s" style="color:%s">%s</a><br><span style="font-style:italic;color:%s">%s</span></td></tr>'
+                     % (INK, SERIF, EARTH, rank, INK, SERIF, INK, e(bank), INK, SERIF, INK, cnt, INK, SERIF, INK,
+                        e(last['url']), INK, e(place), TD, e(long_date(last['date']).split(' ', 1)[1])))
+        B.append('</table>')
+        B.append('<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">Counted from the lead managers, bookrunners and structuring agents that issuers publish; '
+                 'domestic auctions have no arranger. Banks are named for reference only; none is a partner of Perfect Nations.</p>' % (SERIF, TD))
 
     # III. the analysis, in a double-ruled frame
     if spec.get('analysis'):
@@ -310,7 +469,9 @@ def body(spec):
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
             'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
-            'portrait': spec.get('portrait'), 'nations': nations}
+            'portrait': spec.get('portrait'), 'nations': nations, 'words': spec.get('words'), 'thread': spec.get('thread'),
+            'explainer': (spec.get('explainer') or {}).get('term'), 'coming': spec.get('coming') or [],
+            'league': [[b, c] for b, c, _ in league(data, date.fromisoformat(spec['date']).year)[:8]]}
     return ''.join(B), meta, lead
 
 
@@ -320,7 +481,7 @@ def build(spec):
              '<meta name="color-scheme" content="light"><title>%s</title>'
              '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
              '<style>@media (max-width:620px){.pn-p{padding:14px 14px 20px!important}.pn-flag{font-size:34px!important;letter-spacing:-.5px!important}'
-             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}}</style></head>'
+             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}.pn-q{font-size:21px!important}.pn-last{font-size:12px!important}}</style></head>'
              '<body style="margin:0;padding:0;background:%s">'
              '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
              % (e(meta['title']), DESK, e(lead['standfirst'][:180]), sheet))
