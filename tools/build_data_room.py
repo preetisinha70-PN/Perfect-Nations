@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.4'  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.5'  # 1.5: one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'

@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE DATA ROOM - Barbados - v1.4 - 2026-12-03
+PERFECT NATIONS - THE DATA ROOM - Barbados - v1.5 - 2026-12-06
 Served live from GitHub (pages/data-room-barbados.html) by the Perfect Nations Live Pages plugin on
 /blueprints/barbados/data-room/, in place of the Custom HTML block whose root id is pn-dr-barbados. BUILT by
 tools/build_data_room.py from src/data-room.html, the design of src/standard.html, the nation file
@@ -452,7 +452,7 @@ body.admin-bar #pn-dr-barbados .st-tabs{ top:32px; }
       </div>
       <div class="dr-rt" aria-labelledby="dr-rt-h"><p class="dr-rt__h" id="dr-rt-h">Sovereign credit ratings</p><ul><li><p class="dr-rt__a">Fitch Ratings</p><p class="dr-rt__r"><b>B+</b><em>&#8599; Positive<span class="dr-rt__o"> outlook</span></em></p><p class="dr-rt__d">Affirmed &#183; 5 October 2026</p><a class="dr-rt__s" href="https://www.investing.com/news/stock-market-news/fitch-affirms-barbados-at-b-with-positive-outlook-as-fiscal-metrics-improve-4932785" target="_blank" rel="noopener" title="Fitch Ratings, rating action of 5 October 2026, as reported by Investing.com">Source</a></li><li><p class="dr-rt__a">Moody&#8217;s Ratings</p><p class="dr-rt__r"><b>B2</b><em>&#8594; Stable<span class="dr-rt__o"> outlook</span></em></p><p class="dr-rt__d">Upgraded from B3 &#183; 14 April 2025</p><a class="dr-rt__s" href="https://www.businessbarbados.com/post/moodys-ratings-upgrades-barbados-to-b2-from-b3" target="_blank" rel="noopener" title="Moody&#8217;s Ratings, announcement of 14 April 2025, as published by Business Barbados">Source</a></li><li><p class="dr-rt__a">S&amp;P Global Ratings</p><p class="dr-rt__r"><b>B+</b><em>&#8594; Stable<span class="dr-rt__o"> outlook</span></em></p><p class="dr-rt__d">Upgraded from B &#183; 24 October 2025</p><a class="dr-rt__s" href="https://www.alacrastore.com/s-and-p-credit-research/Barbados-2921526" target="_blank" rel="noopener" title="S&amp;P Global Ratings, Research Update: Barbados Long-Term Rating Raised To &#8216;B+&#8217; From &#8216;B&#8217; On Stronger Governance; Outlook Is Stable, 24 October 2025">Source</a></li></ul><p class="dr-rt__n">Investment grade begins at BBB&#8722; at Fitch and S&amp;P, and at Baa3 at Moody&#8217;s.</p></div>
       <div class="st-kpis"><div class="st-kpi"><b>30</b><span>lines of capital already committed, each with its source</span></div><div class="st-kpi"><b>7</b><span>standards on the Living Line, with the cost and the Gap for each</span></div><div class="st-kpi"><b>29</b><span>assets in the asset ledger, in 8 classes</span></div><div class="st-kpi"><b>23</b><span>deals for Barbados in the PN Pipeline, and 11 peer deals to price the next one against</span></div></div>
-      <p class="st-asof">Record as of 3 December 2026. Each amount as its source states it. Not investment advice.</p>
+      <p class="st-asof">Record as of 6 December 2026. Each amount as its source states it. Not investment advice.</p>
     </div>
   </header>
 
@@ -736,9 +736,14 @@ body.admin-bar #pn-dr-barbados .st-tabs{ top:32px; }
         cx.lineWidth = i % 4 === 0 ? 1.2 : 1;
         cx.stroke();
       }
+      /* the lines fade to clear at their left edge, so the Earthrise ground shows through unchanged (Preeti Sinha,
+         Founder, 6 Dec 2026: "Make it a uniform color"). They were painted over in flat Earthrise, which showed as a
+         lighter panel with a straight edge on the deeper ground. */
+      cx.globalCompositeOperation = 'destination-out';
       var g = cx.createLinearGradient(0, 0, w * 0.45, 0);
-      g.addColorStop(0, 'rgba(11,61,69,1)'); g.addColorStop(1, 'rgba(11,61,69,0)');
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       cx.fillStyle = g; cx.fillRect(0, 0, w * 0.45, h);
+      cx.globalCompositeOperation = 'source-over';
     }
     function loop(t) { if (!run || !seen) { raf = 0; return; } draw(t); raf = requestAnimationFrame(loop); }
     function go() { if (!raf && run && seen && !still) { raf = requestAnimationFrame(loop); } }
