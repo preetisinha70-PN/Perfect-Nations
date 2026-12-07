@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.12.1
+ * Version:           1.13.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -118,6 +118,10 @@
  * 18. v1.12.1 (6 Dec 2026, Preeti Sinha: "I don't like these multi colors.. use different shades of gold"): the tiles of
  *    nations not yet painted, and their studios' covers, are Earthrise teal with a sun, a frond and dots in shades of
  *    gold; a new profile field (Nations on my cover) is created once by itself, without pressing Set up.
+ * 19. v1.13 (7 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Let's fix this page to just note if one is signed in
+ *    at observer level or co-designer level"): the Membership Account page says, in one card, the level one is signed
+ *    in at (Administrator, Co-Designer, Observer, or the level's own name), in place of Paid Memberships Pro's
+ *    My Memberships and Order History, which read "You do not have an active membership" to an administrator.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -126,7 +130,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.12.1';
+	const VERSION  = '1.13.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -189,6 +193,99 @@ final class PN_Live_Pages {
 		add_action( 'wp_ajax_nopriv_pn_members_data', array( $this, 'members_data' ) );
 		// v1.7: a new Observer or Deal Maker is subscribed to the State of Nations newsletter.
 		add_action( 'pmpro_after_change_membership_level', array( $this, 'newsletter_on_level' ), 20, 2 );
+		// v1.13: the Membership Account page names the level one is signed in at, and nothing more.
+		add_filter( 'do_shortcode_tag', array( $this, 'account_shortcode' ), 20, 2 );
+		add_filter( 'render_block', array( $this, 'account_block' ), 20, 2 );
+	}
+
+	/** @var bool v1.13: the level card is printed once a page. */
+	private $account_done = false;
+
+	/**
+	 * v1.13: the level the current user is signed in at, as a person reads it: Administrator, Co-Designer, Observer,
+	 * or the Paid Memberships Pro level's own name; '' when signed in with no level.
+	 */
+	public function account_level_name( $uid = 0 ) {
+		$uid = $uid ? (int) $uid : get_current_user_id();
+		if ( $uid <= 0 ) {
+			return '';
+		}
+		if ( user_can( $uid, 'manage_options' ) ) {
+			return 'Administrator';
+		}
+		if ( function_exists( 'pmpro_hasMembershipLevel' ) && pmpro_hasMembershipLevel( $this->co_level(), $uid ) ) {
+			return 'Co-Designer';
+		}
+		if ( function_exists( 'pmpro_hasMembershipLevel' ) && pmpro_hasMembershipLevel( 1, $uid ) ) {
+			return 'Observer';
+		}
+		if ( function_exists( 'pmpro_getMembershipLevelForUser' ) ) {
+			$lv = pmpro_getMembershipLevelForUser( $uid );
+			if ( is_object( $lv ) && ! empty( $lv->name ) ) {
+				return (string) $lv->name;
+			}
+		}
+		return '';
+	}
+
+	/** v1.13: the one card that takes the place of My Memberships and Order History. */
+	public function account_level_html() {
+		$name = $this->account_level_name();
+		$says = array(
+			'Administrator' => 'Every page of Perfect Nations is open to you, every Data Room in full included.',
+			'Co-Designer'   => 'Every Data Room and the Perfect Nations Design Studio are open to you.',
+			'Observer'      => 'State of Nations, the blueprints and the first lines of every Data Room are open to you.',
+		);
+		if ( '' === $name ) {
+			$line = '<p>You are signed in, with no membership level yet.</p>';
+			if ( function_exists( 'pmpro_url' ) ) {
+				$line .= '<p><a href="' . esc_url( pmpro_url( 'levels' ) ) . '">Become an Observer, free</a></p>';
+			}
+		} else {
+			$an   = preg_match( '/^[AEIOU]/', $name ) ? 'an' : 'a';
+			$line = '<p>You are signed in as ' . ( 'Administrator' === $name ? 'an' : $an ) . ' <strong>' . esc_html( $name ) . '</strong>.</p>';
+			if ( isset( $says[ $name ] ) ) {
+				$line .= '<p>' . esc_html( $says[ $name ] ) . '</p>';
+			}
+		}
+		return '<style>#pmpro_account-membership,#pmpro_account-orders,#pmpro_account-invoices,.pmpro_account-membership,.pmpro_account-invoices{display:none!important}</style>'
+			. '<section id="pn-account-level" class="pmpro_section"><h2 class="pmpro_section_title">My Membership</h2>'
+			. '<div class="pmpro_card"><div class="pmpro_card_content">' . $line . '</div></div></section>';
+	}
+
+	/** v1.13: [pmpro_account]: the level card after My Account; My Memberships and Order History are hidden. */
+	public function account_shortcode( $output, $tag ) {
+		if ( 'pmpro_account' !== $tag || $this->account_done || ! is_user_logged_in() ) {
+			return $output;
+		}
+		$this->account_done = true;
+		$card = $this->account_level_html();
+		if ( preg_match( '#(<section[^>]*id="pmpro_account-profile"[^>]*>.*?</section>)#s', $output ) ) {
+			return preg_replace_callback( '#<section[^>]*id="pmpro_account-profile"[^>]*>.*?</section>#s', function ( $m ) use ( $card ) { return $m[0] . $card; }, $output, 1 );
+		}
+		return $card . $output;
+	}
+
+	/** v1.13: the same for the Paid Memberships Pro account blocks. */
+	public function account_block( $content, $block ) {
+		$name = isset( $block['blockName'] ) ? (string) $block['blockName'] : '';
+		if ( 0 !== strpos( $name, 'pmpro/account' ) || ! is_user_logged_in() ) {
+			return $content;
+		}
+		if ( in_array( $name, array( 'pmpro/account-invoices-section', 'pmpro/account-orders-section' ), true ) ) {
+			return '';
+		}
+		if ( 'pmpro/account-membership-section' === $name ) {
+			if ( $this->account_done ) {
+				return '';
+			}
+			$this->account_done = true;
+			return $this->account_level_html();
+		}
+		if ( 'pmpro/account-page' === $name && ! $this->account_done ) {
+			return $this->account_shortcode( $content, 'pmpro_account' );
+		}
+		return $content;
 	}
 
 	/** v1.9: the Co-Designer level of Paid Memberships Pro, from the manifest (community.level, 6 by default). */

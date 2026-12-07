@@ -1,4 +1,8 @@
-/* Perfect Nations - Additional CSS - v1.8 - 6 December 2026
+/* Perfect Nations - Additional CSS - v1.9 - 7 December 2026
+   v1.9 (7 Dec 2026): section 25, the Jetpack Subscribe buttons and forms in gold (Preeti Sinha, Founder and Chief
+   Designer: "Can you make the subscribe buttons more attractive? Maybe in gold. I've switched them on in Jetpack."):
+   the button at the foot of posts and blueprints, the floating button and the pop-up, a gold pill with ink capitals,
+   and the email field on white with a gold edge.
    v1.8 (6 Dec 2026): the Design Studio in shades of gold (Preeti Sinha, Founder and Chief Designer: "I don't like these
    multi colors.. use different shades of gold"): the accents of 24d and 24e run from deep gold to champagne; section 24f
    keeps the photo in the feed in a round gold ring on phones.
@@ -1327,3 +1331,26 @@ body.buddypress #buddypress #whats-new-avatar img{width: 56px !important; height
   body.buddypress #buddypress .activity-list .activity-avatar{margin: 0 auto 6px !important; text-align: center;}
   body.buddypress #buddypress .activity-list .activity-avatar a{margin: 0 auto;}
 }
+
+/* =========================================================================
+   25. Jetpack Subscribe, in gold (v1.9, 7 Dec 2026): the form at the foot of posts and blueprints, the floating
+   button and the pop-up. !important wins over the colours Jetpack writes into each button's style attribute.
+   ========================================================================= */
+:is(.wp-block-jetpack-subscriptions, [class*="jetpack-subscribe"], [class*="jetpack-subscriptions"], .jetpack_subscription_widget, #subscribe-submit)
+  :is(button, .wp-block-button__link, input[type="submit"]){
+  background: linear-gradient(180deg, #EBCB6A 0%, #E3C258 48%, #C9A13F 100%) !important; color: #14110C !important;
+  border: 1px solid #7E5A0C !important; border-radius: 999px !important; min-height: 46px !important; padding: 12px 26px !important;
+  font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif) !important; font-size: 0.95rem !important; font-weight: 700 !important;
+  letter-spacing: 0.16em !important; text-transform: uppercase !important; line-height: 1.1 !important; text-shadow: none !important;
+  box-shadow: 0 6px 18px rgba(126,90,12,0.28), inset 0 1px 0 rgba(255,255,255,0.45) !important; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;}
+:is(.wp-block-jetpack-subscriptions, [class*="jetpack-subscribe"], [class*="jetpack-subscriptions"], .jetpack_subscription_widget, #subscribe-submit)
+  :is(button, .wp-block-button__link, input[type="submit"]):is(:hover, :focus-visible){
+  filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(126,90,12,0.34), inset 0 1px 0 rgba(255,255,255,0.5) !important;
+  outline: 2px solid #0B3D45; outline-offset: 2px;}
+:is(.wp-block-jetpack-subscriptions, [class*="jetpack-subscribe"], [class*="jetpack-subscriptions"], .jetpack_subscription_widget)
+  :is(input[type="email"], input[type="text"]){
+  background: #FFFCF2 !important; color: #14110C !important; border: 1.5px solid #C9A13F !important; border-radius: 999px !important;
+  min-height: 46px !important; padding: 10px 20px !important; font-size: 1rem !important; box-shadow: none !important;}
+:is(.wp-block-jetpack-subscriptions, [class*="jetpack-subscribe"], [class*="jetpack-subscriptions"], .jetpack_subscription_widget)
+  :is(input[type="email"], input[type="text"]):focus{border-color: #7E5A0C !important; outline: 2px solid rgba(227,194,88,0.55); outline-offset: 1px;}
