@@ -52,8 +52,8 @@ LOGO = SITE + '/wp-content/uploads/2026/11/pn-logo-7-stars-e3c258.png'
 
 PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 EARTH, EARTH_DEEP, TERRA, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#8A3A22', '#7E5A0C', '#C9A13F', '#CFC2A4'
-SERIF = "Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif"
-CAPS = "'Barlow Condensed','Arial Narrow',Arial,sans-serif"
+SERIF = "Georgia,'Times New Roman',serif"
+CAPS = "'Barlow Condensed','Arial Narrow',sans-serif"
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
 
 PRIMARY = ('iadb.org', 'adb.org', 'afdb.org', 'eib.org', 'ebrd.com', 'ifc.org', 'worldbank.org', 'imf.org', 'aiib.org',
@@ -110,7 +110,7 @@ def button(text, url):
 
 def section(n, title):
     """A section head between rules, with a Roman numeral and Earthrise diamonds."""
-    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 14px"><tr>'
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:26px 0 14px"><tr>'
             '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:13px;'
             'font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">'
             '<span style="color:%s">&#9670;</span>&nbsp; %s &middot; %s &nbsp;<span style="color:%s">&#9670;</span></td></tr></table>'
@@ -139,15 +139,15 @@ def body(spec):
 
     B = []
     # the sheet: a hairline, then a double rule
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td align="center" style="padding:18px 10px 28px">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:%s;border:1px solid %s"><tr><td style="padding:5px">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:3px double %s"><tr><td class="pn-p" style="padding:18px 24px 24px">'
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s"><tr><td align="center" style="padding:18px 10px 28px">'
+             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:640px;background:%s;border:1px solid %s"><tr><td style="padding:5px">'
+             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td class="pn-p" style="padding:18px 24px 24px">'
              % (DESK, PAPER, INK, INK))
     # the ears and the seal
     ear = ('<td width="38%%" valign="middle" style="border:1px solid %s;padding:6px 8px;%s">'
            '<p style="margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p>'
            '<p class="pn-ear" style="margin:2px 0 0;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p></td>')
-    B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>')
+    B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
     B.append(ear % (HAIR, 'text-align:left', CAPS, INK, 'The Perfect Nations&#174; Wire', SERIF, TM, 'Development finance, nation by nation, as it is announced'))
     B.append('<td width="24%%" align="center" valign="middle" style="padding:0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
              '<td style="background:%s;border:2px solid %s;border-radius:50%%;padding:7px;line-height:0"><img src="%s" width="44" height="44" alt="Perfect Nations" style="display:block;width:44px;height:44px;border:0"></td>'
@@ -158,7 +158,7 @@ def body(spec):
     # the nameplate and the dateline
     B.append('<p class="pn-flag" style="margin:12px 0 0;text-align:center;font-family:%s;font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>' % (SERIF, INK))
     B.append('<p style="margin:4px 0 0;text-align:center;font-family:%s;font-size:15px;font-style:italic;color:%s">The daily briefing on how nations finance their future</p>' % (SERIF, TM))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0"><tr>'
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr>'
              '<td style="border-top:1px solid %s;border-bottom:3px double %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
              '%s &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %d deals, %d nations</td></tr></table>'
              % (INK, INK, CAPS, INK, e(day), issue, len(wire) + 1, len(nations)))
@@ -177,15 +177,15 @@ def body(spec):
     B.append(kicker('%s &middot; %s%s' % (e(lead.get('kicker', '')), e(lead.get('nation', '')), (' &middot; ' + e(std)) if std else '')))
     B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:30px;line-height:1.12;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
              % (SERIF, INK, e(href(lead)), INK, e(lead['title'])))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px"><tr>'
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:4px 0 12px"><tr>'
              '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:8px 0">'
              '<span class="pn-big" style="font-family:%s;font-size:42px;line-height:1;font-weight:700;color:%s">%s</span>'
              '<span style="font-family:%s;font-size:14px;font-style:italic;color:%s">&nbsp;&nbsp;%s</span></td></tr></table>'
              % (HAIR, HAIR, SERIF, MONEY, e(money(lead['figure'])), SERIF, TD, e(lead.get('caption', ''))))
     B.append('<p style="margin:0 0 14px;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(lead['standfirst'])))
     if lead.get('view'):
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td style="padding:4px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s"><tr><td style="padding:14px 16px">'
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s"><tr><td style="padding:4px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid %s"><tr><td style="padding:14px 16px">'
                  '<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3C258">&#9670;&nbsp; The Perfect Nations view</p>'
                  '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:#F4ECD8">%s</p></td></tr></table></td></tr></table>'
                  % (EARTH, FILLET, CAPS, SERIF, e(lead['view'])))
@@ -197,7 +197,7 @@ def body(spec):
         n += 1
         B.append(section(n, 'The Perfect Nations® Wire'))
         B.append('<p style="margin:0 0 4px;font-family:%s;font-size:15px;font-style:italic;color:%s">%d more financings, each with its Deal Note and sources.</p>' % (SERIF, TD, len(wire)))
-        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
+        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
         for d in wire:
             nm, u = source(d)
             B.append('<tr><td width="104" valign="top" style="width:104px;padding:11px 10px 11px 0;border-bottom:1px dotted %s;font-family:%s;font-size:19px;line-height:1.15;font-weight:700;color:%s">%s</td>'
@@ -214,7 +214,7 @@ def body(spec):
         n += 1
         a = an[int(spec['analysis'])]
         B.append(section(n, 'The Analysis'))
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:3px double %s"><tr><td style="padding:16px 18px 18px">' % EARTH)
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td style="padding:16px 18px 18px">' % EARTH)
         B.append(kicker('Perfect Nations Analysis No. %d &middot; %s' % (int(a['an']), e(a.get('nation', '')))))
         B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:26px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
                  % (SERIF, INK, e(href(a)), INK, e(a['title'])))
@@ -235,9 +235,9 @@ def body(spec):
         line = html.unescape(port.get('line', ''))
         burl = bp['url'] if bp else SITE
         B.append(section(n, 'The Nation Portrait'))
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s"><tr><td style="padding:12px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid %s;background:%s"><tr><td style="padding:3px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s;background:%s"><tr><td style="padding:12px;line-height:0">'
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s"><tr><td style="padding:12px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:2px solid %s;background:%s"><tr><td style="padding:3px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid %s;background:%s"><tr><td style="padding:12px;line-height:0">'
                  '<a href="%s"><img src="%s" width="540" alt="%s" style="display:block;width:100%%;max-width:540px;height:auto;border:0"></a></td></tr></table>'
                  '</td></tr></table></td></tr></table>'
                  % (EARTH, EARTH_DEEP, FILLET, EARTH_DEEP, FILLET, PAPER, e(burl), e(port['image']), e(html.unescape(port.get('alt', '')))))
@@ -253,13 +253,13 @@ def body(spec):
                  % button('See the %s blueprint' % p.get('name', slug.title()), burl))
 
     # the close: a cut-out coupon
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;border:2px dashed %s"><tr><td style="padding:14px 18px 18px">'
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;border:2px dashed %s"><tr><td style="padding:14px 18px 18px">'
              '<p style="margin:0 0 4px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">&#9986;&nbsp; The Design Studio is open</p>'
              '<p style="margin:0 0 6px;font-family:%s;font-size:24px;font-weight:700;color:%s">Design Perfect Nations with us.</p>'
              '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;color:%s">Perfect Nations designs how nations can finance a basic standard of living for every citizen. Bring your ideas, your capital or your nation&#8217;s story to the Design Studio.</p>'
              '%s</td></tr></table>' % (INK, CAPS, TERRA, SERIF, INK, SERIF, INK, button('Enter the Design Studio', SITE + '/design-studio/')))
     # the foot of the sheet
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0"><tr><td style="border-top:3px double %s;padding:10px 0 0;text-align:center">'
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td style="border-top:3px double %s;padding:10px 0 0;text-align:center">'
              '<p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;font-style:italic;color:%s">'
              'State of Nations is the daily newsletter of Perfect Nations. Every figure links to a Deal Note on '
              '<a href="%s" style="color:%s">perfectnations.com/state-of-nations</a>, with its sources and dates. '
@@ -296,7 +296,7 @@ def approval(email, spec):
     draft = spec.get('draft_id')
     link = (' <a href="%s/wp-admin/post.php?post=%d&amp;action=edit" style="color:#14110C;font-weight:700">Open the WordPress draft</a>'
             % (SITE, int(draft))) if draft else ''
-    band = ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:#FBE7A6"><tr><td align="center" style="padding:14px 16px">'
+    band = ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#FBE7A6"><tr><td align="center" style="padding:14px 16px">'
             '<p style="margin:0;max-width:600px;font-family:%s;font-size:15px;line-height:1.5;color:#14110C">'
             '<strong>FOR YOUR APPROVAL.</strong> This is State of Nations No. %d as subscribers would read it. Nothing has gone to anyone else. '
             'To send it to subscribers, press Publish on the WordPress draft, or tell Claude &ldquo;approved&rdquo;. To change it, tell Claude what to change.%s</p></td></tr></table>'
