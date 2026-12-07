@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.7.0
+ * Version:           1.8.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -62,6 +62,13 @@
  *    its unsubscribe link. Each person is subscribed only once (the user meta pn_live_newsletter records when), so
  *    a renewal or a change of plan sends nothing new. Settings > Perfect Nations Live shows whether Jetpack's
  *    newsletter can be reached and how many members have been subscribed.
+ * 12. v1.8 (6 Dec 2026, Preeti Sinha, Founder: a Data Room for every nation by 31 December 2026, each at its own
+ *    address, /blueprints/<nation>/data-room/, with no WordPress page to create): a manifest page may be "virtual".
+ *    When a page key carries "virtual": true and a same-site "url", and WordPress has no page at that address (it
+ *    would answer 404), the plugin answers it itself, early in template_redirect (before WordPress guesses a
+ *    redirect): status 200, the site's own header and footer, and the page's live code in between, with the title
+ *    taken from the manifest ("The Albania Data Room"). A real WordPress page at the same address always wins, so the
+ *    Barbados Data Room keeps its page. Only addresses under /blueprints/ may be virtual.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -70,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.7.0';
+	const VERSION  = '1.8.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -112,6 +119,7 @@ final class PN_Live_Pages {
 		add_filter( 'elementor/element/is_dynamic_content', array( $this, 'not_cached' ), 20, 2 );
 		add_shortcode( 'pn_live', array( $this, 'shortcode' ) );
 		add_action( 'template_redirect', array( $this, 'redirects' ), 1 );
+		add_action( 'template_redirect', array( $this, 'virtual_page' ), 2 );  // v1.8, before redirect_canonical (10)
 		add_filter( 'rank_math/sitemap/entry', array( $this, 'sitemap_entry' ), 20, 3 );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_action( 'admin_post_pn_live_refresh', array( $this, 'handle_refresh' ) );
@@ -374,6 +382,19 @@ final class PN_Live_Pages {
 					if ( '' !== $from && '' !== $to && $from !== $to ) {
 						$out['redirects'][ $from ] = $to;
 					}
+				}
+			}
+			// v1.8: virtual pages, by their address
+			$out['virtual'] = array();
+			$home = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+			foreach ( $out['pages'] as $cid => $row ) {
+				if ( empty( $row['virtual'] ) || empty( $row['url'] ) || ! is_string( $row['url'] ) || false !== strpos( $cid, '@' ) ) {
+					continue;
+				}
+				$host = strtolower( (string) wp_parse_url( $row['url'], PHP_URL_HOST ) );
+				$path = $this->clean_path( '/' . trim( (string) wp_parse_url( $row['url'], PHP_URL_PATH ), '/' ) . '/' );
+				if ( '' !== $path && 0 === strpos( $path, '/blueprints/' ) && ( '' === $host || $host === $home || 'www.' . $host === $home || $host === 'www.' . $home ) ) {
+					$out['virtual'][ $path ] = $cid;
 				}
 			}
 			$out['updated'] = isset( $data['updated'] ) ? (string) $data['updated'] : '';
@@ -1022,6 +1043,52 @@ final class PN_Live_Pages {
 			wp_safe_redirect( home_url( $manifest['redirects'][ $path ] ), 301 );
 			exit;
 		}
+	}
+
+	/**
+	 * v1.8: answer a virtual page (a manifest page with "virtual": true) at its own address, when WordPress has none.
+	 */
+	public function virtual_page() {
+		if ( ! $this->enabled() || ! function_exists( 'is_404' ) || ! is_404() ) {
+			return;
+		}
+		$manifest = $this->manifest();
+		if ( empty( $manifest['virtual'] ) ) {
+			return;
+		}
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? strtolower( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) ) : ''; // phpcs:ignore
+		$path = '/' . trim( $path, '/' ) . '/';
+		if ( ! isset( $manifest['virtual'][ $path ] ) ) {
+			return;
+		}
+		$id = $manifest['virtual'][ $path ];
+		global $wp_query;
+		if ( $wp_query instanceof WP_Query ) {
+			$wp_query->is_404 = false;
+		}
+		$code = $this->live_code( $id );
+		if ( null === $code ) {
+			if ( $wp_query instanceof WP_Query ) {
+				$wp_query->is_404 = true;
+			}
+			return;
+		}
+		status_header( 200 );
+		$row   = $manifest['pages'][ $id ];
+		$title = trim( (string) preg_replace( '/\s*\(root .*$/s', '', isset( $row['title'] ) ? (string) $row['title'] : '' ) );
+		$title = '' !== $title ? $title : (string) get_bloginfo( 'name' );
+		add_filter( 'pre_get_document_title', function () use ( $title ) {
+			return esc_html( $title ) . ' &#8211; ' . esc_html( get_bloginfo( 'name' ) );
+		}, 99 );
+		add_filter( 'body_class', function ( $classes ) {
+			$classes   = array_values( array_diff( (array) $classes, array( 'error404' ) ) );
+			$classes[] = 'pn-virtual';
+			return $classes;
+		} );
+		get_header();
+		echo '<main id="pn-virtual-page" class="pn-virtual">' . $code . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the repository's own page code, checked by live_code().
+		get_footer();
+		exit;
 	}
 
 	/** v1.4: leave a redirected address out of the Rank Math sitemap. */

@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.7.0
+Version: 1.8.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -54,6 +54,12 @@ After installing: Settings > Perfect Nations Live > Members-only data shows the 
 for each sealed set, whether it opens on this site.
 
 == Changes ==
+1.8.0 (6 December 2026) - a Data Room for every nation, with no page to create
+- A page listed in the manifest with "virtual": true is answered at its own address
+  (/blueprints/<nation>/data-room/) when WordPress has no page there: the site's header and
+  footer, the page's live code in between, status 200, and the title from the manifest.
+- A real WordPress page at the same address always wins (the Barbados Data Room keeps its page).
+- Only addresses under /blueprints/ may be virtual.
 1.7.0 (3 December 2026) - the newsletter for new members
 - Whoever joins the Observer Portal (level 1) or the Deal Maker Portal (levels 2 and 3), or receives
   Government Access (level 5), is subscribed to State of Nations, the Jetpack newsletter, once.

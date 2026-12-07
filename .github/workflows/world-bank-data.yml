@@ -1,0 +1,53 @@
+# Perfect Nations - the World Bank figures for the Data Rooms (6 Dec 2026).
+# Preeti Sinha, Founder: a Data Room for every nation by 31 December 2026, the Living Line priced by one method for all.
+# The Stewards cannot reach api.worldbank.org nation by nation, so this workflow reads the figures every Data Room needs
+# for all the blueprint nations at once (tools/fetch_world_bank.py) and commits data/world-bank/indicators.json to main
+# when a value changed. tools/living_line.py <slug> --repo reads it.
+# A commit made with GITHUB_TOKEN starts no other workflow, so this never runs on its own commit.
+name: world-bank-data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/fetch_world_bank.py'
+      - 'tools/living_line.py'
+      - '.github/workflows/world-bank-data.yml'
+concurrency:
+  group: world-bank-data
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the World Bank figures
+        run: python3 tools/fetch_world_bank.py
+      - name: Commit them to main when a value changed
+        run: |
+          set -e
+          git config --global user.name "Perfect Nations"
+          git config --global user.email "contact@perfectnations.com"
+          git add data/world-bank/indicators.json
+          if git diff --cached --quiet; then
+            echo "The World Bank figures are already up to date"
+            exit 0
+          fi
+          git commit -q -m "World Bank figures for the Data Rooms, read ${GITHUB_SHA::7}"
+          for i in 1 2 3; do
+            if git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/main; then
+              exit 0
+            fi
+            git pull --rebase -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" main
+          done
+          exit 1

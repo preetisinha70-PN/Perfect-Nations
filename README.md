@@ -225,6 +225,16 @@ Every nation file also drives the rest of its page. Each part is optional: when 
 | `capital.landmarks` | Formal flagship only (v16.5, Barbados): the nation's record, oldest first, one card each: `year`, `figure` (may be empty), `money` (gold only for money), `title`, `text`, `source` (the link text) and `url` (the primary source). The newest card is the Earthrise one. |
 | `symbols` | Formal blueprints (v16.0): the national symbols strip: `kicker`, `title`, `img` (https; Barbados keeps its engravings in `assets/symbols/`, served by jsDelivr), `alt`, `flag` (true for the flag) or `mark` (a short text, for a date). |
 
+## The Data Rooms, every nation (from 6 December 2026)
+
+Preeti Sinha, Founder, 5 and 6 December 2026: every nation has its Data Room by 31 December 2026, priced by one method.
+
+- **Built by** `python3 tools/build_data_room.py <slug> --manifest` from `data/<slug>.json` (capital, coverage, ratings), the PN Pipeline rules and the nation's private input in `.local-dr/<slug>.json`, which git never sees (`.gitignore`). It writes `pages/data-room-<slug>.html` (root `pn-dr-<slug>`), the sealed room `data/vault/dr-<slug>.sealed.json` (members set `dr-<slug>`, opened only by perfectnations.com) and, with `--manifest`, both manifest entries. The private input is never committed in plain form.
+- **The Living Line, one method** (`python3 tools/living_line.py <slug> --wb <file>`): the World Bank poverty line for the nation's income group (US$3.00, $4.20 or $8.30 a day, 2021 PPP) in local currency (PPP 2021, carried by the consumer price index, at the official rate), plus public spending per person on education and health. The Gap uses the coverage the blueprint publishes. Barbados and Kenya keep their full national pricing. The figures come from `data/world-bank/indicators.json` (`--repo`), which the workflow `world-bank-data` refreshes from api.worldbank.org/v2 for every nation (by hand, every Monday, and when `tools/fetch_world_bank.py` or `tools/living_line.py` changes).
+- **The asset ledger**: the World Bank lines that `tools/living_line.py` adds (land, water, ocean, energy, forest, reserves, people), then the nation's own sources for minerals, energy capacity, the coast and ports, and its institutions.
+- **The address**: a new Data Room's manifest key carries `"virtual": true`; the Live Pages plugin 1.8 answers `/blueprints/<slug>/data-room/` itself, with no WordPress page. Barbados keeps its WordPress page. Install plugin 1.8 before merging the first virtual Data Room.
+- **The blueprint** shows "Enter the <Nation> Data Room" once `pn-dr-<slug>` is in the manifest: rebuild the nation's blueprint in the same pull request.
+
 ## The national blueprint pages (from 7 November 2026)
 
 Every blueprint (perfectnations.com/blueprints/<nation>/, root `pn-bp-<slug>`) is built from one design, so a change is made once and reaches all 195. Page v15.2.

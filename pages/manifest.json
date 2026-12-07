@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -2173,6 +2173,13 @@
       "version": "1.5",
       "title": "The Barbados Data Room (root pn-dr-barbados): the sovereign credit ratings of Fitch, Moody’s and S&P at the top (v1.1, free); the capital already committed, the Living Line (coverage free; the cost of each standard and the Gap for members), the asset ledger and the PN Pipeline for Barbados with peer deals. The first three lines of each room are free; the whole room is sealed (data/vault/dr-barbados.sealed.json, members set dr-barbados). Built by tools/build_data_room.py from data/barbados.json, the PN Pipeline rules and the private input kept in the claude.ai Project (data-rooms/barbados.json).",
       "url": "https://perfectnations.com/blueprints/barbados/data-room/"
+    },
+    "pn-dr-albania": {
+      "file": "pages/data-room-albania.html",
+      "version": "1.6",
+      "title": "The Albania Data Room (root pn-dr-albania): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (13 lines) and the PN Pipeline (31 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-albania.sealed.json, members set dr-albania). Built by tools/build_data_room.py from data/albania.json and the locked private input (data/vault/private/albania.json.enc).",
+      "url": "https://perfectnations.com/blueprints/albania/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2262,6 +2269,19 @@
         5
       ],
       "about": "The whole Barbados Data Room. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 (Government Access) and administrators open it; levels 2 and 5 may download it."
+    },
+    "dr-albania": {
+      "file": "data/vault/dr-albania.sealed.json",
+      "levels": [
+        2,
+        3,
+        5
+      ],
+      "download": [
+        2,
+        5
+      ],
+      "about": "The whole Albania Data Room. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 (Government Access) and administrators open it; levels 2 and 5 may download it."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>."
