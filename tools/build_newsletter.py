@@ -6,6 +6,19 @@ me for approval." Each issue is drawn only from data/state-of-nations.json (the 
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
 carries its sources.
 
+v2.5 (7 Dec 2026): the League Table is out for now (it shows only when the spec says "league": true); instead each deal
+names its banks, development and private, by role (Lender, Co-financier, Guarantor, Arrangers), from its Deal Note's
+terms and the wire's arrangers; the Deal of the Day carries a picture of its nation and each Wire item a small one, from
+the Media Library (the blueprint's asset pictures, else the Nation Portrait). The Founder, 7 Dec 2026: "take out the
+league tables and instead add the name of the banks involved in the deal, both development and investment private
+sector banks, under the news article in the newswire. Should we add some images of the countries from our media library?"
+v2.4 (7 Dec 2026): five new parts every day (Preeti Sinha, Founder: "Do 3, 4,5 and 7 and 8 everyday", choosing from the
+alternatives to a Wire that reads as one deal after another): In their words (a short quote from an official release,
+credited and linked), The Thread (one paragraph linking the day's deals into a trend), The Instrument, explained (plain
+words on the instrument behind one deal), Coming up (dated events, each with its source) and The League Table (the
+investment and commercial banks that arranged the year's deals on the Perfect Nations(R) Wire, each with its deals as
+bullets, counted by the builder from data/state-of-nations.json; development banks are left out. The Founder, 7 Dec:
+"bullet point the name of the deals under them, under the name of the bank").
 v2.3 (7 Dec 2026): each ear is an ornate cartouche: a crest of acanthus scrollwork, a palmette and corner rosettes over a
 double Earthrise frame that runs down both sides of the text and closes in a pendant below (Preeti Sinha, Founder: "No ornate
 left and right ears in newsletter masthead?").
@@ -37,6 +50,15 @@ SPEC.json holds the editorial choices of the day:
      "portrait": "bulgaria",           nation slug for the Nation Portrait (optional)
      "portrait_note": "one sentence",  (optional)
      "where": {"130": "Kazakhstan, Kyrgyzstan"},  (optional: names for a note filed under "Four nations")
+     "words": {"quote": "15 words or fewer, exactly as published", "who": "Name", "role": "title, institution",
+               "source": "the publisher", "url": "the page the quote is read on", "deal": 121},
+     "thread": {"head": "a short headline", "text": "one paragraph, 110 words or fewer, only from the Deal Notes' facts",
+                "deals": [122, 124]},
+     "explainer": {"term": "Counter-guarantee", "text": "70 words or fewer, plain language", "deal": 130},
+     "coming": [{"date": "2026-12-10", "nation": "Kenya", "what": "one line", "source": "publisher", "url": "..."}],
+     "banks": {"132": [["Lenders", "a bank the sources name"]]},  (optional: banks by role, where the Deal Note's terms lack them)
+     "league": false,                  (optional: the League Table, out for now)
+                                       (dated events after the issue date, each read on its source; up to 6)
      "subject": "the email subject",   (optional)
      "draft_id": 19289}                (optional: the WordPress draft, linked from the approval copy)
 
@@ -70,7 +92,7 @@ PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 EARTH, EARTH_DEEP, TERRA, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#8A3A22', '#7E5A0C', '#C9A13F', '#CFC2A4'
 SERIF = "Georgia,'Times New Roman',serif"
 CAPS = "'Barlow Condensed','Arial Narrow',sans-serif"
-ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 PRIMARY = ('iadb.org', 'adb.org', 'afdb.org', 'eib.org', 'ebrd.com', 'ifc.org', 'worldbank.org', 'imf.org', 'aiib.org',
            'isdb.org', 'ndb.int', 'gov', 'gob', 'gouv', 'europa.eu', 'un.org', 'finance.gov.mv')
@@ -116,6 +138,149 @@ def long_date(iso):
     return '%s %d %s %d' % (d.strftime('%A'), d.day, d.strftime('%B'), d.year)
 
 
+def words(t):
+    return len(re.findall(r"[\w\u2019'%$\u20ac\u00a3.,-]+", t))
+
+
+def check_spec(spec):
+    """Refuse an issue whose new parts break the rules: a quote over 15 words, a long thread or explainer, an undated event."""
+    w = spec.get('words')
+    if w:
+        for k in ('quote', 'who', 'source', 'url'):
+            if not w.get(k):
+                sys.exit('words.%s is missing' % k)
+        if words(w['quote']) > 15:
+            sys.exit('In their words: the quote has %d words; 15 at most.' % words(w['quote']))
+        if '"' in w['quote']:
+            sys.exit('In their words: no straight quotation marks inside the quote.')
+    t = spec.get('thread')
+    if t and words(t.get('text', '')) > 110:
+        sys.exit('The Thread: %d words; 110 at most.' % words(t['text']))
+    x = spec.get('explainer')
+    if x and words(x.get('text', '')) > 70:
+        sys.exit('The Instrument, explained: %d words; 70 at most.' % words(x['text']))
+    for c in spec.get('coming') or []:
+        date.fromisoformat(c['date'])
+        if not c.get('url') or not c.get('what'):
+            sys.exit('Coming up: every event needs what and url.')
+
+
+NOT_ARRANGING = ('paying agent', 'settlement agent', 'fiscal agent', 'trustee', 'registrar', 'listing agent', 'calculation agent')
+SAME_BANK = {'JPMorgan': 'J.P. Morgan', 'JP Morgan': 'J.P. Morgan', 'J.P.Morgan': 'J.P. Morgan', 'Citigroup': 'Citi',
+             'BofA Securities': 'Bank of America', 'HSBC Bank': 'HSBC', 'Standard Chartered Bank': 'Standard Chartered'}
+
+
+# development finance institutions are lenders, not arranging banks: they stay out of the League Table
+DFI = ('IFC', 'International Finance Corporation', 'IDB Invest', 'World Bank', 'MIGA', 'AfDB', 'African Development Bank', 'ADB',
+       'Asian Development Bank', 'EBRD', 'EIB', 'BII', 'British International Investment', 'DFC', 'Proparco', 'FMO', 'DEG', 'AIIB',
+       'IsDB', 'CAF', 'Afreximbank', 'TDB', 'NDB')
+
+
+def league(data, year):
+    """The investment and commercial banks that arranged the year's deals on the Perfect Nations(R) Wire, as the issuers
+    published them: [(bank, number of deals, the deals newest first)], most deals first. Development finance
+    institutions (DFI) are lenders, not arranging banks, and are left out. A bank named only as paying, settlement or fiscal agent, trustee
+    or registrar is not counted as arranging."""
+    tally = {}
+    for x in data.get('wire') or []:
+        if not str(x.get('date', '')).startswith(str(year)):
+            continue
+        seen = set()
+        for a in x.get('arrangers') or []:
+            a = (a or '').strip()
+            role = (re.search(r'\(([^)]*)\)', a) or [None, ''])[1].lower()
+            if not a or a.lower().startswith('not published') or any(r in role for r in NOT_ARRANGING):
+                continue
+            bank = re.sub(r'\s*\([^)]*\)', '', a).strip()
+            bank = SAME_BANK.get(bank, bank)
+            if bank in DFI or bank in seen:
+                continue
+            seen.add(bank)
+            tally.setdefault(bank, []).append(x)
+    rows = [(b, len(xs), sorted(xs, key=lambda x: x['date'], reverse=True)) for b, xs in tally.items()]
+    return sorted(rows, key=lambda r: (-r[1], -int(r[2][0]['date'].replace('-', '')), r[0]))
+
+
+BANK_ROLES = (('lender', 'Lender'), ('lenders', 'Lenders'), ('cofinancier', 'Co-financier'), ('co-financier', 'Co-financier'),
+              ('cofinanciers', 'Co-financiers'), ('guarantor', 'Guarantor'), ('arranger', 'Arrangers'), ('arrangers', 'Arrangers'),
+              ('lead manager', 'Lead managers'), ('lead managers', 'Lead managers'), ('bookrunners', 'Bookrunners'),
+              ('structuring agent', 'Structuring agent'), ('underwriter', 'Underwriters'), ('underwriters', 'Underwriters'))
+
+
+def banks(d, data, spec):
+    """v2.5: the banks involved in a deal, development and private, by role, from the Deal Note's terms (Lender,
+    Co-financier, Guarantor, Arrangers...) and the arrangers the wire records for the same announcement; the spec may give
+    them instead ("banks": {"130": [["Guarantor", "EIB Group"]]}). Never a name the sources do not give."""
+    given = (spec.get('banks') or {}).get(str(d.get('no')))
+    if given:
+        return [tuple(x) for x in given]
+    out, seen = [], set()
+    for row in d.get('terms') or []:
+        if not isinstance(row, (list, tuple)) or len(row) < 2:
+            continue
+        role = str(row[0]).strip().lower()
+        lab = next((b for a, b in BANK_ROLES if role == a), None)
+        if not lab:
+            continue
+        v = str(row[1]).split(';')[0]
+        v = re.split(r',\s+(?:approved|signed|for the|amount|as stated)', v)[0].strip().rstrip('.')
+        if not v or v.lower().startswith(('not named', 'not published', 'not stated')):
+            continue
+        v = re.sub(r'\s*\((?:amount|for)[^)]*\)', '', v)
+        if v.lower() in seen:
+            continue
+        seen.add(v.lower())
+        out.append((lab, v))
+    urls = {s.get('url') for s in d.get('sources') or []}
+    for x in data.get('wire') or []:
+        if x.get('url') in urls and x.get('arrangers'):
+            arr = [a for a in x['arrangers'] if a and not a.lower().startswith('not published')]
+            if arr and not any(r == 'Arrangers' for r, _ in out):
+                out.append(('Arrangers', ', '.join(arr)))
+    return out
+
+
+def banks_line(d, data, spec, size=13):
+    b = banks(d, data, spec)
+    if not b:
+        return ''
+    return ('<p style="margin:3px 0 0;font-family:%s;font-size:%dpx;line-height:1.4;color:%s">%s</p>'
+            % (SERIF, size, TM, ' &middot; '.join('<span style="font-family:%s;font-size:%dpx;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:%s">%s</span> %s'
+                                                  % (CAPS, size - 2, EARTH, e(r), e(v)) for r, v in b)))
+
+
+_NATIONS = None
+
+
+def nation_picture(name):
+    """v2.5: a picture of the nation from the Media Library: the first asset picture of its blueprint (an illustration
+    made for Perfect Nations), else its Nation Portrait. (url, thumb, alt) or None."""
+    global _NATIONS
+    if _NATIONS is None:
+        _NATIONS = {}
+        for f in (ROOT / 'data').glob('*.json'):
+            try:
+                x = json.loads(f.read_text(encoding='utf-8'))
+            except Exception:
+                continue
+            if isinstance(x, dict) and isinstance(x.get('assets'), dict) and x.get('nation'):
+                _NATIONS[str(x['nation']).strip().lower()] = f.stem
+    slug = _NATIONS.get(str(name or '').strip().lower())
+    if not slug:
+        return None
+    x = json.loads((ROOT / 'data' / (slug + '.json')).read_text(encoding='utf-8'))
+    for it in (x.get('assets') or {}).get('items') or []:
+        imgs = it.get('images') or []
+        if imgs and it.get('thumb'):
+            return imgs[0], it['thumb'], it.get('alt') or name
+    n = ROOT / 'tools' / 'nation' / (slug + '.json')
+    if n.exists():
+        p = (json.loads(n.read_text(encoding='utf-8')).get('portrait') or {})
+        if p.get('image'):
+            return p['image'], p['image'], html.unescape(p.get('alt') or name)
+    return None
+
+
 # ---- the pieces of the broadsheet ----------------------------------------------------------------------------------
 def button(text, url):
     return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0"><tr>'
@@ -139,6 +304,7 @@ def kicker(text):
 
 
 def body(spec):
+    check_spec(spec)
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
@@ -208,6 +374,12 @@ def body(spec):
     s_name, s_url = source(lead)
     std = ', '.join(lead.get('standards') or [])
     B.append(section(n, 'The Deal of the Day'))
+    pic = nation_picture(lead.get('nation'))
+    if pic:
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;border:1px solid %s"><tr><td style="padding:4px;line-height:0">'
+                 '<a href="%s"><img src="%s" width="580" alt="%s" style="display:block;width:100%%;max-width:580px;height:auto;border:0"></a></td></tr></table>'
+                 '<p style="margin:-6px 0 12px;font-family:%s;font-size:11px;font-style:italic;color:%s">%s. Illustration, Perfect Nations.</p>'
+                 % (HAIR, e(href(lead)), e(pic[0]), e(pic[2]), SERIF, TD, e(pic[2].rstrip('. '))))
     B.append(kicker('%s &middot; %s%s' % (e(lead.get('kicker', '')), e(lead.get('nation', '')), (' &middot; ' + e(std)) if std else '')))
     B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:30px;line-height:1.12;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
              % (SERIF, INK, e(href(lead)), INK, e(lead['title'])))
@@ -224,7 +396,35 @@ def body(spec):
                  '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:#F4ECD8">%s</p></td></tr></table></td></tr></table>'
                  % (EARTH, FILLET, CAPS, SERIF, e(lead['view'])))
     B.append('<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p>' % (SERIF, TD, e(s_url), TD, e(s_name)))
+    B.append(banks_line(lead, data, spec, 14))
     B.append(button('Read the Deal Note', href(lead)))
+
+    # in their words: a short quote from the official release, credited and linked
+    w = spec.get('words')
+    if w:
+        who = e(w['who']) + ((', ' + e(w['role'])) if w.get('role') else '')
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr>'
+                 '<td style="border-top:3px double %s;border-bottom:1px solid %s;padding:12px 6px 12px;text-align:center">'
+                 '<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">In their words</p>'
+                 '<p class="pn-q" style="margin:0;font-family:%s;font-size:25px;line-height:1.3;font-style:italic;color:%s">'
+                 '<span style="color:%s;font-size:34px;line-height:0">&ldquo;</span>%s<span style="color:%s;font-size:34px;line-height:0">&rdquo;</span></p>'
+                 '<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
+                 '<p style="margin:2px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s"><a href="%s" style="color:%s">%s</a>%s</p></td></tr></table>'
+                 % (INK, INK, CAPS, TERRA, SERIF, INK, EARTH, e(w['quote']), EARTH, CAPS, INK, who, SERIF, TD, e(w['url']), TD, e(w['source']),
+                    (' &middot; <a href="%s" style="color:%s">Deal Note &rarr;</a>' % (e(href(by[int(w['deal'])])), EARTH)) if w.get('deal') and int(w['deal']) in by else ''))
+
+    # the thread: the day's deals, read together
+    t = spec.get('thread')
+    if t:
+        n += 1
+        B.append(section(n, 'The Thread'))
+        if t.get('head'):
+            B.append('<p class="pn-h2" style="margin:0 0 8px;font-family:%s;font-size:24px;line-height:1.2;font-weight:700;color:%s">%s</p>' % (SERIF, INK, e(t['head'])))
+        B.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.65;color:%s">%s</p>' % (SERIF, INK, e(t['text'])))
+        links = [by[int(x)] for x in t.get('deals') or [] if int(x) in by]
+        if links:
+            B.append('<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">The Deal Notes: %s</p>'
+                     % (SERIF, TD, ' &middot; '.join('<a href="%s" style="color:%s">%s</a>' % (e(href(d)), EARTH, e(where(d) or d['title'])) for d in links)))
 
     # II. the wire
     if wire:
@@ -236,15 +436,84 @@ def body(spec):
             nm, u = source(d)
             kind = (d.get('kicker') or '').split(' · ')[0].split(' &middot; ')[0]
             place = '<br>'.join(e(x) for x in where(d).split(', '))
+            pic = nation_picture(d.get('nation')) if ', ' not in where(d) else None
+            if pic:
+                place += ('<br><img src="%s" width="96" alt="%s" style="display:block;width:96px;max-width:100%%;height:auto;margin-top:8px;border:1px solid %s">'
+                          % (e(pic[1]), e(pic[2]), HAIR))
             B.append('<tr><td class="pn-nat" width="124" valign="top" style="width:124px;padding:11px 12px 11px 0;border-bottom:1px dotted %s;font-family:%s;font-size:17px;line-height:1.2;font-weight:700;color:%s">%s</td>'
                      '<td valign="top" style="padding:11px 0;border-bottom:1px dotted %s;border-left:1px solid %s;padding-left:12px">'
                      '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
                      '<span style="color:%s;font-family:%s;font-size:14px;letter-spacing:0;text-transform:none">%s</span> &nbsp;&middot;&nbsp; %s</p>'
                      '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-                     '<p style="margin:3px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s;font-style:normal;font-weight:700">Deal Note &rarr;</a></p></td></tr>'
+                     '<p style="margin:3px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s;font-style:normal;font-weight:700">Deal Note &rarr;</a></p>%s</td></tr>'
                      % (INK, SERIF, EARTH, place, INK, HAIR, CAPS, TERRA, MONEY, SERIF, e(money(d['figure'])), e(kind),
-                        SERIF, INK, e(href(d)), INK, e(d['title']), SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH))
+                        SERIF, INK, e(href(d)), INK, e(d['title']), SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH, banks_line(d, data, spec)))
         B.append('</table>')
+
+    # the instrument, explained: a glossary card
+    x = spec.get('explainer')
+    if x:
+        n += 1
+        B.append(section(n, 'The Instrument, Explained'))
+        seen = by.get(int(x['deal'])) if x.get('deal') else None
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#EFE6D0;border-left:4px solid %s"><tr><td style="padding:14px 16px">'
+                 '<p style="margin:0 0 6px;font-family:%s;font-size:22px;font-weight:700;color:%s">%s</p>'
+                 '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>%s</td></tr></table>'
+                 % (EARTH, SERIF, EARTH, e(x['term']), SERIF, INK, e(x['text']),
+                    ('<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Seen today: <a href="%s" style="color:%s">%s</a></p>'
+                     % (SERIF, TD, e(href(seen)), EARTH, e(seen['title']))) if seen else ''))
+
+    # coming up: dated events after the issue date, each with its source
+    cs = sorted((c for c in spec.get('coming') or [] if c['date'] > spec['date']), key=lambda c: c['date'])[:6]
+    if cs:
+        n += 1
+        B.append(section(n, 'Coming Up'))
+        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
+        for c in cs:
+            dd = date.fromisoformat(c['date'])
+            B.append('<tr><td width="64" valign="top" style="width:64px;padding:9px 10px 9px 0;border-bottom:1px dotted %s;text-align:center">'
+                     '<p style="margin:0;font-family:%s;font-size:24px;line-height:1;font-weight:700;color:%s">%d</p>'
+                     '<p style="margin:2px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p></td>'
+                     '<td valign="top" style="padding:9px 0 9px 12px;border-bottom:1px dotted %s;border-left:1px solid %s">'
+                     '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
+                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.4;color:%s">%s</p>'
+                     '<p style="margin:2px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p></td></tr>'
+                     % (INK, SERIF, EARTH, dd.day, CAPS, TERRA, dd.strftime('%b %Y').upper() if dd.year != date.fromisoformat(spec['date']).year else dd.strftime('%b').upper(),
+                        INK, HAIR, CAPS, TERRA, e(c.get('nation', '')), SERIF, INK, e(c['what']), SERIF, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
+        B.append('</table>')
+
+    # the league table: the investment and commercial banks behind the year's deals, each with its deals
+    yr = date.fromisoformat(spec['date']).year
+    table = league(data, yr) if spec.get('league') else []
+    if table:
+        n += 1
+        B.append(section(n, 'The League Table'))
+        B.append('<p style="margin:0 0 8px;font-family:%s;font-size:15px;line-height:1.5;font-style:italic;color:%s">The investment and commercial banks that arranged '
+                 'the %d deals on the Perfect Nations&reg; Wire, as the issuers named them, ranked by the number of deals.</p>' % (SERIF, TD, yr))
+        rank, prev = 0, None
+        for i, (bank, cnt, deals) in enumerate(table[:8]):
+            if cnt != prev:
+                rank, prev = i + 1, cnt
+            items = ''.join(
+                '<li style="margin:0 0 3px;font-family:%s;font-size:14px;line-height:1.4;color:%s">'
+                '<span style="font-family:%s;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:%s">%s</span> &middot; '
+                '<a href="%s" style="color:%s;text-decoration:none">%s</a> <span style="font-style:italic;color:%s">(%s)</span></li>'
+                % (SERIF, INK, CAPS, TERRA, e(', '.join(x.get('nations') or [x.get('where', '')])), e(x['url']), INK, e(x['title']), TD,
+                   e(long_date(x['date']).split(' ', 1)[1])) for x in deals)
+            B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border-bottom:1px dotted %s"><tr>'
+                     '<td width="34" valign="top" style="width:34px;padding:9px 6px 8px 0;font-family:%s;font-size:20px;font-weight:700;color:%s">%d</td>'
+                     '<td valign="top" style="padding:9px 0 8px">'
+                     '<p style="margin:0 0 4px;font-family:%s;font-size:17px;font-weight:700;color:%s">%s <span style="font-family:%s;font-size:12px;font-weight:700;'
+                     'letter-spacing:.12em;text-transform:uppercase;color:%s">&nbsp;%d deal%s</span></p>'
+                     '<ul style="margin:0;padding:0 0 0 18px">%s</ul></td></tr></table>'
+                     % (INK, SERIF, EARTH, rank, SERIF, INK, e(bank), CAPS, TD, cnt, '' if cnt == 1 else 's', items))
+        rest = [b for b, c, _ in table[8:]]
+        if rest:
+            B.append('<p style="margin:8px 0 0;font-family:%s;font-size:14px;line-height:1.45;color:%s"><strong>Also arranging:</strong> %s.</p>'
+                     % (SERIF, INK, e(', '.join(rest[:-1]) + (' and ' if len(rest) > 1 else '') + rest[-1])))
+        B.append('<p style="margin:8px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">Counted from the lead managers, bookrunners and structuring agents '
+                 'that issuers publish. Development banks that lend alongside them, paying and settlement agents, and domestic auctions (which have no arranger) are '
+                 'not counted. Banks are named for reference only; none is a partner of Perfect Nations.</p>' % (SERIF, TD))
 
     # III. the analysis, in a double-ruled frame
     if spec.get('analysis'):
@@ -310,7 +579,9 @@ def body(spec):
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
             'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
-            'portrait': spec.get('portrait'), 'nations': nations}
+            'portrait': spec.get('portrait'), 'nations': nations, 'words': spec.get('words'), 'thread': spec.get('thread'),
+            'explainer': (spec.get('explainer') or {}).get('term'), 'coming': spec.get('coming') or [],
+            'league': [[b, c] for b, c, _ in league(data, date.fromisoformat(spec['date']).year)[:8]]}
     return ''.join(B), meta, lead
 
 
@@ -320,7 +591,7 @@ def build(spec):
              '<meta name="color-scheme" content="light"><title>%s</title>'
              '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
              '<style>@media (max-width:620px){.pn-p{padding:14px 14px 20px!important}.pn-flag{font-size:34px!important;letter-spacing:-.5px!important}'
-             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}}</style></head>'
+             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}.pn-q{font-size:21px!important}.pn-last{font-size:12px!important}}</style></head>'
              '<body style="margin:0;padding:0;background:%s">'
              '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
              % (e(meta['title']), DESK, e(lead['standfirst'][:180]), sheet))
