@@ -36,7 +36,8 @@ A NATIONAL INDEX, ANDORRA ALONE (7 Dec 2026). The World Bank publishes no consum
 Sinha, Founder, chose on 7 December 2026 to "use the index of Andorra's Department of Statistics for Andorra alone"
 (decision 1 in pull request #458). NATIONAL_CPI below holds that index, read month by month from the Department's
 own releases; it is used only for a nation listed there and only when the World Bank file has no FP.CPI.TOTL.
-Every other step of the method is unchanged.
+Every other step of the method is unchanged. Argentina joined on 7 December 2026 ("Yes price argentina", decision 1
+in pull request #455): INDEC's national consumer price index, the average of 2025 over the average of 2021.
 
 It writes "living_line" (method one) and "wb" (the inputs, for the audit) into .local-dr/<slug>.json, and adds the
 World Bank lines of the asset ledger (LEDGER below) that the input does not already carry. It prints every step of
@@ -59,7 +60,45 @@ LINES_URL = 'https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-up
 # release for December 2025 (due 15 January 2026) could not be opened, so the index is the average of the twelve months
 # to November 2025, each read on its own release; the exchange rate is the World Bank's for 2025.
 A142 = 'https://sig.govern.ad/SIGDDE.Public/Files/Documents/Notes_premsa_noticies/A142_%s.pdf'
+INDEC = 'https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&format=csv&start_date=2021-01-01'
 NATIONAL_CPI = {
+    'argentina': {
+        'source': 'INDEC (Instituto Nacional de Estad\u00edstica y Censos), Consumer Price Index, national general level, base '
+                  'December 2016 = 100 (series 148.3_INIVELNAL_DICI_M_26 of the Government of Argentina\u2019s time-series service)',
+        'short': 'INDEC, Argentina\u2019s national statistics office',
+        'url': 'https://datos.gob.ar/dataset/sspm-indice-precios-al-consumidor-nacional-ipc-base-diciembre-2016',
+        'year': '2025',
+        'period': '2025',
+        'decided': 'Preeti Sinha, Founder, 7 December 2026 (decision 1 in pull request #455)',
+        'base_months': [
+            ('2021-01', 401.5071, INDEC),
+            ('2021-02', 415.8595, INDEC),
+            ('2021-03', 435.8657, INDEC),
+            ('2021-04', 453.6503, INDEC),
+            ('2021-05', 468.725, INDEC),
+            ('2021-06', 483.6049, INDEC),
+            ('2021-07', 498.0987, INDEC),
+            ('2021-08', 510.3942, INDEC),
+            ('2021-09', 528.4968, INDEC),
+            ('2021-10', 547.0802, INDEC),
+            ('2021-11', 560.9184, INDEC),
+            ('2021-12', 582.4575, INDEC),
+        ],
+        'months': [
+            ('2025-01', 7864.1257, INDEC),
+            ('2025-02', 8052.9927, INDEC),
+            ('2025-03', 8353.3158, INDEC),
+            ('2025-04', 8585.6078, INDEC),
+            ('2025-05', 8714.4871, INDEC),
+            ('2025-06', 8855.5681, INDEC),
+            ('2025-07', 9023.973, INDEC),
+            ('2025-08', 9193.2441, INDEC),
+            ('2025-09', 9384.0922, INDEC),
+            ('2025-10', 9603.8623, INDEC),
+            ('2025-11', 9841.3581, INDEC),
+            ('2025-12', 10121.3715, INDEC),
+        ],
+    },
     'andorra': {
         'source': 'Andorra\u2019s Department of Statistics (Departament d\u2019Estad\u00edstica, Govern d\u2019Andorra), '
                   'A142. Consumer Price Index of Andorra, base 2021 = 100',
@@ -171,13 +210,19 @@ def price(name, meta, vals, cov, log, slug=None):
     nat = NATIONAL_CPI.get(slug) if (cpi21 is None or cpi is None) else None
     at = yc
     if nat:
-        yb, cpi21 = nat['base']
+        if nat.get('base_months'):
+            yb, cpi21 = '2021', sum(m[1] for m in nat['base_months']) / len(nat['base_months'])
+            for m, v, u in nat['base_months']:
+                log.append('  %s  %.4f  %s' % (m, v, u))
+            log.append('  average of %d months of 2021 = %.4f' % (len(nat['base_months']), cpi21))
+        else:
+            yb, cpi21 = nat['base']
         cpi = sum(m[1] for m in nat['months']) / len(nat['months'])
         yc, at = nat['year'], nat['period']
         log.append('No World Bank consumer price index: %s, chosen by %s.' % (nat['source'], nat['decided']))
         for m, v, u in nat['months']:
             log.append('  %s  %.2f  %s' % (m, v, u))
-        log.append('  average of %d months = %.4f (base %s = %.1f)' % (len(nat['months']), cpi, yb, cpi21))
+        log.append('  average of %d months = %.4f (base %s = %.4f)' % (len(nat['months']), cpi, yb, cpi21))
     yfx, fx = latest(vals, 'PA.NUS.FCRF', yc) if yc else (None, None)
     if fx is None:
         yfx, fx = latest(vals, 'PA.NUS.FCRF')
@@ -245,7 +290,8 @@ def price(name, meta, vals, cov, log, slug=None):
         notes[1] = ('What a person needs to buy is the World Bank poverty line for %s economies, US$%.2f a day in 2021 purchasing power, '
                     'carried to the prices of %s with the consumer price index of %s, because the World Bank publishes no consumer '
                     'price index for %s; public spending on education and health completes the cost of the BASE standards.'
-                    % (GROUP[inc], line, at, nat['short'] + ' (base 2021 = 100)', name))
+                    % (GROUP[inc], line, at, nat['short'] + (' (the average of 2025 over the average of 2021)' if nat.get('base_months')
+                                                             else ' (base 2021 = 100)'), name))
     if not gaps.get('Livelihood') and gaps.get('Livelihood') != 0:
         notes.append('Livelihood coverage is not measured on the blueprint, so the Gap leaves out what people need to buy.')
     out = {'method': 'one-method v%s' % VERSION, 'priced': None, 'population': '{:,.0f} ({}, World Bank)'.format(pop, yp),
@@ -254,8 +300,10 @@ def price(name, meta, vals, cov, log, slug=None):
            'gap_share': ('%.1f%% of GDP' % (100.0 * gap / gdp)) if gdp else 'GDP not published', 'notes': notes}
     if nat:
         out['cpi'] = {'source': nat['source'], 'url': nat['url'], 'decided': nat['decided'], 'period': at,
-                      'base': list(nat['base']), 'average': round(cpi, 4),
+                      'base': list(nat['base']) if nat.get('base') else ['2021', round(cpi21, 4)], 'average': round(cpi, 4),
                       'months': [list(m) for m in nat['months']]}
+        if nat.get('base_months'):
+            out['cpi']['base_months'] = [list(m) for m in nat['base_months']]
     return out
 
 
