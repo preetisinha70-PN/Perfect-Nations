@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.9.1
+ * Version:           1.10.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -88,6 +88,13 @@
  *    the Studio's own menu (The Studio, Nation Studios, Co-Designers, Messages, Invite, Your profile). The invitation
  *    sign-up opens with Join the Perfect Nations Design Studio. The newsletter line on the settings page sits with the
  *    newsletter again.
+ * 15. v1.10 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes make approving faster"): a request for an
+ *    invitation sent from the Contact page (An invitation to the Design Studio, or An invitation for governments)
+ *    arrives with an Approve and invite link. One click, by an administrator signed in to the site, sends the person
+ *    a Design Studio invitation from that administrator (or, if the person already has an account, makes them a
+ *    Co-Designer at once and sends a short welcome). The link carries the person's name and email signed with the
+ *    site's own secret (HMAC-SHA256), is good for 30 days, and does nothing for anyone who is not an administrator,
+ *    so a mail scanner that opens it changes nothing. The result shows on a short page with the next step.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -96,7 +103,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.9.1';
+	const VERSION  = '1.10.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -993,6 +1000,13 @@ final class PN_Live_Pages {
 			return new WP_REST_Response( array( 'status' => 'busy' ), 429 );
 		}
 
+		// v1.10: a request for an invitation carries an Approve and invite link for the administrator.
+		$kind = isset( $p['kind'] ) ? sanitize_key( (string) $p['kind'] ) : '';
+		if ( in_array( $kind, array( 'codesigner', 'nations' ), true ) && class_exists( 'PN_Design_Studio' ) ) {
+			$nation = isset( $p['nation'] ) ? sanitize_text_field( (string) $p['nation'] ) : '';
+			$body  .= PN_Design_Studio::instance()->approve_note( $name, $email, $nation );
+		}
+
 		$who     = trim( preg_replace( '/[^\p{L}\p{M}\p{N} .\'\-]/u', '', $name ) );
 		$headers = array(
 			'Content-Type: text/plain; charset=UTF-8',
@@ -1450,6 +1464,113 @@ final class PN_Design_Studio {
 		add_action( 'bp_before_member_header_meta', array( $this, 'invited_by' ) );
 		add_action( 'admin_post_pn_live_studio_setup', array( $this, 'handle_setup' ) );
 		add_filter( 'bp_replace_the_content', array( $this, 'studio_head' ), 99 );  // v1.9.1
+		add_action( 'template_redirect', array( $this, 'approve' ), 1 );  // v1.10
+	}
+
+	/* ---- v1.10: Approve and invite, from the request email -------------------------------------------- */
+
+	/** The lines added under a request for an invitation, with its one-click link. */
+	public function approve_note( $name, $email, $nation = '' ) {
+		$url  = add_query_arg( 'pn-approve', $this->approve_token( $email, $name, $nation ), home_url( '/design-studio/' ) );
+		$who  = '' !== $name ? $name : $email;
+		return "\n\n\u{2014}\nApprove and invite " . $who . ' (' . $email . ') to the Perfect Nations Design Studio, in one click:' . "\n" . $url . "\n\n"
+			. 'The link sends ' . $who . ' a Design Studio invitation from you. ' . $who . ' then chooses a name and password and becomes a Co-Designer at once. '
+			. 'If ' . $who . ' already has an account on the site, the same link makes them a Co-Designer. The link works only when you are signed in to perfectnations.com as an administrator, for 30 days.' . "\n";
+	}
+
+	private function approve_key() {
+		return wp_salt( 'auth' ) . '|pn-approve';
+	}
+
+	private function approve_token( $email, $name, $nation ) {
+		$json = wp_json_encode( array( 'e' => (string) $email, 'n' => (string) $name, 'c' => (string) $nation, 'x' => time() + 30 * DAY_IN_SECONDS ) );
+		$body = rtrim( strtr( base64_encode( (string) $json ), '+/', '-_' ), '=' );
+		return $body . '.' . substr( hash_hmac( 'sha256', $body, $this->approve_key() ), 0, 40 );
+	}
+
+	/** @return array|null The signed request (e, n, c), or null if the link is altered or past its 30 days. */
+	private function approve_read( $token ) {
+		$parts = explode( '.', (string) $token );
+		if ( 2 !== count( $parts ) || '' === $parts[0] ) {
+			return null;
+		}
+		$want = substr( hash_hmac( 'sha256', $parts[0], $this->approve_key() ), 0, 40 );
+		if ( ! hash_equals( $want, $parts[1] ) ) {
+			return null;
+		}
+		$raw = base64_decode( strtr( $parts[0], '-_', '+/' ), true );
+		$d   = false === $raw ? null : json_decode( $raw, true );
+		if ( ! is_array( $d ) || empty( $d['e'] ) || ! is_email( $d['e'] ) || empty( $d['x'] ) || (int) $d['x'] < time() ) {
+			return null;
+		}
+		return array( 'e' => (string) $d['e'], 'n' => isset( $d['n'] ) ? (string) $d['n'] : '', 'c' => isset( $d['c'] ) ? (string) $d['c'] : '' );
+	}
+
+	/** The short page that says what the link did. */
+	private function approve_done( $title, $text, $links = array() ) {
+		$html = '<p style="margin:0 0 6px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E5A0C">The Perfect Nations Design Studio</p>'
+			. '<h1 style="margin:0 0 12px;font-size:26px;line-height:1.15;color:#0B3D45">' . esc_html( $title ) . '</h1>'
+			. '<p style="font-size:16px;line-height:1.5">' . esc_html( $text ) . '</p>';
+		foreach ( $links as $label => $href ) {
+			$html .= '<p><a href="' . esc_url( $href ) . '">' . esc_html( $label ) . '</a></p>';
+		}
+		wp_die( $html, esc_html( $title ), array( 'response' => 200 ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+
+	/** /design-studio/?pn-approve=<token>: send the invitation, for an administrator only. */
+	public function approve() {
+		if ( is_admin() || empty( $_GET['pn-approve'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		nocache_headers();
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		if ( ! is_user_logged_in() ) {
+			wp_safe_redirect( wp_login_url( $this->current_url() ) );
+			exit;
+		}
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_safe_redirect( home_url( '/design-studio/' ) );
+			exit;
+		}
+		$studio = home_url( '/design-studio/' );
+		$r      = $this->approve_read( sanitize_text_field( wp_unslash( $_GET['pn-approve'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( null === $r ) {
+			$this->approve_done( 'This link has expired', 'Approval links work for 30 days and only as they were sent. Invite the person from the Design Studio instead.', array( 'Invite a Co-Designer' => add_query_arg( 'go', 'invite', $studio ) ) );
+		}
+		if ( ! $this->ready() || ! function_exists( 'bp_members_invitations_invite_user' ) ) {
+			$this->approve_done( 'The Design Studio is not ready', 'BuddyPress, its member invitations and Paid Memberships Pro must all be active. Nothing was sent.', array( 'Settings > Perfect Nations Live' => admin_url( 'options-general.php?page=pn-live' ) ) );
+		}
+		$email = $r['e'];
+		$who   = '' !== $r['n'] ? $r['n'] : $email;
+		$me    = get_current_user_id();
+		$user  = get_user_by( 'email', $email );
+		if ( $user ) {
+			if ( $this->is_co_designer( $user->ID ) ) {
+				$this->approve_done( $who . ' is already a Co-Designer', 'Nothing more is needed.', array( 'Open their profile' => bp_members_get_user_url( $user->ID ), 'Back to the Design Studio' => $studio ) );
+			}
+			pmpro_changeMembershipLevel( $this->level(), $user->ID );
+			update_user_meta( $user->ID, 'pn_invited_by', $me );
+			update_user_meta( $user->ID, 'pn_co_designer_since', gmdate( 'Y-m-d' ) );
+			$this->ids = null;
+			wp_mail(
+				$email,
+				'You are now a Co-Designer of the Perfect Nations Design Studio',
+				'Dear ' . $who . ",\n\nWelcome to the Perfect Nations Design Studio. Every nation is now open to you in full, with the community of Co-Designers: your profile, a Design Studio for each nation and private messages.\n\nSign in and enter the Studio: " . add_query_arg( 'go', 'studio', $studio ) . "\n\nWith best regards,\n" . wp_get_current_user()->display_name . "\nPerfect Nations\n",
+				array( 'Content-Type: text/plain; charset=UTF-8' )
+			);
+			$this->approve_done( $who . ' is now a Co-Designer', $who . ' already had an account on the site, so the Co-Designer membership was given at once, and a welcome email went to ' . $email . '.', array( 'Open their profile' => bp_members_get_user_url( $user->ID ), 'Back to the Design Studio' => $studio ) );
+		}
+		if ( function_exists( 'bp_user_has_opted_out' ) && bp_user_has_opted_out( $email ) ) {
+			$this->approve_done( 'No invitation was sent', $email . ' has asked this site not to send invitations.', array( 'Back to the Design Studio' => $studio ) );
+		}
+		$note = 'Dear ' . $who . ",\n\nThank you for writing to Perfect Nations. I would be glad to welcome you as a Co-Designer in the Perfect Nations Design Studio, where we design and finance basic standards of living for everyone, nation by nation"
+			. ( '' !== $r['c'] && 'Several nations' !== $r['c'] ? ', with Perfect ' . $r['c'] . ' among them' : '' ) . ".\n\n" . wp_get_current_user()->display_name;
+		$id = bp_members_invitations_invite_user( array( 'invitee_email' => $email, 'inviter_id' => $me, 'content' => $note, 'send_invite' => 1 ) );
+		$list = function_exists( 'bp_get_members_invitations_list_invites_permalink' ) ? bp_get_members_invitations_list_invites_permalink( $me ) : $studio;
+		if ( ! $id ) {
+			$this->approve_done( 'The invitation could not be sent', 'BuddyPress did not send an invitation to ' . $email . '. Member invitations may be off (Settings > BuddyPress > Options), or the site could not send mail.', array( 'Your invitations' => $list, 'Back to the Design Studio' => $studio ) );
+		}
+		$this->approve_done( 'Invitation sent to ' . $who, 'An invitation from you is on its way to ' . $email . '. When ' . $who . ' accepts, they choose a name and password and become a Co-Designer at once.', array( 'Your invitations' => $list, 'Back to the Design Studio' => $studio ) );
 	}
 
 	/** v1.9.1: the band that opens every page of the Design Studio: its name, the page's title and the Studio's menu. */
