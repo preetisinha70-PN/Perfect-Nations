@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Refresh the generated blocks of the ReDesign Studio page, pages/design-studio.html.
+"""Refresh the generated blocks of the Perfect Nations Design Studio page, pages/design-studio.html
+(the ReDesign Studio until v9.0, 6 Dec 2026).
 
 The page is edited by hand, except two blocks that this script writes in place:
   GENERATED:RULE     the style of the gold line, copied from pages/home-rule.html (the line itself,
                      <div class="pn-rule">, sits before the close; since v6.2, 9 Nov 2026, it
                      replaces the painted botanical seam, the Steward-General's decision)
-  GENERATED:NATIONS  the finder of open nation ReDesign Studios, one entry per published
+  GENERATED:NATIONS  the finder of the nation Design Studios, one entry per published
                      blueprint in pages/manifest.json
 
 Run from the repository root:  python3 tools/build_studio.py
@@ -57,7 +58,7 @@ def nations():
 def nations_block():
     rows = nations()
     opts = '\n'.join('            <option value="%s">%s</option>' % (ascii_html(u), ascii_html(n)) for n, u in rows)
-    return ('          <label for="ds-nation">Find your nation&#8217;s Studio &middot; <b>%d open</b></label>\n'
+    return ('          <label for="ds-nation">Find a nation&#8217;s Design Studio &middot; <b>%d open</b></label>\n'
             '          <select id="ds-nation" name="nation" required>\n'
             '            <option value="">Choose your nation</option>\n%s\n'
             '          </select>' % (len(rows), opts)), len(rows)

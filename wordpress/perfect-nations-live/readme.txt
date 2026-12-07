@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.8.0
+Version: 1.9.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -53,7 +53,32 @@ The site makes its own key pair on first use; the private key never leaves the s
 After installing: Settings > Perfect Nations Live > Members-only data shows the public key and,
 for each sealed set, whether it opens on this site.
 
+== The Perfect Nations Design Studio (1.9) ==
+The community of Co-Designers runs on BuddyPress (profiles, the Studio feed, a Design Studio for each
+nation, private messages, member invitations). A Co-Designer holds the free Paid Memberships Pro level
+named in pages/manifest.json under "community" (level 6). Nobody buys it: a person who accepts a
+Co-Designer's invitation receives it at once, and with it every members-only set that lists it.
+- Only Co-Designers and administrators open the Design Studio's pages, post, join a nation's studio,
+  send or receive messages, send invitations or appear among the Co-Designers. Everyone else is sent to
+  sign in, or to /membership/.
+- Each profile shows who invited the Co-Designer.
+- Settings > Perfect Nations Live > Set up the Design Studio adds the profile fields and one Design
+  Studio for each published blueprint (for example "Perfect Barbados Design Studio"). Safe to press again.
+- /design-studio/?go=studio, messages, invite, profile, nations, or ?go=nation&n=<slug>, opens the
+  signed-in Co-Designer's own page.
+- Settings: BuddyPress > Options > "Allow registered members to invite people to join this network" on;
+  Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
+
 == Changes ==
+1.9.0 (6 December 2026) - the Perfect Nations Design Studio
+- New: the Co-Designer level (manifest "community"), given on accepting a Co-Designer's invitation;
+  the Design Studio's pages, actions, REST routes and messages open to Co-Designers alone; the
+  Co-Designers' directory and suggestions list Co-Designers alone; Invited by on each profile;
+  Set up the Design Studio; ?go= links; body.pn-co-designer on every page for a Co-Designer.
+- A new Co-Designer is subscribed to State of Nations once, like the Observer Portal.
+- To install: Plugins > Add New Plugin > Upload Plugin, choose perfect-nations-live.zip, and press
+  Replace current with uploaded. Nothing else changes until BuddyPress is active.
+
 1.8.0 (6 December 2026) - a Data Room for every nation, with no page to create
 - A page listed in the manifest with "virtual": true is answered at its own address
   (/blueprints/<nation>/data-room/) when WordPress has no page there: the site's header and

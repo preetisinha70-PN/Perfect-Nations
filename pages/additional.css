@@ -1,4 +1,6 @@
-/* Perfect Nations - Additional CSS - v1.2 - 6 December 2026
+/* Perfect Nations - Additional CSS - v1.3 - 6 December 2026
+   v1.3 (6 Dec 2026): section 24 styles the Perfect Nations Design Studio (BuddyPress, the community of Co-Designers):
+   the Studio feed, Co-Designers, the nation Design Studios, profiles, messages, invitations and the invitation sign-up.
    v1.2 (6 Dec 2026): section 23 mends the Reset Password form (Preeti Sinha, Founder: "set password box is all messed up"):
    the label and Show Password stay above the box, one field to a line, the button across the card.
    v1.1 (2 Dec 2026): section 23 styles the membership pages (Paid Memberships Pro): Log In, Levels, Checkout,
@@ -764,4 +766,115 @@ body.pmpro-levels .pmpro .pmpro_levels_table tbody{gap: 12px;}
 @media (prefers-reduced-motion: reduce){
 .pmpro *{transition: none !important;}
 body.pmpro-levels .pmpro tr.pmpro_level:hover{transform: none;}
+}
+
+/* =========================================================================
+   24. THE PERFECT NATIONS DESIGN STUDIO (BuddyPress) - v1.0 - 6 December 2026
+   The community of Co-Designers: the Studio feed, the Co-Designers, the nation
+   Design Studios, each profile, messages, invitations, and the sign-up an
+   invitation opens. Earthrise opening with the page title, ivory paper below,
+   paper-white cards and ink text. Gold only for actions. Scoped to body.buddypress,
+   the class BuddyPress sets on its own pages.
+   ========================================================================= */
+body.buddypress{--ds-er: #0B3D45; --ds-er2: #082A30; --ds-lg: #0F4C5C; --ds-paper: #F4ECD8; --ds-card: #FFFCF2;
+  --ds-ink: #16252A; --ds-ink2: #4A585C; --ds-hair: rgba(22,37,42,0.13); --ds-hair2: rgba(22,37,42,0.22);
+  --ds-gold: var(--pn-gold, #E3C258); --ds-gold-hi: #EDD27C; --ds-grgb: 227,194,88;
+  --ds-hd: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif);
+  --ds-bd: var(--pn-font-body, "Barlow Semi Condensed", Arial, sans-serif);}
+body.buddypress #content,
+body.buddypress .site-content{background: var(--ds-paper) !important;}
+body.buddypress #content > .ast-container,
+body.buddypress #primary,
+body.buddypress #main,
+body.buddypress article.page{margin: 0 !important; padding: 0 !important; max-width: none !important; background: transparent !important;}
+body.buddypress .entry-header{margin: 0 !important; padding: clamp(32px,6vh,68px) clamp(20px,4vw,48px) clamp(26px,4vh,44px) !important; text-align: center;
+  background: radial-gradient(60% 150% at 50% 0%, rgba(var(--ds-grgb),0.16) 0%, transparent 62%), linear-gradient(180deg, var(--ds-er) 0%, var(--ds-er2) 100%) !important;
+  border-bottom: 1px solid rgba(var(--ds-grgb),0.38);}
+body.buddypress .entry-header::before{content: "The Perfect Nations Design Studio"; display: block; margin: 0 0 12px;
+  font-family: var(--ds-hd); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.32em; line-height: 1.2; text-transform: uppercase; color: var(--ds-gold);}
+body.buddypress .entry-header .entry-title{margin: 0 auto !important; max-width: 22ch; font-family: var(--ds-hd) !important; font-weight: 600 !important;
+  font-size: clamp(2.2rem,5vw,4rem) !important; line-height: 0.95 !important; letter-spacing: -0.02em; color: #F5F1E8 !important; text-transform: none !important;}
+body.buddypress .entry-content{margin: 0 !important;}
+body.buddypress #buddypress{max-width: 1180px; margin: 0 auto !important; padding: clamp(20px,3.4vh,36px) clamp(16px,4vw,40px) clamp(40px,7vh,72px) !important;
+  font-family: var(--ds-bd); font-size: 1rem; line-height: 1.5; color: var(--ds-ink);}
+body.buddypress #buddypress p,
+body.buddypress #buddypress li,
+body.buddypress #buddypress label,
+body.buddypress #buddypress span,
+body.buddypress #buddypress td,
+body.buddypress #buddypress th{color: var(--ds-ink);}
+body.buddypress #buddypress h1,
+body.buddypress #buddypress h2,
+body.buddypress #buddypress h3,
+body.buddypress #buddypress h4{font-family: var(--ds-hd) !important; font-weight: 600; line-height: 1.05; color: var(--ds-er) !important; text-transform: none !important; text-shadow: none !important;}
+body.buddypress #buddypress a{color: var(--ds-er); text-decoration: none; border-bottom: 1px solid rgba(11,61,69,0.25);}
+body.buddypress #buddypress a:hover{border-bottom-color: var(--ds-er);}
+body.buddypress #buddypress .bp-navs a,
+body.buddypress #buddypress .item-avatar a,
+body.buddypress #buddypress .activity-avatar a,
+body.buddypress #buddypress a.button,
+body.buddypress #buddypress .button a{border-bottom: 0;}
+
+/* the tabs */
+body.buddypress #buddypress .bp-navs{background: transparent; border: 0;}
+body.buddypress #buddypress .bp-navs ul{display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 14px; border: 0;}
+body.buddypress #buddypress .bp-navs ul li{margin: 0; border: 0; background: transparent;}
+body.buddypress #buddypress .bp-navs ul li a{display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 9px 16px 8px !important; border-radius: 999px;
+  border: 1px solid var(--ds-hair2) !important; background: var(--ds-card); color: var(--ds-er) !important;
+  font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;}
+body.buddypress #buddypress .bp-navs ul li.selected a,
+body.buddypress #buddypress .bp-navs ul li.current a,
+body.buddypress #buddypress .bp-navs ul li a:hover{background: var(--ds-er) !important; border-color: var(--ds-er) !important; color: #F5F1E8 !important;}
+body.buddypress #buddypress .bp-navs ul li .count{background: rgba(var(--ds-grgb),0.9); color: #1A140C; border: 0; border-radius: 999px; padding: 1px 7px; font-size: 0.72rem;}
+
+/* the cards: the feed, the lists and each header */
+body.buddypress #buddypress .bp-list,
+body.buddypress #buddypress .activity-list{border: 0 !important; padding: 0; background: transparent;}
+body.buddypress #buddypress .bp-list > li,
+body.buddypress #buddypress .activity-list > li{margin: 0 0 12px !important; padding: 16px 18px !important; border: 1px solid var(--ds-hair) !important; border-radius: 14px;
+  background: var(--ds-card) !important; box-shadow: 0 14px 34px -24px rgba(8,42,48,0.4);}
+body.buddypress #buddypress #item-header,
+body.buddypress #buddypress #whats-new-form{padding: 18px 20px; margin-bottom: 16px; border: 1px solid var(--ds-hair); border-radius: 16px; background: var(--ds-card);}
+body.buddypress #buddypress .item-avatar img,
+body.buddypress #buddypress .activity-avatar img,
+body.buddypress #buddypress img.avatar{border-radius: 50% !important;}
+body.buddypress #buddypress .activity-header,
+body.buddypress #buddypress .activity-header p{font-size: 0.95rem; color: var(--ds-ink2);}
+body.buddypress #buddypress .activity-inner{font-size: 1.02rem; line-height: 1.5;}
+body.buddypress #buddypress .item-title,
+body.buddypress #buddypress .list-title{font-family: var(--ds-hd); font-size: 1.3rem; font-weight: 600;}
+body.buddypress #buddypress .item-meta,
+body.buddypress #buddypress .activity .time-since{font-size: 0.86rem; color: var(--ds-ink2);}
+body.buddypress #buddypress .pn-invited-by{margin: 4px 0 8px; font-family: var(--ds-hd); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ds-ink2);}
+
+/* the fields and the actions */
+body.buddypress #buddypress input[type="text"],
+body.buddypress #buddypress input[type="email"],
+body.buddypress #buddypress input[type="password"],
+body.buddypress #buddypress input[type="search"],
+body.buddypress #buddypress input[type="url"],
+body.buddypress #buddypress textarea,
+body.buddypress #buddypress select{min-height: 44px; padding: 10px 12px; border: 1px solid var(--ds-hair2) !important; border-radius: 10px; background: #FFFFFF; color: var(--ds-ink);
+  font-family: var(--ds-bd); font-size: 1rem; box-shadow: none;}
+body.buddypress #buddypress input:focus,
+body.buddypress #buddypress textarea:focus,
+body.buddypress #buddypress select:focus{outline: 2px solid rgba(11,61,69,0.45); outline-offset: 1px;}
+body.buddypress #buddypress .button,
+body.buddypress #buddypress a.button,
+body.buddypress #buddypress button,
+body.buddypress #buddypress input[type="submit"],
+body.buddypress #buddypress input[type="button"]{display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 20px 9px !important;
+  border-radius: 999px !important; border: 1px solid var(--ds-gold) !important; background: var(--ds-gold) !important; color: #1A140C !important;
+  font-family: var(--ds-hd) !important; font-size: 0.8rem !important; font-weight: 700 !important; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; box-shadow: none !important;}
+body.buddypress #buddypress .button:hover,
+body.buddypress #buddypress button:hover,
+body.buddypress #buddypress input[type="submit"]:hover{background: var(--ds-gold-hi) !important;}
+body.buddypress #buddypress .bp-feedback{border-radius: 12px; border: 1px solid var(--ds-hair); background: var(--ds-card); color: var(--ds-ink);}
+
+@media (max-width: 600px){
+  body.buddypress .entry-header .entry-title{font-size: 2.3rem !important;}
+  body.buddypress #buddypress .bp-navs ul{flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px;}
+  body.buddypress #buddypress .bp-navs ul li a{white-space: nowrap;}
+  body.buddypress #buddypress .bp-list > li,
+  body.buddypress #buddypress .activity-list > li{padding: 13px 14px !important;}
 }

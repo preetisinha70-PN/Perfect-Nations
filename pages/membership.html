@@ -1,5 +1,17 @@
 <!-- ===========================================================================
-PERFECT NATIONS - MEMBERSHIP - v1.12 - 2026-12-03
+PERFECT NATIONS - MEMBERSHIP - v2.0 - 2026-12-06
+v2.0 (6 Dec 2026), Preeti Sinha, Founder and Chief Designer ("remove the fees and remove the monthly and annual, but
+  just create a second category called co-designer, in which they can become a participant in the Perfect Nations
+  Design Studio, and all the data mentioned is available to them. They have to sign in and become a member of the
+  community. To become a member of the community, they must be invited by an existing member."): two memberships,
+  both free. The Observer Portal (level 1, open sign-up) and the Co-Designer (the Co-Designer level in Paid
+  Memberships Pro, never sold: given when a person accepts an invitation from a Co-Designer in the Design Studio,
+  BuddyPress member invitations, by Live Pages 1.9). No prices, no Monthly or Annual, no Founding Members, no
+  Government Access card: officials of governments join as Co-Designers, by invitation (Contact ?about=nations-access).
+  A visitor with no invitation asks for one through Contact ?about=co-designer. Section 3 becomes Inside the Design
+  Studio, "Everything a Co-Designer opens.", four cards of four (the fourth is the community: a profile, a Design
+  Studio for each nation, private messages and invitations), two by two on laptops. The Data Room of each nation is
+  Perfect <Nation> (blueprints v16.20).
 v1.12 (3 Dec 2026), Preeti Sinha, Founder ("this on the membership page to outline everything that the Dealmaker
   portal offers"): section 3 becomes Inside the Deal Maker Portal, "Everything the Deal Maker Portal opens." Twelve
   things in three groups, each group a card with a link to the page where the first lines are free:
@@ -126,7 +138,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 
 /* 2. the tiers */
 #pn-membership .pnms-tiersec{ padding:clamp(10px,2vh,20px) 0 clamp(36px,6vh,64px); background:var(--er2); }
-#pn-membership ul.pnms-tiers{ list-style:none; margin:0 auto; padding:0; max-width:1320px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.4vw,18px); align-items:stretch; }
+#pn-membership ul.pnms-tiers{ list-style:none; margin:0 auto; padding:0; max-width:1000px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,1.8vw,24px); align-items:stretch; }
 #pn-membership .pnms-t{
   position:relative; margin:0; padding:clamp(22px,2.4vw,30px); border-radius:16px; border:1px solid var(--hair); background:rgba(245,241,232,.04);
   display:flex; flex-direction:column; gap:10px;
@@ -152,6 +164,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-found b{ display:block; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--g); }
 #pn-membership .pnms-found strong{ font-family:var(--hd); font-size:1.15rem; font-weight:700; color:var(--g); }
 #pn-membership .pnms-tiersec .pnms-in{ max-width:1400px; }
+#pn-membership .pnms-inv{ margin-top:-2px; text-align:center; font-size:.9rem; color:var(--dim); }
 #pn-membership .pnms-t .pnms-btn{ width:100%; margin-top:auto; letter-spacing:.12em; padding:13px 16px 11px; }
 #pn-membership .pnms-t .pnms-f{ margin-bottom:12px; }
 #pn-membership .pnms-rib{
@@ -162,7 +175,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 }
 #pn-membership .pnms-t--pro{ padding-top:clamp(34px,3vw,40px); }
 #pn-membership .pnms-pr small{ display:block; margin-top:4px; font-size:.9rem; font-weight:600; letter-spacing:.04em; color:var(--dim); }
-#pn-membership .pnms-nat{ max-width:1240px; margin:clamp(14px,2.4vh,20px) auto 0; padding:14px 18px; border-radius:12px; border:1px solid var(--hair); font-size:.95rem; line-height:1.45; color:var(--mut); text-align:center; }
+#pn-membership .pnms-nat{ max-width:1000px; margin:clamp(14px,2.4vh,20px) auto 0; padding:14px 18px; border-radius:12px; border:1px solid var(--hair); font-size:.95rem; line-height:1.45; color:var(--mut); text-align:center; }
 #pn-membership .pnms-nat a{ color:var(--g); border-bottom:1px solid rgba(227,194,88,.45); white-space:nowrap; }
 #pn-membership .pnms-sign{ margin-top:clamp(14px,2.4vh,22px); text-align:center; font-size:.95rem; color:var(--dim); }
 #pn-membership .pnms-sign a,#pn-membership .pnms-fine a{ color:var(--g); border-bottom:1px solid rgba(227,194,88,.45); }
@@ -184,7 +197,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-btn--gold,#pn-membership .pnms-t--pro .pnms-btn{ background:var(--g); color:#1A140C; border-color:var(--g); box-shadow:0 14px 36px rgba(227,194,88,.26); }
 #pn-membership .pnms-btn--gold:hover,#pn-membership .pnms-t--pro .pnms-btn:hover{ background:var(--gs); }
 
-/* 3. inside the Deal Maker Portal (ivory): three cards of four, then the Albania sheet (v1.12) */
+/* 3. inside the Design Studio (ivory): four cards of four, two by two on laptops, then the Albania sheet (v2.0) */
 #pn-membership .pnms-dr{
   padding:clamp(38px,7vh,72px) 0; color:var(--ink);
   background:linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
@@ -197,7 +210,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 }
 #pn-membership .pnms-dline{ margin-top:12px; max-width:62ch; font-size:clamp(1.02rem,1.25vw,1.15rem); color:var(--ink2); }
 #pn-membership ul.pnms-grps{
-  list-style:none; margin:clamp(20px,3vh,30px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch;
+  list-style:none; margin:clamp(20px,3vh,30px) 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:stretch;
 }
 #pn-membership .pnms-g{
   margin:0; display:flex; flex-direction:column; border-radius:14px; overflow:hidden;
@@ -218,7 +231,10 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-g:hover .pnms-gh::after{ left:120%; }
 #pn-membership .pnms-gh small{ display:block; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); }
 #pn-membership h3.pnms-gt{ margin-top:4px; font-family:var(--hd); font-weight:600; font-size:clamp(1.4rem,1.75vw,1.65rem); line-height:1.02; color:var(--fg) !important; text-transform:none; }
-#pn-membership ul.pnms-gi{ list-style:none; margin:0; padding:4px 20px; flex:1 1 auto; }
+#pn-membership ul.pnms-gi{ list-style:none; margin:0; padding:4px 20px; flex:1 1 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; }
+#pn-membership .pnms-gi li:nth-last-child(2){ border-bottom:0; }
+/* the community card: Earthrise to gold, the one card about people */
+#pn-membership .pnms-g--com .pnms-gh{ background:radial-gradient(80% 150% at 100% 0%, rgba(227,194,88,.34) 0%, transparent 60%), linear-gradient(135deg, var(--lg) 0%, var(--er) 100%); }
 #pn-membership .pnms-gi li{
   display:grid; grid-template-columns:28px minmax(0,1fr) 18px; gap:0 10px; align-items:start;
   margin:0; padding:12px 0; border-bottom:1px solid var(--inkh);
@@ -227,7 +243,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-gi i{ padding-top:4px; font-style:normal; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.12em; color:var(--tc); }
 #pn-membership .pnms-gi b{ display:block; font-family:var(--hd); font-size:1.22rem; font-weight:600; line-height:1.05; color:var(--er); }
 #pn-membership .pnms-gi span{ display:block; margin-top:3px; font-size:.93rem; line-height:1.35; color:var(--ink2); }
-/* the open lock: what the Deal Maker Portal opens; the shackle lifts on hover */
+/* the open lock: what a Co-Designer opens; the shackle lifts on hover */
 #pn-membership .pnms-gi svg{ width:17px; height:17px; margin-top:3px; fill:none; stroke:var(--tc); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:.7; }
 #pn-membership .pnms-gi svg path{ transition:transform .3s ease; transform-origin:8px 11px; }
 #pn-membership .pnms-gi li:hover svg path{ transform:translateY(-2px) rotate(-12deg); }
@@ -292,9 +308,6 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
 #pn-membership .pnms-acts .pnms-btn{ margin-top:0; padding-left:28px; padding-right:28px; }
 #pn-membership .pnms-fine{ margin-top:16px; font-size:.86rem; color:var(--dim); }
 
-@media (max-width:1180px){
-  #pn-membership ul.pnms-tiers{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:900px; row-gap:30px; }
-}
 @media (max-width:1020px){
   #pn-membership ul.pnms-grps{ grid-template-columns:minmax(0,1fr); max-width:760px; }
   #pn-membership ul.pnms-gi{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; }
@@ -347,14 +360,14 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
     <div class="pnms-in pnms-topg">
       <div>
         <p class="pnms-eb">Membership</p>
-        <h1 class="pnms-h" id="pnms-h">Follow the money that <span>builds nations.</span></h1>
-        <p class="pnms-line">Every sovereign deal, every blueprint and every gap, dated and sourced. Join the Observer Portal free. The Deal Maker Portal opens the PN Pipeline and the Data Room of every nation.</p>
+        <h1 class="pnms-h" id="pnms-h">Follow the money. <span>Design the nation.</span></h1>
+        <p class="pnms-line">Every sovereign deal, every blueprint and every gap, dated and sourced. Observers join free. Co-Designers, invited by a member, open all of it and design Perfect Nations together. No fees.</p>
       </div>
       <p class="pnms-rec"><b>2,696</b><span>lines of capital already committed, in 194 nations</span><small>The Perfect Nations record, 25 November 2026. Counts, never sums: the amounts are in many currencies.</small></p>
     </div>
   </section>
 
-  <section class="pnms-tiersec" id="pnms-join" aria-label="The Observer and Deal Maker Portals">
+  <section class="pnms-tiersec" id="pnms-join" aria-label="The Observer Portal and the Co-Designer">
     <div class="pnms-in">
       <ul class="pnms-tiers">
         <li class="pnms-t">
@@ -367,61 +380,39 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
             <li>The Perfect Nations&#174; Wire for development finance, live</li>
             <li>Every national blueprint</li>
             <li>Every Perfect Nations Concept, in full</li>
-            <li>The first lines of the PN Pipeline and of every Data Room</li>
+            <li>The first lines of the PN Pipeline and of every Perfect Nation</li>
           </ul>
           <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join free</a>
         </li>
-        <li class="pnms-t">
-          <p class="pnms-k">Deal Maker &#183; Monthly</p>
-          <h2 class="pnms-n">Deal Maker <span>Monthly</span></h2>
-          <p class="pnms-pr"><b>US$149</b> a month<small>For one person. Cancel any time.</small></p>
-          <p class="pnms-p">See the deal before it closes</p>
+        <li class="pnms-t pnms-t--pro" id="pnms-co">
+          <span class="pnms-rib">By invitation</span>
+          <p class="pnms-k">The Perfect Nations Design Studio</p>
+          <h2 class="pnms-n">Co-Designer</h2>
+          <p class="pnms-pr"><b>Free</b> by invitation<small>Invited by a Co-Designer. For one person.</small></p>
+          <p class="pnms-p">Design the nations, with all the data</p>
           <ul class="pnms-f">
             <li>Everything in the Observer Portal</li>
+            <li>Perfect Barbados, Perfect Kenya and every nation: each blueprint in full</li>
             <li>The PN Pipeline: development finance deals before they close</li>
-            <li>The refinancing wall: bonds falling due, nation by nation</li>
-            <li>Comparable deals, with their terms</li>
-            <li>The Data Room of every nation</li>
-            <li>An alert the day a deal moves in the nations you follow</li>
+            <li>The refinancing wall and comparable deals, with their terms</li>
+            <li>Every spreadsheet to download</li>
+            <li>The Design Studio: your profile, a studio for each nation and private messages</li>
+            <li>Invite the Co-Designers you trust</li>
           </ul>
-          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=3">Join monthly</a>
-        </li>
-        <li class="pnms-t pnms-t--pro">
-          <span class="pnms-rib">First 50: Founding Members</span>
-          <p class="pnms-k">Deal Maker &#183; Annual</p>
-          <h2 class="pnms-n">Deal Maker <span>Annual</span></h2>
-          <p class="pnms-pr"><b>US$995</b> a year<small>For one person. US$793 less than twelve months of Monthly.</small></p>
-          <p class="pnms-p">Everything in Monthly, and the full record</p>
-          <ul class="pnms-f">
-            <li>Everything in Deal Maker Monthly</li>
-            <li>The full record and every spreadsheet to download</li>
-            <li>One payment a year</li>
-          </ul>
-          <p class="pnms-found"><b>Founding Members</b><strong>US$795</strong> for the first year, then US$995 a year. For the first 50 members.</p>
-          <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2&amp;pmpro_discount_code=FOUNDINGMEMBER">Become a Founding Member</a>
-        </li>
-        <li class="pnms-t">
-          <p class="pnms-k">Governments</p>
-          <h2 class="pnms-n">Government <span>Access</span></h2>
-          <p class="pnms-pr"><b>Free</b> when verified<small>For one official, from an official email address.</small></p>
-          <p class="pnms-p">The Deal Maker Portal, for nations</p>
-          <ul class="pnms-f">
-            <li>Everything in Deal Maker Annual</li>
-            <li>For officials of governments, ministries of finance and debt management offices of developing nations</li>
-            <li>Verified by Perfect Nations before access opens</li>
-          </ul>
-          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=nations-access">Request access</a>
+          <a class="pnms-btn" href="https://perfectnations.com/contact/?about=co-designer">Request an invitation</a>
+          <p class="pnms-inv">Invited? Open the link in your invitation email to join.</p>
         </li>
       </ul>
+      <p class="pnms-nat">Governments: officials of ministries and agencies join as Co-Designers, free. <a href="https://perfectnations.com/contact/?about=nations-access">Request an invitation</a></p>
       <p class="pnms-sign">Already a member? <a href="https://perfectnations.com/login/">Sign in</a></p>
     </div>
   </section>
 
   <section class="pnms-dr" id="pnms-inside" aria-labelledby="pnms-dh">
     <div class="pnms-in">
-      <p class="pnms-eb">Inside the Deal Maker Portal</p>
-      <h2 class="pnms-dh" id="pnms-dh">Everything the Deal Maker Portal opens.</h2>
-      <p class="pnms-dline">Every deal before it closes, the Data Room of every nation and every deal on record, each line with its source. The Observer Portal shows the first lines; the Deal Maker Portal opens them all.</p>
+      <p class="pnms-eb">Inside the Design Studio</p>
+      <h2 class="pnms-dh" id="pnms-dh">Everything a Co-Designer opens.</h2>
+      <p class="pnms-dline">Every deal before it closes, every nation in full, every deal on record, each line with its source, and the people who design with them. Observers see the first lines; Co-Designers open them all.</p>
       <ul class="pnms-grps">
         <li class="pnms-g">
           <div class="pnms-gh"><small>Deal flow</small><h3 class="pnms-gt">See the deal before it closes</h3></div>
@@ -434,7 +425,7 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
           <a class="pnms-go" href="https://perfectnations.com/pipeline/">Open the PN Pipeline</a>
         </li>
         <li class="pnms-g">
-          <div class="pnms-gh"><small>195 nations</small><h3 class="pnms-gt">The Data Room of every nation</h3></div>
+          <div class="pnms-gh"><small>195 nations</small><h3 class="pnms-gt">Perfect Barbados, and every nation</h3></div>
           <ul class="pnms-gi">
             <li><i>05</i><div><b>Capital already committed</b><span>Who finances the nation, line by line, with terms, funders and sources.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
             <li><i>06</i><div><b>The Living Line</b><span>What the BASE standards cost a person a year, and the Gap, with the method.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
@@ -453,11 +444,21 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
           </ul>
           <a class="pnms-go" href="https://perfectnations.com/league-tables/">See the League Tables</a>
         </li>
+        <li class="pnms-g pnms-g--com">
+          <div class="pnms-gh"><small>The community</small><h3 class="pnms-gt">Design with the people who build nations</h3></div>
+          <ul class="pnms-gi">
+            <li><i>13</i><div><b>Your profile</b><span>Who you are, what you bring, and the Co-Designer who invited you.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>14</i><div><b>A studio for each nation</b><span>Perfect Barbados, Perfect Kenya and every nation: one Design Studio each, to join and post in.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>15</i><div><b>Private messages</b><span>Write to any Co-Designer, one to one or in a group.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+            <li><i>16</i><div><b>Invitations</b><span>Invite the people you trust. Every Co-Designer is invited by another.</span></div><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/></svg></li>
+          </ul>
+          <a class="pnms-go" href="https://perfectnations.com/design-studio/">Enter the Design Studio</a>
+        </li>
       </ul>
 
       <div class="pnms-first">
         <h3 class="pnms-ft">A first look: Albania.</h3>
-        <p>Every list opens like this one. The first lines are free; Deal Makers see every line, and the annual plan downloads the spreadsheet.</p>
+        <p>Every list opens like this one. The first lines are free; Co-Designers see every line and download the spreadsheet.</p>
       </div>
       <div class="pnms-sheet">
         <div class="pnms-sh"><p>Albania: capital already committed</p><small>3 of 22 lines open</small></div>
@@ -494,8 +495,8 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
           </div>
           <div class="pnms-veil">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            <p>19 more lines for Albania, and the spreadsheet to download, are in the Data Room.</p>
-            <a class="pnms-btn pnms-btn--gold" href="#pnms-join">Join the Deal Maker Portal</a>
+            <p>19 more lines for Albania, and the spreadsheet to download, are in Perfect Albania.</p>
+            <a class="pnms-btn pnms-btn--gold" href="#pnms-co">Become a Co-Designer</a>
           </div>
         </div>
       </div>
@@ -512,9 +513,9 @@ Ground: Earthrise for the opening and the tiers, ivory paper for the Data Room, 
       <h2 class="pnms-ch" id="pnms-ch">Begin with the Monday Perfect Nations&#174; Wire.</h2>
       <div class="pnms-acts">
         <a class="pnms-btn pnms-btn--gold" href="https://perfectnations.com/membership-checkout/?pmpro_level=1">Join the Observer Portal</a>
-        <a class="pnms-btn" href="https://perfectnations.com/membership-checkout/?pmpro_level=2&amp;pmpro_discount_code=FOUNDINGMEMBER">Become a Founding Member</a>
+        <a class="pnms-btn" href="https://perfectnations.com/contact/?about=co-designer">Request an invitation</a>
       </div>
-      <p class="pnms-fine">The Observer Portal is free. Each membership is for one person. For the Monday email alone, <a href="https://perfectnations.com/subscribe/">subscribe to State of Nations</a>; you can unsubscribe at any time.</p>
+      <p class="pnms-fine">Both memberships are free: there are no fees. Each membership is for one person. For the Monday email alone, <a href="https://perfectnations.com/subscribe/">subscribe to State of Nations</a>; you can unsubscribe at any time.</p>
     </div>
   </section>
 

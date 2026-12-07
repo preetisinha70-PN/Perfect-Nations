@@ -140,8 +140,8 @@ def build(slug, w, man, today):
         raise SystemExit('%s: the opening of the Letter is shortened or holds markup; write it in full first' % slug)
     ahead, used = work_ahead(d)
     paras = [opening, w['built'], ahead, imagine(name, d, w.get('imagine_lead') or 'Now imagine Perfect %s')]
-    invite = ('So this is an invitation. Bring your vision, your story and your solutions to the Perfect %s ReDesign Studio, '
-              'and join the Co-designers who are already imagining what comes next. Perfect %s will not be designed for you. '
+    invite = ('So this is an invitation. Bring your vision, your story and your solutions to the Perfect %s Design Studio, '
+              'and join the Co-Designers who are already imagining what comes next. Perfect %s will not be designed for you. '
               'It will be designed by you.' % (name, name))
     bp = (man['pages'].get(p['root']) or {}).get('url') or 'https://perfectnations.com/blueprints/%s/' % slug
     src, seen = [], set()
@@ -166,13 +166,13 @@ def build(slug, w, man, today):
            '    <blockquote class="lt-q">%s</blockquote>\n'
            '    <p class="lt-p">%s</p>\n'
            '    <div class="lt-sig">\n'
-           '      <div><p>Yours in design,</p><b>Preeti Sinha</b><p style="font-size:.92rem;margin-top:4px;">Founder, Perfect Nations</p></div>\n'
+           '      <div><p>Yours in design,</p><b>Preeti Sinha</b><p style="font-size:.92rem;margin-top:4px;">Founder and Chief Designer, Perfect Nations</p></div>\n'
            '      <span class="lt-seal" aria-hidden="true"><i>Letter</i><b>%s</b></span>\n'
            '    </div>\n'
            '  </article>\n'
            '  <p class="lt-src">Sources: %s</p>\n'
            '  <div class="lt-next">\n'
-           '    <a class="lt-btn" href="%s#bp-studio" target="_blank" rel="noopener noreferrer">Enter the ReDesign Studio</a>\n'
+           '    <a class="lt-btn" href="%s#bp-dataroom" target="_blank" rel="noopener noreferrer">Enter the Design Studio</a>\n'
            '    <a class="lt-btn lt-btn--line" href="%s" target="_blank" rel="noopener noreferrer">Read the %s blueprint</a>\n'
            '  </div>\n'
            '</div>\n'

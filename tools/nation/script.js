@@ -478,7 +478,7 @@
     if (T(play.ai)) rows.push([w ? '04' : '03', 'Now possible with Perfect Nations Intelligence', play.ai, null]);
     li.appendChild(howList(rows));
     var foot = el('div', 'bpx-sol__foot'), sig = el('span', 'bpx-sig', 'Co-design it in');
-    sig.appendChild(el('b', '', 'The ReDesign Studio')); foot.appendChild(sig);
+    sig.appendChild(el('b', '', 'The Perfect Nations Design Studio')); foot.appendChild(sig);
     var go = el('a', 'bpx-btn', 'The three mandates'); go.href = '#bp-mandates'; foot.appendChild(go); li.appendChild(foot);
     return li;
   }
@@ -511,7 +511,7 @@
       if (seen[key]) return; seen[key] = 1;
       /* v14.0: a Solution or Deal Note from the research desk is signed by the firm; no Steward is named (16 Nov 2026) */
       var st = p.who === 'steward';
-      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'Founder, Perfect Nations'));
+      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'Founder and Chief Designer, Perfect Nations'));
     });
     if (!lead && !cards.length) return;
     ul.textContent = ''; ul.classList.remove('is-all');
