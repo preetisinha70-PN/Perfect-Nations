@@ -2180,6 +2180,34 @@
       "title": "Perfect Albania · Perfect Nations Design Studio (root pn-dr-albania): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (13 lines) and the PN Pipeline (31 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-albania.sealed.json, members set dr-albania). Built by tools/build_data_room.py from data/albania.json and the locked private input (data/vault/private/albania.json.enc).",
       "url": "https://perfectnations.com/blueprints/albania/data-room/",
       "virtual": true
+    },
+    "pn-dr-afghanistan": {
+      "file": "pages/data-room-afghanistan.html",
+      "version": "1.7",
+      "title": "Perfect Afghanistan · Perfect Nations Design Studio (root pn-dr-afghanistan): the capital already committed (26 lines), the Living Line (7 standards, priced), the asset ledger (36 lines) and the PN Pipeline (27 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-afghanistan.sealed.json, members set dr-afghanistan). Built by tools/build_data_room.py from data/afghanistan.json and the locked private input (data/vault/private/afghanistan.json.enc).",
+      "url": "https://perfectnations.com/blueprints/afghanistan/data-room/",
+      "virtual": true
+    },
+    "pn-dr-argentina": {
+      "file": "pages/data-room-argentina.html",
+      "version": "1.7",
+      "title": "Perfect Argentina · Perfect Nations Design Studio (root pn-dr-argentina): the capital already committed (10 lines), the Living Line (7 standards, not yet priced), the asset ledger (37 lines) and the PN Pipeline (23 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-argentina.sealed.json, members set dr-argentina). Built by tools/build_data_room.py from data/argentina.json and the locked private input (data/vault/private/argentina.json.enc).",
+      "url": "https://perfectnations.com/blueprints/argentina/data-room/",
+      "virtual": true
+    },
+    "pn-dr-armenia": {
+      "file": "pages/data-room-armenia.html",
+      "version": "1.7",
+      "title": "Perfect Armenia · Perfect Nations Design Studio (root pn-dr-armenia): the capital already committed (38 lines), the Living Line (7 standards, priced), the asset ledger (41 lines) and the PN Pipeline (49 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-armenia.sealed.json, members set dr-armenia). Built by tools/build_data_room.py from data/armenia.json and the locked private input (data/vault/private/armenia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/armenia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-australia": {
+      "file": "pages/data-room-australia.html",
+      "version": "1.7",
+      "title": "Perfect Australia · Perfect Nations Design Studio (root pn-dr-australia): the capital already committed (9 lines), the Living Line (7 standards, priced), the asset ledger (44 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-australia.sealed.json, members set dr-australia). Built by tools/build_data_room.py from data/australia.json and the locked private input (data/vault/private/australia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/australia/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2288,6 +2316,66 @@
         6
       ],
       "about": "The whole of Perfect Albania. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-afghanistan": {
+      "file": "data/vault/dr-afghanistan.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Afghanistan. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-argentina": {
+      "file": "data/vault/dr-argentina.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Argentina. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-armenia": {
+      "file": "data/vault/dr-armenia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Armenia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-australia": {
+      "file": "data/vault/dr-australia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Australia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
