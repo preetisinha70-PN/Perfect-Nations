@@ -1583,7 +1583,8 @@ def ai_formal(d):
 # It closes the page, beside "Design Perfect <Nation> with us". The file is uploaded to the Media Library in
 # November 2026 as pn-portrait-flag-<slug>.png (1264 px square, from its Canva link in the Project doc
 # claude/nation-portraits-v4-canva.md); until it is there, the figure removes itself and the close keeps
-# one column. Afghanistan, Barbados, Kenya and Rwanda keep their own portraits and have no flag edition.
+# one column. Afghanistan, Kenya and Rwanda gained their flag editions on 7 Dec 2026 (Preeti Sinha, Founder: "Yes all 3.
+# For Afghanistan use former islamic republic flag"), carried in their own files as "flag_portrait".
 FLAG_EDITION = ('angola', 'bangladesh', 'barbados', 'botswana', 'brazil', 'burundi', 'colombia', 'cote-divoire', 'dr-congo', 'ecuador', 'egypt', 'eswatini', 'ethiopia', 'fiji', 'ghana', 'india', 'indonesia', 'jamaica', 'jordan', 'lesotho', 'madagascar', 'malawi', 'mexico', 'morocco', 'mozambique', 'namibia', 'nigeria', 'pakistan', 'philippines', 'republic-of-congo', 'senegal', 'somalia', 'south-africa', 'south-sudan', 'sri-lanka', 'tanzania', 'uganda', 'ukraine', 'vietnam', 'zambia', 'zimbabwe')
 # v16.17 (4 Dec 2026): the 41 flag editions were uploaded to the Media Library on 4 Dec 2026 (ids 18949 to 18989),
 # so they live in the December 2026 folder; Barbados (painted 14 Nov 2026) joins the 40.
