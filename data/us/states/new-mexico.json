@@ -3,15 +3,16 @@
   "name": "New Mexico",
   "abbr": "NM",
   "fips": "35",
-  "version": "1.4",
-  "updated": "2026-12-06",
+  "version": "1.5",
+  "updated": "2026-12-07",
   "about": "The blueprint of New Mexico (perfectnations.com/perfect-states/new-mexico/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/new-mexico/ and data/us-states.json. No figure is estimated.",
   "notes": [
     "v1.2: the blueprint moves to its own website, perfectstates.com/new-mexico/ (Preeti Sinha, Founder, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.1: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, Founder, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
     "v1.0: Perfect New Mexico, a Perfect States blueprint (Preeti Sinha, Founder, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
     "v1.3: the tone of perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: \"The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions\"): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording.",
-    "v1.4: the Daily Steward, 6 Dec 2026: funds of the State Investment Council $74.8bn (31 May 2026) to $75.8bn (30 September 2026); Land Grant Permanent Fund $40.8bn to $41.6bn; Severance Tax Permanent Fund $13.5bn to $13.7bn (State Investment Council, 9 November 2026)."
+    "v1.4: the Daily Steward, 6 Dec 2026: funds of the State Investment Council $74.8bn (31 May 2026) to $75.8bn (30 September 2026); Land Grant Permanent Fund $40.8bn to $41.6bn; Severance Tax Permanent Fund $13.5bn to $13.7bn (State Investment Council, 9 November 2026).",
+    "v1.5: 7 Dec 2026, chosen by Preeti Sinha: the early childhood fund $11.7bn (2026 Q2) to $11.3bn (30 September 2026; State Investment Council to the Investments and Pensions Oversight Committee, 9 November 2026, slide 6)."
   ],
   "hero": {
     "eyebrow": "Perfect New Mexico · Perfect States",
@@ -187,13 +188,13 @@
     "line": "Programs on record that Perfect New Mexico can build on.",
     "items": [
       {
-        "figure": "$11.7bn",
+        "figure": "$11.3bn",
         "prefix": "",
         "money": true,
         "name": "The early childhood fund",
-        "line": "Grown from $300m in 2020 to pay for the nation’s first free universal childcare, from November 2025.",
+        "line": "Grown from $300m in 2020 to pay for the nation’s first free universal childcare, from November 2025; valued on 30 September 2026.",
         "year": "2020–2026",
-        "src": "sic_q2"
+        "src": "sic_nov"
       },
       {
         "figure": "$981m",
@@ -300,7 +301,7 @@
       "short": "State Investment Council, 2026"
     },
     "sic_nov": {
-      "label": "New Mexico State Investment Council, update to the Investments and Pensions Oversight Committee, 9 November 2026 (Tax Stabilization Reserve $2.4 billion; Water Trust Fund $234 million; early childhood funding by fiscal year)",
+      "label": "New Mexico State Investment Council, update to the Investments and Pensions Oversight Committee, 9 November 2026 (Tax Stabilization Reserve $2.4 billion; Water Trust Fund $234 million; early childhood funding by fiscal year; Early Childhood Education and Care Fund $11.252 billion at 30 September 2026, slide 6). The fund’s growth from $300m in 2020 and free universal childcare from November 2025: State Investment Council, Economic Impact, 2026 Q2, https://www.sic.state.nm.us/wp-content/uploads/2026/08/Economic-Impact-2-Pager-2026-Q2.pdf",
       "url": "https://www.nmlegis.gov/handouts/IPOC%20110926%20Item%205%20SIC%20Final%20Update.pdf",
       "short": "State Investment Council, 2026"
     },
