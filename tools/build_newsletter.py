@@ -6,6 +6,9 @@ me for approval." Each issue is drawn only from data/state-of-nations.json (the 
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
 carries its sources.
 
+v2.3 (7 Dec 2026): each ear is an ornate cartouche: a crest of acanthus scrollwork, a palmette and corner rosettes over a
+double Earthrise frame that runs down both sides of the text and closes in a pendant below (Preeti Sinha, Founder: "No ornate
+left and right ears in newsletter masthead?").
 v2.2 (7 Dec 2026): ornate ears, each framed by a crest of scrollwork above and a rule with a hanging ornament below, either
 side of the Earthrise seal; the serif nameplate as in v2.0 (Preeti Sinha, Founder: "Not happy with newsletter masthead. Try again.
 The left and right ears should be ornate. State of nations can be as before").
@@ -58,9 +61,10 @@ SON = SITE + '/state-of-nations/'
 LOGO = SITE + '/wp-content/uploads/2026/11/pn-logo-7-stars-e3c258.png'
 # v2.1: the vintage masthead (Media Library 19296; drawn by tools/build_newsletter_masthead.py, 2400 x 660)
 MASTHEAD = SITE + '/wp-content/uploads/2026/12/pn-state-of-nations-masthead-1024x282.png'  # v2.1 only, retired in v2.2
-# v2.2: the ornate frames of the ears (Media Library 19297 and 19298; drawn by tools/build_newsletter_ears.py, 600 px wide)
-EAR_TOP = SITE + '/wp-content/uploads/2026/12/pn-son-ear-top.png'
-EAR_BOTTOM = SITE + '/wp-content/uploads/2026/12/pn-son-ear-bottom.png'
+# v2.3: the cartouche of the ears, top and bottom pieces (drawn by tools/build_newsletter_ears.py, 600 px wide at 2x;
+# v2.2's simpler frames, Media Library 19297 and 19298, are retired)
+EAR_TOP = SITE + '/wp-content/uploads/2026/12/pn-son-cartouche-top.png'
+EAR_BOTTOM = SITE + '/wp-content/uploads/2026/12/pn-son-cartouche-bottom.png'
 
 PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 EARTH, EARTH_DEEP, TERRA, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#8A3A22', '#7E5A0C', '#C9A13F', '#CFC2A4'
@@ -166,12 +170,17 @@ def body(spec):
     if len(extra) == 2:
         edition = '%d deals for %d nations, an Analysis and a Nation Portrait' % (len(wire) + 1, len(nations))
     def ear(kicker_, line_, colour):
-        return ('<td width="38%%" valign="middle" style="padding:0;text-align:center">'
-                '<img src="%s" width="210" alt="" style="display:block;width:100%%;max-width:210px;height:auto;border:0;margin:0 auto">'
-                '<p style="margin:4px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:%s">%s</p>'
-                '<p class="pn-ear" style="margin:2px 4px 4px;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p>'
-                '<img src="%s" width="210" alt="" style="display:block;width:100%%;max-width:210px;height:auto;border:0;margin:0 auto"></td>'
-                % (EAR_TOP, CAPS, colour, kicker_, SERIF, TM, line_, EAR_BOTTOM))
+        # a cartouche: the ornate top piece, the text between the 3px double Earthrise border that carries on
+        # the frame lines drawn at the very sides of both pieces, and the ornate bottom piece, all one width
+        return ('<td width="38%%" valign="middle" style="padding:0">'
+                '<table role="presentation" width="100%%" align="center" cellpadding="0" cellspacing="0" border="0" style="max-width:216px;margin:0 auto">'
+                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
+                '<tr><td style="padding:2px 6px 3px;border-left:3px double %s;border-right:3px double %s;text-align:center">'
+                '<p style="margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.25;text-transform:uppercase;color:%s">%s</p>'
+                '<p class="pn-ear" style="margin:2px 0 0;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p></td></tr>'
+                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
+                '</table></td>'
+                % (EAR_TOP, EARTH, EARTH, CAPS, colour, kicker_, SERIF, TM, line_, EAR_BOTTOM))
     B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
     B.append(ear('The Perfect Nations&#174; Wire', 'Development finance, nation by nation, as it is announced', INK))
     B.append('<td width="24%%" align="center" valign="middle" style="padding:0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
