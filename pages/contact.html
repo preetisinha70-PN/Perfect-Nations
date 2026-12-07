@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.8 LIGHT - 2026-12-06
+PERFECT NATIONS - THE CONTACT PAGE - v8.9 LIGHT - 2026-12-06
+v8.9 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes make approving faster"): each letter also tells the
+  site its topic and nation, so a request for an invitation reaches contact@perfectnations.com with an Approve and
+  invite link (Live Pages 1.10). Nothing changes for the writer.
 v8.8 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: no fees; the second membership is the Co-Designer, by
   invitation from a member): Membership holds An invitation to the Design Studio (?about=co-designer, also codesigner,
   invitation, invite, design-studio, community, and every old Deal Maker and membership intent), the Observer Portal and
@@ -898,7 +901,8 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     fetch(ENDPOINT, {
       method:'POST', credentials:'omit', headers:{ 'Content-Type':'application/json' }, signal: ctl ? ctl.signal : undefined,
       body: JSON.stringify({ to: 'main', subject:m.subject, body:m.body, name:el.name.value.trim(),
-        email:el.email.value.trim(), extra:el.extra.value, t: Date.now() - OPENED })
+        email:el.email.value.trim(), extra:el.extra.value, t: Date.now() - OPENED,
+        kind: (kind && kind.id) || '', nation: (el.country && el.country.value) || '' })
     }).then(function(r){
       return r.json().then(function(d){ return { ok:r.ok, status:r.status, d:d || {} }; }, function(){ return { ok:r.ok, status:r.status, d:{} }; });
     }).then(function(x){
