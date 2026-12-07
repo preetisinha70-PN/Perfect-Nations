@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.4'  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.5'  # 1.5: every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the private input may come locked from data/vault/private/ (tools/private_store.py), the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -122,7 +122,7 @@ def living_line(d, private):
         full.append([s, c1, c2, c3, c4, (r[4] if r else '') or x.get('url') or ''])
     ll = private.get('living_line') or {}
     sumd = None
-    if ll:
+    if ll.get('perfect_capita'):
         sumd = {'figs': [[esc(ll['perfect_capita']), 'a person a year: the cost of the BASE standards for one citizen'],
                          [esc(ll['price']), 'a year: the price of the Living Line for every citizen'],
                          [esc(ll['gap']), 'a year at most: the Gap, %s' % esc(ll['gap_share'])]],
@@ -345,15 +345,47 @@ def recommendation(d, private):
     return free, member
 
 
+def write_manifest(slug, name, page_url, n_cap, n_ll, priced, n_al, n_pl):
+    """v1.5: the page key and the members set, written the way the rest of the manifest is (indent 2, UTF-8, final
+    newline). A new nation's Data Room is "virtual": Live Pages 1.8 serves it at its own address with no WordPress
+    page. Barbados keeps its WordPress page, so its key is never marked virtual."""
+    path = os.path.join(ROOT, 'pages', 'manifest.json')
+    with open(path, encoding='utf-8') as f:
+        m = json.load(f, object_pairs_hook=OrderedDict)
+    key, mset = 'pn-dr-%s' % slug, 'dr-%s' % slug
+    old = m['pages'].get(key) or {}
+    row = OrderedDict([('file', 'pages/data-room-%s.html' % slug), ('version', VERSION),
+                       ('title', 'The %s Data Room (root %s): the capital already committed (%d lines), the Living Line (%d standards, %s), '
+                                 'the asset ledger (%d lines) and the PN Pipeline (%d lines). The first three lines of each room are free; the whole '
+                                 'room is sealed (data/vault/%s.sealed.json, members set %s). Built by tools/build_data_room.py from data/%s.json '
+                                 'and the locked private input (data/vault/private/%s.json.enc).'
+                                 % (name, key, n_cap, n_ll, 'priced' if priced else 'not yet priced', n_al, n_pl, mset, mset, slug, slug)),
+                       ('url', page_url)])
+    if slug != 'barbados' and not (old and not old.get('virtual')):
+        row['virtual'] = True
+    elif old and 'title' in old and slug == 'barbados':
+        row['title'] = old['title']
+    m['pages'][key] = row
+    members = m.setdefault('members', OrderedDict())
+    members[mset] = OrderedDict([('file', 'data/vault/%s.sealed.json' % mset), ('levels', [2, 3, 5]), ('download', [2, 5]),
+                                 ('about', 'The whole %s Data Room. Levels 2 (Deal Maker Annual), 3 (Deal Maker Monthly) and 5 '
+                                           '(Government Access) and administrators open it; levels 2 and 5 may download it.' % name)])
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+    print('pages/manifest.json: %s v%s%s, members set %s' % (key, VERSION, ' (virtual)' if row.get('virtual') else '', mset))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slug')
     ap.add_argument('--input', help='the private Data Room input (default .local-dr/<slug>.json)')
+    ap.add_argument('--manifest', action='store_true', help='also write the page key pn-dr-<slug> and the members set dr-<slug> into pages/manifest.json')
     a = ap.parse_args()
     slug = a.slug
     src = a.input or os.path.join(ROOT, '.local-dr', '%s.json' % slug)
     if not os.path.exists(src):
-        sys.exit('No private Data Room input at %s: copy data-rooms/%s.json from the claude.ai Project first. Nothing was written.' % (src, slug))
+        sys.exit('No private Data Room input at %s: run python3 tools/private_store.py pull %s (or copy data-rooms/%s.json from the '
+                 'claude.ai Project for Barbados) first. Nothing was written.' % (src, slug, slug))
     with open(src, encoding='utf-8') as f:
         private = json.load(f)
     d = di.load_json('data/%s.json' % slug)
@@ -426,6 +458,8 @@ def main():
     out = os.path.join(ROOT, 'pages', 'data-room-%s.html' % slug)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
+    if a.manifest:
+        write_manifest(slug, name, page_url, len(cap), len(ll_free), bool(sumd), len(al), len(pl))
     print('pages/data-room-%s.html v%s: %d capital lines, %d standards (%s priced), %d assets, %d Pipeline lines (%s), %d characters'
           % (slug, VERSION, len(cap), len(ll_free), 'all' if sumd else 'none', len(al), len(pl),
              ', '.join('%s %d' % (k, n) for k, n, t, s in sets), len(page)))
