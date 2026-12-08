@@ -17,7 +17,8 @@ parts of The Childhood Capital Brief, set on the State of Nations newsprint (ivo
   line. Roman-numbered sections between double rules, square corners, Georgia with Barlow Condensed capitals.
   New spec keys, all optional: "headline", "know", "number" {"figure", "text" (40 words or fewer), "deal"},
   "explainer.steps" [{"head", "text" (35 words or fewer)}] (up to four), "chart" (false to leave it out), "chart_by",
-  "contacts_line" (the line above the masthead, for a sender readers should add to their contacts), "postal".
+  "contacts_line" (the line above the masthead, for a sender readers should add to their contacts), "postal",
+  "unsubscribe_url" (on Buttondown: "{{ unsubscribe_url }}", since its naked template adds no footer of its own).
 
 Asked by Preeti Sinha, Founder, 6 Dec 2026: "We are going to do daily State of Nations Newsletter. Send it to
 me for approval." Each issue is drawn only from data/state-of-nations.json (the Deal Notes and Analyses already
@@ -815,10 +816,12 @@ def body(spec, map_src=None):
              'Institutions are named for reference only; none is a partner of Perfect Nations. This is research, not investment advice.</p>'
              '<p style="margin:6px 0 0;font-family:%s;font-size:12px;line-height:1.6;color:%s">%s</p>'
              '<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
-             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %d Perfect Nations</p>'
+             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %d Perfect Nations%s</p>'
              '</td></tr></table>'
              % (INK, SANS, TD, SON, TD, SANS, TD, ' &middot; '.join(e(x) for x in (spec.get('postal') or POSTAL)),
-                CAPS, INK, SITE, EARTH, d0.year))
+                CAPS, INK, SITE, EARTH, d0.year,
+                # v4.0: on Buttondown's naked template the issue carries its own unsubscribe link ("{{ unsubscribe_url }}")
+                (' &nbsp;&middot;&nbsp; <a href="%s" style="color:%s">Unsubscribe</a>' % (spec['unsubscribe_url'], INK)) if spec.get('unsubscribe_url') else ''))
     B.append('</td></tr></table></td></tr></table>')
 
     # the reading time, from the words of the sheet at 230 words a minute
