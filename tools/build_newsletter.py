@@ -6,7 +6,8 @@ mobile", "I don't like the crimson lines ... Maybe a lighter green or a blue" (s
 Her apps ignore style blocks, so (1) the rules that take away Buttondown's box also go in as plain rules, for Buttondown's
 inliner to write into its template's own elements; (2) the sizes the phone rules used to set are now the defaults (the
 nameplate 46 px, the lead headline 28 px, section headlines 24 px, side padding 20 px, the nation column 96 px), and the
-dateline is two short lines; (3) blue replaces terracotta for eyebrows, labels and card edges.
+dateline is two short lines; (3) blue replaces terracotta for eyebrows, labels and card edges; (4) the Nation Portrait
+is a centred plate 320 px wide at most ("Can you make the size of the nation's portrait smaller.").
 
 v4.1 (8 Dec 2026), Preeti Sinha, Founder, on the Buttondown previews: "It's still coming in this format. Needs to be fixed
 for format for the email." and "Can it fill the whole page on the mobile and the laptop?" The issue fills the reader's
@@ -807,9 +808,11 @@ def body(spec, map_src=None):
         burl = bp['url'] if bp else SITE
         B.append(double_rule())
         B.append(eyebrow(n, 'The Nation Portrait'))
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td style="padding:12px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid %s"><tr><td style="padding:10px;line-height:0">'
-                 '<a href="%s"><img src="%s" width="560" alt="%s" style="display:block;width:100%%;height:auto;border:0"></a></td></tr></table></td></tr></table>'
+        # v4.2: a smaller plate, 320 px at most and centred (the Founder, 8 Dec 2026: "Can you make the size of the nation's
+        # portrait smaller."); set by width and max-width, so it holds in mail apps that ignore style blocks
+        B.append('<table role="presentation" align="center" width="320" cellpadding="0" cellspacing="0" border="0" style="width:100%%;max-width:320px;margin:0 auto;background:%s"><tr><td style="padding:10px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid %s"><tr><td style="padding:8px;line-height:0">'
+                 '<a href="%s"><img src="%s" width="276" alt="%s" style="display:block;width:100%%;max-width:276px;height:auto;border:0"></a></td></tr></table></td></tr></table>'
                  % (EARTH, FILLET, e(burl), e(port['image']), e(html.unescape(port.get('alt', '')))))
         B.append('<p style="margin:14px 0 0;text-align:center;font-family:%s;font-size:22px;font-weight:700;color:%s">%s</p>'
                  '<p style="margin:2px 0 0;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Nation Portrait &middot; Art of Nations</p>'
