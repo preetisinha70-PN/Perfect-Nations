@@ -71,7 +71,7 @@ SPEC.json holds the editorial choices of the day:
      "league": false,                  (optional: the League Table, out for now)
      "quiz": {"q": "one question, 30 words or fewer", "options": ["54", "504", "5,004"], "answer": "504",
               "deal": 125, "say": "the answer as a short phrase, from the Deal Note"},   (v3.0)
-     "map_url": "https://perfectnations.com/wp-content/uploads/...png",  (v3.0: the map in the Media Library; else map.png beside the email)
+     "map_url": "https://perfectnations.com/wp-content/uploads/...png",  (v3.0: the map in the Media Library; without it the map is left out)
      "preheader": "the line the inbox shows after the subject",            (v3.0, optional)
                                        (dated events after the issue date, each read on its source; up to 6)
      "subject": "the email subject",   (optional)
@@ -775,7 +775,10 @@ def main():
         drawn, missing = build_newsletter_map.draw(names, out / 'map.png', [lead_nm])
         if missing:
             print('map: no place for %s' % ', '.join(missing))
-        map_src = spec.get('map_url') or 'map.png'
+        # the map shows only once it has an address the reader can load (the Media Library), never a local file
+        map_src = spec.get('map_url')
+        if not map_src:
+            print('map: drawn to %s; upload it to the Media Library and add its address as "map_url" to show it' % (out / 'map.png'))
     except ImportError as ex:
         print('map: not drawn (%s); At a Glance shows the BASE standards only' % ex)
     email, post, meta = build(spec, map_src)
