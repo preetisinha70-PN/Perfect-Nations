@@ -1,13 +1,16 @@
 <!-- ===========================================================================
-PERFECT NATIONS - SUBSCRIBE TO STATE OF NATIONS - v1.2 - 2026-12-07
+PERFECT NATIONS - SUBSCRIBE TO STATE OF NATIONS - v1.3 - 2026-12-08
+v1.3 (8 Dec 2026): the form is Buttondown's (Preeti Sinha, Founder, 8 Dec 2026: "yes move subscribe forms to Buttondown,
+  and switching off Jetpack's emailing"). The card holds its own form, posting to Buttondown (newsletter stateofnations);
+  Buttondown opens its page in a new tab and sends the confirmation email, and the card says so. No script is needed
+  for the form, so it shows even when scripts are off. Any Jetpack block left on the page stays hidden.
 v1.2 (7 Dec 2026): State of Nations is daily (Preeti Sinha, Founder, 6 Dec 2026: "We are going to do daily State of Nations
   Newsletter"): every morning, and each issue holds the Deal of the Day, the Perfect Nations(R) Wire, the Analysis and
   the Nation Portrait. The line on the first issue (30 November 2026) is gone.
 v1.1 (3 Dec 2026): Five deals from the Perfect Nations(R) Wire.
 Served live from GitHub (pages/subscribe.html) by the Perfect Nations Live Pages plugin on /subscribe/ (page 18354),
-in place of the Custom HTML block whose root id is pn-subscribe. The Jetpack subscription block stays on the page,
-under this block: the script moves that form into the card here (.pnsb-slot), so the sign-up, its nonce and its
-confirmation email are Jetpack's own. If the form cannot be found, the card shows a link to /contact/ instead.
+in place of the Custom HTML block whose root id is pn-subscribe. Until v1.3 the Jetpack subscription block under this
+block was moved into the card; from v1.3 the form is Buttondown's, written into the card here (.pnsb-slot).
 v1.0 (29 Nov 2026), Preeti Sinha, Founder: "make this subscription form far more attractive and eye-catching".
   The page: State of Nations, free every Monday; the headline; the form card with a gold button; what each issue holds
   (one number, five deals, one Solution, one nation); a preview of this week's five deals, read live from the
@@ -45,9 +48,9 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
   padding-top:0 !important; padding-bottom:0 !important; margin-top:0 !important;
   --widgets-spacing:0px !important; row-gap:0 !important;
 }
-/* the Jetpack block below the card is moved into the card; until then it is hidden, so the page never jumps */
-#pn-subscribe ~ .wp-block-jetpack-subscriptions:not(.pnsb-moved),
-.entry-content:has(#pn-subscribe) > .wp-block-jetpack-subscriptions:not(.pnsb-moved){ visibility:hidden; height:0; overflow:hidden; margin:0 !important; }
+/* v1.3: the sign-up is Buttondown's; any Jetpack block left below the card stays hidden */
+#pn-subscribe ~ .wp-block-jetpack-subscriptions,
+.entry-content:has(#pn-subscribe) > .wp-block-jetpack-subscriptions{ visibility:hidden; height:0; overflow:hidden; margin:0 !important; }
 #pn-subscribe h1,#pn-subscribe h2,#pn-subscribe h3,#pn-subscribe p{ text-shadow:none !important; margin:0; }
 #pn-subscribe a{ text-decoration:none; }
 #pn-subscribe .pnsb-in{ width:100%; max-width:1200px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
@@ -93,13 +96,8 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
 #pn-subscribe .pnsb-ck{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--g); }
 #pn-subscribe h2.pnsb-ch{ margin-top:8px; font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,2.6vw,2.3rem); line-height:1.02; color:var(--fg) !important; text-transform:none; }
 #pn-subscribe .pnsb-slot{ margin-top:18px; }
-/* Jetpack's own form, restyled inside the card */
-#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions,
-#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions__container{ margin:0 !important; padding:0 !important; max-width:none !important; }
+/* the Buttondown form inside the card */
 #pn-subscribe .pnsb-slot form{ display:flex !important; flex-direction:column !important; gap:12px !important; margin:0 !important; padding:0 !important; }
-#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions__form-elements{ display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:12px !important; margin:0 !important; }
-#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions > div,#pn-subscribe .pnsb-slot .wp-block-jetpack-subscriptions > div > div{ margin:0 !important; padding:0 !important; }
-#pn-subscribe .pnsb-slot form p{ margin:0 !important; padding:0 !important; width:100% !important; }
 #pn-subscribe .pnsb-slot label{ position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; }
 #pn-subscribe .pnsb-slot input[type="email"],
 #pn-subscribe .pnsb-slot input[type="text"]{
@@ -123,11 +121,8 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
 #pn-subscribe .pnsb-slot input[type="submit"]:hover{ transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 22px 50px rgba(227,194,88,.45) !important; }
 #pn-subscribe .pnsb-slot button:focus-visible,
 #pn-subscribe .pnsb-slot input[type="submit"]:focus-visible{ outline:2px solid #FBE7A6 !important; outline-offset:3px !important; }
-#pn-subscribe .pnsb-fall{ display:none; }
-#pn-subscribe.is-noform .pnsb-fall{
-  display:flex; align-items:center; justify-content:center; min-height:58px; border-radius:14px; background:var(--g); color:#1A140C;
-  font-family:var(--hd); font-weight:700; letter-spacing:.2em; text-transform:uppercase;
-}
+#pn-subscribe .pnsb-ok{ margin-top:14px; padding:12px 16px; border:1px solid rgba(227,194,88,.45); border-radius:12px; font-size:.98rem; line-height:1.45; color:var(--fg); }
+#pn-subscribe .pnsb-ok[hidden]{ display:none; }
 #pn-subscribe .pnsb-fine{ margin-top:14px; font-size:.9rem; line-height:1.45; color:var(--dim); }
 #pn-subscribe .pnsb-first{
   display:flex; align-items:center; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid var(--hair);
@@ -215,8 +210,15 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
       <div class="pnsb-card">
         <p class="pnsb-ck">Join the Observer Portal</p>
         <h2 class="pnsb-ch">Get State of Nations every morning.</h2>
-        <div class="pnsb-slot" id="pnsbSlot"></div>
-        <a class="pnsb-fall" href="https://perfectnations.com/contact/">Ask to join</a>
+        <div class="pnsb-slot" id="pnsbSlot">
+          <form class="pnsb-bd" action="https://buttondown.com/api/emails/embed-subscribe/stateofnations" method="post" target="_blank">
+            <label for="pnsb-email">Your work email</label>
+            <input type="email" name="email" id="pnsb-email" placeholder="Your work email" autocomplete="email" required>
+            <input type="hidden" name="embed" value="1">
+            <button type="submit">Subscribe free</button>
+          </form>
+        </div>
+        <p class="pnsb-ok" id="pnsbOk" role="status" aria-live="polite" hidden>Thank you. Check your inbox now: click the link in our email to confirm, and you are on the list.</p>
         <p class="pnsb-fine">Free, one email each morning, and you can unsubscribe at any time. We will send a short email to confirm: click its link and you are on the list.</p>
       </div>
     </div>
@@ -229,15 +231,15 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
           <p class="pnsb-eb">A taste of the latest wire</p>
           <h2 class="pnsb-h2" id="pnsb-wh">Five deals to know</h2>
         </div>
-        <!-- GENERATED:SUB-EDITION --><p class="pnsb-ed" data-k="edition">The wire, 28 Nov 2026, 8 am</p><!-- /GENERATED:SUB-EDITION -->
+        <!-- GENERATED:SUB-EDITION --><p class="pnsb-ed" data-k="edition">The wire, 8 Dec 2026, 7 am</p><!-- /GENERATED:SUB-EDITION -->
       </div>
       <ol class="pnsb-deals" aria-label="Five deals from the Perfect Nations&#174; Wire">
 <!-- GENERATED:SUB-DEALS -->
-<li class="pnsb-d"><span class="n">01</span><span class="k">Pakistan &#183; 27 Nov 2026</span><span class="f">US$468m</span><span class="t">ADB loans for irrigation and hill torrents</span><span class="s">Development bank loan &#183; Source: <a href="https://www.dawn.com/news/2047486" target="_blank" rel="noopener">Dawn</a></span></li>
-<li class="pnsb-d"><span class="n">02</span><span class="k">Nepal &#183; 27 Nov 2026</span><span class="f">US$50m</span><span class="t">ADB reform loan for valley water</span><span class="s">Development bank loan &#183; Source: <a href="https://kathmandupost.com/money/2026/11/27/adb-approves-50-million-loan-for-kathmandu-valley-water-sector-reforms" target="_blank" rel="noopener">The Kathmandu Post</a></span></li>
-<li class="pnsb-d"><span class="n">03 &#183; Record</span><span class="k">Jordan &#183; 26 Nov 2026</span><span class="f">US$6bn+</span><span class="t">Desalination and conveyance for Amman</span><span class="s">Project finance &#183; Source: <a href="https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf" target="_blank" rel="noopener">IFC</a></span></li>
-<li class="pnsb-d"><span class="n">04 &#183; First</span><span class="k">Portugal &#183; 26 Nov 2026</span><span class="f">EUR 45m</span><span class="t">EIF guarantee opens SME credit fund</span><span class="s">Guarantee &#183; Source: <a href="https://news.europawire.eu/eif-and-five-credit-open-new-financing-channel-for-portuguese-smes-with-e45-million-guarantee/eu-press-release/2026/11/26/12/59/10/189720/" target="_blank" rel="noopener">EuropaWire</a></span></li>
-<li class="pnsb-d"><span class="n">05</span><span class="k">Uzbekistan &#183; 25 Nov 2026</span><span class="f">US$800m</span><span class="t">World Bank reform package for jobs</span><span class="s">Development bank loan &#183; Source: <a href="https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector" target="_blank" rel="noopener">World Bank</a></span></li>
+<li class="pnsb-d"><span class="n">01</span><span class="k">India &#183; 7 Dec 2026</span><span class="f">US$266m</span><span class="t">Rooftop solar and district roads</span><span class="s">Development bank loan &#183; Source: <a href="https://nenow.in/north-east-news/sikkim/adb-approves-266-million-for-road-upgrade-in-sikkim-renewable-energy-push-in-tripura.html" target="_blank" rel="noopener">Northeast Now</a></span></li>
+<li class="pnsb-d"><span class="n">02</span><span class="k">Republic of the Congo &#183; 7 Dec 2026</span><span class="f">US$99.3m</span><span class="t">Bank club rebuilds power grid</span><span class="s">Syndicated loan &#183; Source: <a href="https://www.ecofinagency.com/news-finances/0712-61566-congo-five-banks-lend-99-3-million-to-national-electricity-company" target="_blank" rel="noopener">Ecofin Agency</a></span></li>
+<li class="pnsb-d"><span class="n">03</span><span class="k">Tajikistan &#183; 5 Dec 2026</span><span class="f">EUR 37m</span><span class="t">Smart meters to cut power losses</span><span class="s">Development bank loan &#183; Source: <a href="https://www.trend.az/casia/tajikistan/4254318.html" target="_blank" rel="noopener">Trend</a></span></li>
+<li class="pnsb-d"><span class="n">04</span><span class="k">Malawi &#183; 4 Dec 2026</span><span class="f">US$6.4bn</span><span class="t">Domestic debt repayments extended</span><span class="s">Liability management &#183; Source: <a href="https://www.cnbcafrica.com/2026/malawi-to-extend-repayment-periods-on-about-6-4-billion-of-domestic-debt" target="_blank" rel="noopener">CNBC Africa</a></span></li>
+<li class="pnsb-d"><span class="n">05</span><span class="k">El Salvador &#183; 4 Dec 2026</span><span class="f">US$643m</span><span class="t">IDB loans for disasters and a hospital</span><span class="s">Development bank loan &#183; Source: <a href="https://latinfinance.com/daily-brief/2026/12/04/el-salvador-bolivia-pick-up-idb-funds/" target="_blank" rel="noopener">LatinFinance</a></span></li>
 <!-- /GENERATED:SUB-DEALS -->
       </ol>
     </div>
@@ -264,24 +266,9 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
   var root = document.getElementById('pn-subscribe');
   if (!root || root.getAttribute('data-on') === '1') { return; }
   root.setAttribute('data-on', '1');
-  /* 1. Jetpack's own form goes into the card */
-  var slot = document.getElementById('pnsbSlot');
-  function move(){
-    var jp = document.querySelector('.wp-block-jetpack-subscriptions');
-    if (!jp || !slot) { return false; }
-    if (!slot.contains(jp)) { slot.appendChild(jp); }
-    jp.classList.add('pnsb-moved');
-    var b = jp.querySelector('button[type="submit"], input[type="submit"]');
-    if (b && b.tagName === 'BUTTON') { b.textContent = 'Subscribe free'; } else if (b) { b.value = 'Subscribe free'; }
-    var e = jp.querySelector('input[type="email"]');
-    if (e) { e.setAttribute('placeholder', 'Your work email'); e.setAttribute('autocomplete', 'email'); }
-    return true;
-  }
-  if (!move()) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function(){ if (!move()) { root.classList.add('is-noform'); } });
-    } else { root.classList.add('is-noform'); }
-  }
+  /* 1. the Buttondown form posts in a new tab; the card says what happens next */
+  var form = root.querySelector('.pnsb-bd'), ok = document.getElementById('pnsbOk');
+  if (form && ok) { form.addEventListener('submit', function(){ ok.hidden = false; }); }
   /* the line on the first issue shows until the day it arrives */
   var fi = root.querySelector('[data-until]');
   if (fi) { var u = fi.getAttribute('data-until'), now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2); if (iso > u) { fi.hidden = true; } }
