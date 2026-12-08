@@ -1234,7 +1234,7 @@
     },
     "pn-bp-bolivia": {
       "file": "pages/blueprint-bolivia.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Bolivia blueprint",
       "url": "https://perfectnations.com/blueprints/bolivia/"
     },
@@ -1546,7 +1546,7 @@
     },
     "pn-bp-bosnia-and-herzegovina": {
       "file": "pages/blueprint-bosnia-and-herzegovina.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Bosnia and Herzegovina blueprint",
       "url": "https://perfectnations.com/blueprints/bosnia-and-herzegovina/"
     },
@@ -2292,6 +2292,34 @@
       "title": "Perfect Benin · Perfect Nations Design Studio (root pn-dr-benin): the capital already committed (24 lines), the Living Line (7 standards, priced), the asset ledger (37 lines) and the PN Pipeline (35 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-benin.sealed.json, members set dr-benin). Built by tools/build_data_room.py from data/benin.json and the locked private input (data/vault/private/benin.json.enc).",
       "url": "https://perfectnations.com/blueprints/benin/data-room/",
       "virtual": true
+    },
+    "pn-dr-belize": {
+      "file": "pages/data-room-belize.html",
+      "version": "1.7",
+      "title": "Perfect Belize · Perfect Nations Design Studio (root pn-dr-belize): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (46 lines) and the PN Pipeline (34 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-belize.sealed.json, members set dr-belize). Built by tools/build_data_room.py from data/belize.json and the locked private input (data/vault/private/belize.json.enc).",
+      "url": "https://perfectnations.com/blueprints/belize/data-room/",
+      "virtual": true
+    },
+    "pn-dr-bhutan": {
+      "file": "pages/data-room-bhutan.html",
+      "version": "1.7",
+      "title": "Perfect Bhutan · Perfect Nations Design Studio (root pn-dr-bhutan): the capital already committed (25 lines), the Living Line (7 standards, priced), the asset ledger (51 lines) and the PN Pipeline (32 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-bhutan.sealed.json, members set dr-bhutan). Built by tools/build_data_room.py from data/bhutan.json and the locked private input (data/vault/private/bhutan.json.enc).",
+      "url": "https://perfectnations.com/blueprints/bhutan/data-room/",
+      "virtual": true
+    },
+    "pn-dr-bolivia": {
+      "file": "pages/data-room-bolivia.html",
+      "version": "1.7",
+      "title": "Perfect Bolivia · Perfect Nations Design Studio (root pn-dr-bolivia): the capital already committed (14 lines), the Living Line (7 standards, priced), the asset ledger (35 lines) and the PN Pipeline (24 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-bolivia.sealed.json, members set dr-bolivia). Built by tools/build_data_room.py from data/bolivia.json and the locked private input (data/vault/private/bolivia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/bolivia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-bosnia-and-herzegovina": {
+      "file": "pages/data-room-bosnia-and-herzegovina.html",
+      "version": "1.7",
+      "title": "Perfect Bosnia and Herzegovina · Perfect Nations Design Studio (root pn-dr-bosnia-and-herzegovina): the capital already committed (20 lines), the Living Line (7 standards, priced), the asset ledger (49 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-bosnia-and-herzegovina.sealed.json, members set dr-bosnia-and-herzegovina). Built by tools/build_data_room.py from data/bosnia-and-herzegovina.json and the locked private input (data/vault/private/bosnia-and-herzegovina.json.enc).",
+      "url": "https://perfectnations.com/blueprints/bosnia-and-herzegovina/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2640,6 +2668,66 @@
         6
       ],
       "about": "The whole of Perfect Benin. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-belize": {
+      "file": "data/vault/dr-belize.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Belize. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-bhutan": {
+      "file": "data/vault/dr-bhutan.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Bhutan. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-bolivia": {
+      "file": "data/vault/dr-bolivia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Bolivia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-bosnia-and-herzegovina": {
+      "file": "data/vault/dr-bosnia-and-herzegovina.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Bosnia and Herzegovina. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
