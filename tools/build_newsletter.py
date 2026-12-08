@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.3 (8 Dec 2026), the Founder on Sample 6: "Can you use the full width for the newsletter." Her phone app wrapped the
+issue in Buttondown's 20 px page padding; a plain body rule now removes it (see BUTTONDOWN_FIT).
+
 v4.2 (8 Dec 2026), the Founder on Sample 4 in her phone and laptop mail apps: "Still not coming full width on laptop and
 mobile", "I don't like the crimson lines ... Maybe a lighter green or a blue" (she chose blue #1F5F8B and kept Earthrise).
 Her apps ignore style blocks, so (1) the rules that take away Buttondown's box also go in as plain rules, for Buttondown's
@@ -865,7 +868,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.2', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.3', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -894,7 +897,7 @@ def sturdy(sheet):
 # the issue carries its own logo and "Forwarded to you?" line). Buttondown's unsubscribe and "Powered by Buttondown" lines
 # stay, centred under the issue, on the template's light grey (#fafafa, set inline with !important on the body, so it
 # cannot be changed).
-BUTTONDOWN_FIT = ('@media screen{.email-body{padding:0!important;margin:0!important;max-width:none!important}'
+BUTTONDOWN_FIT = ('@media screen{body{padding:0!important;margin:0!important}.email-body{padding:0!important;margin:0!important;max-width:none!important}'
                   '.newsletter-icon,.newsletter-masthead,.email-preamble{display:none!important}'
                   '.email-container{width:100%!important;max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;'
                   'background:transparent!important;background-color:transparent!important;border-style:none!important;border-width:0!important;box-shadow:none!important}'
@@ -904,6 +907,9 @@ BUTTONDOWN_FIT = ('@media screen{.email-body{padding:0!important;margin:0!import
 # template's included, and an inline !important wins in every mail app.
 # Sample 5 (8 Dec 2026) came back full width with the title block hidden; the template then re-added a 1 px grey
 # border and a white ground by longhand properties, so the rule names those longhands too.
+# v4.3: Sample 6 on the Founder's phone (8 Dec 2026) still showed 20 px strips at the sides: her mail app puts the
+# message in a wrapper of its own, gives that wrapper Buttondown's rule body{padding:20px} and drops the email's
+# own body styles. A plain body{padding:0!important} rule, which stays in the issue's style block, cancels it.
 BUTTONDOWN_INLINE = BUTTONDOWN_FIT[len('@media screen{'):-1]
 PHONE = ('@media (max-width:620px){.pn-wrap{width:100%!important}.pn-in{padding-left:16px!important;padding-right:16px!important}'
          '.pn-card{padding:16px 16px 18px!important}.pn-flag{font-size:38px!important;letter-spacing:-.5px!important}.pn-h1{font-size:25px!important}'
