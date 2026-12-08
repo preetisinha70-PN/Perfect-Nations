@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.1 (8 Dec 2026), Preeti Sinha, Founder, on the Buttondown previews: "It's still coming in this format. Needs to be fixed
+for format for the email." and "Can it fill the whole page on the mobile and the laptop?" The issue fills the reader's
+window: full-width bands (the masthead in Earthrise, a gold line, the newsprint in ivory, the closing panel in Earthrise,
+the foot in ivory), each holding a column up to COL (760) pixels wide, so lines stay readable on a laptop. The sand desk,
+the sheet's border and the gold frame inside the masthead are gone, and the masthead's top line is the logo and the
+wordmark, centred (the number and date stay in the dateline; "Vol. I" drops on phones). Buttondown's default template
+wraps an issue in 20 px of page padding, a 600 px white box with 20 px of its own padding, its title block and a
+"Did someone forward you this?" line; the issue's style block (BUTTONDOWN_FIT, inside @media screen so the template keeps
+it as a style block) takes those away in every mail app that reads style blocks, and keeps Buttondown's unsubscribe
+and "Powered by Buttondown" lines under the issue, centred on the ivory.
 v4.0 (8 Dec 2026), Preeti Sinha, Founder: "I like the format of the Childhood Capital newswire. Can you adopt that for Perfect
 Nations newswire and use the Perfect Nations coloring for it?" and "still try to keep a newspaper theme if possible." The
 parts of The Childhood Capital Brief, set on the State of Nations newsprint (ivory #F6F0E2 on the sand desk #E6DCC4):
@@ -412,6 +422,17 @@ def card(inner, accent=None, bg=CARD, pad='20px 22px', margin='0 0 16px', border
             '<tr><td class="pn-card" style="padding:%s">%s</td></tr></table>' % (margin, bg, border, left, pad, inner))
 
 
+COL = 760
+BAND_CLOSE = '</td></tr></table></td></tr></table>'
+
+
+def band_open(bg, pad='0', cls='pn-in'):
+    """v4.1: a band across the whole window, in one colour, holding a centred column up to COL pixels wide."""
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="width:100%%;background:%s"><tr><td align="center" style="padding:0">'
+            '<table class="pn-wrap" role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="width:100%%;max-width:%dpx;margin:0 auto">'
+            '<tr><td class="%s" style="padding:%s">' % (bg, COL, cls, pad))
+
+
 def double_rule(margin='26px 0 22px'):
     return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:%s"><tr>'
             '<td style="border-top:1px solid %s;border-bottom:3px double %s;height:3px;font-size:0;line-height:0">&nbsp;</td></tr></table>'
@@ -509,24 +530,18 @@ def body(spec, map_src=None):
     year_count, chart_rows, chart_rest = wire_counts(data, d0.year, spec.get('chart_by', 'type'))
 
     B = []
-    # the desk and the sheet of newsprint
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td align="center" style="padding:18px 8px 28px">'
-             '<table class="pn-wrap" role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="width:100%%;max-width:620px;background:%s;border:1px solid %s">'
-             '<tr><td class="pn-p" style="padding:16px 16px 24px">' % (DESK, PAPER, HAIR))
     if spec.get('contacts_line'):
-        B.append('<p style="margin:0 0 12px;text-align:center;font-family:%s;font-size:12px;line-height:1.5;color:%s">%s</p>'
-                 % (SANS, TD, e(spec['contacts_line'])))
+        B.append(band_open(PAPER, '10px 24px')
+                 + '<p style="margin:0;text-align:center;font-family:%s;font-size:12px;line-height:1.5;color:%s">%s</p>'
+                 % (SANS, TD, e(spec['contacts_line'])) + BAND_CLOSE)
 
-    # ---- the masthead panel: Earthrise, framed in a gold hairline, like a bound volume -----------------------------
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td style="padding:6px">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s"><tr><td class="pn-in" style="padding:18px 24px 0">'
-             % (EARTH, FILLET))
-    B.append(tbl('', '<tr><td valign="middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-                     '<td valign="middle" style="padding:0 10px 0 0;line-height:0"><img src="%s" width="34" height="34" alt="Perfect Nations" style="display:block;width:34px;height:34px;border:0"></td>'
-                     '<td valign="middle" style="font-family:%s;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">Perfect Nations</td></tr></table></td>'
-                     '<td class="pn-no" valign="middle" align="right" style="white-space:nowrap;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
-                     'No. %d<br><span style="color:#BFD3CF">%d %s %d</span></td></tr>'
-                     % (LOGO, CAPS, IVORY, CAPS, GOLD, issue, d0.day, d0.strftime('%B'), d0.year)))
+    # ---- the masthead: a band of Earthrise across the whole window (v4.1) -------------------------------------------
+    B.append(band_open(EARTH, '0', 'pn-x')
+             + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr><td class="pn-in" style="padding:22px 24px 0">')
+    B.append('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>'
+             '<td valign="middle" style="padding:0 10px 0 0;line-height:0"><img src="%s" width="34" height="34" alt="Perfect Nations" style="display:block;width:34px;height:34px;border:0"></td>'
+             '<td valign="middle" style="white-space:nowrap;font-family:%s;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Perfect Nations</td></tr></table>'
+             % (LOGO, CAPS, IVORY))
     # the nameplate between fillets, the motto, the dateline
     B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr>'
              '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:10px 0 8px;text-align:center">'
@@ -534,12 +549,12 @@ def body(spec, map_src=None):
              '<p style="margin:6px 0 0;font-family:%s;font-size:15px;font-style:italic;color:#CFE0DC">The daily briefing on how nations finance their future</p></td></tr></table>'
              % (FILLET, FILLET, SERIF, IVORY, SERIF))
     B.append('<p class="pn-date" style="margin:8px 0 0;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#BFD3CF">'
-             'Vol. I &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %s<span class="pn-read"> &nbsp;&middot;&nbsp; <!--READ--></span></p>'
+             '<span class="pn-vol">Vol. I &nbsp;&middot;&nbsp; </span>No. %d &nbsp;&middot;&nbsp; %s<span class="pn-read"> &nbsp;&middot;&nbsp; <!--READ--></span></p>'
              % (SERIF, issue, e(day)))
     B.append('</td></tr>')
     # the hero: the map of the day's nations, edge to edge
     if map_src:
-        B.append('<tr><td style="padding:16px 0 0;line-height:0"><a href="%s"><img src="%s" width="606" alt="A map of the world with the %d nations of today&#8217;s deals marked in gold" '
+        B.append('<tr><td style="padding:16px 0 0;line-height:0"><a href="%s"><img src="%s" width="760" alt="A map of the world with the %d nations of today&#8217;s deals marked in gold" '
                  'style="display:block;width:100%%;height:auto;border:0"></a></td></tr>'
                  '<tr><td class="pn-in" style="padding:6px 24px 0;font-family:%s;font-size:12px;line-height:1.45;font-style:italic;color:#BFD3CF">'
                  'Gold marks the %s nations in today&#8217;s deals; the ringed one, %s, leads this edition.</td></tr>'
@@ -560,7 +575,11 @@ def body(spec, map_src=None):
                      '<p class="pn-tl" style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#CFE0DC">%s</p></td></tr></table></td>'
                      % ('0 4px 0 0' if i == 0 else ('0 0 0 4px' if i == 2 else '0 2px'), EARTH_MID, FILLET, SERIF, IVORY, num, CAPS, e(lab)))
     B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0"><tr>%s</tr></table>' % ''.join(cells))
-    B.append('</td></tr></table></td></tr></table>')
+    B.append('</td></tr></table>' + BAND_CLOSE)
+    # the gold line, then the newsprint: a band of ivory across the whole window
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr>'
+             '<td style="height:4px;background:%s;font-size:0;line-height:0">&nbsp;</td></tr></table>' % GOLD)
+    B.append(band_open(PAPER, '0 24px 30px'))
 
     n = 0
     # ---- I. the deal of the day: the feature card -------------------------------------------------------------------
@@ -791,15 +810,17 @@ def body(spec, map_src=None):
                  % button('See the %s blueprint' % p.get('name', slug.title()), burl, 'earth'))
 
     # ---- the closing panel: Earthrise, as the Brief closes -------------------------------------------------------------
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;background:%s"><tr><td style="padding:6px">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s"><tr><td align="center" class="pn-in" style="padding:26px 24px 28px;text-align:center">'
+    B.append(BAND_CLOSE + band_open(EARTH, '0', 'pn-x')
+             + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="pn-in" style="padding:34px 24px 36px;text-align:center">'
              '<p class="pn-h2" style="margin:0 0 8px;font-family:%s;font-size:27px;line-height:1.2;font-weight:700;color:%s">Explore all %d deals on the Wire</p>'
              '<p style="margin:0 auto;max-width:460px;font-family:%s;font-size:16px;line-height:1.55;color:#DCE7E4">Search by nation, region and instrument. Every figure is linked to its source and date.</p>'
              '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
              '<p style="margin:18px 0 0;font-family:%s;font-size:15px;line-height:1.5;color:#DCE7E4">Know a deal we have missed? <a href="%s/contact/" style="color:%s;font-weight:700">Write to us</a>.</p>'
              '<p style="margin:6px 0 0;font-family:%s;font-size:15px;font-style:italic;color:#CFE0DC">State of Nations, Perfect Nations</p>'
-             '</td></tr></table></td></tr></table>'
-             % (EARTH, FILLET, SERIF, IVORY, len(data.get('wire') or []), SERIF, button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, SERIF))
+             '</td></tr></table>%s'
+             % (SERIF, IVORY, len(data.get('wire') or []), SERIF, button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, SERIF, BAND_CLOSE))
+    # the foot, on the ivory band
+    B.append(band_open(PAPER, '0 24px 26px'))
 
     # the foot: the quiz answer, the forward line, the colophon
     if q:
@@ -822,7 +843,7 @@ def body(spec, map_src=None):
                 CAPS, INK, SITE, EARTH, d0.year,
                 # v4.0: on Buttondown's naked template the issue carries its own unsubscribe link ("{{ unsubscribe_url }}")
                 (' &nbsp;&middot;&nbsp; <a href="%s" style="color:%s">Unsubscribe</a>' % (spec['unsubscribe_url'], INK)) if spec.get('unsubscribe_url') else ''))
-    B.append('</td></tr></table></td></tr></table>')
+    B.append(BAND_CLOSE)
 
     # the reading time, from the words of the sheet at 230 words a minute
     text = html.unescape(re.sub(r'<[^>]+>', ' ', ''.join(B)))
@@ -830,7 +851,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.0', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.1', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -852,21 +873,36 @@ def sturdy(sheet):
     return re.sub(r'<a ([^>]*)>(.*?)</a>', keep, sheet, flags=re.S)
 
 
+# v4.1: Buttondown's default template (Free plan) puts 20 px of padding round the page, a 600 px white box with 20 px of
+# its own padding, its title block and a "Did someone forward you this?" line round the issue. Inside @media screen the
+# rules stay a style block (Buttondown inlines plain rules but keeps media blocks), and with !important they win over the
+# template's inline styles in every mail app that reads style blocks (its icon, title block and forward line are hidden;
+# the issue carries its own logo and "Forwarded to you?" line). Buttondown's unsubscribe and "Powered by Buttondown" lines
+# stay, centred under the issue, on the template's light grey (#fafafa, set inline with !important on the body, so it
+# cannot be changed).
+BUTTONDOWN_FIT = ('@media screen{.email-body{padding:0!important;margin:0!important;max-width:none!important}'
+                  '.newsletter-icon,.newsletter-masthead,.email-preamble{display:none!important}'
+                  '.email-container{width:100%!important;max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;'
+                  'background:transparent!important;box-shadow:none!important}'
+                  '.email-actions--unsubscribe,.powered-by,.social-links{max-width:none!important;padding:0 20px!important;text-align:center!important}}')
+PHONE = ('@media (max-width:620px){.pn-wrap{width:100%!important}.pn-in{padding-left:16px!important;padding-right:16px!important}'
+         '.pn-card{padding:16px 16px 18px!important}.pn-flag{font-size:38px!important;letter-spacing:-.5px!important}.pn-h1{font-size:25px!important}'
+         '.pn-h2{font-size:22px!important}.pn-h3{font-size:19px!important}.pn-big{font-size:32px!important}.pn-mid{font-size:26px!important}'
+         '.pn-num{font-size:46px!important}.pn-tn{font-size:26px!important}.pn-tl{font-size:10px!important;letter-spacing:.08em!important}'
+         '.pn-nat{width:84px!important;font-size:14px!important;padding-right:8px!important}.pn-cl{width:118px!important;font-size:12px!important}'
+         '.pn-date{font-size:11px!important;letter-spacing:.1em!important}.pn-vol{display:none!important}.pn-qz{font-size:19px!important}.pn-read{display:none!important}}')
+
+
 def build(spec, map_src=None):
     sheet, meta, lead = body(spec, map_src)
     sheet = sturdy(sheet)
     email = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
              '<meta name="color-scheme" content="light"><title>%s</title>'
              '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
-             '<style>@media (max-width:620px){.pn-wrap{width:100%%!important}.pn-p{padding:10px 8px 18px!important}.pn-in{padding-left:16px!important;padding-right:16px!important}'
-             '.pn-card{padding:16px 16px 18px!important}.pn-flag{font-size:36px!important;letter-spacing:-.5px!important}.pn-h1{font-size:25px!important}'
-             '.pn-h2{font-size:22px!important}.pn-h3{font-size:19px!important}.pn-big{font-size:32px!important}.pn-mid{font-size:26px!important}'
-             '.pn-num{font-size:46px!important}.pn-tn{font-size:26px!important}.pn-tl{font-size:10px!important;letter-spacing:.08em!important}'
-             '.pn-nat{width:84px!important;font-size:14px!important;padding-right:8px!important}.pn-cl{width:118px!important;font-size:12px!important}'
-             '.pn-no{font-size:10px!important}.pn-date{font-size:10px!important;letter-spacing:.08em!important}.pn-qz{font-size:19px!important}.pn-read{display:none!important}}</style></head>'
+             '<style>%s%s</style></head>'
              '<body style="margin:0;padding:0;background:%s">'
              '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
-             % (e(meta['title']), DESK, e(spec.get('preheader') or lead['standfirst'][:180]), sheet))
+             % (e(meta['title']), BUTTONDOWN_FIT, PHONE, PAPER, e(spec.get('preheader') or lead['standfirst'][:180]), sheet))
     post = '<!-- wp:html -->\n%s\n<!-- /wp:html -->' % sheet
     return email, post, meta
 
