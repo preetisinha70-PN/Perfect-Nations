@@ -836,8 +836,25 @@ def body(spec, map_src=None):
     return ''.join(B), meta, lead
 
 
+def sturdy(sheet):
+    """v4.0: markup that a newsletter service's own template cannot restyle. Buttondown's default template inlines its
+    CSS over the issue's (paragraphs reset to 16 px with 16 px margins, links turned its accent blue; first preview,
+    8 Dec 2026), so every paragraph becomes a div, and the text of every link sits in a span that carries the link's
+    own colour. Nothing changes in how the issue looks anywhere else."""
+    sheet = re.sub(r'<p(?=[\s>])', '<div', sheet).replace('</p>', '</div>')
+
+    def keep(m):
+        attrs, inner = m.group(1), m.group(2)
+        c = re.search(r'(?:^|;|")\s*color:\s*(#[0-9A-Fa-f]{3,8})', attrs)
+        if not c or '<img' in inner or '<span style="color:' in inner[:30]:
+            return m.group(0)
+        return '<a %s><span style="color:%s">%s</span></a>' % (attrs, c.group(1), inner)
+    return re.sub(r'<a ([^>]*)>(.*?)</a>', keep, sheet, flags=re.S)
+
+
 def build(spec, map_src=None):
     sheet, meta, lead = body(spec, map_src)
+    sheet = sturdy(sheet)
     email = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
              '<meta name="color-scheme" content="light"><title>%s</title>'
              '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
