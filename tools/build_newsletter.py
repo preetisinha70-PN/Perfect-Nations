@@ -882,7 +882,7 @@ def sturdy(sheet):
 # cannot be changed).
 BUTTONDOWN_FIT = ('@media screen{.email-body{padding:0!important;margin:0!important;max-width:none!important}'
                   '.newsletter-icon,.newsletter-masthead,.email-preamble{display:none!important}'
-                  '.email-container{width:100%%!important;max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;'
+                  '.email-container{width:100%!important;max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;'
                   'background:transparent!important;box-shadow:none!important}'
                   '.email-actions--unsubscribe,.powered-by,.social-links{max-width:none!important;padding:0 20px!important;text-align:center!important}}')
 PHONE = ('@media (max-width:620px){.pn-wrap{width:100%!important}.pn-in{padding-left:16px!important;padding-right:16px!important}'
