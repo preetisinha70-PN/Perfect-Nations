@@ -894,11 +894,13 @@ def sturdy(sheet):
 BUTTONDOWN_FIT = ('@media screen{.email-body{padding:0!important;margin:0!important;max-width:none!important}'
                   '.newsletter-icon,.newsletter-masthead,.email-preamble{display:none!important}'
                   '.email-container{width:100%!important;max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;'
-                  'background:transparent!important;box-shadow:none!important}'
+                  'background:transparent!important;background-color:transparent!important;border-style:none!important;border-width:0!important;box-shadow:none!important}'
                   '.email-actions--unsubscribe,.powered-by,.social-links{max-width:none!important;padding:0 20px!important;text-align:center!important}}')
 # v4.2: the Founder's mail apps (8 Dec 2026, phone and laptop) ignore style blocks, so the same rules also go in as plain
 # rules: Buttondown's CSS inliner writes plain rules into the style attributes of the elements they match, its own
 # template's included, and an inline !important wins in every mail app.
+# Sample 5 (8 Dec 2026) came back full width with the title block hidden; the template then re-added a 1 px grey
+# border and a white ground by longhand properties, so the rule names those longhands too.
 BUTTONDOWN_INLINE = BUTTONDOWN_FIT[len('@media screen{'):-1]
 PHONE = ('@media (max-width:620px){.pn-wrap{width:100%!important}.pn-in{padding-left:16px!important;padding-right:16px!important}'
          '.pn-card{padding:16px 16px 18px!important}.pn-flag{font-size:38px!important;letter-spacing:-.5px!important}.pn-h1{font-size:25px!important}'
