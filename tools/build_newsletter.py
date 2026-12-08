@@ -1,6 +1,24 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.0 (8 Dec 2026), Preeti Sinha, Founder: "I like the format of the Childhood Capital newswire. Can you adopt that for Perfect
+Nations newswire and use the Perfect Nations coloring for it?" and "still try to keep a newspaper theme if possible." The
+parts of The Childhood Capital Brief, set on the State of Nations newsprint (ivory #F6F0E2 on the sand desk #E6DCC4):
+  the masthead panel in Earthrise, framed by a gold hairline: the logo, the number and date, the serif nameplate between
+  fillets, the dateline, the map of the day's nations edge to edge, the day's headline ("headline"), the intro and three
+  counts (deals today, nations, deals on the Wire this year);
+  I The Deal of the Day as a feature card (the deal's own picture, a label, the figure large in deep gold, the standfirst,
+  the Perfect Nations view, a gold button, the source and the banks); II Deals to know: the first "know" (3) Wire deals as
+  cards with a coloured rule down the left; III the rest of the Perfect Nations(R) Wire in the newspaper's columns;
+  IV The Instrument, Explained, with numbered steps ("explainer.steps", optional); V The Number: one figure, as written
+  in one of the day's Deal Notes ("number"), on gold only when it is money; VI The Wire in Numbers: the year's deals on
+  the Wire counted by kind (or by region, "chart_by"), never sums of money; VII Coming Up; VIII The Quiz; IX The
+  Analysis in a double-ruled frame; X The Nation Portrait; the closing panel in Earthrise; the colophon with the postal
+  line. Roman-numbered sections between double rules, square corners, Georgia with Barlow Condensed capitals.
+  New spec keys, all optional: "headline", "know", "number" {"figure", "text" (40 words or fewer), "deal"},
+  "explainer.steps" [{"head", "text" (35 words or fewer)}] (up to four), "chart" (false to leave it out), "chart_by",
+  "contacts_line" (the line above the masthead, for a sender readers should add to their contacts), "postal".
+
 Asked by Preeti Sinha, Founder, 6 Dec 2026: "We are going to do daily State of Nations Newsletter. Send it to
 me for approval." Each issue is drawn only from data/state-of-nations.json (the Deal Notes and Analyses already
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
@@ -85,7 +103,12 @@ SPEC.json holds the editorial choices of the day:
      coming[].kind: "Green bond"                                   (v3.1: the kind of deal, shown beside the nation)
                                        (dated events after the issue date, each read on its source; up to 6)
      "subject": "the email subject",   (optional)
-     "draft_id": 19289}                (optional: the WordPress draft, linked from the approval copy)
+     "draft_id": 19289,                (optional: the WordPress draft, linked from the approval copy)
+     "headline": "What moved in development finance today",            (v4.0, optional)
+     "know": 3,                        (v4.0: how many Wire deals become cards; the rest stay in columns)
+     "number": {"figure": "1.5 million", "text": "one or two sentences", "deal": 81},   (v4.0, optional)
+     explainer.steps: [{"head": "Donors promise", "text": "..."}]     (v4.0, optional, up to four)
+     "chart": true, "chart_by": "type"}  (v4.0: the Wire in Numbers, by "type" or "region")
 
 Writes to OUTDIR:
     map.png        the map of At a Glance (v3.0; needs Pillow), to upload to the Media Library
@@ -333,26 +356,132 @@ def nation_picture(name):
     return None
 
 
-# ---- the pieces of the broadsheet ----------------------------------------------------------------------------------
-def button(text, url):
-    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0"><tr>'
-            '<td style="background:%s;border:1px solid %s;outline:1px solid %s;outline-offset:2px"><a href="%s" style="display:inline-block;padding:10px 18px;'
-            'font-family:%s;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F4ECD8;text-decoration:none">%s &rarr;</a></td></tr></table>'
-            % (EARTH, EARTH, FILLET, e(url), CAPS, e(text)))
+# ---- v4.0: the Brief layout on newsprint -----------------------------------------------------------------------------
+# Preeti Sinha, Founder, 8 Dec 2026: "I like the format of the Childhood Capital newswire. Can you adopt that for Perfect
+# Nations newswire and use the Perfect Nations coloring for it?" and "still try to keep a newspaper theme if possible."
+# So the parts of The Childhood Capital Brief (a branded masthead panel with a hero, an intro and three counts; deal cards
+# with a coloured rule, a label, the figure large and a button; a deal explained in numbered steps; a number of the day;
+# a chart of counts; a closing panel) are set on the ivory newsprint of State of Nations, with its serif nameplate, its
+# dateline, Roman-numbered sections, hairlines and double rules, square corners, and the Perfect Nations colours:
+# Earthrise for the panels, terracotta for labels, deep gold for money on ivory, gold only for money, actions and chapter
+# numbers.
+GOLD, IVORY, EARTH_MID, TINT, CARD, MUTE = '#E3C258', '#F4ECD8', '#14606F', '#E3ECE9', '#FFFCF4', '#B9AE95'
+SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+POSTAL = ['Perfect Nations LLC', '41 State St, New Rochelle, NY 10801']  # the postal line the law asks of a newsletter, as The Childhood Capital Brief gives it
 
 
-def section(n, title):
-    """A section head between rules, with a Roman numeral and Earthrise diamonds."""
-    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:26px 0 14px"><tr>'
-            '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:13px;'
-            'font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">'
-            '<span style="color:%s">&#9670;</span>&nbsp; %s%s &nbsp;<span style="color:%s">&#9670;</span></td></tr></table>'
-            % (INK, INK, CAPS, INK, EARTH, (ROMAN[n - 1] + ' &middot; ') if n else '', e(title), EARTH))
+def tbl(style='', inner='', attrs=''):
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"%s style="%s">%s</table>'
+            % (attrs, style, inner))
 
 
-def kicker(text):
-    return ('<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p>'
-            % (CAPS, TERRA, text))
+def button(text, url, tone='gold'):
+    """An action: gold with ink type (the main actions), or Earthrise with ivory type. Square corners, a hairline frame."""
+    bg, fg, edge = (GOLD, INK, MONEY) if tone == 'gold' else (EARTH, IVORY, EARTH_DEEP)
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr>'
+            '<td style="background:%s;border:1px solid %s"><a href="%s" style="display:inline-block;padding:11px 20px;font-family:%s;'
+            'font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s;text-decoration:none">%s &rarr;</a></td></tr></table>'
+            % (bg, edge, e(url), CAPS, fg, e(text)))
+
+
+def eyebrow(n, text, colour=TERRA, num=MONEY, bar=EARTH):
+    """A section label in the Brief's manner (a short rule, then spaced capitals), with its Roman chapter number."""
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px"><tr>'
+            '<td valign="middle" style="padding:0 10px 0 0"><div style="width:26px;height:3px;background:%s;font-size:0;line-height:0">&nbsp;</div></td>'
+            '<td valign="middle" style="font-family:%s;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">%s%s</td></tr></table>'
+            % (bar, CAPS, colour, ('<span style="color:%s">%s</span> &middot; ' % (num, ROMAN[n - 1])) if n else '', text))
+
+
+def h2(text, colour=INK, size=27, cls='pn-h2'):
+    return ('<p class="%s" style="margin:0 0 14px;font-family:%s;font-size:%dpx;line-height:1.16;font-weight:700;color:%s">%s</p>'
+            % (cls, SERIF, size, colour, text))
+
+
+def pill(text, fg=EARTH, bg=TINT):
+    return ('<span style="display:inline-block;background:%s;color:%s;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;'
+            'text-transform:uppercase;padding:3px 9px;border:1px solid %s">%s</span>' % (bg, fg, CAPS, fg, e(text)))
+
+
+def card(inner, accent=None, bg=CARD, pad='20px 22px', margin='0 0 16px', border=HAIR):
+    """A card on the newsprint: a hairline frame, square corners, and the Brief's coloured rule down the left."""
+    left = ('border-left:5px solid %s;' % accent) if accent else ''
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:%s;background:%s;border:1px solid %s;%s">'
+            '<tr><td class="pn-card" style="padding:%s">%s</td></tr></table>' % (margin, bg, border, left, pad, inner))
+
+
+def double_rule(margin='26px 0 22px'):
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:%s"><tr>'
+            '<td style="border-top:1px solid %s;border-bottom:3px double %s;height:3px;font-size:0;line-height:0">&nbsp;</td></tr></table>'
+            % (margin, INK, INK))
+
+
+def is_money(fig):
+    return bool(re.search(r'(US\$|\$|€|£|¥|₹|EUR |GBP |USD |\b(?:million|billion|bn|trn)\b)', str(fig or '')))
+
+
+def kind_of(d):
+    return (d.get('kicker') or '').split(' · ')[0].split(' &middot; ')[0].strip()
+
+
+def day_month(iso):
+    try:
+        x = date.fromisoformat(str(iso)[:10])
+    except ValueError:
+        return ''
+    return '%d %s %d' % (x.day, x.strftime('%b'), x.year)
+
+
+def source_line(d, colour=TD):
+    nm, u = source(d)
+    return ('<p style="margin:12px 0 0;font-family:%s;font-size:13px;line-height:1.45;color:%s">Source: <a href="%s" style="color:%s">%s</a>'
+            ' &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>' % (SANS, colour, e(u), colour, e(nm), e(href(d)), colour, int(d['no'])))
+
+
+def figure_line(d, size=38, cls='pn-big'):
+    """The figure large (deep gold when it is money, as its Deal Note gives it), then what it is."""
+    fig = money(d.get('figure', ''))
+    col = MONEY if is_money(fig) else EARTH
+    return ('<p style="margin:10px 0 10px;font-family:%s;line-height:1.1"><span class="%s" style="font-family:%s;font-size:%dpx;font-weight:700;color:%s">%s</span>'
+            '<span style="font-family:%s;font-size:14px;color:%s">&nbsp;&nbsp;%s</span></p>'
+            % (SERIF, cls, SERIF, size, col, e(fig), SANS, TD, e(d.get('caption', ''))))
+
+
+def wire_counts(data, year, by='type', top=8):
+    """The Wire in numbers: the deals on the Perfect Nations(R) Wire in the year, counted by kind (or region). Counts,
+    never sums of money."""
+    rows = [x for x in data.get('wire') or [] if str(x.get('date', '')).startswith(str(year))]
+    tally = {}
+    for x in rows:
+        k = (x.get(by) or 'Other').strip()
+        tally[k] = tally.get(k, 0) + 1
+    ranked = sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))
+    head, rest = ranked[:top], ranked[top:]
+    return len(rows), head, rest
+
+
+def check_v4(spec, by):
+    """v4.0: the new parts are drawn only from the Deal Notes: the Number must appear, as written, in its Deal Note; an
+    explainer's steps are at most four, each with a head and 35 words or fewer."""
+    nb = spec.get('number')
+    if nb:
+        if not nb.get('figure') or not nb.get('deal') or not nb.get('text'):
+            sys.exit('The Number: figure, text and deal are needed.')
+        d = by.get(int(nb['deal']))
+        if not d:
+            sys.exit('The Number: Deal Note %s is not on record.' % nb['deal'])
+        blob = html.unescape(json.dumps(d, ensure_ascii=False))
+        bare = lambda s: re.sub(r'[\s ]', '', str(s))
+        if bare(nb['figure']) not in bare(blob) and bare(money(nb['figure'])) not in bare(blob):
+            sys.exit('The Number: "%s" is not in Deal Note No. %s, as written.' % (nb['figure'], nb['deal']))
+        if words(nb['text']) > 40:
+            sys.exit('The Number: %d words; 40 at most.' % words(nb['text']))
+    x = spec.get('explainer') or {}
+    st = x.get('steps') or []
+    if len(st) > 4:
+        sys.exit('The Instrument, Explained: four steps at most.')
+    for s in st:
+        if not s.get('head') or not s.get('text') or words(s['text']) > 35:
+            sys.exit('The Instrument, Explained: each step needs a head and 35 words or fewer.')
 
 
 def body(spec, map_src=None):
@@ -360,7 +489,9 @@ def body(spec, map_src=None):
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
+    check_v4(spec, by)
     day = long_date(spec['date'])
+    d0 = date.fromisoformat(spec['date'])
     issue = int(spec.get('issue', 1))
     lead = by[int(spec['lead'])]
     wire = [by[int(n)] for n in spec.get('wire', [])]
@@ -370,217 +501,267 @@ def body(spec, map_src=None):
         for n in where(d).split(', '):
             if n and n not in nations:
                 nations.append(n)
+    know = max(0, min(int(spec.get('know', 3)), len(wire)))
+    cards, rest = wire[:know], wire[know:]
+    year_count, chart_rows, chart_rest = wire_counts(data, d0.year, spec.get('chart_by', 'type'))
 
     B = []
-    # the sheet: a hairline, then a double rule
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s"><tr><td align="center" style="padding:18px 10px 28px">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:640px;background:%s;border:1px solid %s"><tr><td style="padding:5px">'
-             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td class="pn-p" style="padding:18px 24px 24px">'
-             % (DESK, PAPER, INK, INK))
-    # the ears: the wire on the left, the date of founding in the middle, this edition on the right
-    d0 = date.fromisoformat(spec['date'])
-    extra = []
-    if spec.get('analysis'):
-        extra.append('an Analysis')
-    if spec.get('portrait'):
-        extra.append('a Nation Portrait')
-    edition = '%d deals for %d nations%s' % (len(wire) + 1, len(nations), (', ' + ' and '.join(extra)) if extra else '')
-    if len(extra) == 2:
-        edition = '%d deals for %d nations, an Analysis and a Nation Portrait' % (len(wire) + 1, len(nations))
-    def ear(kicker_, line_, colour):
-        # a cartouche: the ornate top piece, the text between the 3px double Earthrise border that carries on
-        # the frame lines drawn at the very sides of both pieces, and the ornate bottom piece, all one width
-        return ('<td width="38%%" valign="middle" style="padding:0">'
-                '<table role="presentation" width="100%%" align="center" cellpadding="0" cellspacing="0" border="0" style="max-width:216px;margin:0 auto">'
-                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
-                '<tr><td style="padding:2px 6px 3px;border-left:3px double %s;border-right:3px double %s;text-align:center">'
-                '<p style="margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.25;text-transform:uppercase;color:%s">%s</p>'
-                '<p class="pn-ear" style="margin:2px 0 0;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p></td></tr>'
-                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
-                '</table></td>'
-                % (EAR_TOP, EARTH, EARTH, CAPS, colour, kicker_, SERIF, TM, line_, EAR_BOTTOM))
-    B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
-    B.append(ear('The Perfect Nations&#174; Wire', 'Development finance, nation by nation, as it is announced', INK))
-    B.append('<td width="24%%" align="center" valign="middle" style="padding:0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-             '<td style="background:%s;border:2px solid %s;border-radius:50%%;padding:8px;line-height:0"><img src="%s" width="48" height="48" alt="Perfect Nations" style="display:block;width:48px;height:48px;border:0"></td>'
-             '</tr></table><p style="margin:5px 0 0;font-family:%s;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Est. 2026</p></td>'
-             % (EARTH, FILLET, LOGO, CAPS, EARTH))
-    B.append(ear('In this edition', e(edition), EARTH))
-    B.append('</tr></table>')
-    # the nameplate and the dateline
-    B.append('<p class="pn-flag" style="margin:10px 0 0;text-align:center;font-family:%s;font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>' % (SERIF, INK))
-    B.append('<p style="margin:4px 0 0;text-align:center;font-family:%s;font-size:15px;font-style:italic;color:%s">The daily briefing on how nations finance their future</p>' % (SERIF, TM))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr>'
-             '<td style="border-top:1px solid %s;border-bottom:3px double %s;padding:6px 0 5px;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
-             'Vol. I &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %s, %s %d, %d<span class="pn-read"> &nbsp;&middot;&nbsp; <!--READ--></span></td></tr></table>'
-             % (INK, INK, SERIF, INK, issue, d0.strftime('%A'), d0.strftime('%B'), d0.day, d0.year))
-    # the intro, with a drop cap
-    intro = spec['intro']
-    B.append('<p style="margin:16px 0 0;font-family:%s;font-size:17px;line-height:1.6;color:%s">'
-             '<span style="float:left;font-family:%s;font-size:54px;line-height:44px;font-weight:700;color:%s;padding:4px 8px 0 0">%s</span>%s</p>'
-             '<div style="clear:both;height:0;line-height:0;font-size:0">&nbsp;</div>'
-             % (SERIF, INK, SERIF, EARTH, e(intro[0]), e(intro[1:])))
+    # the desk and the sheet of newsprint
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td align="center" style="padding:18px 8px 28px">'
+             '<table class="pn-wrap" role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="width:100%%;max-width:620px;background:%s;border:1px solid %s">'
+             '<tr><td class="pn-p" style="padding:16px 16px 24px">' % (DESK, PAPER, HAIR))
+    if spec.get('contacts_line'):
+        B.append('<p style="margin:0 0 12px;text-align:center;font-family:%s;font-size:12px;line-height:1.5;color:%s">%s</p>'
+                 % (SANS, TD, e(spec['contacts_line'])))
 
-    # v3.0: At a Glance: the map of the day's nations and the BASE standards strip
-    today = [lead] + wire
-    B.append(section(None, 'At a Glance'))
+    # ---- the masthead panel: Earthrise, framed in a gold hairline, like a bound volume -----------------------------
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td style="padding:6px">'
+             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s"><tr><td class="pn-in" style="padding:18px 24px 0">'
+             % (EARTH, FILLET))
+    B.append(tbl('', '<tr><td valign="middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+                     '<td valign="middle" style="padding:0 10px 0 0;line-height:0"><img src="%s" width="34" height="34" alt="Perfect Nations" style="display:block;width:34px;height:34px;border:0"></td>'
+                     '<td valign="middle" style="font-family:%s;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:%s">Perfect Nations</td></tr></table></td>'
+                     '<td class="pn-no" valign="middle" align="right" style="white-space:nowrap;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
+                     'No. %d<br><span style="color:#BFD3CF">%d %s %d</span></td></tr>'
+                     % (LOGO, CAPS, IVORY, CAPS, GOLD, issue, d0.day, d0.strftime('%B'), d0.year)))
+    # the nameplate between fillets, the motto, the dateline
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr>'
+             '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:10px 0 8px;text-align:center">'
+             '<p class="pn-flag" style="margin:0;font-family:%s;font-size:52px;line-height:1;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>'
+             '<p style="margin:6px 0 0;font-family:%s;font-size:15px;font-style:italic;color:#CFE0DC">The daily briefing on how nations finance their future</p></td></tr></table>'
+             % (FILLET, FILLET, SERIF, IVORY, SERIF))
+    B.append('<p class="pn-date" style="margin:8px 0 0;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#BFD3CF">'
+             'Vol. I &nbsp;&middot;&nbsp; No. %d &nbsp;&middot;&nbsp; %s<span class="pn-read"> &nbsp;&middot;&nbsp; <!--READ--></span></p>'
+             % (SERIF, issue, e(day)))
+    B.append('</td></tr>')
+    # the hero: the map of the day's nations, edge to edge
     if map_src:
-        lead_names = where(lead)
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s"><tr><td style="padding:4px;line-height:0">'
-                 '<a href="%s"><img src="%s" width="580" alt="A map of the world with the %d nations of today&#8217;s deals marked in gold" '
-                 'style="display:block;width:100%%;max-width:580px;height:auto;border:0"></a></td></tr></table>'
-                 '<p style="margin:6px 0 0;font-family:%s;font-size:13px;line-height:1.45;font-style:italic;color:%s">Gold marks the %s nations in today&#8217;s deals; '
-                 'the ringed one, %s, leads this edition.</p>'
-                 % (EARTH, EARTH_DEEP, e(SON), e(map_src), len(nations), SERIF, TD, NUMBER.get(len(nations), str(len(nations))), e(lead_names)))
-    # I. the deal of the day
-    n = 1
-    s_name, s_url = source(lead)
-    std = ''  # v3.1: the BASE standards are out of the newsletter (the Founder, 7 Dec 2026)
-    B.append(section(n, 'The Deal of the Day'))
+        B.append('<tr><td style="padding:16px 0 0;line-height:0"><a href="%s"><img src="%s" width="606" alt="A map of the world with the %d nations of today&#8217;s deals marked in gold" '
+                 'style="display:block;width:100%%;height:auto;border:0"></a></td></tr>'
+                 '<tr><td class="pn-in" style="padding:6px 24px 0;font-family:%s;font-size:12px;line-height:1.45;font-style:italic;color:#BFD3CF">'
+                 'Gold marks the %s nations in today&#8217;s deals; the ringed one, %s, leads this edition.</td></tr>'
+                 % (e(SON), e(map_src), len(nations), SERIF, NUMBER.get(len(nations), str(len(nations))), e(where(lead))))
+    # the headline of the day, the intro and the three counts
+    head = spec.get('headline') or 'What moved in development finance today'
+    B.append('<tr><td class="pn-in" style="padding:18px 24px 24px">'
+             '<p class="pn-h1" style="margin:0 0 10px;font-family:%s;font-size:32px;line-height:1.12;font-weight:700;color:%s">%s</p>'
+             '<p style="margin:0;font-family:%s;font-size:17px;line-height:1.6;color:#DCE7E4">%s</p>'
+             % (SERIF, IVORY, e(head), SERIF, e(spec['intro'])))
+    tiles = [(str(len(wire) + 1), 'deals today'), (str(len(nations)), 'nations' if len(nations) != 1 else 'nation'),
+             (str(year_count), 'on the Wire in %d' % d0.year)]
+    cells = []
+    for i, (num, lab) in enumerate(tiles):
+        cells.append('<td width="33%%" valign="top" style="width:33%%;padding:%s">'
+                     '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border-top:3px solid %s"><tr>'
+                     '<td align="center" style="padding:14px 6px 12px"><p class="pn-tn" style="margin:0;font-family:%s;font-size:34px;line-height:1;font-weight:700;color:%s">%s</p>'
+                     '<p class="pn-tl" style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#CFE0DC">%s</p></td></tr></table></td>'
+                     % ('0 4px 0 0' if i == 0 else ('0 0 0 4px' if i == 2 else '0 2px'), EARTH_MID, FILLET, SERIF, IVORY, num, CAPS, e(lab)))
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0"><tr>%s</tr></table>' % ''.join(cells))
+    B.append('</td></tr></table></td></tr></table>')
+
+    n = 0
+    # ---- I. the deal of the day: the feature card -------------------------------------------------------------------
+    n += 1
+    B.append(double_rule('24px 0 20px'))
+    B.append(eyebrow(n, 'The Deal of the Day'))
     pic = spec.get('lead_picture') or {}
+    inner = []
     if pic.get('url'):
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;border:1px solid %s"><tr><td style="padding:4px;line-height:0">'
-                 '<a href="%s"><img src="%s" width="580" alt="%s" style="display:block;width:100%%;max-width:580px;height:auto;border:0"></a></td></tr></table>'
-                 '<p style="margin:-6px 0 12px;font-family:%s;font-size:11px;font-style:italic;color:%s">%s Illustration, Perfect Nations.</p>'
-                 % (HAIR, e(href(lead)), e(pic['url']), e(pic.get('alt') or lead['title']), SERIF, TD,
-                    e((pic.get('caption') or pic.get('alt') or '').rstrip('. ') + '.') if (pic.get('caption') or pic.get('alt')) else ''))
-    B.append(kicker('%s &middot; %s%s' % (e(lead.get('kicker', '')), e(lead.get('nation', '')), (' &middot; ' + e(std)) if std else '')))
-    B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:30px;line-height:1.12;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-             % (SERIF, INK, e(href(lead)), INK, e(lead['title'])))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:4px 0 12px"><tr>'
-             '<td style="border-top:1px solid %s;border-bottom:1px solid %s;padding:8px 0">'
-             '<span class="pn-big" style="font-family:%s;font-size:42px;line-height:1;font-weight:700;color:%s">%s</span>'
-             '<span style="font-family:%s;font-size:14px;font-style:italic;color:%s">&nbsp;&nbsp;%s</span></td></tr></table>'
-             % (HAIR, HAIR, SERIF, MONEY, e(money(lead['figure'])), SERIF, TD, e(lead.get('caption', ''))))
-    B.append('<p style="margin:0 0 14px;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(lead['standfirst'])))
+        inner.append('<a href="%s"><img src="%s" width="574" alt="%s" style="display:block;width:100%%;height:auto;border:0"></a>'
+                     % (e(href(lead)), e(pic['url']), e(pic.get('alt') or lead['title'])))
+    cap = (pic.get('caption') or pic.get('alt') or '').rstrip('. ')
+    body_ = ['<p style="margin:0 0 10px">%s&nbsp;&nbsp;<span style="font-family:%s;font-size:13px;color:%s">%s &middot; %s</span></p>'
+             % (pill(kind_of(lead)), SANS, TD, e(where(lead)), e(day_month(lead.get('date'))))]
+    body_.append('<p class="pn-h2" style="margin:0;font-family:%s;font-size:27px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                 % (SERIF, INK, e(href(lead)), INK, e(lead['title'])))
+    body_.append(figure_line(lead, 42))
+    body_.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(lead['standfirst'])))
     if lead.get('view'):
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s"><tr><td style="padding:4px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid %s"><tr><td style="padding:14px 16px">'
-                 '<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E3C258">&#9670;&nbsp; The Perfect Nations view</p>'
-                 '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:#F4ECD8">%s</p></td></tr></table></td></tr></table>'
-                 % (EARTH, FILLET, CAPS, SERIF, e(lead['view'])))
-    B.append('<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p>' % (SERIF, TD, e(s_url), TD, e(s_name)))
-    B.append(banks_line(lead, data, spec, 14))
-    B.append(button('Read the Deal Note', href(lead)))
+        body_.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;background:%s"><tr><td style="padding:14px 16px">'
+                     '<p style="margin:0 0 6px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">The Perfect Nations view</p>'
+                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:%s">%s</p></td></tr></table>'
+                     % (EARTH, CAPS, GOLD, SERIF, IVORY, e(lead['view'])))
+    body_.append(button('Read the Deal Note', href(lead), 'gold'))
+    body_.append(source_line(lead))
+    body_.append(banks_line(lead, data, spec, 14))
+    if pic.get('url') and cap:
+        body_.append('<p style="margin:8px 0 0;font-family:%s;font-size:11px;font-style:italic;color:%s">Picture: %s. Illustration, Perfect Nations.</p>' % (SERIF, TD, e(cap)))
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s;border-top:5px solid %s">'
+             '<tr><td style="line-height:0">%s</td></tr><tr><td class="pn-card" style="padding:20px 22px 22px">%s</td></tr></table>'
+             % (CARD, HAIR, EARTH, ''.join(inner), ''.join(body_)))
 
-    # II. the wire
-    if wire:
+    # ---- II. deals to know: the Brief's cards, a coloured rule down the left of each ------------------------------
+    if cards:
         n += 1
-        B.append(section(n, 'The Perfect Nations® Wire'))
-        B.append('<p style="margin:0 0 4px;font-family:%s;font-size:15px;font-style:italic;color:%s">%d more financings, each with its Deal Note and sources.</p>' % (SERIF, TD, len(wire)))
-        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
-        for d in wire:
-            nm, u = source(d)
-            kind = (d.get('kicker') or '').split(' · ')[0].split(' &middot; ')[0]
-            place = '<br>'.join(e(x) for x in where(d).split(', '))
-            B.append('<tr><td class="pn-nat" width="124" valign="top" style="width:124px;padding:11px 12px 11px 0;border-bottom:1px dotted %s;font-family:%s;font-size:17px;line-height:1.2;font-weight:700;color:%s">%s</td>'
-                     '<td valign="top" style="padding:11px 0;border-bottom:1px dotted %s;border-left:1px solid %s;padding-left:12px">'
-                     '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
-                     '<span style="color:%s;font-family:%s;font-size:14px;letter-spacing:0;text-transform:none">%s</span> &nbsp;&middot;&nbsp; %s</p>'
-                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-                     '<p style="margin:3px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s;font-style:normal;font-weight:700">Deal Note &rarr;</a></p>%s</td></tr>'
-                     % (INK, SERIF, EARTH, place, INK, HAIR, CAPS, TERRA, MONEY, SERIF, e(money(d['figure'])), e(kind),
-                        SERIF, INK, e(href(d)), INK, e(d['title']), SERIF, TD, e(u), TD, e(nm), e(href(d)), EARTH, banks_line(d, data, spec)))
-        B.append('</table>')
+        B.append(double_rule())
+        B.append(eyebrow(n, 'Deals to know'))
+        B.append(h2('%s more to know today' % NUMBER.get(len(cards), str(len(cards))).capitalize()))
+        tones = [(EARTH, EARTH, TINT, 'earth'), (TERRA, TERRA, '#F5E6DE', 'gold'), (EARTH_MID, EARTH_MID, TINT, 'earth')]
+        for i, d in enumerate(cards):
+            bar, fg, bg, bt = tones[i % 3]
+            c = ['<p style="margin:0 0 10px">%s&nbsp;&nbsp;<span style="font-family:%s;font-size:13px;color:%s">%s &middot; %s</span></p>'
+                 % (pill(kind_of(d), fg, bg), SANS, TD, e(where(d)), e(day_month(d.get('date'))))]
+            c.append('<p class="pn-h3" style="margin:0;font-family:%s;font-size:21px;line-height:1.25;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                     % (SERIF, INK, e(href(d)), INK, e(d['title'])))
+            c.append(figure_line(d, 30, 'pn-mid'))
+            c.append('<p style="margin:0;font-family:%s;font-size:15px;line-height:1.6;color:%s">%s</p>' % (SERIF, TM, e(d['standfirst'])))
+            c.append(button('Read the Deal Note', href(d), bt))
+            c.append(source_line(d))
+            c.append(banks_line(d, data, spec))
+            B.append(card(''.join(c), bar))
 
-    # the instrument, explained: a glossary card
+    # ---- III. the rest of the Perfect Nations(R) Wire: the newspaper's columns -----------------------------------------
+    if rest:
+        n += 1
+        B.append(double_rule())
+        B.append(eyebrow(n, 'The Perfect Nations&#174; Wire'))
+        B.append(h2('%s more financings, nation by nation' % NUMBER.get(len(rest), str(len(rest))).capitalize()))
+        rows = []
+        for i, d in enumerate(rest):
+            nm, u = source(d)
+            place = '<br>'.join(e(x) for x in where(d).split(', '))
+            line = '' if i == len(rest) - 1 else 'border-bottom:1px solid %s;' % HAIR
+            rows.append('<tr><td class="pn-nat" width="118" valign="top" style="width:118px;padding:12px 12px 12px 0;%sfont-family:%s;font-size:16px;line-height:1.2;font-weight:700;color:%s">%s</td>'
+                        '<td valign="top" style="padding:12px 0 12px 12px;%sborder-left:1px solid %s">'
+                        '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+                        '<span style="font-family:%s;font-size:15px;letter-spacing:0;text-transform:none;color:%s">%s</span> &nbsp;&middot;&nbsp; %s</p>'
+                        '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                        '<p style="margin:4px 0 0;font-family:%s;font-size:12px;line-height:1.45;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; '
+                        '<a href="%s" style="color:%s;font-weight:700;text-decoration:none">Deal Note &rarr;</a></p>%s</td></tr>'
+                        % (line, SERIF, EARTH, place, line, HAIR, CAPS, TERRA, SERIF,
+                           MONEY if is_money(d.get('figure')) else EARTH, e(money(d.get('figure', ''))), e(kind_of(d)),
+                           SERIF, INK, e(href(d)), INK, e(d['title']), SANS, TD, e(u), TD, e(nm), e(href(d)), EARTH, banks_line(d, data, spec, 13)))
+        B.append(card(tbl('', ''.join(rows)), pad='6px 20px'))
+
+    # ---- IV. the instrument, explained: the Brief's deal explainer, in numbered steps -----------------------------------
     x = spec.get('explainer')
     if x:
         n += 1
-        B.append(section(n, 'The Instrument, Explained'))
         seen = by.get(int(x['deal'])) if x.get('deal') else None
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#EFE6D0;border-left:4px solid %s"><tr><td style="padding:14px 16px">'
-                 '<p style="margin:0 0 6px;font-family:%s;font-size:22px;font-weight:700;color:%s">%s</p>'
-                 '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>%s</td></tr></table>'
-                 % (EARTH, SERIF, EARTH, e(x['term']), SERIF, INK, e(x['text']),
-                    ('<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Seen today: <a href="%s" style="color:%s">%s</a></p>'
-                     % (SERIF, TD, e(href(seen)), EARTH, e(seen['title']))) if seen else ''))
+        B.append(double_rule())
+        c = [eyebrow(n, 'The Instrument, Explained', EARTH, MONEY, EARTH), h2(e(x['term']), INK, 27)]
+        c.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(x['text'])))
+        for i, s in enumerate(x.get('steps') or []):
+            c.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr>'
+                     '<td width="44" valign="top" style="width:44px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+                     '<td align="center" valign="middle" width="34" height="34" style="width:34px;height:34px;background:%s;border-radius:50%%;font-family:%s;font-size:17px;font-weight:700;color:%s">%d</td>'
+                     '</tr></table></td><td valign="top"><p style="margin:2px 0 2px;font-family:%s;font-size:16px;font-weight:700;color:%s">%s</p>'
+                     '<p style="margin:0;font-family:%s;font-size:15px;line-height:1.55;color:%s">%s</p></td></tr></table>'
+                     % (EARTH if i else TERRA, SERIF, IVORY, i + 1, SANS, INK, e(s['head']), SERIF, TM, e(s['text'])))
+        if seen:
+            c.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;background:%s;border:1px solid %s"><tr><td style="padding:12px 16px">'
+                     '<p style="margin:0;font-family:%s;font-size:15px;line-height:1.5;color:%s"><strong style="font-family:%s;color:%s">Seen today.</strong> '
+                     '<a href="%s" style="color:%s">%s</a></p></td></tr></table>'
+                     % (CARD, HAIR, SERIF, INK, SANS, EARTH, e(href(seen)), INK, e(seen['title'])))
+        B.append(card(''.join(c), bg=TINT, border='#C9DAD5', pad='22px 24px'))
 
-    # coming up: dated events after the issue date, each with its source
+    # ---- V. the number of the day: one figure from one Deal Note, gold only when it is money ----------------------------
+    nb = spec.get('number')
+    if nb:
+        n += 1
+        d = by[int(nb['deal'])]
+        nm, u = source(d)
+        gold = is_money(nb['figure'])
+        bg, fg, sub, lab = (GOLD, INK, '#3A2F12', '#5A430C') if gold else (EARTH, IVORY, '#DCE7E4', '#CFE0DC')
+        B.append(double_rule())
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s"><tr><td class="pn-card" style="padding:22px 24px 24px">'
+                 '<p style="margin:0 0 6px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">%s &middot; The Number</p>'
+                 '<p class="pn-num" style="margin:0;font-family:%s;font-size:64px;line-height:1;font-weight:700;letter-spacing:-1px;color:%s">%s</p>'
+                 '<p style="margin:12px 0 0;font-family:%s;font-size:17px;line-height:1.55;color:%s">%s</p>'
+                 '<p style="margin:10px 0 0;font-family:%s;font-size:13px;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>'
+                 '</td></tr></table>'
+                 % (bg, MONEY if gold else EARTH_DEEP, CAPS, lab, ROMAN[n - 1], SERIF, fg, e(money(nb['figure'])), SERIF, sub, e(nb['text']),
+                    SANS, sub, e(u), sub, e(nm), e(href(d)), sub, int(d['no'])))
+
+    # ---- VI. the Wire in numbers: the Brief's chart, counts of deals by kind, never sums of money ---------------------
+    if chart_rows and spec.get('chart', True):
+        n += 1
+        top = chart_rows[0][1]
+        shades = [EARTH, TERRA, EARTH_MID]
+        rows = []
+        for i, (k, v) in enumerate(chart_rows):
+            w = max(4, int(round(100.0 * v / top)))
+            col = shades[i % 3]
+            rows.append('<tr><td class="pn-cl" width="190" valign="middle" style="width:190px;padding:5px 10px 5px 0;font-family:%s;font-size:13px;line-height:1.25;font-weight:700;color:%s">%s</td>'
+                        '<td valign="middle" style="padding:5px 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                        '<td width="%d%%" style="width:%d%%;background:%s;height:14px;font-size:0;line-height:0">&nbsp;</td>'
+                        '<td style="padding:0 0 0 8px;white-space:nowrap;font-family:%s;font-size:14px;font-weight:700;color:%s">%d</td>%s</tr></table></td></tr>'
+                        % (SANS, INK, e(k), min(w, 88), min(w, 88), col, SANS, col, v,
+                           '<td width="%d%%" style="width:%d%%"></td>' % (100 - min(w, 88), 100 - min(w, 88)) if w < 88 else ''))
+        if chart_rest:
+            v = sum(c for _, c in chart_rest)
+            lo, hi = min(c for _, c in chart_rest), max(c for _, c in chart_rest)
+            w = max(4, int(round(100.0 * v / top)))
+            rows.append('<tr><td class="pn-cl" valign="middle" style="padding:5px 10px 5px 0;font-family:%s;font-size:13px;line-height:1.25;font-weight:700;color:%s">%s other kinds, %s</td>'
+                        '<td valign="middle" style="padding:5px 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                        '<td width="%d%%" style="width:%d%%;background:%s;height:14px;font-size:0;line-height:0">&nbsp;</td>'
+                        '<td style="padding:0 0 0 8px;white-space:nowrap;font-family:%s;font-size:14px;font-weight:700;color:%s">%d</td>%s</tr></table></td></tr>'
+                        % (SANS, INK, NUMBER.get(len(chart_rest), str(len(chart_rest))).capitalize(),
+                           ('one to %s deals each' % NUMBER.get(hi, str(hi))) if lo == 1 and hi > 1 else ('%s deal%s each' % (NUMBER.get(hi, str(hi)), '' if hi == 1 else 's')),
+                           min(w, 88), min(w, 88), MUTE, SANS, TD, v,
+                           '<td width="%d%%" style="width:%d%%"></td>' % (100 - min(w, 88), 100 - min(w, 88)) if w < 88 else ''))
+        by_what = 'region' if spec.get('chart_by') == 'region' else 'kind'
+        c = [eyebrow(n, 'The Wire in Numbers'),
+             h2('The Wire in %d: %d deals, by %s' % (d0.year, year_count, by_what)),
+             tbl('', ''.join(rows)),
+             '<p style="margin:14px 0 0;font-family:%s;font-size:12px;line-height:1.5;color:%s">A count of deals, not of money. Perfect Nations never adds deal sizes '
+             'together, because they mix currencies and meanings. <a href="%s" style="color:%s">See every deal on the Wire</a>.</p>' % (SANS, TD, e(SON), TD)]
+        B.append(double_rule())
+        B.append(card(''.join(c), pad='22px 24px'))
+
+    # ---- VII. coming up: dated development and ESG events, each with its source ---------------------------------------
     cs = sorted((c for c in spec.get('coming') or [] if c['date'] > spec['date']), key=lambda c: c['date'])[:6]
     if cs:
         n += 1
-        B.append(section(n, 'Coming Up'))
-        B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0">')
-        for c in cs:
+        rows = []
+        for i, c in enumerate(cs):
             dd = date.fromisoformat(c['date'])
-            B.append('<tr><td width="64" valign="top" style="width:64px;padding:9px 10px 9px 0;border-bottom:1px dotted %s;text-align:center">'
-                     '<p style="margin:0;font-family:%s;font-size:24px;line-height:1;font-weight:700;color:%s">%d</p>'
-                     '<p style="margin:2px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p></td>'
-                     '<td valign="top" style="padding:9px 0 9px 12px;border-bottom:1px dotted %s;border-left:1px solid %s">'
-                     '<p style="margin:0 0 2px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
-                     '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.4;color:%s">%s</p>'
-                     '<p style="margin:2px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">Source: <a href="%s" style="color:%s">%s</a></p></td></tr>'
-                     % (INK, SERIF, EARTH, dd.day, CAPS, TERRA, dd.strftime('%b %Y').upper() if dd.year != date.fromisoformat(spec['date']).year else dd.strftime('%b').upper(),
-                        INK, HAIR, CAPS, TERRA, e(c.get('nation', '')) + ((' &middot; <span style="color:%s">%s</span>' % (EARTH, e(c['kind']))) if c.get('kind') else ''), SERIF, INK, e(c['what']), SERIF, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
-        B.append('</table>')
+            line = '' if i == len(cs) - 1 else 'border-bottom:1px solid %s;' % HAIR
+            rows.append('<tr><td width="58" valign="top" style="width:58px;padding:12px 10px 12px 0;%stext-align:center">'
+                        '<p style="margin:0;font-family:%s;font-size:26px;line-height:1;font-weight:700;color:%s">%d</p>'
+                        '<p style="margin:3px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p></td>'
+                        '<td valign="top" style="padding:12px 0 12px 12px;%sborder-left:1px solid %s">'
+                        '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
+                        '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.45;color:%s">%s</p>'
+                        '<p style="margin:3px 0 0;font-family:%s;font-size:12px;color:%s">Source: <a href="%s" style="color:%s">%s</a></p></td></tr>'
+                        % (line, SERIF, EARTH, dd.day, CAPS, TERRA, dd.strftime('%b %Y') if dd.year != d0.year else dd.strftime('%b'),
+                           line, HAIR, CAPS, TERRA, e(c.get('nation', '')) + ((' &middot; <span style="color:%s">%s</span>' % (EARTH, e(c['kind']))) if c.get('kind') else ''),
+                           SERIF, INK, e(c['what']), SANS, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
+        B.append(double_rule())
+        B.append(card(eyebrow(n, 'Coming Up') + h2('On the calendar for development finance') + tbl('', ''.join(rows)), pad='22px 24px 10px'))
 
-    # v3.0: the quiz: one question on today's Deal Notes, the answer at the foot
+    # ---- VIII. the quiz ----------------------------------------------------------------------------------------------
     q = spec.get('quiz')
     if q:
         n += 1
-        B.append(section(n, 'The Quiz'))
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:2px solid %s;background:#FFFCF2"><tr><td style="padding:16px 18px">'
-                 '<p style="margin:0 0 4px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Test yourself</p>'
-                 '<p class="pn-qz" style="margin:0 0 12px;font-family:%s;font-size:22px;line-height:1.3;font-weight:700;color:%s">%s</p>'
-                 % (EARTH, CAPS, TERRA, SERIF, INK, e(q['q'])))
-        for i, o in enumerate(q['options']):
-            B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:0 0 6px;border:1px solid %s"><tr>'
-                     '<td width="40" align="center" style="width:40px;background:%s;font-family:%s;font-size:16px;font-weight:700;color:#E3C258;padding:8px 0">%s</td>'
-                     '<td style="padding:8px 12px;font-family:%s;font-size:17px;color:%s">%s</td></tr></table>'
-                     % (HAIR, EARTH, CAPS, 'ABCD'[i], SERIF, INK, e(o)))
-        B.append('<p style="margin:8px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">The answer is at the foot of this edition.</p></td></tr></table>' % (SERIF, TD))
+        opts = ''.join('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px;border:1px solid %s;background:%s"><tr>'
+                       '<td width="40" align="center" style="width:40px;background:%s;font-family:%s;font-size:16px;font-weight:700;color:%s;padding:9px 0">%s</td>'
+                       '<td style="padding:9px 12px;font-family:%s;font-size:17px;color:%s">%s</td></tr></table>'
+                       % (HAIR, CARD, EARTH, CAPS, IVORY, 'ABCD'[i], SERIF, INK, e(o)) for i, o in enumerate(q['options']))
+        B.append(double_rule())
+        B.append(card(eyebrow(n, 'The Quiz') + '<p class="pn-qz" style="margin:0 0 14px;font-family:%s;font-size:22px;line-height:1.3;font-weight:700;color:%s">%s</p>%s'
+                      '<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">The answer is at the foot of this edition.</p>'
+                      % (SERIF, INK, e(q['q']), opts, SERIF, TD), EARTH, pad='22px 24px'))
 
-    # the league table: the investment and commercial banks behind the year's deals, each with its deals
-    yr = date.fromisoformat(spec['date']).year
-    table = league(data, yr) if spec.get('league') else []
-    if table:
-        n += 1
-        B.append(section(n, 'The League Table'))
-        B.append('<p style="margin:0 0 8px;font-family:%s;font-size:15px;line-height:1.5;font-style:italic;color:%s">The investment and commercial banks that arranged '
-                 'the %d deals on the Perfect Nations&reg; Wire, as the issuers named them, ranked by the number of deals.</p>' % (SERIF, TD, yr))
-        rank, prev = 0, None
-        for i, (bank, cnt, deals) in enumerate(table[:8]):
-            if cnt != prev:
-                rank, prev = i + 1, cnt
-            items = ''.join(
-                '<li style="margin:0 0 3px;font-family:%s;font-size:14px;line-height:1.4;color:%s">'
-                '<span style="font-family:%s;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:%s">%s</span> &middot; '
-                '<a href="%s" style="color:%s;text-decoration:none">%s</a> <span style="font-style:italic;color:%s">(%s)</span></li>'
-                % (SERIF, INK, CAPS, TERRA, e(', '.join(x.get('nations') or [x.get('where', '')])), e(x['url']), INK, e(x['title']), TD,
-                   e(long_date(x['date']).split(' ', 1)[1])) for x in deals)
-            B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border-bottom:1px dotted %s"><tr>'
-                     '<td width="34" valign="top" style="width:34px;padding:9px 6px 8px 0;font-family:%s;font-size:20px;font-weight:700;color:%s">%d</td>'
-                     '<td valign="top" style="padding:9px 0 8px">'
-                     '<p style="margin:0 0 4px;font-family:%s;font-size:17px;font-weight:700;color:%s">%s <span style="font-family:%s;font-size:12px;font-weight:700;'
-                     'letter-spacing:.12em;text-transform:uppercase;color:%s">&nbsp;%d deal%s</span></p>'
-                     '<ul style="margin:0;padding:0 0 0 18px">%s</ul></td></tr></table>'
-                     % (INK, SERIF, EARTH, rank, SERIF, INK, e(bank), CAPS, TD, cnt, '' if cnt == 1 else 's', items))
-        rest = [b for b, c, _ in table[8:]]
-        if rest:
-            B.append('<p style="margin:8px 0 0;font-family:%s;font-size:14px;line-height:1.45;color:%s"><strong>Also arranging:</strong> %s.</p>'
-                     % (SERIF, INK, e(', '.join(rest[:-1]) + (' and ' if len(rest) > 1 else '') + rest[-1])))
-        B.append('<p style="margin:8px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">Counted from the lead managers, bookrunners and structuring agents '
-                 'that issuers publish. Development banks that lend alongside them, paying and settlement agents, and domestic auctions (which have no arranger) are '
-                 'not counted. Banks are named for reference only; none is a partner of Perfect Nations.</p>' % (SERIF, TD))
-
-    # III. the analysis, in a double-ruled frame
+    # ---- IX. the analysis, in a double-ruled frame (the newspaper's leader) -------------------------------------------
     if spec.get('analysis'):
         n += 1
         a = an[int(spec['analysis'])]
-        B.append(section(n, 'The Analysis'))
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:3px double %s"><tr><td style="padding:16px 18px 18px">' % EARTH)
-        B.append(kicker('Perfect Nations Analysis No. %d &middot; %s' % (int(a['an']), e(a.get('nation', '')))))
-        B.append('<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:26px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-                 % (SERIF, INK, e(href(a)), INK, e(a['title'])))
-        B.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(a['standfirst'])))
+        c = [eyebrow(n, 'The Analysis'),
+             '<p style="margin:0 0 8px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">Perfect Nations Analysis No. %d &middot; %s</p>'
+             % (CAPS, TD, int(a['an']), e(a.get('nation', ''))),
+             '<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:26px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+             % (SERIF, INK, e(href(a)), INK, e(a['title'])),
+             '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(a['standfirst']))]
         if a.get('kick'):
-            B.append('<p style="margin:14px 0 0;padding:10px 0 0;border-top:1px solid %s;text-align:center;font-family:%s;font-size:21px;line-height:1.35;font-style:italic;color:%s">'
-                     '<span style="color:%s">&ldquo;</span>%s<span style="color:%s">&rdquo;</span></p>'
-                     % (HAIR, SERIF, INK, EARTH, e(a['kick'].rstrip('.')) + '.', EARTH))
-        B.append('%s</td></tr></table>' % button('Read the Analysis', href(a)))
+            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid %s;text-align:center;font-family:%s;font-size:21px;line-height:1.35;font-style:italic;color:%s">'
+                     '&ldquo;%s&rdquo;</p>' % (HAIR, SERIF, EARTH, e(a['kick'].rstrip('.')) + '.'))
+        c.append(button('Read the Analysis', href(a), 'gold'))
+        B.append(double_rule())
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:3px double %s;background:%s"><tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>'
+                 % (EARTH, CARD, ''.join(c)))
 
-    # IV. the nation portrait, in an Earthrise picture frame with a gold fillet and a brass plate
+    # ---- X. the nation portrait, framed ----------------------------------------------------------------------------
     if spec.get('portrait'):
         n += 1
         slug = spec['portrait']
@@ -589,31 +770,33 @@ def body(spec, map_src=None):
         port = p['portrait']
         line = html.unescape(port.get('line', ''))
         burl = bp['url'] if bp else SITE
-        B.append(section(n, 'The Nation Portrait'))
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s"><tr><td style="padding:12px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:2px solid %s;background:%s"><tr><td style="padding:3px">'
-                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid %s;background:%s"><tr><td style="padding:12px;line-height:0">'
-                 '<a href="%s"><img src="%s" width="540" alt="%s" style="display:block;width:100%%;max-width:540px;height:auto;border:0"></a></td></tr></table>'
-                 '</td></tr></table></td></tr></table>'
-                 % (EARTH, EARTH_DEEP, FILLET, EARTH_DEEP, FILLET, PAPER, e(burl), e(port['image']), e(html.unescape(port.get('alt', '')))))
-        B.append('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:12px auto 0"><tr>'
-                 '<td style="border:1px solid %s;outline:1px solid %s;outline-offset:2px;background:#F1E4BE;padding:7px 18px;text-align:center">'
-                 '<p style="margin:0;font-family:%s;font-size:19px;font-weight:700;color:%s">%s</p>'
-                 '<p style="margin:2px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Nation Portrait &middot; Art of Nations</p></td></tr></table>'
-                 % (MONEY, FILLET, SERIF, INK, e(html.unescape(port['title'])), CAPS, TD))
-        B.append('<p style="margin:12px 0 0;text-align:center;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:%s">%s</p>' % (SERIF, TM, e(line)))
+        B.append(double_rule())
+        B.append(eyebrow(n, 'The Nation Portrait'))
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s"><tr><td style="padding:12px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid %s"><tr><td style="padding:10px;line-height:0">'
+                 '<a href="%s"><img src="%s" width="560" alt="%s" style="display:block;width:100%%;height:auto;border:0"></a></td></tr></table></td></tr></table>'
+                 % (EARTH, FILLET, e(burl), e(port['image']), e(html.unescape(port.get('alt', '')))))
+        B.append('<p style="margin:14px 0 0;text-align:center;font-family:%s;font-size:22px;font-weight:700;color:%s">%s</p>'
+                 '<p style="margin:2px 0 0;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Nation Portrait &middot; Art of Nations</p>'
+                 '<p style="margin:10px 0 0;text-align:center;font-family:%s;font-size:16px;line-height:1.55;font-style:italic;color:%s">%s</p>'
+                 % (SERIF, INK, e(html.unescape(port['title'])), CAPS, TD, SERIF, TM, e(line)))
         if spec.get('portrait_note'):
             B.append('<p style="margin:10px 0 0;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">%s</p>' % (SERIF, INK, e(spec['portrait_note'])))
         B.append('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
-                 % button('See the %s blueprint' % p.get('name', slug.title()), burl))
+                 % button('See the %s blueprint' % p.get('name', slug.title()), burl, 'earth'))
 
-    # the close: a cut-out coupon
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;border:2px dashed %s"><tr><td style="padding:14px 18px 18px">'
-             '<p style="margin:0 0 4px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">&#9986;&nbsp; The Design Studio is open</p>'
-             '<p style="margin:0 0 6px;font-family:%s;font-size:24px;font-weight:700;color:%s">Design Perfect Nations with us.</p>'
-             '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;color:%s">Perfect Nations designs how nations can finance a basic standard of living for every citizen. Bring your ideas, your capital or your nation&#8217;s story to the Design Studio.</p>'
-             '%s</td></tr></table>' % (INK, CAPS, TERRA, SERIF, INK, SERIF, INK, button('Enter the Design Studio', SITE + '/design-studio/')))
-    # the foot of the sheet
+    # ---- the closing panel: Earthrise, as the Brief closes -------------------------------------------------------------
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;background:%s"><tr><td style="padding:6px">'
+             '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s"><tr><td align="center" class="pn-in" style="padding:26px 24px 28px;text-align:center">'
+             '<p class="pn-h2" style="margin:0 0 8px;font-family:%s;font-size:27px;line-height:1.2;font-weight:700;color:%s">Explore all %d deals on the Wire</p>'
+             '<p style="margin:0 auto;max-width:460px;font-family:%s;font-size:16px;line-height:1.55;color:#DCE7E4">Search by nation, region and instrument. Every figure is linked to its source and date.</p>'
+             '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
+             '<p style="margin:18px 0 0;font-family:%s;font-size:15px;line-height:1.5;color:#DCE7E4">Know a deal we have missed? <a href="%s/contact/" style="color:%s;font-weight:700">Write to us</a>.</p>'
+             '<p style="margin:6px 0 0;font-family:%s;font-size:15px;font-style:italic;color:#CFE0DC">State of Nations, Perfect Nations</p>'
+             '</td></tr></table></td></tr></table>'
+             % (EARTH, FILLET, SERIF, IVORY, len(data.get('wire') or []), SERIF, button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, SERIF))
+
+    # the foot: the quiz answer, the forward line, the colophon
     if q:
         qi = q['options'].index(q['answer'])
         B.append('<p style="margin:22px 0 0;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">'
@@ -621,16 +804,18 @@ def body(spec, map_src=None):
                  '<strong>%s, %s.</strong> %s <a href="%s" style="color:%s;font-weight:700">Deal Note &rarr;</a></p>'
                  % (SERIF, INK, CAPS, TERRA, 'ABCD'[qi], e(q['answer']), e(q.get('say', '')), e(href(by[int(q['deal'])])), EARTH))
     B.append('<p style="margin:16px 0 0;text-align:center;font-family:%s;font-size:16px;font-style:italic;color:%s">Know someone who finances nations? Forward them this edition.</p>' % (SERIF, INK))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:16px 0 0"><tr><td style="border-top:3px double %s;padding:10px 0 0;text-align:center">'
-             '<p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;font-style:italic;color:%s">'
+    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr><td style="border-top:3px double %s;padding:12px 0 0;text-align:center">'
+             '<p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;color:%s">'
              'State of Nations is the daily newsletter of Perfect Nations. Every figure links to a Deal Note on '
              '<a href="%s" style="color:%s">perfectnations.com/state-of-nations</a>, with its sources and dates. '
-             'Institutions are named for reference only; none is a partner of Perfect Nations.</p>'
+             'Institutions are named for reference only; none is a partner of Perfect Nations. This is research, not investment advice.</p>'
+             '<p style="margin:6px 0 0;font-family:%s;font-size:12px;line-height:1.6;color:%s">%s</p>'
              '<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
-             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %d Perfect Nations &nbsp;&middot;&nbsp; <a href="%s/contact/" style="color:%s">Write to us</a></p>'
+             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %d Perfect Nations</p>'
              '</td></tr></table>'
-             % (INK, SERIF, TD, SON, TD, CAPS, INK, SITE, EARTH, date.fromisoformat(spec['date']).year, SITE, INK))
-    B.append('</td></tr></table></td></tr></table></td></tr></table>')
+             % (INK, SANS, TD, SON, TD, SANS, TD, ' &middot; '.join(e(x) for x in (spec.get('postal') or POSTAL)),
+                CAPS, INK, SITE, EARTH, d0.year))
+    B.append('</td></tr></table></td></tr></table>')
 
     # the reading time, from the words of the sheet at 230 words a minute
     text = html.unescape(re.sub(r'<[^>]+>', ' ', ''.join(B)))
@@ -638,11 +823,9 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
-            'portrait': spec.get('portrait'), 'nations': nations, 'words': spec.get('words'), 'thread': spec.get('thread'),
-            'explainer': (spec.get('explainer') or {}).get('term'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'),
-            'map': map_src, 'minutes': mins,
-            'league': [[b, c] for b, c, _ in league(data, date.fromisoformat(spec['date']).year)[:8]]}
+            'version': '4.0', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
+            'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
 
 
@@ -651,12 +834,12 @@ def build(spec, map_src=None):
     email = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
              '<meta name="color-scheme" content="light"><title>%s</title>'
              '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">'
-             '<style>@media (max-width:620px){.pn-p{padding:14px 14px 20px!important}.pn-flag{font-size:34px!important;letter-spacing:-.5px!important}'
-             '.pn-h2{font-size:24px!important}.pn-big{font-size:34px!important}.pn-ear{display:none!important}.pn-nat{width:92px!important;font-size:15px!important;padding-right:8px!important}.pn-q{font-size:21px!important}.pn-last{font-size:12px!important}'
-             '.pn-stdr{display:block!important}.pn-std{display:inline-block!important;box-sizing:border-box!important;border-left:0!important;border-bottom:1px solid #B9AE95!important;padding:7px 0 6px!important}'
-             '.pn-std4{width:25%%!important}.pn-std3{width:33.33%%!important}.pn-stdn{font-size:11px!important;letter-spacing:.04em!important}'
-             '.pn-barn{width:92px!important;font-size:13px!important}.pn-kind{display:none!important}.pn-barf{width:70px!important;font-size:13px!important}'
-             '.pn-qz{font-size:19px!important}.pn-read{display:none!important}}</style></head>'
+             '<style>@media (max-width:620px){.pn-wrap{width:100%%!important}.pn-p{padding:10px 8px 18px!important}.pn-in{padding-left:16px!important;padding-right:16px!important}'
+             '.pn-card{padding:16px 16px 18px!important}.pn-flag{font-size:36px!important;letter-spacing:-.5px!important}.pn-h1{font-size:25px!important}'
+             '.pn-h2{font-size:22px!important}.pn-h3{font-size:19px!important}.pn-big{font-size:32px!important}.pn-mid{font-size:26px!important}'
+             '.pn-num{font-size:46px!important}.pn-tn{font-size:26px!important}.pn-tl{font-size:10px!important;letter-spacing:.08em!important}'
+             '.pn-nat{width:84px!important;font-size:14px!important;padding-right:8px!important}.pn-cl{width:118px!important;font-size:12px!important}'
+             '.pn-no{font-size:10px!important}.pn-date{font-size:10px!important;letter-spacing:.08em!important}.pn-qz{font-size:19px!important}.pn-read{display:none!important}}</style></head>'
              '<body style="margin:0;padding:0;background:%s">'
              '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
              % (e(meta['title']), DESK, e(spec.get('preheader') or lead['standfirst'][:180]), sheet))
