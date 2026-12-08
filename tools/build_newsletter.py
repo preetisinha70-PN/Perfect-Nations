@@ -24,6 +24,8 @@ me for approval." Each issue is drawn only from data/state-of-nations.json (the 
 on perfectnations.com/state-of-nations/) and the nation files, so every figure links to a Deal Note that
 carries its sources.
 
+  No picture of the deal (the Founder, 8 Dec 2026: "i think don't add images in the newletter", choosing the Deal of the
+  Day picture of the four kinds offered): "lead_picture" is ignored. The map, the Nation Portrait and the logo stay.
 v3.1 (7 Dec 2026), Preeti Sinha, Founder, on the v3.0 sample: "Take out the base standards. One photo of main deal is good but it
 should be photo related to the deal . Remove in their words as they dodn't make it us. Remove  the thread. Remove the money. Remove
 photos from countries. In the coming up only highlight development and esg deals not normal treasury issuance." So: At a Glance
@@ -564,7 +566,9 @@ def body(spec, map_src=None):
     n += 1
     B.append(double_rule('24px 0 20px'))
     B.append(eyebrow(n, 'The Deal of the Day'))
-    pic = spec.get('lead_picture') or {}
+    # v4.0: no picture of the deal (the Founder, 8 Dec 2026: "don't add images in the newsletter", choosing the Deal of the
+    # Day picture); "lead_picture" in a spec is ignored, so no Canva picture is made for the issue
+    pic = {}
     inner = []
     if pic.get('url'):
         inner.append('<a href="%s"><img src="%s" width="574" alt="%s" style="display:block;width:100%%;height:auto;border:0"></a>'
