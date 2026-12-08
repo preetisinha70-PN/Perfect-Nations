@@ -32,6 +32,13 @@ THE WORLD BANK FILE (written by the Data Room Steward from the World Bank API, a
     python3 tools/living_line.py albania --wb /tmp/wb-albania.txt [--asof 2026-12-07]
     python3 tools/living_line.py albania --repo      # from data/world-bank/indicators.json (tools/fetch_world_bank.py)
 
+A NATIONAL INDEX, ANDORRA ALONE (7 Dec 2026). The World Bank publishes no consumer price index for Andorra. Preeti
+Sinha, Founder, chose on 7 December 2026 to "use the index of Andorra's Department of Statistics for Andorra alone"
+(decision 1 in pull request #458). NATIONAL_CPI below holds that index, read month by month from the Department's
+own releases; it is used only for a nation listed there and only when the World Bank file has no FP.CPI.TOTL.
+Every other step of the method is unchanged. Argentina joined on 7 December 2026 ("Yes price argentina", decision 1
+in pull request #455): INDEC's national consumer price index, the average of 2025 over the average of 2021.
+
 It writes "living_line" (method one) and "wb" (the inputs, for the audit) into .local-dr/<slug>.json, and adds the
 World Bank lines of the asset ledger (LEDGER below) that the input does not already carry. It prints every step of
 the arithmetic, for the Auditor.
@@ -46,6 +53,77 @@ VERSION = '1.0'
 LINES = {'LIC': 3.00, 'LMC': 4.20, 'UMC': 8.30, 'HIC': 8.30}
 GROUP = {'LIC': 'low-income', 'LMC': 'lower-middle-income', 'UMC': 'upper-middle-income', 'HIC': 'high-income'}
 LINES_URL = 'https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines'
+
+# National consumer price indices, only where the World Bank publishes none and the Founder has chosen the nation's own
+# index (Preeti Sinha, Founder, 7 Dec 2026, Andorra alone). Each month is the "Index general" as first published in the
+# Department's monthly release (the Department revises its monthly indices once a year after the year closes). The
+# release for December 2025 (due 15 January 2026) could not be opened, so the index is the average of the twelve months
+# to November 2025, each read on its own release; the exchange rate is the World Bank's for 2025.
+A142 = 'https://sig.govern.ad/SIGDDE.Public/Files/Documents/Notes_premsa_noticies/A142_%s.pdf'
+INDEC = 'https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&format=csv&start_date=2021-01-01'
+NATIONAL_CPI = {
+    'argentina': {
+        'source': 'INDEC (Instituto Nacional de Estad\u00edstica y Censos), Consumer Price Index, national general level, base '
+                  'December 2016 = 100 (series 148.3_INIVELNAL_DICI_M_26 of the Government of Argentina\u2019s time-series service)',
+        'short': 'INDEC, Argentina\u2019s national statistics office',
+        'url': 'https://datos.gob.ar/dataset/sspm-indice-precios-al-consumidor-nacional-ipc-base-diciembre-2016',
+        'year': '2025',
+        'period': '2025',
+        'decided': 'Preeti Sinha, Founder, 7 December 2026 (decision 1 in pull request #455)',
+        'base_months': [
+            ('2021-01', 401.5071, INDEC),
+            ('2021-02', 415.8595, INDEC),
+            ('2021-03', 435.8657, INDEC),
+            ('2021-04', 453.6503, INDEC),
+            ('2021-05', 468.725, INDEC),
+            ('2021-06', 483.6049, INDEC),
+            ('2021-07', 498.0987, INDEC),
+            ('2021-08', 510.3942, INDEC),
+            ('2021-09', 528.4968, INDEC),
+            ('2021-10', 547.0802, INDEC),
+            ('2021-11', 560.9184, INDEC),
+            ('2021-12', 582.4575, INDEC),
+        ],
+        'months': [
+            ('2025-01', 7864.1257, INDEC),
+            ('2025-02', 8052.9927, INDEC),
+            ('2025-03', 8353.3158, INDEC),
+            ('2025-04', 8585.6078, INDEC),
+            ('2025-05', 8714.4871, INDEC),
+            ('2025-06', 8855.5681, INDEC),
+            ('2025-07', 9023.973, INDEC),
+            ('2025-08', 9193.2441, INDEC),
+            ('2025-09', 9384.0922, INDEC),
+            ('2025-10', 9603.8623, INDEC),
+            ('2025-11', 9841.3581, INDEC),
+            ('2025-12', 10121.3715, INDEC),
+        ],
+    },
+    'andorra': {
+        'source': 'Andorra\u2019s Department of Statistics (Departament d\u2019Estad\u00edstica, Govern d\u2019Andorra), '
+                  'A142. Consumer Price Index of Andorra, base 2021 = 100',
+        'short': 'Andorra\u2019s Department of Statistics',
+        'url': 'https://www.estadistica.ad/',
+        'base': ('2021', 100.0),
+        'year': '2025',
+        'period': 'the twelve months to November 2025',
+        'decided': 'Preeti Sinha, Founder, 7 December 2026 (decision 1 in pull request #458)',
+        'months': [
+            ('2024-12', 116.88, A142 % '20250115'),
+            ('2025-01', 116.48, A142 % '20250217'),
+            ('2025-02', 116.59, A142 % '20250317'),
+            ('2025-03', 117.83, A142 % '20250414'),
+            ('2025-04', 118.35, A142 % '20250519'),
+            ('2025-05', 118.25, A142 % '20250616'),
+            ('2025-06', 118.48, A142 % '20250714'),
+            ('2025-07', 117.88, A142 % '20250818'),
+            ('2025-08', 117.92, A142 % '20250915'),
+            ('2025-09', 119.41, A142 % '20251013'),
+            ('2025-10', 119.59, A142 % '20251117'),
+            ('2025-11', 119.99, A142 % '20251215'),
+        ],
+    },
+}
 WB = 'https://data.worldbank.org/indicator/%s?locations=%s'
 METHOD_CODES = ['PA.NUS.PRVT.PP', 'FP.CPI.TOTL', 'PA.NUS.FCRF', 'SP.POP.TOTL', 'NY.GDP.MKTP.CD', 'NY.GDP.PCAP.CD',
                 'SE.XPD.TOTL.GD.ZS', 'SH.XPD.GHED.PC.CD']
@@ -119,7 +197,7 @@ def coverage(d):
     return {x['name'].rstrip('s'): float(x['value']) for x in d.get('guarantees') or [] if x.get('value') is not None}
 
 
-def price(name, meta, vals, cov, log):
+def price(name, meta, vals, cov, log, slug=None):
     """Return the living_line block, or None with the reason in log when an input is missing."""
     inc = meta.get('income')
     if inc not in LINES:
@@ -129,6 +207,22 @@ def price(name, meta, vals, cov, log):
     y21, ppp = latest(vals, 'PA.NUS.PRVT.PP', '2021')
     yb, cpi21 = latest(vals, 'FP.CPI.TOTL', '2021')
     yc, cpi = latest(vals, 'FP.CPI.TOTL')
+    nat = NATIONAL_CPI.get(slug) if (cpi21 is None or cpi is None) else None
+    at = yc
+    if nat:
+        if nat.get('base_months'):
+            yb, cpi21 = '2021', sum(m[1] for m in nat['base_months']) / len(nat['base_months'])
+            for m, v, u in nat['base_months']:
+                log.append('  %s  %.4f  %s' % (m, v, u))
+            log.append('  average of %d months of 2021 = %.4f' % (len(nat['base_months']), cpi21))
+        else:
+            yb, cpi21 = nat['base']
+        cpi = sum(m[1] for m in nat['months']) / len(nat['months'])
+        yc, at = nat['year'], nat['period']
+        log.append('No World Bank consumer price index: %s, chosen by %s.' % (nat['source'], nat['decided']))
+        for m, v, u in nat['months']:
+            log.append('  %s  %.2f  %s' % (m, v, u))
+        log.append('  average of %d months = %.4f (base %s = %.4f)' % (len(nat['months']), cpi, yb, cpi21))
     yfx, fx = latest(vals, 'PA.NUS.FCRF', yc) if yc else (None, None)
     if fx is None:
         yfx, fx = latest(vals, 'PA.NUS.FCRF')
@@ -148,7 +242,7 @@ def price(name, meta, vals, cov, log):
     buy = lcu / fx
     log.append('Line: US$%.2f a day (2021 PPP), %s economies.' % (line, GROUP[inc]))
     log.append('x 365 x PPP 2021 %.6g = %.2f LCU a year at 2021 prices' % (ppp, lcu21))
-    log.append('x CPI %s %.6g / CPI 2021 %.6g = %.2f LCU a year at %s prices' % (yc, cpi, cpi21, lcu, yc))
+    log.append('x CPI %s %.6g / CPI 2021 %.6g = %.2f LCU a year at %s prices' % (at, cpi, cpi21, lcu, at))
     log.append('/ %.6g LCU per US$ (%s) = US$%.2f a person a year' % (fx, yfx, buy))
     rows, gaps, parts = [], {}, [buy]
     for s in ('Food', 'Water', 'Shelter', 'Energy'):
@@ -176,7 +270,8 @@ def price(name, meta, vals, cov, log):
     g = pop * (1 - c / 100.0) * buy if c is not None else None
     gaps['Livelihood'] = g
     rows.append(['Livelihood', round(buy, 2), round(g) if g is not None else None,
-                 'World Bank poverty line for %s economies, US$%.2f a day (2021 PPP), at %s prices' % (GROUP[inc], line, yc),
+                 'World Bank poverty line for %s economies, US$%.2f a day (2021 PPP), at %s prices' % (GROUP[inc], line, yc)
+                 if not nat else 'World Bank poverty line for %s economies, US$%.2f a day (2021 PPP), at prices of %s (consumer price index of %s)' % (GROUP[inc], line, at, nat['short']),
                  LINES_URL, 'With food, water, shelter and energy'])
     pc = sum(parts)
     total = pop * pc
@@ -191,12 +286,24 @@ def price(name, meta, vals, cov, log):
     notes = ['A Perfect Nations estimate by one method for every nation (method v%s, 6 December 2026), to be confirmed with %s.' % (VERSION, name),
              'What a person needs to buy is the World Bank poverty line for %s economies, US$%.2f a day in 2021 purchasing power, carried to %s prices; public spending on education and health completes the cost of the BASE standards.' % (GROUP[inc], line, yc),
              'The Gap charges the full cost for every person below a line, before what each already pays: an upper bound.']
+    if nat:
+        notes[1] = ('What a person needs to buy is the World Bank poverty line for %s economies, US$%.2f a day in 2021 purchasing power, '
+                    'carried to the prices of %s with the consumer price index of %s, because the World Bank publishes no consumer '
+                    'price index for %s; public spending on education and health completes the cost of the BASE standards.'
+                    % (GROUP[inc], line, at, nat['short'] + (' (the average of 2025 over the average of 2021)' if nat.get('base_months')
+                                                             else ' (base 2021 = 100)'), name))
     if not gaps.get('Livelihood') and gaps.get('Livelihood') != 0:
         notes.append('Livelihood coverage is not measured on the blueprint, so the Gap leaves out what people need to buy.')
     out = {'method': 'one-method v%s' % VERSION, 'priced': None, 'population': '{:,.0f} ({}, World Bank)'.format(pop, yp),
            'currency': 'US dollars, at %.6g local currency units to US$1.00 (%s, World Bank)' % (fx, yfx),
            'rows': rows, 'perfect_capita': 'US${:,.2f}'.format(pc), 'price': money(total), 'gap': money(gap),
            'gap_share': ('%.1f%% of GDP' % (100.0 * gap / gdp)) if gdp else 'GDP not published', 'notes': notes}
+    if nat:
+        out['cpi'] = {'source': nat['source'], 'url': nat['url'], 'decided': nat['decided'], 'period': at,
+                      'base': list(nat['base']) if nat.get('base') else ['2021', round(cpi21, 4)], 'average': round(cpi, 4),
+                      'months': [list(m) for m in nat['months']]}
+        if nat.get('base_months'):
+            out['cpi']['base_months'] = [list(m) for m in nat['base_months']]
     return out
 
 
@@ -245,7 +352,7 @@ def main():
     log = []
     ll = private.get('living_line') or {}
     if ll.get('method', '').startswith('one-method') or not ll:
-        new = price(d['nation'], meta, vals, coverage(d), log)
+        new = price(d['nation'], meta, vals, coverage(d), log, a.slug)
         if new:
             new['priced'] = a.asof
             private['living_line'] = new
