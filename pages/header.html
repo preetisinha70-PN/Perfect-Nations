@@ -1,5 +1,11 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v24.0 EARTHRISE - 2026-12-07
+PERFECT NATIONS - CUSTOM HEADER - v24.1 EARTHRISE - 2026-12-08
+v24.1 (Preeti Sinha, Founder and Chief Designer, 8 Dec 2026, on the homepage Wire band: "the registered mark r is in a
+  weird place. Fix this." and "State of nations is a daily newswire not weekly"): the Barlow fonts draw their own (R)
+  small and raised, its top at the height of the capitals, so a mark set in Barlow keeps the font's own size and
+  baseline (sup.pn-reg--b) instead of being shrunk and raised a second time, which lifted it into the line above in
+  The Perfect Nations(R) Wire for development finance. Marks in other fonts are set as before. The menu reads
+  Subscribe free, State of Nations, every morning.
 v24.0 (Preeti Sinha, Founder and Chief Designer, 7 Dec 2026: "the registered trademark R sign is not nicely placed next to
   perfect nations... where the R is not nicely placed, you can remove the R. Leave it where it is nicely placed"): in
   capitals (buttons, eyebrows and labels) the name goes without the mark, and a mark typed there is taken out; in
@@ -254,6 +260,8 @@ body.admin-bar .pn-hd__panel{ padding-top:136px; }
 .pn-hd__brand:hover .pn-hd__word{ color:#F0D68F; }
 .pn-hd__word .pn-hd__reg{ font-size:.42em; letter-spacing:0; margin-left:2px; vertical-align:super; line-height:0; }
 sup.pn-reg{ font-size:.5em !important; font-weight:inherit; letter-spacing:0 !important; margin-left:.06em; vertical-align:super !important; line-height:0 !important; text-decoration:none; }
+/* v24.1: Barlow's own (R) is already small and raised to the cap height, so it keeps the font size and the baseline */
+sup.pn-reg.pn-reg--b{ font-size:1em !important; vertical-align:baseline !important; margin-left:.03em; }
 .pn-hd__br{ display:none; }
 
 /* ---------- the menu control ---------- */
@@ -684,7 +692,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         <div class="pn-hd__grp pn-hd__grp--where">
           <p class="pn-hd__gh" id="pn-hd-g6">Membership</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g6">
-            <li><a href="https://perfectnations.com/subscribe/"><span class="pn-hd__gt">Subscribe free<small>State of Nations, every Monday</small></span></a></li>
+            <li><a href="https://perfectnations.com/subscribe/"><span class="pn-hd__gt">Subscribe free<small>State of Nations, every morning</small></span></a></li>
             <li><a href="https://perfectnations.com/membership/"><span class="pn-hd__gt">Membership<small>The Observer Portal and the Co-Designer</small></span></a></li>
             <li><a class="pn-hd__signin-li" href="https://perfectnations.com/login/"><span class="pn-hd__gt"><b class="pn-hd__signin-t">Sign in</b><small>For Observers and Co-Designers</small></span></a></li>
           </ul>
@@ -1171,11 +1179,14 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     var fv = cs ? String(cs.fontVariantCaps || cs.fontVariant || '') : '';
     var caps = tt === 'uppercase' || fv.indexOf('small-caps') !== -1 || (word === word.toUpperCase() && ls > 0);
     var box = cs ? String(cs.display || '') : '';
-    return { drop: caps || fs < 11, pull: ls, box: box.indexOf('flex') !== -1 || box.indexOf('grid') !== -1 };
+    /* v24.1: the Barlow fonts draw the mark small and raised already */
+    var ff = cs ? String(cs.fontFamily || '') : '';
+    return { drop: caps || fs < 11, pull: ls, box: box.indexOf('flex') !== -1 || box.indexOf('grid') !== -1,
+             b: /^\s*["']?barlow/i.test(ff) };
   }
-  function mark(pull){
+  function mark(pull, b){
     var s = document.createElement('sup');
-    s.className = 'pn-reg';
+    s.className = b ? 'pn-reg pn-reg--b' : 'pn-reg';
     s.textContent = REG;
     if (pull > 0.5) { s.style.marginLeft = (-pull + 1).toFixed(1) + 'px'; }
     return s;
@@ -1202,7 +1213,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       }
       frag = frag || document.createDocumentFragment();
       frag.appendChild(document.createTextNode(v.slice(last, end)));
-      frag.appendChild(mark(st.pull));
+      frag.appendChild(mark(st.pull, st.b));
       last = end + (m[1] ? 1 : 0);
     }
     if (!frag) { return; }
