@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.10 LIGHT - 2026-12-08
+PERFECT NATIONS - THE CONTACT PAGE - v8.11 LIGHT - 2026-12-09
+v8.11 (9 Dec 2026, Preeti Sinha, Founder: "At the bottom of the deal note it says ask for a Nation's Briefing - we need
+  to change this to say contact Perfect Nations and change that in the contact page too"): a new topic of The data,
+  Discuss a deal (Deal Notes). Contact Perfect Nations at the end of a Deal Note or an Analysis on State of Nations
+  sends ?about=deal-NN or ?about=analysis-N with &country=, which opens it with the note named in the message, the
+  letter's line and the subject, and the nation chosen. ?about=deal, deals or deal-note opens it without a note.
 v8.10 (8 Dec 2026, Preeti Sinha, Founder and Chief Designer, 8 Dec 2026: "State of nations is a daily newswire not weekly"): the Observer Portal route asks about the daily newswire.
 v8.9 (6 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes make approving faster"): each letter also tells the
   site its topic and nation, so a request for an invitation reaches contact@perfectnations.com with an Approve and
@@ -613,6 +618,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     { id:'project',   fam:'nat',  label:'Bring a project to funders', small:'Convening',        subject:'A project for funders',   ask:'the nation, the project, the living standard it serves, what it costs, and how far it has come.' },
     { id:'pipeline',  fam:'fund', label:'Request the deal pipeline',  small:'For funders',      subject:'Deal pipeline request',   ask:'what you finance (the instruments and the living standards), where, and at what ticket size.' },
     { id:'match',     fam:'fund', label:'Answer a Match of the week', small:'State of Nations', subject:'Match of the week',       ask:'which Match of the week, the nation, and how your institution could finance it.' },
+    { id:'deal',      fam:'data', label:'Discuss a deal',             small:'Deal Notes',       subject:'Deal Note',               ask:'the Deal Note, the nation, and what you would like to know or do.' },
     { id:'data',      fam:'data', label:'A question about the data',  small:'Deals \u00b7 Funders', subject:'A question about the data', ask:'the deal, funder or nation, and what you would like to know.' },
     { id:'add',       fam:'data', label:'Add a deal to the record',   small:'With its source',  subject:'A deal for the record',   ask:'the deal, the nation, the funders, the amount and date, and a link to its primary source.' },
     { id:'correct',   fam:'data', label:'Correct a figure',           small:'',                 subject:'A correction',            ask:'the page, the figure as shown, the figure as it should be, and its primary source.' },
@@ -627,6 +633,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     observer:'observer', 'observer-portal':'observer', 'deal-maker':'codesigner', dealmaker:'codesigner', 'deal-maker-portal':'codesigner',
     'nations-access':'nations', ministry:'nations', ministries:'nations', government:'nations', officials:'nations', 'finance-ministry':'nations',
     solution:'solution', solutions:'solution', project:'project', projects:'project', convening:'project',
+    deal:'deal', deals:'deal', 'deal-note':'deal', 'deal-notes':'deal',
     data:'data', 'league-tables':'data', league:'data', 'funder-profile':'data', 'funder-profiles':'data',
     add:'add', 'add-deal':'add', correct:'correct', correction:'correct', corrections:'correct',
     innovator:'innovator', innovators:'innovator', 'innovator-profiles':'innovator',
@@ -701,12 +708,15 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   var nslug = (param('nation') || '').toLowerCase(), country = param('country') || '';
   /* v7.0: ?idea= names one of the more Solutions on a blueprint, for the message (plain text, at most 90 characters) */
   var idea = (param('idea') || '').replace(/\s+/g, ' ').trim().slice(0, 90);
-  var want = '', wantWork = '';
+  var want = '', wantWork = '', note = '';
   if (/^original-/.test(about)) { want = 'other'; if (!nslug) { nslug = about.slice(9); } }
   else if (/^print-/.test(about)) { want = 'other'; if (!nslug) { nslug = about.slice(6); } }
   else if (/-book$/.test(about)) { want = 'other'; if (!nslug) { nslug = about.replace(/^perfect-/, '').replace(/-book$/, ''); } }
   else if (/^mandate-\d+$/.test(about)) { want = 'solution'; }
   else if (/^solution-\d+$/.test(about)) { want = 'solution'; wantWork = about; }
+  /* v8.11: Contact Perfect Nations on a Deal Note (?about=deal-NN) or an Analysis (?about=analysis-N) on State of Nations */
+  else if (/^deal-\d+$/.test(about)) { want = 'deal'; note = 'Deal Note No. ' + about.slice(5); }
+  else if (/^analysis-\d+$/.test(about)) { want = 'deal'; note = 'Analysis No. ' + about.slice(9); }
   else if (ALIAS[about]) { want = ALIAS[about]; }
   if (!want && ALIAS[topic]) { want = ALIAS[topic]; }
   if (!want && /^\d+$/.test(param('solution') || '')) { want = 'solution'; wantWork = 'solution-' + param('solution'); }
@@ -754,6 +764,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     var w = hasWork() ? workOf(el.work.value) : null;
     if (!w && kind.id === 'solution' && idea) { var c0 = cn(); return 'I would like to discuss ' + idea + (c0 ? ', a Perfect Nations Solution for ' + c0 : '') + '.'; }
     if (w && kind.id === 'solution') { return 'I would like to discuss Solution No. ' + w.no + ', ' + w.title + ', for ' + w.nation + '.'; }
+    if (kind.id === 'deal' && note) { var c2 = cn(); return 'I would like to discuss ' + note + ' on State of Nations' + (c2 ? ', for ' + c2 : '') + '.'; }
     /* v8.7: Suggest an enterprise names the nation it came from */
     if (kind.id === 'enterprise') { var c1 = cn(); return 'I would like to suggest an enterprise already at work' + (c1 ? ' in ' + c1 : '') + ': '; }
     return '';
@@ -813,7 +824,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   el.lDate.textContent = now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear();
   function aboutLine(){
     var w = hasWork() ? workOf(el.work.value) : null;
-    var s = w ? (kind.id === 'solution' ? 'Solution No. ' + w.no + ' \u00b7 ' + w.title : w.title) : kind.label, c = el.country.value.trim();
+    var s = w ? (kind.id === 'solution' ? 'Solution No. ' + w.no + ' \u00b7 ' + w.title : w.title) : (kind.id === 'deal' && note ? note : kind.label), c = el.country.value.trim();
     if (c && (!w || (w.nation && w.nation !== c))) { s += ' \u00b7 ' + c; }
     if (when && timed()) { s += ' \u00b7 ' + when; }
     return s;
@@ -836,11 +847,11 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     var wt = w ? (kind.id === 'solution' ? 'No. ' + w.no + ', ' + w.title : w.title) : '';
     var L = ['Dear Perfect Nations,', '', el.msg.value.trim(), '', 'With best regards,', el.name.value.trim()];
     if (el.org.value.trim()) { L.push(el.org.value.trim()); }
-    L.push(el.email.value.trim(), '', '\u2014', pad('About:') + kind.label + (w ? ' (' + wt + ')' : ''));
+    L.push(el.email.value.trim(), '', '\u2014', pad('About:') + kind.label + (w ? ' (' + wt + ')' : (kind.id === 'deal' && note ? ' (' + note + ')' : '')));
     if (c) { L.push(pad('Nation:') + c); }
     if (when && timed()) { L.push(pad('Timeframe:') + when); }
     L.push('Sent from perfectnations.com/contact/');
-    var subject = kind.subject + (w ? (kind.id === 'solution' ? ' No. ' + w.no + ': ' + w.title : ': ' + w.title) : '');
+    var subject = (kind.id === 'deal' && note ? note : kind.subject) + (w ? (kind.id === 'solution' ? ' No. ' + w.no + ': ' + w.title : ': ' + w.title) : '');
     if (c) { subject += ' \u2014 ' + c; }
     if (el.name.value.trim()) { subject += ' \u2014 ' + el.name.value.trim(); }
     return { subject:subject, body:L.join('\n') };
