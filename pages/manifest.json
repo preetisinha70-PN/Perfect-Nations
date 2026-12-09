@@ -2377,6 +2377,13 @@
       "url": "https://perfectnations.com/blueprints/cambodia/data-room/",
       "virtual": true
     },
+    "pn-dr-peru": {
+      "file": "pages/data-room-peru.html",
+      "version": "1.8",
+      "title": "Perfect Peru · Perfect Nations Design Studio (root pn-dr-peru): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (39 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-peru.sealed.json, members set dr-peru). Built by tools/build_data_room.py from data/peru.json and the locked private input (data/vault/private/peru.json.enc).",
+      "url": "https://perfectnations.com/blueprints/peru/data-room/",
+      "virtual": true
+    },
     "pn-dr-cameroon": {
       "file": "pages/data-room-cameroon.html",
       "version": "1.8",
@@ -2932,6 +2939,21 @@
         6
       ],
       "about": "The whole of Perfect Cambodia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-peru": {
+      "file": "data/vault/dr-peru.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Peru. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     },
     "dr-cameroon": {
       "file": "data/vault/dr-cameroon.sealed.json",
