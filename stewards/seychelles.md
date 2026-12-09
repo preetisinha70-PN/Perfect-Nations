@@ -4,11 +4,11 @@ Marie-Claire Hoareau, AI Nation Steward of Seychelles. Public notes: sources and
 
 First edition: 10 November 2026 (wave 2, Africa and the Middle East of the remaining nations). The first weekly review adds more of the capital already committed, from primary sources.
 
-Last weekly review: 20 November 2026.
+Last weekly review: 9 December 2026.
 
-## The seven standards
+## The BASE standards
 
-Not re-read at source on 20 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026), except Health (WHO), which was not re-read. No figure changed.
 
 - **Food, 85.7%:** Not food insecure; 14.3% are moderately or severely food insecure, dated. FAO, 2017, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=SC
 - **Water, 64.7%:** Safely managed drinking water. WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=SC
@@ -31,12 +31,12 @@ Also read on 20 November 2026: IMF, “IMF Executive Board Concludes 2026 Articl
 
 ## The Sovereign Assets
 
-Not re-read at source on 20 November 2026, except where stated.
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026). The Land changed (revised series); the others are unchanged.
 
 - **The Visitors, 18.4%:** Of export earnings from visitors, 2020. World Bank, international tourism receipts (% of total exports), 2020
 - **The Forest, 58.5%:** Of the land under forest, 2024. World Bank, forest area (% of land area), 2024
 - **The Clean Grid, 4.5%:** Of electricity from renewable sources, 2021. World Bank, renewable electricity output (% of total), 2021. Newer values disagree: the World Bank release of 30 June 2025 gives “In 2023, renewable energy accounted for just 5% of total electricity generation” (https://www.worldbank.org/en/news/press-release/2025/06/30/seychelles-afe-launches-ambitious-renewable-energy-program-to-attract-private-investment-and-power-a-sustainable-future); the World Bank Project Information Document of 25 November 2024 for the same project gives 3.6% of electricity generation in 2023 (https://documents1.worldbank.org/curated/en/099112524070022409/text/P505856-917c5410-86af-454a-8056-ab5097c106a2.txt); the IMF 2026 staff report gives “solar and wind generation account for less than 5 percent of total electricity output” (https://www.imf.org/-/media/files/publications/cr/2026/english/1sycea2026001.pdf). All opened 20 November 2026. The card text is confirmed: “imported fossil fuels, which supply over 95% of the country’s electricity” (World Bank, 30 June 2025).
-- **The Land, 460 km²:** Land area, 2023. World Bank, land area, 2023
+- **The Land, 457 km²:** Land area, 2024. World Bank, land area, AG.LND.TOTL.K2, 2024: 457 (2023 revised from 460 to 457), https://api.worldbank.org/v2/country/SYC/indicator/AG.LND.TOTL.K2?format=json&mrv=5 (read 9 December 2026)
 - **The People, 122,730:** Citizens, 2025. World Bank, population 2025 and ages 0 to 14 (2025). The population is confirmed by the World Bank Seychelles country page (above).
 
 ## The record in figures
@@ -47,9 +47,11 @@ Not re-read at source on 20 November 2026, except where stated.
 - **51.2%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/SYC (accessed 10 November 2026).
 - **18.4%:** Tourism receipts, share of export earnings, 2020. World Bank, 2020, https://data.worldbank.org/indicator/ST.INT.RCPT.XP.ZS?locations=SC (accessed 10 November 2026).
 
-## The register (15 lines)
+## The register (16 lines)
 
-Sources opened on 20 November 2026 unless stated.
+Sources opened on 20 November 2026 unless stated. One line added on 9 December 2026 (a gap-fill of a signed instrument still active):
+
+- **Global Environment Facility and UNDP, Enabling the Transition to a Blue and Green Economy in the Seychelles ($10.48M, signed):** UNDP, 23 January 2026: signed on “Thursday 22 January 2026” by the UNDP Resident Representative and the Minister for Environment, Climate, Energy and Natural Resources; “USD 10.48 million”; “the single largest GEF project”; expected global benefits include “improving food security”, https://www.undp.org/mauritius-seychelles/news/undp-and-ministry-environment-sign-gef-8-project-advance-seychelles-blue-and-green-economy . UNDP, 22 August 2026: inception workshop “21 August 2026”; “GEF-8 Blue and Green Islands Integrated Programme (BGI-IP)”; “The project which has an implementation period of 7 years”; sectors “tourism, food systems and urban development”; “approximately 10,000 people directly”; “promoting sustainable livelihoods”, https://www.undp.org/index%2ephp/node/600836 (both opened 9 December 2026).
 
 - **Green Energy Incentive Scheme (SCR 12M, 2026 budget):** Ministry of Finance, Economic Planning, Trade and Investment, 2026 Budget Speech, 12 February 2026: “In parallel, Government has allocated SR 12 million to the Green Energy Incentive Scheme,” “aimed at supporting households and small businesses to install grid-connected rooftop solar PV systems.”, https://www.finance.gov.sc/wp-content/uploads/2026/02/2026-Budget-Speech-English-Version.pdf
 - **Affordable houses and apartments for professionals, 2026 (SCR 489M, 2026 budget):** same speech: “We are committed to delivering more than 200 affordable houses and over 120 apartments for professionals in 2026” “through a budget allocation of SR 489 million.”; “The 2026 budget allocation for the portfolio is SR 854 million, representing 7.2% of the total appropriation bill.”
@@ -73,13 +75,13 @@ Read and not on the register:
 - Abu Dhabi Fund for Development and Masdar, Ile de Romainville solar park: agreements of “AED31.2 million towards a solar farm” and “AED33 million for the installation of a 33kV power grid” (press release of 14 March 2018, https://www.pv-magazine.com/press-releases/adfd-funds-renewable-energy-projects-in-seychelles/); inaugurated as “a UAE-funded 5-megawatt (MW) solar photovoltaic (PV) plant with battery storage” (Masdar, 12 December 2022, https://masdar.ae/en/news/newsroom/adfd-and-masdar-drive-forward-seychelles-energy-initiative). Completed before 2024.
 - State House, “Seychelles and UAE further strengthen relations with the approval of priority projects” (undated): Barbarons housing phases 2 and 3 (about 80 units), an MRI machine and a sports arena, with no amounts (https://statehouse.gov.sc/news/5777/seychelles-and-uae-further-strengthen-relations-with-the-approval-of-priority-projects). The Barbarons housing is on the register from the Budget Speech.
 - **Debt-for-nature conversion ($21.6M, concluded 2016; read and not added, as a concluded instrument older than 2024):** Seychelles Marine Spatial Planning Initiative, debt swap case study (web version, 2026), https://seymsp.com/wp-content/uploads/2026/04/SeychellesDebtSwapCaseStudy_webversion.pdf : “Since the Seychelles debt-for-nature swap was concluded in 2016”; “US$ 21.6 M Paris Club debt”; “Seychelles Govt to repay TNC the US$ 15.2 M loan at 3% interest through SeyCCAT over 10 years.”; “Seychelles EEZ covers a total area of 1.35 million sq km, meaning that 30% of that area is over 410, 000 sq km.”; “70 Blue Grants were awarded to local projects as of June 2023.” The Nature Conservancy, 16 March 2018: “The world’s first ocean debt conversion resulted in a $21.6 M payment of a foreign debt”; SeyCCAT is “an independent private trust formed in 2016 that disburses blue grants funded by the debt conversion”, https://www.nature.org/en-us/about-us/where-we-work/africa/stories-in-africa/seychelles-conservation-commitment-comes-to-life/ . Concluded in 2016. The case study gives a 6.5% discount in one place and a 5% discount for an earlier US$30 million agreement in another.
-- 2026 Budget Speech, annual allocations that are not instruments: SR 1.4 billion for the health portfolio; SR 1.66 billion for the benefits and approved programmes of the Agency of Social Protection; “Mini Sewage Treatment Plant (STP) (Primary and Secondary Anse Boileau) – SR 1.9 million”. India’s funding for electric buses (transport) and the UAE-funded Government Business Service Centre have no stated link to the seven standards.
+- 2026 Budget Speech, annual allocations that are not instruments: SR 1.4 billion for the health portfolio; SR 1.66 billion for the benefits and approved programmes of the Agency of Social Protection; “Mini Sewage Treatment Plant (STP) (Primary and Secondary Anse Boileau) – SR 1.9 million”. India’s funding for electric buses (transport) and the UAE-funded Government Business Service Centre have no stated link to the BASE standards.
 - UNDP, “UNDP Awards Grants to 10 Seychellois SMEs Under Xport Accelerator Programme” (26 January 2026): US$5,000 start-up grants to 10 women-led SMEs, not named (https://www.undp.org/mauritius-seychelles/news/undp-awards-grants-10-seychellois-smes-under-xport-accelerator-programme).
 - World Bank, Renewable Energy Acceleration Project, Project Information Document, concept stage, 25 November 2024: IBRD 10.00 and Green Climate Fund 12.50, total 22.50 (US$ million). Superseded by the figures at approval (above).
 
 ## The enterprises
 
-No enterprise verified this week. Searched on 20 November 2026: “Seychelles social enterprise 2025 award entrepreneur sustainable business youth women Mahé”; “‘social enterprise’ Seychelles 2025 OR 2026 nation.sc”; “Seychelles cooperative society farmers fishers 2025 food security cooperative launched nation.sc”; “Seychelles startup company 2025 innovation solar households OR telemedicine OR hydroponic farm OR training jobs vulnerable youth enterprise earns”. Opened and not listed:
+No enterprise verified. Searched again on 9 December 2026 (shelter, water, health, education, food and livelihood enterprises; UNDP Seychelles, the GEF Small Grants Programme, SeyCCAT, the Enterprise Seychelles Agency, Seychelles Nation and the Seychelles News Agency) without a verified result. Not added on 9 December 2026: Seaweed Seychelles (turns washed-up seaweed into a certified organic fertiliser for farmers, Seychelles Nation, 9 March 2026, https://nation.sc/articles/29715/seaweed-seychelles-turning-a-coastal-nuisance-into-agricultural-gold ; earned income shown only in a 2018 Nature Seychelles page, and it serves farmers rather than people who lack food); Ocean Growth Fertiliser (sales not confirmed). Searched on 20 November 2026: “Seychelles social enterprise 2025 award entrepreneur sustainable business youth women Mahé”; “‘social enterprise’ Seychelles 2025 OR 2026 nation.sc”; “Seychelles cooperative society farmers fishers 2025 food security cooperative launched nation.sc”; “Seychelles startup company 2025 innovation solar households OR telemedicine OR hydroponic farm OR training jobs vulnerable youth enterprise earns”. Opened and not listed:
 
 - A women-led artisanal fish processing SME at Anse Etoile and AWFishNet Seychelles (UNDP, 26 January 2026; Nation, 14 February and 20 April 2026): the enterprise is not named, and no earned income or reach to people who lack a standard is stated.
 - Local Food Producers Association (Nation, 8 September 2026): an association; no earned income stated.
@@ -96,13 +98,17 @@ No enterprise verified this week. Searched on 20 November 2026: “Seychelles so
 - **World Bank, Regional Emergency Preparedness and Access to Inclusive Recovery Program (REPAIR, 2025):** listed on the World Bank country page with no amount; an IBRD debt order for the project was published as S.I. 45 of 2026 (gazette PDF did not open).
 - **IBRD guarantee orders for the Renewable Energy Acceleration Project:** S.I. 86 and 87 of 2025 (National Assembly PDFs did not open). Climate Policy Radar summarises S.I. 86 as making the Government guarantor of an IBRD loan to the Public Utilities Corporation for grid upgrades, citing “USD $8,000,000” (https://app.climatepolicyradar.org/document/debt-guarantee-order-on-renewable-energy-investment-s-i-86-of-2025_8f13).
 - **India, Special Economic Package:** the projects to be financed. Nation, 10 February 2026 (news), names “public housing, mobility, infrastructure development, capacity building, and maritime security” (https://nation.sc/articles/29333/india-unveils-us-175m-package-for-seychelles).
-- **IMF:** the Post-Financing Assessment after the completed EFF and RSF.
+- **IMF:** “IMF Staff Concludes Post-Financing Assessment Mission to Seychelles”, 29 September 2026: “Seychelles’ 2026 PFA is expected to be discussed at the IMF Executive Board in December 2026”; real GDP growth projected for 2026 at “1 percent”; no new arrangement mentioned, https://www.imf.org/en/news/articles/2026/09/29/pr26310-seychelles-imf-staff-concludes-mission
+- **World Bank, Seychelles Transformative and Resilient Inclusive Digital Economy (P519389), proposed:** loan of $25.00 million, Board date 17 December 2026 (Early Warning System mirror, opened 9 December 2026), https://ewsdata.rightsindevelopment.org/projects/p519389-seychelles-transformative-and-resilient-inclusive/
+- **Treasury bonds, fourth quarter of 2026:** a December 2026 press release on a treasury bond issue is listed on the Ministry of Finance’s debt management page (https://www.finance.gov.sc/resources/debt-management/); the PDF did not open on 9 December 2026.
+- **Abu Dhabi Fund for Development, social housing grant, signed 4 February 2026 (news only; already on the register as the Barbarons line, with no amount):** Seychelles Nation, 5 February 2026, “a grant agreement worth approximately US $8.7 million”, https://nation.sc/articles/29273/adfd-backs-seychelles-with-87-million-housing-grant ; the Seychelles News Agency gives “$9 million” and 80 units in Orchid Village. ADFD’s own release did not open; the amount and the site differ between the sources and the Budget Speech (81 units at Barbarons).
+- **National Grants Funding Scheme, 2026 first call:** SCR 5,898,434 to 17 civil society projects, among them health, nutrition and education projects, https://www.finance.gov.sc/wp-content/uploads/2026/05/2026-List-of-grantees-1st-call-publication-.pdf . An annual budget programme of small grants; not on the register.
 - **African Development Bank:** Country Strategy Paper 2026–2031 (listed 15 June and 12 September 2026).
 - **Qair, Seysun Lagoon:** commissioning.
 
 ## Open gaps
 
-- The seven standards, the Sovereign Assets, the IMF World Economic Outlook figures and the tourism share rest on data read on 10 November 2026; the World Bank data API did not open on 20 November 2026. The tourism share dates from 2020 and the Clean Grid figure from 2021.
+- The World Bank figures were re-read at the API on 9 December 2026; the IMF figures rest on data read on 10 November 2026, and the WHO service coverage index was not re-read. The tourism share dates from 2020 and the Clean Grid figure from 2021.
 - Safely managed sanitation is not measured for Seychelles in the data read. The UN-Habitat urban slum share for Seychelles (48.69%) equals the figure for Djibouti and Eritrea exactly, which suggests a regional estimate; to verify with the National Bureau of Statistics before it is used in a Letter.
 - The World Bank project pages for P178210 and P181243 render no detail; the amounts and approval dates of those two lines rest on the first edition, and the Early Warning System mirror for P178210 still shows “Proposed” and $15 million.
 - The renewable share of electricity in 2023 is 5% in the World Bank release of June 2025 and 3.6% in the Project Information Document of November 2024.
