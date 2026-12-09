@@ -16,10 +16,11 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
+import banks as bk  # noqa: E402
 from build_standards import esc, ICONS, SVG  # noqa: E402
 
-VERSION = '1.5'  # 1.5: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.4: the Pipeline joins the data menu (30 Nov 2026). 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
-ASOF = '2026-11-29'
+VERSION = '1.6'  # 1.6: Private sector banks, lenders and arrangers and partner banks, with the arrangers on the Wire (Preeti Sinha, Founder and Chief Designer, 9 Dec 2026: "Create a league tables for private sector banks"); the record date moves to 9 Dec 2026  # 1.5: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.4: the Pipeline joins the data menu (30 Nov 2026). 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
+ASOF = '2026-12-09'
 STD = di.STANDARDS
 MIN_NATIONS = 2
 
@@ -108,6 +109,30 @@ def main():
         return di.when((int(ym[:4]), int(ym[5:7]))) if ym else ''
 
     nat_names = {x['nation']: (x['name_of_nation'], x['url_of_nation']) for x in deals}
+
+    # ---- Private sector banks (v1.6, tools/banks.py) ----
+    BT = bk.tables(deals)
+    brows, bcount = [], {}
+    for role in ('lead', 'partner'):
+        order = bk.ranked(BT[role])
+        bcount[role] = len(order)
+        btop = len(BT[role][order[0]]['deals']) if order else 1
+        for j, g in enumerate(order, 1):
+            e = BT[role][g]
+            name = ('<a class="st-nat" href="https://perfectnations.com/funders/#%s">%s</a>' % (slug(g), esc(g))) if g in rank \
+                else '<span class="st-nat">%s</span>' % esc(g)
+            brows.append(
+                '<tr data-role="%s"%s><td class="st-rk">%02d</td><td>%s</td><td><span class="st-bar"><i style="width:%d%%"></i><b>%d<span class="st-u"> deals</span></b></span></td>'
+                '<td class="n"><b>%d</b><span class="st-u"> nations</span></td><td>%s</td><td class="n"><span class="st-sm">%s</span></td></tr>'
+                % (role, '' if role == 'lead' else ' hidden', j, name, max(3, round(100 * len(e['deals']) / btop)), len(e['deals']),
+                   len(e['nations']), dots(e['std']), (di.when((int(e['latest'][:4]), int(e['latest'][5:7]))) if e['latest'] else '')))
+    broles = ('<button type="button" class="st-f" data-role="lead" aria-pressed="true">Lenders and arrangers<em>%d</em></button>'
+              '<button type="button" class="st-f" data-role="partner" aria-pressed="false">Partner banks<em>%d</em></button>'
+              % (bcount['lead'], bcount['partner']))
+    arr = bk.arrangers()
+    arrangers = ('<p class="lt-arr"><b>Arrangers on the Perfect Nations&#174; Wire since 21 November 2026</b>%s. '
+                 'Bonds and loans arranged, as named by the issuer or in the deal&#8217;s own reporting.</p>'
+                 % ' &#183; '.join('<span>%s <em>%d</em></span>' % (esc(g), c) for g, c, _n in arr[:12])) if arr else ''
     regions = [r for r in di.REGIONS if any(x['region'] == r for x in deals)]
 
     # ---- League Tables ----
@@ -199,7 +224,7 @@ def main():
         % '{:,}'.format(sum(1 for x in deals if x['standards'])),
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (a, t, n) for a, t, n in [
-        ('lt-funders', 'Funders', len(names)), ('lt-standards', 'By standard', 8), ('lt-regions', 'By region', len(regions)),
+        ('lt-funders', 'Funders', len(names)), ('lt-banks', 'Private banks', bcount['lead'] + bcount['partner']), ('lt-standards', 'By standard', 8), ('lt-regions', 'By region', len(regions)),
         ('lt-nations', 'Nations', len(N)), ('lt-types', 'Types', len(dtype))])
     icon_league = SVG % '<path d="M15 9h18v9a9 9 0 0 1-18 0V9Z"/><path d="M15 12H9v3a6 6 0 0 0 6 6M33 12h6v3a6 6 0 0 1-6 6"/><path d="M24 27v7M17 40h14M20 34h8"/>'
     icon_fund = SVG % '<path d="M8 19 24 9l16 10"/><path d="M11 19v16M19 19v16M29 19v16M37 19v16"/><path d="M8 39h32"/>'
@@ -210,7 +235,8 @@ def main():
     page = fill(page, {'__ROOTID__': 'pn-league', '__VERSION__': VERSION, '__DATE__': ASOF, '__ASOF__': asof},
                 {'nav': nav('league-tables'), 'icon': icon_league, 'kpis': kpis, 'tabs': tabs, 'types': ''.join(type_btns),
                  'funders': ''.join(frows), 'heathead': heathead, 'heat': ''.join(heat), 'regions': ''.join(reg_btns),
-                 'regionrows': ''.join(reg_rows), 'nations': ''.join(nrows), 'typecards': typecards}, 'pn-league')
+                 'regionrows': ''.join(reg_rows), 'nations': ''.join(nrows), 'typecards': typecards,
+                 'bankroles': broles, 'banks': ''.join(brows), 'arrangers': arrangers}, 'pn-league')
     with open(os.path.join(ROOT, 'pages', 'league-tables.html'), 'w', encoding='utf-8') as f:
         f.write(page)
     print('pages/league-tables.html v%s: %d deals, %d funders, %d nations, %d characters'

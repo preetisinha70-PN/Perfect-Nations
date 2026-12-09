@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
+import banks as bk  # noqa: E402
 from build_standards import esc, ICONS  # noqa: E402
 
 CSS = r"""
@@ -120,6 +121,12 @@ CSS = r"""
   #pn-platform .pp-std::-webkit-scrollbar{ display:none; }
   #pn-platform .pp-tile{ flex:0 0 46%; scroll-snap-align:start; }
   #pn-platform .pp-li{ grid-template-columns:26px minmax(0,1fr) 90px 36px; padding:9px 12px; }
+}
+#pn-platform .pp-lead3 .pp-card:nth-child(3){ grid-column:1 / -1; }
+@media (min-width:1180px){
+  #pn-platform .pp-lead.pp-lead3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #pn-platform .pp-lead3 .pp-card:nth-child(3){ grid-column:auto; }
+  #pn-platform .pp-lead3 .pp-li{ grid-template-columns:26px minmax(0,1fr) 106px 38px; gap:8px; padding:9px 12px; }
 }
 """
 
@@ -261,6 +268,14 @@ def build():
                     '<s><i style="width:%dpx"></i><b>%d</b></s><em>%d</em></a>'
                     % (di.slug(g), i, esc(g), max(4, round(70 * F[g]['d'] / ftop)), F[g]['d'], len(F[g]['n']))
                     for i, g in enumerate(funders[:8], 1))
+    # v1.8: the most active private sector banks, lenders and arrangers (tools/banks.py)
+    BT = bk.tables(deals)['lead']
+    border = bk.ranked(BT)[:8]
+    btop = len(BT[border[0]]['deals']) if border else 1
+    blist = ''.join('<a class="pp-li" href="https://perfectnations.com/league-tables/#lt-banks"><u>%02d</u><strong>%s</strong>'
+                    '<s><i style="width:%dpx"></i><b>%d</b></s><em>%d</em></a>'
+                    % (i, esc(g), max(4, round(70 * len(BT[g]['deals']) / btop)), len(BT[g]['deals']), len(BT[g]['nations']))
+                    for i, g in enumerate(border, 1))
     norder = sorted(N, key=lambda s: (-N[s]['d'], -len(N[s]['f']), nat[s][0]))
     ntop = N[norder[0]]['d']
     nlist = ''.join('<a class="pp-li" href="%s"><u>%02d</u><strong>%s</strong><s><i style="width:%dpx"></i><b>%d</b></s><em>%d</em></a>'
@@ -269,7 +284,10 @@ def build():
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.7 - 2026-12-05\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.8 - 2026-12-09\n'
+        'v1.8 (homepage v16.19, Preeti Sinha, Founder and Chief Designer, 9 Dec 2026: "Create a league tables for private\n'
+        '  sector banks"): a third card, Most active private banks, the lenders and arrangers of the League Tables\n'
+        '  (/league-tables/#lt-banks); three cards side by side on wide screens, the third across the width below.\n'
         'v1.7 (homepage v16.16, Preeti Sinha, Founder, 5 Dec 2026: "reduce any emphasis on 7 or seven standards"): the tiles\n'
         '  read BASE, with no number, and the heading reads "The BASE standards. A market in each."\n'
         'v1.6 (homepage v16.11, 2 Dec 2026): the search ends with "Every deal and mention of" the words typed, which opens\n'
@@ -315,11 +333,12 @@ def build():
         '    <div class="pp-std">%s</div>\n'
         '    <a class="pp-enb" href="https://perfectnations.com/enablers/"><em>+ Enablers</em><b>%s</b><span>development deals that build the '
         'ground BASE stands on: governance, trade, resilience, transport and digital</span><u>Open &#8594;</u></a>\n'
-        '    <div class="pp-lead">\n'
+        '    <div class="pp-lead pp-lead3">\n'
         '      <div class="pp-card"><header><p>Most active funders</p><a class="pp-more" href="https://perfectnations.com/league-tables/">League Tables &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Nations</em></div>%s</div>\n'
         '      <div class="pp-card"><header><p>Most financed nations</p><a class="pp-more" href="https://perfectnations.com/league-tables/#lt-nations">All 195 &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Funders</em></div>%s</div>\n'
+        '      <div class="pp-card"><header><p>Most active private banks</p><a class="pp-more" href="https://perfectnations.com/league-tables/#lt-banks">Private banks &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Nations</em></div>%s</div>\n'
         '    </div>\n'
-        '    <p class="pp-note">Deals on record, then funders or nations reached. Counts, never sums: the amounts are in many currencies.</p>\n'
+        '    <p class="pp-note">Deals on record, then funders or nations reached; private banks as lenders and arrangers. Counts, never sums: the amounts are in many currencies.</p>\n'
         '    <div class="pp-row pp-invrow"><div><p class="pp-k">Innovator Profiles &#183; Perfect Nations Intelligence</p><h3 class="pp-h3">The technology already closing the gaps.</h3></div>'
         '<a class="pp-more" href="https://perfectnations.com/innovators/">All %d innovators &#8594;</a></div>\n'
         '    <div class="pp-inv">%s</div>\n'
@@ -327,7 +346,7 @@ def build():
         '<script><!--%s//--></script>\n'
         '</section>\n'
     ) % (CSS, len(bp), len(funders), '{:,}'.format(len(deals)), SEARCH_ICON, '{:,}'.format(len(deals)), len(bp), len(funders),
-         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, len(inv), ivcards, JS.replace('/*pn:index*/null', index))
+         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, blist, len(inv), ivcards, JS.replace('/*pn:index*/null', index))
     bad = [c for c in html if ord(c) > 127]
     if bad:
         sys.exit('home-platform: non-ASCII characters %r' % sorted(set(bad))[:8])

@@ -13,6 +13,12 @@ v1.3 (29 Nov 2026): BASE and Enablers (Preeti Sinha, Founder, "Ok go for it"): t
   Basic Standards for Everyone; the heat map adds an Enablers column, the KPI counts the deals that serve a BASE
   standard directly, and the data menu opens BASE and the Enablers.
 v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data menu, after the League Tables.
+v1.6 (9 Dec 2026), Preeti Sinha, Founder and Chief Designer: "Create a league tables for private sector banks".
+  Private sector banks follow the funders: commercial and investment banks (not development, central or
+  export-import banks, nor banks owned by a state), ranked by deals on record in two roles, Lenders and arrangers
+  (the bank finances or arranges a deal made to someone else) and Partner banks (a development financier lends
+  to the bank, invests in it or guarantees its loans, and it lends on), with the banks named as arrangers on the
+  Perfect Nations(R) Wire since 21 Nov 2026. Written by tools/banks.py. Counts, never sums.
 =========================================================================== -->
 <style>
 /*pn:base*/
@@ -30,6 +36,10 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
 #__ROOTID__ .lt-type em{ display:block; font-style:normal; font-size:.84rem; color:var(--ink2); margin-top:2px; }
 #__ROOTID__ .lt-type i{ display:block; height:6px; border-radius:6px; margin-top:10px; background:linear-gradient(90deg, var(--e), var(--lg)); }
 #__ROOTID__ .st-heat-wrap{ overflow-x:auto; }
+#__ROOTID__ .lt-arr{ margin-top:16px; padding:14px 16px; background:#fff; border:1px solid var(--rule); border-radius:12px; font-size:.95rem; line-height:1.6; color:var(--ink2); }
+#__ROOTID__ .lt-arr b{ font-family:var(--hd); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--e); display:block; margin-bottom:4px; }
+#__ROOTID__ .lt-arr span{ white-space:nowrap; }
+#__ROOTID__ .lt-arr em{ font-style:normal; font-family:var(--hd); font-weight:700; color:var(--e); font-variant-numeric:tabular-nums; }
 @media (max-width:720px){
   #__ROOTID__ .lt-types{ grid-template-columns:repeat(2,1fr); }
   #__ROOTID__ #lt-ft tr{ grid-template-columns:30px minmax(0,1fr) auto; }
@@ -39,6 +49,13 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
   #__ROOTID__ #lt-ft td:nth-child(3){ grid-row:2; grid-column:2 / -1; }
   #__ROOTID__ #lt-ft td:nth-child(5){ grid-row:3; grid-column:2; }
   #__ROOTID__ #lt-ft td:nth-child(6){ grid-row:3; grid-column:3; text-align:right; }
+  #__ROOTID__ #lt-bt tr{ grid-template-columns:30px minmax(0,1fr) auto; }
+  #__ROOTID__ #lt-bt td:nth-child(1){ grid-row:1; grid-column:1; }
+  #__ROOTID__ #lt-bt td:nth-child(2){ grid-row:1; grid-column:2; }
+  #__ROOTID__ #lt-bt td:nth-child(4){ grid-row:1; grid-column:3; }
+  #__ROOTID__ #lt-bt td:nth-child(3){ grid-row:2; grid-column:2 / -1; }
+  #__ROOTID__ #lt-bt td:nth-child(5){ grid-row:3; grid-column:2; }
+  #__ROOTID__ #lt-bt td:nth-child(6){ grid-row:3; grid-column:3; text-align:right; }
   #__ROOTID__ #lt-rt tr, #__ROOTID__ #lt-nt tr{ grid-template-columns:30px minmax(0,1fr) auto; }
   #__ROOTID__ #lt-rt td:nth-child(1), #__ROOTID__ #lt-nt td:nth-child(1){ grid-row:1; grid-column:1; }
   #__ROOTID__ #lt-rt td:nth-child(2), #__ROOTID__ #lt-nt td:nth-child(2){ grid-row:1; grid-column:2; }
@@ -101,7 +118,28 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     </div>
   </section>
 
-  <section class="st-band alt" id="lt-standards" aria-labelledby="lt-standards-h">
+  <section class="st-band alt" id="lt-banks" aria-labelledby="lt-banks-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Private sector banks</p>
+          <h2 class="st-h2" id="lt-banks-h">The banks in development finance.</h2>
+          <p class="st-sub">Commercial and investment banks, ranked by deals on record, then by nations reached. Lenders and arrangers finance or arrange deals made to others; partner banks receive development finance and lend it on.</p>
+        </div>
+        <div class="st-tools" role="group" aria-label="Choose the role of the banks"><!--pn:bankroles--></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t" id="lt-bt">
+          <thead><tr><th>Rank</th><th>Bank</th><th>Deals</th><th class="n">Nations</th><th>Standards</th><th class="n">Latest</th></tr></thead>
+          <tbody><!--pn:banks--></tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span id="lt-bnote"></span><button type="button" class="st-more" id="lt-bmore">Show every bank</button></div>
+      <!--pn:arrangers-->
+    </div>
+  </section>
+
+  <section class="st-band" id="lt-standards" aria-labelledby="lt-standards-h">
     <div class="st-in">
       <div class="st-hrow">
         <div>
@@ -119,7 +157,7 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     </div>
   </section>
 
-  <section class="st-band" id="lt-regions" aria-labelledby="lt-regions-h">
+  <section class="st-band alt" id="lt-regions" aria-labelledby="lt-regions-h">
     <div class="st-in">
       <div class="st-hrow">
         <div>
@@ -138,7 +176,7 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     </div>
   </section>
 
-  <section class="st-band alt" id="lt-nations" aria-labelledby="lt-nations-h">
+  <section class="st-band" id="lt-nations" aria-labelledby="lt-nations-h">
     <div class="st-in">
       <div class="st-hrow">
         <div>
@@ -157,7 +195,7 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     </div>
   </section>
 
-  <section class="st-band" id="lt-types" aria-labelledby="lt-types-h">
+  <section class="st-band alt" id="lt-types" aria-labelledby="lt-types-h">
     <div class="st-in">
       <div class="st-hrow">
         <div>
@@ -214,6 +252,19 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     regs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(regs, b); region(b.getAttribute('data-r')); });
     var first = regs.querySelector('[aria-pressed="true"]'); if (first) { region(first.getAttribute('data-r')); }
   }
+
+  /* private sector banks: the role, then the first rows */
+  var broles = root.querySelector('[aria-label="Choose the role of the banks"]'), bmore = document.getElementById('lt-bmore'),
+      bnote = document.getElementById('lt-bnote'), brole = 'lead', bopen = false, BLIM = PHONE ? 10 : 15;
+  function banks() {
+    var rows = all('#lt-bt tbody tr').filter(function (tr) { var on = tr.getAttribute('data-role') === brole; if (!on) { tr.hidden = true; } return on; });
+    rows.forEach(function (tr, i) { tr.hidden = !(bopen || i < BLIM); });
+    if (bmore) { bmore.hidden = bopen || rows.length <= BLIM; }
+    if (bnote) { bnote.textContent = 'Showing ' + (bopen ? rows.length : Math.min(BLIM, rows.length)) + ' of ' + rows.length + (brole === 'lead' ? ' lenders and arrangers.' : ' partner banks.'); }
+  }
+  if (broles) { broles.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } press(broles, b); brole = b.getAttribute('data-role'); bopen = false; banks(); }); }
+  if (bmore) { bmore.addEventListener('click', function () { bopen = true; banks(); }); }
+  banks();
 
   /* nations */
   var nmore = document.getElementById('lt-nmore'), nnote = document.getElementById('lt-nnote'), open = false, NLIM = PHONE ? 10 : 15;
