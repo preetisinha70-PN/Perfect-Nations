@@ -4,11 +4,11 @@ Reem Al-Otaibi, AI Nation Steward of Saudi Arabia. Public notes: sources and fac
 
 First edition: 10 November 2026 (wave 2, Africa and the Middle East of the remaining nations). The first weekly review adds more of the capital already committed, from primary sources of the Ministry of Finance, the National Debt Management Center (NDMC) and the IMF.
 
-Last weekly review: 20 November 2026.
+Last weekly review: 9 December 2026.
 
-## The seven standards
+## The BASE standards
 
-Not re-read at source on 20 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026), except Health (WHO), which was not re-read. No figure changed; Food and Livelihoods are still not measured.
 
 - **Food, Not measured:** No FAO measure of food insecurity is published for Saudi Arabia. FAO, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=SA
 - **Water, 99%:** Basic drinking water; safely managed water is not measured (lenient). WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=SA
@@ -29,12 +29,12 @@ Furthest from reach: Education (32.4%). Of children in Saudi Arabia cannot read 
 
 ## The Sovereign Assets
 
-Not re-read at source on 20 November 2026, except The Borrowing Power.
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026). The Farmland changed (revised series); The People is now labelled “People, 2025”, as the World Bank total counts every resident.
 
 - **The Oil and Gas, 25.4%:** Of GDP from oil and gas rents, 2021. World Bank, oil rents and natural gas rents (% of GDP), 2021. On the pipeline to the Red Sea: IMF, 29 July 2026, “Rerouting oil through the East-West pipeline to Red Sea ports limited the drop in oil deliveries.”, https://www.imf.org/en/news/articles/2026/07/29/pr26267-saudi-arabia-imf-concludes-2026-aiv
-- **The People, 37.0m:** Citizens, 2025. World Bank, population 2025 and ages 0 to 14 (2025)
-- **The Land, 2.15M km²:** Land area, 2023. World Bank, land area, 2023
-- **The Farmland, 80.8%:** Of the land in agriculture, 2023. World Bank, agricultural land (% of land area), 2023
+- **The People, 37.0m:** People, 2025. World Bank, population 2025 (36,973,555) and ages 0 to 14 (2025). The World Bank figure counts every resident: “Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.” (World Bank, SP.POP.TOTL). Relabelled from “Citizens, 2025” on 9 December 2026.
+- **The Land, 2.15M km²:** Land area, 2024. World Bank, land area, AG.LND.TOTL.K2, 2024: 2,149,690 (read 9 December 2026)
+- **The Farmland, 81.7%:** Of the land in agriculture, 2024. World Bank, agricultural land (% of land area), AG.LND.AGRI.ZS, 2024: 81.68 (2023 revised from 80.8 to 81.00), https://api.worldbank.org/v2/country/SAU/indicator/AG.LND.AGRI.ZS?format=json&mrv=5 (read 9 December 2026). The Oil and Gas, 25.4% (2021), re-confirmed: oil rents 23.69 and natural gas rents 1.72 (% of GDP, 2021).
 - **The Borrowing Power, $11.5bn:** Raised in one sale, January 2026. Ministry of Finance, https://www.mof.gov.sa/en/MediaCenter/news/Pages/News_06012026.aspx (opened 20 November 2026)
 
 ## The record in figures
@@ -47,7 +47,10 @@ Sources opened on 20 November 2026.
 - **€1.5bn:** First sovereign green bond. NDMC, “Green Bond Allocation Report”, March 2026: “EUR 1,500,000,000”, coupon “3.375%”, maturity “5 March 2032”, pricing date “25 February 2025”; “The amount of net proceeds from the issuance has been allocated, in accordance with the Framework.”; total allocated “1,492.38” (EUR million), https://ndmc.gov.sa/documents/d/national-debt-management-center/2025-green-bonds-allocation-report-pdf
 - **31.8%:** Public debt, share of GDP, 2025; the IMF projects 32.1% for 2026. IMF, 29 July 2026, https://www.imf.org/en/news/articles/2026/07/29/pr26267-saudi-arabia-imf-concludes-2026-aiv . The consultation was “concluded by the IMF Executive Board on July 22, 2026”; the table gives “Fiscal balance (% GDP): -5.8 (2025), -3.7 (2026), -3.1 (2027)”.
 
-## The register (6 lines)
+## The register (23 lines)
+
+Seventeen lines of bonds and sukuk falling due from 2027 to 2030 were added after the review of 20 November 2026 (the refinancing wall). The first to fall due is the US dollar bond due 3 February 2027; each is to be marked Completed at the first review after its date, with an NDMC source. No new instrument with an official source was found between 20 November and 9 December 2026.
+
 
 Sources opened on 20 November 2026. The three bond and sukuk lines of the Kingdom fund the budget as a whole.
 
@@ -58,9 +61,11 @@ Sources opened on 20 November 2026. The three bond and sukuk lines of the Kingdo
 - **NDMC, seven- and twelve-year euro bonds with the first sovereign green tranche (€2.25bn, issued):** Ministry of Finance, dated 2/26/2025: “The value of the green tranche is at EUR 1.5bn (equivalent to SAR 5.90bn) for a 7-year bond maturing in 2032.”; “the second tranche totaled EUR 750mn (equivalent to SAR 2.96bn) for a 12-year bond maturing in 2037.”; “The total order book reached around EUR 10bn”; the issue “is part of an initiative under the Financial Sector Development Program aimed at supporting the Kingdom’s ambitious sustainability goals and achieving net-zero emissions”, https://www.mof.gov.sa/en/MediaCenter/news/Pages/News_260220251.aspx . Allocation report, March 2026 (link under the record): “Environmentally Sustainable Management of Living Natural Resources and Land Use 1,122.28 75.2%”; “Climate Change Adaptation 139.63 9.4%”; “Renewable Energy 92.42 6.2%”; “Energy Efficiency 74.10 5.0%”; “Terrestrial and Aquatic Biodiversity 63.94 4.3%”; “Refinancing 1,023.10 68.6%”; “New Financing 469.28 31.4%”. “Sustainable water and wastewater management” is an eligible category with no allocation in the table. The Green Financing Framework was published by the Ministry of Finance on 3/28/2024, https://www.ndmc.gov.sa/en/mediacenter/news/Pages/News_28032024.aspx . Issued in 2025.
 - **NDMC and NEXI, financing for water and energy procurement ($1.5bn, arranged):** Ministry of Finance, dated 1/15/2026: “announced its arrangement of a twelve-year financing agreement amounting to USD (1.5) billion”; “aimed at supporting the procurement in the water and energy sectors”; signed at “the Saudi–Japanese Roundtable which held in Riyadh on Sunday, 11 January 2025.” (the year on the page differs from its date of 15 January 2026), https://www.mof.gov.sa/en/MediaCenter/news/Pages/News_150120262.aspx
 
-## The enterprises
+## The enterprises (1)
 
-None verified on 20 November 2026. Searched: the King Khalid Award 2025 winners; Ashoka Fellows in Saudi Arabia; the Schwab Foundation Social Innovation Awards 2025 finalists; Synergos social entrepreneurs in Saudi Arabia (May 2025); Monsha’at Social Entrepreneurship Week (June 2026); Community Jameel Saudi; the Social Development Bank; Saudi education enterprises for children’s reading. The organisations read and not listed are given below with the reason.
+- **Bab Rizq Jameel (Livelihood), added 9 December 2026:** AVPN, “Landscape of Impact Capital”, Kingdom of Saudi Arabia, “Annual Review 2024-25” (file of July 2026): the Bab Rizq Jameel initiative, “established in 2003, has supported the creation of more than 490,000 jobs in Saudi Arabia”, https://avpn.asia/wp-content/uploads/2026/07/AVPN-Landscape-of-Impact-Capital-Kingdom-of-Saudi-Arabia-1.pdf . Its own site: “dedicated to equipping Saudi youth with the essential skills required to meet the demands of the labor market.”; Bab Rizq Jameel Company (2003) and Bab Rizq Jameel Microfinance Company (2018), https://brj.com.sa/en/about-us/ . Abdul Latif Jameel Finance: “Sharia compliant productive assets finance” for “young Saudis, entrepreneurs, and productive families”, SAR 20,000 to 200,000 over 24 to 60 months, with an admin fee and an APR, https://www.aljfinance.com/en/business/bab-rizq-jameel ; 30 December 2024: more than “SR 3.5 billion in microfinancing through its Bab Rizq Jameel Microfinance product”, https://aljfinance.com/en/about-us/news/abdul-latif-jameel-finance-celebrates-over-sr-35-billion-milestone-microfinancing . Thin: the jobs figure is cumulative since 2003; the microfinance is a product of a commercial, SAMA-regulated finance company.
+
+Searched on 20 November 2026 without a verified result: the King Khalid Award 2025 winners; Ashoka Fellows in Saudi Arabia; the Schwab Foundation Social Innovation Awards 2025 finalists; Synergos social entrepreneurs in Saudi Arabia (May 2025); Monsha’at Social Entrepreneurship Week (June 2026); Community Jameel Saudi; the Social Development Bank; Saudi education enterprises for children’s reading. The organisations read and not listed are given below with the reason.
 
 ## Read and not added
 
@@ -70,13 +75,19 @@ None verified on 20 November 2026. Searched: the King Khalid Award 2025 winners;
 
 ## Watch items
 
+- **Ratio Efaa (held for a decision):** a branch of the Ratio coffee chain in Alkhobar, run with the Efaa Medical Center; “About 70 percent of employees at the shop have Down syndrome”; “A large part of the revenue from the branch also goes to Efaa Medical Center.” (Arab News, 7 June 2026, https://www.arabnews.com/node/2646293/saudi-arabia). A branch of a commercial chain of more than 130 branches, not a standalone organisation.
+- **Dirayah Educational Association:** named by the Ministry of Education (7 July 2026) as a partner in executing the Noor Literacy Program, https://moe.gov.sa/en/updates-and-media/updates/ministry-of-education-honors-impact-partners-of-noor-literacy-program . Earned income and the learners reached not shown.
+- **Al Fozan Social Foundation, housing programme:** 178 housing units across 10 buildings for low-income families (AVPN, July 2026 file, above). A foundation’s programme; earned income not shown.
+- **Ministry of Finance, Final Budget Statement for FY2027 (24 November 2026):** “a budget deficit estimated at SAR 191 billion, equivalent to around 3.6% of gross domestic product (GDP).”; “total public debt would reach approximately SAR 1,733 billion by the end of 2026, equivalent to 34.5% of GDP” and “approximately SAR 1,923 billion by the end of 2027, equivalent to 35.9% of GDP”; 2026 “real GDP is projected to contract by 2.1%”; “The National Debt Management Center will publish the actual year-end balance as part of the annual borrowing plan for 2027”, https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-final-budget-statement-for-fy2027-with-expenditures-estimated-at-sar-1-392-billion-and-revenues-at-sar-1-202-billion . A different source and measure from the IMF figures in the hero (31.8% for 2025; −3.3% growth for 2026). The 2027 borrowing plan is expected in early January 2027.
+
 - **Ras Mohaisen Independent Water Plant (news only):** Enterprise, 28 December 2025: “SAR 2.07 bn (c. USD 553 mn) in long-term financing” over 29.5 years for a plant that “will pump 300k cubic meters of potable water per day”, from Banque Saudi Fransi, Riyad Bank, Saudi Investment Bank and Standard Chartered; owners Acwa Power (45%), Haji Abdullah Alireza & Co (35%) and AlKifah Holding (20%), https://enterpriseam.com/ksa/2025/12/28/saudi-banks-power-ras-mohaisen-water-project-to-financial-close/ . The Saudi Water Partnership Company statement was not opened.
-- **NDMC SAR-denominated sukuk:** monthly issues under the Local Saudi Sukuk Issuance Program (the November 2026 issue is on the Newswire); not opened this week.
+- **NDMC SAR-denominated sukuk:** monthly issues under the Local Saudi Sukuk Issuance Program, kept as watch items. The November 2026 issue closed on 17 November 2026 at SAR 2.257 billion in five tranches maturing 2031 to 2041 (Ministry of Finance, https://www.mof.gov.sa/w/ndmc-closes-the-november-2026-issuance-under-the-saudi-arabian-government-sar-denominated-sukuk-program , opened 9 December 2026).
 - **IMF growth projection for 2026:** the October 2026 World Economic Outlook figure on the page (−3.3%) and the Article IV figure of July 2026 (1.7%) differ; to re-read the DataMapper.
 
 ## Open gaps
 
-- The seven standards, four of the five Sovereign Assets and the IMF growth projection rest on data read on 10 November 2026; the World Bank data API and the IMF DataMapper did not open on 20 November 2026.
+- The World Bank figures were re-read at the API on 9 December 2026; the IMF figures rest on data read on 10 November 2026, and the WHO service coverage index was not re-read.
+- One enterprise verified; the floor of five is not met. No Education, Health, Shelter or Food enterprise could be verified (searched on 9 December 2026: education and literacy, health, housing and food social enterprises; the King Khalid Foundation, Ashoka, the Schwab Foundation, AVPN). Not added: Little Thinking Minds (acquired by Seesaw Learning in April 2025; no Saudi operation shown); Hakina for Social Business (its work not described).
 - The ranking as the world’s largest oil exporter was not re-read at a primary source this week.
 - No enterprise verified (see The enterprises).
 - Not reached this week: the Islamic Development Bank Group’s operations in the kingdom; the Real Estate Development Fund and the National Housing Company; the National Water Company and the Water Transmission and Technologies Company; education public-private partnerships; the Saudi Water Partnership Company’s own announcements.
