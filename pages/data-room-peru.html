@@ -1,0 +1,768 @@
+<!-- ===========================================================================
+PERFECT NATIONS - THE DATA ROOM - Peru - v1.8 - 2026-12-09
+Served live from GitHub (pages/data-room-peru.html) by the Perfect Nations Live Pages plugin on
+/blueprints/peru/data-room/, in place of the Custom HTML block whose root id is pn-dr-peru. BUILT by
+tools/build_data_room.py from src/data-room.html, the design of src/standard.html, the nation file
+(data/peru.json), the PN Pipeline rules and the nation's private Data Room input (kept in the claude.ai Project as
+data-rooms/peru.json, never committed in plain form); do not edit the built file.
+v1.8 (9 Dec 2026), Preeti Sinha, Founder and Chief Designer: "Yes drop the summary and keep only the sourced table of
+  assets in each Data room". Room 3, the asset ledger, shows the sourced table alone: the summary by class, What no
+  balance sheet counts, which repeated the table's figures, is gone. Still to be confirmed stays under the table.
+  Room 4, the PN Pipeline, holds the nation's own deals only, coming to market and closed; the peer debt conversions and
+  guaranteed loans of other nations are gone, and every nation's deals are on /pipeline/ (9 Dec 2026: "I would like
+  the nations Data room to have the pipeline of deals only fir that nation and the whole pipeline of deals in the
+  pipeline page").
+v1.0 (3 Dec 2026), Preeti Sinha, Founder: the Data Room promised on the blueprint, in four rooms: the capital already
+  committed, the Living Line (the cost of each standard and the Gap), the asset ledger and the PN Pipeline (the deals
+  coming to market and the comparable deals to price the next one against). Anyone sees the first three lines of each
+  room, the coverage of the seven standards and the count behind every filter. The whole room is sealed
+  (data/vault/dr-peru.sealed.json, members set dr-peru) and opened by the Live Pages plugin only for Deal
+  Makers (levels 2 and 3), verified governments (level 5) and administrators; levels 2 and 5 may download each room
+  as a spreadsheet.
+v1.4 (3 Dec 2026), Preeti Sinha, Founder: "The barbados analysis in the data room is too long and complicated": the five findings
+  become one recommendation to the Government on one screen: Finance food next, three numbers, three moves, one number to
+  track. The evidence folds into four lines for members and Government Access.
+v1.3 (3 Dec 2026), Preeti Sinha, Founder: "draw some analysis, perfect nations analysis based on all the information provided":
+  Perfect Nations Analysis opens the room, five findings with a chart, a guideline for the Blueprint and a comparable for
+  other nations each. The headlines are free; the findings are sealed with the rest of the room.
+v1.1 (3 Dec 2026), Preeti Sinha, Founder: the sovereign credit ratings of the three agencies at the top ("Add the
+  sovereign ratings from all 3 rating agencies on the top of the data room"), free, each with its date and source; and
+  the Living Line in sum opens Room 2 as a Perfect Nations calculation ("this living line should be highlighted. This
+  is a major calculation by perfect nations"): locked for visitors, the figures for members.
+=========================================================================== -->
+<style>
+
+#pn-dr-peru{
+  --e:#0B3D45; --e2:#093239; --d:#082A30; --lg:#0F4C5C;
+  --iv:#F4ECD8; --iv2:#FBF7EE; --ink:#13262A; --ink2:rgba(19,38,42,.74); --ink3:rgba(19,38,42,.56);
+  --rule:rgba(11,61,69,.14); --rule2:rgba(11,61,69,.08);
+  --fg:#F5F1E8; --mut:rgba(245,241,232,.80); --dim:rgba(245,241,232,.58); --hair:rgba(245,241,232,.14);
+  --g:#E3C258; --gd:#7E5A0C; --tc:#8A3A22; --grgb:227,194,88;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
+  position:relative; width:100vw; margin-left:calc(50% - 50vw);
+  overflow-x:clip; color:var(--ink); font-family:var(--bd); line-height:1.45; box-sizing:border-box;
+  background:var(--iv);
+}
+#pn-dr-peru *, #pn-dr-peru *::before, #pn-dr-peru *::after{ box-sizing:border-box; }
+#pn-dr-peru a{ color:inherit; }
+#pn-dr-peru h1, #pn-dr-peru h2, #pn-dr-peru h3{ text-shadow:none !important; margin:0; }
+#pn-dr-peru p{ margin:0; }
+#pn-dr-peru .st-in{ max-width:1240px; margin:0 auto; padding:0 clamp(16px,3.4vw,40px); }
+
+/* ---------- the profile (Earthrise) ---------- */
+#pn-dr-peru .st-top{
+  position:relative; isolation:isolate; color:var(--fg); overflow:hidden;
+  background:
+    radial-gradient(55% 80% at 85% 20%, rgba(var(--grgb),.13) 0%, transparent 60%),
+    linear-gradient(180deg, var(--e) 0%, var(--e2) 100%);
+  padding:clamp(18px,3vh,28px) 0 0;
+}
+#pn-dr-peru .st-wave{ position:absolute; z-index:-1; right:0; top:0; width:min(62vw,820px); height:100%; opacity:.9; pointer-events:none; }
+#pn-dr-peru .st-crumbs{ display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+#pn-dr-peru .st-crumbs::-webkit-scrollbar{ display:none; }
+#pn-dr-peru .st-crumbs b, #pn-dr-peru .st-crumbs a.st-base{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--g); margin-right:8px; white-space:nowrap; text-decoration:none; }
+#pn-dr-peru .st-crumbs a.st-base{ display:inline-flex; align-items:center; min-height:34px; border-bottom:1px solid rgba(var(--grgb),.5); }
+#pn-dr-peru .st-crumbs a.st-base:hover{ color:var(--fg); border-bottom-color:var(--fg); }
+#pn-dr-peru .st-chip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 12px; border-radius:999px;
+  border:1px solid var(--hair); font-family:var(--hd); font-size:.82rem; font-weight:600; letter-spacing:.04em;
+  color:var(--dim); text-decoration:none; white-space:nowrap;
+}
+#pn-dr-peru .st-chip i{ font-style:normal; font-size:.66rem; letter-spacing:.12em; opacity:.7; }
+#pn-dr-peru a.st-chip:hover{ color:var(--fg); border-color:rgba(var(--grgb),.5); }
+#pn-dr-peru .st-chip[aria-current="page"]{ color:#1A140C; background:var(--g); border-color:var(--g); }
+#pn-dr-peru .st-prof{ display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,2vw,24px); align-items:center; margin-top:clamp(18px,3vh,30px); }
+#pn-dr-peru .st-ico{
+  width:clamp(64px,7vw,92px); aspect-ratio:1; border-radius:18px; display:grid; place-items:center;
+  background:linear-gradient(145deg, rgba(var(--grgb),.22), rgba(var(--grgb),.04)); border:1px solid rgba(var(--grgb),.45);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+}
+#pn-dr-peru .st-ico svg{ width:58%; height:58%; }
+#pn-dr-peru .st-eb{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g); }
+#pn-dr-peru h1.st-h1{ font-family:var(--hd); font-weight:600; font-size:clamp(2.6rem,6vw,5.2rem); line-height:.92; letter-spacing:-.02em; color:var(--fg) !important; margin-top:4px; }
+#pn-dr-peru .st-line{ font-family:var(--hd); font-size:clamp(1.05rem,1.6vw,1.3rem); font-weight:600; color:var(--fg); margin-top:6px; }
+#pn-dr-peru .st-lead{ max-width:64ch; color:var(--mut); font-size:clamp(.95rem,1.1vw,1.04rem); margin-top:12px; }
+#pn-dr-peru .st-kpis{
+  display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(18px,3vh,28px);
+  border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+}
+#pn-dr-peru .st-kpi{ padding:14px clamp(10px,1.6vw,20px) 14px 0; }
+#pn-dr-peru .st-kpi + .st-kpi{ border-left:1px solid var(--hair); padding-left:clamp(10px,1.6vw,20px); }
+#pn-dr-peru .st-kpi b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,3.4vw,2.9rem); line-height:1; color:var(--fg); font-variant-numeric:tabular-nums; }
+#pn-dr-peru .st-kpi b.is-money{ color:var(--g); }
+#pn-dr-peru .st-kpi span{ display:block; font-size:.86rem; color:var(--mut); margin-top:5px; line-height:1.3; }
+#pn-dr-peru .st-kpi a{ display:inline-block; font-size:.72rem; color:var(--dim); margin-top:4px; text-decoration:underline; text-decoration-color:var(--hair); text-underline-offset:3px; }
+#pn-dr-peru .st-asof{ font-size:.74rem; color:var(--dim); padding:10px 0 12px; }
+
+/* ---------- the tab bar (sticky) ---------- */
+#pn-dr-peru .st-tabs{ position:sticky; top:0; z-index:20; background:rgba(9,50,57,.97); border-bottom:1px solid rgba(var(--grgb),.35); }
+body.admin-bar #pn-dr-peru .st-tabs{ top:32px; } /* phones: the admin bar is 46px tall up to 782px, and scrolls away under 600px */ @media (max-width:782px){ body.admin-bar #pn-dr-peru .st-tabs{ top:46px; } } @media (max-width:600px){ body.admin-bar #pn-dr-peru .st-tabs{ top:0; } }
+#pn-dr-peru .st-tabs .st-in{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+#pn-dr-peru .st-tabs .st-in::-webkit-scrollbar{ display:none; }
+#pn-dr-peru .st-tab{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 14px;
+  font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mut); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px;
+}
+#pn-dr-peru .st-tab em{ font-style:normal; font-size:.72rem; letter-spacing:.04em; padding:2px 7px; border-radius:999px; background:rgba(245,241,232,.1); color:var(--fg); }
+#pn-dr-peru .st-tab:hover, #pn-dr-peru .st-tab.is-on{ color:var(--fg); border-bottom-color:var(--g); }
+
+/* ---------- the data bands (ivory) ---------- */
+#pn-dr-peru .st-band{ padding:clamp(26px,4.4vh,44px) 0; scroll-margin-top:52px; }
+#pn-dr-peru .st-band + .st-band{ border-top:1px solid var(--rule); }
+#pn-dr-peru .st-band.alt{ background:var(--iv2); }
+#pn-dr-peru .st-hrow{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 24px; margin-bottom:14px; }
+#pn-dr-peru .st-k{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--tc); }
+#pn-dr-peru h2.st-h2{ font-family:var(--hd); font-weight:600; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1; color:var(--e) !important; margin-top:4px; }
+#pn-dr-peru .st-sub{ color:var(--ink2); font-size:.95rem; max-width:70ch; margin-top:6px; }
+#pn-dr-peru .st-tools{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+#pn-dr-peru .st-f{
+  min-height:38px; padding:0 13px; border-radius:999px; border:1px solid var(--rule); background:#fff;
+  font-family:var(--hd); font-size:.82rem; font-weight:600; letter-spacing:.04em; color:var(--ink2); cursor:pointer;
+}
+#pn-dr-peru .st-f em{ font-style:normal; color:var(--ink3); margin-left:4px; }
+#pn-dr-peru .st-f:hover{ border-color:var(--e); color:var(--e); }
+#pn-dr-peru .st-f[aria-pressed="true"]{ background:var(--e); border-color:var(--e); color:var(--fg); }
+#pn-dr-peru .st-f[aria-pressed="true"] em{ color:var(--g); }
+#pn-dr-peru .st-q{
+  min-height:40px; width:min(100%,320px); padding:0 14px; border-radius:999px; border:1px solid var(--rule);
+  background:#fff; font-family:var(--bd); font-size:.95rem; color:var(--ink);
+}
+#pn-dr-peru .st-q:focus{ outline:2px solid var(--g); outline-offset:1px; }
+
+/* tables */
+#pn-dr-peru .st-tw{ background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; box-shadow:0 14px 34px -26px rgba(11,61,69,.45); }
+#pn-dr-peru table.st-t{ width:100%; border-collapse:collapse; font-size:.92rem; }
+#pn-dr-peru .st-t th{
+  text-align:left; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink3); background:var(--iv2); padding:10px 14px; border-bottom:1px solid var(--rule); white-space:nowrap;
+}
+#pn-dr-peru .st-t td{ padding:11px 14px; border-bottom:1px solid var(--rule2); vertical-align:top; }
+#pn-dr-peru .st-t tr:last-child td{ border-bottom:0; }
+#pn-dr-peru .st-t tbody tr:hover td{ background:rgba(244,236,216,.45); }
+#pn-dr-peru .st-t .n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#pn-dr-peru .st-t th.n{ text-align:right; }
+#pn-dr-peru .st-nm{ font-family:var(--hd); font-weight:600; font-size:1.06rem; color:var(--e); line-height:1.15; }
+#pn-dr-peru .st-dn{ font-family:var(--hd); font-weight:600; font-size:1rem; color:var(--e); line-height:1.15; }
+#pn-dr-peru .st-dn a{ text-decoration:none; }
+#pn-dr-peru .st-dn a:hover{ text-decoration:underline; text-decoration-color:var(--g); text-underline-offset:3px; }
+#pn-dr-peru .st-sm{ display:block; color:var(--ink3); font-size:.8rem; margin-top:2px; }
+#pn-dr-peru .st-how{ display:block; color:var(--ink2); font-size:.86rem; margin-top:4px; max-width:58ch; }
+#pn-dr-peru .st-pill{ display:inline-block; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+#pn-dr-peru .st-pill.k-finance{ background:rgba(11,61,69,.1); color:var(--e); }
+#pn-dr-peru .st-pill.k-technology{ background:rgba(126,90,12,.12); color:var(--gd); }
+#pn-dr-peru .st-pill.k-enterprise{ background:rgba(138,58,34,.1); color:var(--tc); }
+#pn-dr-peru .st-fig{ font-family:var(--hd); font-weight:600; font-size:1.3rem; line-height:1; color:var(--gd); white-space:nowrap; }
+#pn-dr-peru .st-fig.is-plain{ color:var(--e); }
+#pn-dr-peru .st-src{ font-size:.8rem; color:var(--ink3); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:3px; }
+#pn-dr-peru .st-src:hover{ color:var(--e); }
+#pn-dr-peru a.st-nat{ font-weight:600; color:var(--e); text-decoration:none; border-bottom:1px solid rgba(11,61,69,.25); }
+#pn-dr-peru a.st-nat:hover{ border-bottom-color:var(--g); }
+#pn-dr-peru .st-amt{ font-family:var(--hd); font-weight:600; font-size:1.08rem; color:var(--gd); }
+#pn-dr-peru .st-amt.is-plain{ color:var(--ink2); }
+#pn-dr-peru .st-stat{ display:inline-block; font-size:.76rem; color:var(--ink2); border:1px solid var(--rule); border-radius:999px; padding:1px 8px; white-space:nowrap; }
+#pn-dr-peru .st-by{ color:var(--ink2); font-size:.84rem; }
+#pn-dr-peru .st-rk{ font-family:var(--hd); font-weight:700; color:var(--ink3); width:44px; }
+#pn-dr-peru .st-bar{ display:flex; align-items:center; gap:10px; min-width:160px; }
+#pn-dr-peru .st-bar i{ display:block; height:8px; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
+#pn-dr-peru .st-bar.is-cov i{ background:linear-gradient(90deg, var(--tc), #B4664A); }
+#pn-dr-peru .st-bar b{ font-family:var(--hd); font-weight:600; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+#pn-dr-peru .st-u{ display:none; }
+#pn-dr-peru .st-bar i{ max-width:150px; }
+#pn-dr-peru #st-it .st-bar{ width:220px; }
+#pn-dr-peru #st-it .st-bar i{ flex:0 0 auto; }
+#pn-dr-peru .st-cov{ display:flex; align-items:center; gap:10px; }
+#pn-dr-peru .st-trk{ position:relative; display:block; width:150px; height:8px; border-radius:6px; background:rgba(138,58,34,.16); overflow:hidden; }
+#pn-dr-peru .st-trk i{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg, var(--e), var(--lg)); }
+#pn-dr-peru .st-cov b{ font-family:var(--hd); font-weight:600; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums; min-width:46px; }
+#pn-dr-peru #st-dt td:first-child, #pn-dr-peru #st-at td:first-child{ white-space:nowrap; }
+#pn-dr-peru .st-sdg{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; border:1px solid rgba(var(--grgb),.5); color:var(--fg); font-size:.62rem; letter-spacing:.14em; vertical-align:1px; white-space:nowrap; }
+#pn-dr-peru .st-fuel{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(138,58,34,.1); border:1px solid rgba(138,58,34,.35); color:#8A3A22; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; white-space:nowrap; }
+#pn-dr-peru .st-apart{ margin-top:clamp(20px,3vh,30px); padding-top:clamp(16px,2.4vh,22px); border-top:1px solid var(--rule); }
+#pn-dr-peru .st-h3{ font-family:var(--hd); font-weight:600; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.1; color:var(--e); margin:4px 0 6px; display:flex; align-items:center; gap:10px; }
+#pn-dr-peru .st-h3 em{ font-style:normal; font-size:.8rem; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(138,58,34,.1); color:#8A3A22; }
+#pn-dr-peru .st-apart .st-sub{ margin-bottom:10px; }
+#pn-dr-peru .st-flag{ display:inline-block; margin-left:8px; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--tc); border:1px solid rgba(138,58,34,.35); border-radius:999px; padding:1px 7px; vertical-align:2px; }
+#pn-dr-peru .st-go{ font-family:var(--hd); font-weight:700; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; color:var(--e); text-decoration:none; white-space:nowrap; }
+#pn-dr-peru .st-go:hover{ color:var(--gd); }
+#pn-dr-peru tr.st-lock td{ background:linear-gradient(90deg, rgba(11,61,69,.06), rgba(var(--grgb),.12)); padding:14px; }
+#pn-dr-peru .st-lockrow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }
+#pn-dr-peru .st-lockrow p{ color:var(--ink); font-size:.92rem; }
+#pn-dr-peru .st-lockrow p b{ font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gd); margin-right:8px; }
+/* v1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard (30 Nov 2026) */
+#pn-dr-peru .st-concept{ margin-top:12px; padding:11px 14px 10px; border-left:3px solid var(--tc,#8A3A22); background:rgba(138,58,34,.05); font-size:.92rem; line-height:1.45; color:var(--ink2); }
+#pn-dr-peru .st-concept b{ color:var(--ink,#16252A); }
+#pn-dr-peru .st-concept a{ margin-left:4px; font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--e); text-decoration:none; border-bottom:1px solid currentColor; white-space:nowrap; }
+#pn-dr-peru .st-foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; align-items:center; margin-top:10px; font-size:.8rem; color:var(--ink3); }
+#pn-dr-peru .st-more{ min-height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--e); background:transparent; color:var(--e); font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+#pn-dr-peru .st-more:hover{ background:var(--e); color:var(--fg); }
+#pn-dr-peru .st-t tr[hidden]{ display:none !important; }
+#pn-dr-peru .st-empty td{ color:var(--ink3); text-align:center; padding:22px; }
+
+/* buttons */
+#pn-dr-peru .st-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:0 22px; border-radius:999px;
+  font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; white-space:nowrap;
+  border:1px solid var(--g); color:var(--g);
+}
+#pn-dr-peru .st-btn.is-gold{ background:var(--g); color:#1A140C; box-shadow:0 14px 30px -14px rgba(var(--grgb),.7); }
+#pn-dr-peru .st-btn.is-gold:hover{ background:#F0D68F; }
+#pn-dr-peru .st-btn.is-line:hover{ background:rgba(var(--grgb),.12); }
+#pn-dr-peru .st-btn.is-ink{ border-color:var(--e); color:var(--e); min-height:40px; }
+#pn-dr-peru .st-btn.is-ink.is-gold{ border-color:var(--g); color:#1A140C; }
+
+/* ---------- the close (Depth) ---------- */
+#pn-dr-peru .st-close{ background:var(--d); color:var(--fg); padding:clamp(28px,5vh,48px) 0; }
+#pn-dr-peru .st-close .st-in{ display:grid; grid-template-columns:1.2fr 1fr; gap:18px 40px; align-items:center; }
+#pn-dr-peru .st-close h2{ font-family:var(--hd); font-weight:600; font-size:clamp(1.8rem,3.2vw,2.8rem); line-height:1; color:var(--fg) !important; margin-top:6px; }
+#pn-dr-peru .st-close p.st-cl{ color:var(--mut); margin-top:10px; max-width:56ch; }
+#pn-dr-peru .st-cta{ display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; }
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  #pn-dr-peru .st-kpis{ grid-template-columns:repeat(2,1fr); }
+  #pn-dr-peru .st-kpi:nth-child(3){ border-left:0; padding-left:0; }
+  #pn-dr-peru .st-kpi:nth-child(n+3){ border-top:1px solid var(--hair); }
+  #pn-dr-peru .st-close .st-in{ grid-template-columns:1fr; }
+  #pn-dr-peru .st-cta{ justify-content:flex-start; }
+}
+@media (max-width:720px){
+  #pn-dr-peru .st-prof{ grid-template-columns:1fr; }
+  #pn-dr-peru .st-ico{ width:56px; border-radius:14px; }
+  #pn-dr-peru .st-wave{ width:100%; opacity:.45; }
+  #pn-dr-peru .st-lead{ display:none; }
+  #pn-dr-peru .st-q{ width:100%; }
+  #pn-dr-peru .st-tools{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; width:100%; padding-bottom:2px; }
+  #pn-dr-peru .st-tools::-webkit-scrollbar{ display:none; }
+  #pn-dr-peru .st-f{ flex:0 0 auto; }
+  #pn-dr-peru .st-tw{ border-radius:12px; }
+  #pn-dr-peru table.st-t, #pn-dr-peru .st-t tbody{ display:block; }
+  #pn-dr-peru .st-t thead{ display:none; }
+  #pn-dr-peru .st-t tr{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; padding:12px 14px; border-bottom:1px solid var(--rule2); align-items:baseline; }
+  #pn-dr-peru .st-t td{ display:block; padding:0; border:0; min-width:0; }
+  #pn-dr-peru .st-t tbody tr:hover td{ background:transparent; }
+  #pn-dr-peru .st-u{ display:inline; font-family:var(--bd); font-weight:400; font-size:.82rem; color:var(--ink3); }
+  #pn-dr-peru #st-sol td:nth-child(1), #pn-dr-peru #st-sol td:nth-child(4), #pn-dr-peru #st-sol td:nth-child(5){ grid-column:1 / -1; }
+  #pn-dr-peru #st-sol td:nth-child(3){ text-align:right; }
+  #pn-dr-peru #st-sol td:nth-child(3) .st-sm{ display:inline; margin-left:6px; }
+  #pn-dr-peru #st-sol td:nth-child(4){ white-space:normal; text-align:left; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
+  #pn-dr-peru #st-sol td:nth-child(4) .st-sm{ margin:0; flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(1), #pn-dr-peru #st-at tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(1) .st-sm, #pn-dr-peru #st-at tr.st-d td:nth-child(1) .st-sm{ display:inline; margin-left:6px; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(3), #pn-dr-peru #st-at tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(2), #pn-dr-peru #st-at tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(5), #pn-dr-peru #st-at tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(4), #pn-dr-peru #st-at tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
+  #pn-dr-peru #st-dt td:first-child, #pn-dr-peru #st-at td:first-child{ white-space:normal; }
+  #pn-dr-peru #st-dt tr.st-d td:nth-child(2) .st-sm, #pn-dr-peru #st-at tr.st-d td:nth-child(2) .st-sm{ display:none; }
+  #pn-dr-peru .st-t.is-rank tr{ grid-template-columns:30px minmax(0,1fr) auto; }
+  #pn-dr-peru .st-t.is-rank td:nth-child(1){ grid-row:1; grid-column:1; }
+  #pn-dr-peru .st-t.is-rank td:nth-child(2){ grid-row:1; grid-column:2; }
+  #pn-dr-peru .st-t.is-rank td:nth-child(4){ grid-row:1; grid-column:3; }
+  #pn-dr-peru .st-t.is-rank td:nth-child(3){ grid-row:2; grid-column:2 / -1; }
+  #pn-dr-peru #st-nt td:nth-child(3){ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  #pn-dr-peru #st-nt td:nth-child(5){ display:none; }
+  #pn-dr-peru #st-it .st-bar{ width:auto; }
+  #pn-dr-peru .st-trk{ width:120px; }
+  #pn-dr-peru .st-flag{ margin-left:6px; }
+  #pn-dr-peru tr.st-lock, #pn-dr-peru tr.st-empty{ display:block; padding:0; }
+  #pn-dr-peru tr.st-lock td, #pn-dr-peru tr.st-empty td{ display:block; padding:14px; }
+  #pn-dr-peru .st-rk{ width:auto; }
+  #pn-dr-peru .st-bar{ min-width:0; }
+  #pn-dr-peru .st-btn{ width:100%; }
+  #pn-dr-peru .st-lockrow .st-btn{ width:auto; }
+}
+@media (prefers-reduced-motion:reduce){ #pn-dr-peru *{ transition:none !important; animation:none !important; } }
+
+#pn-dr-peru .st-kind{ display:inline-block; margin:0 6px 3px 0; padding:1px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); color:var(--e); font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
+#pn-dr-peru .st-kind.is-est{ background:#fff; border-color:var(--tc); color:var(--tc); }
+#pn-dr-peru .dr-t tr.st-d td:nth-child(1){ width:38%; }
+#pn-dr-peru .dr-t tr.st-d td:nth-child(4){ width:24%; }
+#pn-dr-peru .dr-fig{ font-family:var(--hd); font-weight:600; font-size:1rem; line-height:1.25; color:var(--e); }
+#pn-dr-peru .dr-t td.n .st-sm{ text-align:right; }
+#pn-dr-peru .dr-lk{ display:inline-flex; align-items:center; gap:8px; color:var(--gd); white-space:nowrap; }
+#pn-dr-peru .dr-lk i{ display:inline-block; width:74px; height:11px; border-radius:6px; background:linear-gradient(90deg, rgba(126,90,12,.32), rgba(126,90,12,.1)); filter:blur(2px); }
+#pn-dr-peru .dr-lk svg{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; }
+#pn-dr-peru .dr-tools{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:12px; }
+#pn-dr-peru .dr-tools .st-tools{ margin:0; }
+#pn-dr-peru tr.dr-ghost td{ padding:14px 12px; border-bottom:1px solid var(--rule); }
+#pn-dr-peru tr.dr-ghost td span{ display:inline-block; height:12px; margin-right:18px; border-radius:6px; vertical-align:middle;
+  background:linear-gradient(90deg, rgba(11,61,69,.16), rgba(11,61,69,.07)); filter:blur(2.5px); }
+#pn-dr-peru tr.dr-ghost td span:nth-child(1){ width:30%; }
+#pn-dr-peru tr.dr-ghost td span:nth-child(2){ width:12%; }
+#pn-dr-peru tr.dr-ghost td span:nth-child(3){ width:10%; }
+#pn-dr-peru tr.dr-ghost td span:nth-child(4){ width:22%; }
+#pn-dr-peru tr.dr-ghost + tr.dr-ghost td span{ opacity:.75; }
+#pn-dr-peru tr.dr-ghost + tr.dr-ghost + tr.dr-ghost td span{ opacity:.5; }
+#pn-dr-peru .dr-lockgo{ display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; }
+#pn-dr-peru .dr-signin{ font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); border-bottom:1px solid currentColor; padding:2px 0; }
+#pn-dr-peru.is-in .dr-signin{ display:none; }
+#pn-dr-peru.is-member tr.dr-ghost, #pn-dr-peru.is-member tr.st-lock{ display:none !important; }
+#pn-dr-peru .dr-dl{ margin-left:auto; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); background:none; border:1px solid var(--e); border-radius:999px; padding:7px 14px 6px; cursor:pointer; }
+#pn-dr-peru .dr-dl:hover{ background:var(--e); color:#F5F1E8; }
+#pn-dr-peru .dr-dl[hidden]{ display:none; }
+#pn-dr-peru.is-member .dr-joinbtn{ display:none; }
+#pn-dr-peru .dr-sets{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 14px; padding:0; list-style:none; }
+#pn-dr-peru .dr-sets li{ background:#fff; border:1px solid var(--rule); border-radius:12px; padding:12px 14px; font-size:.86rem; line-height:1.4; color:var(--ink2); }
+#pn-dr-peru .dr-sets b{ display:block; font-family:var(--hd); font-size:1.5rem; font-weight:600; line-height:1; color:var(--e); }
+#pn-dr-peru .dr-sets i{ display:block; font-style:normal; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--tc); margin:6px 0 4px; }
+#pn-dr-peru .dr-more{ display:none; margin-top:14px; }
+#pn-dr-peru.is-member .dr-more{ display:block; }
+#pn-dr-peru .dr-sum{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#pn-dr-peru .dr-sum div{ background:#fff; border:1px solid var(--rule); border-radius:12px; padding:12px 14px; }
+#pn-dr-peru .dr-sum b{ display:block; font-family:var(--hd); font-size:1.6rem; font-weight:600; line-height:1; color:var(--e); }
+#pn-dr-peru .dr-sum span{ display:block; font-size:.84rem; color:var(--ink2); margin-top:4px; }
+#pn-dr-peru .dr-notes{ margin:10px 0 0; padding:0 0 0 18px; font-size:.84rem; color:var(--ink2); }
+#pn-dr-peru .dr-notes li{ margin-top:3px; }
+#pn-dr-peru .dr-unc{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+#pn-dr-peru .dr-unc div{ border-left:3px solid var(--tc); background:rgba(138,58,34,.05); padding:10px 12px; font-size:.86rem; line-height:1.4; color:var(--ink2); }
+#pn-dr-peru .dr-unc b{ display:block; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--tc); margin-bottom:3px; }
+/* v1.1: the sovereign credit ratings, at the top */
+#pn-dr-peru .dr-rt{ margin-top:clamp(16px,2.6vh,24px); }
+#pn-dr-peru .dr-rt__h{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g); }
+#pn-dr-peru .dr-rt ul{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:8px 0 0; padding:0; list-style:none; }
+#pn-dr-peru .dr-rt li{ position:relative; border:1px solid var(--hair); border-radius:14px; padding:12px 14px 12px; background:rgba(245,241,232,.05); }
+#pn-dr-peru .dr-rt__a{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--mut); }
+#pn-dr-peru .dr-rt__r{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-top:4px; }
+#pn-dr-peru .dr-rt__r b{ font-family:var(--hd); font-weight:600; font-size:clamp(2.2rem,4vw,3.2rem); line-height:.95; color:var(--fg); }
+#pn-dr-peru .dr-rt__r em{ font-style:normal; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); border:1px solid var(--hair); border-radius:999px; padding:2px 10px 1px; white-space:nowrap; }
+#pn-dr-peru .dr-rt__d{ font-size:.84rem; color:var(--mut); margin-top:6px; }
+#pn-dr-peru .dr-rt__s{ position:absolute; top:12px; right:14px; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--dim) !important; text-decoration:none; border-bottom:1px solid currentColor; }
+#pn-dr-peru .dr-rt__s:hover{ color:var(--fg) !important; }
+#pn-dr-peru .dr-rt__n{ font-size:.76rem; color:var(--dim); margin-top:8px; }
+/* v1.1: the Living Line in sum, a Perfect Nations calculation, opens Room 2 */
+#pn-dr-peru .dr-calc{ position:relative; overflow:hidden; margin:4px 0 18px; border-radius:18px; color:var(--fg);
+  padding:clamp(18px,3vw,30px) clamp(18px,3vw,34px);
+  background:radial-gradient(60% 90% at 90% 0%, rgba(var(--grgb),.18) 0%, transparent 60%), linear-gradient(160deg, var(--e) 0%, var(--d) 100%);
+  border:1px solid rgba(var(--grgb),.45); box-shadow:0 26px 60px -34px rgba(8,42,48,.9); }
+#pn-dr-peru .dr-calc__top{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+#pn-dr-peru .dr-calc__k{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--g); }
+#pn-dr-peru .dr-calc .st-kind.is-est{ background:transparent; border-color:rgba(245,241,232,.4); color:var(--fg); margin:0; }
+#pn-dr-peru .dr-calc__h{ font-family:var(--hd); font-weight:600; font-size:clamp(1.6rem,3.2vw,2.4rem); line-height:1.02; color:var(--fg) !important; margin:8px 0 0; }
+#pn-dr-peru .dr-calc__figs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:clamp(14px,2.4vh,22px); border-top:1px solid var(--hair); }
+#pn-dr-peru .dr-calc__figs div{ padding:14px clamp(10px,1.6vw,22px) 4px 0; }
+#pn-dr-peru .dr-calc__figs div + div{ border-left:1px solid var(--hair); padding-left:clamp(10px,1.6vw,22px); }
+#pn-dr-peru .dr-calc__figs b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(2.1rem,4.4vw,3.6rem); line-height:1; color:var(--g); font-variant-numeric:tabular-nums; }
+#pn-dr-peru .dr-calc__figs span{ display:block; font-size:.88rem; color:var(--mut); margin-top:6px; line-height:1.35; }
+#pn-dr-peru .dr-calc__figs i{ display:block; width:78%; height:clamp(26px,3.6vw,40px); border-radius:8px; background:linear-gradient(90deg, rgba(var(--grgb),.55), rgba(var(--grgb),.16)); filter:blur(5px); }
+#pn-dr-peru .dr-calc__go{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:16px; font-size:.88rem; color:var(--mut); }
+#pn-dr-peru .dr-calc__go svg{ width:15px; height:15px; fill:none; stroke:var(--g); stroke-width:2; vertical-align:-2px; margin-right:6px; }
+#pn-dr-peru .dr-calc__go a{ font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--g) !important; border-bottom:1px solid currentColor; text-decoration:none; }
+#pn-dr-peru .dr-calc .dr-notes{ color:var(--mut); margin-top:14px; }
+#pn-dr-peru .dr-calc .dr-notes li::marker{ color:var(--g); }
+#pn-dr-peru.is-member .dr-calc__go{ display:none; }
+#pn-dr-peru .dr-h4{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); margin:16px 0 8px; }
+/* v1.4: the recommendation to the Government */
+#pn-dr-peru .dr-an{ position:relative; padding:clamp(26px,4.4vh,46px) 0; color:#F5F1E8; overflow:hidden;
+  background:linear-gradient(rgba(245,241,232,.045) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, rgba(245,241,232,.045) 1px, transparent 1px) 0 0/28px 28px, radial-gradient(90% 70% at 100% 0%, rgba(227,194,88,.12) 0%, transparent 55%), linear-gradient(165deg,#0F4C5C 0%,#0B3D45 45%,#082A30 100%); }
+#pn-dr-peru .dr-rec{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:16px clamp(24px,4vw,56px); align-items:start; }
+#pn-dr-peru .dr-rec__top, #pn-dr-peru .dr-rec__n{ grid-column:1; }
+#pn-dr-peru .dr-rec__m{ grid-column:2; grid-row:1 / span 2; }
+#pn-dr-peru .dr-rec__why{ grid-column:1 / -1; }
+#pn-dr-peru .dr-an__k{ margin:0; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#E3C258; }
+#pn-dr-peru h2.dr-rec__h{ margin:8px 0 0; font-family:var(--hd); font-weight:600; font-size:clamp(2.6rem,5.4vw,4.6rem); line-height:.92; letter-spacing:-.025em; color:#FFFFFF !important; text-shadow:none !important; }
+#pn-dr-peru .dr-rec__lead{ margin:12px 0 0; max-width:34em; font-size:clamp(1rem,1.15vw,1.1rem); line-height:1.5; color:rgba(245,241,232,.82); }
+#pn-dr-peru .dr-rec__n{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+#pn-dr-peru .dr-rec__n li{ padding:12px 12px 11px; border-radius:12px; background:rgba(245,241,232,.06); border:1px solid rgba(245,241,232,.14); }
+#pn-dr-peru .dr-rec__n b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.9rem,2.8vw,2.5rem); line-height:1; color:#FFFFFF; }
+#pn-dr-peru .dr-rec__n li:first-child b{ color:#F0A383; }
+#pn-dr-peru .dr-rec__n span{ display:block; margin-top:5px; font-size:.8rem; line-height:1.35; color:rgba(245,241,232,.74); }
+#pn-dr-peru .dr-rec__n span a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+#pn-dr-peru .dr-rec__n b.is-lk i{ display:inline-block; width:64%; height:.62em; border-radius:6px; background:linear-gradient(90deg, rgba(245,241,232,.4), rgba(245,241,232,.12)); filter:blur(3px); vertical-align:middle; }
+#pn-dr-peru .dr-rec__m{ margin:0; padding:0; list-style:none; counter-reset:mv; display:grid; gap:8px; }
+#pn-dr-peru .dr-rec__m li{ position:relative; padding:14px 16px 14px 62px; border-radius:14px; background:rgba(8,42,48,.55); border:1px solid rgba(227,194,88,.22); counter-increment:mv; }
+#pn-dr-peru .dr-rec__m li::before{ content:"0" counter(mv); position:absolute; left:16px; top:13px; font-family:var(--hd); font-weight:700; font-size:1.5rem; line-height:1; color:#E3C258; }
+#pn-dr-peru .dr-rec__m b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.15rem,1.6vw,1.4rem); line-height:1.1; color:#FFFFFF; }
+#pn-dr-peru .dr-rec__m span{ display:block; margin-top:5px; font-size:.9rem; line-height:1.5; color:rgba(245,241,232,.84); }
+#pn-dr-peru .dr-rec__why{ padding:12px 16px; border-radius:12px; border:1px dashed rgba(245,241,232,.22); }
+#pn-dr-peru .dr-rec__lk{ display:flex; align-items:center; gap:8px; margin:0; font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#E3C258; }
+#pn-dr-peru .dr-rec__lk::before{ content:""; flex:none; width:10px; height:12px; border:1.6px solid currentColor; border-radius:2px 2px 3px 3px; box-shadow:0 -5px 0 -2.6px currentColor; }
+#pn-dr-peru .dr-rec__wh{ margin:0; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#E3C258; }
+#pn-dr-peru .dr-rec__w{ margin:6px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 28px; }
+#pn-dr-peru .dr-rec__w li{ font-size:.86rem; line-height:1.45; color:rgba(245,241,232,.84); }
+#pn-dr-peru .dr-rec__w b{ color:#FFFFFF; font-weight:700; }
+#pn-dr-peru .dr-rec__s{ margin:8px 0 0; font-size:.7rem; line-height:1.45; color:rgba(245,241,232,.5); }
+#pn-dr-peru .dr-an__go{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:18px; }
+#pn-dr-peru .dr-an__go span{ font-size:.74rem; color:rgba(245,241,232,.55); }
+#pn-dr-peru .dr-an__go .st-btn.is-line{ color:#F5F1E8; border-color:rgba(245,241,232,.5); }
+#pn-dr-peru .dr-signin.is-light{ color:#F5F1E8; }
+#pn-dr-peru.is-member .dr-an__go .dr-signin, #pn-dr-peru.is-member .dr-an__go .dr-joinbtn{ display:none; }
+#pn-dr-peru.is-member .dr-rec__why{ border-style:solid; background:rgba(245,241,232,.04); }
+@media (max-width:900px){
+  #pn-dr-peru .dr-rec{ grid-template-columns:minmax(0,1fr); }
+  #pn-dr-peru .dr-rec__w{ grid-template-columns:minmax(0,1fr); }
+  #pn-dr-peru .dr-rec__top, #pn-dr-peru .dr-rec__n, #pn-dr-peru .dr-rec__m, #pn-dr-peru .dr-rec__why{ grid-column:1; grid-row:auto; }
+}
+@media (max-width:640px){
+  #pn-dr-peru .dr-an__k{ font-size:.64rem; letter-spacing:.14em; }
+  #pn-dr-peru .dr-rec__n{ gap:6px; }
+  #pn-dr-peru .dr-rec__n li{ padding:10px 9px; }
+  #pn-dr-peru .dr-rec__n span{ font-size:.72rem; }
+  #pn-dr-peru .dr-rec__m li{ padding:12px 13px 12px 50px; }
+  #pn-dr-peru .dr-rec__m li::before{ left:13px; font-size:1.25rem; }
+  #pn-dr-peru .dr-rec__m span{ font-size:.86rem; }
+}
+@media (max-width:900px){
+  #pn-dr-peru .dr-sets, #pn-dr-peru .dr-unc{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:720px){
+  #pn-dr-peru .dr-t tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; width:auto; }
+  #pn-dr-peru .dr-t tr.st-d td:nth-child(2){ grid-row:1; grid-column:2; text-align:right; }
+  #pn-dr-peru .dr-t tr.st-d td:nth-child(3){ grid-row:2; grid-column:2; text-align:right; }
+  #pn-dr-peru .dr-t tr.st-d td:nth-child(4){ grid-row:2; grid-column:1; width:auto; }
+  #pn-dr-peru #dr-al-t tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; text-align:left; }
+  #pn-dr-peru #dr-al-t tr.st-d td:nth-child(3){ grid-row:1; grid-column:2; }
+  #pn-dr-peru #dr-al-t tr.st-d td:nth-child(4){ grid-row:3; grid-column:1 / -1; }
+  #pn-dr-peru #dr-ll-t tr.st-d td:nth-child(2){ grid-row:2; grid-column:1 / -1; text-align:left; }
+  #pn-dr-peru #dr-ll-t tr.st-d td:nth-child(3){ grid-row:3; grid-column:1; text-align:left; }
+  #pn-dr-peru #dr-ll-t tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; text-align:right; }
+  #pn-dr-peru #dr-ll-t tr.st-d td:nth-child(1) .st-sm{ display:none; }
+  #pn-dr-peru tr.st-lock, #pn-dr-peru tr.st-lock td{ display:block; width:auto; }
+  #pn-dr-peru .st-lockrow p{ flex:1 1 100%; min-width:0; white-space:normal; line-height:1.45; }
+  #pn-dr-peru .st-lockrow p b{ display:block; margin:0 0 4px; }
+  #pn-dr-peru tr.dr-ghost, #pn-dr-peru tr.dr-ghost td{ display:block; }
+  #pn-dr-peru tr.dr-ghost td{ padding:12px 18px; border-bottom:0; }
+  #pn-dr-peru .dr-tools{ gap:8px; }
+  #pn-dr-peru .dr-tools .st-tools{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; max-width:100%; }
+  #pn-dr-peru .dr-sets{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  #pn-dr-peru .dr-sets li{ flex:0 0 72%; scroll-snap-align:start; }
+  #pn-dr-peru .dr-sum, #pn-dr-peru .dr-unc{ grid-template-columns:1fr; }
+  #pn-dr-peru .dr-rt ul{ gap:8px; }
+  #pn-dr-peru .dr-rt li{ padding:10px 10px 10px; }
+  #pn-dr-peru .dr-rt__a{ font-size:.6rem; letter-spacing:.12em; padding-right:0; min-height:2.5em; }
+  #pn-dr-peru .dr-rt__o{ display:none; }
+  #pn-dr-peru .dr-rt__r{ flex-direction:column; align-items:flex-start; }
+  #pn-dr-peru .dr-rt__r em{ font-size:.6rem; letter-spacing:.08em; padding:2px 7px 1px; }
+  #pn-dr-peru .dr-rt__d{ font-size:.74rem; }
+  #pn-dr-peru .dr-rt__s{ position:static; display:inline-block; margin-top:6px; font-size:.6rem; }
+  #pn-dr-peru .dr-calc__figs{ grid-template-columns:1fr; }
+  #pn-dr-peru .dr-calc__figs div + div{ border-left:0; padding-left:0; border-top:1px solid var(--hair); }
+  #pn-dr-peru .dr-calc__figs div{ padding:12px 0 10px; }
+}
+</style>
+
+<div id="pn-dr-peru" data-members="dr-peru">
+
+  <header class="st-top">
+    <canvas class="st-wave" aria-hidden="true"></canvas>
+    <div class="st-in">
+      <nav class="st-crumbs" aria-label="Perfect Nations data"><b>Perfect Nations data</b><a class="st-chip" href="https://perfectnations.com/blueprints/peru/">The Peru Blueprint</a><span class="st-chip" aria-current="page">Perfect Peru</span><a class="st-chip" href="https://perfectnations.com/pipeline/">Pipeline</a><a class="st-chip" href="https://perfectnations.com/league-tables/">League Tables</a><a class="st-chip" href="https://perfectnations.com/state-of-nations/">State of Nations</a></nav>
+      <div class="st-prof">
+        <div class="st-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="28" rx="3"/><circle cx="24" cy="23" r="7"/><path d="M24 16v-3M24 33v-3M17 23h-3M34 23h-3M12 37v4M36 37v4"/></svg></div>
+        <div>
+          <p class="st-eb">Perfect Nations Design Studio &#183; For those who will design and finance Peru</p>
+          <h1 class="st-h1">Perfect Peru</h1>
+          <p class="st-line">Who already finances Peru, what the BASE standards cost, what the nation owns and the next deal.</p>
+          <p class="st-lead">Four rooms, every line with its source: the capital already committed, the Living Line standard by standard, the asset ledger and the PN Pipeline. The first lines are free; Co-Designers open every line, with the spreadsheet to download.</p>
+        </div>
+      </div>
+      
+      <div class="st-kpis"><div class="st-kpi"><b>12</b><span>lines of capital already committed, each with its source</span></div><div class="st-kpi"><b>7</b><span>standards on the Living Line, with the cost and the Gap for each</span></div><div class="st-kpi"><b>39</b><span>assets in the asset ledger, in 8 classes</span></div><div class="st-kpi"><b>11</b><span>deals for Peru in the PN Pipeline</span></div></div>
+      <p class="st-asof">Record as of 9 December 2026. Each amount as its source states it. Not investment advice.</p>
+    </div>
+  </header>
+
+  <nav class="st-tabs" aria-label="The rooms">
+    <div class="st-in"><a class="st-tab" href="#dr-cap">Capital committed<em>12</em></a><a class="st-tab" href="#dr-ll">The Living Line<em>7</em></a><a class="st-tab" href="#dr-al">The Asset Ledger<em>39</em></a><a class="st-tab" href="#dr-pl">The PN Pipeline<em>11</em></a></div>
+  </nav>
+
+  <section class="dr-an" id="dr-an" aria-labelledby="dr-an-h">
+    <div class="st-in">
+      <div class="dr-rec"></div>
+      <div class="dr-an__go"><a class="st-btn is-gold dr-joinbtn" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="st-btn is-line dr-joinbtn" href="https://perfectnations.com/contact/?about=nations-access&amp;country=Peru">Request an invitation</a><a class="dr-signin is-light" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fperu%2Fdata-room%2F">Sign in</a><span>A Perfect Nations reading of sourced figures. Not investment advice.</span></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="dr-cap" aria-labelledby="dr-cap-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Room 1 &#183; Capital already committed</p>
+          <h2 class="st-h2" id="dr-cap-h">Who already finances Peru.</h2>
+          <p class="st-sub">12 lines from the capital instruments register: loans, bonds, guarantees, debt conversions, funds and grants, each with its funders and its source.</p>
+        </div>
+      </div>
+      <div class="dr-tools">
+        <div class="st-tools" role="group" aria-label="Filter the capital by who provides it" data-room="cap"><button type="button" class="st-f" data-f="all" aria-pressed="true">All<em>12</em></button><button type="button" class="st-f" data-f="multi" aria-pressed="false">Development banks<em>3</em></button><button type="button" class="st-f" data-f="govt" aria-pressed="false">The Government<em>2</em></button><button type="button" class="st-f" data-f="bilat" aria-pressed="false">Partner governments<em>2</em></button><button type="button" class="st-f" data-f="regional" aria-pressed="false">Regional<em>4</em></button><button type="button" class="st-f" data-f="private" aria-pressed="false">Private capital<em>1</em></button></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t dr-t" id="dr-cap-t">
+          <thead><tr><th>Instrument</th><th class="n">Amount</th><th>Status</th><th>Funders</th></tr></thead>
+          <tbody>
+            <tr class="st-empty" hidden><td colspan="4">No line of that kind on record.</td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n></span> lines of capital already committed to Peru, with their terms, funders and sources.</p><div class="dr-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="dr-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fperu%2Fdata-room%2F">Sign in</a></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span data-note="cap"></span><button type="button" class="dr-dl" data-dl="cap" hidden>Download the spreadsheet</button><span>Amounts as each source states them, in their own currencies.</span></div>
+    </div>
+  </section>
+
+  <section class="st-band" id="dr-ll" aria-labelledby="dr-ll-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Room 2 &#183; The Living Line</p>
+          <h2 class="st-h2" id="dr-ll-h">What the BASE standards cost.</h2>
+          <p class="st-sub">The Living Line: the basic standard of living every citizen should stand above: food, water, shelter, energy, education, health and livelihood. Where Peru stands on each, and what it would cost to bring every citizen above it.</p>
+        </div>
+      </div>
+      <div class="dr-calc" data-calc>
+        <div class="dr-calc__top"><p class="dr-calc__k">A Perfect Nations calculation</p><span class="st-kind is-est">Estimate</span></div>
+        <h3 class="dr-calc__h">The Living Line for Peru, in sum.</h3>
+        <div class="dr-calc__figs" aria-label="Open to Co-Designers">
+          <div><b><i></i></b><span>a person a year: the cost of the BASE standards for one citizen</span></div>
+          <div><b><i></i></b><span>a year: the price of the Living Line for every citizen</span></div>
+          <div><b><i></i></b><span>a year at most: the Gap</span></div>
+        </div>
+        <p class="dr-calc__go"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>The price of the Living Line for Peru and the Gap, with the method and every source, open to Co-Designers.</span><a href="https://perfectnations.com/membership/">Join</a><a class="dr-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fperu%2Fdata-room%2F">Sign in</a></p>
+      </div>
+      <div class="st-tw">
+        <table class="st-t dr-t" id="dr-ll-t">
+          <thead><tr><th>Standard</th><th>Where Peru stands</th><th>Cost a person a year</th><th class="n">The Gap a year</th></tr></thead>
+          <tbody>
+            <tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Co-Designers</b>The cost of each standard, the price of the Living Line for Peru and the Gap, with the method and every source.</p><div class="dr-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="dr-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fperu%2Fdata-room%2F">Sign in</a></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span>Coverage as each source publishes it.</span><button type="button" class="dr-dl" data-dl="ll" hidden>Download the spreadsheet</button><span>The cost and the Gap are a Perfect Nations estimate.</span></div>
+    </div>
+  </section>
+
+  <section class="st-band alt" id="dr-al" aria-labelledby="dr-al-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Room 3 &#183; The Asset Ledger</p>
+          <h2 class="st-h2" id="dr-al-h">What Peru owns.</h2>
+          <p class="st-sub">39 assets in eight classes, including what no conventional balance sheet counts: land, minerals, water, coast and ocean, energy, natural capital, institutions and people.</p>
+        </div>
+      </div>
+      <div class="dr-tools">
+        <div class="st-tools" role="group" aria-label="Filter the asset ledger by class" data-room="al"><button type="button" class="st-f" data-f="all" aria-pressed="true">All<em>39</em></button><button type="button" class="st-f" data-f="land" aria-pressed="false">Land<em>5</em></button><button type="button" class="st-f" data-f="minerals-and-hydrocarbons" aria-pressed="false">Minerals and hydrocarbons<em>8</em></button><button type="button" class="st-f" data-f="water" aria-pressed="false">Water<em>5</em></button><button type="button" class="st-f" data-f="coast-and-ocean" aria-pressed="false">Coast and ocean<em>4</em></button><button type="button" class="st-f" data-f="energy" aria-pressed="false">Energy<em>2</em></button><button type="button" class="st-f" data-f="forest-and-natural-capital" aria-pressed="false">Forest and natural capital<em>3</em></button><button type="button" class="st-f" data-f="institutions" aria-pressed="false">Institutions<em>5</em></button><button type="button" class="st-f" data-f="people" aria-pressed="false">People<em>7</em></button></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t dr-t" id="dr-al-t">
+          <thead><tr><th>Asset</th><th>Figure</th><th>Year</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr class="st-empty" hidden><td colspan="4">No asset of that class on record.</td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n></span> assets in the asset ledger, with what the balance sheet does not count and what is still to be confirmed.</p><div class="dr-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="dr-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fperu%2Fdata-room%2F">Sign in</a></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dr-more" data-more="al"></div>
+      <div class="st-foot"><span data-note="al"></span><button type="button" class="dr-dl" data-dl="al" hidden>Download the spreadsheet</button><span>Primary sources only; where two disagree, both are shown.</span></div>
+    </div>
+  </section>
+
+  <section class="st-band" id="dr-pl" aria-labelledby="dr-pl-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">Room 4 &#183; The PN Pipeline</p>
+          <h2 class="st-h2" id="dr-pl-h">The next deal, and what to price it against.</h2>
+          <p class="st-sub">The development finance deals coming to market for Peru and what it has closed. Every nation&#8217;s deals are in <a href="https://perfectnations.com/pipeline/">the PN Pipeline</a>.</p>
+        </div>
+      </div>
+      <ul class="dr-sets"><li><b>1</b><i>Coming to market</i>Announced or approved for Peru and not yet closed.</li><li><b>10</b><i>Peru, closed</i>What Peru has closed, 2021 to 2026, with the terms each source publishes.</li></ul>
+      <div class="dr-tools">
+        <div class="st-tools" role="group" aria-label="Filter the PN Pipeline by set" data-room="pl"><button type="button" class="st-f" data-f="all" aria-pressed="true">All<em>11</em></button><button type="button" class="st-f" data-f="c" aria-pressed="false">Coming to market<em>1</em></button><button type="button" class="st-f" data-f="b" aria-pressed="false">Peru, closed<em>10</em></button></div>
+      </div>
+      <div class="st-tw">
+        <table class="st-t dr-t" id="dr-pl-t">
+          <thead><tr><th>Deal</th><th class="n">Amount</th><th>Status</th><th>Structure and funders</th></tr></thead>
+          <tbody>
+            <tr class="st-empty" hidden><td colspan="4">No deal in that set on record.</td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="dr-ghost" aria-hidden="true"><td colspan="4"><span></span><span></span><span></span><span></span></td></tr>
+            <tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n></span> deals, with the terms each source publishes and an alert the day a deal for Peru moves.</p><div class="dr-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="dr-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fblueprints%2Fperu%2Fdata-room%2F">Sign in</a></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="st-foot"><span data-note="pl"></span><button type="button" class="dr-dl" data-dl="pl" hidden>Download the spreadsheet</button><span>Read by the rules of the PN Pipeline. Not investment advice.</span></div>
+    </div>
+    <script type="application/json" id="dr-data">{"cap":[["govt","<span class=\"st-dn\"><a href=\"https://elperuano.pe/noticia/308775-mef-realizo-una-operacion-exitosa-emitio-bonos-globales-por-us-4500-mllns\" target=\"_blank\" rel=\"noopener\">Sustainable global bonds, 12 and 30 years<\/a><\/span><span class=\"st-sm\">Ministry of Economy and Finance &#183; announced 10 November 2026 &#183; coupons of 6.06% (12 years) and 6.45% (30 years) &#183; spreads of 42 and 40 basis points &#183; under the Sustainable Bond Framework of Peru, approved May 2026<\/span>","<span class=\"st-amt\">$4.5bn<\/span>","<span class=\"st-stat\">Issued<\/span>","<span class=\"st-by\">Republic of Peru &#183; Ministry of Economy and Finance<\/span>","https://elperuano.pe/noticia/308775-mef-realizo-una-operacion-exitosa-emitio-bonos-globales-por-us-4500-mllns"],["govt","<span class=\"st-dn\"><a href=\"https://www.mef.gob.pe/contenidos/deuda_publ/bonos/externos/bonos_globales_062026.pdf\" target=\"_blank\" rel=\"noopener\">Sustainable and social global bonds of 2021<\/a><\/span><span class=\"st-sm\">Ministry of Economy and Finance &#183; outstanding in June 2026 &#183; sustainable bonds of US$2.25bn due 2034 at 3.000% and US$1bn due 2072 at 3.600%, issued 2 November 2021 &#183; social bond of &#8364;1bn due 2036 at 1.950%, issued 17 November 2021<\/span>","<span class=\"st-amt is-plain\"><\/span>","<span class=\"st-stat\">Issued<\/span>","<span class=\"st-by\">Republic of Peru &#183; Ministry of Economy and Finance<\/span>","https://www.mef.gob.pe/contenidos/deuda_publ/bonos/externos/bonos_globales_062026.pdf"],["multi","<span class=\"st-dn\"><a href=\"https://www.worldbank.org/en/news/press-release/2026/07/10/peru-to-strengthen-the-arequipa-colca-tourism-corridor-and-promote-private-investment-and-job-creation-with-world-bank-s\" target=\"_blank\" rel=\"noopener\">Arequipa&#8211;Colca tourism corridor<\/a><\/span><span class=\"st-sm\">World Bank &#183; IBRD loan &#183; approved 9 July 2026 &#183; total cost $97.8M, including $20.6M in counterpart funding &#183; executed by the Regional Government of Arequipa<\/span>","<span class=\"st-amt\">$77.2M<\/span>","<span class=\"st-stat\">Approved<\/span>","<span class=\"st-by\">World Bank<\/span>","https://www.worldbank.org/en/news/press-release/2026/07/10/peru-to-strengthen-the-arequipa-colca-tourism-corridor-and-promote-private-investment-and-job-creation-with-world-bank-s"]],"ll":[["Food","<span class=\"st-dn\">Food<\/span><span class=\"st-sm\">Not food insecure; 41% are moderately or severely food insecure<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:59.0%\"><\/i><\/span><b>59%<\/b><\/span><a class=\"st-src\" href=\"https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=PE\" target=\"_blank\" rel=\"noopener\">FAO, 2023<\/a>",null,null,"https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=PE"],["Water","<span class=\"st-dn\">Water<\/span><span class=\"st-sm\">Safely managed drinking water<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:49.4%\"><\/i><\/span><b>49.4%<\/b><\/span><a class=\"st-src\" href=\"https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=PE\" target=\"_blank\" rel=\"noopener\">WHO/UNICEF, 2024<\/a>",null,null,"https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=PE"],["Shelter","<span class=\"st-dn\">Shelter<\/span><span class=\"st-sm\">City dwellers outside slums; 45.1% live in slums<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:54.9%\"><\/i><\/span><b>54.9%<\/b><\/span><a class=\"st-src\" href=\"https://data.worldbank.org/indicator/EN.POP.SLUM.UR.ZS?locations=PE\" target=\"_blank\" rel=\"noopener\">UN-Habitat, 2022<\/a>",null,null,"https://data.worldbank.org/indicator/EN.POP.SLUM.UR.ZS?locations=PE"],["Energy","<span class=\"st-dn\">Energy<\/span><span class=\"st-sm\">93% cook with clean fuels and technology; 96.5% have electricity<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:93.0%\"><\/i><\/span><b>93%<\/b><\/span><a class=\"st-src\" href=\"https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS?locations=PE\" target=\"_blank\" rel=\"noopener\">World Bank, 2024<\/a>",null,null,"https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS?locations=PE"],["Education","<span class=\"st-dn\">Education<\/span><span class=\"st-sm\">55.6% of children read a simple text by the end of primary school; 2019, dated<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:55.6%\"><\/i><\/span><b>55.6<\/b><\/span><a class=\"st-src\" href=\"https://data.worldbank.org/indicator/SE.LPV.PRIM?locations=PE\" target=\"_blank\" rel=\"noopener\">World Bank, 2019<\/a>",null,null,"https://data.worldbank.org/indicator/SE.LPV.PRIM?locations=PE"],["Health","<span class=\"st-dn\">Health<\/span><span class=\"st-sm\">WHO service coverage index<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:68.0%\"><\/i><\/span><b>68<\/b><\/span><a class=\"st-src\" href=\"https://ourworldindata.org/grapher/universal-health-coverage-index?country=~PER\" target=\"_blank\" rel=\"noopener\">WHO, 2023<\/a>",null,null,"https://ourworldindata.org/grapher/universal-health-coverage-index?country=~PER"],["Livelihood","<span class=\"st-dn\">Livelihood<\/span><span class=\"st-sm\">Above US$8.30 a day; 36.2% live below it<\/span>","<span class=\"st-cov\"><span class=\"st-trk\"><i style=\"width:63.8%\"><\/i><\/span><b>63.8%<\/b><\/span><a class=\"st-src\" href=\"https://data.worldbank.org/indicator/SI.POV.UMIC?locations=PE\" target=\"_blank\" rel=\"noopener\">World Bank, 2024<\/a>",null,null,"https://data.worldbank.org/indicator/SI.POV.UMIC?locations=PE"]],"al":[["land","<span class=\"st-dn\">Land area<\/span><span class=\"st-sm\">Land<\/span>","<span class=\"dr-fig\">1,280,000 km&#178;<\/span>","<span class=\"st-stat\">2024<\/span>","<a class=\"st-src\" href=\"https://data.worldbank.org/indicator/AG.LND.TOTL.K2?locations=PE\" target=\"_blank\" rel=\"noopener\">World Bank, Land area (sq. km) (AG.LND.TOTL.K2)<\/a>","https://data.worldbank.org/indicator/AG.LND.TOTL.K2?locations=PE"],["land","<span class=\"st-dn\">Agricultural land<\/span><span class=\"st-sm\">Land<\/span>","<span class=\"dr-fig\">19.0% of land<\/span>","<span class=\"st-stat\">2024<\/span>","<a class=\"st-src\" href=\"https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=PE\" target=\"_blank\" rel=\"noopener\">World Bank, Agricultural land (% of land area) (AG.LND.AGRI.ZS)<\/a>","https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=PE"],["land","<span class=\"st-dn\">Arable land<\/span><span class=\"st-sm\">Land<\/span>","<span class=\"dr-fig\">3.1% of land<\/span>","<span class=\"st-stat\">2024<\/span>","<a class=\"st-src\" href=\"https://data.worldbank.org/indicator/AG.LND.ARBL.ZS?locations=PE\" target=\"_blank\" rel=\"noopener\">World Bank, Arable land (% of land area) (AG.LND.ARBL.ZS)<\/a>","https://data.worldbank.org/indicator/AG.LND.ARBL.ZS?locations=PE"]],"pl":[["c","<span class=\"st-dn\"><a href=\"https://www.worldbank.org/en/news/press-release/2026/07/10/peru-to-strengthen-the-arequipa-colca-tourism-corridor-and-promote-private-investment-and-job-creation-with-world-bank-s\" target=\"_blank\" rel=\"noopener\">Arequipa&#8211;Colca tourism corridor<\/a><\/span><span class=\"st-sm\">World Bank &#183; IBRD loan &#183; approved 9 July 2026 &#183; total cost $97.8M, including $20.6M in counterpart funding &#183; executed by the Regional...<\/span>","<span class=\"st-amt\">$77.2M<\/span>","<span class=\"st-stat\">Approved<\/span><span class=\"st-sm\">Jul 2026<\/span>","<span class=\"st-kind\">Development bank loans<\/span><span class=\"st-by\">World Bank<\/span>","https://www.worldbank.org/en/news/press-release/2026/07/10/peru-to-strengthen-the-arequipa-colca-tourism-corridor-and-promote-private-investment-and-job-creation-with-world-bank-s"],["b","<span class=\"st-dn\"><a href=\"https://elperuano.pe/noticia/308775-mef-realizo-una-operacion-exitosa-emitio-bonos-globales-por-us-4500-mllns\" target=\"_blank\" rel=\"noopener\">Sustainable global bonds, 12 and 30 years<\/a><\/span><span class=\"st-sm\">Ministry of Economy and Finance &#183; announced 10 November 2026 &#183; coupons of 6.06% (12 years) and 6.45% (30 years) &#183; spreads of 42 and 40...<\/span>","<span class=\"st-amt\">$4.5bn<\/span>","<span class=\"st-stat\">Issued<\/span><span class=\"st-sm\">Nov 2026<\/span>","<span class=\"st-kind\">GSS+ bonds<\/span><span class=\"st-by\">Republic of Peru &#183; Ministry of Economy and Finance<\/span>","https://elperuano.pe/noticia/308775-mef-realizo-una-operacion-exitosa-emitio-bonos-globales-por-us-4500-mllns"],["b","<span class=\"st-dn\"><a href=\"https://idbinvest.org/en/projects/banco-interamericano-de-finanzas-subordinated-bond-boost-green-portfolio-peru\" target=\"_blank\" rel=\"noopener\">BanBif subordinated green bonds, with IDB Invest<\/a><\/span><span class=\"st-sm\">announced by IDB Invest 21 January 2026 &#183; signed 16 December 2025 &#183; approved 24 November 2025 (IDB Invest project 15638-01) &#183; private...<\/span>","<span class=\"st-amt\">USD $ 40,000,000<\/span>","<span class=\"st-stat\">Signed<\/span><span class=\"st-sm\">Jan 2026<\/span>","<span class=\"st-kind\">GSS+ bonds<\/span><span class=\"st-by\">IDB Invest &#183; BanBif<\/span>","https://idbinvest.org/en/projects/banco-interamericano-de-finanzas-subordinated-bond-boost-green-portfolio-peru"]],"cnt":{"cap":{"all":12,"govt":2,"multi":3,"regional":4,"bilat":2,"private":1},"al":{"all":39,"land":5,"minerals-and-hydrocarbons":8,"water":5,"coast-and-ocean":4,"energy":2,"forest-and-natural-capital":3,"institutions":5,"people":7},"pl":{"all":11,"c":1,"b":10}}}</script>
+  </section>
+
+  <section class="st-close" aria-labelledby="st-close-h">
+    <div class="st-in">
+      <div>
+        <p class="st-eb">For banks, funds, ministries and missions</p>
+        <h2 id="st-close-h">Finance Peru.</h2>
+        <p class="st-cl">Co-Designers open all of Perfect Peru, with the spreadsheets and an alert the day a deal moves. Ministries and agencies of the Government of Peru join as Co-Designers, free, by invitation.</p>
+      </div>
+      <div class="st-cta">
+        <a class="st-btn is-gold dr-joinbtn" href="https://perfectnations.com/membership/">Become a Co-Designer</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/contact/?about=nations-access&amp;country=Peru">Request an invitation</a>
+        <a class="st-btn is-line" href="https://perfectnations.com/blueprints/peru/">Open the Peru Blueprint</a>
+      </div>
+    </div>
+  </section>
+
+<script><!--
+(function () {
+  var root = document.getElementById('pn-dr-peru');
+  if (!root) { return; }
+  var LIMIT = 3;
+  var LOCK = '<span class="dr-lk" role="img" aria-label="Open to Co-Designers"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><i></i></span>';
+  function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
+  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  var D = null, full = false, canDl = false, drawers = [];
+  try { var dn = document.getElementById('dr-data'); if (dn) { D = JSON.parse(dn.textContent); } } catch (e) { D = null; }
+  if (!D) { return; }
+  /* one row: [filter, cell 1, cell 2, cell 3, cell 4, source]; an empty cell in the Living Line is locked */
+  function row(r, key) {
+    var c = [r[1], r[2], r[3], r[4]].map(function (v) { return v === null || v === undefined ? LOCK : v; });
+    return '<tr class="st-d"><td>' + c[0] + '</td><td' + (key === 'cap' || key === 'pl' ? ' class="n"' : '') + '>' + c[1] + '</td><td>' + c[2] + '</td><td' + (key === 'll' ? ' class="n"' : '') + '>' + c[3] + '</td></tr>';
+  }
+  function Room(key) {
+    var t = document.getElementById('dr-' + key + '-t'); if (!t || !D[key]) { return; }
+    var body = t.querySelector('tbody'), lock = t.querySelector('tr.st-lock'), empty = t.querySelector('tr.st-empty');
+    var ghosts = all('tr.dr-ghost', t), note = root.querySelector('[data-note="' + key + '"]'), f = 'all';
+    var lim = key === 'll' ? 99 : LIMIT;
+    function draw() {
+      var n = 0, out = [];
+      D[key].forEach(function (r) {
+        if (f !== 'all' && r[0] !== f) { return; }
+        n += 1; if (full || n <= lim) { out.push(row(r, key)); }
+      });
+      var whole = full ? n : ((D.cnt && D.cnt[key] && D.cnt[key][f]) || n);
+      all('tr.st-d', t).forEach(function (tr) { tr.parentNode.removeChild(tr); });
+      body.insertAdjacentHTML('afterbegin', out.join(''));
+      if (empty) { empty.hidden = out.length > 0 || (!full && whole > 0); }
+      ghosts.forEach(function (g) { g.hidden = full || whole <= out.length; });
+      if (lock && key !== 'll') { lock.hidden = full || whole <= out.length; var c = lock.querySelector('[data-n]'); if (c) { c.textContent = whole.toLocaleString('en-US'); } }
+      if (note) {
+        note.textContent = full ? 'All ' + out.length.toLocaleString('en-US') + (out.length === 1 ? ' line.' : ' lines.')
+          : 'Showing ' + out.length + ' of ' + whole.toLocaleString('en-US') + (whole === 1 ? ' line.' : ' lines.');
+      }
+    }
+    var g = root.querySelector('[data-room="' + key + '"]');
+    if (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) { return; }
+        press(g, b); f = b.getAttribute('data-f') || 'all'; draw();
+      });
+    }
+    draw();
+    drawers.push(draw);
+  }
+  ['cap', 'll', 'al', 'pl'].forEach(Room);
+  /* what members see beyond the tables: the Living Line in sum, what the balance sheet does not count, what is still open */
+  function more() {
+    var ll = root.querySelector('[data-calc]'), al = root.querySelector('[data-more="al"]');
+    /* v1.1: the Perfect Nations calculation, highlighted at the head of Room 2 */
+    if (ll && D.sum) {
+      var figs = ll.querySelector('.dr-calc__figs');
+      if (figs) {
+        figs.removeAttribute('aria-label');
+        figs.innerHTML = D.sum.figs.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+        figs.insertAdjacentHTML('afterend', '<ul class="dr-notes">' + D.sum.notes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>');
+      }
+    }
+    if (al && D.open && D.open.length) {
+      /* v1.8: the asset ledger is the sourced table alone; the summary by class (What no balance sheet counts) is gone */
+      al.innerHTML = '<p class="dr-h4">Still to be confirmed</p><ul class="dr-notes">' + D.open.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    }
+  }
+  /* the spreadsheet: plain text of every line in a room, with its source */
+  function text(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function download(key) {
+    var head = D.heads[key], lines = [head.concat(['Source']).map(cell).join(',')];
+    D[key].forEach(function (r) { lines.push([text(r[1]), text(r[2]), text(r[3]), text(r[4]), r[5] || ''].map(cell).join(',')); });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Perfect Nations - Perfect ' + D.nation + ' - ' + D.names[key] + ' - ' + (D.updated || '') + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
+  }
+  all('.dr-dl').forEach(function (b) { b.addEventListener('click', function () { if (full && canDl) { download(b.getAttribute('data-dl')); } }); });
+  /* members: the whole room, for Deal Makers, verified governments and administrators (Live Pages 1.6) */
+  var signedIn = document.body && document.body.classList.contains('logged-in');
+  if (signedIn) { root.classList.add('is-in'); }
+  if (signedIn && window.fetch) {
+    fetch('/wp-admin/admin-ajax.php?action=pn_members_data&set=' + encodeURIComponent(root.getAttribute('data-members') || ''), { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.data || !j.data.cap) { return; }
+        D = j.data; full = true; canDl = !!j.download;
+        /* v1.8: the nation's own deals only (a room sealed before v1.8 also holds peer deals of other nations) */
+        if (D.pl) { D.pl = D.pl.filter(function (r) { return r[0] === 'c' || r[0] === 'b'; }); }
+        root.classList.add('is-member');
+        all('.dr-dl').forEach(function (b) { b.hidden = !canDl; });
+        drawers.forEach(function (d) { d(); });
+        if (D.an) { all('[data-an]').forEach(function (el) { var h = D.an[el.getAttribute('data-an')]; if (h) { el.innerHTML = h; } }); }
+        more();
+      })
+      .catch(function () {});
+  }
+  /* the tab bar follows the reader */
+  var tabs = all('.st-tab');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) {
+          var id = en.target.id;
+          tabs.forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('href') === '#' + id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    all('.st-band').forEach(function (s) { io.observe(s); });
+  }
+
+  /* the water line: slow contour waves behind the profile */
+  var cv = root.querySelector('.st-wave');
+  if (cv && cv.getContext) {
+    var cx = cv.getContext('2d'), w = 0, h = 0, t0 = 0, run = true, seen = true, raf = 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function size() {
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d); cx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function draw(t) {
+      cx.clearRect(0, 0, w, h);
+      var lines = 18;
+      for (var i = 0; i < lines; i++) {
+        var y0 = h * (0.12 + 0.82 * i / (lines - 1)), a = 6 + i * 0.9, f = 0.006 + i * 0.0003, ph = t * (0.00035 + i * 0.00002) + i * 0.6;
+        cx.beginPath();
+        for (var x = 0; x <= w; x += 8) {
+          var y = y0 + Math.sin(x * f + ph) * a + Math.sin(x * f * 2.3 - ph * 1.4) * a * 0.35;
+          if (x === 0) { cx.moveTo(x, y); } else { cx.lineTo(x, y); }
+        }
+        cx.strokeStyle = i % 4 === 0 ? 'rgba(227,194,88,' + (0.32 - i * 0.008) + ')' : 'rgba(245,241,232,' + (0.10 - i * 0.003) + ')';
+        cx.lineWidth = i % 4 === 0 ? 1.2 : 1;
+        cx.stroke();
+      }
+      /* the lines fade to clear at their left edge, so the Earthrise ground shows through unchanged (Preeti Sinha,
+         Founder, 6 Dec 2026: "Make it a uniform color"). They were painted over in flat Earthrise, which showed as a
+         lighter panel with a straight edge on the deeper ground. */
+      cx.globalCompositeOperation = 'destination-out';
+      var g = cx.createLinearGradient(0, 0, w * 0.45, 0);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, w * 0.45, h);
+      cx.globalCompositeOperation = 'source-over';
+    }
+    function loop(t) { if (!run || !seen) { raf = 0; return; } draw(t); raf = requestAnimationFrame(loop); }
+    function go() { if (!raf && run && seen && !still) { raf = requestAnimationFrame(loop); } }
+    size(); draw(0);
+    window.addEventListener('resize', function () { size(); draw(performance.now()); });
+    document.addEventListener('visibilitychange', function () { run = !document.hidden; go(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }).observe(cv);
+    }
+    go();
+  }
+})();
+//--></script>
+</div>

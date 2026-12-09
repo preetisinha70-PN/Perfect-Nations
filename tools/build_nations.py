@@ -1832,7 +1832,9 @@ def dataroom_formal(d, p, flagship=False):
             elif t == 'The Asset Ledger' and n_al:
                 c = '%d assets' % n_al
             elif t == 'The PN Pipeline' and (n_c or n_b or n_p):
-                s = 'What is coming to market for %s, what has closed, and peer deals' % name
+                # Data Rooms v1.8 (#530): a room holds the nation's own deals only, so "peer deals" is said only where a room still has them
+                s = ('What is coming to market for %s, what has closed, and peer deals' if n_p else
+                     'What is coming to market for %s, and what has closed') % name
                 # the Data Room's own headline: the deals for the nation (coming and closed), then the peer deals
                 c = ' · '.join(x for x in ['%d deals' % (n_c + n_b) if (n_c + n_b) else '',
                                                  '%d peer deals' % n_p if n_p else ''] if x)

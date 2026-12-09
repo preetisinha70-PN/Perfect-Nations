@@ -2376,6 +2376,13 @@
       "title": "Perfect Cambodia · Perfect Nations Design Studio (root pn-dr-cambodia): the capital already committed (28 lines), the Living Line (7 standards, priced), the asset ledger (54 lines) and the PN Pipeline (41 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-cambodia.sealed.json, members set dr-cambodia). Built by tools/build_data_room.py from data/cambodia.json and the locked private input (data/vault/private/cambodia.json.enc).",
       "url": "https://perfectnations.com/blueprints/cambodia/data-room/",
       "virtual": true
+    },
+    "pn-dr-peru": {
+      "file": "pages/data-room-peru.html",
+      "version": "1.8",
+      "title": "Perfect Peru · Perfect Nations Design Studio (root pn-dr-peru): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (39 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-peru.sealed.json, members set dr-peru). Built by tools/build_data_room.py from data/peru.json and the locked private input (data/vault/private/peru.json.enc).",
+      "url": "https://perfectnations.com/blueprints/peru/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2904,6 +2911,21 @@
         6
       ],
       "about": "The whole of Perfect Cambodia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-peru": {
+      "file": "data/vault/dr-peru.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Peru. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
