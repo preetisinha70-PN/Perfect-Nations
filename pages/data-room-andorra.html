@@ -1,10 +1,13 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE DATA ROOM - Andorra - v1.7 - 2026-12-07
+PERFECT NATIONS - THE DATA ROOM - Andorra - v1.8 - 2026-12-09
 Served live from GitHub (pages/data-room-andorra.html) by the Perfect Nations Live Pages plugin on
 /blueprints/andorra/data-room/, in place of the Custom HTML block whose root id is pn-dr-andorra. BUILT by
 tools/build_data_room.py from src/data-room.html, the design of src/standard.html, the nation file
 (data/andorra.json), the PN Pipeline rules and the nation's private Data Room input (kept in the claude.ai Project as
 data-rooms/andorra.json, never committed in plain form); do not edit the built file.
+v1.8 (9 Dec 2026), Preeti Sinha, Founder and Chief Designer: "Yes drop the summary and keep only the sourced table of
+  assets in each Data room". Room 3, the asset ledger, shows the sourced table alone: the summary by class, What no
+  balance sheet counts, which repeated the table's figures, is gone. Still to be confirmed stays under the table.
 v1.0 (3 Dec 2026), Preeti Sinha, Founder: the Data Room promised on the blueprint, in four rooms: the capital already
   committed, the Living Line (the cost of each standard and the Gap), the asset ledger and the PN Pipeline (the deals
   coming to market and the comparable deals to price the next one against). Anyone sees the first three lines of each
@@ -661,10 +664,9 @@ body.admin-bar #pn-dr-andorra .st-tabs{ top:32px; } /* phones: the admin bar is 
         figs.insertAdjacentHTML('afterend', '<ul class="dr-notes">' + D.sum.notes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>');
       }
     }
-    if (al && D.unc) {
-      al.innerHTML = '<p class="dr-h4">What no balance sheet counts</p><div class="dr-unc">' +
-        D.unc.map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div>' +
-        (D.open && D.open.length ? '<p class="dr-h4">Still to be confirmed</p><ul class="dr-notes">' + D.open.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '');
+    if (al && D.open && D.open.length) {
+      /* v1.8: the asset ledger is the sourced table alone; the summary by class (What no balance sheet counts) is gone */
+      al.innerHTML = '<p class="dr-h4">Still to be confirmed</p><ul class="dr-notes">' + D.open.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     }
   }
   /* the spreadsheet: plain text of every line in a room, with its source */
