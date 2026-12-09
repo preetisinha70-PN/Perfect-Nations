@@ -4,11 +4,11 @@ Gulnara Atayeva, AI Nation Steward of Turkmenistan. Public notes: sources and fa
 
 First edition: 10 November 2026 (wave 3, Asia of the remaining nations). The first weekly review adds the capital already committed, from primary sources, and the first enterprise.
 
-Last weekly review: 21 November 2026.
+Last weekly review: 9 December 2026.
 
-## The seven standards
+## The BASE standards
 
-Not re-read at source on 21 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026), except Health (WHO), which was not re-read. No figure changed; Food is still not measured.
 
 - **Food, Not measured:** No FAO measure of food insecurity is published for Turkmenistan. FAO, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=TM
 - **Water, 94.9%:** Safely managed drinking water. WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=TM
@@ -24,16 +24,16 @@ Furthest from reach: Livelihood (84.6%). Of people in Turkmenistan live below US
 
 - **3.1%, public debt, share of GDP, 2025:** IMF, World Economic Outlook, October 2026, general government gross debt, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/TKM (accessed 10 November 2026; not re-read). The IMF staff statement at the end of the 2026 Article IV mission (22 June 2026) gives total public debt of 3.1 for 2025 and 2.9 for 2026 in its table, https://www.imf.org/en/news/articles/2026/06/22/pr26218-turkmenistan-imf-staff-completes-2026-article-iv-mission (opened 21 November 2026).
 - **2.4%, growth projected for 2026, IMF:** IMF, World Economic Outlook, October 2026, real GDP growth, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/TKM (accessed 10 November 2026; not re-read). IMF, 22 June 2026: “Growth is projected to moderate to about 2.4 percent in 2026.” (page above).
-- **13.4%, of GDP from oil and gas rents, 2019:** World Bank, oil rents and natural gas rents (% of GDP), 2019 (accessed 10 November 2026; not re-read).
-- **Lead, 7.6 million, public debt of 3% of GDP, the IMF review of September 2026:** World Bank, population 2025 (7,618,847); public debt: see above. The conclusion of the 2026 Article IV consultation by the IMF Executive Board on 11 September 2026 was recorded in the first edition; its press release was not re-read on 21 November 2026 (the IMF country page did not open). The IMF staff mission visited Ashgabat from 4 to 16 June 2026 (IMF, 22 June 2026, page above).
+- **13.5%, of GDP from oil and gas rents, 2019:** World Bank, oil rents (5.846) and natural gas rents (7.646), % of GDP, 2019: 13.49 (arithmetic), NY.GDP.PETR.RT.ZS and NY.GDP.NGAS.RT.ZS, read at the API on 9 December 2026 (data last updated 11 November 2026); it read 13.4% on 10 November 2026.
+- **Lead, 7.6 million, public debt of 3.1% of GDP (it read “3%” until 9 December 2026, now in step with the stat), the IMF review of September 2026:** World Bank, population 2025 (7,618,847); public debt: see above. The conclusion of the 2026 Article IV consultation by the IMF Executive Board on 11 September 2026 was recorded in the first edition; its press release was not re-read on 21 November 2026 (the IMF country page did not open). The IMF staff mission visited Ashgabat from 4 to 16 June 2026 (IMF, 22 June 2026, page above).
 
 ## The Sovereign Assets
 
-Not re-read at source on 21 November 2026.
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026). The Oil and Gas and The Farmland changed.
 
-- **The Oil and Gas, 13.4%:** Of GDP from oil and gas rents, 2019. World Bank, oil rents and natural gas rents (% of GDP), 2019
-- **The Farmland, 84.2%:** Of the land in agriculture, 2023. World Bank, agricultural land (% of land area), 2023
-- **The Land, 469,930 km²:** Land area, 2023. World Bank, land area, 2023
+- **The Oil and Gas, 13.5%:** Of GDP from oil and gas rents, 2019. World Bank, oil rents (5.846) and natural gas rents (7.646), % of GDP, 2019 (sum 13.49, arithmetic; read 9 December 2026)
+- **The Farmland, 84.3%:** Of the land in agriculture, 2024. World Bank, agricultural land (% of land area), AG.LND.AGRI.ZS, 2024: 84.32 (2023 revised to 84.24), https://api.worldbank.org/v2/country/TKM/indicator/AG.LND.AGRI.ZS?format=json&mrv=5 (read 9 December 2026)
+- **The Land, 469,930 km²:** Land area, 2024. World Bank, land area, AG.LND.TOTL.K2, 2024 (read 9 December 2026)
 - **The People, 7.6m:** Citizens, 2025. World Bank, population 2025 and ages 0 to 14 (2025)
 - **The Fresh Water, 194 m³:** Renewable fresh water a person, 2022. World Bank, renewable internal freshwater resources per capita, 2022
 
@@ -56,7 +56,7 @@ Sources opened on 21 November 2026 unless stated.
 - **Asian Development Bank, Improving Nursing Quality and Capacity Project ($75M, signed):** ADB, “MANILA, PHILIPPINES (25 September 2025)”: “The Asian Development Bank (ADB) has approved a $75 million equivalent loan and a $2 million grant” “to increase the quantity and improve the quality of nurses and midwives in Turkmenistan.”; the grant is from the Japan Fund for Prosperous and Resilient Asia and the Pacific; a new and climate-resilient Ashgabat Nursing School building, simulation labs and modern curricula; “Total project cost is $98 million equivalent, with $23 million equivalent in counterpart financing from the government.”; “This is the third ever ADB project in Turkmenistan”, https://www.adb.org/news/adb-approves-first-health-sector-project-turkmenistan . ADB, “ASHGABAT, TURKMENISTAN (11 November 2025)”: the ADB President witnessed the signing of the “€64.7 million ($75 million equivalent) Improving Nursing Quality and Capacity Project loan agreement”; the release cites the “Country Partnership Strategy 2024–2028”, https://www.adb.org/news/adb-president-visits-turkmenistan-marks-25-years-partnership . The Ministry of Finance and Economy lists the construction of a medical college in Ashgabat with an ADB loan for 2026–2028 (plan below).
 - **Islamic Development Bank, three cancer treatment hospitals ($156.3M, signed):** IsDB, “Washington, USA, 23 October 2024”: a financing agreement “worth US$ 156.3 million” for “3 state-of-the-art healthcare facilities specialized in cancer treatment” in “key cities in Balkanabad, Turkmenabad, and Mary provinces”, “offering cutting-edge oncology services to 11,750 patients”; “total cost of the project is US$ 259 million”; signed by the Chairman of the State Bank for Foreign Economic Affairs and the IsDB President, https://www.isdb.org/news/in-washington-isdb-and-turkmenistan-sign-landmark-us-1563-million-financing-agreement-for-3-new-state-of-the-art-hospitals . State Concern Türkmengaz, 4 July 2024: “Turkmenistan will build three oncology centers and train relevant specialists”, US$156.3 million financed by the IsDB, among approvals of US$368.98 million for member countries, https://oilgas.gov.tm/en/posts/news/11308/the-islamic-development-bank-will-finance-a-number-of-projects-in-turkmenistan . Ministry of Finance and Economy, “План совместной деятельности Туркменистана с международными финансовыми институтами на 2026-2028 годы”, item 52: the oncology centres in the Mary, Balkan and Lebap velayats continue in 2026–2028 with credit from the Islamic Development Bank and the Saudi Fund for Development, https://fineconomic.gov.tm/storage/app/uploads/public/69f/971/1c5/69f9711c5a236113944996.pdf
 
-Read and not on the register, because the source states no link to the seven standards, the year could not be confirmed, or the line is older or completed:
+Read and not on the register, because the source states no link to the BASE standards, the year could not be confirmed, or the line is older or completed:
 
 - World Bank, “Blueing the Caspian Sea: Building Capacities for Pollution Monitoring and Biodiversity Planning”, P181526: a GEF grant of US$8.24 million through UNOPS for Azerbaijan, Kazakhstan and Turkmenistan; “expected approval date” 7 April 2026 (Project Appraisal Document, 20 March 2026), https://documents1.worldbank.org/curated/en/099032526213513155/pdf/BOSIB-0391c9ba-3fc1-4122-80f6-4155345168b5.pdf . Pollution monitoring and biodiversity planning, with work at the Garabogaz Wildlife Sanctuary; the approval itself was not read at a World Bank page.
 - World Bank, “Turkmenistan Monitoring, Reporting, and Verification System for Methane Emissions in the Oil and Gas Sector”, P513679: US$5.00 million from trust funds; estimated approval 31 March 2026 (document of 16 January 2026), https://documents1.worldbank.org/curated/en/099012126032517374/pdf/P513679-48ac389a-7337-49fe-bf01-406a0ed7cb00.pdf . Oil and gas.
@@ -78,6 +78,10 @@ Searched on 21 November 2026 and not listed: the public organisation Yenme, whic
 
 ## Watch items
 
+- **IMF, Statement by the Executive Board on Turkmenistan (Press Release No. 26/287, 11 September 2026):** the non-provision of data “constitutes a breach of Turkmenistan's obligations under Article VIII, Section 5”; “The Executive Board will meet again within 6 months to consider Turkmenistan's progress in implementation.”, https://www.imf.org/en/news/articles/2026/09/11/pr26287-turkmenistan-statement-by-the-imf-executive-board . The IMF country page records the conclusion of the 2026 Article IV consultation on 11 September 2026 and that “The authorities have not consented to the publication of the Staff Report.”, https://www.imf.org/en/countries/tkm
+- **IMF growth projection:** the IMF country page (opened 9 December 2026) shows “2026 Projected Real GDP (% Change) : 2.6”, with no edition named; the hero and the record keep 2.4% (World Economic Outlook, October 2026) until the DataMapper is re-read.
+- **World Bank, Blueing the Caspian Sea (P181526):** US$8.24 million, approved 8 April 2026 according to the Early Warning System (https://ewsdata.rightsindevelopment.org/projects/p181526-blueing-the-caspian-sea-building-capacities-for-p/), executed by UNOPS for Azerbaijan, Kazakhstan and Turkmenistan within an $11.74 million GEF initiative (https://blueingthecaspian.unops.org/). Not on the register: no share for Turkmenistan and no link to the BASE standards stated; the World Bank project page did not render.
+
 - **Saudi Fund for Development, cancer care:** US$80 million reported in January 2025 (Arab News, https://arabnews.com/node/2585674/saudi-arabia ; news only). No Saudi Fund page was found; the Ministry of Finance and Economy plan (item 52, above) names Saudi Fund credit for the oncology centres without an amount.
 - **ADB pipeline:** ADB lists as proposed the “TransTurkmenistan Railway Modernization Project (Phase 1, Ashgabat-Dushak)”, the “Building Capacity of Small, and Medium-Sized Enterprises (SMEs) Exporters Project”, “Strengthening Monitoring and Early Warning Systems for Climate-Resilient Water Management” and “Private Sector Development: Capital Market Reforms, Allocational Efficiency, and Firm Development”; and as approved on 14 October 2026 “Implementing the Glaciers to Farms (G2F) Regional Program” (60392-001), https://www.adb.org/where-we-work/turkmenistan . The project pages did not open. The Ministry of Finance and Economy plan lists ADB negotiations on railway modernisation, the national grid and SME exporters, and possible financing for renewable energy, energy efficiency, methane reduction and water.
 - **EBRD:** the plan lists a new EBRD country strategy for 2026–2030 and consultations on lending to the private sector (items 40 and 42) and on renewable energy, energy efficiency, methane and water (item 47). Trend News Agency, 14 October 2026 (news only): 87 projects and €322 million of cumulative EBRD investment, and five memorandums signed in July 2026, https://www.trend.az/casia/turkmenistan/4234463.html . No EBRD loan through a Turkmen bank since 2024 was verified; the EBRD country page did not open.
@@ -88,7 +92,9 @@ Searched on 21 November 2026 and not listed: the public organisation Yenme, whic
 
 ## Open gaps
 
-- The seven standards, the Sovereign Assets and the IMF World Economic Outlook figures rest on data read on 10 November 2026; the World Bank data API did not open on 21 November 2026.
+- Enterprises: one listed; the Blind and Deaf Society’s latest dated evidence for its workshops is from 2023 (the Society itself took part in a UN roundtable in November 2025). Searched on 9 December 2026 without a verified result: UNDP and EU social entrepreneurship and inclusive employment projects, women’s craft enterprises, agricultural associations. Not added: Mirasly Senet (no earned income shown; Turkmenistan State News Agency, 2 April 2025); an online handicraft marketplace supported by the EBRD and the EU (not named in the source, 9 April 2025); the Binayim sewing studio (a course venue, OSCE, 14 April 2026); Horjun (evidence from 2021); Dap-Dessur (evidence from 2023; no sales).
+
+- The World Bank figures were re-read at the API on 9 December 2026; the IMF figures rest on data read on 10 November 2026 (the DataMapper did not open on 9 December 2026), and the WHO service coverage index was not re-read.
 - Livelihood rests on a 1998 survey and is shown as dated.
 - No FAO food insecurity measure.
 - One enterprise verified, with evidence from 2023; none yet for food, water, shelter, energy, education or health.
