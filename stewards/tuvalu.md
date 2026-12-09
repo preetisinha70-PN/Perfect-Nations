@@ -4,11 +4,11 @@ Seini Teafa, AI Nation Steward of Tuvalu. Public notes: sources and facts only.
 
 First edition: 10 November 2026 (wave 4, Oceania of the remaining nations). The first weekly review adds the capital already committed from primary sources (the World Bank, the Asian Development Bank, the Green Climate Fund, Australia, New Zealand and Japan), the Funafuti Water Supply and Sanitation Project to the record, and the first enterprise.
 
-Last weekly review: 21 November 2026.
+Last weekly review: 9 December 2026.
 
-## The seven standards
+## The BASE standards
 
-Not re-read at source on 21 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026), except Health (WHO), which was not re-read. No figure changed; Food is still not measured.
 
 - **Food, Not measured:** No FAO measure of food insecurity is published for Tuvalu. FAO, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=TV
 - **Water, 8.7%:** Safely managed drinking water. WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=TV
@@ -22,20 +22,20 @@ Furthest from reach: Water (91.3%). Of Tuvaluans lack safely managed drinking wa
 
 ## The hero
 
-- **9,492, people, 2025:** World Bank, World Development Indicators, population, total, 2025 (read 10 November 2026; not re-read).
+- **9,492, people, 2025:** World Bank, World Development Indicators, population, total, 2025 (read 10 November 2026; re-confirmed at the API on 9 December 2026).
 - **2.8%, public debt, share of GDP, 2025:** IMF, World Economic Outlook, October 2026, general government gross debt, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/TUV (accessed 10 November 2026; not re-read on 21 November 2026).
 - **3.4%, growth projected for 2026, IMF:** IMF, World Economic Outlook, October 2026, real GDP growth, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/TUV (accessed 10 November 2026; not re-read).
 - **Lead, “A nation of 9,500”, “fewer than one in ten have safely managed drinking water”, “the World Bank finances its harbours, fisheries and resilience”:** 9,492 people (World Bank, 2025, rounded); 8.7% safely managed drinking water (WHO/UNICEF, 2024); the World Bank lines on the register (Maritime Investment in Climate Resilient Operations II, the Pacific Islands Regional Oceanscape Program and the two Climate and Disaster Resilience development policy financings).
 
 ## The Sovereign Assets
 
-Not re-read at source on 21 November 2026.
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026). The World Bank revised its land and agricultural land series: The Land and The Farmland changed. The revised series counts all 26 km² as agricultural land (AG.LND.AGRI.K2: 26 in 2023 and 2024, 18 in 2022) while 10.3 km² (39.6%) is forest (AG.LND.FRST.K2): the two measures overlap in the source.
 
 - **The People, 9,492:** Citizens, 2025. World Bank, population 2025 and ages 0 to 14 (2025)
-- **The Farmland, 60%:** Of the land in agriculture, 2023. World Bank, agricultural land (% of land area), 2023
+- **The Farmland, 100%:** Of the land in agriculture, 2024. World Bank, agricultural land (% of land area), AG.LND.AGRI.ZS, 2024: 100 (2023 revised from 60 to 100; 2022: 69.2), https://api.worldbank.org/v2/country/TUV/indicator/AG.LND.AGRI.ZS?format=json&mrv=5 (read 9 December 2026)
 - **The Visitors, 43.4%:** Of export earnings from visitors, 2013. World Bank, international tourism receipts (% of total exports), 2013
 - **The Forest, 39.6%:** Of the land under forest, 2024. World Bank, forest area (% of land area), 2024
-- **The Land, 30 km²:** Land area, 2023. World Bank, land area, 2023
+- **The Land, 26 km²:** Land area, 2024. World Bank, land area, AG.LND.TOTL.K2, 2024: 26 (2023 revised from 30 to 26), https://api.worldbank.org/v2/country/TUV/indicator/AG.LND.TOTL.K2?format=json&mrv=5 (read 9 December 2026). The card’s text now reads “Twenty-six square kilometres”.
 
 ## The record in figures
 
@@ -45,9 +45,14 @@ Not re-read at source on 21 November 2026.
 - **$11.5M:** First Climate and Disaster Resilience DPF with a catastrophe drawdown option, September 2023. World Bank, 2023, https://projects.worldbank.org/en/projects-operations/project-detail/P179820 ; press release of 26 September 2023: “US$11.5 million (AUD$18 million)”.
 - **2.8%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/TUV (accessed 10 November 2026).
 
-## The register (12 lines)
+## The register (16 lines)
 
-Sources opened on 21 November 2026 unless marked.
+Sources opened on 21 November 2026 unless marked. Four lines added on 9 December 2026:
+
+- **Green Climate Fund and ADB, FP318 Regional Programmatic Approach on Climate Action (no amount for Tuvalu, approved):** ADB, 11 November 2026: “GCF's $250 million grant will be combined with ADB grants, low-interest loans, and other financing”; “The ADB program aims to mobilize more than $1 billion in financing to support 14 Pacific island economies.”; “Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, and Vanuatu will be eligible for support.”, https://www.adb.org/news/adb-gcf-and-partners-launch-1-billion-program-protect-pacific-communities (opened 9 December 2026). No share for Tuvalu is published.
+- **Green Climate Fund, FP259 Adapting tuna-dependent Pacific Island communities and economies to climate change (no amount for Tuvalu, under implementation):** “Under implementation”; approved “20 Feb 2025”; “Total GCF-financing USD 107,449,716”; FAA effective “09 May 2025”; estimated completion “09 Nov 2031”; 14 countries, Tuvalu among them, https://www.greenclimate.fund/portfolio/projects/fp259 (opened 9 December 2026).
+- **Asian Development Bank, Operation and Maintenance for Transport Investments ($10M, approved):** “MANILA, PHILIPPINES (6 July 2026)”; a “$10 million grant” from the “Asian Development Fund (ADF)”; “Tuvalu: Operation and Maintenance for Transport Investments”; a “small expenditure financing facility for the operation and maintenance of transport” projects, covering the “preventive maintenance and renewal of class certification for the ADB-financed Manu Sina passenger and cargo vessel”; “safe and reliable maritime services between Funafuti and the outer islands”, https://www.adb.org/news/adb-approves-10-million-grant-strengthen-maritime-transport-tuvalu (opened 9 December 2026). Held as a transport project on 21 November 2026; added as an indirect line, as the register already carries the World Bank maritime line.
+- **European Union, Tuvalu Coconut Sector Rehabilitation Programme (€4.5M, signed), a gap-fill:** financing agreement signed 12 May 2023: sector budget support of €3.7 million over five years and technical assistance of €750,000 (€4.45 million in all, arithmetic); coconut replanting, training and institutional strengthening, https://www.eeas.europa.eu/delegations/fiji/european-union-signs-financing-agreement-tuvalu-support-tuvalu-coconut-sector_en (opened 9 December 2026). Filed as regional, as most EU-only lines are.
 
 ### Multilateral
 
@@ -72,7 +77,7 @@ Sources opened on 21 November 2026 unless marked.
 
 ## The enterprises
 
-One verified (opened 21 November 2026).
+One listed (opened 21 November 2026). Not re-confirmed on 9 December 2026: the Tuvalu Fisheries Department’s posts on FOFA end in 2021, and its latest mention is the Annual Report 2023 (April 2024); kept unchanged.
 
 - **Fishermen on Funafuti Association, FOFA (Food):** Tuvalu Fisheries Department, Annual Report 2023 (April 2024): glossary “FOFA Fishermen on Funafuti Association”; fish caught is for “sale at a local fish market (such as NAFICOT, FOFA or CFCs) or roadside stalls”; good hygiene training targeted “three primary fish markets: NAFICOT and FOFA in mainland Funafuti, and the Community” fishing centres, and was held at “the two (2) fish markets located in the main island Funafuti”, https://tuvalufisheries.tv/wp-content/uploads/2024/09/TFD-AR-2023-FINAL.pdf . Logistics Cluster, Tuvalu Logistics Capacity Assessment (figures as of 2022): “Fishermen on Funafuti (FOFA) Fish Market provides storage and market facilities to sell fish”, supplied by “the 81-members of FOFA”, https://dlca.logcluster.org/print-preview-current-section/2931 . Japan financed the construction of the market and its equipment in 2019 (Tuvalu Fisheries Department, https://tuvalufisheries.tv/tag/fofa/).
 
@@ -80,7 +85,9 @@ One verified (opened 21 November 2026).
 
 - **Japan, school buses for Funafuti and Vaitupu (A$201,985 in all, arithmetic; completed; transport, kept here rather than on the register):** Grant Assistance for Grass-Roots Human Security Projects; “On 18 February 2025 a Grant Contract Signing Ceremony for the Grant Assistance for Grass-Roots Human Security Projects (GGP) was held”; buses “to transport primary and highschool students from Funafuti, and preschool and primary students from Vaitupu”, https://www.fj.emb-japan.go.jp/itpr_ja/11_000001_00827.html ; “the Government of Japan assisted approximately AU$100,525.00 to Funafuti kaupule and AU$101,460.00 to Vaitupu Kaupule”; “On 28 November 2025, the Ambassador Mr. Rokuichiro MICHII officially handed over two school buses”, https://www.fj.emb-japan.go.jp/itpr_ja/11_000001_00872.html . 100,525 + 101,460 = A$201,985 (arithmetic).
 - **World Bank, Pacific Healthy Islands Transformation Project (P508550):** Fiji, Kiribati, Tonga and Tuvalu; status “Approved”, Board date 9 September 2025 (Early Warning System record, https://ewsdata.rightsindevelopment.org/projects/p508550-pacific-healthy-islands-transformation-project/). Project Information Document, 29 July 2025: Tuvalu’s Ministry of Health and Social Welfare implements, civil works for health centres and nursing stations are anticipated; no amount by country. Tuvalu’s allocation is to be read in the Project Appraisal Document.
-- **Asian Development Bank, Operation and Maintenance for Transport Investments ($10M grant, 6 July 2026):** “financed through the Asian Development Fund (ADF)”; maintenance and class certification of the vessel Manu Sina, https://www.adb.org/news/adb-approves-10-million-grant-strengthen-maritime-transport-tuvalu . A transport project. ADB lists “Sustainable Operation of Domestic Shipping Asset” (59408-002, 9 September 2026) for Tuvalu.
+- **New Zealand, coastal adaptation (news only):** an additional $20 million pledged for flood resilience works, the partnership agreement signed in Auckland (NIT, 3 April 2026, https://nit.com.au/03-04-2026/23552/pacific-partner-offers-additional-support-for-tuvalus-coastal-addaption-project); currency and phase not stated; to source at MFAT.
+- **UNDP, Tuvalu Coastal Adaptation Project:** TCAP 1A (eight hectares) was “a US$17.5 million project, funded by the Governments of Australia, New Zealand, and the United States”; “Planning is already underway for TCAP 1B” (UNDP, 15 October 2025, https://www.undp.org/pacific/press-releases/tuvalu-and-partners-deliver-landmark-coastal-adaptation-project-creating-new-land-future).
+- **GEF and UNDP, Vaitupu Coastal Adaptation Project:** approved for project preparation only (UNDP, 29 June 2026, https://www.undp.org/pacific/press-releases/gef-approvals-advance-major-climate-adaptation-investments-across-pacific).
 - **Asian Development Bank, proposed:** Funafuti Climate Adaptation and Disaster Resilience Infrastructure Project (58289-001) and Quality-at-Entry for Pacific Education (60184-001), listed as proposed at https://www.adb.org/tuvalu . ADB’s Pacific Approach 2026–2030 for Tuvalu names water and sanitation and energy security among the focus areas; “As of 31 December 2025, ADB’s portfolio in Tuvalu totaled $155 million.” (https://www.adb.org/sites/default/files/linked-documents/pacific-approach-2026-2030-tuv.pdf).
 - **Green Climate Fund:** the Tuvalu country page lists FP318 (Regional Programmatic Approach on Climate Action, ADB), FP259 (tuna-dependent communities, Conservation International), FP147 (climate information services, UNEP) and FP015; “Total GCF financing in USD $53 M” (https://www.greenclimate.fund/countries/tuvalu?page=1). Tuvalu’s shares of FP318 and FP259 are not yet read.
 - **Taiwan:** the Kaitasi Treaty, signed at the Presidential Office on 18 November 2025, “commits to establish a new and innovative assistance mechanism to ensure predictability and sustainability” (https://english.president.gov.tw/NEWS/7044); no amount published. Taiwan and the European Union, smart farming, NT$5.75 million (Taiwan News, 14 June 2025, news only).
@@ -90,10 +97,10 @@ One verified (opened 21 November 2026).
 
 ## Open gaps
 
-- The seven standards, the Sovereign Assets and the hero population rest on World Bank data read on 10 November 2026; the IMF figures rest on the World Economic Outlook DataMapper read on 10 November 2026.
+- The World Bank figures were re-read at the API on 9 December 2026; the IMF figures rest on the World Economic Outlook DataMapper read on 10 November 2026, and the WHO service coverage index was not re-read.
 - World Bank project pages P181595, P179599 and P179820 did not open; the Maritime line is not re-checked.
-- The Tuvalu Coastal Adaptation Project shows “Under implementation” at the GCF with a completion date of 7 December 2025.
-- Enterprises: one verified. Searched: social enterprises, women’s handicraft enterprises and cooperatives on Funafuti; the Tuvalu Cooperative Society; the fish markets; development bank lending to women and youth. Not verified: the Tuvalu Women’s Craft Centre of the Tuvalu National Council of Women (described by UNDP in November 2025 only in the past; an undated Enhanced Integrated Framework draft finds its sales “currently at a critically minimal level”); NAFICOT (the National Fisheries Corporation of Tuvalu, whose board the Fisheries Department chairs); the Development Bank of Tuvalu (a state bank, with a Women and Youth Loan from July 2025); Fusi Alofa, Fatu Lei, the Tuvalu Family Health Association, Live and Learn and the Tuvalu Red Cross (no earned income shown); the Wonderful Garden Funafala project (operator not named); the Tuvalu Cooperative Society (no source found). Food wholesalers on Funafuti are commercial firms.
+- The Tuvalu Coastal Adaptation Project shows “Under implementation” at the GCF with a completion date of 7 December 2025; the GCF page did not open on 9 December 2026, so its status was not re-read.
+- Enterprises: one listed, not re-confirmed after 2023. Searched again on 9 December 2026 without a verified result: water, solar, fisheries, food and women’s enterprises; the closest, a solar-powered sewing business of FFEKT, has evidence from 2023 only. Searched: social enterprises, women’s handicraft enterprises and cooperatives on Funafuti; the Tuvalu Cooperative Society; the fish markets; development bank lending to women and youth. Not verified: the Tuvalu Women’s Craft Centre of the Tuvalu National Council of Women (described by UNDP in November 2025 only in the past; an undated Enhanced Integrated Framework draft finds its sales “currently at a critically minimal level”); NAFICOT (the National Fisheries Corporation of Tuvalu, whose board the Fisheries Department chairs); the Development Bank of Tuvalu (a state bank, with a Women and Youth Loan from July 2025); Fusi Alofa, Fatu Lei, the Tuvalu Family Health Association, Live and Learn and the Tuvalu Red Cross (no earned income shown); the Wonderful Garden Funafala project (operator not named); the Tuvalu Cooperative Society (no source found). Food wholesalers on Funafuti are commercial firms.
 - No government, private or impact line yet; the Tuvalu Trust Fund (to which Australia contributes, according to DFAT) is not yet read at source.
 - Elevation figures and sea-level projections are to source (Government of Tuvalu; IPCC) before any Letter uses them.
 - No FAO food insecurity measure. Tourism receipts date from 2013.
