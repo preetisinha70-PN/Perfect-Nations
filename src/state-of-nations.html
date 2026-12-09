@@ -80,6 +80,10 @@ v8.5 (12 Nov 2026): Solutions No. 45 to 50, for the six nations whose standard f
 Energy and Health were re-measured on what is actually delivered; both scripts wrapped in comment markers for
 the WordPress formatter (the Steward-General, 12 Nov 2026).
 v8.4 (10 Nov 2026): light reading sections, Earthrise accents (the Steward-General, 10 Nov 2026).
+v12.3 (9 Dec 2026, Preeti Sinha, Founder: "At the bottom of the deal note it says ask for a Nation's Briefing - we need to
+change this to say contact Perfect Nations and change that in the contact page too"): a Deal Note and an Analysis end
+with Contact Perfect Nations, which opens the Contact page on Discuss a deal with the note named and its nation chosen
+(?about=deal-NN or ?about=analysis-N, &country=Nation); the reader no longer offers a Nation Briefing.
 v8.3 (10 Nov 2026): the reader of a Solution ends with Discuss this Solution, which opens the Contact page on
 Discuss a Solution with that Solution and its nation chosen (?about=solution-NN&country=Nation); a Deal Note
 keeps Request a Nation Briefing (the Steward-General, 10 Nov 2026).
@@ -1347,7 +1351,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     if (rd) { return rd; }
     rd = el('div'); rd.id = 'pn-son-rd'; rd.hidden = true;
     rd.setAttribute('role', 'dialog'); rd.setAttribute('aria-modal', 'true'); rd.setAttribute('aria-labelledby', 'snRdH');
-    rd.innerHTML = '<div class="rd-bg"></div><article class="rd-sheet" tabindex="-1"><button type="button" class="rd-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="rd-k"></div><h2 id="snRdH"></h2><p class="rd-s"></p><div class="rd-brief"><p>The Solution</p><dl></dl></div><div class="rd-more"></div><p class="rd-src"></p><div class="rd-end"><a class="rd-cta" href="' + SITE + '/contact/?about=briefing">Request a Nation Briefing</a><a class="rd-bp" href="' + SITE + '/blueprints/">Open the blueprint</a><button type="button" class="rd-back">Back to State of Nations</button></div></article>';
+    rd.innerHTML = '<div class="rd-bg"></div><article class="rd-sheet" tabindex="-1"><button type="button" class="rd-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="rd-k"></div><h2 id="snRdH"></h2><p class="rd-s"></p><div class="rd-brief"><p>The Solution</p><dl></dl></div><div class="rd-more"></div><p class="rd-src"></p><div class="rd-end"><a class="rd-cta" href="' + SITE + '/contact/">Contact Perfect Nations</a><a class="rd-bp" href="' + SITE + '/blueprints/">Open the blueprint</a><button type="button" class="rd-back">Back to State of Nations</button></div></article>';
     document.body.appendChild(rd);
     rd.addEventListener('click', function (e) { var c = e.target.classList; if (c.contains('rd-bg') || c.contains('rd-x') || c.contains('rd-back')) { shut(); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rd && !rd.hidden) { shut(); } });
@@ -1405,7 +1409,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     sources(r, d.sources);
     var srcEl = q('.rd-src'); if (!srcEl.hidden && srcEl.firstChild) { srcEl.firstChild.nodeValue = 'External sources: '; }
     q('.rd-bp').hidden = true;
-    var cta = q('.rd-cta'); cta.href = SITE + '/contact/?about=briefing'; cta.textContent = 'Request a Nation Briefing';
+    /* v12.3: Contact Perfect Nations opens the Contact page on Discuss a deal, with the Deal Note (or Analysis) named and its nation chosen */
+    var cta = q('.rd-cta'), one = d.nation && !/nations|region|\bbanks?\b/i.test(d.nation);
+    cta.href = SITE + '/contact/?about=' + (aNo(d) ? 'analysis-' + aNo(d) : 'deal-' + d.no) + (one ? '&country=' + encodeURIComponent(d.nation) : '');
+    cta.textContent = 'Contact Perfect Nations';
     show(d, from, noteHref(d));
   }
   function shut() {
