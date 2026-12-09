@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.4 (9 Dec 2026), the Founder on the preview of issue 3: "Today's newsletter leads with Hungary but State of Nations has
+Pakistan. These two should be the same at 7 am when the newsletter goes out" and, of the masthead's intro, "Can we keep
+this section a bit shorter and a slightly smaller font or more compact font". (1) The Deal of the Day is the deal the
+State of Nations page leads with: the latest day on the Perfect Nations(R) Wire, a Nation-led deal first on that day,
+then the order of the file (top_story in tools/build_state_of_nations.py and topStory in its page), read from the same
+data/state-of-nations.json. A spec without "lead" takes it; a spec whose "lead" is another deal is refused, so that the
+headline and the intro are written for the page's lead. (2) The intro is 45 words at most (one or two short sentences),
+set at 15 px with a line height of 1.45 (it was 17 px and 1.6).
+
 v4.3 (8 Dec 2026), the Founder on Sample 6: "Can you use the full width for the newsletter." Her phone app wrapped the
 issue in Buttondown's 20 px page padding; a plain body rule now removes it (see BUTTONDOWN_FIT).
 
@@ -103,8 +112,9 @@ email and the WordPress post that Jetpack sends to subscribers (as one Custom HT
 
 SPEC.json holds the editorial choices of the day:
     {"date": "2026-12-07", "issue": 1,
-     "intro": "two sentences, full forms only",
-     "lead": 121,                      Deal Note number of the Deal of the Day
+     "intro": "one or two short sentences, 45 words at most, full forms only",   (v4.4: 45 words at most)
+     "lead": 121,                      Deal Note number of the Deal of the Day: the deal State of Nations leads with
+                                       (v4.4: left out, the builder takes it; any other deal is refused)
      "wire": [130, 122, ...],          Deal Note numbers for the Perfect Nations(R) Wire, in order
      "analysis": 14,                   Perfect Nations Analysis number (optional)
      "portrait": "bulgaria",           nation slug for the Nation Portrait (optional)
@@ -231,8 +241,48 @@ def words(t):
     return len(re.findall(r"[\w\u2019'%$\u20ac\u00a3.,-]+", t))
 
 
+INTRO_WORDS = 45
+
+
+def son_lead(data):
+    """v4.4: the Deal Note the State of Nations page leads with, by the page's own rule (top_story in
+    tools/build_state_of_nations.py, topStory in its page): the latest day on the wire, a Nation-led deal
+    ("sovereign": true) first on that day, then the order of the file. Returns (Deal Note number or None, wire item)."""
+    ws = [w for w in data.get('wire', []) if re.match(r'^\d{4}-\d{2}-\d{2}$', str(w.get('date', '')))
+          and str(w.get('url', '')).startswith('https://')]
+    ws = sorted(ws, key=lambda w: w['date'], reverse=True)
+    if not ws:
+        return None, None
+    same = [x for x in ws if x['date'] == ws[0]['date']]
+    w = next((x for x in same if x.get('sovereign') is True), same[0])
+    urls = {x.get('url') for x in data.get('wire', [])}
+    notes = {d['wire']: d for d in data.get('deals', []) if d.get('no') and d.get('title') and d.get('wire') in urls}
+    n = notes.get(w['url'])
+    return (int(n['no']) if n else None), w
+
+
+def check_lead(spec, data):
+    """v4.4: the Deal of the Day is the deal State of Nations leads with. Fills a missing "lead"; refuses any other."""
+    no, w = son_lead(data)
+    if no is None:
+        sys.exit('The lead: State of Nations leads with "%s" (%s), which has no Deal Note, so no issue can lead with the same '
+                 'deal. Its Deal Note must be written first.' % ((w or {}).get('title', 'nothing'), (w or {}).get('date', '')))
+    if spec.get('lead') in (None, '', 'auto'):
+        spec['lead'] = no
+    elif int(spec['lead']) != no:
+        d = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}.get(no, {})
+        sys.exit('The lead: State of Nations leads with Deal Note No. %d (%s: %s), so the newsletter must too. Set "lead" to %d, '
+                 'take it out of "wire", and write the headline, the intro, the subject and the preheader for it.'
+                 % (no, d.get('nation', ''), d.get('title', ''), no))
+    if no in [int(x) for x in spec.get('wire', [])]:
+        sys.exit('The lead: Deal Note No. %d leads the issue, so take it out of "wire".' % no)
+
+
 def check_spec(spec):
     """Refuse an issue whose new parts break the rules: a quote over 15 words, a long thread or explainer, an undated event."""
+    if words(spec.get('intro', '')) > INTRO_WORDS:
+        sys.exit('The intro: %d words; %d at most (one or two short sentences: the count of deals and nations, and the lead).'
+                 % (words(spec['intro']), INTRO_WORDS))
     w = spec.get('words')
     if w:
         for k in ('quote', 'who', 'source', 'url'):
@@ -522,8 +572,9 @@ def check_v4(spec, by):
 
 
 def body(spec, map_src=None):
-    check_spec(spec)
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
+    check_lead(spec, data)
+    check_spec(spec)
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
     check_v4(spec, by)
@@ -578,7 +629,7 @@ def body(spec, map_src=None):
     head = spec.get('headline') or 'What moved in development finance today'
     B.append('<tr><td class="pn-in" style="padding:18px 20px 24px">'
              '<p class="pn-h1" style="margin:0 0 10px;font-family:%s;font-size:28px;line-height:1.12;font-weight:700;color:%s">%s</p>'
-             '<p style="margin:0;font-family:%s;font-size:17px;line-height:1.6;color:#DCE7E4">%s</p>'
+             '<p class="pn-intro" style="margin:0;font-family:%s;font-size:15px;line-height:1.45;color:#DCE7E4">%s</p>'
              % (SERIF, IVORY, e(head), SERIF, e(spec['intro'])))
     tiles = [(str(len(wire) + 1), 'deals today'), (str(len(nations)), 'nations' if len(nations) != 1 else 'nation'),
              (str(year_count), 'on the Wire in %d' % d0.year)]
@@ -868,7 +919,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.3', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.4', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -962,6 +1013,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     spec = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+    check_lead(spec, json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8')))
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     map_src = None
