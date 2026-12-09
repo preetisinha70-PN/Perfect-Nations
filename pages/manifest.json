@@ -76,7 +76,7 @@
     },
     "pn-bp-burundi": {
       "file": "pages/blueprint-burundi.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Burundi blueprint",
       "url": "https://perfectnations.com/blueprints/burundi/"
     },
@@ -760,7 +760,7 @@
     },
     "pn-bp-cabo-verde": {
       "file": "pages/blueprint-cabo-verde.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Cabo Verde blueprint",
       "url": "https://perfectnations.com/blueprints/cabo-verde/"
     },
@@ -1012,7 +1012,7 @@
     },
     "pn-bp-cambodia": {
       "file": "pages/blueprint-cambodia.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Cambodia blueprint",
       "url": "https://perfectnations.com/blueprints/cambodia/"
     },
@@ -2348,6 +2348,34 @@
       "title": "Perfect Burkina Faso · Perfect Nations Design Studio (root pn-dr-burkina-faso): the capital already committed (20 lines), the Living Line (7 standards, priced), the asset ledger (49 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-burkina-faso.sealed.json, members set dr-burkina-faso). Built by tools/build_data_room.py from data/burkina-faso.json and the locked private input (data/vault/private/burkina-faso.json.enc).",
       "url": "https://perfectnations.com/blueprints/burkina-faso/data-room/",
       "virtual": true
+    },
+    "pn-dr-bulgaria": {
+      "file": "pages/data-room-bulgaria.html",
+      "version": "1.8",
+      "title": "Perfect Bulgaria · Perfect Nations Design Studio (root pn-dr-bulgaria): the capital already committed (10 lines), the Living Line (7 standards, priced), the asset ledger (56 lines) and the PN Pipeline (21 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-bulgaria.sealed.json, members set dr-bulgaria). Built by tools/build_data_room.py from data/bulgaria.json and the locked private input (data/vault/private/bulgaria.json.enc).",
+      "url": "https://perfectnations.com/blueprints/bulgaria/data-room/",
+      "virtual": true
+    },
+    "pn-dr-burundi": {
+      "file": "pages/data-room-burundi.html",
+      "version": "1.8",
+      "title": "Perfect Burundi · Perfect Nations Design Studio (root pn-dr-burundi): the capital already committed (21 lines), the Living Line (7 standards, priced), the asset ledger (63 lines) and the PN Pipeline (30 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-burundi.sealed.json, members set dr-burundi). Built by tools/build_data_room.py from data/burundi.json and the locked private input (data/vault/private/burundi.json.enc).",
+      "url": "https://perfectnations.com/blueprints/burundi/data-room/",
+      "virtual": true
+    },
+    "pn-dr-cabo-verde": {
+      "file": "pages/data-room-cabo-verde.html",
+      "version": "1.8",
+      "title": "Perfect Cabo Verde · Perfect Nations Design Studio (root pn-dr-cabo-verde): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (44 lines) and the PN Pipeline (30 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-cabo-verde.sealed.json, members set dr-cabo-verde). Built by tools/build_data_room.py from data/cabo-verde.json and the locked private input (data/vault/private/cabo-verde.json.enc).",
+      "url": "https://perfectnations.com/blueprints/cabo-verde/data-room/",
+      "virtual": true
+    },
+    "pn-dr-cambodia": {
+      "file": "pages/data-room-cambodia.html",
+      "version": "1.8",
+      "title": "Perfect Cambodia · Perfect Nations Design Studio (root pn-dr-cambodia): the capital already committed (28 lines), the Living Line (7 standards, priced), the asset ledger (54 lines) and the PN Pipeline (41 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-cambodia.sealed.json, members set dr-cambodia). Built by tools/build_data_room.py from data/cambodia.json and the locked private input (data/vault/private/cambodia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/cambodia/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2816,6 +2844,66 @@
         6
       ],
       "about": "The whole of Perfect Burkina Faso. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-bulgaria": {
+      "file": "data/vault/dr-bulgaria.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Bulgaria. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-burundi": {
+      "file": "data/vault/dr-burundi.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Burundi. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-cabo-verde": {
+      "file": "data/vault/dr-cabo-verde.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Cabo Verde. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-cambodia": {
+      "file": "data/vault/dr-cambodia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Cambodia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
