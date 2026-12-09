@@ -26,6 +26,8 @@ W, H = 1160, 540
 LAT_TOP, LAT_BOTTOM = 78.0, -56.0
 STEP = 1.8
 EARTH, DEEP, GOLD, IVORY = (11, 61, 69), (8, 42, 48), (227, 194, 88), (244, 236, 216)
+# v4.5 (9 Dec 2026): the map can be drawn on the State of Nations newsprint, under the vintage masthead
+PAPER, INK, MONEY, CARD = (246, 240, 226), (20, 17, 12), (126, 90, 12), (255, 252, 244)
 EXTRA = {'Côte d’Ivoire': [8.0, -5.5], "Côte d'Ivoire": [8.0, -5.5]}
 
 
@@ -67,24 +69,28 @@ def xy(lat, lon):
     return (lon + 180.0) / 360.0 * W, (LAT_TOP - lat) / (LAT_TOP - LAT_BOTTOM) * H
 
 
-def draw(nations, out, lead=()):
+def draw(nations, out, lead=(), paper=False):
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     pts = json.loads(POINTS.read_text(encoding='utf-8'))
     grid = json.loads(DOTS.read_text(encoding='utf-8'))
-    img = Image.new('RGB', (W, H), EARTH)
-    # a soft vertical fall from Earthrise to Earthrise Depth
-    px = img.load()
-    for y in range(H):
-        t = y / (H - 1)
-        c = tuple(int(EARTH[i] + (DEEP[i] - EARTH[i]) * t) for i in range(3))
-        for x in range(W):
-            px[x, y] = c
+    # paper=True: ink dots on the newsprint, gold marks with deep-gold edges, ink labels on card (v4.5)
+    line, land, edge, plate = (INK, INK, MONEY, CARD) if paper else (IVORY, IVORY, IVORY, DEEP)
+    name_ink, lead_ink = (INK, MONEY) if paper else (IVORY, GOLD)
+    img = Image.new('RGB', (W, H), PAPER if paper else EARTH)
+    if not paper:
+        # a soft vertical fall from Earthrise to Earthrise Depth
+        px = img.load()
+        for y in range(H):
+            t = y / (H - 1)
+            c = tuple(int(EARTH[i] + (DEEP[i] - EARTH[i]) * t) for i in range(3))
+            for x in range(W):
+                px[x, y] = c
     d = ImageDraw.Draw(img, 'RGBA')
     # the graticule: the equator and the tropics, very faint
     for lat in (23.44, 0, -23.44):
         y = xy(lat, 0)[1]
         for x in range(0, W, 10):
-            d.line([(x, y), (x + 4, y)], fill=IVORY + (28 if lat else 40,), width=1)
+            d.line([(x, y), (x + 4, y)], fill=line + ((28 if lat else 40) if not paper else (22 if lat else 34),), width=1)
     # the land, as dots
     step, top = grid['step'], grid['top']
     for r, row in enumerate(grid['rows']):
@@ -92,7 +98,7 @@ def draw(nations, out, lead=()):
         for c, v in enumerate(row):
             if v == '1':
                 x, y = xy(lat, -180 + step / 2 + c * step)
-                d.ellipse([x - 2.3, y - 2.3, x + 2.3, y + 2.3], fill=IVORY + (64,))
+                d.ellipse([x - 2.3, y - 2.3, x + 2.3, y + 2.3], fill=land + ((64 if not paper else 46),))
     # the glow of the day's nations
     glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     g = ImageDraw.Draw(glow)
@@ -110,8 +116,8 @@ def draw(nations, out, lead=()):
     for n, x, y in marks:
         if n in lead:
             for rr, a in ((17, 255), (24, 150)):
-                d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=GOLD + (a,), width=3 if rr == 17 else 2)
-        d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=GOLD, outline=IVORY, width=2)
+                d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=(MONEY if paper else GOLD) + (a,), width=3 if rr == 17 else 2)
+        d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=GOLD, outline=edge, width=2)
     # the labels: each beside its dot, on the first side where it fits
     f_lead = ImageFont.truetype(FONT % 700, 30)
     f_name = ImageFont.truetype(FONT % 600, 25)
@@ -132,10 +138,10 @@ def draw(nations, out, lead=()):
             if any(hit(box, t) for t in taken):
                 continue
             taken.append(box)
-            d.rounded_rectangle(box, radius=6, fill=DEEP + (200,))
+            d.rounded_rectangle(box, radius=6, fill=plate + (215 if paper else 200,))
             cx = x + dx
             for ch in text:
-                d.text((cx, y + dy), ch, font=f, fill=GOLD if n in lead else IVORY)
+                d.text((cx, y + dy), ch, font=f, fill=lead_ink if n in lead else name_ink)
                 cx += f.getlength(ch) + sp
             break
     # a gold fillet inside the edge, as on the State of Nations page
