@@ -4,11 +4,11 @@ Dilnoza Karimova, AI Nation Steward of Uzbekistan. Public notes: sources and fac
 
 First edition: 10 November 2026 (wave 3, Asia of the remaining nations). The weekly review adds the enterprises, more of the capital already committed and the Newswire.
 
-Last weekly review: 22 November 2026.
+Last weekly review: 9 December 2026.
 
-## The seven standards
+## The BASE standards
 
-Not re-read at source on 22 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026), except Health (WHO), which was not re-read. No figure changed. The FAO food insecurity series for Uzbekistan (SN.ITK.MSFI.ZS) now returns no value at the World Bank API for any year from 2015 to 2025: the Food tile keeps 75.6% (FAO, 2023) until FAO’s own data are read.
 
 - **Food, 75.6%:** Not food insecure; 24.4% are moderately or severely food insecure. FAO, 2023, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=UZ
 - **Water, 81.9%:** Safely managed drinking water. WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=UZ
@@ -29,13 +29,13 @@ Furthest from reach: Education (32.4%). Of children in Uzbekistan cannot read a 
 
 ## The Sovereign Assets
 
-Not re-read at source on 22 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026). The Farmland changed (revised series); The Oil and Gas, 11.9%, re-confirmed (oil rents 0.87 and natural gas rents 11.04, % of GDP, 2021).
 
 - **The People, 37.1m:** Citizens, 2025. World Bank, population 2025 and ages 0 to 14 (2025)
 - **The Diaspora, 14.4%:** Of GDP sent home by citizens abroad, 2025. World Bank, personal remittances received (% of GDP), 2025
 - **The Minerals, 8.5%:** Of GDP from mineral rents, 2021. World Bank, mineral rents (% of GDP), 2021
 - **The Oil and Gas, 11.9%:** Of GDP from oil and gas rents, 2021. World Bank, oil rents and natural gas rents (% of GDP), 2021
-- **The Farmland, 58.1%:** Of the land in agriculture, 2023. World Bank, agricultural land (% of land area), 2023
+- **The Farmland, 58.9%:** Of the land in agriculture, 2024. World Bank, agricultural land (% of land area), AG.LND.AGRI.ZS, 2024: 58.95 (2023 revised from 58.1 to 58.43), https://api.worldbank.org/v2/country/UZB/indicator/AG.LND.AGRI.ZS?format=json&mrv=5 (read 9 December 2026)
 
 ## The record in figures
 
@@ -47,9 +47,15 @@ Not re-read at source on 22 November 2026 (the World Bank data API did not open)
 
 Also read on 22 November 2026: EBRD, “EBRD invests almost US$ 2 billion in Central Asia and Mongolia”, 30 January 2026: “Uzbekistan was the leading recipient of EBRD funding in 2025 for the sixth year running (over US$ 1 billion (€880 million).”, https://www.ebrd.com/home/news-and-events/news/2026/ebrd-invests-almost-us-2-billion-in-central-asia-and-mongolia-20.html . EBRD, 18 June 2026: “To date, the EBRD has invested almost US$ 6.9 billion (€6 billion) in Uzbekistan through 210 projects.” (UzMRC release below).
 
-## The register (21 lines)
+## The register (26 lines)
 
-Sources opened on 22 November 2026.
+Sources opened on 22 November 2026 unless stated. Five lines added on 9 December 2026:
+
+- **World Bank, Second Advancing Global Integration and Market Transition DPO ($800M, approved):** Kun.uz, 26 November 2026, citing the World Bank release of 25 November 2026: the package was “approved by the World Bank Group's Board of Executive Directors on November 25”; “The World Bank has approved $800 million in financing.”; “reforms that could generate the equivalent of 275,000 additional and better-quality jobs in 2029–2031”, https://kun.uz/en/news/2026/11/26/world-bank-approves-800-million-to-back-uzbekistans-reforms-and-job-creation-62330 . The World Bank release itself, https://www.worldbank.org/en/news/press-release/2026/11/25/world-bank-group-supports-uzbekistan-s-reforms-for-jobs-and-greener-private-sector , did not open on 9 December 2026; the operation’s name and number (P511921) are from the Early Warning System record, https://ewsdata.rightsindevelopment.org/ .
+- **World Bank, Systematic Primary Health Care Improvement for Outcomes in Samarkand Program, SHIFO-1 ($100M, approved):** “WASHINGTON, November 17, 2026”; “approved a $100 million concessional credit from the International Development Association (IDA)”; “with a total cost of $525 million, of which $425 million is financed by the Government of Uzbekistan”; “upgrading more than 400 family polyclinics”; “train and certify more than 6,400 health workers”, https://www.worldbank.org/en/news/press-release/2026/11/17/uzbekistan-and-the-world-bank-partner-to-strengthen-primary-health-care-for-4-3-m (opened 9 December 2026).
+- **Asian Development Bank, Financial Sector Reform Program, Subprogram 1 ($300M, approved):** “MANILA, PHILIPPINES (4 December 2026)”; “$300 million policy-based loan”; “The first of three subprograms of the Financial Sector Reform Program.”; project 59203-001; “expand access to credit for underserved borrowers”, https://www.adb.org/news/adb-approves-300-million-loan-strengthen-and-diversify-uzbekistan-finance-sector (opened 9 December 2026). A different program from the Inclusive Finance Sector Development Program.
+- **Asian Development Bank, Accelerating the Climate Transition for Green, Inclusive, and Resilient Economic Growth Program, Subprogram 2 ($500M, approved):** “MANILA, PHILIPPINES (3 December 2026)”; “$500 million financing package”; “improving the management of water, land, agriculture, and social protection systems”; project 58125-002, https://www.adb.org/news/adb-supports-sustainable-and-green-economic-growth-uzbekistan (opened 9 December 2026). The release does not state the loan type.
+- **New Development Bank, Low Carbon Energy Sector Development Project ($300M equivalent, approved), a gap-fill:** “Current Limit of NDB Financing” “USD 300 million equivalent”; “Financing Approval Date” “July 27, 2026”; “Sovereign”; a sector loan for “low carbon energy projects (solar, wind, hydro and nuclear power) in Uzbekistan funded by the government”; implementation “2026–2037”, https://www.ndb.int/project/low-carbon-energy-sector-development-project/ (opened 9 December 2026). The signing of 17 November 2026 is reported in news only (Trend, 18 November 2026).
 
 - **Sovereign international bonds in soum (UZS 12.2tn, issued):** Ministry of Economy and Finance, 2 April 2026 (record, above): three years; 12.25% against an indicative 12.5%; “on average 14 basis points lower than yields in the domestic financial market”; earlier three-year soum issues at 16.625% (UZS 3 trillion, 2024) and 15.5% (UZS 6 trillion, 2025); “Proceeds from the placement of the international bonds will be directed toward financing the State Budget deficit”, under the Law “On the State Budget of the Republic of Uzbekistan for 2026”. Budget-wide.
 - **Sovereign international bonds in dollars, euros and soum ($1.5bn, issued):** Ministry of Economy and Finance, 25 February 2025: “Uzbekistan has successfully placed its next sovereign international bonds on global financial markets”; orders taken in London on 18 and 20 February; $500 million, seven years, 6.95%; €500 million, four years, 5.1%, issued under the SDG financing program with a “Green” designation; UZS 6 trillion, three years, 15.5%; “Total orders received for Uzbekistan’s international bonds amounted to $4.2 billion”; “These funds will be used to finance the 2025 state budget deficit”; the dollar and soum proceeds “will be directed toward financing housing programs for the population” and schools, preschools and other social infrastructure; the green proceeds to projects such as water-saving technologies and waste management, https://gov.uz/en/imv/news/view/37768
@@ -82,14 +88,20 @@ Read on 22 November 2026 and not on the register:
 
 ## The enterprises
 
-Opened 22 November 2026.
+Opened 22 November 2026 unless stated. Not re-confirmed on 9 December 2026: Imkon Finans (the Kiva page did not open) and Fortuna Biznes (not searched); both kept unchanged.
+
+- **Ayap Jeri (Food), added 9 December 2026:** UNDP Uzbekistan, “Bringing Fish Back to the Land the Water Left Behind”, 1 July 2026: “the "Ayap Jeri" enterprise began”; “Ayapbergen raises snakehead, a fish valued in local markets”; “The ponds now produce around 300 kilograms of Artemia every month.”; “A community water purification system supplies around 1,500 cubic meters of saline water year-round.”; “Too salty for irrigation, it turns out to be ideal for cultivating Artemia,”; “At market, snakehead sells for 25,000 to 45,000 UZS per kilogram”; “For the community, this means not only food, but also work close to home,”, https://www.undp.org/uzbekistan/stories/bringing-fish-back-land-water-left-behind . Thin: a small farm with no site of its own; its social purpose is described by UNDP.
 
 - **Imkon Finans (Livelihood):** Kiva, lending partner page “JSC Imkon Finans Microfinance organization”: founded in 2011 in Andijan, in the Fergana Valley; “loans for working capital and small investments”; serves “people in rural areas and small towns”; “one of the first local MFIs in the region to offer loans specifically to women entrepreneurs”; women borrowers 53.69% of loans; average loan $1,287; “Lending Partner since 2024”; “Fundraising Status: active”; $1,129,090 raised, https://www.kiva.org/partners/675
 - **Fortuna Biznes (Livelihood):** Daryo, “EBRD to provide $4mn MSME loan to Fortuna Biznes”, April 2024: a privately owned microfinance organisation based in Fergana city, operating since 2018; eleven branches “spread across six regions of Uzbekistan”; lends to individual entrepreneurs and private MSMEs in underserved regional segments; up to 35% of the loan to “businesses led by women”; “the first time the EBRD has extended a loan to an MFO in Uzbekistan”, https://daryo.uz/en/2024/04/15/ebrd-to-provide-4mn-msme-loan-to-fortuna-biznes
 
 ## Watch items
 
-- **New Development Bank, Low Carbon Energy Sector Development Project, first phase ($300M):** signed on 17 November 2026, Trend reports (18 November 2026, in the Newswire), with Daryo, UzDaily, Interfax and Spot; solar, wind, hydro and nuclear generation; tenor and rate not stated. No release of the NDB or the Ministry of Economy and Finance was found on 22 November 2026.
+- **EIB Group and EGAP, €500 million risk-sharing partnership for sustainable investments in Central Asia (EIB, 4 December 2026, in the Newswire):** Kazakhstan, Kyrgyzstan, Tajikistan and Uzbekistan, with no national share and no Uzbek transaction named; the EIB page did not open on 9 December 2026. To add when a covered Uzbek transaction is announced.
+- **UNDP and The Coca-Cola Foundation, village water systems in Karakalpakstan:** a new initiative launched 23 June 2026 (a water station at Kostruba for 27 households, 24,000 litres a day, and rehabilitated systems at Karabayli and Daukara), https://www.undp.org/uzbekistan/news/undp-and-coca-cola-foundation-launch-new-water-access-initiative-karakalpakstan-building-decade-proven-impact ; no amount published for 2026 (the 2022 phase: “the Foundation invested $150,000”, UNDP, 25 February 2026). Utility infrastructure: a register line once an amount is published.
+- **AIIB, Accelerating the Climate Transition Subprogram 2:** listed as proposed (cofinancing of the ADB program above).
+
+- **New Development Bank, Low Carbon Energy Sector Development Project, first phase ($300M; on the register since 9 December 2026 on its approval):** signed on 17 November 2026, Trend reports (18 November 2026, in the Newswire), with Daryo, UzDaily, Interfax and Spot; solar, wind, hydro and nuclear generation; tenor and rate not stated. No release of the NDB or the Ministry of Economy and Finance was found on 22 November 2026.
 - **World Bank, Electricity Distribution Systems Modernization Program ($100M):** Kun.uz, 28 October 2026, cites a World Bank press release of 27 October 2026; cofinanced with the ADB loan on the register, “The ADB approved a $200 million loan for the program on September 30, 2026.”, total “$371 million” with $71 million from the state budget, https://kun.uz/en/news/2026/10/28/world-bank-approves-100-million-loan-to-modernize-uzbekistans-power-distribution-network-58289 . The World Bank release did not open.
 - **Sovereign international bonds of May 2024:** the Ministry’s release of February 2025 cites a seven-year dollar bond at 7.125% (May 2024), a three-year euro bond at 5.375% (2024) and UZS 3 trillion over three years at 16.625% (2024); the Ministry’s release of the 2024 placement was not opened.
 - **ADB, Inclusive Finance Sector Development Program, Subprogram 1 ($300M, September 2024):** reported by Daryo, 22 September 2024; the ADB release was not opened.
@@ -99,8 +111,8 @@ Opened 22 November 2026.
 
 ## Open gaps
 
-- The seven standards, the Sovereign Assets and the IMF World Economic Outlook figures rest on data read on 10 November 2026; the World Bank data API did not open on 22 November 2026 and the IMF DataMapper was not re-read.
+- The World Bank figures were re-read at the API on 9 December 2026; the IMF figures rest on data read on 10 November 2026, and the WHO service coverage index was not re-read. FAO’s own food insecurity figure for Uzbekistan is to read (the World Bank series is now empty).
 - “Central Asia’s most populous nation” rests on World Bank population figures for the five Central Asian states (Uzbekistan 37.1 million, Kazakhstan 20.8 million).
-- The two enterprises verified this week are both microfinance organisations (livelihood). None yet verified for food, water, shelter, energy, education or health. Sharoit Plus, a Tashkent NGO for people with disabilities, runs free legal help and projects funded by grants and a state social order, with no earned income shown on its projects page; UNDP Uzbekistan stories of women entrepreneurs (for example in Namangan, December 2025) name no organisation; the FAO and government inclusive greenhouse project (October 2026) names no enterprise.
+- Three enterprises listed: two microfinance organisations (livelihood) and a saline-water fish farm (food). None yet verified for water, shelter, energy, education or health. Searched on 9 December 2026: education, water, solar, health and inclusive-employment enterprises; UNDP Uzbekistan; a bottled-water firm in Khanka (not named in its source). Sharoit Plus, a Tashkent NGO for people with disabilities, runs free legal help and projects funded by grants and a state social order, with no earned income shown on its projects page; UNDP Uzbekistan stories of women entrepreneurs (for example in Namangan, December 2025) name no organisation; the FAO and government inclusive greenhouse project (October 2026) names no enterprise.
 - Not reached this week: the NDB and Ministry of Economy and Finance releases on the NDB loan; the World Bank release of 27 October 2026; EBRD pages on the GEFF framework with the Green Climate Fund; KfW, AFD and Korea’s EDCF; the Green Climate Fund country page; the Central Bank of Uzbekistan statistics on microfinance organisations.
 - No humanitarian or impact line yet.
