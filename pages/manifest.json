@@ -754,7 +754,7 @@
     },
     "pn-bp-burkina-faso": {
       "file": "pages/blueprint-burkina-faso.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Burkina Faso blueprint",
       "url": "https://perfectnations.com/blueprints/burkina-faso/"
     },
@@ -2320,6 +2320,34 @@
       "title": "Perfect Bosnia and Herzegovina · Perfect Nations Design Studio (root pn-dr-bosnia-and-herzegovina): the capital already committed (20 lines), the Living Line (7 standards, priced), the asset ledger (49 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-bosnia-and-herzegovina.sealed.json, members set dr-bosnia-and-herzegovina). Built by tools/build_data_room.py from data/bosnia-and-herzegovina.json and the locked private input (data/vault/private/bosnia-and-herzegovina.json.enc).",
       "url": "https://perfectnations.com/blueprints/bosnia-and-herzegovina/data-room/",
       "virtual": true
+    },
+    "pn-dr-botswana": {
+      "file": "pages/data-room-botswana.html",
+      "version": "1.7",
+      "title": "Perfect Botswana · Perfect Nations Design Studio (root pn-dr-botswana): the capital already committed (17 lines), the Living Line (7 standards, priced), the asset ledger (50 lines) and the PN Pipeline (26 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-botswana.sealed.json, members set dr-botswana). Built by tools/build_data_room.py from data/botswana.json and the locked private input (data/vault/private/botswana.json.enc).",
+      "url": "https://perfectnations.com/blueprints/botswana/data-room/",
+      "virtual": true
+    },
+    "pn-dr-brazil": {
+      "file": "pages/data-room-brazil.html",
+      "version": "1.7",
+      "title": "Perfect Brazil · Perfect Nations Design Studio (root pn-dr-brazil): the capital already committed (31 lines), the Living Line (7 standards, priced), the asset ledger (50 lines) and the PN Pipeline (41 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-brazil.sealed.json, members set dr-brazil). Built by tools/build_data_room.py from data/brazil.json and the locked private input (data/vault/private/brazil.json.enc).",
+      "url": "https://perfectnations.com/blueprints/brazil/data-room/",
+      "virtual": true
+    },
+    "pn-dr-brunei": {
+      "file": "pages/data-room-brunei.html",
+      "version": "1.7",
+      "title": "Perfect Brunei · Perfect Nations Design Studio (root pn-dr-brunei): the capital already committed (5 lines), the Living Line (7 standards, priced), the asset ledger (52 lines) and the PN Pipeline (13 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-brunei.sealed.json, members set dr-brunei). Built by tools/build_data_room.py from data/brunei.json and the locked private input (data/vault/private/brunei.json.enc).",
+      "url": "https://perfectnations.com/blueprints/brunei/data-room/",
+      "virtual": true
+    },
+    "pn-dr-burkina-faso": {
+      "file": "pages/data-room-burkina-faso.html",
+      "version": "1.7",
+      "title": "Perfect Burkina Faso · Perfect Nations Design Studio (root pn-dr-burkina-faso): the capital already committed (20 lines), the Living Line (7 standards, priced), the asset ledger (49 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-burkina-faso.sealed.json, members set dr-burkina-faso). Built by tools/build_data_room.py from data/burkina-faso.json and the locked private input (data/vault/private/burkina-faso.json.enc).",
+      "url": "https://perfectnations.com/blueprints/burkina-faso/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -2728,6 +2756,66 @@
         6
       ],
       "about": "The whole of Perfect Bosnia and Herzegovina. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-botswana": {
+      "file": "data/vault/dr-botswana.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Botswana. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-brazil": {
+      "file": "data/vault/dr-brazil.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Brazil. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-brunei": {
+      "file": "data/vault/dr-brunei.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Brunei. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-burkina-faso": {
+      "file": "data/vault/dr-burkina-faso.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Burkina Faso. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
