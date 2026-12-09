@@ -4,14 +4,14 @@ Sharda Ramdin, AI Nation Steward of Suriname. Public notes: sources and facts on
 
 First edition: 10 November 2026 (wave 5, the Americas of the remaining nations). The first weekly review adds the enterprises and more of the capital already committed, from primary sources.
 
-Last weekly review: 21 November 2026.
+Last weekly review: 9 December 2026.
 
-## The seven standards
+## The BASE standards
 
-Not re-read at source on 21 November 2026 (the World Bank data API did not open).
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026), except Health (WHO), which was not re-read. Food and Water changed; the others are unchanged.
 
-- **Food, 64.2%:** Not food insecure; 35.8% are moderately or severely food insecure. FAO, 2022, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=SR
-- **Water, 55.9%:** Safely managed drinking water. WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=SR
+- **Food, 64.1%:** Not food insecure; 35.9% are moderately or severely food insecure (SN.ITK.MSFI.ZS, 2022: 35.9, revised; it read 35.8). FAO, 2022, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=SR
+- **Water, 55.8%:** Safely managed drinking water (SH.H2O.SMDW.ZS, 2024: 55.847, read 9 December 2026; the tile read 55.9%). WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=SR
 - **Shelter, 25.1%:** Safely managed sanitation; 15.8% of city dwellers live in slums. WHO/UNICEF, 2024, https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=SR
 - **Energy, 95%:** 95% cook with clean fuels and technology; 99% have electricity. World Bank, 2024, https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS?locations=SR
 - **Education, 42.3:** 42.3% of young people complete lower secondary school. World Bank, 2021, https://data.worldbank.org/indicator/SE.SEC.CMPT.LO.ZS?locations=SR
@@ -31,7 +31,7 @@ Also read on 21 November 2026: IMF, Press Release No. 26/025, “IMF Executive B
 
 ## The Sovereign Assets
 
-Not re-read at source on 21 November 2026.
+Re-read at the World Bank data API on 9 December 2026 (data last updated 11 November 2026): no figure changed (oil rents 7.93 and natural gas rents 0.01, % of GDP, 2021).
 
 - **The Forest, 91.5%:** Of the land under forest, 2024. World Bank, forest area (% of land area), 2024
 - **The Oil and Gas, 7.9%:** Of GDP from oil and gas rents, 2021. World Bank, oil rents and natural gas rents (% of GDP), 2021
@@ -47,9 +47,15 @@ Not re-read at source on 21 November 2026.
 - **96.9%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/SUR (accessed 10 November 2026).
 - **4%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/SUR (accessed 10 November 2026).
 
-## The register (12 lines)
+## The register (16 lines)
 
-Sources opened on 21 November 2026.
+Sources opened on 21 November 2026 unless stated. Four lines added on 9 December 2026 (one new, three gap-fills of instruments still active), and the February 2026 bond line reworded:
+
+- **Afreximbank, trade finance facility and credit line for TrustBank Amanah ($15M, signed):** Afreximbank release distributed by APO Group: “PARAMARIBO, Suriname, November 30, 2026/APO Group/”; “TrustBank Amanah today became the first bank in Suriname to sign financing facilities with” Afreximbank; “a USD 5 million trade finance facility and a USD 10 million credit line”; letters of credit and bank guarantees for corporate clients in sectors including export, manufacturing, aviation, oil and gas, agriculture, ICT and energy; tenor not stated, https://africa.com/apo/trustbank-amanah-signs-usd-15-million-financing-facilities-with-afreximbank (opened 9 December 2026). De Ware Tijd reported the agreement on 19 November 2026. Afreximbank’s own page was not found. Placed under multi, as the IFC trade facility with Finabank is.
+- **IDB Invest, equity investment in Finabank ($15M, signed):** project 15568-01, “Finabank Equity”: approval date “05/19/2026”; signed date “12/07/2026”; status “In implementation”; “USD $ 15,000,000”; “The main purpose of the equity investment will be to strengthening Finabank's capital base”; “increase access to finance for SMEs in Suriname”, https://idbinvest.org/en/projects/finabank-equity-0 (opened 9 December 2026).
+- **IDB, Skills for Growth: Improving Education Opportunities and Competitiveness ($40M, active), a gap-fill:** project SU-L1072: approval date “June 26, 2024”; status “Implementation”; “USD 40,000,000.00”; sector “EDUCATION”; sovereign guaranteed investment loan, https://www.iadb.org/en/project/SU-L1072 . IDB release: “The IDB Board of Directors approved a $40 million project”; “a disbursement period of 5 years and a grace period of 5.5 years”; about 66,000 students and 4,000 teachers, https://www.iadb.org/en/news/suriname-improve-students-english-language-digital-skills-and-skills-work-idb-support (both opened 9 December 2026).
+- **IsDB Group, OPEC Fund and Saudi Fund for Development, Expansion of Transmission and Distribution Systems ($105.7M, financing begun), a gap-fill:** IsDB, 4 June 2024: the partners “have commenced financing a project”; “total budget of US$105,695,000”: IsDB Group “US$47,685,000”, SFD “US$20,240,000”, OFID “US$25,300,000”, Government of Suriname “US$12,470,000”; “connecting 4,350 new households and 470 new commercial units”; “scheduled for completion in the third quarter of 2028”, https://www.isdb.org/news/us1057-million-boost-from-isdb-for-power-grid-in-suriname (opened 9 December 2026). No approval or signing date, instrument or terms are given.
+- **February 2026 bond (reworded):** Ministry of Finance and Planning, tender notice of 10 June 2026: “In February 2026, the Republic of Suriname has issued a Social Bond to finance eligible social expenditures” “and priority social projects”, https://gov.sr/?p=157385 ; the same statement in the RISE programme notice (expressions of interest by 24 July 2026), https://gov.sr/?p=158588 (both opened 9 December 2026). The notices give no amount; the match to the $265M follow-on issue rests on the month and on the Republic’s legal adviser (below).
 
 - **Republic of Suriname, follow-on 8.50% dollar bond due 2035 ($265M, issued):** Government of Suriname, “Notice of Quarterly Investor Call” (published 7 April 2026): “$1,315,000,000 8.500% Notes due 2035 (the “Notes”) (dated November 6, 2025,”; “Issued by: Republic of Suriname, acting through the Ministry of Finance and Planning”, https://gov.sr/?p=153870 . The notice of 8 January 2026 gives “$1,050,000,000 8.500% Notes due 2035” (below): $1,315M less $1,050M is $265M (arithmetic). Morgan Lewis, US legal adviser to the Republic, 2 March 2026: “a $265 million sovereign bond offering” “that closed on February 26.”; “A portion of the net proceeds from the follow-on offering will be used to finance one or more “Eligible Social Expenditures,””; “Such funds will be deposited in a dedicated, segregated account at the Central Bank of Suriname”; the proceeds also “add funds to an existing debt service prefunding account” and “repay certain bilateral loans from Paris Club lenders.”, https://www.morganlewis.com/news/2026/03/morgan-lewis-advises-republic-of-suriname-on-follow-on-265-million-sovereign-bond-offering . The use of proceeds rests on the adviser’s release; no release of the Ministry was found.
 - **Republic of Suriname, two dollar bonds due 2030 and 2035 ($1.575bn, issued):** Government of Suriname, “Republic of Suriname Notice of Quarterly Investor Call” (published 8 January 2026): “Pursuant to the terms of the indenture governing the Republic of Suriname’s $525,000,000” “7.700% Notes due 2030 and $1,050,000,000 8.500% Notes due 2035”; the indenture is “dated November 6, 2025”; “Issued by: Republic of Suriname, acting through the Ministry of Finance and Planning /” “Suriname Debt Management Office (SDMO)”, https://gov.sr/?p=148876 . $525M and $1,050M make $1,575M (arithmetic). The Republic of Suriname, PR Newswire, 31 October 2025: of the 7.95% Cash/PIK securities due 2033, U.S.$419,834,373.00 (60.51%) tendered; “The Republic has accepted all validly tendered Securities for purchase in full”; “The aggregate purchase price plus Accrued Interest to be paid by the Republic is expected to be U.S.$431,175,149.26.”, https://www.prnewswire.com/news-releases/the-republic-of-suriname-announces-the-results-of-its-invitation-for-offers-to-tender-for-cash-its-7-95-cashpik-securities-due-2033--302601375.html . Use of proceeds (Morgan Lewis, 7 November 2025): “purchasing approximately $420 million of Suriname's 7.95% Cash/PIK Notes due 2033 pursuant to the tender offer”, “redeeming the remaining 7.95% Cash/PIK Notes due 2033”, “retiring a portion of Suriname's Oil-Linked Securities by way of an optional payment”, and possibly prepaying bilateral debt, https://www.morganlewis.com/news/2025/11/morgan-lewis-advises-republic-of-suriname-on-1-575-billion-sovereign-bond-offering ; Clifford Chance, 12 November 2025: BofA Securities was “sole initial purchaser”, https://www.cliffordchance.com/news/news/2025/11/clifford-chance-advises-on-us-1-575-billion-sovereign-bond-offer.html . A refinancing, not earmarked to any one standard.
@@ -64,7 +70,7 @@ Sources opened on 21 November 2026.
 - **Staatsolie, bonds for its GranMorgu participation ($516M, issued):** Staatsolie, 15 May 2026: “To finance its 20 percent participation in the GranMorgu project, Staatsolie successfully raised US$ 516 million through a bond issuance in 2025” “and secured a US$ 1.6 billion loan from a group of international and local banks and financial institutions.”, https://www.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/ . The month, March 2025, is from Staatsolie, 14 May 2025 (above).
 - **TotalEnergies and APA Corporation, GranMorgu development, Block 58 ($10.5bn, investment decision; refreshed):** TotalEnergies, 1 October 2024: “TotalEnergies is the operator of Block 58 with a 50% interest, alongside APA Corporation (50%).”; “Total investment is estimated at around $10.5 billion”; capacity of “220,000 barrels of oil per day”; “first oil is expected in 2028”; “Staatsolie has announced its intent to exercise its option to enter the development project with up to 20% interest.”, https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2024/10/FCBWR159363_20241001.pdf . Staatsolie, 14 May 2025, finances “its twenty percent participation” (above). The shares after Staatsolie’s entry are not stated in the sources opened.
 
-Read and not on the register, because the source states no link to the seven standards, the date could not be found, or the line could not be verified:
+Read and not on the register, because the source states no link to the BASE standards, the date could not be found, or the line could not be verified:
 
 - IDB, “Paramaribo Urban Rehabilitation Program (PURP) II”, SU-L1068, “April 5, 2024”, “USD 30,000,000.00”, to “restore to value cultural heritage assets and their urban environment”, https://www.iadb.org/en/whats-our-impact/SU-L1068 . Cultural heritage and public spaces.
 - IDB, “Strengthening Spatial Planning and Environmental Management in Suriname”, SU-L1067, “October 4, 2024”, “USD 30,000,000.00”, https://www.iadb.org/en/project/SU-L1067 . Land-use management.
@@ -86,7 +92,8 @@ Opened 21 November 2026.
 
 ## Watch items
 
-- Afreximbank: TrustBank Amanah signed a USD 15 million financing agreement with Afreximbank (de Ware Tijd, 19 November 2026). The bank’s or Afreximbank’s own release is to be found before a line is added.
+- IDB Invest: a working capital line for TrustBank Amanah and the Kuldipsingh port project still show “Proposed” after their approval dates; to re-check.
+- ILO, Joint SDG Fund and IsDB: a collateral facility for pineapple farmers (fund size not stated).
 - IMF: no new arrangement; engagement continues under the Post-Financing Assessment framework. The staff report “Suriname: Post-Financing Assessment Discussions”, 10 June 2026, did not open, https://www.imf.org/en/publications/cr/issues/2026/06/10/suriname-post-financing-assessment-discussions-press-release-and-staff-report-576744 . The joint release of the Ministry of Finance and Planning and the Central Bank of Suriname names the consultation “IMF 2026 Artikel IV Consultatie” and notes the adoption of public finance legislation and Sovereign Wealth Fund legislation, https://www.cbvs.sr/images/content/2026/Persberichten/PersberichtCBvS_MinFin.pdf
 - IDB: a new country strategy for 2026 to 2030 is reported but not yet read at an IDB source. The IDB loans for social protection and for job seekers (above) are to be dated at their project pages.
 - GranMorgu: OilNOW, 16 June 2026, reports that the project “remains on track for first oil in 2028”; the next primary update from TotalEnergies or Staatsolie is to be read.
@@ -97,4 +104,4 @@ Opened 21 November 2026.
 - The share of the state and of Staatsolie in GranMorgu revenue is to source.
 - Lower-secondary completion rests on 2021 data.
 - CAF: no CAF operation in Suriname was found in the searches of 21 November 2026.
-- Enterprises: four verified; at least one more is to find, in particular in energy, education and shelter.
+- Enterprises: four verified; at least one more is to find, in particular in shelter (sanitation), education and energy. Searched on 9 December 2026 without a verified result: sanitation, housing and education social enterprises; IDB Lab, UNDP Suriname and IICA sources. Surivit and Wi! Uma fu Sranan re-confirmed by IICA; BOSAQ and Lobi Health Center Foundation not re-checked.
