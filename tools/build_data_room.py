@@ -40,7 +40,7 @@ from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.8'  # 1.8: the asset ledger is the sourced table alone; the summary by class (What no balance sheet counts) is no longer written or shown (Preeti Sinha, Founder and Chief Designer, 9 Dec 2026: "Yes drop the summary and keep only the sourced table of assets in each Data room")  # 1.7: Perfect <Nation> under the Perfect Nations Design Studio, in place of the <Nation> Data Room; Co-Designers (free, by invitation) open every line (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026)  # 1.6: the two 1.5s of 6 Dec 2026 together, the Data Room engine for every nation (#431) and the uniform Earthrise behind the profile (#430)  # 1.5 (engine): every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.5 (look): one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
+VERSION = '1.8'  # 1.8: the asset ledger is the sourced table alone; the summary by class (What no balance sheet counts) is no longer written or shown (Preeti Sinha, Founder and Chief Designer, 9 Dec 2026: "Yes drop the summary and keep only the sourced table of assets in each Data room"); the PN Pipeline room holds the nation's own deals only, coming to market and closed, with no peer deals from other nations (9 Dec 2026: "the nations Data room to have the pipeline of deals only fir that nation and the whole pipeline of deals in the pipeline page")  # 1.7: Perfect <Nation> under the Perfect Nations Design Studio, in place of the <Nation> Data Room; Co-Designers (free, by invitation) open every line (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026)  # 1.6: the two 1.5s of 6 Dec 2026 together, the Data Room engine for every nation (#431) and the uniform Earthrise behind the profile (#430)  # 1.5 (engine): every nation (Preeti Sinha, Founder, 6 Dec 2026: Data Rooms for all by 31 Dec): the Living Line may be priced by one method (tools/living_line.py) or not yet, --manifest writes the page key (served at its own address by Live Pages 1.8, "virtual") and the members set.  # 1.5 (look): one uniform Earthrise behind the profile: the water lines fade to clear at their left edge instead of being painted over in flat Earthrise, which showed as a lighter panel (src/standard.html; Preeti Sinha, Founder, 6 Dec 2026: "Why does data room first hero section have a differentiated color? Make it ... a uniform color")  # 1.4: the five findings become one recommendation to the Government, on one screen (Preeti Sinha, Founder, 3 Dec 2026)  # 1.3: Perfect Nations Analysis, five findings with charts, guidelines for the Blueprint and comparables for other nations (Preeti Sinha, Founder, 3 Dec 2026)  # 1.2: The Asset Ledger, capitalised as a title (Preeti Sinha, Founder, 3 Dec 2026: "Capitalize A and L")  # 1.1: the sovereign ratings at the top; the Living Line in sum, highlighted (Preeti Sinha, Founder, 3 Dec 2026)
 ASOF = BP.ASOF
 LIMIT = 3  # the free lines in each room
 SITE = 'https://perfectnations.com'
@@ -52,8 +52,7 @@ CAT = OrderedDict([('multi', 'Development banks'), ('govt', 'The Government'), (
 STD = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 CLASSES = ['Land', 'Minerals and hydrocarbons', 'Water', 'Coast and ocean', 'Energy', 'Forest and natural capital',
            'Institutions', 'People']
-SETS = OrderedDict([('c', 'Coming to market'), ('b', '%s, closed'), ('s', 'Peer debt conversions'),
-                    ('g', 'Peer guaranteed loans')])
+SETS = OrderedDict([('c', 'Coming to market'), ('b', '%s, closed')])  # v1.8: the nation's own deals only
 HEADS = {'cap': ['Instrument', 'Amount', 'Status', 'Funders'],
          'll': ['Standard', 'Where the nation stands', 'Cost a person a year', 'The Gap a year'],
          'al': ['Asset', 'Figure', 'Year', 'Source'],
@@ -144,13 +143,10 @@ def pipeline(name):
     rules, labels, deals, coming, closed, wall = BP.build_data()
     mine_c = sorted([x for x in coming if x['name_of_nation'] == name], key=lambda x: x['date'], reverse=True)
     mine_b = sorted([x for x in closed if x['name_of_nation'] == name], key=lambda x: x['date'], reverse=True)
-    peers = [x for x in closed if x['name_of_nation'] != name]
-    swaps = sorted([x for x in peers if x['product'] == 'swaps'], key=lambda x: x['date'], reverse=True)
-    guar = sorted([x for x in peers if x['product'] == 'guarantees' and x['type'] == 'govt'
-                   and rules['_dev'].search('%s · %s' % (x['deal'], ' · '.join(b for b in x['by'] if b)))],
-                  key=lambda x: x['date'], reverse=True)
+    # v1.8 (the Founder, 9 Dec 2026: "the nations Data room to have the pipeline of deals only for that nation and the
+    # whole pipeline of deals in the pipeline page"): no peer deals from other nations; every nation's deals are on /pipeline/
     rows = []
-    for f, xs in (('c', mine_c), ('b', mine_b), ('s', swaps), ('g', guar)):
+    for f, xs in (('c', mine_c), ('b', mine_b)):
         for x in xs:
             when = di.when((int(x['date'][:4]), int(x['date'][5:7]))) if x['date'] and int(x['date'][5:7] or 0) else x['date'][:4]
             detail = str(x['detail'])
@@ -168,10 +164,6 @@ def pipeline(name):
     sets = [
         ('c', len(mine_c), 'Coming to market', 'Announced or approved for %s and not yet closed.' % name),
         ('b', len(mine_b), '%s, closed' % name, 'What %s has closed, %s, with the terms each source publishes.' % (name, span(mine_b))),
-        ('s', len(swaps), 'Peer debt conversions', 'Debt bought back or converted, the savings put to nature, climate or development: in %d nations, %s.'
-         % (len({x['name_of_nation'] for x in swaps}), span(swaps))),
-        ('g', len(guar), 'Peer guaranteed loans', 'Loans to governments under a development bank or export credit guarantee: in %d nations, %s.'
-         % (len({x['name_of_nation'] for x in guar}), span(guar))),
     ]
     return rows, sets
 
@@ -425,12 +417,11 @@ def main():
     page_data = json.dumps(free, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
 
     n_b = sum(1 for r in pl if r[0] in ('c', 'b'))
-    n_p = sum(1 for r in pl if r[0] in ('s', 'g'))
     kpis = ''.join([
         '<div class="st-kpi"><b>%d</b><span>lines of capital already committed, each with its source</span></div>' % len(cap),
         '<div class="st-kpi"><b>%d</b><span>standards on the Living Line, with the cost and the Gap for each</span></div>' % len(ll_free),
         '<div class="st-kpi"><b>%d</b><span>assets in the asset ledger, in %d classes</span></div>' % (len(al), len({r[0] for r in al})),
-        '<div class="st-kpi"><b>%d</b><span>deals for %s in the PN Pipeline, and %d peer deals to price the next one against</span></div>' % (n_b, esc(name), n_p),
+        '<div class="st-kpi"><b>%d</b><span>deals for %s in the PN Pipeline</span></div>' % (n_b, esc(name)),
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s%s</a>' % (h, t, ('<em>%s</em>' % n) if n != '' else '') for h, t, n in ([
         ('dr-an', 'The recommendation', '')] if rec_free else []) + [

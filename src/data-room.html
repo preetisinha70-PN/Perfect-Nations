@@ -8,6 +8,10 @@ data-rooms/__SLUG__.json, never committed in plain form); do not edit the built 
 v1.8 (9 Dec 2026), Preeti Sinha, Founder and Chief Designer: "Yes drop the summary and keep only the sourced table of
   assets in each Data room". Room 3, the asset ledger, shows the sourced table alone: the summary by class, What no
   balance sheet counts, which repeated the table's figures, is gone. Still to be confirmed stays under the table.
+  Room 4, the PN Pipeline, holds the nation's own deals only, coming to market and closed; the peer debt conversions and
+  guaranteed loans of other nations are gone, and every nation's deals are on /pipeline/ (9 Dec 2026: "I would like
+  the nations Data room to have the pipeline of deals only fir that nation and the whole pipeline of deals in the
+  pipeline page").
 v1.0 (3 Dec 2026), Preeti Sinha, Founder: the Data Room promised on the blueprint, in four rooms: the capital already
   committed, the Living Line (the cost of each standard and the Gap), the asset ledger and the PN Pipeline (the deals
   coming to market and the comparable deals to price the next one against). Anyone sees the first three lines of each
@@ -321,7 +325,7 @@ v1.1 (3 Dec 2026), Preeti Sinha, Founder: the sovereign credit ratings of the th
         <div>
           <p class="st-k">Room 4 &#183; The PN Pipeline</p>
           <h2 class="st-h2" id="dr-pl-h">The next deal, and what to price it against.</h2>
-          <p class="st-sub">The development finance deals coming to market for __NATION__, what it has closed, and the peer deals with the same structure.</p>
+          <p class="st-sub">The development finance deals coming to market for __NATION__ and what it has closed. Every nation&#8217;s deals are in <a href="https://perfectnations.com/pipeline/">the PN Pipeline</a>.</p>
         </div>
       </div>
       <ul class="dr-sets"><!--pn:sets--></ul>
@@ -449,6 +453,8 @@ v1.1 (3 Dec 2026), Preeti Sinha, Founder: the sovereign credit ratings of the th
       .then(function (j) {
         if (!j || !j.ok || !j.data || !j.data.cap) { return; }
         D = j.data; full = true; canDl = !!j.download;
+        /* v1.8: the nation's own deals only (a room sealed before v1.8 also holds peer deals of other nations) */
+        if (D.pl) { D.pl = D.pl.filter(function (r) { return r[0] === 'c' || r[0] === 'b'; }); }
         root.classList.add('is-member');
         all('.dr-dl').forEach(function (b) { b.hidden = !canDl; });
         drawers.forEach(function (d) { d(); });
