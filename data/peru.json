@@ -1,7 +1,7 @@
 {
  "nation": "Peru",
  "page_version": "1.0",
- "updated": "2026-11-24",
+ "updated": "2026-12-09",
  "steward": {
   "name": "Rosa Mamani",
   "role": "Nation Steward of Peru"
@@ -25,7 +25,7 @@
   ]
  },
  "capital": {
-  "heading": "Mineral wealth, and safe water for every home.",
+  "heading": "From sustainable bonds to safe water.",
   "record": [
    {
     "value": "$500M",
@@ -251,6 +251,62 @@
     ],
     "url": "https://idbinvest.org/en/projects/banco-interamericano-de-finanzas-subordinated-bond-boost-green-portfolio-peru"
    }
+  ],
+  "landmarks": [
+   {
+    "year": "2020",
+    "figure": "$11B",
+    "money": true,
+    "title": "A precautionary IMF credit line",
+    "text": "A two-year IMF Flexible Credit Line of about $11 billion, 600 percent of quota, approved in May 2020 for crisis prevention; the authorities intended to treat it as precautionary.",
+    "source": "IMF, 2020",
+    "url": "https://www.imf.org/en/News/Articles/2020/05/28/pr20224-peru-imf-executive-board-approves-2yr-us-11b-flexible-credit-line-arrangement"
+   },
+   {
+    "year": "2021",
+    "figure": "€1B",
+    "money": true,
+    "title": "The Republic’s first social bond",
+    "text": "Peru’s first social bond, €1 billion due 2036 at 1.95%, with demand above €2 billion, issued under its new Sustainable Bond Framework; its social categories include affordable housing, education, essential health services and small businesses.",
+    "source": "MEF, 2021",
+    "url": "https://www.mef.gob.pe/en/noticias/7199-peru-emite-exitosamente-su-primer-bono-social-en-euros-completando-satisfactoriamente-el-proceso-de-colocacion-de-bonos-globales"
+   },
+   {
+    "year": "2022",
+    "figure": "$150M",
+    "money": true,
+    "title": "Water and sanitation for rural Peru",
+    "text": "An IDB loan approved in October 2022 for the second phase of the Comprehensive Rural Water and Sanitation Program (PIASAR II), with a further $82.3 million from Peru, for rural and peri-urban water and sanitation.",
+    "source": "IDB, 2022",
+    "url": "https://www.iadb.org/en/project/PE-L1269"
+   },
+   {
+    "year": "2023",
+    "figure": "S/9,185M",
+    "money": true,
+    "title": "The first sustainable bond in soles",
+    "text": "S/9,185 million, about $2.5 billion, due 2033 at a 7.30% coupon: the Republic’s first sustainable bond in its own currency, sold on international markets with demand twice the offer.",
+    "source": "MEF, 2023",
+    "url": "https://www.mef.gob.pe/es/?option=com_content&view=article&id=7782&Itemid=102627"
+   },
+   {
+    "year": "2025",
+    "figure": "$500M",
+    "money": true,
+    "title": "Resilience and climate adaptation",
+    "text": "A World Bank programme approved in March 2025 to make the economy more resilient to natural hazards, bringing in water supply and sanitation as sectors for adaptation, with renewable energy and disaster risk management.",
+    "source": "World Bank, 2025",
+    "url": "https://www.worldbank.org/en/news/press-release/2025/03/27/world-bank-approves-500-million-program-to-boost-peru-s-economic-resilience-and-climate-adaptation"
+   },
+   {
+    "year": "2026",
+    "figure": "$4.5B",
+    "money": true,
+    "title": "Peru’s largest dollar bond issue",
+    "text": "$4.5 billion of sustainable global bonds at 12 and 30 years, with demand above $21 billion: the largest dollar bond issue in Peru’s history and the largest sustainable dollar bond issue by a Latin American country.",
+    "source": "El Peruano, 2026",
+    "url": "https://elperuano.pe/noticia/308708-peru-coloca-us-4-500-millones-en-su-mayor-emision-historica-de-bonos-en-dolares"
+   }
   ]
  },
  "assets": {
@@ -318,6 +374,41 @@
    }
   ],
   "pictures": true
+ },
+ "ai": {
+  "note": "How AI is helping the nation develop (blueprint v16.16): other people's programmes already deployed or piloted, each with a dated source.",
+  "checked": "2026-12-09",
+  "items": [
+   {
+    "standard": "Health",
+    "name": "AI X-rays that screen for tuberculosis",
+    "who": "Ministry of Health (Minsa)",
+    "status": "In use",
+    "text": "Portable X-ray units with AI read chest images in less than a minute, so health brigades can screen schools in Lima, La Libertad and Arequipa for tuberculosis and start treatment.",
+    "figure": "17,700+",
+    "label": "students, teachers and parents screened in schools in 2026, to 2 October",
+    "source": "Andina, 2 October 2026",
+    "url": "https://andina.pe/agencia/noticia-minsa-realiza-tamizaje-tuberculosis-instituciones-educativas-equipos-ia-1094388.aspx"
+   },
+   {
+    "standard": "Livelihood",
+    "name": "MarIA, an assistant in Quechua and Spanish",
+    "who": "Juntos, the Ministry of Development and Social Inclusion’s programme of direct support for the poorest",
+    "status": "In use",
+    "text": "Built by the programme’s own technology team, an AI assistant on WhatsApp answers families 24 hours a day, in Quechua and Spanish: the next payment date, the nearest payment point, why a benefit may be suspended and how to join, passing harder cases to a staff member.",
+    "source": "El Peruano, 6 May 2026",
+    "url": "https://elperuano.pe/noticia/295134-maria-el-chatbot-con-inteligencia-artificial-del-programa-juntos-que-orientara-las-24-horas"
+   },
+   {
+    "standard": "Enablers",
+    "name": "A public assistant in four languages",
+    "who": "Ministry of Women and Vulnerable Populations (MIMP)",
+    "status": "In use",
+    "text": "The ministry’s AI laboratory runs a virtual assistant that answers questions in Spanish, Quechua, Aymara and Shipibo-Konibo, so people can reach its services without visiting in person; it does not store or share sensitive information.",
+    "source": "El Peruano, 14 June 2026",
+    "url": "https://elperuano.pe/noticia/297899-la-ia-llega-al-mimp-para-dar-proteccion"
+   }
+  ]
  },
  "enterprises": {
   "heading": "Already working in Peru.",
@@ -498,5 +589,72 @@
  ],
  "dispatches": [],
  "checked": "2026-11-24T04:28Z",
- "reviewed": "2026-11-20T00:40Z"
+ "reviewed": "2026-11-20T00:40Z",
+ "symbols": [
+  {
+   "kicker": "The national flag",
+   "title": "The flag",
+   "img": "https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/1x1/pe.svg",
+   "alt": "The flag of Peru: three vertical bands of equal width, red, white and red",
+   "flag": true
+  },
+  {
+   "kicker": "On the coat of arms",
+   "title": "The vicuña",
+   "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/peru-vicuna.svg",
+   "alt": "A vicuña standing with its long neck raised, after the vicuña of the coat of arms of Peru, the riches of the animal kingdom, engraved in gold on deep teal",
+   "source": "Law No. 32251, Article 5, Congress of the Republic, 2025",
+   "url": "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/32251.pdf"
+  },
+  {
+   "kicker": "On the coat of arms",
+   "title": "The cinchona tree",
+   "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/peru-quina.svg",
+   "alt": "The cinchona tree, the quina, with its broad crown of leaves and blossom, after the tree of the coat of arms of Peru, the riches of the plant kingdom, engraved in gold on deep teal",
+   "source": "Law No. 32251, Article 5, Congress of the Republic, 2025",
+   "url": "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/32251.pdf"
+  },
+  {
+   "kicker": "On the coat of arms",
+   "title": "The cornucopia",
+   "img": "https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/symbols/peru-cornucopia.svg",
+   "alt": "A cornucopia spilling gold coins, after the cornucopia of the coat of arms of Peru, the riches of the mineral kingdom, engraved in gold on deep teal",
+   "source": "Law No. 32251, Article 5, Congress of the Republic, 2025",
+   "url": "https://www.congreso.gob.pe/Docs/DGP/DIDP/files/32251.pdf"
+  },
+  {
+   "kicker": "1821",
+   "title": "28 July",
+   "mark": "28"
+  }
+ ],
+ "brief": {
+  "about": "The Peru Blueprint in brief, carried in the Letter as its blueprint panel (v16.13). Preeti Sinha, Founder, 3 Dec 2026: “build up all the other 195 blueprints to the standard of the Barbados blueprint. Start alphabetically.” Peru brought forward on 9 Dec 2026 for a meeting with the Ambassador of Peru.",
+  "eyebrow": "The Peru Blueprint · In brief",
+  "heading": "Trusted by the bond markets. Water still out of reach.",
+  "text": "Peru finances its future from strength: general government gross debt is 30.1% of GDP (2025), and in November 2026 it sold $4.5 billion of sustainable bonds, the largest dollar bond issue in its history, with demand above $21 billion. 93% cook with clean fuels and 96.5% have electricity (2024). Water is furthest from reach: 49.4% have safely managed drinking water, so 50.6% do not (2024). The Blueprint: finance built on Peru’s minerals, forest and fresh water can bring safe water to every home.",
+  "link": {
+   "text": "The Data Room for Peru",
+   "url": "https://perfectnations.com/blueprints/peru/#bp-dataroom"
+  },
+  "sources": [
+   {
+    "text": "IMF, World Economic Outlook, October 2026 (general government gross debt, 2025)",
+    "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/PER"
+   },
+   {
+    "text": "El Peruano, 10 November 2026 (the $4.5 billion sustainable bond issue and its demand)",
+    "url": "https://elperuano.pe/noticia/308708-peru-coloca-us-4-500-millones-en-su-mayor-emision-historica-de-bonos-en-dolares"
+   },
+   {
+    "text": "World Bank, World Development Indicators (clean cooking and electricity, 2024)",
+    "url": "https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS?locations=PE"
+   },
+   {
+    "text": "WHO/UNICEF Joint Monitoring Programme, via the World Bank (safely managed drinking water, 2024)",
+    "url": "https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=PE"
+   }
+  ],
+  "checked": "2026-12-09"
+ }
 }
