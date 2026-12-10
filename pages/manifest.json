@@ -2439,6 +2439,34 @@
       "title": "Perfect Comoros · Perfect Nations Design Studio (root pn-dr-comoros): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (55 lines) and the PN Pipeline (15 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-comoros.sealed.json, members set dr-comoros). Built by tools/build_data_room.py from data/comoros.json and the locked private input (data/vault/private/comoros.json.enc).",
       "url": "https://perfectnations.com/blueprints/comoros/data-room/",
       "virtual": true
+    },
+    "pn-dr-costa-rica": {
+      "file": "pages/data-room-costa-rica.html",
+      "version": "1.8",
+      "title": "Perfect Costa Rica · Perfect Nations Design Studio (root pn-dr-costa-rica): the capital already committed (10 lines), the Living Line (7 standards, priced), the asset ledger (48 lines) and the PN Pipeline (9 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-costa-rica.sealed.json, members set dr-costa-rica). Built by tools/build_data_room.py from data/costa-rica.json and the locked private input (data/vault/private/costa-rica.json.enc).",
+      "url": "https://perfectnations.com/blueprints/costa-rica/data-room/",
+      "virtual": true
+    },
+    "pn-dr-cote-divoire": {
+      "file": "pages/data-room-cote-divoire.html",
+      "version": "1.8",
+      "title": "Perfect Côte d’Ivoire · Perfect Nations Design Studio (root pn-dr-cote-divoire): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (55 lines) and the PN Pipeline (13 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-cote-divoire.sealed.json, members set dr-cote-divoire). Built by tools/build_data_room.py from data/cote-divoire.json and the locked private input (data/vault/private/cote-divoire.json.enc).",
+      "url": "https://perfectnations.com/blueprints/cote-divoire/data-room/",
+      "virtual": true
+    },
+    "pn-dr-croatia": {
+      "file": "pages/data-room-croatia.html",
+      "version": "1.8",
+      "title": "Perfect Croatia · Perfect Nations Design Studio (root pn-dr-croatia): the capital already committed (8 lines), the Living Line (7 standards, priced), the asset ledger (52 lines) and the PN Pipeline (6 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-croatia.sealed.json, members set dr-croatia). Built by tools/build_data_room.py from data/croatia.json and the locked private input (data/vault/private/croatia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/croatia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-cuba": {
+      "file": "pages/data-room-cuba.html",
+      "version": "1.8",
+      "title": "Perfect Cuba · Perfect Nations Design Studio (root pn-dr-cuba): the capital already committed (15 lines), the Living Line (7 standards, not yet priced), the asset ledger (50 lines) and the PN Pipeline (2 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-cuba.sealed.json, members set dr-cuba). Built by tools/build_data_room.py from data/cuba.json and the locked private input (data/vault/private/cuba.json.enc).",
+      "url": "https://perfectnations.com/blueprints/cuba/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -3102,6 +3130,66 @@
         6
       ],
       "about": "The whole of Perfect Comoros. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-costa-rica": {
+      "file": "data/vault/dr-costa-rica.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Costa Rica. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-cote-divoire": {
+      "file": "data/vault/dr-cote-divoire.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Côte d’Ivoire. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-croatia": {
+      "file": "data/vault/dr-croatia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Croatia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-cuba": {
+      "file": "data/vault/dr-cuba.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Cuba. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
