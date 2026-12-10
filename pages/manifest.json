@@ -430,7 +430,7 @@
     },
     "pn-bp-ghana": {
       "file": "pages/blueprint-ghana.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Ghana blueprint",
       "url": "https://perfectnations.com/blueprints/ghana/"
     },
@@ -784,7 +784,7 @@
     },
     "pn-bp-gabon": {
       "file": "pages/blueprint-gabon.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Gabon blueprint",
       "url": "https://perfectnations.com/blueprints/gabon/"
     },
@@ -856,7 +856,7 @@
     },
     "pn-bp-gambia": {
       "file": "pages/blueprint-gambia.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "The Gambia blueprint",
       "url": "https://perfectnations.com/blueprints/gambia/"
     },
@@ -1024,7 +1024,7 @@
     },
     "pn-bp-georgia": {
       "file": "pages/blueprint-georgia.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Georgia blueprint",
       "url": "https://perfectnations.com/blueprints/georgia/"
     },
@@ -1414,13 +1414,13 @@
     },
     "pn-bp-finland": {
       "file": "pages/blueprint-finland.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Finland blueprint",
       "url": "https://perfectnations.com/blueprints/finland/"
     },
     "pn-bp-france": {
       "file": "pages/blueprint-france.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "France blueprint",
       "url": "https://perfectnations.com/blueprints/france/"
     },
@@ -1432,7 +1432,7 @@
     },
     "pn-bp-greece": {
       "file": "pages/blueprint-greece.html",
-      "version": "16.21",
+      "version": "16.21.1",
       "title": "Greece blueprint",
       "url": "https://perfectnations.com/blueprints/greece/"
     },
@@ -2412,6 +2412,34 @@
       "url": "https://perfectnations.com/blueprints/chad/data-room/",
       "virtual": true
     },
+    "pn-dr-chile": {
+      "file": "pages/data-room-chile.html",
+      "version": "1.8",
+      "title": "Perfect Chile · Perfect Nations Design Studio (root pn-dr-chile): the capital already committed (18 lines), the Living Line (7 standards, priced), the asset ledger (53 lines) and the PN Pipeline (15 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-chile.sealed.json, members set dr-chile). Built by tools/build_data_room.py from data/chile.json and the locked private input (data/vault/private/chile.json.enc).",
+      "url": "https://perfectnations.com/blueprints/chile/data-room/",
+      "virtual": true
+    },
+    "pn-dr-china": {
+      "file": "pages/data-room-china.html",
+      "version": "1.8",
+      "title": "Perfect China · Perfect Nations Design Studio (root pn-dr-china): the capital already committed (33 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (24 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-china.sealed.json, members set dr-china). Built by tools/build_data_room.py from data/china.json and the locked private input (data/vault/private/china.json.enc).",
+      "url": "https://perfectnations.com/blueprints/china/data-room/",
+      "virtual": true
+    },
+    "pn-dr-colombia": {
+      "file": "pages/data-room-colombia.html",
+      "version": "1.8",
+      "title": "Perfect Colombia · Perfect Nations Design Studio (root pn-dr-colombia): the capital already committed (28 lines), the Living Line (7 standards, priced), the asset ledger (54 lines) and the PN Pipeline (25 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-colombia.sealed.json, members set dr-colombia). Built by tools/build_data_room.py from data/colombia.json and the locked private input (data/vault/private/colombia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/colombia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-comoros": {
+      "file": "pages/data-room-comoros.html",
+      "version": "1.8",
+      "title": "Perfect Comoros · Perfect Nations Design Studio (root pn-dr-comoros): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (55 lines) and the PN Pipeline (15 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-comoros.sealed.json, members set dr-comoros). Built by tools/build_data_room.py from data/comoros.json and the locked private input (data/vault/private/comoros.json.enc).",
+      "url": "https://perfectnations.com/blueprints/comoros/data-room/",
+      "virtual": true
+    },
     "pn-dr-costa-rica": {
       "file": "pages/data-room-costa-rica.html",
       "version": "1.8",
@@ -3042,6 +3070,66 @@
         6
       ],
       "about": "The whole of Perfect Chad. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-chile": {
+      "file": "data/vault/dr-chile.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Chile. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-china": {
+      "file": "data/vault/dr-china.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect China. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-colombia": {
+      "file": "data/vault/dr-colombia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Colombia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-comoros": {
+      "file": "data/vault/dr-comoros.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Comoros. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     },
     "dr-costa-rica": {
       "file": "data/vault/dr-costa-rica.sealed.json",
