@@ -51,8 +51,10 @@ from build_standards import esc, plain, SVG  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.14'
+VERSION = '1.15'
 ASOF = '2026-12-10'
+# v1.15 (10 Dec 2026), Preeti Sinha, Founder, "yes": a GSS+ Eurobond counts as a GSS+ bond ("Eurobonds?" in the pattern of
+# data/pipeline-rules.json), and GSS+ bonds of private banks and companies join the refinancing wall with no development bank named.
 # v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I want only 5 deals to be visible not 12": five free lines in each list, on every
 # screen; and development finance and ESG alone (see the v1.5 note above and data/pipeline-rules.json)
 LIMIT = 5
