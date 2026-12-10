@@ -1022,6 +1022,12 @@ def the_name(name):
     return 'the ' + name if name in THE_NAMES else name
 
 
+def the_title(name):
+    """10 Dec 2026: "The <name>" in a label, without doubling a name that already begins with The ("The Gambia Blueprint",
+    never "The The Gambia Blueprint")."""
+    return name if name.startswith('The ') else 'The ' + name
+
+
 def gap_sentence(gap, text):
     """v13.1: the figure and its caption as one sentence: "18.6%" + "Of people in..." reads "18.6% of people in..."."""
     t = plain(text).strip()
@@ -1244,7 +1250,7 @@ def letter_brief(d):
     b = d.get('brief') or {}
     if not (b.get('heading') and b.get('text')):
         return ''
-    eb = [x.strip() for x in (b.get('eyebrow') or 'The %s Blueprint \u00b7 In brief' % d['nation']).split('\u00b7')]
+    eb = [x.strip() for x in (b.get('eyebrow') or '%s Blueprint \u00b7 In brief' % the_title(d['nation'])).split('\u00b7')]
     link = b.get('link') or {}
     go = ('<a class="bpf-lbp__go" href="%s">%s</a>' % (ent(https(link['url'])), ent(room_text(link.get('text'), d['nation'])))) if ok_https(link.get('url')) else ''
     srcs = ' &#183; '.join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(https(x['url'])), ent(x.get('text') or 'Source'))
@@ -1622,7 +1628,7 @@ def close(d, p):
     srcs = ''.join('<li>%s</li>' % raw(committed(s)) for s in p['sources'])
     return (
         '<section class="bpx-band bpx-dp bpx-close" aria-labelledby="bp-close-h"><div class="bpx-in bpx-close__grid"><div class="bpx-close__words">'
-        '<p class="bpx-eb">The %s ReDesign Studio is open</p><h2 class="bpx-h2" id="bp-close-h">Design Perfect %s with us.</h2>'
+        '<p class="bpx-eb">%s ReDesign Studio is open</p><h2 class="bpx-h2" id="bp-close-h">Design Perfect %s with us.</h2>'
         '<p class="bpx-lead">%s</p><div class="bpx-btns">'
         '<a class="bpx-btn" href="https://perfectnations.com/design-studio/" target="_blank" rel="noopener noreferrer">Enter the ReDesign Studio</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?nation=%s" target="_blank" rel="noopener noreferrer">Write to us</a></div>'
@@ -1630,7 +1636,7 @@ def close(d, p):
         '<details class="bpx-sources" id="bp-sources"><summary>Sources</summary><ol>%s</ol></details></div>%s</div></section>'
         '<div class="bpx-toast" id="bp-toast" role="status" aria-live="polite" hidden><span>Opening your email app. If nothing opens, write to <b>contact@perfectnations.com</b></span>'
         '<button type="button" id="bp-toast-copy">Copy address</button><button type="button" class="bpx-x" id="bp-toast-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'
-        % (ent(name), ent(name), ent(one_line(p['close_lead'])), urllib.parse.quote(slug), prev_next(slug), srcs,
+        % (ent(the_title(name)), ent(name), ent(one_line(p['close_lead'])), urllib.parse.quote(slug), prev_next(slug), srcs,
            flag_fig(name, slug, (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name))))
 
 
@@ -1988,7 +1994,7 @@ def accord_formal(d, p, flagship=False):
         # Standards of Living for All. Make barbados accord as Barbados Blueprint"
         # v16.9 (Preeti Sinha, Founder, 3 Dec 2026): "make this section a little more neutral. It would say perfect nation
         # can convene - contact perfect nations ... and remove convened by ... on top.. remove scope and fees"
-        '<p class="bpx-eb">The %s Blueprint</p>'
+        '<p class="bpx-eb">%s Blueprint</p>'
         '<div class="bpf-accord__row"><span>%s</span><svg class="bpf-logo" viewBox="12 12 488 488" role="img" aria-label="The Perfect Nations logo" focusable="false"><g>'
         '<use href="#pnk-cl"/><use href="#pnk-s0"/><use href="#pnk-s1"/><use href="#pnk-s2"/><use href="#pnk-s3"/><use href="#pnk-s4"/><use href="#pnk-s5"/><use href="#pnk-s6"/>'
         '</g></svg><span>Funders</span></div>'
@@ -1998,7 +2004,7 @@ def accord_formal(d, p, flagship=False):
         '<div class="bpx-btns"><a class="bpx-btn" href="https://perfectnations.com/contact/?about=briefing&amp;country=%s">I represent the Government</a>'
         '<a class="bpx-btn bpx-btn--line" href="https://perfectnations.com/contact/?about=funders&amp;country=%s">I represent a funder</a></div>'
         '</div></section>'
-        % (ent(name), ent(name), q, q, q))
+        % (ent(the_title(name)), ent(name), q, q, q))
 
 
 def close_formal(d, p):
@@ -2050,7 +2056,7 @@ def record_formal(d):
         '<a class="bpx-link" href="https://perfectnations.com/capital-architecture/" target="_blank" rel="noopener noreferrer">Capital Architecture</a></div></div>'
         '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p><ol class="bpf-tl bpx-rail" data-n="%d">%s</ol>'
         '</div></section>'
-        % (step_eb('02', 'Capital', 'The laurels', 'The %s Record' % name), ent(c.get('heading') or 'The record of %s.' % name),
+        % (step_eb('02', 'Capital', 'The laurels', '%s Record' % the_title(name)), ent(c.get('heading') or 'The record of %s.' % name),
            ent(c['lead']) if c.get('lead') else '%s landmarks in how %s finances its future, from %s to %s, each with its source.' % (
                WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last)),
            WORDS[len(items)].lower() if len(items) < len(WORDS) else len(items), len(items), ''.join(lis)))
