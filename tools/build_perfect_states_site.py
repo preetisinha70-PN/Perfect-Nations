@@ -392,7 +392,7 @@ def header(states):
 # at 9 a.m."; 3 Dec 2026: "add the sign up form"; 10 Dec 2026: "let's choose buttondown and create a new account with
 # contact@perfectstates.com"). Sign-ups go to the Perfect States newsletter on Buttondown, which sends the letter.
 # BUTTONDOWN_USER is the Buttondown username of that newsletter; empty, the form writes the request by email instead.
-BUTTONDOWN_USER = 'perfectstates'
+BUTTONDOWN_USER = 'PerfectStates'
 NEWSLETTER_ACTION = ('https://buttondown.com/api/emails/embed-subscribe/%s' % BUTTONDOWN_USER) if BUTTONDOWN_USER else ''
 
 
