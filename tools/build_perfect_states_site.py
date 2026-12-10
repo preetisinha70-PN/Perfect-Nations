@@ -283,7 +283,7 @@ SCRIPT = r'''
     closeAll(d);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(null); } });
-  /* the Wednesday letter: send the address to Hostinger Reach; until the Reach form is set, write the request by email */
+  /* the Wednesday letter: send the address to Buttondown; with no Buttondown username set, write the request by email */
   Array.prototype.forEach.call(document.querySelectorAll('.ps-nl__f'), function (f) {
     var msg = f.querySelector('.ps-nl__msg');
     function say(t) { msg.textContent = t; msg.hidden = false; }
@@ -297,7 +297,7 @@ SCRIPT = r'''
         location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
         return;
       }
-      var data = new FormData(); data.append('email', em);
+      var data = new FormData(); data.append('email', em); data.append('embed', '1');
       f.querySelector('button').disabled = true;
       fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
         say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
@@ -389,9 +389,11 @@ def header(states):
 
 
 # The Wednesday letter (Preeti Sinha, Founder, 2 Dec 2026: "let's build a newsletter to send out on Wednesdays
-# at 9 a.m."; 3 Dec 2026: "add the sign up form"). Sign-ups go to the Perfect States profile in Hostinger Reach, which
-# sends the letter. NEWSLETTER_ACTION is the address the Reach signup form receives submissions at.
-NEWSLETTER_ACTION = ''
+# at 9 a.m."; 3 Dec 2026: "add the sign up form"; 10 Dec 2026: "let's choose buttondown and create a new account with
+# contact@perfectstates.com"). Sign-ups go to the Perfect States newsletter on Buttondown, which sends the letter.
+# BUTTONDOWN_USER is the Buttondown username of that newsletter; empty, the form writes the request by email instead.
+BUTTONDOWN_USER = 'PerfectStates'
+NEWSLETTER_ACTION = ('https://buttondown.com/api/emails/embed-subscribe/%s' % BUTTONDOWN_USER) if BUTTONDOWN_USER else ''
 
 
 def signup(h='h2'):
@@ -402,9 +404,9 @@ def signup(h='h2'):
       <%s id="ps-nl-h">Perfect States, every Wednesday.</%s>
       <p>One letter a week, at 9 in the morning Eastern: what the state blueprints show about the BASE standards, and what changed.</p>
     </div>
-    <form class="ps-nl__f" method="post" action="%s" data-reach-form novalidate>
+    <form class="ps-nl__f" method="post" action="%s" novalidate>
       <label class="ps-skip" for="ps-nl-email">Your email</label>
-      <input id="ps-nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required data-reach-field="email">
+      <input id="ps-nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
       <button type="submit" data-reach-submit>Subscribe</button>
       <p class="ps-nl__msg" role="status" hidden></p>
       <p class="ps-nl__fine">Free. One email a week. Unsubscribe at any time from any letter.</p>

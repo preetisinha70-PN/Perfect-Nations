@@ -1033,9 +1033,9 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
       <h2 id="ps-nl-h">Perfect States, every Wednesday.</h2>
       <p>One letter a week, at 9 in the morning Eastern: what the state blueprints show about the BASE standards, and what changed.</p>
     </div>
-    <form class="ps-nl__f" method="post" action="" data-reach-form novalidate>
+    <form class="ps-nl__f" method="post" action="https://buttondown.com/api/emails/embed-subscribe/PerfectStates" novalidate>
       <label class="ps-skip" for="ps-nl-email">Your email</label>
-      <input id="ps-nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required data-reach-field="email">
+      <input id="ps-nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
       <button type="submit" data-reach-submit>Subscribe</button>
       <p class="ps-nl__msg" role="status" hidden></p>
       <p class="ps-nl__fine">Free. One email a week. Unsubscribe at any time from any letter.</p>
@@ -1099,7 +1099,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
     closeAll(d);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(null); } });
-  /* the Wednesday letter: send the address to Hostinger Reach; until the Reach form is set, write the request by email */
+  /* the Wednesday letter: send the address to Buttondown; with no Buttondown username set, write the request by email */
   Array.prototype.forEach.call(document.querySelectorAll('.ps-nl__f'), function (f) {
     var msg = f.querySelector('.ps-nl__msg');
     function say(t) { msg.textContent = t; msg.hidden = false; }
@@ -1113,7 +1113,7 @@ body{ margin:0; background:#F4ECD8; color:#0E1B2E; font-family:"Barlow Semi Cond
         location.href = 'mailto:contact@perfectstates.com?subject=' + encodeURIComponent('Subscribe me to the Perfect States letter') + '&body=' + encodeURIComponent('Please add ' + em + ' to the Perfect States Wednesday letter.');
         return;
       }
-      var data = new FormData(); data.append('email', em);
+      var data = new FormData(); data.append('email', em); data.append('embed', '1');
       f.querySelector('button').disabled = true;
       fetch(to, { method: 'POST', body: data, mode: 'no-cors' }).then(function () {
         say('Thank you. Please check your inbox to confirm your subscription.'); f.reset();
