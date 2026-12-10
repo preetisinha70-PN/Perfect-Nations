@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+<title id="t">The nine stripes of the flag of Greece, one for each syllable of the motto, engraved in gold on deep teal</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#14606F"/><stop offset="1" stop-color="#0B3D45"/></radialGradient>
+<path id="s" d="M73 0C92-12 112-12 131 0S171 12 190 0V10C171 22 150 22 131 10S92 -2 73 10Z"/>
+<clipPath id="k"><rect x="73" y="40" width="50" height="80"/></clipPath>
+<clipPath id="m"><path d="M73 0C92-12 112-12 131 0S171 12 190 0V50C171 62 150 62 131 50S92 38 73 50Z" transform="translate(0 56)"/></clipPath>
+</defs>
+<circle cx="120" cy="120" r="120" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="111" fill="none" stroke="#E3C258" stroke-opacity=".55" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round">
+<path d="M69 30V206M62 37H76" stroke="#0B3D45" stroke-width="9"/>
+<path d="M69 30V206M62 37H76" stroke="#E3C258" stroke-width="6"/>
+</g>
+<g fill="#E3C258"><use href="#s" y="56"/><use href="#s" y="76"/><use href="#s" y="96"/><use href="#s" y="116"/><use href="#s" y="136"/></g>
+<g clip-path="url(#k)"><g clip-path="url(#m)">
+<rect x="73" y="40" width="50" height="80" fill="#E3C258"/>
+<path d="M93 40h10v80h-10z" fill="#0B3D45"/>
+<use href="#s" y="76" fill="#0B3D45"/>
+</g></g>
+<path d="M73 0C92-12 112-12 131 0S171 12 190 0V90C171 102 150 102 131 90S92 78 73 90Z" transform="translate(0 56)" fill="none" stroke="#E3C258" stroke-width="1.6"/>
+<path d="M62 206H76" stroke="#E3C258" stroke-width="3" stroke-linecap="round"/>
+</svg>
