@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.6 (10 Dec 2026), the Founder on issue 4: "instead of the vintage mastheads on the left and right here, should we use
+the laurels? And within the laurels, just say Perfect Nations Wire, and give on the other one in the other right side,
+say the date of the edition. Keep the text small. Also the map, can you put that in the earthrise color? It looked more
+dramatic." and "Can you make the font of the quiz a little smaller? I would like the quiz section to be more compact."
+(1) The two corners are laurels (two Earthrise branches drawn by tools/build_newsletter_laurel.py) round a 10 px label:
+"The Perfect Nations(R) Wire" on the left, the weekday and date on the right; the dateline keeps the number, the volume,
+what is in the edition and the reading time. (2) The map is drawn in Earthrise again, framed in Earthrise. (3) The Quiz:
+the question 16 px (was 20), the answers 15 px (was 17) with 30 px letter cells, tighter padding. (4) No routine
+government borrowing ("make newsletter build refuse them"): an issue whose lead or Wire list holds a Deal Note for routine
+treasury bills, treasury securities or government bond tenders or auctions is refused, unless its kicker or title shows
+a label (green, social, sustainability, blue, transition, sukuk, diaspora), a first or liability management.
+
 v4.5 (9 Dec 2026), the Founder: "I would like the newsletter heading to have the old vintage masthead. The green is too
 dark to start. Can we determine a unique newsprint color or stay with ivory for the base color." and "Can the newsletter be
 a bit wider on the mobile and laptop". (1) The masthead is the vintage masthead of v2.3 on the State of Nations newsprint
@@ -179,6 +191,9 @@ MASTHEAD = SITE + '/wp-content/uploads/2026/12/pn-state-of-nations-masthead-1024
 # v2.2's simpler frames, Media Library 19297 and 19298, are retired)
 EAR_TOP = SITE + '/wp-content/uploads/2026/12/pn-son-cartouche-top.png'
 EAR_BOTTOM = SITE + '/wp-content/uploads/2026/12/pn-son-cartouche-bottom.png'
+# v4.6: the laurel branches either side of the corner labels (drawn by tools/build_newsletter_laurel.py)
+LAUREL_L = SITE + '/wp-content/uploads/2026/12/pn-son-laurel-left.png'
+LAUREL_R = SITE + '/wp-content/uploads/2026/12/pn-son-laurel-right.png'
 
 PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 # v4.2: blue #1F5F8B for eyebrows, labels and card edges in place of terracotta (the Founder, 8 Dec 2026: "I don't like
@@ -285,6 +300,32 @@ def check_lead(spec, data):
                  % (no, d.get('nation', ''), d.get('title', ''), no))
     if no in [int(x) for x in spec.get('wire', [])]:
         sys.exit('The lead: Deal Note No. %d leads the issue, so take it out of "wire".' % no)
+
+
+# v4.6: no routine government borrowing in the issue (the Founder, 10 December 2026: "make newsletter build refuse them").
+# A Deal Note whose instrument (the kicker before " · ") is a treasury security, bill or bond sold at a regular
+# tender or auction is refused, unless its kicker or title shows a label, a first or liability management.
+ROUTINE = re.compile(r'\b(treasury (securities|security|bills?|bonds?|notes?)|t-bills?|bills?|tenders?|auctions?)\b', re.I)
+LABELLED = re.compile(r'\b(green|social|sustainab\w*|blue|transition|sukuk|diaspora|debut|first|inaugural|maiden|'
+                      r'buyback|exchange|switch|swap|conversion|restructur\w*)\b', re.I)
+
+
+def routine(d):
+    """True when a Deal Note is routine government borrowing (a treasury bill, security or a bond tender or auction)."""
+    kind = (d.get('kicker') or '').split(' · ')[0].split(' &middot; ')[0]
+    return bool(ROUTINE.search(kind)) and not LABELLED.search(kind + ' ' + (d.get('title') or ''))
+
+
+def check_routine(spec, data):
+    """v4.6: refuse an issue that leads with, or lists on the Wire, routine treasury bills, securities or bond tenders."""
+    by = {int(x['no']): x for x in data.get('deals', []) if x.get('no') is not None}
+    for n in [spec['lead']] + list(spec.get('wire', [])):
+        d = by.get(int(n))
+        if d and routine(d):
+            where = 'leads the issue' if int(n) == int(spec['lead']) else 'is on the Wire list'
+            sys.exit('Routine borrowing: Deal Note No. %d (%s, %s) %s. Routine treasury bills, treasury securities and '
+                     'government bond tenders or auctions do not run in State of Nations; take it out of the issue.'
+                     % (int(n), d.get('nation', ''), d.get('kicker', '').split(' · ')[0], where))
 
 
 def check_spec(spec):
@@ -622,28 +663,27 @@ def body(spec, map_src=None):
     if len(extra) == 2:
         edition = '%d deals for %d nations, an Analysis and a Nation Portrait' % (len(wire) + 1, len(nations))
 
-    def ear(kicker_, line_, colour):
-        # a cartouche: the ornate top piece, the text between a 3 px double Earthrise border that carries on the frame
-        # lines drawn at the sides of both pieces, and the ornate bottom piece, all one width
+    def laurel(lines, colour):
+        # v4.6: a laurel, two Earthrise branches drawn in code, round a small label in capitals (live text)
+        txt = '<br>'.join('<span style="color:%s">%s</span>' % (colour, x) for x in lines)
         return ('<td width="38%%" valign="middle" style="width:38%%;padding:0">'
-                '<table role="presentation" width="100%%" align="center" cellpadding="0" cellspacing="0" border="0" style="max-width:216px;margin:0 auto">'
-                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
-                '<tr><td style="padding:2px 6px 3px;border-left:3px double %s;border-right:3px double %s;text-align:center">'
-                '<p style="margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.25;text-transform:uppercase;color:%s">%s</p>'
-                '<p class="pn-ear" style="margin:2px 0 0;font-family:%s;font-size:12px;font-style:italic;line-height:1.3;color:%s">%s</p></td></tr>'
-                '<tr><td style="padding:0;line-height:0;font-size:0"><img src="%s" width="216" alt="" style="display:block;width:100%%;height:auto;border:0"></td></tr>'
-                '</table></td>'
-                % (EAR_TOP, EARTH, EARTH, CAPS, colour, kicker_, SERIF, TM, line_, EAR_BOTTOM))
+                '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>'
+                '<td width="24" style="width:24px;padding:0;line-height:0;font-size:0"><img src="%s" width="24" height="58" alt="" style="display:block;width:24px;height:58px;border:0"></td>'
+                '<td align="center" valign="middle" style="padding:0 4px;text-align:center">'
+                '<p class="pn-lau" style="margin:0;font-family:%s;font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.35;text-transform:uppercase;color:%s">%s</p></td>'
+                '<td width="24" style="width:24px;padding:0;line-height:0;font-size:0"><img src="%s" width="24" height="58" alt="" style="display:block;width:24px;height:58px;border:0"></td>'
+                '</tr></table></td>' % (LAUREL_L, CAPS, colour, txt, LAUREL_R))
 
     B.append(band_open(PAPER, '18px %dpx 0' % SIDE))
     B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>')
-    B.append(ear('The Perfect Nations&#174; Wire', 'Development finance, nation by nation, as it is announced', INK))
+    B.append(laurel(['The Perfect', 'Nations&#174; Wire'], EARTH))
     B.append('<td width="24%%" align="center" valign="middle" style="width:24%%;padding:0 6px">'
              '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>'
              '<td style="background:%s;border:2px solid %s;border-radius:50%%;padding:8px;line-height:0"><img src="%s" width="44" height="44" alt="Perfect Nations" style="display:block;width:44px;height:44px;border:0"></td>'
              '</tr></table><p style="margin:5px 0 0;text-align:center;font-family:%s;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Est. 2026</p></td>'
              % (EARTH, FILLET, LOGO, CAPS, EARTH))
-    B.append(ear('In this edition', e(edition), EARTH))
+    wd, wdate = e(day).split(' ', 1) if ' ' in day else (e(day), '')
+    B.append(laurel([wd, wdate], EARTH))
     B.append('</tr></table>')
     # the nameplate, the motto and the dateline (two short lines, so it never breaks on a phone)
     B.append('<p class="pn-flag" style="margin:12px 0 0;text-align:center;font-family:%s;font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>'
@@ -651,17 +691,17 @@ def body(spec, map_src=None):
              % (SERIF, INK, SERIF, TM))
     B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0"><tr>'
              '<td style="border-top:1px solid %s;border-bottom:3px double %s;padding:7px 0 6px;text-align:center">'
-             '<p class="pn-date" style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">No. %d &nbsp;&middot;&nbsp; %s</p>'
-             '<p style="margin:2px 0 0;font-family:%s;font-size:14px;font-style:italic;color:%s">Vol. I &nbsp;&middot;&nbsp; <!--READ--></p></td></tr></table>'
-             % (INK, INK, SERIF, INK, issue, e(day), SERIF, TM))
+             '<p class="pn-date" style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">No. %d &nbsp;&middot;&nbsp; Vol. I</p>'
+             '<p style="margin:2px 0 0;font-family:%s;font-size:14px;font-style:italic;color:%s">%s &nbsp;&middot;&nbsp; <!--READ--></p></td></tr></table>'
+             % (INK, INK, SERIF, INK, issue, SERIF, TM, e(edition[0].upper() + edition[1:])))
     # the map of the day's nations, on newsprint, in a hairline frame
     if map_src:
         B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0"><tr>'
-                 '<td style="padding:0;line-height:0;border:1px solid %s"><a href="%s"><img src="%s" width="%d" alt="A map of the world with the %d nations of today&#8217;s deals marked in gold" '
+                 '<td style="padding:0;line-height:0;border:1px solid %s;background:%s"><a href="%s"><img src="%s" width="%d" alt="A map of the world with the %d nations of today&#8217;s deals marked in gold" '
                  'style="display:block;width:100%%;height:auto;border:0"></a></td></tr>'
                  '<tr><td style="padding:6px 0 0;font-family:%s;font-size:12px;line-height:1.45;font-style:italic;color:%s">'
                  'Gold marks the %s nations in today&#8217;s deals; the ringed one, %s, leads this edition.</td></tr></table>'
-                 % (HAIR, e(SON), e(map_src), COL, len(nations), SERIF, TD, NUMBER.get(len(nations), str(len(nations))), e(where(lead))))
+                 % (EARTH, EARTH, e(SON), e(map_src), COL, len(nations), SERIF, TD, NUMBER.get(len(nations), str(len(nations))), e(where(lead))))
     # the headline of the day, the intro and the three counts
     head = spec.get('headline') or 'What moved in development finance today'
     B.append('<p class="pn-h1" style="margin:18px 0 8px;font-family:%s;font-size:28px;line-height:1.12;font-weight:700;color:%s">%s</p>'
@@ -857,14 +897,14 @@ def body(spec, map_src=None):
     q = spec.get('quiz')
     if q:
         n += 1
-        opts = ''.join('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px;border:1px solid %s;background:%s"><tr>'
-                       '<td width="40" align="center" style="width:40px;background:%s;font-family:%s;font-size:16px;font-weight:700;color:%s;padding:9px 0">%s</td>'
-                       '<td style="padding:9px 12px;font-family:%s;font-size:17px;color:%s">%s</td></tr></table>'
+        opts = ''.join('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 4px;border:1px solid %s;background:%s"><tr>'
+                       '<td width="30" align="center" valign="middle" style="width:30px;vertical-align:middle;background:%s;font-family:%s;font-size:13px;font-weight:700;color:%s;padding:6px 0">%s</td>'
+                       '<td valign="middle" style="vertical-align:middle;padding:6px 10px;font-family:%s;font-size:15px;line-height:1.3;color:%s">%s</td></tr></table>'
                        % (HAIR, CARD, EARTH, CAPS, IVORY, 'ABCD'[i], SERIF, INK, e(o)) for i, o in enumerate(q['options']))
         B.append(double_rule())
-        B.append(card(eyebrow(n, 'The Quiz') + '<p class="pn-qz" style="margin:0 0 14px;font-family:%s;font-size:20px;line-height:1.3;font-weight:700;color:%s">%s</p>%s'
-                      '<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-style:italic;color:%s">The answer is at the foot of this edition.</p>'
-                      % (SERIF, INK, e(q['q']), opts, SERIF, TD), EARTH, pad='22px 24px'))
+        B.append(card(eyebrow(n, 'The Quiz') + '<p class="pn-qz" style="margin:0 0 10px;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s">%s</p>%s'
+                      '<p style="margin:8px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">The answer is at the foot of this edition.</p>'
+                      % (SERIF, INK, e(q['q']), opts, SERIF, TD), EARTH, pad='16px 16px'))
 
     # ---- IX. the analysis, in a double-ruled frame (the newspaper's leader) -------------------------------------------
     if spec.get('analysis'):
@@ -952,7 +992,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.5', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.6', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -1000,7 +1040,7 @@ PHONE = ('@media (max-width:620px){.pn-wrap{width:100%!important}.pn-in{padding-
          '.pn-h2{font-size:22px!important}.pn-h3{font-size:19px!important}.pn-big{font-size:32px!important}.pn-mid{font-size:26px!important}'
          '.pn-num{font-size:46px!important}.pn-tn{font-size:26px!important}.pn-tl{font-size:10px!important;letter-spacing:.08em!important}'
          '.pn-nat{width:84px!important;font-size:14px!important;padding-right:8px!important}.pn-cl{width:118px!important;font-size:12px!important}'
-         '.pn-date{font-size:11px!important;letter-spacing:.1em!important}.pn-qz{font-size:19px!important}}')
+         '.pn-date{font-size:11px!important;letter-spacing:.1em!important}.pn-qz{font-size:16px!important}}')
 
 
 def build(spec, map_src=None):
@@ -1046,7 +1086,9 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     spec = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
-    check_lead(spec, json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8')))
+    son = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
+    check_lead(spec, son)
+    check_routine(spec, son)
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     map_src = None
@@ -1062,7 +1104,7 @@ def main():
                 if nm and nm not in names:
                     names.append(nm)
         lead_nm = (spec.get('where') or {}).get(str(spec['lead'])) or by[int(spec['lead'])].get('nation')
-        drawn, missing = build_newsletter_map.draw(names, out / 'map.png', [lead_nm], paper=True)
+        drawn, missing = build_newsletter_map.draw(names, out / 'map.png', [lead_nm])
         if missing:
             print('map: no place for %s' % ', '.join(missing))
         # the map shows only once it has an address the reader can load (the Media Library), never a local file
