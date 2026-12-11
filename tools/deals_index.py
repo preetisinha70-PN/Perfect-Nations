@@ -64,6 +64,11 @@ GROUPS = {
     'BOAD': 'West African Development Bank (BOAD)', 'West African Development Bank (BOAD)':
     'West African Development Bank (BOAD)',
     'WFP': 'World Food Programme',
+    'CIP': 'Copenhagen Infrastructure Partners',
+    'DPI': 'Development Partners International', 'African Development Partners IV': 'Development Partners International',
+    'ADP IV': 'Development Partners International',
+    'GEF Capital': 'GEF Capital Partners', 'GEF Capital Partners, LLC': 'GEF Capital Partners',
+    'Bill & Melinda Gates Foundation': 'Gates Foundation',
 }
 # The type of each funder, as the capital instruments register labels deal types (multi, regional, bilat,
 # private, impact). Known institutions are typed here; any other funder takes the most common type of its
@@ -95,9 +100,10 @@ for _t, _names in {
               'Japan Fund for the Joint Crediting Mechanism', 'Japan Fund for Prosperous and Resilient Asia and the Pacific'],
     'private': ['Standard Chartered', 'HSBC', 'BNP Paribas', 'Soci\u00e9t\u00e9 G\u00e9n\u00e9rale', 'Commerzbank',
                 'First Abu Dhabi Bank', 'NMB Bank', 'Masdar', 'ACWA Power', 'TotalEnergies', 'Eni', 'ConocoPhillips',
-                'Qair', 'Sunly', 'ACEA'],
+                'Qair', 'Sunly', 'ACEA', 'Copenhagen Infrastructure Partners'],
     'impact': ['The Nature Conservancy', 'Conservation International', 'Acumen', 'responsAbility',
-               'Save the Children Australia'],
+               'Save the Children Australia', 'GiveWell', 'Coefficient Giving', 'Gates Foundation',
+               'Development Partners International', 'GEF Capital Partners'],
 }.items():
     for _n in _names:
         FUNDER_TYPE[_n] = _t
