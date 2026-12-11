@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -2467,6 +2467,34 @@
       "title": "Perfect Cuba · Perfect Nations Design Studio (root pn-dr-cuba): the capital already committed (15 lines), the Living Line (7 standards, not yet priced), the asset ledger (50 lines) and the PN Pipeline (2 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-cuba.sealed.json, members set dr-cuba). Built by tools/build_data_room.py from data/cuba.json and the locked private input (data/vault/private/cuba.json.enc).",
       "url": "https://perfectnations.com/blueprints/cuba/data-room/",
       "virtual": true
+    },
+    "pn-dr-czechia": {
+      "file": "pages/data-room-czechia.html",
+      "version": "1.8",
+      "title": "Perfect Czechia · Perfect Nations Design Studio (root pn-dr-czechia): the capital already committed (14 lines), the Living Line (7 standards, priced), the asset ledger (56 lines) and the PN Pipeline (9 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-czechia.sealed.json, members set dr-czechia). Built by tools/build_data_room.py from data/czechia.json and the locked private input (data/vault/private/czechia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/czechia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-dominica": {
+      "file": "pages/data-room-dominica.html",
+      "version": "1.8",
+      "title": "Perfect Dominica · Perfect Nations Design Studio (root pn-dr-dominica): the capital already committed (16 lines), the Living Line (7 standards, priced), the asset ledger (60 lines) and the PN Pipeline (13 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-dominica.sealed.json, members set dr-dominica). Built by tools/build_data_room.py from data/dominica.json and the locked private input (data/vault/private/dominica.json.enc).",
+      "url": "https://perfectnations.com/blueprints/dominica/data-room/",
+      "virtual": true
+    },
+    "pn-dr-ecuador": {
+      "file": "pages/data-room-ecuador.html",
+      "version": "1.8",
+      "title": "Perfect Ecuador · Perfect Nations Design Studio (root pn-dr-ecuador): the capital already committed (32 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-ecuador.sealed.json, members set dr-ecuador). Built by tools/build_data_room.py from data/ecuador.json and the locked private input (data/vault/private/ecuador.json.enc).",
+      "url": "https://perfectnations.com/blueprints/ecuador/data-room/",
+      "virtual": true
+    },
+    "pn-dr-el-salvador": {
+      "file": "pages/data-room-el-salvador.html",
+      "version": "1.8",
+      "title": "Perfect El Salvador · Perfect Nations Design Studio (root pn-dr-el-salvador): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (18 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-el-salvador.sealed.json, members set dr-el-salvador). Built by tools/build_data_room.py from data/el-salvador.json and the locked private input (data/vault/private/el-salvador.json.enc).",
+      "url": "https://perfectnations.com/blueprints/el-salvador/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -3190,6 +3218,66 @@
         6
       ],
       "about": "The whole of Perfect Cuba. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-czechia": {
+      "file": "data/vault/dr-czechia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Czechia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-dominica": {
+      "file": "data/vault/dr-dominica.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Dominica. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-ecuador": {
+      "file": "data/vault/dr-ecuador.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Ecuador. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-el-salvador": {
+      "file": "data/vault/dr-el-salvador.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect El Salvador. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
