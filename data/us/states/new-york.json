@@ -3,13 +3,13 @@
   "name": "New York",
   "abbr": "NY",
   "fips": "36",
-  "version": "1.6",
-  "updated": "2026-12-06",
+  "version": "1.7",
+  "updated": "2026-12-11",
   "about": "The blueprint of New York State (perfectnations.com/perfect-states/new-york/). Words and the figures found on official pages are written here, each with its source id; the Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from the official files in data/us/raw/new-york/ and data/us-states.json. No figure is estimated.",
   "hero": {
     "eyebrow": "Perfect New York · Perfect States",
     "line": "A computed:gdp_words economy where 145,560 people had no home on a single night.",
-    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of New York to have the seven basic standards of living, and how New York can get there with what it already owns.",
+    "sub": "Perfect States shows what it takes for every resident of New York to have the seven basic standards of living, and how New York can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",
@@ -218,6 +218,7 @@
     ]
   },
   "notes": [
+    "v1.7: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.4: the blueprint moves to its own website, perfectstates.com/new-york/ (Preeti Sinha, Founder, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.3: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, Founder, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
     "v1.2: Perfect States (Preeti Sinha, Founder, 25 Nov 2026): the section is renamed Perfect States at /perfect-states/, and band 05, Perfect Nations Intelligence, shows the State’s SNAP bill and the AI already running elsewhere.",
