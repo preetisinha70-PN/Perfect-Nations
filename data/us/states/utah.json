@@ -3,16 +3,17 @@
   "name": "Utah",
   "abbr": "UT",
   "fips": "49",
-  "version": "1.0",
-  "updated": "2026-12-02",
+  "version": "1.1",
+  "updated": "2026-12-11",
   "about": "The blueprint of Utah (perfectstates.com/utah/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/utah/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.1: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.0: Perfect Utah, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
   "hero": {
     "eyebrow": "Perfect Utah · Perfect States",
     "line": "A computed:gdp_words economy where computed:uninsured of Utahns had no health insurance in 2025, above the national computed:uninsured_us.",
-    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Utah to have the seven basic standards of living, and how Utah can get there with what it already owns.",
+    "sub": "Perfect States shows what it takes for every resident of Utah to have the seven basic standards of living, and how Utah can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",

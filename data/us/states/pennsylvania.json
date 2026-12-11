@@ -3,17 +3,18 @@
   "name": "Pennsylvania",
   "abbr": "PA",
   "fips": "42",
-  "version": "1.1",
-  "updated": "2026-12-06",
+  "version": "1.2",
+  "updated": "2026-12-11",
   "about": "The blueprint of Pennsylvania (perfectstates.com/pennsylvania/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/pennsylvania/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.2: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.0: Perfect Pennsylvania, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
     "v1.1: the Daily Steward, 6 Dec 2026: the Public School Employees’ Retirement System $82.6bn (30 June 2025) to $90.9bn (30 June 2026; PSERS, 22 October 2026); the member count of the 2025 report is left out until a 2026 figure is published."
   ],
   "hero": {
     "eyebrow": "Perfect Pennsylvania · Perfect States",
     "line": "A computed:gdp_words economy where computed:poverty of Pennsylvanians, 1,419,062 people, live below the poverty line.",
-    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Pennsylvania to have the seven basic standards of living, and how Pennsylvania can get there with what it already owns.",
+    "sub": "Perfect States shows what it takes for every resident of Pennsylvania to have the seven basic standards of living, and how Pennsylvania can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",

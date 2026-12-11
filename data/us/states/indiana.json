@@ -3,17 +3,18 @@
   "name": "Indiana",
   "abbr": "IN",
   "fips": "18",
-  "version": "1.1",
-  "updated": "2026-12-04",
+  "version": "1.2",
+  "updated": "2026-12-11",
   "about": "The blueprint of Indiana (perfectstates.com/indiana/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/indiana/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.2: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.1: Perfect States Steward, 4 Dec 2026: the Indiana Public Retirement System is now $62.5bn and 563,483 members at 30 June 2026 (was $54.9bn and 553,534 at 30 June 2025), from the fiscal 2026 Annual Comprehensive Financial Report.",
     "v1.0: Perfect Indiana, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
   "hero": {
     "eyebrow": "Perfect Indiana · Perfect States",
     "line": "A computed:gdp_words economy where computed:food of households could not always afford enough food in 2022–2024.",
-    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Indiana to have the seven basic standards of living, and how Indiana can get there with what it already owns.",
+    "sub": "Perfect States shows what it takes for every resident of Indiana to have the seven basic standards of living, and how Indiana can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",
