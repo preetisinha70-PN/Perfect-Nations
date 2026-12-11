@@ -3550,14 +3550,15 @@ earlier Section 01 the button still scrolls up to the planet.
 </script>
 <!-- ======== part: pages/home-founders-note.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE FOUNDER'S NOTE - v1.0 - 2026-12-11
+PERFECT NATIONS - HOMEPAGE - THE FOUNDER'S OP-ED - v1.1 - 2026-12-11
 Part of the one-file homepage (pages/home.html, built by tools/build_home.py). Root id pn-note.
 The Founder's op-ed, signed, leading the homepage under the deal tape (Preeti Sinha, Founder and Chief Designer,
-11 Dec 2026: "write my first oped to publish today"; the weekly Founder's Note, accepted the same day).
-Ivory, editorial: the title, the standfirst, the byline and the opening; Read the Note opens the whole piece in
+11 Dec 2026: "write my first oped to publish today"; the weekly Founder's Op-Ed, accepted the same day).
+v1.1: The Founder's Op-Ed, not The Founder's Note (Preeti Sinha, 11 Dec 2026: "I would like founder note to be founder op-ed").
+Ivory, editorial: the title, the standfirst, the byline and the opening; Read the Op-Ed opens the whole piece in
 place, with its sources. Every figure carries its primary source (claude/op-eds/2026-12-11-from-appeal-to-architecture.md
 in the Project). The site copy says AI, as every Solution does.
-To publish the next Note: replace the words between NOTE START and NOTE END, raise the number and the date.
+To publish the next Op-Ed: replace the words between NOTE START and NOTE END, raise the number and the date.
 =========================================================================== -->
 <style>
 #pn-note{
@@ -3604,7 +3605,7 @@ To publish the next Note: replace the words between NOTE START and NOTE END, rai
 <section id="pn-note" aria-labelledby="fn-title">
   <div class="fn-in">
     <div>
-      <p class="fn-eye">The Founder&#8217;s Note <span>&#183; No. 1 &#183; 11 December 2026</span></p>
+      <p class="fn-eye">The Founder&#8217;s Op-Ed <span>&#183; No. 1 &#183; 11 December 2026</span></p>
       <h2 id="fn-title">From Appeal to Architecture</h2>
       <p class="fn-stand">The world is asking for US$37 billion to keep 148 million people alive in 2027. The next step is to design their way out.</p>
       <p class="fn-by"><i aria-hidden="true"></i>Preeti Sinha <small>Founder and Chief Designer, Perfect Nations</small></p>
@@ -3636,7 +3637,7 @@ To publish the next Note: replace the words between NOTE START and NOTE END, rai
           Institutions are named for reference only.</p>
       </div>
       <!-- NOTE END -->
-      <p class="fn-act"><button type="button" class="fn-btn" id="fn-more" aria-expanded="false" aria-controls="fn-text">Read the Note</button><a class="fn-btn ghost" href="https://perfectnations.com/hotspots/">See the Hotspots</a></p>
+      <p class="fn-act"><button type="button" class="fn-btn" id="fn-more" aria-expanded="false" aria-controls="fn-text">Read the Op-Ed</button><a class="fn-btn ghost" href="https://perfectnations.com/hotspots/">See the Hotspots</a></p>
     </div>
   </div>
 </section>
@@ -3649,7 +3650,7 @@ To publish the next Note: replace the words between NOTE START and NOTE END, rai
     b.setAttribute('aria-expanded', open ? 'false' : 'true');
     t.classList.toggle('fn-shut', open);
     if (s) s.hidden = open;
-    b.textContent = open ? 'Read the Note' : 'Close the Note';
+    b.textContent = open ? 'Read the Op-Ed' : 'Close the Op-Ed';
     if (open) document.getElementById('pn-note').scrollIntoView({ block: 'start' });
   });
 })();
