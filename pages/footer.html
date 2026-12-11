@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - FOOTER - v12.6 SLIM - 2026-12-10
+PERFECT NATIONS - FOOTER - v12.7 SLIM - 2026-12-11
+v12.7 (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026, with header v24.2: "Take the subsidiaries ... and put them in
+  the footer with a slightly larger font than the rest of the footer"): four groups as the header (The Story: Design
+  Studio, Blueprints, Hotspots, Solutions, State of Nations; The Comparables; The Structure; Join the community: Become a
+  Co-Designer, Account, About, Contact, Subscribe free, Past issues); the subsidiaries, Perfect States and Childhood
+  Capital, stand on their own line above the legal line, a size larger than the rest of the footer.
 v12.6 (10 Dec 2026, for Buttondown's review of the State of Nations newsletter, which looks for its sign-up form or a
   link to its Buttondown page on the site): Membership adds Past issues
   (https://buttondown.com/stateofnations, the newsletter's archive and sign-up page), after Subscribe free.
@@ -128,6 +133,12 @@ Gold is used only for the call to action and the email address.
 #pn-ft .pnft-mail:hover{ border-color:var(--g); }
 #pn-ft :focus-visible{ outline:2px solid #F0D68F; outline-offset:3px; border-radius:4px; }
 /* one small line of legal text */
+/* v12.7: the subsidiaries, on their own line, a size larger than the rest of the footer */
+#pn-ft .pnft-subs{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:6px 26px; margin:0; padding:12px 0 10px; border-bottom:1px solid var(--hair); }
+#pn-ft .pnft-subs__l{ font-family:var(--hd); font-size:.62rem; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--g); }
+#pn-ft .pnft-subs a{ display:inline-flex; align-items:baseline; gap:8px; color:var(--iv); text-decoration:none; font-family:var(--hd); font-size:.92rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+#pn-ft .pnft-subs a small{ font-family:var(--hd); font-size:.7rem; font-weight:500; letter-spacing:.06em; text-transform:none; color:var(--dim); }
+#pn-ft .pnft-subs a:hover{ color:#F0D68F; }
 #pn-ft .pnft-legal{ margin:0; padding-top:9px; font-size:.66rem; line-height:1.5; color:var(--dim); text-align:center; }
 #pn-ft .pnft-legal b{ font-weight:600; color:var(--mut); letter-spacing:.04em; }
 /* below 1400 px the links take a line of their own under the name and the email */
@@ -141,7 +152,7 @@ Gold is used only for the call to action and the email address.
 @media (min-width:1101px){
   #pn-ft .pnft-brand{ order:1; }
   #pn-ft .pnft-mail{ order:2; }
-  #pn-ft .pnft-nav{ order:3; flex-basis:100%; display:grid; grid-template-columns:repeat(6,auto); justify-content:space-between; gap:0 28px; padding-top:14px; }
+  #pn-ft .pnft-nav{ order:3; flex-basis:100%; display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:0 28px; padding-top:14px; }
   #pn-ft .pnft-grp{ padding:0; gap:7px; }
   #pn-ft .pnft-grp + .pnft-grp{ border-left:0; }
   #pn-ft .pnft-gl{ font-size:.62rem; color:var(--g); }
@@ -216,9 +227,11 @@ html:has(#pn-ft), html:has(#pn-ft) body{ overflow-x:clip; }
         <div class="pnft-grp">
           <span class="pnft-gl">The Story</span>
           <ul aria-label="The Story">
-            <li><a href="https://perfectnations.com/blueprints/">Blueprints</a></li>
-            <li><a href="https://perfectnations.com/state-of-nations/">State of Nations</a></li>
             <li><a href="https://perfectnations.com/design-studio/">Design Studio</a></li>
+            <li><a href="https://perfectnations.com/blueprints/">Blueprints</a></li>
+            <li><a href="https://perfectnations.com/hotspots/">Hotspots</a></li>
+            <li><a href="https://perfectnations.com/solutions/">Solutions</a></li>
+            <li><a href="https://perfectnations.com/state-of-nations/">State of Nations</a></li>
           </ul>
         </div>
         <div class="pnft-grp">
@@ -238,30 +251,20 @@ html:has(#pn-ft), html:has(#pn-ft) body{ overflow-x:clip; }
           </ul>
         </div>
         <div class="pnft-grp">
-          <span class="pnft-gl">Subsidiaries</span>
-          <ul aria-label="Subsidiaries">
-            <li><a href="https://perfectstates.com/">Perfect States</a></li>
-            <li><a href="https://childhoodcapital.org/">Childhood Capital</a></li>
-          </ul>
-        </div>
-        <div class="pnft-grp">
-          <span class="pnft-gl">Membership</span>
-          <ul aria-label="Membership">
-            <li><a href="https://perfectnations.com/subscribe/">Subscribe free</a></li>
-            <li><a href="https://buttondown.com/stateofnations" target="_blank" rel="noopener">Past issues</a></li>
-            <li><a href="https://perfectnations.com/membership/">Membership</a></li>
-          </ul>
-        </div>
-        <div class="pnft-grp">
-          <span class="pnft-gl">Who we are</span>
-          <ul aria-label="Who we are">
+          <span class="pnft-gl">Join the community</span>
+          <ul aria-label="Join the community">
+            <li><a href="https://perfectnations.com/membership/">Become a Co-Designer</a></li>
+            <li><a href="https://perfectnations.com/login/">Account</a></li>
             <li><a href="https://perfectnations.com/about/">About</a></li>
             <li><a href="https://perfectnations.com/contact/">Contact</a></li>
+            <li><a href="https://perfectnations.com/subscribe/">Subscribe free</a></li>
+            <li><a href="https://buttondown.com/stateofnations" target="_blank" rel="noopener">Past issues</a></li>
           </ul>
         </div>
       </nav>
       <a class="pnft-mail" href="mailto:contact@perfectnations.com">contact@perfectnations.com</a>
     </div>
+    <p class="pnft-subs"><span class="pnft-subs__l">Subsidiaries</span><a href="https://perfectstates.com/">Perfect States<small>perfectstates.com</small></a><a href="https://childhoodcapital.org/">Childhood Capital<small>childhoodcapital.org</small></a></p>
     <p class="pnft-legal"><b>&copy; 2026 Perfect Nations LLC.</b> Perfect Nations&reg; is a registered trademark of Perfect Nations LLC, New York. Publications and products are for research, strategy, education and creative purposes, and are not investment advice, legal advice, securities offerings or official government documents.</p>
   </div>
 </footer>
