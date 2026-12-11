@@ -69,6 +69,12 @@ GROUPS = {
     'ADP IV': 'Development Partners International',
     'GEF Capital': 'GEF Capital Partners', 'GEF Capital Partners, LLC': 'GEF Capital Partners',
     'Bill & Melinda Gates Foundation': 'Gates Foundation',
+    'CERF': 'Central Emergency Response Fund', 'UN CERF': 'Central Emergency Response Fund',
+    'UN Central Emergency Response Fund': 'Central Emergency Response Fund',
+    'United Nations Central Emergency Response Fund': 'Central Emergency Response Fund',
+    'RPFF': 'Rome Process/Mattei Plan Financing Facility',
+    'Rome Process / Mattei Plan Financing Facility': 'Rome Process/Mattei Plan Financing Facility',
+    'Uptime': 'Uptime Global', 'Uptime Catalyst Facility': 'Uptime Global',
 }
 # The type of each funder, as the capital instruments register labels deal types (multi, regional, bilat,
 # private, impact). Known institutions are typed here; any other funder takes the most common type of its
@@ -82,7 +88,7 @@ for _t, _names in {
               'Global Fund to Fight AIDS, Tuberculosis and Malaria', 'Global Concessional Financing Facility',
               'Global Shield Financing Facility', 'ESMAP', 'PROBLUE', 'PROGREEN', 'Early Learning Partnership',
               'Livable Planet Fund', 'Forest Carbon Partnership Facility', 'UN-Habitat', 'UNCTAD', 'IFRC',
-              'CCRIF SPC', 'OPEC Fund for International Development'],
+              'CCRIF SPC', 'OPEC Fund for International Development', 'Central Emergency Response Fund'],
     'regional': ['European Investment Bank', 'Asian Development Bank', 'African Development Bank Group', 'IDB Group',
                  'EBRD', 'Asian Infrastructure Investment Bank', 'Council of Europe Development Bank',
                  'Islamic Development Bank', 'Caribbean Development Bank', 'Nordic Investment Bank', 'CAF', 'CABEI',
@@ -92,7 +98,7 @@ for _t, _names in {
                  'CARICOM Development Fund', 'ASEAN Infrastructure Fund', 'African Risk Capacity',
                  'Pacific Community (SPC)', 'Sustainable Energy Fund for Africa', 'InvestEU', 'E5P',
                  'Canadian Climate and Nature Fund for the Private Sector in Asia',
-                 'Caribbean Community Climate Change Centre'],
+                 'Caribbean Community Climate Change Centre', 'Rome Process/Mattei Plan Financing Facility'],
     'bilat': ['European Union', 'JICA', 'AFD', 'KfW', 'U.S. International Development Finance Corporation',
               'Saudi Fund for Development', 'Abu Dhabi Fund for Development', 'Millennium Challenge Corporation',
               'UK Caribbean Infrastructure Fund', 'Ireland Trust Fund', 'International Partners Group', 'Proparco',
@@ -103,7 +109,7 @@ for _t, _names in {
                 'Qair', 'Sunly', 'ACEA', 'Copenhagen Infrastructure Partners'],
     'impact': ['The Nature Conservancy', 'Conservation International', 'Acumen', 'responsAbility',
                'Save the Children Australia', 'GiveWell', 'Coefficient Giving', 'Gates Foundation',
-               'Development Partners International', 'GEF Capital Partners'],
+               'Development Partners International', 'GEF Capital Partners', 'Uptime Global'],
 }.items():
     for _n in _names:
         FUNDER_TYPE[_n] = _t

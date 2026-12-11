@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 from build_standards import esc, ICONS, SVG  # noqa: E402
 
-VERSION = '1.6.1'  # 1.6.1: Funder Profiles +3 funders, GiveWell, the Gates Foundation and Copenhagen Infrastructure Partners (Funders Steward, 10 Dec 2026)  # 1.6: the Funder Profiles close with Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026)  # 1.5: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.4: the Pipeline joins the data menu (30 Nov 2026). 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
+VERSION = '1.6.2'  # 1.6.2: Funder Profiles +2 funders, the Rome Process/Mattei Plan Financing Facility and Uptime Global (Funders Steward, 11 Dec 2026)  # 1.6.1: Funder Profiles +3 funders, GiveWell, the Gates Foundation and Copenhagen Infrastructure Partners (Funders Steward, 10 Dec 2026)  # 1.6: the Funder Profiles close with Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026)  # 1.5: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.4: the Pipeline joins the data menu (30 Nov 2026). 1.3: BASE and Enablers (29 Nov 2026). 1.2: Energy counts by purpose and labels by fuel (29 Nov 2026). 1.1: 1.1: Innovator Profiles joins the data menu (29 Nov 2026)
 ASOF = '2026-11-29'
 STD = di.STANDARDS
 MIN_NATIONS = 2
