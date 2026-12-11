@@ -217,8 +217,7 @@ def check(slug, title, adv):
         errs.append('title over 60')
     if len(adv) > 520:
         errs.append('advice over 520 (%d)' % len(adv))
-    if re.search(r'super ?intelligence|\bSI\b', adv, re.I):
-        errs.append('the advice names super intelligence; the site never does (Preeti Sinha, 16 Nov 2026)')
+    # super intelligence (SI) may be named since 11 Dec 2026 (the Founder: "Use SI everywhere instead of AI")
     if re.search(r"\bpay(s|ing|ment)?\b|FFD|n't|\b(I'm|it's|don't)\b", adv, re.I):
         errs.append('forbidden word')
     if re.search(r'\d', adv):

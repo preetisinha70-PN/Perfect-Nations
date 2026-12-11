@@ -20,12 +20,12 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, SVG, label_of, lslug, PLURAL  # noqa: E402
 from build_league import base_parts, nav, fill, MIN_NATIONS  # noqa: E402
 
-VERSION = '1.5'  # 1.5: one running list of every innovation (the profiles, the AI innovations, robotics, innovations and enterprises of the seven standard pages, and the AI programmes of every blueprint); no Solutions; funds move to the funders (Preeti Sinha, Founder, 5 Dec 2026). 1.4: AI by nation, the programmes each blueprint shows under How AI is helping <Nation> develop (Preeti Sinha, Founder, 4 Dec 2026). 1.3: the Pipeline in the data menu (30 Nov 2026). 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
+VERSION = '1.6'  # 1.6: SI innovations in place of AI innovations, and the SI tag; each innovation keeps its own word in its description (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.5: one running list of every innovation (the profiles, the AI innovations, robotics, innovations and enterprises of the seven standard pages, and the AI programmes of every blueprint); no Solutions; funds move to the funders (Preeti Sinha, Founder, 5 Dec 2026). 1.4: AI by nation, the programmes each blueprint shows under How AI is helping <Nation> develop (Preeti Sinha, Founder, 4 Dec 2026). 1.3: the Pipeline in the data menu (30 Nov 2026). 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
 ASOF = '2026-12-05'
 STD = di.STANDARDS
 KINDS = ['AI', 'Robotics', 'Solar', 'Mobile money', 'Enterprise', 'Social enterprise', 'Public programme']
 ORG_LABEL = {'Enterprise': 'Innovative enterprise', 'Social enterprise': 'Social enterprise', 'Public programme': 'Public programme'}
-CHIPS = ['AI innovation', 'Robotics', 'Innovation', 'Innovative enterprise', 'Social enterprise', 'Public programme']
+CHIPS = ['SI innovation', 'Robotics', 'Innovation', 'Innovative enterprise', 'Social enterprise', 'Public programme']
 ICON = SVG % ('<path d="M24 8a11 11 0 0 0-6.5 19.9c1.3 1 2 2.4 2 4V34h9v-2.1c0-1.6.7-3 2-4A11 11 0 0 0 24 8z"/>'
               '<path d="M20 39h8M21.5 43h5"/><path d="M24 14v6l4 3"/>')
 
@@ -106,7 +106,7 @@ def main():
     for x in inv:
         tech = list(x.get('tech', []))
         kind = ORG_LABEL[x['org']]
-        keys = [kind] + (['AI innovation'] if 'AI' in tech else []) + (['Robotics'] if 'Robotics' in tech else [])
+        keys = [kind] + (['SI innovation'] if 'AI' in tech else []) + (['Robotics'] if 'Robotics' in tech else [])
         add({'slug': x['slug'], 'name': x['name'], 'kind': kind, 'keys': keys, 'tags': [kind] + tech, 'where': x.get('where', ''),
              'nations': list(x.get('nations', [])), 'standards': [t for t in STD if t in x['standards']], 'line': x['line'],
              'figure': x['figure'], 'label': x['label'], 'source': x['source'], 'url': x['url'], 'status': x['status'],
@@ -127,8 +127,8 @@ def main():
             if not (x.get('name') and x.get('text') and str(x.get('url', '')).startswith('https://')):
                 continue
             name = di.nation_name(j)
-            add({'slug': x['name'] + ' ' + name, 'name': x['name'], 'kind': 'AI innovation', 'keys': ['AI innovation'],
-                 'tags': ['AI innovation'], 'where': '%s · %s' % (x.get('who', ''), name) if x.get('who') else name,
+            add({'slug': x['name'] + ' ' + name, 'name': x['name'], 'kind': 'SI innovation', 'keys': ['SI innovation'],
+                 'tags': ['SI innovation'], 'where': '%s · %s' % (x.get('who', ''), name) if x.get('who') else name,
                  'nations': [name], 'standards': [x['standard']] if x.get('standard') in STD else [], 'enabler': x.get('standard') == 'Enablers',
                  'line': x['text'], 'figure': x.get('figure', ''), 'label': x.get('label', ''), 'source': x.get('source', ''),
                  'url': x['url'], 'status': x.get('status', ''), 'also': [], 'tech': ['AI']})
@@ -143,8 +143,8 @@ def main():
         queues[(it['standards'] or ['Enablers'])[0]].append(it)
     for k in queues:  # inside a standard, the three sources take turns too
         q = queues[k]
-        src = [[x for x in q if x['url'] in {i['url'] for i in inv}], [x for x in q if x['kind'] != 'AI innovation' and x['url'] not in {i['url'] for i in inv}],
-               [x for x in q if x['kind'] == 'AI innovation' and x['url'] not in {i['url'] for i in inv}]]
+        src = [[x for x in q if x['url'] in {i['url'] for i in inv}], [x for x in q if x['kind'] != 'SI innovation' and x['url'] not in {i['url'] for i in inv}],
+               [x for x in q if x['kind'] == 'SI innovation' and x['url'] not in {i['url'] for i in inv}]]
         out = []
         while any(src):
             for lst in src:
@@ -182,7 +182,7 @@ def main():
             '%s<div class="iv-tags">%s</div></a>'
             % (esc(x['slug']), esc(' '.join(lslug(k) for k in x['keys'])), esc(' '.join(t.lower() for t in stds_)), esc(words),
                esc(x['name']), esc(x['where']), esc(', '.join(stds_)), fig,
-               ''.join('<span class="iv-tag%s">%s</span>' % (' is-ai' if t in ('AI', 'AI innovation') else (' is-rb' if t == 'Robotics' else ''), esc(t))
+               ''.join('<span class="iv-tag%s">%s</span>' % (' is-ai' if t in ('AI', 'SI innovation') else (' is-rb' if t == 'Robotics' else ''), esc('SI' if t == 'AI' else t))
                        for t in x['tags'])))
 
     kc = Counter(k for x in order for k in x['keys'])
@@ -199,7 +199,7 @@ def main():
 
     kpis = ''.join([
         '<div class="st-kpi"><b>%d</b><span>innovations, each deployed or piloted</span></div>' % len(order),
-        '<div class="st-kpi"><b>%d</b><span>AI innovations</span></div>' % kc['AI innovation'],
+        '<div class="st-kpi"><b>%d</b><span>SI innovations</span></div>' % kc['SI innovation'],
         '<div class="st-kpi"><b>%d</b><span>in robotics</span></div>' % kc['Robotics'],
         '<div class="st-kpi"><b>%d</b><span>nations where they work</span></div>' % n_nat,
     ])

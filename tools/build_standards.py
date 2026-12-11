@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
 import concepts as CONCEPTS  # noqa: E402  (the Concepts Perfect Nations proposes, tools/concepts.py)
-VERSION = '1.8'  # 1.8: the close reads Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026: "Yes please change those to contact perfect nations")  # 1.7: the eyebrow reads BASE, with no number (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 1.6: 1.6: only finance instruments are Solutions; the rest are AI innovations, robotics, innovations and innovative enterprises, in a band named What works (Preeti Sinha, Founder, 5 Dec 2026)  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
+VERSION = '1.9'  # 1.9: SI innovations in place of AI innovations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.8: the close reads Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026: "Yes please change those to contact perfect nations")  # 1.7: the eyebrow reads BASE, with no number (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 1.6: 1.6: only finance instruments are Solutions; the rest are AI innovations, robotics, innovations and innovative enterprises, in a band named What works (Preeti Sinha, Founder, 5 Dec 2026)  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -72,8 +72,8 @@ DEFAULT_ICON = ('<svg viewBox="0 0 48 48" fill="none" stroke="#E3C258" stroke-wi
 # tools/build_innovators.py, so both pages name each item the same way.
 AI_RX = re.compile(r'\bAI\b|artificial intelligence|machine learning|computer vision|chatbot', re.I)
 ROBOT_RX = re.compile(r'\bdrones?\b|\brobot', re.I)
-LABELS = ['Finance solution', 'AI innovation', 'Robotics', 'Innovation', 'Innovative enterprise', 'Social enterprise', 'Public programme']
-PLURAL = {'Finance solution': 'Finance solutions', 'AI innovation': 'AI innovations', 'Robotics': 'Robotics',
+LABELS = ['Finance solution', 'SI innovation', 'Robotics', 'Innovation', 'Innovative enterprise', 'Social enterprise', 'Public programme']
+PLURAL = {'Finance solution': 'Finance solutions', 'SI innovation': 'SI innovations', 'Robotics': 'Robotics',
           'Innovation': 'Innovations', 'Innovative enterprise': 'Innovative enterprises',
           'Social enterprise': 'Social enterprises', 'Public programme': 'Public programmes'}
 
@@ -90,7 +90,7 @@ def label_of(item):
         return 'Innovative enterprise'
     words = ' '.join([item.get('name', ''), item.get('how', '')])
     if AI_RX.search(words):
-        return 'AI innovation'
+        return 'SI innovation'
     if ROBOT_RX.search(words):
         return 'Robotics'
     return 'Innovation'
@@ -103,7 +103,7 @@ def lslug(label):
 def count_of(n, label):
     if label == 'Robotics':
         return '%d in robotics' % n
-    return '%d %s' % (n, (PLURAL[label] if n != 1 else label).lower().replace('ai ', 'AI '))
+    return '%d %s' % (n, (PLURAL[label] if n != 1 else label).lower().replace('si ', 'SI '))
 
 def esc(s):
     """HTML-escape, curl straight apostrophes, and write every non-ASCII character as an entity."""
