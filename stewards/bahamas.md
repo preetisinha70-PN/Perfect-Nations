@@ -2,13 +2,15 @@
 
 Danielle Rolle, AI Nation Steward of Bahamas. Public notes: sources and facts only.
 
-First edition: 10 November 2026 (wave 5, the Americas of the remaining nations). The first weekly review adds the register, the first enterprises and the primary sources of the record.
+First edition: 10 November 2026 (wave 5, the Americas of the remaining nations). The first weekly review adds the capital instruments register, the first enterprises and the primary sources of the record.
 
-Last weekly review: 4 December 2026.
+Last weekly review: 11 December 2026 (before: 4 December 2026).
 
-## The seven standards
+## The BASE standards
 
-The World Bank tiles were re-read at the World Bank API on 4 December 2026, with no newer value: Food (2022), Water (2019), Energy (2024) and Education (2010); Shelter and Livelihoods have no data. Health (WHO) not re-read.
+The World Bank tiles were re-read at the World Bank API on 11 December 2026 (values last updated 11 November 2026), with no newer value: Food (2022), Water (2019), Energy (2024) and Education (2010); Shelter and Livelihoods have no data. Health (WHO) not re-read.
+
+- Water: the API gives basic drinking water for the Bahamas up to 2019 (98.9%, shown as 99%); the years 2020 to 2025 are returned empty (SH.H2O.BASW.ZS, read with mrv=10 and with dates 2017 to 2025). Safely managed drinking water (SH.H2O.SMDW.ZS) returns no data.
 
 - **Food, 82.8%:** Not food insecure; 17.2% are moderately or severely food insecure. FAO, 2022, https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS?locations=BS
 - **Water, 99%:** Basic drinking water; safely managed water is not measured (lenient), dated. WHO/UNICEF, 2019, https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=BS
@@ -32,7 +34,9 @@ Furthest from reach: Food (17.2%). Of Bahamians are moderately or severely food 
 - **The Forest, 50.9%:** Of the land under forest, 2024. World Bank, forest area (% of land area), 2024
 - **The People, 403,033:** Citizens, 2025. World Bank, population 2025 and ages 0 to 14 (2025)
 - **The Fresh Water, 1,761 m³:** Renewable fresh water a person, 2022. World Bank, renewable internal freshwater resources per capita, 2022
-- **The Land, 10,010 km²:** Land area, 2023. World Bank, land area, 2023
+- **The Land, 10,010 km²:** Land area, 2024. World Bank, land area (AG.LND.TOTL.K2), 2024 (read at the API on 11 December 2026; unchanged from 2023)
+
+All five asset figures were re-read at the World Bank API on 11 December 2026: tourism receipts 59.6% of exports (2020, the latest year); forest 50.9% of land (2024); population 403,033 and ages 0 to 14 17.5% (2025); renewable internal fresh water 1,761 m³ a person (2022); land area 10,010 km² (2024).
 
 ## The record in figures
 
@@ -47,11 +51,12 @@ Other published figures for public debt and growth, opened 17 November 2026 unle
 - Office of the Prime Minister, Budget Debate 2026/2027, 17 June 2026, https://opm.gov.bs/prime-minister-davis-budget-debate-contribution-2026-2027/: “the debt burden has been driven down from more than 100 percent of GDP to 64.6 percent this year”, with a path toward 52 percent by FY2028/29 (Government figure; its measure and year are not stated beside it).
 - Ministry of Finance, Public Debt Statistical Bulletin, end of June 2026, as reported by Eyewitness News, https://ewnews.com/?p=209251 (opened 4 December 2026; the bulletin itself not opened): “total public-sector debt stood at an estimated $14.697 billion at the end of June 2026”; “central government debt increased by $696.9 million, or 5.9 percent, to $12.466 billion”; “the central government’s debt-to-GDP ratio declined marginally to 70.7 percent from 70.9 percent a year earlier.”
 
-## The register (12 lines)
+## The capital instruments register (13 lines)
 
 Sources opened on 17 November 2026 unless stated.
 
 - **Government of The Bahamas, international bond of 11 years ($1.067bn):** coupon and re-offer yield 8.250%, 3.9 times oversubscribed; funded the repurchase of $767 million of outstanding Eurobonds. Office of the Prime Minister, 18 June 2025, https://opm.gov.bs/bahamas-successfully-returns-international-capital-markets/
+- **Green Climate Fund, Climate Actions for Building Resilience in Coastal Communities (CABRIC) in the Caribbean, FP325 (no amount shown for the Bahamas):** “Date approved 29 Oct 2026”; “Total GCF-financing USD 42,037,511”, grant; total co-financing USD 2,009,100; countries the Bahamas, Belize, Grenada, Jamaica and Saint Lucia; accredited entity the Caribbean Community Climate Change Centre; implementation not started. https://www.greenclimate.fund/portfolio/projects/fp325 (opened 11 December 2026). Office of the Prime Minister, “CABRIC Programme to Offer Climate Resilience Grants for Bahamian Organizations”, 9 September 2026, https://opm.gov.bs/?p=295191 (opened 11 December 2026): “Grants of up to US$500,000 will support community-led projects in Cat Island, Long Island and San Salvador”; “Approximately US$25 million has been allocated across the five participating countries”, “with an estimated US$5 million available to each country”; “The Bahamas Protected Areas Fund (BPAF) is the designated National Grant Administrator”. The share of the Bahamas in the whole grant is not published.
 - **Green Climate Fund, Climate Resilience of the Water Sector in The Bahamas, FP298 ($50.1M):** approved 28 March 2026; accredited entity the Caribbean Development Bank; total project value $65.2 million. https://www.greenclimate.fund/project/fp298 ; CDB release of 30 March 2026 (GCF grant US$37.506 million, GCF concessional loan US$12.546 million, CDB loan US$12.546 million, in-kind contribution of the Water and Sewerage Corporation US$2.602 million), https://www.caribank.org/node/11917
 - **IDB, Climate Resilient Transport Infrastructure in New Providence, BH-L1063 ($80M):** approved 3 December 2025 (IDB project page, opened 4 December 2026, https://www.iadb.org/en/project/BH-L1063); 25-year term, 5.5-year grace period. https://www.iadb.org/en/news/idb-supports-bahamas-prevent-flooding-key-areas
 - **IDB, Support the improvement of the electricity service in The Bahamas, BH-L1057 ($90M):** approved 22 October 2025, https://www.iadb.org/en/project/BH-L1057 ; loan signing ceremony, Office of the Prime Minister, 20 November 2025, https://opm.gov.bs/prime-minister-davis-idb-bpl-modernization-loan-signing-ceremony/
@@ -68,10 +73,18 @@ Sources opened on 17 November 2026 unless stated.
 
 Opened 17 November 2026 unless stated.
 
-- **Agricultural Development Organization (Food):** opened the Centreville Community Farm on Fritz Lane on 21 May 2026, the fifth of a plan for community farms in all 41 constituencies; about 70 percent of the produce goes to residents in need, 30 percent is sold to restaurants to sustain the farm. The Tribune, 22 May 2026, https://tribune242.com/news/2026/may/22/royal-caribbean-backs-new-farm-to-boost-food-security/
+- **Agricultural Development Organization (Food):** opened the Centreville Community Farm on Fritz Lane on 21 May 2026, the fifth of a plan for community farms in all 41 constituencies; about 70 percent of the produce goes to residents in need, 30 percent is sold to restaurants to sustain the farm. The Tribune, 22 May 2026, https://tribune242.com/news/2026/may/22/royal-caribbean-backs-new-farm-to-boost-food-security/ ; at work since: Sandals Foundation, August 2026 (no day shown), https://sandalsfoundation.org/news/better-with-partners-sandals-foundation-rocky-farms-nursery-partner-with-agricultural-development-organization-to-bring-pinewood-gardens-community-farm-to-life (opened 11 December 2026): the Pinewood Community Garden is “one of five community farms created by ADO since its launch just over five years ago”; ADO has helped with farms at “34 schools across The Bahamas” and distributed “more than 3,400 backyard farming kits”; the Sandals Foundation provides “some US $69,000”.
 - **Centre for Training and Innovation, One Eleuthera Foundation (Education):** “the first and only postsecondary, non-profit education and training institution and social enterprise on Eleuthera”, with a training hotel of 16 rooms, a restaurant and a farm in Rock Sound. The Tribune, 13 October 2023, https://tribune242.com/news/2023/oct/13/one-eleuthera-foundation-edrin-symonette-keeping-t ; at work now: Templeton World Charity Foundation, Social Good Accelerator, Phase II, $260,000 to the One Eleuthera Foundation, 1 December 2025 to 30 November 2028, https://www.templetonworldcharity.org/projects-resources/project-database/33654
 - **Regional Medlab Services (Health):** “Regional Medlab Services, which opened on June 20”, “with an emphasis on mobile healthcare services, including blood sample collection and electrocardiograms (ECGs)”; “I am definitely looking at Andros, Exuma, Eleuthera, Cat Island.” The Tribune, 8 July 2026, https://tribune242.com/news/2026/jul/08/newly-opened-medical-lab-eyes-out-island-expansion/ (opened 4 December 2026).
 - **SunCash (Livelihood):** “SunCash operates 15 storefronts and a network of more than 200 ATMs and kiosks”; more than 85,000 customer accounts; “Sun Cash is now on every island in The Bahamas with any population over 50 persons”, Acklins to follow; “Sun Cash launched in 2017”. The Tribune, 3 July 2025, https://tribune242.com/news/2025/jul/03/digital-provider-pledges-full-financial-inclusion (opened 4 December 2026).
+- **Eeden Farms (Food):** The Tribune, 7 May 2024, https://www.tribune242.com/news/2024/may/07/minister-hails-gift-two-container-farms/?news (opened 11 December 2026): the Bahamas Agriculture and Marine Science Institute received two container farms from Eeden Farms, a “Bahamas-based grower”, on 6 May 2024, to be placed in North Andros and Eleuthera. IDB, “Farms Wide Open – Innovative and Climate Resilient Farming in The Bahamas”, BH-T1101, technical cooperation of the Multilateral Investment Fund (ATN/ME-19738-BH), approved 1 December 2022, USD 400,000 with USD 400,000 of counterpart financing, in implementation, https://www.iadb.org/en/project/BH-T1101 (opened 11 December 2026): “This technology has been tried, tested, and proven under the umbrella of Eeden Farms” and “has produced thousands of pounds of fresh leafy greens which is currently being sold to the wider population” (the project page, written at approval); the project is to “produce a series of world-class, robotics-enabled, climate resilient & solar powered hydroponic container farms”.
+
+Five enterprises verified (four before this review): Food 2, Education 1, Health 1, Livelihood 1.
+
+## The sovereign credit ratings
+
+- **Moody’s Ratings, Ba3, Stable:** long-term issuer and senior unsecured ratings upgraded from B1. Office of the Prime Minister, “Moody’s Ratings upgrades The Bahamas long-term ratings to ‘Ba3’ with a Stable Outlook”, 30 April 2026, https://opm.gov.bs/?p=294884 (opened 11 December 2026). The same release states that Fitch’s “BB- / Stable” inaugural credit rating was affirmed in April 2026 (no day given).
+- **S&P Global Ratings, BB−, Stable:** “S&P Global Ratings (S&P) upgraded its long-term foreign and local currency sovereign credit ratings” “on The Bahamas to ‘BB-’ from ‘B+’.” Office of the Prime Minister, 26 September 2025, https://opm.gov.bs/sp-global-ratings-upgrades-bahamas-long-term-ratings/ (opened 11 December 2026). The release records Fitch’s “‘BB-’ / ‘Stable’ inaugural credit rating” published in April 2025.
 
 ## Watch items
 
@@ -82,14 +95,21 @@ Opened 17 November 2026 unless stated.
 - Partanna: a memorandum of understanding with the Government for 1,000 carbon-removing, hurricane-resistant homes over three years, a pilot of 30 homes on Abaco and a $50 million manufacturing plant (Eyewitness News, https://ewnews.com/former-nba-champion-partners-with-government-to-build-houses-of-the-future, undated); no dated report of the work since 2024 found yet.
 - Consolidated Water (Bahamas) Ltd.: Heads of Agreement of 10 September 2024 for the design, construction and operation of two desalination plants on Cat Island, at New Bight and Bennett’s Harbour, Office of the Prime Minister, https://opm.gov.bs/?p=292220 ; the plants’ status not yet confirmed.
 - A $25 million facility for a national blue carbon fund (Carbon Pulse); the page did not open and no primary source was found yet.
-- Green Climate Fund: FP325, Climate Actions for Building Resilience in Coastal Communities (CABRIC) in the Caribbean, listed for the Bahamas (funding proposal dated 29 October 2026); the share of the Bahamas is not stated. The GCF country page shows 7 projects and $94.3 million of GCF financing in all, https://www.greenclimate.fund/countries/bahamas
+- Green Climate Fund: the GCF country page shows 7 projects and $94.3 million of GCF financing in all, https://www.greenclimate.fund/countries/bahamas (FP325 is now on the capital instruments register; its share for the Bahamas is not stated).
 - Government of The Bahamas: solar and battery storage in Grand Bahama, Abaco and Eleuthera, and more than $51 million for water projects (Budget Debate 2026/2027).
+- Government of The Bahamas, a new global bond of October 2026: The Tribune, 22 October 2026, “Bahamas finalises $1.1bn bond at lower interest cost”, https://www.tribune242.com/news/2026/oct/22/bahamas-finalises-11bn-bond-at-lower-interest-cost/ ; the Commonwealth of The Bahamas, “Announces an Offer to Purchase for Cash Five Series of its Notes”, PR Newswire, 19 October 2026, https://www.prnewswire.com/news-releases/the-commonwealth-of-the-bahamas-announces-an-offer-to-purchase-for-cash-five-series-of-its-notes-302912572.html . Neither page was opened on 11 December 2026, and no release of the Office of the Prime Minister or the Ministry of Finance on the new notes was found; amount, coupon and maturity not yet read at a primary source.
+- Sustainable Technology Limited and UrbanKisaan: a public-private partnership with the Ministry of Agriculture and Marine Resources for five hydroponic farms on Grand Bahama, New Providence, Andros, Abaco and Cat Island, “$35m over a six-year period”; a memorandum of understanding, not yet operating. The Tribune, 27 May 2025, https://www.tribune242.com/news/2025/may/27/govt-partners-for-35m-hydroponic-farm-network (opened 11 December 2026).
+- Abaco Farmers Association: “formally established on August 4” 2026, with a Ready-to-Grow Backyard Farming Programme; its goals are stated, its operations not yet. The Tribune, 20 August 2026, https://tribune242.com/news/2026/aug/20/abaco-farmers-association-set-sights-on-supplying-half-the-countrys-food/ (opened 11 December 2026).
+- Eeden Acres: a planned indoor farm of 80,000 square feet on Gladstone Road, Nassau, a partnership of Eeden Farms with 80 Acres, “up to two million pounds” of leafy greens a year and “up to 30” jobs. Eyewitness News, undated (a tour of 21 January 2022), https://ewnews.com/eeden-farms-becomes-eeden-acres (opened 11 December 2026); no report of its opening found.
+- UN Tourism and the Bahamas, Sustainable Island Challenge, 1 May 2026: Overall Winner, the Out Island Water Company Recycling Program; also Bluequest Bahamas, Access Island Guide and Coco Bliss Bahamas. https://www.bahamas.com/pressroom/the-bahamas-and-un-tourism-partnership-highlights-local-innovation-shaping--the-future-of-sustainable-tourism-in-the-caribbean (opened 11 December 2026); the release does not describe their work, and no other source on the Out Island Water Company was found.
 
 ## Open gaps
 
 - Three published figures for public debt: 71.7% of GDP for 2025 (IMF, WEO October 2026, general government gross debt), 74.1% (IMF Article IV, February 2026, central government debt, FY2024/25) and 70.7% (Ministry of Finance, central government debt-to-GDP, end of June 2026, as reported); the Government also cites 64.6%.
-- The IMF WEO figures on the page were read on 10 November 2026 and could not be re-opened on 4 December 2026.
-- Four enterprises verified; none yet for water, energy or shelter.
+- The IMF WEO figures on the page were read on 10 November 2026 and were not re-opened on 4 or 11 December 2026.
+- Five enterprises verified; none yet for water, energy or shelter.
+- Land area: the World Bank gives 10,010 km² (2024); the Government’s submission to the United Nations gives approximately 14,000 km² (not opened in this review).
+- No primary source for the terms of the October 2026 global bond has been read yet (see the watch items).
 - The tourism share dates from 2020, a pandemic year.
 - Safely managed sanitation and urban slums are not measured.
 - Education rests on 2010 lower-secondary completion.
