@@ -3,10 +3,11 @@
   "name": "Oregon",
   "abbr": "OR",
   "fips": "41",
-  "version": "1.1",
+  "version": "1.2",
   "updated": "2026-12-11",
   "about": "The blueprint of Oregon (perfectstates.com/oregon/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/oregon/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.2: the Daily Steward, 11 Dec 2026: the public employees’ pension fund $101.3bn (2025 value) to $104.5bn (Total Regular Account, 30 September 2026; Oregon State Treasury, OPERF Fund Fact Sheet, third quarter 2026). The Common School Fund stays at its 2025 value.",
     "v1.1: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.0: Perfect Oregon, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
@@ -22,10 +23,10 @@
         "src": "gdp"
       },
       {
-        "value": "$101.3bn",
-        "label": "The public employees’ pension fund, 2025",
+        "value": "$104.5bn",
+        "label": "The public employees’ pension fund, September 2026",
         "money": true,
-        "src": "operf"
+        "src": "operf_q3"
       },
       {
         "value": "27,202",
@@ -40,11 +41,11 @@
     "line": "Each belongs to Oregonians today and can help secure a basic standard of living.",
     "items": [
       {
-        "figure": "$101.3bn",
+        "figure": "$104.5bn",
         "money": true,
         "name": "The public employees’ pension fund",
-        "line": "The Oregon Public Employees Retirement Fund, invested by the State Treasury for teachers, state and local workers.",
-        "src": "operf",
+        "line": "The Oregon Public Employees Retirement Fund, invested by the State Treasury for teachers, state and local workers, valued on 30 September 2026.",
+        "src": "operf_q3",
         "lead": true
       },
       {
@@ -290,6 +291,11 @@
     "operf": {
       "label": "Oregon State Treasury, Performance and Holdings: Total OPERF Regular Account $101,339 million and Common School Fund $2,769 million, 2025 values",
       "url": "https://www.oregon.gov/treasury/invested-for-oregon/pages/performance-holdings.aspx",
+      "short": "Oregon State Treasury, 2026"
+    },
+    "operf_q3": {
+      "label": "Oregon State Treasury, OPERF Fund Fact Sheet, third quarter 2026: Total Regular Account $104,515,200,807 on 30 September 2026",
+      "url": "https://www.oregon.gov/treasury/invested-for-oregon/Documents/Invested-for-OR-Performance-and-Holdings/2026/2026Q3-OPERF-Fund-Fact-Sheet.pdf",
       "short": "Oregon State Treasury, 2026"
     },
     "oea": {
