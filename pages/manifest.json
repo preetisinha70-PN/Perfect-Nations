@@ -2563,6 +2563,34 @@
       "version": "1.0",
       "title": "Solutions (new page, /solutions/): the way to the Living Line, standard by standard. The BASE wheel (every nation blueprint under the standard furthest from its reach, hotspots in ember), then for each BASE standard the finance with the deal that proves it, what super intelligence (SI) makes possible, the Solutions Perfect Nations designed and what is already at work, with an invitation to the Co-Designers (/solutions/#so-<standard>). Built by tools/build_solutions.py.",
       "url": "https://perfectnations.com/solutions/"
+    },
+    "pn-dr-estonia": {
+      "file": "pages/data-room-estonia.html",
+      "version": "1.8",
+      "title": "Perfect Estonia · Perfect Nations Design Studio (root pn-dr-estonia): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (56 lines) and the PN Pipeline (9 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-estonia.sealed.json, members set dr-estonia). Built by tools/build_data_room.py from data/estonia.json and the locked private input (data/vault/private/estonia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/estonia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-eswatini": {
+      "file": "pages/data-room-eswatini.html",
+      "version": "1.8",
+      "title": "Perfect Eswatini · Perfect Nations Design Studio (root pn-dr-eswatini): the capital already committed (17 lines), the Living Line (7 standards, not yet priced), the asset ledger (56 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-eswatini.sealed.json, members set dr-eswatini). Built by tools/build_data_room.py from data/eswatini.json and the locked private input (data/vault/private/eswatini.json.enc).",
+      "url": "https://perfectnations.com/blueprints/eswatini/data-room/",
+      "virtual": true
+    },
+    "pn-dr-ethiopia": {
+      "file": "pages/data-room-ethiopia.html",
+      "version": "1.8",
+      "title": "Perfect Ethiopia · Perfect Nations Design Studio (root pn-dr-ethiopia): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (50 lines) and the PN Pipeline (20 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-ethiopia.sealed.json, members set dr-ethiopia). Built by tools/build_data_room.py from data/ethiopia.json and the locked private input (data/vault/private/ethiopia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/ethiopia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-fiji": {
+      "file": "pages/data-room-fiji.html",
+      "version": "1.8",
+      "title": "Perfect Fiji · Perfect Nations Design Studio (root pn-dr-fiji): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (56 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-fiji.sealed.json, members set dr-fiji). Built by tools/build_data_room.py from data/fiji.json and the locked private input (data/vault/private/fiji.json.enc).",
+      "url": "https://perfectnations.com/blueprints/fiji/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -3466,6 +3494,66 @@
         6
       ],
       "about": "The whole of Perfect Eritrea. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-estonia": {
+      "file": "data/vault/dr-estonia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Estonia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-eswatini": {
+      "file": "data/vault/dr-eswatini.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Eswatini. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-ethiopia": {
+      "file": "data/vault/dr-ethiopia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Ethiopia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-fiji": {
+      "file": "data/vault/dr-fiji.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Fiji. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
