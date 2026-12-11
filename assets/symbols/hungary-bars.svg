@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t-hungary-bars">
+<title id="t-hungary-bars">The eight red and silver bars of the coat of arms of Hungary, on a shield with a pointed base, red shown in heraldic hatching, engraved in gold on deep teal</title>
+<defs>
+<radialGradient id="g-hungary-bars" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#14606F"/><stop offset="1" stop-color="#0B3D45"/></radialGradient>
+<pattern id="h-hungary-bars" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0B3D45"/><path d="M3 0V6" stroke="#E3C258" stroke-width="1.3"/></pattern>
+<clipPath id="c-hungary-bars"><path id="s-hungary-bars" d="M64 34H176V142C176 174 150 196 120 210C90 196 64 174 64 142Z"/></clipPath>
+</defs>
+<circle cx="120" cy="120" r="120" fill="url(#g-hungary-bars)"/>
+<circle cx="120" cy="120" r="111" fill="none" stroke="#E3C258" stroke-opacity=".55" stroke-width="1.5"/>
+<g clip-path="url(#c-hungary-bars)">
+<rect x="60" y="30" width="120" height="184" fill="#E3C258"/>
+<path d="M60 34H180V56H60ZM60 78H180V100H60ZM60 122H180V144H60ZM60 166H180V188H60Z" fill="url(#h-hungary-bars)" stroke="#0B3D45" stroke-width="1.6"/>
+<path d="M60 67H180M60 111H180M60 155H180M60 199H180" stroke="#C9A846" stroke-width="1.4" stroke-dasharray="2 6"/>
+</g>
+<use href="#s-hungary-bars" fill="none" stroke="#E3C258" stroke-width="4" stroke-linejoin="round"/>
+<use href="#s-hungary-bars" fill="none" stroke="#0B3D45" stroke-width="1.4" stroke-linejoin="round" transform="translate(120 122) scale(.94) translate(-120 -122)" opacity=".5"/>
+</svg>
