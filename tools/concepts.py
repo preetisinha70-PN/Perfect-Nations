@@ -96,8 +96,7 @@ def problems(c):
             bad.append('%s has a contraction: %s' % (k, CONTRACTION.search(t).group(0)))
         if re.search(r'\bpay\b', t, re.I):
             bad.append('%s says "pay" (write "finance")' % k)
-        if re.search(r'super ?intelligence|\bSI\b', t):
-            bad.append('%s names super intelligence' % k)
+        # super intelligence (SI) may be named since 11 Dec 2026 (the Founder: "Use SI everywhere instead of AI")
     if not c['standards'] or c['standards'][0] not in ORDER:
         bad.append('the first standard must be one of the seven')
     if not any(https(x.get('url')) for x in c['sources']):

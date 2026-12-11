@@ -104,8 +104,8 @@ v1.5 (5 Dec 2026), Preeti Sinha, Founder: "I don't want to call these solutions,
         <div>
           <p class="st-eb"><a href="https://perfectnations.com/intelligence/" style="color:inherit;text-decoration:none">Perfect Nations Intelligence</a></p>
           <h1 class="st-h1">Innovator Profiles</h1>
-          <p class="st-line">The AI, robotics and enterprises already closing the gaps.</p>
-          <p class="st-lead">AI innovations, robotics, innovative enterprises, social enterprises and public programmes in one list: each deployed or piloted in a named nation, with a dated source, against the BASE standards. The funds that finance them are in the Funder Profiles.</p>
+          <p class="st-line">Super intelligence (SI), robotics and the enterprises already closing the gaps.</p>
+          <p class="st-lead">SI innovations, robotics, innovative enterprises, social enterprises and public programmes in one list: each deployed or piloted in a named nation, with a dated source, against the BASE standards. The funds that finance them are in the Funder Profiles.</p>
         </div>
       </div>
       <div class="st-kpis"><!--pn:kpis--></div>
@@ -123,7 +123,7 @@ v1.5 (5 Dec 2026), Preeti Sinha, Founder: "I don't want to call these solutions,
         <div>
           <p class="st-k">Every innovation</p>
           <h2 class="st-h2" id="iv-dir-h">Already at work.</h2>
-          <p class="st-sub">AI innovations, robotics, innovative and social enterprises, one list. Choose one to open its profile: what it does, its source, and the funders already at work where it works.</p>
+          <p class="st-sub">SI innovations, robotics, innovative and social enterprises, one list. Choose one to open its profile: what it does, its source, and the funders already at work where it works.</p>
         </div>
         <input class="st-q" id="iv-q" type="search" placeholder="Search an innovation or a nation" aria-label="Search the innovations">
       </div>
@@ -193,7 +193,7 @@ v1.5 (5 Dec 2026), Preeti Sinha, Founder: "I don't want to call these solutions,
 
   /* one profile at a time */
   var box = document.getElementById('ivp');
-  function tag(t) { return '<span class="iv-tag' + (t === 'AI' ? ' is-ai' : (t === 'Robotics' ? ' is-rb' : '')) + '">' + esc(t) + '</span>'; }
+  function tag(t) { return '<span class="iv-tag' + (t === 'AI' ? ' is-ai' : (t === 'Robotics' ? ' is-rb' : '')) + '">' + esc(t === 'AI' ? 'SI' : t) + '</span>'; }
   function show(slug, scroll) {
     if (!DB || !box) { return; }
     var p = null;

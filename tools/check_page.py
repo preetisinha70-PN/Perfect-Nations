@@ -14,7 +14,9 @@ From 30 Nov 2026 (Preeti Sinha, Founder: replace the Nation Stewards with the se
 Nations Intelligence) there is no exception: the Nation Steward card and the Contact page's "a Nation Steward" are gone.
 From 24 Nov 2026 (Preeti Sinha, Founder: "I would like to bring SI back into Perfect Nations"): the
 Solutions say AI, which the copy may always name, and the vision says super intelligence, written in full, only inside
-an element with the class pn-vision (for example "Built for the age of super intelligence"). The abbreviation SI is
+an element with the class pn-vision (for example "Built for the age of super intelligence"). [Retired 11 Dec 2026: SI
+everywhere in Perfect Nations' own voice; AI only in quoted names, other people's tools as their sources describe
+them, URLs and fundraising for AI grants.] The abbreviation SI is
 still refused in the copy everywhere: a visitor reads the words in full.
 From 2 Dec 2026 (Preeti Sinha: "change my title to Founder instead of President and CEO"): her title is Founder, and
 the whole file, comments and scripts included, is refused if it calls her President and CEO. Her past role at FFD
@@ -184,8 +186,8 @@ def check(path):
         c = CONTRACTION.search(text)
         if c:
             bad.append('line %d: a contraction in the copy: %r' % (line, c.group(0)))
-        if NO_SI.search(VISION_WORDS.sub('', text) if vision else text):
-            bad.append('line %d: super intelligence in the copy: %r' % (line, text.strip()[:80]))
+        # 11 Dec 2026 (Preeti Sinha, Founder and Chief Designer: "Use SI everywhere instead of AI only leave AI where needed
+        # for fundraising under AI grants"): super intelligence and SI may appear anywhere in the copy; the check is retired.
         if STEWARD.search(text):
             bad.append('line %d: a Steward in the copy: %r' % (line, text.strip()[:80]))
     return bad

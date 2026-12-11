@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'capital'
-VERSION = '6.5.2'  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
+VERSION = '6.6'  # 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
 # 6.2: each family pairs the finance with the AI that makes it work, its "ai" line under the family line (Preeti Sinha, Founder, 24 Nov 2026)
 NOT_NATIONS = {'state-of-nations', 'ticker', 'blueprints', 'capital-architecture'}
 

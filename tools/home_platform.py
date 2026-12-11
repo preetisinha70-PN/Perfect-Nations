@@ -247,7 +247,7 @@ def build():
     feat = ['zipline', 'digital-green', 'sun-king', 'water-org']
     byslug = {x['slug']: x for x in inv}
     def ivtag(t):
-        return '<i%s>%s</i>' % (' class="ai"' if t == 'AI' else (' class="rb"' if t == 'Robotics' else ''), esc(t))
+        return '<i%s>%s</i>' % (' class="ai"' if t == 'AI' else (' class="rb"' if t == 'Robotics' else ''), esc('SI' if t == 'AI' else t))
     def short(t, n=64):
         return t if len(t) <= n else t[:t.rfind(' ', 0, n - 2)] + '\u2026'
     ivcards = ''.join('<a class="pp-iv" href="https://perfectnations.com/innovators/#%s"><em>%s</em><strong>%s</strong><b>%s</b>'
