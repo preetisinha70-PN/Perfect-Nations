@@ -19,7 +19,7 @@ import re
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = '1.1'
+VERSION = '1.2'
 OUT = os.path.join(ROOT, 'pages', 'hotspots.html')
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -51,9 +51,12 @@ def fold(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t) if not unicodedata.combining(c))
 
 
-def mailto(subject, body):
-    q = urllib.parse.urlencode({'subject': subject, 'body': body}, quote_via=urllib.parse.quote)
-    return esc('mailto:%s?%s' % (CONTACT, q))
+def contact(about, country=None):
+    """The Contact page, opened on its topic (v1.2: never an email address)."""
+    q = {'about': about}
+    if country:
+        q['country'] = country
+    return esc('https://perfectnations.com/contact/?' + urllib.parse.urlencode(q, quote_via=urllib.parse.quote))
 
 
 def card(c, sol, play):
@@ -62,7 +65,10 @@ def card(c, sol, play):
     trend = {'Increasing': ('up', '&#9650; Rising'), 'Decreasing': ('down', '&#9660; Easing'),
              'Stable': ('flat', '&#9679; Stable')}[c['trend']]
     drv = ''.join('<span>%s</span>' % esc(x) for x in c['drivers'])
-    famine = '<span class="hs-fam">Hunger: highest concern</span>' if c.get('hunger') else ''
+    tier = (c.get('hunger') or {}).get('tier')
+    famine = {'highest': '<span class="hs-fam">Hunger: highest concern</span>',
+              'very high': '<span class="hs-fam hs-fam2">Hunger: very high concern</span>',
+              'hotspot': '<span class="hs-fam hs-fam3">Hunger hotspot</span>'}.get(tier, '')
     std = sol.get('standard')
     gap = ('<div class="hs-gap"><p class="hs-k">Furthest from the Living Line: <b>%s</b></p>'
            '<p class="hs-gv"><strong>%s</strong> %s <a href="%s" target="_blank" rel="noopener">%s</a></p></div>'
@@ -96,14 +102,8 @@ def card(c, sol, play):
         p = play[STANDARDS.index(std)]
         rows.append(('Where the design starts', '<b>%s.</b> %s' % (esc(p['name']), esc(p['head']))))
     dl = ''.join('<div class="hs-row"><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in rows)
-    where = '%s (%s)' % (c['nation'], c['crisis'])
-    prop = mailto('Hotspots: a solution for %s' % c['nation'],
-                  'Hotspot: %s\n\nThe solution in one line:\n\nThe finance (the instrument, who finances it, what it '
-                  'unlocks):\n\nThe technology, if any:\n\nThe first move:\n\nPrimary sources for every figure:\n\n'
-                  'Your name and role:\n' % where)
-    oped = mailto('Hotspots: an op-ed on %s' % c['nation'],
-                  'Hotspot: %s\n\nTitle:\n\nYour op-ed, up to 800 words (solutions, not blame; a primary source for '
-                  'every figure):\n\nYour name and role:\n' % where)
+    prop = contact('propose', c['nation'])
+    oped = contact('op-ed', c['nation'])
     q = fold(' '.join([c['nation'], c['crisis'], c['region']] + c['drivers']))
     return (
         '<li class="hs-card" id="hs-%s" data-region="%s" data-drivers="%s" data-hunger="%s" data-q="%s">'
@@ -150,7 +150,9 @@ def main():
         ll = pts.get(alias.get(c['nation'], c['nation']))
         assert ll, 'no map point for ' + c['nation']
         mp.append([c['slug'], c['nation'], ('=%d' % c['rank']) if c['tie'] else str(c['rank']), c['score'],
-                   ll[0], ll[1], c['region'], ', '.join(c['drivers']), 1 if c.get('hunger') else 0])
+                   ll[0], ll[1], c['region'], ', '.join(c['drivers']),
+                   {'highest': 'Hunger: highest concern', 'very high': 'Hunger: very high concern',
+                    'hotspot': 'Hunger hotspot'}.get((c.get('hunger') or {}).get('tier'), '')])
     very = sum(1 for c in crises if c['category'] == 'Very High')
     cards = ''.join(card(c, sols[c['solutions_slug']], play) for c in crises)
     reg = '<button type="button" class="on" data-r="">All <em>%d</em></button>' % len(crises) + ''.join(
@@ -166,11 +168,8 @@ def main():
         '<small>%s</small></a>' % (esc(f['url']), 'g' if f.get('money') else '', esc(f['figure']), esc(f['label']),
                                    esc(f['source'])) for f in data['facts'])
     rel = data['release']
-    general_prop = mailto('Hotspots: a solution', 'Hotspot (nation and crisis):\n\nThe solution in one line:\n\n'
-                          'The finance (the instrument, who finances it, what it unlocks):\n\nThe technology, if any:'
-                          '\n\nThe first move:\n\nPrimary sources for every figure:\n\nYour name and role:\n')
-    general_oped = mailto('Hotspots: an op-ed', 'Hotspot (nation and crisis):\n\nTitle:\n\nYour op-ed, up to 800 words '
-                          '(solutions, not blame; a primary source for every figure):\n\nYour name and role:\n')
+    general_prop = contact('propose')
+    general_oped = contact('op-ed')
     js_data = json.dumps({'p': mp, 'rows': dots['rows'], 'top': dots['top'], 'step': dots['step']},
                          ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
     page = TEMPLATE
@@ -201,6 +200,11 @@ invitation to the Co-Designers to propose a solution or write an op-ed. Root pn-
 v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it interesting as you can."): first edition.
 v1.1 (11 Dec 2026: "Should the Hotspot page be a deep crimson instead of earthrise"): a deep oxblood crimson for the map and the
 invitation, warm ivory land dots and amber-white glows; the ranking stays ivory, gold only for actions and sourced money.
+v1.2 (11 Dec 2026, the Founder): every heading and the search box carry their own colour, so no white writing falls on
+ivory; the hunger outlook shows each tier of the FAO and WFP report (highest concern, very high concern, or one of the
+16 hotspots); Propose a solution and Write an op-ed open the Contact page (?about=propose / ?about=op-ed, with the
+nation), never an email; and the invitation speaks of the human spirit coming together ("make the tone of this section
+more emotional ... the human spirit coming together to solve some of our most difficult development challenges").
 =========================================================================== -->
 <div id="pn-hotspots">
 <style>
@@ -259,6 +263,11 @@ invitation, warm ivory land dots and amber-white glows; the ranking stays ivory,
 #pn-hotspots .hs-list{ background:var(--iv); padding:34px 0 36px; }
 #pn-hotspots .hs-list .hs-eye{ color:var(--tc); }
 #pn-hotspots .hs-list h2, #pn-hotspots .hs-design h2{ font-size:clamp(1.9rem,3.6vw,2.8rem); line-height:1; font-weight:700; margin-top:6px; }
+/* v1.2: every heading carries its own colour, so the theme can never write white on ivory */
+#pn-hotspots .hs-list h2, #pn-hotspots .hs-name h3, #pn-hotspots .hs-method h3{ color:var(--ink) !important; }
+#pn-hotspots .hs-hero h1, #pn-hotspots .hs-design h2, #pn-hotspots .hs-steps h3{ color:#fff !important; }
+#pn-hotspots input::placeholder{ color:var(--ink3) !important; opacity:1; }
+#pn-hotspots input, #pn-hotspots select{ color:var(--ink) !important; }
 #pn-hotspots .hs-sub{ margin-top:8px; max-width:780px; color:var(--ink2); font-family:var(--sf); font-size:1.02rem; }
 #pn-hotspots .hs-tools{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:18px 0 14px; }
 #pn-hotspots .hs-chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:100%; }
@@ -291,6 +300,8 @@ invitation, warm ivory land dots and amber-white glows; the ranking stays ivory,
 #pn-hotspots .hs-drv{ display:flex; flex-wrap:wrap; gap:5px; }
 #pn-hotspots .hs-drv span{ padding:2px 9px; border-radius:999px; background:#F1EBDD; color:var(--ink2); font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 #pn-hotspots .hs-drv .hs-fam{ background:rgba(138,58,34,.1); color:var(--tc); border:1px solid rgba(138,58,34,.35); }
+#pn-hotspots .hs-drv .hs-fam2{ background:rgba(138,58,34,.06); border-color:rgba(138,58,34,.25); }
+#pn-hotspots .hs-drv .hs-fam3{ background:transparent; color:#8A5A22; border:1px dashed rgba(138,90,34,.45); }
 #pn-hotspots .hs-k{ font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--tc); }
 #pn-hotspots .hs-k b{ color:var(--ink); }
 #pn-hotspots .hs-gap{ margin-top:12px; padding-top:10px; border-top:1px dashed rgba(27,42,44,.16); }
@@ -396,7 +407,7 @@ invitation, warm ivory land dots and amber-white glows; the ranking stays ivory,
     <div class="hs-tools">
       <div class="hs-chips" role="group" aria-label="Region">{{REGIONS}}</div>
       <select id="hs-drv" aria-label="Cause">{{DRIVERS}}</select>
-      <button type="button" class="hs-famine" id="hs-fam" aria-pressed="false">Hunger watch ({{NH}})</button>
+      <button type="button" class="hs-famine" id="hs-fam" aria-pressed="false">Hunger hotspots ({{NH}})</button>
       <input type="search" id="hs-q" placeholder="Find a nation" aria-label="Find a nation">
       <span class="hs-count" id="hs-count" aria-live="polite"></span>
     </div>
@@ -409,16 +420,16 @@ invitation, warm ivory land dots and amber-white glows; the ranking stays ivory,
 
 <section class="hs-design" id="hs-design" aria-labelledby="hs-design-t">
   <div class="hs-in">
-    <p class="hs-eye">Design the way out</p>
-    <h2 id="hs-design-t">Every hotspot is an open brief</h2>
-    <p class="hs-sub">Co-Designers, the invited members of the Perfect Nations Design Studio, propose how each crisis can be resolved: the finance, the technology and the first move. The strongest proposals and op-eds stand beside their hotspot and reach every reader of the State of Nations newsletter.</p>
+    <p class="hs-eye">The human spirit, together</p>
+    <h2 id="hs-design-t">No crisis is beyond the reach of people who refuse to look away</h2>
+    <p class="hs-sub">Behind every score on this page is a family waiting for water, a child waiting for school, a mother waiting for a harvest that did not come. They need more than our sympathy. They need our finest thinking. Co-Designers, the invited members of the Perfect Nations Design Studio, bring their finance, their science and their conscience to the hardest development challenges of our time, and the boldest ideas are carried to every reader of State of Nations.</p>
     <ol class="hs-steps">
-      <li><b>01</b><h3>Choose a hotspot</h3><p>Start from the standard furthest from reach, shown on every crisis.</p></li>
-      <li><b>02</b><h3>Propose the way out</h3><p>A solution on one page, or an op-ed of up to 800 words. Finance first, then technology.</p></li>
-      <li><b>03</b><h3>Perfect Nations publishes</h3><p>Every proposal is read in full. The strongest are published beside their hotspot.</p></li>
+      <li><b>01</b><h3>Stand with one place</h3><p>Choose a hotspot and begin where life is hardest: the standard furthest from reach.</p></li>
+      <li><b>02</b><h3>Offer your best idea</h3><p>A solution on a single page, or an op-ed of up to 800 words. Finance first, then technology, always in service of people.</p></li>
+      <li><b>03</b><h3>Let it travel</h3><p>Every proposal is read in full. The strongest stand beside their hotspot, where leaders and funders will find them.</p></li>
     </ol>
-    <ul class="hs-rules" aria-label="The house rules">
-      <li>Solutions, not blame</li><li>A primary source for every figure</li><li>Institutions for reference, never as partners</li><li>Respect for the people living the crisis</li>
+    <ul class="hs-rules" aria-label="What we hold to">
+      <li>Solutions, not blame</li><li>Truth: a primary source for every figure</li><li>Institutions for reference, never as partners</li><li>Dignity for every person living the crisis</li>
     </ul>
     <p class="hs-cta"><a class="hs-btn" href="{{PROP}}">Propose a solution</a><a class="hs-btn ghost" href="{{OPED}}">Write an op-ed</a><a class="hs-btn ghost" href="https://perfectnations.com/contact/?about=co-designer">Become a Co-Designer</a></p>
   </div>
@@ -536,7 +547,7 @@ invitation, warm ivory land dots and amber-white glows; the ranking stays ivory,
     tip.innerHTML = '';
     var b = document.createElement('b'); b.textContent = p.rank + '  ' + p.name; tip.appendChild(b);
     var e = document.createElement('em'); e.textContent = 'Severity ' + p.score.toFixed(1) + ' of 10'; tip.appendChild(e);
-    var s = document.createElement('span'); s.style.display = 'block'; s.textContent = p.drv + (p.hunger ? ' \u00b7 Hunger: highest concern' : ''); tip.appendChild(s);
+    var s = document.createElement('span'); s.style.display = 'block'; s.textContent = p.drv + (p.hunger ? ' \u00b7 ' + p.hunger : ''); tip.appendChild(s);
     tip.style.left = Math.min(Math.max(p.x, 100), W - 100) + 'px';
     tip.style.top = p.y + 'px';
     tip.hidden = false; cv.style.cursor = 'pointer';

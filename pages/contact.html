@@ -1,5 +1,11 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE CONTACT PAGE - v8.11 LIGHT - 2026-12-09
+PERFECT NATIONS - THE CONTACT PAGE - v8.12 LIGHT - 2026-12-11
+v8.12 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Why does a solution jump to an email address? It should go
+  into the contact page, and the contact page should be updated. The same for write an op-ed"): a sixth route, Design
+  the way out, holds Propose a solution (?about=propose; also proposal, propose-solution, hotspot, hotspots) and Write
+  an op-ed (?about=op-ed; also oped, op-eds, opinion). &country= names the nation or the hotspot and &standard= the BASE
+  standard, so the letter opens with them: "I would like to propose a solution for Sudan." Hotspots and Solutions send
+  every proposal and op-ed here. The six routes sit three and three on a laptop, two by two on a phone.
 v8.11 (9 Dec 2026, Preeti Sinha, Founder: "At the bottom of the deal note it says ask for a Nation's Briefing - we need
   to change this to say contact Perfect Nations and change that in the contact page too"): a new topic of The data,
   Discuss a deal (Deal Notes). Contact Perfect Nations at the end of a Deal Note or an Analysis on State of Nations
@@ -249,8 +255,8 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
 /* the five routes: two a row on phones (Press and more across the width), three over two on laptops (v8.1) */
 #pn-contact .ct-routes{ display:grid; gap:8px; margin:0 0 12px; padding:0; list-style:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
 #pn-contact .ct-routes{ grid-auto-flow:row dense; }
-#pn-contact .ct-routes li:last-child{ grid-column:1 / -1; }
-@media (min-width:700px){ #pn-contact .ct-routes{ grid-template-columns:repeat(6,minmax(0,1fr)); } #pn-contact .ct-routes li,#pn-contact .ct-routes li:last-child{ grid-column:span 2; } #pn-contact .ct-routes li:nth-child(n+4){ grid-column:span 3; } }
+/* v8.12: six routes, two by two on a phone */
+@media (min-width:700px){ #pn-contact .ct-routes{ grid-template-columns:repeat(3,minmax(0,1fr)); } #pn-contact .ct-routes li{ grid-column:auto; } }
 #pn-contact .ct-routes li{ margin:0; padding:0; min-width:0; }
 #pn-contact .ct-route{
   display:grid; grid-template-columns:22px minmax(0,1fr); align-items:center; align-content:center; gap:3px 10px; width:100%; height:100%; min-height:44px; margin:0; padding:11px 12px 10px;
@@ -490,6 +496,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
               <li><button class="ct-route" type="button" data-fam="nat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><b>For nations</b><small>Solutions &middot; Projects</small></button></li>
               <li><button class="ct-route" type="button" data-fam="fund" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20v-6M10 20V10M14 20v-8M18 20V6"/><path d="M4 9l5-4 4 3 7-5"/></svg><b>Fund a nation</b><small>Deal pipeline &middot; Matches</small></button></li>
               <li><button class="ct-route" type="button" data-fam="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b>The data</b><small>Deals &middot; Innovators &middot; Corrections</small></button></li>
+              <li><button class="ct-route" type="button" data-fam="design" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 7.5l3 3M4 20h16"/></svg><b>Design the way out</b><small>Solutions &middot; Op-eds</small></button></li>
               <li><button class="ct-route" type="button" data-fam="more" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><b>Press and more</b><small>Speaking &middot; Media &middot; Other</small></button></li>
             </ul>
             <div class="ct-chips" id="ct-kinds" role="group" aria-label="Topic"></div>
@@ -624,6 +631,8 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     { id:'correct',   fam:'data', label:'Correct a figure',           small:'',                 subject:'A correction',            ask:'the page, the figure as shown, the figure as it should be, and its primary source.' },
     { id:'innovator', fam:'data', label:'Suggest an innovator',       small:'Deployed or piloted', subject:'An innovator for Innovator Profiles', ask:'the innovator, what it does, where it works, and a link to a dated primary source for its results.' },
     { id:'enterprise', fam:'data', label:'Suggest an enterprise',     small:'Already at work',  subject:'An enterprise already at work', ask:'the enterprise, the nation, the standard it serves (food, water, shelter, energy, education, health or livelihood), what it does, and a link to a dated source.' },
+    { id:'propose',   fam:'design', label:'Propose a solution',     small:'Hotspots \u00b7 Standards', subject:'A solution for Perfect Nations', ask:'the hotspot, nation or BASE standard; the solution in one line; the finance (the instrument, who finances it, what it unlocks); what super intelligence (SI) makes possible; the first move; and a primary source for every figure.' },
+    { id:'oped',      fam:'design', label:'Write an op-ed',         small:'Up to 800 words', subject:'An op-ed for Perfect Nations', ask:'the title, the hotspot, nation or standard it addresses, and your op-ed of up to 800 words: solutions, not blame, with a primary source for every figure.' },
     { id:'speaking',  fam:'more', label:'Speaking or media',          small:'',                 subject:'Speaking and media',      ask:'the event or publication, the date, and the audience.' },
     { id:'other',     fam:'more', label:'Something else',             small:'',                 subject:'Enquiry',                 ask:'tell us what you have in mind.' }
   ];
@@ -639,6 +648,8 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     innovator:'innovator', innovators:'innovator', 'innovator-profiles':'innovator',
     enterprise:'enterprise', enterprises:'enterprise', 'suggest-enterprise':'enterprise',
     funders:'pipeline', funder:'pipeline', fund:'pipeline', pipeline:'pipeline', 'deal-pipeline':'pipeline', investor:'pipeline', investors:'pipeline', match:'match',
+    propose:'propose', proposal:'propose', proposals:'propose', 'propose-solution':'propose', hotspot:'propose', hotspots:'propose', 'design-the-way-out':'propose',
+    'op-ed':'oped', oped:'oped', 'op-eds':'oped', opeds:'oped', opinion:'oped',
     speaking:'speaking', media:'speaking', press:'speaking', podcast:'speaking', other:'other',
     /* v8.1: retired topics still land. The mandates and the blueprint requests open Discuss a Solution, with the
        nation and its Solution chosen; the ReDesign Studio and Art of Nations open Something else */
@@ -708,6 +719,9 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
   var nslug = (param('nation') || '').toLowerCase(), country = param('country') || '';
   /* v7.0: ?idea= names one of the more Solutions on a blueprint, for the message (plain text, at most 90 characters) */
   var idea = (param('idea') || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+  /* v8.12: ?standard= names the BASE standard a proposal or an op-ed is for (Solutions) */
+  var STDS = ['food', 'water', 'shelter', 'energy', 'education', 'health', 'livelihood'];
+  var stdw = (param('standard') || '').toLowerCase(); if (STDS.indexOf(stdw) < 0) { stdw = ''; }
   var want = '', wantWork = '', note = '';
   if (/^original-/.test(about)) { want = 'other'; if (!nslug) { nslug = about.slice(9); } }
   else if (/^print-/.test(about)) { want = 'other'; if (!nslug) { nslug = about.slice(6); } }
@@ -765,6 +779,11 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     if (!w && kind.id === 'solution' && idea) { var c0 = cn(); return 'I would like to discuss ' + idea + (c0 ? ', a Perfect Nations Solution for ' + c0 : '') + '.'; }
     if (w && kind.id === 'solution') { return 'I would like to discuss Solution No. ' + w.no + ', ' + w.title + ', for ' + w.nation + '.'; }
     if (kind.id === 'deal' && note) { var c2 = cn(); return 'I would like to discuss ' + note + ' on State of Nations' + (c2 ? ', for ' + c2 : '') + '.'; }
+    /* v8.12: a proposal or an op-ed names its hotspot, nation or BASE standard */
+    if (kind.id === 'propose' || kind.id === 'oped') {
+      var c3 = cn(), on = c3 || (stdw ? stdw : '');
+      return (kind.id === 'propose' ? 'I would like to propose a solution' : 'I would like to write an op-ed') + (on ? (kind.id === 'propose' ? ' for ' : ' on ') + on : '') + '.';
+    }
     /* v8.7: Suggest an enterprise names the nation it came from */
     if (kind.id === 'enterprise') { var c1 = cn(); return 'I would like to suggest an enterprise already at work' + (c1 ? ' in ' + c1 : '') + ': '; }
     return '';
@@ -827,6 +846,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     var s = w ? (kind.id === 'solution' ? 'Solution No. ' + w.no + ' \u00b7 ' + w.title : w.title) : (kind.id === 'deal' && note ? note : kind.label), c = el.country.value.trim();
     if (c && (!w || (w.nation && w.nation !== c))) { s += ' \u00b7 ' + c; }
     if (when && timed()) { s += ' \u00b7 ' + when; }
+    if (!c && stdw && (kind.id === 'propose' || kind.id === 'oped')) { s += ' \u00b7 ' + stdw.charAt(0).toUpperCase() + stdw.slice(1); }
     return s;
   }
   function render(){ el.lAbout.textContent = aboutLine(); }
@@ -853,6 +873,7 @@ article:has(#pn-contact) .entry-header{ display:none !important; }
     L.push('Sent from perfectnations.com/contact/');
     var subject = (kind.id === 'deal' && note ? note : kind.subject) + (w ? (kind.id === 'solution' ? ' No. ' + w.no + ': ' + w.title : ': ' + w.title) : '');
     if (c) { subject += ' \u2014 ' + c; }
+    else if (stdw && (kind.id === 'propose' || kind.id === 'oped')) { subject += ' \u2014 ' + stdw.charAt(0).toUpperCase() + stdw.slice(1); }
     if (el.name.value.trim()) { subject += ' \u2014 ' + el.name.value.trim(); }
     return { subject:subject, body:L.join('\n') };
   }

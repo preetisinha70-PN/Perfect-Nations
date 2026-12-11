@@ -1,5 +1,5 @@
 {
-  "about": "Hotspots: the crises most severe for human beings, ranked by the INFORM Severity Index (JRC and ACAPS, 0 to 10, updated monthly). Every crisis scoring 8.0 or more in the release named below is listed, with the hunger outlook of FAO and WFP and the 2027 appeal of UN OCHA where published. The BASE standard furthest from reach, the finance at work and the Perfect Nations Solution come from each nation blueprint (data/solutions-by-nation.json). Every figure as its source states it; nothing estimated, converted or summed. Rebuild with python3 tools/build_hotspots.py.",
+  "about": "Hotspots: the crises most severe for human beings, ranked by the INFORM Severity Index (JRC and ACAPS, 0 to 10, updated monthly). Every crisis scoring 8.0 or more in the release named below is listed, with the hunger outlook of FAO and WFP (highest concern, very high concern, or one of the 16 hotspots) and the 2027 appeal of UN OCHA where published. The BASE standard furthest from reach, the finance at work and the Perfect Nations Solution come from each nation blueprint (data/solutions-by-nation.json). Every figure as its source states it; nothing estimated, converted or summed. Rebuild with python3 tools/build_hotspots.py.",
   "updated": "2026-12-11",
   "threshold": 8.0,
   "release": {
@@ -57,6 +57,12 @@
         "source": "UN OCHA plan table, 11 December 2026",
         "url": "https://humanitarianaction.info/",
         "in_need": "14.8M"
+      },
+      "hunger": {
+        "tier": "hotspot",
+        "text": "One of the 16 hunger hotspots, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
       }
     },
     {
@@ -80,7 +86,8 @@
       "hunger": {
         "text": "Highest concern for hunger, December 2026 to May 2027. A risk of famine is projected in 13 areas and settlements for displaced people across North Darfur and South Kordofan through January 2027, in a reasonable worst-case scenario.",
         "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
-        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027"
+        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027",
+        "tier": "highest"
       },
       "appeal": {
         "figure": "$3.3B",
@@ -111,7 +118,8 @@
       "hunger": {
         "text": "Highest concern for hunger, December 2026 to May 2027.",
         "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
-        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027"
+        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027",
+        "tier": "highest"
       }
     },
     {
@@ -136,7 +144,8 @@
       "hunger": {
         "text": "Highest concern for hunger, December 2026 to May 2027.",
         "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
-        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027"
+        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027",
+        "tier": "highest"
       }
     },
     {
@@ -158,7 +167,13 @@
       "category": "Very High",
       "trend": "Increasing",
       "reliability": "Very High",
-      "updated": "2026-09-28"
+      "updated": "2026-09-28",
+      "hunger": {
+        "tier": "very high",
+        "text": "Very high concern for hunger, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
+      }
     },
     {
       "rank": 5,
@@ -176,7 +191,13 @@
       "category": "Very High",
       "trend": "Increasing",
       "reliability": "Very High",
-      "updated": "2026-09-30"
+      "updated": "2026-09-30",
+      "hunger": {
+        "tier": "very high",
+        "text": "Very high concern for hunger, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
+      }
     },
     {
       "rank": 7,
@@ -227,6 +248,12 @@
         "source": "UN OCHA plan table, 11 December 2026",
         "url": "https://humanitarianaction.info/",
         "in_need": "6.5M"
+      },
+      "hunger": {
+        "tier": "very high",
+        "text": "Very high concern for hunger, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
       }
     },
     {
@@ -276,7 +303,8 @@
       "hunger": {
         "text": "Highest concern for hunger, December 2026 to May 2027.",
         "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
-        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027"
+        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027",
+        "tier": "highest"
       }
     },
     {
@@ -296,7 +324,13 @@
       "category": "Very High",
       "trend": "Increasing",
       "reliability": "High",
-      "updated": "2026-09-30"
+      "updated": "2026-09-30",
+      "hunger": {
+        "tier": "hotspot",
+        "text": "One of the 16 hunger hotspots, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
+      }
     },
     {
       "rank": 11,
@@ -317,7 +351,8 @@
       "hunger": {
         "text": "Highest concern for hunger in the north, December 2026 to May 2027. More than 40,000 people are projected in Catastrophe (IPC Phase 5) in Borno State in the June to August 2027 lean season.",
         "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
-        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027"
+        "url": "https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027",
+        "tier": "highest"
       }
     },
     {
@@ -412,7 +447,13 @@
       "category": "Very High",
       "trend": "Increasing",
       "reliability": "Very High",
-      "updated": "2026-09-30"
+      "updated": "2026-09-30",
+      "hunger": {
+        "tier": "hotspot",
+        "text": "One of the 16 hunger hotspots, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
+      }
     },
     {
       "rank": 18,
@@ -490,6 +531,12 @@
         "plan": "Occupied Palestinian Territory",
         "source": "UN OCHA, 7 December 2026",
         "url": "https://reliefweb.int/report/world/global-humanitarian-overview-2027-un-and-partners-launch-37-billion-aid-appeal-2027-imploring-world-choose-solidarity-enarru"
+      },
+      "hunger": {
+        "tier": "very high",
+        "text": "Very high concern for hunger, December 2026 to May 2027.",
+        "source": "FAO and WFP, Hunger Hotspots, 27 November 2026",
+        "url": "https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp"
       }
     },
     {
