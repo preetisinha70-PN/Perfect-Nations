@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_standards  # noqa: E402  (label_of: the label a visitor reads for one item of a standard)
 
-VERSION = '1.0'
+VERSION = '1.1'
 OUT = os.path.join(ROOT, 'pages', 'solutions.html')
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 SON = 'https://perfectnations.com/state-of-nations/'
@@ -43,9 +43,12 @@ def esc(s):
     return ''.join(c if ord(c) < 128 else '&#%d;' % ord(c) for c in s)
 
 
-def mailto(subject, body):
-    q = urllib.parse.urlencode({'subject': subject, 'body': body}, quote_via=urllib.parse.quote)
-    return esc('mailto:%s?%s' % (CONTACT, q))
+def contact(about, standard=None):
+    """The Contact page, opened on its topic (v1.1: never an email address)."""
+    q = {'about': about}
+    if standard:
+        q['standard'] = standard.lower()
+    return esc('https://perfectnations.com/contact/?' + urllib.parse.urlencode(q, quote_via=urllib.parse.quote))
 
 
 def wheel(groups, hot):
@@ -128,10 +131,7 @@ def panel(i, s, play, nations_n, hot_here, designs, std, std_url):
         hot = ('<p class="so-hotl"><span>Hotspots where %s is furthest from reach</span>%s</p>'
                % (esc(sl), ''.join('<a href="https://perfectnations.com/hotspots/#hs-%s">%s</a>' % (esc(sg), esc(nm))
                                    for nm, sg in hot_here)))
-    prop = mailto('Solutions: a way out for %s' % sl,
-                  'The BASE standard: %s\nThe nation or region:\n\nThe solution in one line:\n\nThe finance (the instrument, '
-                  'who finances it, what it unlocks):\n\nWhat super intelligence (SI) makes possible:\n\nThe first move:\n\n'
-                  'Primary sources for every figure:\n\nYour name and role:\n' % s)
+    prop = contact('propose', s)
     return (
         '<article class="so-panel" id="so-%s" data-s="%s" aria-labelledby="so-%s-h">'
         '<header class="so-ph"><span class="so-no">%02d</span><div><h3 id="so-%s-h">%s</h3><p class="so-line">%s</p></div>'
@@ -183,12 +183,11 @@ def main():
         panels.append(panel(i, s, play[s], len(groups[s]), hot_here, designs[s], std, url))
         tabs.append('<button type="button" role="tab" data-s="%s" aria-controls="so-%s" aria-selected="%s">%s<em>%d</em></button>'
                     % (s, s.lower(), 'true' if i == 0 else 'false', esc(s), len(groups[s])))
-    gen_prop = mailto('Solutions: a way out', 'The BASE standard:\nThe nation or region:\n\nThe solution in one line:\n\n'
-                      'The finance (the instrument, who finances it, what it unlocks):\n\nWhat super intelligence (SI) makes '
-                      'possible:\n\nThe first move:\n\nPrimary sources for every figure:\n\nYour name and role:\n')
+    gen_prop = contact('propose')
     subs = {'VERSION': VERSION, 'UPDATED': '11 December 2026', 'WHEEL': wheel(groups, set(hot)), 'TABS': ''.join(tabs),
             'PANELS': ''.join(panels), 'NNAT': str(n_nat), 'NDES': str(n_des), 'NINST': str(n_inst),
-            'NHOT': str(len(hot)), 'PROP': gen_prop}
+            'NHOT': str(len(hot)), 'PROP': gen_prop,
+            'TOPSTD': max(STANDARDS, key=lambda x: len(groups[x])), 'TOPN': str(max(len(v) for v in groups.values()))}
     page = TEMPLATE
     for k, v in subs.items():
         page = page.replace('{{%s}}' % k, v)
@@ -209,6 +208,10 @@ The way out, standard by standard: the BASE wheel (every nation blueprint under 
 reach, hotspots in ember), then for each BASE standard the finance with the deal that proves it, what super
 intelligence (SI) makes possible, the Solutions Perfect Nations designed and what is already at work.
 v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes build solutions page").
+v1.1 (11 Dec 2026, the Founder: "the buttons seem to go to a webmail. These should all connect to the contact page"):
+Propose a solution opens the Contact page with the standard named (?about=propose&standard=food), never an email; every
+heading carries its own colour, so the theme can never write white on ivory. Under the wheel, How to read the wheel says
+what the dots mean (the Founder: "add a line under the diagram as to what the dots represent").
 =========================================================================== -->
 <div id="pn-solutions">
 <style>
@@ -224,6 +227,9 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes build solution
 }
 #pn-solutions *, #pn-solutions *::before, #pn-solutions *::after{ box-sizing:border-box; }
 #pn-solutions h1, #pn-solutions h2, #pn-solutions h3, #pn-solutions h4{ text-shadow:none !important; margin:0; font-family:var(--hd); }
+/* v1.1: every heading carries its own colour, so the theme can never write white on ivory */
+#pn-solutions .so-list h2, #pn-solutions .so-ph h3, #pn-solutions .so-fin h4, #pn-solutions .so-method h3{ color:var(--ink) !important; }
+#pn-solutions .so-hero h1, #pn-solutions .so-join h2{ color:#fff !important; }
 #pn-solutions p{ margin:0; }
 #pn-solutions a{ color:inherit; }
 #pn-solutions .so-in{ max-width:1240px; margin:0 auto; padding:0 var(--px); }
@@ -261,7 +267,9 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes build solution
 #pn-solutions .so-sec.on .so-lab, #pn-solutions .so-sec:hover .so-lab{ fill:var(--g2); }
 #pn-solutions .so-c1{ font-family:var(--hd); font-size:44px; font-weight:700; fill:#fff; }
 #pn-solutions .so-c2{ font-family:var(--hd); font-size:11px; font-weight:700; letter-spacing:.24em; fill:var(--tl); }
-#pn-solutions .so-cap{ margin-top:6px; text-align:center; font-size:.82rem; color:#9FC2BC; }
+#pn-solutions .so-read{ max-width:470px; margin:6px auto 0; text-align:center; font-family:var(--sf); font-size:.95rem; line-height:1.5; color:#D6E7E3; }
+#pn-solutions .so-read strong{ font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--g2); margin-right:4px; }
+#pn-solutions .so-cap{ margin-top:8px; text-align:center; font-size:.82rem; color:#9FC2BC; }
 #pn-solutions .so-cap i{ display:inline-block; width:9px; height:9px; border-radius:50%; background:#FF9B62; box-shadow:0 0 8px #FF9B62; margin:0 4px 0 8px; vertical-align:0; }
 #pn-solutions .so-cap b{ display:inline-block; width:9px; height:9px; border-radius:50%; background:rgba(234,243,241,.62); margin-right:4px; }
 @keyframes so-in{ from{ opacity:0; transform:scale(.4); } to{ opacity:1; transform:none; } }
@@ -367,7 +375,8 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes build solution
     </div>
     <div class="so-wbox">
       {{WHEEL}}
-      <p class="so-cap"><b></b>A nation blueprint <i></i>A hotspot &#183; Tap a standard</p>
+      <p class="so-read"><strong>How to read the wheel.</strong> Each dot is one nation, placed under the BASE standard furthest from its reach, as its blueprint shows it. The larger the cluster, the more nations that standard holds back: {{TOPSTD}} holds back the most, {{TOPN}} nations. Ember dots are the hotspots, where life is hardest.</p>
+      <p class="so-cap"><b></b>A nation <i></i>A hotspot &#183; Tap a standard to open it</p>
     </div>
   </div>
 </section>
