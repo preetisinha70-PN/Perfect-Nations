@@ -19,7 +19,7 @@ import re
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = '1.0'
+VERSION = '1.1'
 OUT = os.path.join(ROOT, 'pages', 'hotspots.html')
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -199,11 +199,13 @@ The crises most severe for human beings, ranked by the INFORM Severity Index (JR
 Earthrise map; for each, the BASE standard furthest from reach, the finance at work and the way out, and an
 invitation to the Co-Designers to propose a solution or write an op-ed. Root pn-hotspots.
 v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it interesting as you can."): first edition.
+v1.1 (11 Dec 2026: "Should the Hotspot page be a deep crimson instead of earthrise"): a deep oxblood crimson for the map and the
+invitation, warm ivory land dots and amber-white glows; the ranking stays ivory, gold only for actions and sourced money.
 =========================================================================== -->
 <div id="pn-hotspots">
 <style>
 #pn-hotspots{
-  --e0:#0B3D45; --e1:#093239; --ed:#082A30; --iv:#F6F0E2; --iv2:#EFE6D0; --ink:#1B2A2C; --ink2:#43524F; --ink3:#6B7774;
+  --e0:#4A0D15; --e1:#2A070C; --ed:#22060A; --iv:#F6F0E2; --iv2:#EFE6D0; --ink:#1B2A2C; --ink2:#43524F; --ink3:#6B7774;
   --g:#E3C258; --g2:#FBE7A6; --dg:#7E5A0C; --tc:#8A3A22; --em:#F0874F; --em2:#FFC48A; --cool:#8FD3C8;
   --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
   --bd:var(--pn-font-body,"Barlow Semi Condensed",Arial,sans-serif);
@@ -228,30 +230,30 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it intere
 #pn-hotspots .hs-btn:focus-visible, #pn-hotspots button:focus-visible, #pn-hotspots a:focus-visible, #pn-hotspots input:focus-visible, #pn-hotspots select:focus-visible{ outline:2px solid var(--g); outline-offset:2px; }
 
 /* the hero: Earthrise, the map */
-#pn-hotspots .hs-hero{ position:relative; color:#EAF3F1; background:radial-gradient(120% 90% at 50% 0%, #0F4A53 0%, var(--e0) 46%, var(--e1) 100%); padding:34px 0 26px; overflow:hidden; }
+#pn-hotspots .hs-hero{ position:relative; color:#F7E9E4; background:radial-gradient(120% 90% at 50% 0%, #6E1722 0%, var(--e0) 46%, var(--e1) 100%); padding:34px 0 26px; overflow:hidden; }
 #pn-hotspots .hs-hero .hs-eye{ color:var(--em2); }
 #pn-hotspots .hs-hero .hs-eye b{ color:var(--g); font-weight:700; }
 #pn-hotspots .hs-head{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px 40px; align-items:end; }
 #pn-hotspots .hs-hero h1{ font-size:clamp(2.3rem,5.4vw,4.4rem); line-height:.95; font-weight:700; color:#fff; margin-top:8px; }
-#pn-hotspots .hs-hero h1 span{ background:linear-gradient(90deg,var(--em2),var(--em) 60%,#E25A3A); -webkit-background-clip:text; background-clip:text; color:transparent; }
-#pn-hotspots .hs-lead{ font-family:var(--sf); font-size:clamp(1rem,1.5vw,1.16rem); line-height:1.5; color:#CFE1DD; }
+#pn-hotspots .hs-hero h1 span{ background:linear-gradient(90deg,#FFE3C4,#FFB27A 60%,#FF8A5B); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#pn-hotspots .hs-lead{ font-family:var(--sf); font-size:clamp(1rem,1.5vw,1.16rem); line-height:1.5; color:#EBCFC8; }
 #pn-hotspots .hs-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
 #pn-hotspots .hs-mapbox{ position:relative; margin:18px auto 0; max-width:1400px; }
 #pn-hotspots canvas.hs-map{ display:block; width:100%; height:clamp(230px,42vw,520px); cursor:crosshair; }
 #pn-hotspots .hs-tip{ position:absolute; z-index:4; pointer-events:none; min-width:170px; max-width:260px; padding:9px 12px; border-radius:10px;
-  background:rgba(6,30,34,.94); border:1px solid rgba(240,135,79,.55); box-shadow:0 10px 30px rgba(0,0,0,.35); color:#EAF3F1; font-size:.86rem; line-height:1.35; transform:translate(-50%,calc(-100% - 14px)); }
+  background:rgba(28,4,8,.95); border:1px solid rgba(255,178,122,.55); box-shadow:0 10px 30px rgba(0,0,0,.4); color:#F7E9E4; font-size:.86rem; line-height:1.35; transform:translate(-50%,calc(-100% - 14px)); }
 #pn-hotspots .hs-tip b{ display:block; font-family:var(--hd); font-size:1.08rem; letter-spacing:.02em; color:#fff; }
 #pn-hotspots .hs-tip em{ font-style:normal; color:var(--em2); font-family:var(--hd); font-weight:700; letter-spacing:.08em; }
-#pn-hotspots .hs-legend{ position:absolute; left:var(--px); bottom:6px; display:flex; gap:14px; align-items:center; font-family:var(--hd); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#9FC2BC; pointer-events:none; }
+#pn-hotspots .hs-legend{ position:absolute; left:var(--px); bottom:6px; display:flex; gap:14px; align-items:center; font-family:var(--hd); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#E2B8AE; pointer-events:none; }
 #pn-hotspots .hs-legend i{ display:inline-block; width:10px; height:10px; border-radius:50%; background:radial-gradient(circle,#FFE3C2 0,var(--em) 45%,rgba(240,135,79,0) 72%); vertical-align:-1px; margin-right:6px; }
 #pn-hotspots .hs-legend i.b{ width:18px; height:18px; vertical-align:-5px; }
 #pn-hotspots .hs-facts{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
-#pn-hotspots .hs-fact{ display:block; padding:12px 16px; border-radius:14px; border:1px solid rgba(143,211,200,.22); background:rgba(4,28,32,.38); text-decoration:none; transition:border-color .2s ease; }
+#pn-hotspots .hs-fact{ display:block; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,206,190,.2); background:rgba(24,3,7,.38); text-decoration:none; transition:border-color .2s ease; }
 #pn-hotspots .hs-fact:hover{ border-color:rgba(227,194,88,.6); }
 #pn-hotspots .hs-fact b{ display:block; font-family:var(--hd); font-size:clamp(1.7rem,3vw,2.3rem); line-height:1; color:#fff; }
 #pn-hotspots .hs-fact b.g{ color:var(--g); }
-#pn-hotspots .hs-fact span{ display:block; margin-top:4px; color:#DDEBE8; font-size:.92rem; }
-#pn-hotspots .hs-fact small{ display:block; margin-top:4px; color:#8FB2AC; font-size:.74rem; letter-spacing:.02em; }
+#pn-hotspots .hs-fact span{ display:block; margin-top:4px; color:#F1DCD6; font-size:.92rem; }
+#pn-hotspots .hs-fact small{ display:block; margin-top:4px; color:#D2A79C; font-size:.74rem; letter-spacing:.02em; }
 
 /* the ranking: ivory */
 #pn-hotspots .hs-list{ background:var(--iv); padding:34px 0 36px; }
@@ -322,15 +324,15 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it intere
 #pn-hotspots .hs-none{ padding:20px; text-align:center; color:var(--ink3); }
 
 /* the invitation: Earthrise Depth */
-#pn-hotspots .hs-design{ position:relative; background:radial-gradient(90% 120% at 85% 0%, rgba(240,135,79,.16) 0%, rgba(240,135,79,0) 55%), var(--ed); color:#E6F0EE; padding:40px 0 42px; overflow:hidden; }
+#pn-hotspots .hs-design{ position:relative; background:radial-gradient(90% 120% at 85% 0%, rgba(255,150,100,.16) 0%, rgba(255,150,100,0) 55%), radial-gradient(70% 90% at 0% 100%, rgba(110,23,34,.55) 0%, rgba(110,23,34,0) 60%), var(--ed); color:#F5E6E1; padding:40px 0 42px; overflow:hidden; }
 #pn-hotspots .hs-design .hs-eye{ color:var(--em2); }
 #pn-hotspots .hs-design h2{ color:#fff; }
-#pn-hotspots .hs-design .hs-sub{ color:#C3D7D3; }
+#pn-hotspots .hs-design .hs-sub{ color:#E6C9C1; }
 #pn-hotspots .hs-steps{ list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-#pn-hotspots .hs-steps li{ padding:16px 18px; border-radius:16px; border:1px solid rgba(143,211,200,.2); background:rgba(255,255,255,.03); }
+#pn-hotspots .hs-steps li{ padding:16px 18px; border-radius:16px; border:1px solid rgba(255,206,190,.18); background:rgba(255,255,255,.03); }
 #pn-hotspots .hs-steps b{ display:block; font-family:var(--hd); font-size:1.6rem; color:var(--g); line-height:1; }
 #pn-hotspots .hs-steps h3{ margin-top:6px; font-size:1.25rem; color:#fff; }
-#pn-hotspots .hs-steps p{ margin-top:4px; color:#BFD3CF; font-size:.95rem; }
+#pn-hotspots .hs-steps p{ margin-top:4px; color:#E0C3BB; font-size:.95rem; }
 #pn-hotspots .hs-rules{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding:0; list-style:none; }
 #pn-hotspots .hs-rules li{ padding:6px 12px; border-radius:999px; border:1px solid rgba(255,196,138,.35); color:#F6DCC4; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
 #pn-hotspots .hs-rules li:first-child{ background:rgba(240,135,79,.18); border-color:var(--em); color:#fff; }
@@ -463,8 +465,8 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it intere
         var lon = -180 + j * step;
         if (lon < view.l0 - 2 || lon > view.l0 + view.ls + 2) continue;
         var p = proj(lat, lon);
-        var tw = 0.26 + 0.2 * Math.abs(Math.sin(i * 12.9898 + j * 78.233));
-        b.fillStyle = 'rgba(143,211,200,' + tw.toFixed(3) + ')';
+        var tw = 0.2 + 0.18 * Math.abs(Math.sin(i * 12.9898 + j * 78.233));
+        b.fillStyle = 'rgba(255,222,206,' + tw.toFixed(3) + ')';
         b.beginPath(); b.arc(p[0], p[1], dr, 0, 6.2832); b.fill();
       }
     }
@@ -477,10 +479,10 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it intere
   }
   function glow(c, x, y, r, a){
     var g = c.createRadialGradient(x, y, 0, x, y, r * 2.6);
-    g.addColorStop(0, 'rgba(255,236,210,' + (0.95 * a) + ')');
-    g.addColorStop(0.18, 'rgba(255,196,138,' + (0.85 * a) + ')');
-    g.addColorStop(0.42, 'rgba(240,135,79,' + (0.45 * a) + ')');
-    g.addColorStop(1, 'rgba(226,90,58,0)');
+    g.addColorStop(0, 'rgba(255,246,228,' + (0.98 * a) + ')');
+    g.addColorStop(0.18, 'rgba(255,214,150,' + (0.88 * a) + ')');
+    g.addColorStop(0.42, 'rgba(255,150,80,' + (0.5 * a) + ')');
+    g.addColorStop(1, 'rgba(255,110,60,0)');
     c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 2.6, 0, 6.2832); c.fill();
   }
   function draw(now){
@@ -497,7 +499,7 @@ v1.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes Make it intere
       glow(ctx, p.x, p.y, p.r * pulse, a);
       if (!reduce && !dim[p.slug]){
         var k = ((t * 0.45 + p.ph) % 1);
-        ctx.strokeStyle = 'rgba(255,170,110,' + (0.55 * (1 - k)).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(255,214,160,' + (0.6 * (1 - k)).toFixed(3) + ')';
         ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + k * (W < 600 ? 2 : 3.2)), 0, 6.2832); ctx.stroke();
       }
