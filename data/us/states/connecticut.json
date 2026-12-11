@@ -3,11 +3,12 @@
   "name": "Connecticut",
   "abbr": "CT",
   "fips": "09",
-  "version": "1.4",
-  "updated": "2026-12-03",
+  "version": "1.5",
+  "updated": "2026-12-11",
   "county_word": "planning regions",
   "about": "The blueprint of Connecticut (perfectnations.com/perfect-states/connecticut/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/connecticut/ and data/us-states.json. Since 2022 the Census Bureau reports Connecticut by nine planning regions in place of its eight former counties; the map follows the Census. No figure is estimated.",
   "notes": [
+    "v1.5: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.2: the blueprint moves to its own website, perfectstates.com/connecticut/ (Preeti Sinha, Founder, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.1: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, Founder, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
     "v1.0: Perfect Connecticut, a Perfect States blueprint (Preeti Sinha, Founder, 25 Nov 2026: \"go ahead and implement\" the Perfect States plan). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
@@ -17,7 +18,7 @@
   "hero": {
     "eyebrow": "Perfect Connecticut · Perfect States",
     "line": "A computed:gdp_words economy where 3,735 people had no home on a single night.",
-    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Connecticut to have the seven basic standards of living, and how Connecticut can get there with what it already owns.",
+    "sub": "Perfect States shows what it takes for every resident of Connecticut to have the seven basic standards of living, and how Connecticut can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",

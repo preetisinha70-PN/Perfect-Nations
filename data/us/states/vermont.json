@@ -3,17 +3,18 @@
   "name": "Vermont",
   "abbr": "VT",
   "fips": "50",
-  "version": "1.1",
-  "updated": "2026-12-07",
+  "version": "1.2",
+  "updated": "2026-12-11",
   "about": "The blueprint of Vermont (perfectstates.com/vermont/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/vermont/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.2: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.0: Perfect Vermont, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
     "v1.1: the Daily Steward, 7 Dec 2026: the teachers’ and employees’ pension funds $6.1bn (30 June 2025) to $6.9bn (30 June 2026; State Treasurer’s actuarial valuation reports, October 2026)."
   ],
   "hero": {
     "eyebrow": "Perfect Vermont · Perfect States",
     "line": "A computed:gdp_words economy where 3,386 Vermonters had no home on one night in January 2025, three times as many as in 2019.",
-    "sub": "America is the wealthiest nation on earth. Perfect States shows what it takes for every resident of Vermont to have the seven basic standards of living, and how Vermont can get there with what it already owns.",
+    "sub": "Perfect States shows what it takes for every resident of Vermont to have the seven basic standards of living, and how Vermont can get there with what it already owns.",
     "figures": [
       {
         "value": "computed:gdp",
