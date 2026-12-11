@@ -1,7 +1,7 @@
 {
   "nation": "Barbados",
   "page_version": "11.8",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "steward": {
     "name": "Nia Carrington",
     "role": "Nation Steward of Barbados"
@@ -15,7 +15,7 @@
         "label": "Sea to land"
       },
       {
-        "value": "30",
+        "value": "31",
         "label": "Instruments and investments on record"
       },
       {
@@ -71,25 +71,6 @@
       }
     ],
     "register": [
-      {
-        "cat": "multi",
-        "status": "Announced",
-        "tone": "pipeline",
-        "name": "Debt-for-Resilience Operation for Health",
-        "detail": "Announced 18 November 2026 · Guarantees from four development banks",
-        "amount": "$600M",
-        "money": true,
-        "note": "IDB $175M and World Bank Group $175M; CAF $125M and CDB $125M · about $160M for health and resilience",
-        "text": "The first operation of the Multi-Guarantor Debt for Resilience Joint Initiative. Guarantees of US$600 million from the Inter-American Development Bank, the World Bank Group (an IBRD policy-based guarantee and a MIGA guarantee), CAF and the Caribbean Development Bank let Barbados refinance existing debt on better terms, with Scotiabank and CIBC Caribbean as lead arrangers. The savings support US$160 million of investment in health services, resilient health infrastructure, digital health, sustainable energy and medical supply chains, without adding to the debt. The IDB share is its Health Services Resilience Program (BA-U0003, Board approval announced 30 October 2026); the World Bank Group adds a US$6 million grant for regional access to medicines.",
-        "by": [
-          "Inter-American Development Bank",
-          "World Bank Group",
-          "CAF",
-          "Caribbean Development Bank",
-          "Government of Barbados"
-        ],
-        "url": "https://www.iadb.org/en/news/barbados-secures-us600-million-guarantees-landmark-collaborative-debt-resilience-initiative"
-      },
       {
         "cat": "govt",
         "status": "Issued",
@@ -186,6 +167,25 @@
       },
       {
         "cat": "multi",
+        "status": "Announced",
+        "tone": "pipeline",
+        "name": "Debt-for-Resilience Operation for Health",
+        "detail": "Announced 18 November 2026 · Guarantees from four development banks",
+        "amount": "$600M",
+        "money": true,
+        "note": "IDB $175M and World Bank Group $175M; CAF $125M and CDB $125M · about $160M for health and resilience",
+        "text": "The first operation of the Multi-Guarantor Debt for Resilience Joint Initiative. Guarantees of US$600 million from the Inter-American Development Bank, the World Bank Group (an IBRD policy-based guarantee and a MIGA guarantee), CAF and the Caribbean Development Bank let Barbados refinance existing debt on better terms, with Scotiabank and CIBC Caribbean as lead arrangers. The savings support US$160 million of investment in health services, resilient health infrastructure, digital health, sustainable energy and medical supply chains, without adding to the debt. The IDB share is its Health Services Resilience Program (BA-U0003, Board approval announced 30 October 2026); the World Bank Group adds a US$6 million grant for regional access to medicines.",
+        "by": [
+          "Inter-American Development Bank",
+          "World Bank Group",
+          "CAF",
+          "Caribbean Development Bank",
+          "Government of Barbados"
+        ],
+        "url": "https://www.iadb.org/en/news/barbados-secures-us600-million-guarantees-landmark-collaborative-debt-resilience-initiative"
+      },
+      {
+        "cat": "multi",
         "status": "Active",
         "tone": "active",
         "name": "Precautionary Stand-By Arrangement",
@@ -205,7 +205,7 @@
         "status": "Active",
         "tone": "active",
         "name": "Energy Security Programmatic Policy-Based Loan",
-        "detail": "Approved and announced 21 June 2026",
+        "detail": "Board approval reported 21 June 2026 · 20 years · 5.5 years’ grace · SOFR-based rate",
         "amount": "$150M",
         "money": true,
         "note": "IDB programmatic policy-based loan",
@@ -214,7 +214,7 @@
           "Inter-American Development Bank",
           "Government of Barbados"
         ],
-        "url": "https://nationnews.com/2026/06/21/idb-provides-funds-to-help-barbados-strengthen-energy-security/"
+        "url": "https://www.iadb.org/en/news/barbados-strengthen-its-energy-security-idb-support"
       },
       {
         "cat": "multi",
@@ -349,7 +349,7 @@
         "amount": "$75M",
         "money": true,
         "note": "CAF financing agreement",
-        "text": "A financing agreement with CAF, the development bank of Latin America and the Caribbean, for cultural heritage and tourism. It supports the ROAD Program, an amphitheatre at the National Botanical Gardens and the modernisation of the airport. It bears on livelihood, the seventh standard, through tourism.",
+        "text": "A financing agreement with CAF, the development bank of Latin America and the Caribbean, for cultural heritage and tourism. It supports the ROAD Program, an amphitheatre at the National Botanical Gardens and the modernisation of the airport. It bears on livelihood, one of the BASE standards, through tourism.",
         "by": [
           "CAF",
           "Government of Barbados"
@@ -403,6 +403,22 @@
           "Inter-American Development Bank"
         ],
         "url": "https://www.greenclimate.fund/project/fp251"
+      },
+      {
+        "cat": "multi",
+        "status": "Completed",
+        "tone": "completed",
+        "name": "Sustainable Development Policy Program III",
+        "detail": "Approved 7 February 2024 · Signed 16 February 2024 · 20 years · 5.5 years’ grace",
+        "amount": "$100M",
+        "money": true,
+        "note": "IDB programmatic policy-based loan, the third of three · closed",
+        "text": "The third of three IDB policy-based loans that help Barbados modernise its policies, laws and regulations for sustainable development: land-use planning, development control, water resource management, natural asset management, and resilience and disaster risk. Its reforms include more systematic private sector involvement in disaster response and policies to retrofit low- and middle-income homes against hurricanes. It bears on shelter and water, two of the BASE standards.",
+        "by": [
+          "Inter-American Development Bank",
+          "Government of Barbados"
+        ],
+        "url": "https://www.iadb.org/en/project/BA-L1061"
       },
       {
         "cat": "multi",
@@ -834,7 +850,7 @@
       "value": 100,
       "display": "100",
       "note": "About 4,200 kWh a person a year; all cook cleanly",
-      "source": "IRENA and World Bank, 2023",
+      "source": "IRENA, 2023, and World Bank, 2024",
       "url": "https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS?locations=BB"
     },
     {
@@ -994,7 +1010,7 @@
     }
   ],
   "checked": "2026-12-10T04:29Z",
-  "reviewed": "2026-11-13T07:14Z",
+  "reviewed": "2026-12-11T09:40Z",
   "symbols": [
     {
       "kicker": "The Broken Trident",
@@ -1035,7 +1051,7 @@
   ],
   "ratings": {
     "about": "Sovereign credit ratings of Barbados, long term, as each agency announced them. Shown at the top of the Barbados Data Room (tools/build_data_room.py). Preeti Sinha, Founder, 3 Dec 2026: \"Add the sovereign ratings from all 3 rating agencies on the top of the data room.\" The agencies’ own pages need sign-in, so each links to the clearest public copy of the announcement.",
-    "checked": "2026-12-03",
+    "checked": "2026-12-11",
     "items": [
       {
         "agency": "Fitch Ratings",
