@@ -1,5 +1,9 @@
 <!-- ===========================================================================
-PERFECT NATIONS - SUBSCRIBE TO STATE OF NATIONS - v1.4 - 2026-12-10
+PERFECT NATIONS - SUBSCRIBE TO STATE OF NATIONS - v1.5 - 2026-12-11
+v1.5 (Preeti Sinha, Founder, 11 Dec 2026: "when somebody subscribes ... it goes to the button down site ... does it have to
+  go to button down?"): no. With scripts on, the form posts into a hidden frame, so the visitor stays on perfectnations.com:
+  the form gives way to the thank-you in the card. Without scripts it still opens Buttondown in a new tab. A visitor who
+  arrives with ?confirmed=1 (Buttondown's confirmation redirect, once set) sees a welcome in the card.
 v1.4 (10 Dec 2026, for Buttondown's review of the newsletter): under the form, a line names Buttondown as the sender
   and links its page for State of Nations (https://buttondown.com/stateofnations), for past issues and sign-up.
 v1.3 (8 Dec 2026): the form is Buttondown's (Preeti Sinha, Founder, 8 Dec 2026: "yes move subscribe forms to Buttondown,
@@ -125,6 +129,8 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
 #pn-subscribe .pnsb-slot input[type="submit"]:focus-visible{ outline:2px solid #FBE7A6 !important; outline-offset:3px !important; }
 #pn-subscribe .pnsb-ok{ margin-top:14px; padding:12px 16px; border:1px solid rgba(227,194,88,.45); border-radius:12px; font-size:.98rem; line-height:1.45; color:var(--fg); }
 #pn-subscribe .pnsb-ok[hidden]{ display:none; }
+#pn-subscribe .pnsb-bd[hidden]{ display:none !important; }
+#pn-subscribe .pnsb-ok a{ color:inherit; text-decoration:underline; }
 #pn-subscribe .pnsb-fine{ margin-top:14px; font-size:.9rem; line-height:1.45; color:var(--dim); }
 #pn-subscribe .pnsb-fine a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
 #pn-subscribe .pnsb-first{
@@ -221,7 +227,9 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
             <button type="submit">Subscribe free</button>
           </form>
         </div>
-        <p class="pnsb-ok" id="pnsbOk" role="status" aria-live="polite" hidden>Thank you. Check your inbox now: click the link in our email to confirm, and you are on the list.</p>
+        <p class="pnsb-ok" id="pnsbOk" role="status" aria-live="polite" hidden><b>Thank you.</b> We have sent you a short email from contact@perfectnations.com: click its link to confirm, and State of Nations arrives every morning.</p>
+        <p class="pnsb-ok" id="pnsbWelcome" role="status" hidden><b>Welcome to State of Nations.</b> You are on the list: the next issue arrives tomorrow morning. Meanwhile, read <a href="/state-of-nations/">today&#8217;s State of Nations</a>.</p>
+        <iframe name="pnsbSink" title="Sign-up" tabindex="-1" aria-hidden="true" style="display:none;width:0;height:0;border:0;"></iframe>
         <p class="pnsb-fine">Free, one email each morning, and you can unsubscribe at any time. We will send a short email to confirm: click its link and you are on the list. The newsletter is sent by Buttondown: read past issues or subscribe at <a href="https://buttondown.com/stateofnations" target="_blank" rel="noopener">buttondown.com/stateofnations</a>.</p>
       </div>
     </div>
@@ -269,9 +277,10 @@ Ground: Earthrise with a faint ruled grid and a gold glow; gold only for the act
   var root = document.getElementById('pn-subscribe');
   if (!root || root.getAttribute('data-on') === '1') { return; }
   root.setAttribute('data-on', '1');
-  /* 1. the Buttondown form posts in a new tab; the card says what happens next */
-  var form = root.querySelector('.pnsb-bd'), ok = document.getElementById('pnsbOk');
-  if (form && ok) { form.addEventListener('submit', function(){ ok.hidden = false; }); }
+  /* 1. the Buttondown form posts into a hidden frame, so the visitor stays here; the card says what happens next */
+  var form = root.querySelector('.pnsb-bd'), ok = document.getElementById('pnsbOk'), wel = document.getElementById('pnsbWelcome');
+  if (form && ok) { form.setAttribute('target', 'pnsbSink'); form.addEventListener('submit', function(){ ok.hidden = false; setTimeout(function(){ form.hidden = true; }, 60); }); }
+  if (wel && /[?&]confirmed=1/.test(location.search)) { wel.hidden = false; if (form) { form.hidden = true; } }
   /* the line on the first issue shows until the day it arrives */
   var fi = root.querySelector('[data-until]');
   if (fi) { var u = fi.getAttribute('data-until'), now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2); if (iso > u) { fi.hidden = true; } }
