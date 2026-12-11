@@ -63,7 +63,7 @@ NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
 
-VERSION = '12.3.2'  # v12.3.2: the other routine government borrowing (treasury bills, bond auctions and tenders, regular domestic and regional-market issues) leaves the wire (Preeti Sinha, Founder, 10 Dec 2026: "Yes remove routine ones")  # v12.3.1: the routine treasury securities and government bond tenders leave the wire (Gabon, New Zealand; Preeti Sinha, Founder, 10 Dec 2026: "Yes remove them")  # v12.3: a Deal Note ends with Contact Perfect Nations, which opens the Contact page on Discuss a deal (Preeti Sinha, Founder, 9 Dec 2026)  # v12.2: State of Nations is a daily newsletter: Get it every morning, and the morning edition holds the Deal of the Day, the Perfect Nations(R) Wire, the Analysis and the Nation Portrait (Preeti Sinha, Founder, 6 Dec 2026: 'We are going to do daily State of Nations Newsletter')  # v12.1: the wire is the Perfect Nations(R) Wire, everywhere on the page (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # v12.0: the long Deal Notes become Perfect Nations Analysis No. 1, 2, 3 in their own series; no Latest on the wire box; the Analysis column holds the weekly Analyses alone (Preeti Sinha, Founder, 3 Dec 2026: "Yes make the 3 changes")  # v11.5: a search bar under the dateline: the words typed open /search/?q=, every deal, Pipeline line, Deal Note and Newswire item (Preeti Sinha, Founder, 2 Dec 2026: "The State of Nations page needs a search button too")  # v11.4: the Concepts become their own tight page inside the paper; vintage ears; the close becomes a subscription coupon (Preeti Sinha, 1 Dec 2026)  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '13.0'  # v13.0: the newsletter's masthead (laurels, the logo in its gold ring, Georgia); The Founder's Op-Ed after the Wire; Solutions in Design (every designed Solution from No. 1, in Earthrise green) in place of the Concepts (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026).  # v12.3.2: the other routine government borrowing (treasury bills, bond auctions and tenders, regular domestic and regional-market issues) leaves the wire (Preeti Sinha, Founder, 10 Dec 2026: "Yes remove routine ones")  # v12.3.1: the routine treasury securities and government bond tenders leave the wire (Gabon, New Zealand; Preeti Sinha, Founder, 10 Dec 2026: "Yes remove them")  # v12.3: a Deal Note ends with Contact Perfect Nations, which opens the Contact page on Discuss a deal (Preeti Sinha, Founder, 9 Dec 2026)  # v12.2: State of Nations is a daily newsletter: Get it every morning, and the morning edition holds the Deal of the Day, the Perfect Nations(R) Wire, the Analysis and the Nation Portrait (Preeti Sinha, Founder, 6 Dec 2026: 'We are going to do daily State of Nations Newsletter')  # v12.1: the wire is the Perfect Nations(R) Wire, everywhere on the page (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # v12.0: the long Deal Notes become Perfect Nations Analysis No. 1, 2, 3 in their own series; no Latest on the wire box; the Analysis column holds the weekly Analyses alone (Preeti Sinha, Founder, 3 Dec 2026: "Yes make the 3 changes")  # v11.5: a search bar under the dateline: the words typed open /search/?q=, every deal, Pipeline line, Deal Note and Newswire item (Preeti Sinha, Founder, 2 Dec 2026: "The State of Nations page needs a search button too")  # v11.4: the Concepts become their own tight page inside the paper; vintage ears; the close becomes a subscription coupon (Preeti Sinha, 1 Dec 2026)  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, Founder, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, Founder, 21 Nov 2026)
@@ -369,6 +369,73 @@ def designs(son):
     return sorted([s for s in son.get('dispatches', []) if is_design(s)], key=lambda s: s['no'], reverse=True)
 
 
+# ---------------------------------------------------------------------------------------------
+# v13.0 (11 Dec 2026): The Founder's Op-Ed and Solutions in Design
+WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+
+def weekday(iso):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return WEEKDAYS[date(y, m, d).weekday()]
+
+
+def oped_block():
+    """The Founder's Op-Ed, read from the homepage's part (pages/home-founders-note.html) so the two never differ."""
+    src = (PAGES / 'home-founders-note.html').read_text(encoding='utf-8')
+    def grab(pat):
+        m = re.search(pat, src, re.S)
+        return m.group(1).strip() if m else ''
+    eye = grab(r'<p class="fn-eye">(.*?)</p>')
+    title = grab(r'<h2 id="fn-title">(.*?)</h2>')
+    stand = grab(r'<p class="fn-stand">(.*?)</p>')
+    by = grab(r'<p class="fn-by">(.*?)</p>')
+    body = grab(r'<div class="fn-lead fn-shut" id="fn-text">(.*?)</div>\s*<!-- NOTE END -->')
+    if not (title and body):
+        sys.exit('The Founder\'s Op-Ed: title or body not found in pages/home-founders-note.html')
+    by = re.sub(r'<i aria-hidden="true"></i>', '', by)
+    body = body.replace(' id="fn-src" hidden', ' hidden data-op-src')
+    eye = eye.replace('<span>', '<span>').strip()
+    return '\n'.join([
+        '<p class="sn-op__k">%s</p>' % eye,
+        '<h2 class="sn-op__h" id="sn-op-h">%s</h2>' % title,
+        '<p class="sn-op__s">%s</p>' % stand,
+        '<p class="sn-op__by">%s</p>' % by,
+        '<div class="sn-op__body is-shut" id="snOpBody">%s</div>' % body,
+        '<p class="sn-op__acts"><button type="button" class="sn-btn" id="snOpMore" aria-expanded="false" aria-controls="snOpBody">Read the Op-Ed</button>'
+        '<a class="sn-link" href="https://perfectnations.com/contact/?about=op-ed">Write an op-ed</a></p>',
+        '<script><!--\n(function(){ var b = document.getElementById(\'snOpMore\'), t = document.getElementById(\'snOpBody\'); if (!b || !t) return;'
+        ' b.addEventListener(\'click\', function(){ var on = b.getAttribute(\'aria-expanded\') !== \'true\'; b.setAttribute(\'aria-expanded\', on ? \'true\' : \'false\');'
+        ' t.classList.toggle(\'is-shut\', !on); var s = t.querySelector(\'[data-op-src]\'); if (s) s.hidden = !on; b.textContent = on ? \'Close the Op-Ed\' : \'Read the Op-Ed\'; }); })();\n//--></script>'])
+
+
+def design_list(son):
+    """Solutions in Design: every designed Solution, from No. 1, each opening to its challenge, the advice and the first move."""
+    ds = sorted(designs(son), key=lambda x: int(x['no']))
+    out = []
+    for d in ds:
+        no = int(d['no'])
+        stds = [std_name(x) for x in (d.get('standards') or [])]
+        rows = []
+        if d.get('challenge'):
+            rows.append('<p><b>The challenge</b>%s</p>' % a(d['challenge']))
+        if d.get('advises'):
+            rows.append('<p><b>What Perfect Nations advises</b>%s</p>' % a(d['advises']))
+        if d.get('first'):
+            rows.append('<p><b>The first move</b>%s</p>' % a(d['first']))
+        acts = []
+        if d.get('blueprint'):
+            acts.append('<a href="%s">The %s blueprint</a>' % (a(d['blueprint']), a(d.get('nation', ''))))
+        acts.append('<a href="https://perfectnations.com/contact/?about=solution-%d&amp;country=%s">Discuss this Solution</a>'
+                    % (no, a(urllib.parse.quote(d.get('nation', '')))))
+        out.append(
+            '<li class="sn-sd__c" id="solution-%02d"><button type="button" class="sn-sd__b" aria-expanded="false" aria-controls="sn-sd-%02d">'
+            '<span class="sn-sd__no">%02d</span><span class="sn-sd__nat">%s</span><span class="sn-sd__t">%s</span><span class="sn-sd__s">%s</span></button>'
+            '<div class="sn-sd__d" id="sn-sd-%02d" hidden>%s<p class="sn-sd__std">%s</p><p class="sn-sd__a">%s</p></div></li>'
+            % (no, no, no, a(d.get('nation', '')), a(d['title']), a(d.get('standfirst', '')), no, ''.join(rows),
+               ''.join('<i>%s</i>' % a(x) for x in stds), ''.join(acts)))
+    return '\n'.join(out), len(ds)
+
+
 def solution_cards(son):
     ds = designs(son)
     out = []
@@ -649,8 +716,6 @@ def ticker(son):
             items.append('<a href="%s">%s<span>%s</span></a>' % (note_href(n), a(n['title']), note_label(n)))
         else:
             items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
-    for c in CONCEPTS.approved(son)[:3]:
-        items.append('<a href="#%s">Concept No. %02d: %s<span>%s</span></a>' % (CONCEPTS.anchor(c['no']), c['no'], a(c['title']), a(c['nation'])))
     dup = ''.join(re.sub(r'^<a ', '<a tabindex="-1" ', x) for x in items)
     return ''.join(items) + '<span class="sn-tick__dup" aria-hidden="true">%s</span>' % dup
 
@@ -677,7 +742,13 @@ def build_page(nat, son):
     today = date.today().isoformat()
     page = page.replace('/*pn:version*/', VERSION).replace('/*pn:built*/', today)
     page = put(page, 'rule', rule_block())
-    page = put(page, 'concepts', cards)
+    dlist, n_design = design_list(son)
+    page = put(page, 'design', dlist)
+    page = page.replace('<!--pn:n-design-->', str(n_design))
+    page = put(page, 'oped', oped_block())
+    ed = son.get('updated') or today
+    page = put(page, 'ed-weekday', weekday(ed))
+    page = put(page, 'ed-day', long_date(ed))
     page = page.replace('<!--pn:n-con-->', str(n_con))
     page = page.replace('<!--pn:n-con-w-->', 'Concept' if n_con == 1 else 'Concepts')
     page = put(page, 'deals', dl)
