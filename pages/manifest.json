@@ -2523,6 +2523,34 @@
       "title": "Perfect Ecuador · Perfect Nations Design Studio (root pn-dr-ecuador): the capital already committed (32 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-ecuador.sealed.json, members set dr-ecuador). Built by tools/build_data_room.py from data/ecuador.json and the locked private input (data/vault/private/ecuador.json.enc).",
       "url": "https://perfectnations.com/blueprints/ecuador/data-room/",
       "virtual": true
+    },
+    "pn-dr-dr-congo": {
+      "file": "pages/data-room-dr-congo.html",
+      "version": "1.8",
+      "title": "Perfect DR Congo · Perfect Nations Design Studio (root pn-dr-dr-congo): the capital already committed (32 lines), the Living Line (7 standards, not yet priced), the asset ledger (87 lines) and the PN Pipeline (29 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-dr-congo.sealed.json, members set dr-dr-congo). Built by tools/build_data_room.py from data/dr-congo.json and the locked private input (data/vault/private/dr-congo.json.enc).",
+      "url": "https://perfectnations.com/blueprints/dr-congo/data-room/",
+      "virtual": true
+    },
+    "pn-dr-egypt": {
+      "file": "pages/data-room-egypt.html",
+      "version": "1.8",
+      "title": "Perfect Egypt · Perfect Nations Design Studio (root pn-dr-egypt): the capital already committed (42 lines), the Living Line (7 standards, priced), the asset ledger (69 lines) and the PN Pipeline (26 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-egypt.sealed.json, members set dr-egypt). Built by tools/build_data_room.py from data/egypt.json and the locked private input (data/vault/private/egypt.json.enc).",
+      "url": "https://perfectnations.com/blueprints/egypt/data-room/",
+      "virtual": true
+    },
+    "pn-dr-equatorial-guinea": {
+      "file": "pages/data-room-equatorial-guinea.html",
+      "version": "1.8",
+      "title": "Perfect Equatorial Guinea · Perfect Nations Design Studio (root pn-dr-equatorial-guinea): the capital already committed (8 lines), the Living Line (7 standards, priced), the asset ledger (72 lines) and the PN Pipeline (3 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-equatorial-guinea.sealed.json, members set dr-equatorial-guinea). Built by tools/build_data_room.py from data/equatorial-guinea.json and the locked private input (data/vault/private/equatorial-guinea.json.enc).",
+      "url": "https://perfectnations.com/blueprints/equatorial-guinea/data-room/",
+      "virtual": true
+    },
+    "pn-dr-eritrea": {
+      "file": "pages/data-room-eritrea.html",
+      "version": "1.8",
+      "title": "Perfect Eritrea · Perfect Nations Design Studio (root pn-dr-eritrea): the capital already committed (13 lines), the Living Line (7 standards, not yet priced), the asset ledger (66 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-eritrea.sealed.json, members set dr-eritrea). Built by tools/build_data_room.py from data/eritrea.json and the locked private input (data/vault/private/eritrea.json.enc).",
+      "url": "https://perfectnations.com/blueprints/eritrea/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -3366,6 +3394,66 @@
         6
       ],
       "about": "The whole of Perfect El Salvador. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-dr-congo": {
+      "file": "data/vault/dr-dr-congo.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect DR Congo. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-egypt": {
+      "file": "data/vault/dr-egypt.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Egypt. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-equatorial-guinea": {
+      "file": "data/vault/dr-equatorial-guinea.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Equatorial Guinea. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-eritrea": {
+      "file": "data/vault/dr-eritrea.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Eritrea. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
