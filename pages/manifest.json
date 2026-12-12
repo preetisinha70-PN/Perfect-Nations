@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -2591,6 +2591,34 @@
       "title": "Perfect Fiji · Perfect Nations Design Studio (root pn-dr-fiji): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (56 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-fiji.sealed.json, members set dr-fiji). Built by tools/build_data_room.py from data/fiji.json and the locked private input (data/vault/private/fiji.json.enc).",
       "url": "https://perfectnations.com/blueprints/fiji/data-room/",
       "virtual": true
+    },
+    "pn-dr-finland": {
+      "file": "pages/data-room-finland.html",
+      "version": "1.8",
+      "title": "Perfect Finland · Perfect Nations Design Studio (root pn-dr-finland): the capital already committed (15 lines), the Living Line (7 standards, priced), the asset ledger (62 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-finland.sealed.json, members set dr-finland). Built by tools/build_data_room.py from data/finland.json and the locked private input (data/vault/private/finland.json.enc).",
+      "url": "https://perfectnations.com/blueprints/finland/data-room/",
+      "virtual": true
+    },
+    "pn-dr-france": {
+      "file": "pages/data-room-france.html",
+      "version": "1.8",
+      "title": "Perfect France · Perfect Nations Design Studio (root pn-dr-france): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (10 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-france.sealed.json, members set dr-france). Built by tools/build_data_room.py from data/france.json and the locked private input (data/vault/private/france.json.enc).",
+      "url": "https://perfectnations.com/blueprints/france/data-room/",
+      "virtual": true
+    },
+    "pn-dr-gabon": {
+      "file": "pages/data-room-gabon.html",
+      "version": "1.8",
+      "title": "Perfect Gabon · Perfect Nations Design Studio (root pn-dr-gabon): the capital already committed (15 lines), the Living Line (7 standards, priced), the asset ledger (61 lines) and the PN Pipeline (9 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-gabon.sealed.json, members set dr-gabon). Built by tools/build_data_room.py from data/gabon.json and the locked private input (data/vault/private/gabon.json.enc).",
+      "url": "https://perfectnations.com/blueprints/gabon/data-room/",
+      "virtual": true
+    },
+    "pn-dr-gambia": {
+      "file": "pages/data-room-gambia.html",
+      "version": "1.8",
+      "title": "Perfect The Gambia · Perfect Nations Design Studio (root pn-dr-gambia): the capital already committed (18 lines), the Living Line (7 standards, priced), the asset ledger (63 lines) and the PN Pipeline (14 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-gambia.sealed.json, members set dr-gambia). Built by tools/build_data_room.py from data/gambia.json and the locked private input (data/vault/private/gambia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/gambia/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -3554,6 +3582,66 @@
         6
       ],
       "about": "The whole of Perfect Fiji. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-finland": {
+      "file": "data/vault/dr-finland.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Finland. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-france": {
+      "file": "data/vault/dr-france.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect France. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-gabon": {
+      "file": "data/vault/dr-gabon.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Gabon. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-gambia": {
+      "file": "data/vault/dr-gambia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect The Gambia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
