@@ -336,7 +336,7 @@ main .ps-open h1 em{ font-family:var(--am-text); font-style:italic; color:var(--
 .ps-open__art{ margin:0; position:relative; }
 .ps-open__art img{ display:block; width:100%; height:auto; box-shadow:0 0 0 1px rgba(10,49,97,.16),0 30px 40px -28px rgba(10,34,64,.55); }
 .ps-open__art figcaption{ margin:10px 0 0; font-family:var(--am-text); font-style:italic; font-size:.95rem; color:var(--am-mut); }
-/* the story bands: a full-width photograph with one line about the seven standards */
+/* the story bands: a full-width photograph with one line about the BASE standards */
 .ps-band{ position:relative; overflow:hidden; min-height:clamp(420px,62vh,640px); display:flex; align-items:flex-end; background:var(--am-deep); color:var(--am-ivory); }
 .ps-band picture,.ps-band img{ position:absolute; inset:0; width:100%; height:100%; }
 .ps-band img{ object-fit:cover; object-position:center 55%; }
@@ -359,7 +359,7 @@ main .ps-band + .pn-rule,main .pn-rule:has(+ .ps-band){ display:none !important;
   .ps-band::after{ background:linear-gradient(0deg,rgba(10,34,64,.92) 0%,rgba(10,34,64,.6) 48%,rgba(10,34,64,.05) 78%); }
   .ps-band--main-street img{ object-position:58% 50%; }
 }
-/* the creed: the Preamble and the seven standards */
+/* the creed: the Preamble and the BASE standards (Basic Standards for Everyone) */
 .ps-creed{ background:var(--am-grain),var(--am-paper); }
 .ps-creed__in{ max-width:1336px; margin:0 auto; padding:clamp(44px,6vw,84px) clamp(16px,4vw,48px); }
 .ps-creed blockquote{ max-width:900px; margin:0 auto; text-align:center; }
@@ -369,25 +369,26 @@ main .ps-band + .pn-rule,main .pn-rule:has(+ .ps-band){ display:none !important;
 .ps-creed cite a{ color:inherit; text-underline-offset:3px; }
 .ps-orn{ display:flex; align-items:center; justify-content:center; gap:16px; margin:clamp(34px,4vw,52px) auto; color:var(--am-red); font-size:.9rem; }
 .ps-orn::before,.ps-orn::after{ content:""; width:min(160px,28vw); height:3px; border-top:1px solid rgba(10,49,97,.45); border-bottom:1px solid rgba(10,49,97,.45); }
+.ps-creed__k{ margin:0 0 12px; text-align:center; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--am-red); }
 main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.3rem); color:var(--am-navy); max-width:22ch; }
 .ps-creed__sub{ margin:14px auto 0; max-width:60ch; text-align:center; font-size:1.08rem; line-height:1.6; color:var(--am-mut); }
-.ps-seven{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:clamp(28px,4vw,48px) 0 0; padding:0; list-style:none; border-top:1px solid rgba(10,49,97,.3); border-bottom:1px solid rgba(10,49,97,.3); }
-.ps-seven li{ padding:26px 18px 24px; border-left:1px solid rgba(10,49,97,.16); text-align:center; }
-.ps-seven li:first-child{ border-left:0; }
-.ps-seven__n{ display:block; font-family:var(--am-text); font-size:1rem; color:var(--am-red); letter-spacing:.06em; }
-.ps-seven__t{ display:block; margin-top:8px; font-family:var(--am-serif); font-size:1.65rem; line-height:1.05; color:var(--am-navy); }
-.ps-seven__d{ display:block; margin-top:10px; font-size:.98rem; line-height:1.45; color:var(--am-mut); }
-@media (max-width:1100px){ .ps-seven{ grid-template-columns:repeat(4,minmax(0,1fr)); } .ps-seven li:nth-child(5){ border-left:0; } .ps-seven li:nth-child(n+5){ border-top:1px solid rgba(10,49,97,.16); } }
+.ps-base{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:clamp(28px,4vw,48px) 0 0; padding:0; list-style:none; border-top:1px solid rgba(10,49,97,.3); border-bottom:1px solid rgba(10,49,97,.3); }
+.ps-base li{ padding:26px 18px 24px; border-left:1px solid rgba(10,49,97,.16); text-align:center; }
+.ps-base li:first-child{ border-left:0; }
+.ps-base__n{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; color:var(--am-red); letter-spacing:.24em; }
+.ps-base__t{ display:block; margin-top:8px; font-family:var(--am-serif); font-size:1.65rem; line-height:1.05; color:var(--am-navy); }
+.ps-base__d{ display:block; margin-top:10px; font-size:.98rem; line-height:1.45; color:var(--am-mut); }
+@media (max-width:1100px){ .ps-base{ grid-template-columns:repeat(4,minmax(0,1fr)); } .ps-base li:nth-child(5){ border-left:0; } .ps-base li:nth-child(n+5){ border-top:1px solid rgba(10,49,97,.16); } }
 @media (max-width:760px){
   .ps-open__in{ grid-template-columns:1fr; padding-top:30px; }
   .ps-open__art{ order:-1; max-width:440px; }
   .ps-kick{ font-size:.68rem; letter-spacing:.22em; margin-bottom:14px; }
-  .ps-seven{ grid-template-columns:1fr 1fr; }
-  .ps-seven li{ padding:20px 12px; border-left:0; border-top:1px solid rgba(10,49,97,.16); }
-  .ps-seven li:nth-child(even){ border-left:1px solid rgba(10,49,97,.16); }
-  .ps-seven li:first-child,.ps-seven li:nth-child(2){ border-top:0; }
-  .ps-seven li:last-child{ grid-column:1 / -1; border-left:0; }
-  .ps-seven__t{ font-size:1.4rem; }
+  .ps-base{ grid-template-columns:1fr 1fr; }
+  .ps-base li{ padding:20px 12px; border-left:0; border-top:1px solid rgba(10,49,97,.16); }
+  .ps-base li:nth-child(even){ border-left:1px solid rgba(10,49,97,.16); }
+  .ps-base li:first-child,.ps-base li:nth-child(2){ border-top:0; }
+  .ps-base li:last-child{ grid-column:1 / -1; border-left:0; }
+  .ps-base__t{ font-size:1.4rem; }
 }
 '''
 
@@ -717,10 +718,10 @@ def about():
     <div>
       <ul class="ps-logo-ex__l">
         <li><b>Fifty stars, one for each state.</b> They stand in a single ring, each the same size, so that no state is left outside the circle.</li>
-        <li><b>The cup.</b> It comes from Perfect Nations and stands for good governance, which holds the seven standards for every resident.</li>
+        <li><b>The cup.</b> It comes from Perfect Nations and stands for good governance, which holds the BASE standards for every resident.</li>
         <li><b>The colors of the flag.</b> Ivory stars on Old Glory Blue, with the top star in flag red.</li>
       </ul>
-      <p class="ps-logo-ex__n">The Perfect Nations logo sets the same cup in gold, inside laurels and seven stars. Perfect States keeps the cup and gives it the fifty states.</p>
+      <p class="ps-logo-ex__n">The Perfect Nations logo sets the same cup in gold, inside laurels and stars, one for each BASE standard. Perfect States keeps the cup and gives it the fifty states.</p>
     </div>
   </div>
   <div class="ps-about__ctas"><a class="ps-404__b" href="/">See all 50 states</a> <a class="ps-404__b ps-404__b--line" href="/contact/">Contact Perfect States</a></div>
@@ -728,20 +729,21 @@ def about():
 
 
 # The home page opening (Preeti Sinha, Founder, 12 Dec 2026: Americana): the flag and the promise, then the creed, the
-# Preamble of the Constitution and the seven standards, before the map of the fifty states.
-SEVEN = [('I', 'Food', 'Good food on every table, every day.'),
-         ('II', 'Water', 'Clean, safe water from every tap.'),
-         ('III', 'Shelter', 'A safe and decent home for every family.'),
-         ('IV', 'Energy', 'Heat in winter, light at night, power to work.'),
-         ('V', 'Education', 'A good school for every child.'),
-         ('VI', 'Health', 'Care close to home, when it is needed.'),
-         ('VII', 'Livelihood', 'Honest work that pays a decent living.')]
+# Preamble of the Constitution and the BASE standards, before the map of the fifty states. BASE is Basic Standards for
+# Everyone, as on Perfect Nations; never a count of seven (Preeti Sinha, Founder, 12 Dec 2026).
+BASE_STANDARDS = [('BASE', 'Food', 'Good food on every table, every day.'),
+         ('BASE', 'Water', 'Clean, safe water from every tap.'),
+         ('BASE', 'Shelter', 'A safe and decent home for every family.'),
+         ('BASE', 'Energy', 'Heat in winter, light at night, power to work.'),
+         ('BASE', 'Education', 'A good school for every child.'),
+         ('BASE', 'Health', 'Care close to home, when it is needed.'),
+         ('BASE', 'Livelihood', 'Honest work that pays a decent living.')]
 PREAMBLE = 'https://www.archives.gov/founding-docs/constitution-transcript'
 
 
 def opening():
-    seven = ''.join('<li><span class="ps-seven__n">%s</span><span class="ps-seven__t">%s</span><span class="ps-seven__d">%s</span></li>' % s
-                    for s in SEVEN)
+    base = ''.join('<li><span class="ps-base__n">%s</span><span class="ps-base__t">%s</span><span class="ps-base__d">%s</span></li>' % s
+                    for s in BASE_STANDARDS)
     return '''<section class="ps-open" aria-labelledby="ps-open-h">
   <div class="ps-open__in">
     <div class="ps-open__t">
@@ -760,30 +762,31 @@ def opening():
       <cite><a href="%s">The Preamble to the Constitution of the United States, 1787</a></cite>
     </blockquote>
     <p class="ps-orn" aria-hidden="true">&#9733;</p>
-    <h2 id="ps-creed-h">Seven basic standards of living, for every American.</h2>
-    <p class="ps-creed__sub">The same seven, in every one of the fifty states. Each blueprint shows where its residents stand on each one, and the steps that would secure all seven for everyone.</p>
-    <ol class="ps-seven">%s</ol>
+    <p class="ps-creed__k">BASE &middot; Basic Standards for Everyone</p>
+    <h2 id="ps-creed-h">The BASE standards, for every American.</h2>
+    <p class="ps-creed__sub">The same basic standards of living, in every one of the fifty states. Each blueprint shows where its residents stand on each one, and the steps that would secure every one of them for everyone.</p>
+    <ul class="ps-base">%s</ul>
   </div>
 </section>
-''' % (PREAMBLE, seven)
+''' % (PREAMBLE, base)
 
 
 # The story bands (Preeti Sinha, Founder, 12 Dec 2026: photographs made in Canva for the Americana home page). Three
-# full-width photographs, each with one short line about the seven standards. The files are kept in the repository in
+# full-width photographs, each with one short line about the BASE standards. The files are kept in the repository in
 # sites/perfectstates/assets/photos (WebP, 1000 and 2000 pixels wide; the flag 800 and 1400), like the fonts.
 PHOTOS = ['flag-farm-800.webp', 'flag-farm-1400.webp'] + ['%s-%d.webp' % (n, w) for n in ('main-street', 'family-table', 'prairie-barn') for w in (1000, 2000)]
 BANDS = {
     'main-street': ('Every town in America',
-                    'The same seven standards, on every Main Street.',
-                    'Food, water, a safe home, energy, a good school, care close to home and honest work. Every town asks for the same seven, and every state can secure them.',
+                    'The same BASE standards, on every Main Street.',
+                    'Food, water, a safe home, energy, a good school, care close to home and honest work. Every town asks for the same things, and every state can secure them.',
                     'A small-town Main Street at dusk, with lit shop windows and street lamps'),
     'family-table': ('Around the table',
                      'Good food on every table, and a decent living to pay for it.',
-                     'A good life starts at home: a meal shared, a roof overhead, a job that pays. Each blueprint shows how close a state is to securing all seven for every family.',
+                     'A good life starts at home: a meal shared, a roof overhead, a job that pays. Each blueprint shows how close a state is to securing every BASE standard for every family.',
                      'A family passing bread and a water jug across a table set with a checked cloth'),
     'prairie-barn': ('From the land',
                      'Each state already holds what it needs.',
-                     'Land, water, energy and the people who work them. The blueprints show, state by state, how they can secure the seven standards for everyone who lives there.',
+                     'Land, water, energy and the people who work them. The blueprints show, state by state, how they can secure the BASE standards for everyone who lives there.',
                      'A red barn and a windmill on the open prairie at sunrise, with a dirt road and a wire fence'),
 }
 
