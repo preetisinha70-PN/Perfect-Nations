@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.22 - 2026-12-12
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.23 - 2026-12-12
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -1521,7 +1521,16 @@ oc Australia and Oceania.
 </script>
 <!-- ======== part: pages/home-hero.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.0 - 2026-12-12
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.1 - 2026-12-12
+v10.1 (homepage v16.23, 12 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The civilization redefined and designing
+  the Prosperity fonts on homepage hero are too big. Use your best recommendations to Right the gonts so site looks
+  beautiful." The two headlines keep their order and their roles, at the sizes of a display headline and its line:
+  - "Civilization Re-Defined" (.pnhg-civ) is still the largest type on the homepage, on one line on laptops and phones
+    (about 98 px at 1440 x 900, was about 138 px; about 42 px at 390 x 844, was about 72 px on two lines);
+  - "Designing the Prosperity of Nations" (.pnhg-dpn) is its line: lighter (weight 400), about 43 px on one line
+    between gold hairlines at 1440 x 900 (was about 127 px on two lines), about 27 px on one line on phones (was about
+    59 px on three lines);
+  - the planet moves up into the first screen; the rest of the hero is unchanged.
 v10.0 (homepage v16.22, 12 Dec 2026), Preeti Sinha, Founder and Chief Designer: "On the hero - make Civilization
   Re-Defined big and prominent. Below it say Designing the Prosperity of Nations also in big. Then move The development
   finance platform for all nations to under the globe and remove sentence Perfect Nations provides. Civilization
@@ -2138,12 +2147,12 @@ If the address differs, change it in the two places it appears (search for pn-ho
 #pn-hero .pnhg-pin span{ font-size:1.05rem; font-weight:700; letter-spacing:.02em; color:#E3C258; }
 @keyframes pnhgPin{ 0%{ transform:scale(.3); opacity:1; } 100%{ transform:scale(2.2); opacity:0; } }
 @media (prefers-reduced-motion:reduce){ #pn-hero .pnhg-pin i{ animation:none; opacity:1; transform:scale(.7); } #pn-hero .pnhg-pin i + i{ display:none; } }
-/* =========================== v10.0 - CIVILIZATION RE-DEFINED =========================== */
-/* the headline: the largest type on the site; two lines on phones, one line on laptops */
+/* =========================== v10.1 - CIVILIZATION RE-DEFINED =========================== */
+/* the headline: the largest type on the homepage, one line on phones and laptops (v10.1: smaller) */
 #pn-hero h1.pnhg-civ{
   position:relative; z-index:3; margin:clamp(4px,.8vh,10px) auto 0; max-width:none;
   font-family:var(--hd); font-weight:700; text-transform:none !important; text-shadow:none !important;
-  font-size:clamp(3.6rem,18.4vw,8.4rem); line-height:.86; letter-spacing:-.02em;
+  font-size:clamp(2.2rem,10.8vw,3.4rem); line-height:.92; letter-spacing:-.02em;
   color:#F7EBC6 !important;
   background:linear-gradient(180deg,#FFFDF4 0%,#F6E9C4 55%,#E5CB86 100%);
   -webkit-background-clip:text; background-clip:text;
@@ -2151,13 +2160,13 @@ If the address differs, change it in the two places it appears (search for pn-ho
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   #pn-hero h1.pnhg-civ{ -webkit-text-fill-color:transparent; }
 }
-#pn-hero h1.pnhg-civ span{ display:block; }
-/* the second line: the next largest type on the site */
+#pn-hero h1.pnhg-civ span{ display:inline; }
+/* its line: lighter, about four tenths of the headline on laptops, two thirds on phones, one line on both */
 #pn-hero .pnhg-dpn{
-  position:relative; z-index:3; margin:clamp(8px,1.4vh,14px) auto 0; max-width:none;
-  font-family:var(--hd); font-weight:500; text-transform:none;
-  font-size:clamp(2.9rem,15.2vw,6.9rem); line-height:.9; letter-spacing:-.015em; text-wrap:balance;
-  color:rgba(245,241,232,.92);
+  position:relative; z-index:3; margin:clamp(6px,1vh,12px) auto 0; max-width:none;
+  font-family:var(--hd); font-weight:400; text-transform:none;
+  font-size:clamp(1.35rem,6.8vw,2rem); line-height:1.08; letter-spacing:.01em; text-wrap:balance;
+  color:rgba(245,241,232,.9);
 }
 /* under the planet: the development finance platform */
 #pn-hero h2.pnhg-plat{
@@ -2169,9 +2178,16 @@ If the address differs, change it in the two places it appears (search for pn-ho
 #pn-hero h2.pnhg-plat b{ font-weight:inherit; color:var(--g); }
 #pn-hero .pnhg-say{ margin-top:clamp(2px,.6vh,8px); }
 @media (min-width:761px){
-  #pn-hero h1.pnhg-civ{ font-size:clamp(4.6rem,9.6vw,10.5rem); line-height:.9; text-wrap:balance; }
-  #pn-hero h1.pnhg-civ span{ display:inline; }
-  #pn-hero .pnhg-dpn{ font-size:clamp(3.6rem,8.8vw,9rem); }
+  #pn-hero h1.pnhg-civ{ font-size:clamp(3.2rem,6.8vw,6.8rem); line-height:.92; text-wrap:balance; }
+  #pn-hero .pnhg-dpn{
+    display:flex; align-items:center; justify-content:center; gap:clamp(14px,1.6vw,24px);
+    font-size:clamp(1.6rem,3vw,3rem); line-height:1.1;
+  }
+  #pn-hero .pnhg-dpn::before,#pn-hero .pnhg-dpn::after{
+    content:""; flex:0 0 clamp(32px,4.4vw,72px); height:1px;
+    background:linear-gradient(90deg,rgba(227,194,88,0),rgba(227,194,88,.85));
+  }
+  #pn-hero .pnhg-dpn::after{ background:linear-gradient(90deg,rgba(227,194,88,.85),rgba(227,194,88,0)); }
   #pn-hero h2.pnhg-plat{ font-size:clamp(1.6rem,2.6vw,2.5rem); }
 }
 /* laptops: one centred column, the planet across the page */
