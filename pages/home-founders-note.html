@@ -1,5 +1,9 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE FOUNDER'S OP-ED - v1.3 - 2026-12-11
+PERFECT NATIONS - HOMEPAGE - THE FOUNDER'S OP-ED - v1.4 - 2026-12-12
+v1.4 (12 Dec 2026, Preeti Sinha, Founder and Chief Designer: "From appeal to architecture.. the font appears too big.
+  don't italicize Founder's Op-ed. Make section on phone a little compact."): the title is about a quarter smaller
+  (laptops at most 2.15rem, phones 1.5rem); the nameplate The Founder's Op-Ed is upright; on phones every band is
+  tighter (nameplate, dek, eyebrow, standfirst, byline, pull quote, drop cap and the opening, shown to 11 lines).
 Part of the one-file homepage (pages/home.html, built by tools/build_home.py). Root id pn-note.
 The Founder's op-ed, signed, leading the homepage under the deal tape (Preeti Sinha, Founder and Chief Designer,
 11 Dec 2026: "write my first oped to publish today"; the weekly Founder's Op-Ed, accepted the same day).
@@ -81,6 +85,35 @@ To publish the next Op-Ed: replace the words between NOTE START and NOTE END, ra
   #pn-note .fn-mast__h{ justify-content:center; }
   #pn-note .fn-mast__k, #pn-note .fn-mast__n{ justify-self:center; }
   #pn-note .fn-pull{ font-size:1.2rem; }
+}
+/* v1.4: a smaller title, an upright nameplate, and compact on phones */
+#pn-note .fn-mast__h{ font-style:normal; }
+#pn-note h2#fn-title{ font-size:clamp(1.6rem,2.4vw,2.15rem); line-height:1.06; }
+#pn-note .fn-pull{ font-size:1.25rem; }
+#pn-note sup.pn-reg{ position:relative !important; top:0 !important; }
+@media (max-width:600px){
+  #pn-note{ padding:14px 0; }
+  #pn-note .fn-in{ padding:0 10px; }
+  #pn-note .fn-mast{ gap:2px; padding:8px 12px; }
+  #pn-note .fn-mast__h{ gap:10px; font-size:1.3rem; }
+  #pn-note .fn-mast__k,#pn-note .fn-mast__n{ font-size:.58rem; }
+  #pn-note .fn-lead-line{ margin:0 12px; padding:6px 0; font-size:.86rem; line-height:1.35; }
+  #pn-note .fn-cols{ padding:10px 12px 2px; }
+  #pn-note .fn-head{ padding-bottom:10px; }
+  #pn-note .fn-eye{ font-size:.62rem; letter-spacing:.14em; }
+  #pn-note h2#fn-title{ margin-top:6px; font-size:1.5rem; }
+  #pn-note .fn-stand{ margin-top:6px; font-size:.95rem; line-height:1.38; }
+  #pn-note .fn-by{ margin-top:10px; padding-top:8px; font-size:.76rem; }
+  #pn-note .fn-by small{ font-size:.66rem; }
+  #pn-note .fn-pull{ margin-top:12px; padding-top:10px; font-size:1.02rem; }
+  #pn-note .fn-pull::before{ font-size:2.2rem; }
+  #pn-note .fn-body{ padding-top:10px; }
+  #pn-note .fn-lead{ font-size:.95rem; line-height:1.5; }
+  #pn-note .fn-lead.fn-shut{ max-height:10em; }
+  #pn-note .fn-lead.fn-shut::after{ height:2.6em; }
+  #pn-note .fn-first::first-letter{ margin:4px 6px 0 0; font-size:2.9rem; }
+  #pn-note .fn-foot{ margin:6px 12px 0; padding:10px 0 12px; }
+  #pn-note .fn-foot__q{ font-size:.86rem; }
 }
 </style>
 <section id="pn-note" aria-labelledby="fn-title">
