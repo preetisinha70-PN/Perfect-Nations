@@ -1005,7 +1005,7 @@ def main():
     home = home.replace('<p class="pnfx-openk">', picker + '<p class="pnfx-openk">', 1)
     # the opening carries the page's h1; the map band is headed The fifty states
     home = home.replace('<h1 class="pnus-h1" id="pnus-h1">Perfect States</h1>', '<h2 class="pnus-h1" id="pnus-h1">The fifty states</h2>', 1)
-    for f in PHOTOS:
+    for f in PHOTOS + ['states/%s-%d.webp' % (sl, w) for sl in us_extras.photos() for w in (1200, 2400)]:
         if not (OUT / 'assets' / 'photos' / f).exists():
             sys.exit('missing photograph sites/perfectstates/assets/photos/%s' % f)
     # the story bands: Main Street after the creed, the family table before How it works, the prairie before the close

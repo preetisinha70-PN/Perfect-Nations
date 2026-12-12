@@ -320,7 +320,7 @@ def build(slug):
 
     # the financing wire (the state's own news, under the hero) and the Symbols band (the two flags and the state's emblems)
     wire = us_extras.wire_band(slug, st['name'])
-    symbols = us_extras.symbols_band(slug, st['name'])
+    symbols = us_extras.symbols_band(slug, st['name']) + us_extras.photo_band(slug, st['name'])
 
     # 01 assets
     A = st['assets']
@@ -455,7 +455,7 @@ perfectstates.com/%s/ (root %s). tools/build_perfect_states_site.py wraps this f
 sources), data/us/intelligence.json (shared) or tools/us/state/ (design), run python3 tools/build_us_state.py %s,
 and open a pull request.
 %s
-Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); 01 Assets (ivory);
+Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); the image of the state (full width); 01 Assets (ivory);
 02 the BASE standards and the county map (paper); 03 Solutions, in order (ivory); 04 Capital already committed (paper);
 05 Perfect Nations Intelligence (Earthrise); the gold line; Work with us and Sources (ivory). A standard with no primary
 state figure is shown as not yet measured.
