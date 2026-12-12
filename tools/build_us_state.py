@@ -338,7 +338,7 @@ def build(slug):
   </div>
 </section>''' % (ent(st['name']), T(A['title']), T(A['line']), ''.join(items))
 
-    # 02 the seven standards, and the county map
+    # 02 the BASE standards, and the county map
     P = st['standards']
     rows = []
     for s in P['items']:
@@ -365,7 +365,7 @@ def build(slug):
     pc = '''
 <section class="pnst-band pnst-pp" id="pnst-standards" aria-labelledby="pnst-h2b">
   <div class="pnst-in">
-    <div class="pnst-head"><div><p class="pnst-eb">02 &middot; The seven basic standards of living</p><h2 class="pnst-h2" id="pnst-h2b">%s</h2></div><p class="pnst-lead">%s</p></div>
+    <div class="pnst-head"><div><p class="pnst-eb">02 &middot; The BASE standards of living</p><h2 class="pnst-h2" id="pnst-h2b">%s</h2></div><p class="pnst-lead">%s</p></div>
     <div class="pnst-pc"><ol class="pnst-stds">%s</ol>%s</div>
   </div>
 </section>''' % (T(P['title']), T(P['line']), ''.join(rows), mapcard)
@@ -456,7 +456,7 @@ sources), data/us/intelligence.json (shared) or tools/us/state/ (design), run py
 and open a pull request.
 %s
 Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); 01 Assets (ivory);
-02 the seven standards and the county map (paper); 03 Solutions, in order (ivory); 04 Capital already committed (paper);
+02 the BASE standards and the county map (paper); 03 Solutions, in order (ivory); 04 Capital already committed (paper);
 05 Perfect Nations Intelligence (Earthrise); the gold line; Work with us and Sources (ivory). A standard with no primary
 state figure is shown as not yet measured.
 =========================================================================== -->

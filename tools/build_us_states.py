@@ -445,7 +445,7 @@ over the hero; the open state blueprints as flag chips; and a financing wire of 
 and grants, each linked to its source; tools/us_extras.py, data/us/state-wire.json). Preeti Sinha, Founder,
 2 Dec 2026: "on the perfect states page, add some insignia about America, including the US flag".
 v1.2: The 50 States is renamed Perfect States, at /perfect-states/ (/50-states/ answers with a 301 from the
-Live Pages plugin); the hero reads what each state owns, what its seven standards cost and how to finance them
+Live Pages plugin); the hero reads what each state owns, what its BASE standards cost and how to finance them
 (Preeti Sinha, Founder, 25 Nov 2026: "go ahead and implement" the Perfect States plan).
 v1.1: the page script sits inside an HTML comment marker, so the WordPress formatter cannot turn its double
 ampersands into entities on the block-editor page (10 Nov 2026).
