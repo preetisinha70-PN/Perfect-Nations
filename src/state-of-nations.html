@@ -5,6 +5,9 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.1 (12 Dec 2026, Preeti Sinha, Founder and Chief Designer: "On state of nations I don't see op-ed yet. It should come
+  after analysis."): The Founder's Op-Ed moves up, directly after Perfect Nations Analysis and before The Perfect
+  Nations(R) Wire, so it is seen without scrolling past the whole wire.
 v13.0 (11 Dec 2026, Preeti Sinha, Founder and Chief Designer): three changes.
   (1) "the same type of font and graphics and logo on the State of the Nations here and on the newsletter. So kindly
   choose the best one": the newsletter's masthead, on both. Laurels either side (The Perfect Nations(R) Wire; the day
@@ -1113,6 +1116,9 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <button type="button" class="sn-more sn-more--line" id="snDMore" hidden>All the analyses</button>
         </aside>
       </div>
+      <section class="sn-op" id="op-ed" aria-labelledby="sn-op-h">
+<!--pn:oped-->
+      </section>
       <div class="sn-bar">
         <div>
           <h2 class="sn-sect sn-sect--big" id="sn-wire-h">The Perfect Nations&#174; Wire</h2>
@@ -1137,9 +1143,6 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       </ol>
       <p class="sn-empty" id="snWEmpty" hidden>Nothing on the Perfect Nations&#174; Wire matches that.</p>
       <button type="button" class="sn-more" id="snWMore" hidden>Show the whole wire</button>
-      <section class="sn-op" id="op-ed" aria-labelledby="sn-op-h">
-<!--pn:oped-->
-      </section>
       <section class="sn-sd" id="concepts" aria-labelledby="sn-sd-h">
         <header class="sn-sd__mast">
           <p class="sn-sd__k">Designed by Perfect Nations</p>
