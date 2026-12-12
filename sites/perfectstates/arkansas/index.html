@@ -716,6 +716,17 @@ main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.
   #pn-us-arkansas .pnfx-sy{ transition:none; }
   #pn-us-arkansas .pnfx-sy:hover{ transform:none; }
 }
+/* the image of the state, full width, after the symbols (Preeti Sinha, Founder, 12 Dec 2026) */
+#pn-us-arkansas .pnfx-ph{ position:relative; margin:0; overflow:hidden; aspect-ratio:2/1; max-height:820px; min-height:300px; width:100%; background:#0A2240; }
+#pn-us-arkansas .pnfx-ph img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+#pn-us-arkansas .pnfx-ph::after{ content:""; position:absolute; inset:auto 0 0 0; height:46%; background:linear-gradient(0deg,rgba(10,34,64,.78) 0%,rgba(10,34,64,0) 100%); pointer-events:none; }
+#pn-us-arkansas .pnfx-ph figcaption{ position:absolute; z-index:1; left:0; right:0; bottom:0; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px) clamp(18px,3vw,36px); color:#F5EFE2; }
+#pn-us-arkansas .pnfx-ph__k{ display:block; margin:0 0 6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#F2B8C6; }
+#pn-us-arkansas .pnfx-ph__k::before{ content:"\2605"; margin-right:10px; letter-spacing:0; }
+#pn-us-arkansas .pnfx-ph__p{ display:block; font-family:var(--am-serif,Georgia,serif); font-size:clamp(1.05rem,1.8vw,1.5rem); line-height:1.25; text-shadow:0 1px 12px rgba(10,34,64,.5); }
+@media (max-width:760px){
+  #pn-us-arkansas .pnfx-ph{ aspect-ratio:auto; height:62vw; min-height:260px; }
+}
 </style>
 <div id="pn-us-arkansas" data-version="1.1">
 <style>
@@ -783,6 +794,10 @@ main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.
     </div>
   </div>
 </section>
+<figure class="pnfx-ph" aria-label="The Buffalo National River in the Ozarks, Arkansas">
+  <img src="/assets/photos/states/arkansas-2400.webp" srcset="/assets/photos/states/arkansas-1200.webp 1200w, /assets/photos/states/arkansas-2400.webp 2400w" sizes="100vw" alt="Limestone bluffs and autumn forest above the misty, clear water of the Buffalo National River in the Ozark Mountains" width="2400" height="1200" loading="lazy" decoding="async" style="object-position:center 50%">
+  <figcaption><span class="pnfx-ph__k">The State of Arkansas</span><span class="pnfx-ph__p">The Buffalo National River in the Ozarks, Arkansas</span></figcaption>
+</figure>
 <section class="pnst-band pnst-iv" id="pnst-assets" aria-labelledby="pnst-h2a">
   <div class="pnst-in">
     <div class="pnst-head"><div><p class="pnst-eb">01 &middot; Strengths &middot; What Arkansas owns</p><h2 class="pnst-h2" id="pnst-h2a">Five strengths Arkansas already owns.</h2></div><p class="pnst-lead">Each belongs to Arkansans today and can help secure a basic standard of living.</p></div>

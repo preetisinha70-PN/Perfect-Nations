@@ -157,6 +157,25 @@ def symbols_band(slug, name, band_cls='pnst-band pnst-pp', in_cls='pnst-in', eb_
                  eb_cls, ent(name), h2_cls, ent(title), lead_cls, lead, ''.join(cards))
 
 
+def photos():
+    return json.loads((DATA / 'state-photos.json').read_text(encoding='utf-8'))['states']
+
+
+def photo_band(slug, name):
+    """The image of the state, full width, after the Symbols band (Preeti Sinha, Founder, 12 Dec 2026: "After the national
+    symbols on each state page blueprint, I would like to have a full width most beautiful image of that state which would
+    be iconic"). Made in Canva; the files are in sites/perfectstates/assets/photos/states/. Empty until the state has one."""
+    ph = photos().get(slug)
+    if not ph:
+        return ''
+    pos = ' style="object-position:%s"' % ent(ph['position']) if ph.get('position') else ''
+    return '''
+<figure class="pnfx-ph" aria-label="%s">
+  <img src="/assets/photos/states/%s-2400.webp" srcset="/assets/photos/states/%s-1200.webp 1200w, /assets/photos/states/%s-2400.webp 2400w" sizes="100vw" alt="%s" width="2400" height="1200" loading="lazy" decoding="async"%s>
+  <figcaption><span class="pnfx-ph__k">The State of %s</span><span class="pnfx-ph__p">%s</span></figcaption>
+</figure>''' % (ent(ph['place']), slug, slug, slug, ent(ph['alt']), pos, ent(name), ent(ph['place']))
+
+
 def _item(it, flags, hidden):
     tab = ' tabindex="-1"' if hidden else ''
     li = '<li aria-hidden="true">' if hidden else '<li>'
@@ -328,6 +347,17 @@ CSS = r'''
   #ROOT .pnfx-view{ overflow-x:auto; }
   #ROOT .pnfx-sy{ transition:none; }
   #ROOT .pnfx-sy:hover{ transform:none; }
+}
+/* the image of the state, full width, after the symbols (Preeti Sinha, Founder, 12 Dec 2026) */
+#ROOT .pnfx-ph{ position:relative; margin:0; overflow:hidden; aspect-ratio:2/1; max-height:820px; min-height:300px; width:100%; background:#0A2240; }
+#ROOT .pnfx-ph img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+#ROOT .pnfx-ph::after{ content:""; position:absolute; inset:auto 0 0 0; height:46%; background:linear-gradient(0deg,rgba(10,34,64,.78) 0%,rgba(10,34,64,0) 100%); pointer-events:none; }
+#ROOT .pnfx-ph figcaption{ position:absolute; z-index:1; left:0; right:0; bottom:0; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px) clamp(18px,3vw,36px); color:#F5EFE2; }
+#ROOT .pnfx-ph__k{ display:block; margin:0 0 6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#F2B8C6; }
+#ROOT .pnfx-ph__k::before{ content:"\2605"; margin-right:10px; letter-spacing:0; }
+#ROOT .pnfx-ph__p{ display:block; font-family:var(--am-serif,Georgia,serif); font-size:clamp(1.05rem,1.8vw,1.5rem); line-height:1.25; text-shadow:0 1px 12px rgba(10,34,64,.5); }
+@media (max-width:760px){
+  #ROOT .pnfx-ph{ aspect-ratio:auto; height:62vw; min-height:260px; }
 }
 '''
 

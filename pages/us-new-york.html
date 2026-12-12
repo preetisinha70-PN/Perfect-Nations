@@ -11,7 +11,7 @@ v1.2: Perfect States (Preeti Sinha, Founder, 25 Nov 2026): the section is rename
 v1.0-1.1: the first state blueprint (10 Nov 2026). Water and Energy are shown as not yet measured: no primary state figure was confirmed.
 v1.5: the tone of perfectstates.com (Preeti Sinha, Founder, 2 Dec 2026: &quot;The United States is the wealthiest nation on earth and the largest economy. So this one would be about enabling basic standards of living for each citizen and not have such a development language focus. And rename all solutions&quot;): Strengths, Already invested, Proposals, What Perfect States proposes; no development finance wording.
 v1.6: the Daily Steward, 6 Dec 2026: the State&#8217;s pension fund $309.7bn (30 June 2026) to $307.4bn (estimated, 30 September 2026; State Comptroller, 24 November 2026).
-Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); 01 Assets (ivory);
+Bands: the gold state under the two flags (Earthrise); the state financing wire; the Symbols of the state (paper); the image of the state (full width); 01 Assets (ivory);
 02 the BASE standards and the county map (paper); 03 Solutions, in order (ivory); 04 Capital already committed (paper);
 05 Perfect Nations Intelligence (Earthrise); the gold line; Work with us and Sources (ivory). A standard with no primary
 state figure is shown as not yet measured.
@@ -375,6 +375,17 @@ state figure is shown as not yet measured.
   #pn-us-new-york .pnfx-sy{ transition:none; }
   #pn-us-new-york .pnfx-sy:hover{ transform:none; }
 }
+/* the image of the state, full width, after the symbols (Preeti Sinha, Founder, 12 Dec 2026) */
+#pn-us-new-york .pnfx-ph{ position:relative; margin:0; overflow:hidden; aspect-ratio:2/1; max-height:820px; min-height:300px; width:100%; background:#0A2240; }
+#pn-us-new-york .pnfx-ph img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+#pn-us-new-york .pnfx-ph::after{ content:""; position:absolute; inset:auto 0 0 0; height:46%; background:linear-gradient(0deg,rgba(10,34,64,.78) 0%,rgba(10,34,64,0) 100%); pointer-events:none; }
+#pn-us-new-york .pnfx-ph figcaption{ position:absolute; z-index:1; left:0; right:0; bottom:0; max-width:1336px; margin:0 auto; padding:0 clamp(16px,4vw,48px) clamp(18px,3vw,36px); color:#F5EFE2; }
+#pn-us-new-york .pnfx-ph__k{ display:block; margin:0 0 6px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#F2B8C6; }
+#pn-us-new-york .pnfx-ph__k::before{ content:"\2605"; margin-right:10px; letter-spacing:0; }
+#pn-us-new-york .pnfx-ph__p{ display:block; font-family:var(--am-serif,Georgia,serif); font-size:clamp(1.05rem,1.8vw,1.5rem); line-height:1.25; text-shadow:0 1px 12px rgba(10,34,64,.5); }
+@media (max-width:760px){
+  #pn-us-new-york .pnfx-ph{ aspect-ratio:auto; height:62vw; min-height:260px; }
+}
 </style>
 <div id="pn-us-new-york" data-version="1.7">
 <style>
@@ -442,6 +453,10 @@ state figure is shown as not yet measured.
     </div>
   </div>
 </section>
+<figure class="pnfx-ph" aria-label="Lower Manhattan and the Statue of Liberty, New York Harbor">
+  <img src="/assets/photos/states/new-york-2400.webp" srcset="/assets/photos/states/new-york-1200.webp 1200w, /assets/photos/states/new-york-2400.webp 2400w" sizes="100vw" alt="The Statue of Liberty on Liberty Island in the foreground, with the skyline of Lower Manhattan across the harbor at sunset" width="2400" height="1200" loading="lazy" decoding="async" style="object-position:center 60%">
+  <figcaption><span class="pnfx-ph__k">The State of New York</span><span class="pnfx-ph__p">Lower Manhattan and the Statue of Liberty, New York Harbor</span></figcaption>
+</figure>
 <section class="pnst-band pnst-iv" id="pnst-assets" aria-labelledby="pnst-h2a">
   <div class="pnst-in">
     <div class="pnst-head"><div><p class="pnst-eb">01 &middot; Strengths &middot; What New York owns</p><h2 class="pnst-h2" id="pnst-h2a">Five strengths New York already owns.</h2></div><p class="pnst-lead">Each belongs to New Yorkers today, earns or saves every year, and can help secure a basic standard of living.</p></div>
