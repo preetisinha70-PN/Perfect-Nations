@@ -258,7 +258,7 @@ main .ps-open h1 em{ font-family:var(--am-text); font-style:italic; color:var(--
 .ps-open__art{ margin:0; position:relative; }
 .ps-open__art img{ display:block; width:100%; height:auto; box-shadow:0 0 0 1px rgba(10,49,97,.16),0 30px 40px -28px rgba(10,34,64,.55); }
 .ps-open__art figcaption{ margin:10px 0 0; font-family:var(--am-text); font-style:italic; font-size:.95rem; color:var(--am-mut); }
-/* the story bands: a full-width photograph with one line about the seven standards */
+/* the story bands: a full-width photograph with one line about the BASE standards */
 .ps-band{ position:relative; overflow:hidden; min-height:clamp(420px,62vh,640px); display:flex; align-items:flex-end; background:var(--am-deep); color:var(--am-ivory); }
 .ps-band picture,.ps-band img{ position:absolute; inset:0; width:100%; height:100%; }
 .ps-band img{ object-fit:cover; object-position:center 55%; }
@@ -281,7 +281,7 @@ main .ps-band + .pn-rule,main .pn-rule:has(+ .ps-band){ display:none !important;
   .ps-band::after{ background:linear-gradient(0deg,rgba(10,34,64,.92) 0%,rgba(10,34,64,.6) 48%,rgba(10,34,64,.05) 78%); }
   .ps-band--main-street img{ object-position:58% 50%; }
 }
-/* the creed: the Preamble and the seven standards */
+/* the creed: the Preamble and the BASE standards (Basic Standards for Everyone) */
 .ps-creed{ background:var(--am-grain),var(--am-paper); }
 .ps-creed__in{ max-width:1336px; margin:0 auto; padding:clamp(44px,6vw,84px) clamp(16px,4vw,48px); }
 .ps-creed blockquote{ max-width:900px; margin:0 auto; text-align:center; }
@@ -291,25 +291,26 @@ main .ps-band + .pn-rule,main .pn-rule:has(+ .ps-band){ display:none !important;
 .ps-creed cite a{ color:inherit; text-underline-offset:3px; }
 .ps-orn{ display:flex; align-items:center; justify-content:center; gap:16px; margin:clamp(34px,4vw,52px) auto; color:var(--am-red); font-size:.9rem; }
 .ps-orn::before,.ps-orn::after{ content:""; width:min(160px,28vw); height:3px; border-top:1px solid rgba(10,49,97,.45); border-bottom:1px solid rgba(10,49,97,.45); }
+.ps-creed__k{ margin:0 0 12px; text-align:center; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--am-red); }
 main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.3rem); color:var(--am-navy); max-width:22ch; }
 .ps-creed__sub{ margin:14px auto 0; max-width:60ch; text-align:center; font-size:1.08rem; line-height:1.6; color:var(--am-mut); }
-.ps-seven{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:clamp(28px,4vw,48px) 0 0; padding:0; list-style:none; border-top:1px solid rgba(10,49,97,.3); border-bottom:1px solid rgba(10,49,97,.3); }
-.ps-seven li{ padding:26px 18px 24px; border-left:1px solid rgba(10,49,97,.16); text-align:center; }
-.ps-seven li:first-child{ border-left:0; }
-.ps-seven__n{ display:block; font-family:var(--am-text); font-size:1rem; color:var(--am-red); letter-spacing:.06em; }
-.ps-seven__t{ display:block; margin-top:8px; font-family:var(--am-serif); font-size:1.65rem; line-height:1.05; color:var(--am-navy); }
-.ps-seven__d{ display:block; margin-top:10px; font-size:.98rem; line-height:1.45; color:var(--am-mut); }
-@media (max-width:1100px){ .ps-seven{ grid-template-columns:repeat(4,minmax(0,1fr)); } .ps-seven li:nth-child(5){ border-left:0; } .ps-seven li:nth-child(n+5){ border-top:1px solid rgba(10,49,97,.16); } }
+.ps-base{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:clamp(28px,4vw,48px) 0 0; padding:0; list-style:none; border-top:1px solid rgba(10,49,97,.3); border-bottom:1px solid rgba(10,49,97,.3); }
+.ps-base li{ padding:26px 18px 24px; border-left:1px solid rgba(10,49,97,.16); text-align:center; }
+.ps-base li:first-child{ border-left:0; }
+.ps-base__n{ display:block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; color:var(--am-red); letter-spacing:.24em; }
+.ps-base__t{ display:block; margin-top:8px; font-family:var(--am-serif); font-size:1.65rem; line-height:1.05; color:var(--am-navy); }
+.ps-base__d{ display:block; margin-top:10px; font-size:.98rem; line-height:1.45; color:var(--am-mut); }
+@media (max-width:1100px){ .ps-base{ grid-template-columns:repeat(4,minmax(0,1fr)); } .ps-base li:nth-child(5){ border-left:0; } .ps-base li:nth-child(n+5){ border-top:1px solid rgba(10,49,97,.16); } }
 @media (max-width:760px){
   .ps-open__in{ grid-template-columns:1fr; padding-top:30px; }
   .ps-open__art{ order:-1; max-width:440px; }
   .ps-kick{ font-size:.68rem; letter-spacing:.22em; margin-bottom:14px; }
-  .ps-seven{ grid-template-columns:1fr 1fr; }
-  .ps-seven li{ padding:20px 12px; border-left:0; border-top:1px solid rgba(10,49,97,.16); }
-  .ps-seven li:nth-child(even){ border-left:1px solid rgba(10,49,97,.16); }
-  .ps-seven li:first-child,.ps-seven li:nth-child(2){ border-top:0; }
-  .ps-seven li:last-child{ grid-column:1 / -1; border-left:0; }
-  .ps-seven__t{ font-size:1.4rem; }
+  .ps-base{ grid-template-columns:1fr 1fr; }
+  .ps-base li{ padding:20px 12px; border-left:0; border-top:1px solid rgba(10,49,97,.16); }
+  .ps-base li:nth-child(even){ border-left:1px solid rgba(10,49,97,.16); }
+  .ps-base li:first-child,.ps-base li:nth-child(2){ border-top:0; }
+  .ps-base li:last-child{ grid-column:1 / -1; border-left:0; }
+  .ps-base__t{ font-size:1.4rem; }
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Perfect States | The BASE standards for every American", "url": "https://perfectstates.com/", "description": "What each of the 50 American states owns, what the BASE standards cost for every resident, and the steps that secure them. A Perfect Nations platform.", "isPartOf": {"@type": "WebSite", "name": "Perfect States", "url": "https://perfectstates.com/"}, "publisher": {"@type": "Organization", "name": "Perfect Nations", "url": "https://perfectnations.com/"}}</script>
@@ -374,17 +375,18 @@ main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.
       <cite><a href="https://www.archives.gov/founding-docs/constitution-transcript">The Preamble to the Constitution of the United States, 1787</a></cite>
     </blockquote>
     <p class="ps-orn" aria-hidden="true">&#9733;</p>
-    <h2 id="ps-creed-h">Seven basic standards of living, for every American.</h2>
-    <p class="ps-creed__sub">The same seven, in every one of the fifty states. Each blueprint shows where its residents stand on each one, and the steps that would secure all seven for everyone.</p>
-    <ol class="ps-seven"><li><span class="ps-seven__n">I</span><span class="ps-seven__t">Food</span><span class="ps-seven__d">Good food on every table, every day.</span></li><li><span class="ps-seven__n">II</span><span class="ps-seven__t">Water</span><span class="ps-seven__d">Clean, safe water from every tap.</span></li><li><span class="ps-seven__n">III</span><span class="ps-seven__t">Shelter</span><span class="ps-seven__d">A safe and decent home for every family.</span></li><li><span class="ps-seven__n">IV</span><span class="ps-seven__t">Energy</span><span class="ps-seven__d">Heat in winter, light at night, power to work.</span></li><li><span class="ps-seven__n">V</span><span class="ps-seven__t">Education</span><span class="ps-seven__d">A good school for every child.</span></li><li><span class="ps-seven__n">VI</span><span class="ps-seven__t">Health</span><span class="ps-seven__d">Care close to home, when it is needed.</span></li><li><span class="ps-seven__n">VII</span><span class="ps-seven__t">Livelihood</span><span class="ps-seven__d">Honest work that pays a decent living.</span></li></ol>
+    <p class="ps-creed__k">BASE &middot; Basic Standards for Everyone</p>
+    <h2 id="ps-creed-h">The BASE standards, for every American.</h2>
+    <p class="ps-creed__sub">The same basic standards of living, in every one of the fifty states. Each blueprint shows where its residents stand on each one, and the steps that would secure every one of them for everyone.</p>
+    <ul class="ps-base"><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Food</span><span class="ps-base__d">Good food on every table, every day.</span></li><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Water</span><span class="ps-base__d">Clean, safe water from every tap.</span></li><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Shelter</span><span class="ps-base__d">A safe and decent home for every family.</span></li><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Energy</span><span class="ps-base__d">Heat in winter, light at night, power to work.</span></li><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Education</span><span class="ps-base__d">A good school for every child.</span></li><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Health</span><span class="ps-base__d">Care close to home, when it is needed.</span></li><li><span class="ps-base__n">BASE</span><span class="ps-base__t">Livelihood</span><span class="ps-base__d">Honest work that pays a decent living.</span></li></ul>
   </div>
 </section>
 <section class="ps-band ps-band--main-street" aria-label="Every town in America">
   <picture><img src="/assets/photos/main-street-2000.webp" srcset="/assets/photos/main-street-1000.webp 1000w, /assets/photos/main-street-2000.webp 2000w" sizes="100vw" alt="A small-town Main Street at dusk, with lit shop windows and street lamps" width="2000" height="1125" loading="lazy" decoding="async"></picture>
   <div class="ps-band__in">
     <p class="ps-band__k">Every town in America</p>
-    <p class="ps-band__h">The same seven standards, on every Main Street.</p>
-    <p class="ps-band__p">Food, water, a safe home, energy, a good school, care close to home and honest work. Every town asks for the same seven, and every state can secure them.</p>
+    <p class="ps-band__h">The same BASE standards, on every Main Street.</p>
+    <p class="ps-band__p">Food, water, a safe home, energy, a good school, care close to home and honest work. Every town asks for the same things, and every state can secure them.</p>
   </div>
 </section>
 <style>
@@ -934,7 +936,7 @@ main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.
   <div class="ps-band__in">
     <p class="ps-band__k">Around the table</p>
     <p class="ps-band__h">Good food on every table, and a decent living to pay for it.</p>
-    <p class="ps-band__p">A good life starts at home: a meal shared, a roof overhead, a job that pays. Each blueprint shows how close a state is to securing all seven for every family.</p>
+    <p class="ps-band__p">A good life starts at home: a meal shared, a roof overhead, a job that pays. Each blueprint shows how close a state is to securing every BASE standard for every family.</p>
   </div>
 </section>
 <section class="pnus-band pnus-how" aria-labelledby="pnus-h2b">
@@ -966,7 +968,7 @@ main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.
   <div class="ps-band__in">
     <p class="ps-band__k">From the land</p>
     <p class="ps-band__h">Each state already holds what it needs.</p>
-    <p class="ps-band__p">Land, water, energy and the people who work them. The blueprints show, state by state, how they can secure the seven standards for everyone who lives there.</p>
+    <p class="ps-band__p">Land, water, energy and the people who work them. The blueprints show, state by state, how they can secure the BASE standards for everyone who lives there.</p>
   </div>
 </section>
 <section class="pnus-band pnus-close" aria-labelledby="pnus-h2c">
