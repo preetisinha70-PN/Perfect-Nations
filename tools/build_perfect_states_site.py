@@ -725,7 +725,7 @@ def opening():
       <p class="ps-open__lead">From the harbors of Maine to the ranch country of Texas, from the farms of Iowa to the Pacific coast, families work for the same things: food on the table, clean water, a safe home, heat and light, a good school, care when they are sick, and honest work that pays. Perfect States shows, state by state, how each of the fifty can secure them for everyone who lives there.</p>
       <div class="ps-open__ctas"><a class="ps-btn" href="#pnus-list">Find your state</a><a class="ps-btn ps-btn--line" href="/about/">Our story</a></div>
     </div>
-    <figure class="ps-open__art"><img src="/assets/photos/flag-high-1400.webp" srcset="/assets/photos/flag-high-800.webp 800w, /assets/photos/flag-high-1400.webp 1400w" sizes="(max-width:760px) 92vw, 48vw" alt="The flag of the United States flying high on a tall flagpole beside a farmhouse porch, over a wheat field at sunset" width="1400" height="1050" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
+    <figure class="ps-open__art"><img src="/assets/photos/flag-farm-1400.webp" srcset="/assets/photos/flag-farm-800.webp 800w, /assets/photos/flag-farm-1400.webp 1400w" sizes="(max-width:760px) 92vw, 48vw" alt="The flag of the United States flying high over a red barn, a white farmhouse and a wheat field at sunset" width="1400" height="1050" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
   </div>
 </section>
 <section class="ps-creed" aria-labelledby="ps-creed-h">
@@ -746,7 +746,7 @@ def opening():
 # The story bands (Preeti Sinha, Founder, 12 Dec 2026: photographs made in Canva for the Americana home page). Three
 # full-width photographs, each with one short line about the seven standards. The files are kept in the repository in
 # sites/perfectstates/assets/photos (WebP, 1000 and 2000 pixels wide; the flag 800 and 1400), like the fonts.
-PHOTOS = ['flag-high-800.webp', 'flag-high-1400.webp'] + ['%s-%d.webp' % (n, w) for n in ('main-street', 'family-table', 'prairie-barn') for w in (1000, 2000)]
+PHOTOS = ['flag-farm-800.webp', 'flag-farm-1400.webp'] + ['%s-%d.webp' % (n, w) for n in ('main-street', 'family-table', 'prairie-barn') for w in (1000, 2000)]
 BANDS = {
     'main-street': ('Every town in America',
                     'The same seven standards, on every Main Street.',
