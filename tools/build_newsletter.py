@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.7 (12 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The op-Ed is also not in today's newsletter?" and, of
+State of Nations, "It should come after analysis." The Founder's Op-Ed of the week has its own section, directly after
+the Analysis: its number and date, the title (linking to /state-of-nations/#op-ed), the standfirst, the pull quote, the
+byline and Read the Op-Ed. The words are read from the homepage's part (pages/home-founders-note.html), as State of
+Nations reads them, so the three never differ. It is in every issue for seven days from the Op-Ed's date, unless the
+spec says "oped": false; the edition line names it.
+
 v4.6 (10 Dec 2026), the Founder on issue 4: "instead of the vintage mastheads on the left and right here, should we use
 the laurels? And within the laurels, just say Perfect Nations Wire, and give on the other one in the other right side,
 say the date of the edition. Keep the text small. Also the map, can you put that in the earthrise color? It looked more
@@ -139,6 +146,7 @@ SPEC.json holds the editorial choices of the day:
      "wire": [130, 122, ...],          Deal Note numbers for the Perfect Nations(R) Wire, in order
      "analysis": 14,                   Perfect Nations Analysis number (optional)
      "portrait": "bulgaria",           nation slug for the Nation Portrait (optional)
+     "oped": false,                    (v4.7, optional: leave out the Founder's Op-Ed, which is in for seven days from its date)
      "portrait_note": "one sentence",  (optional)
      "where": {"130": "Kazakhstan, Kyrgyzstan"},  (optional: names for a note filed under "Four nations")
      "words": {"quote": "15 words or fewer, exactly as published", "who": "Name", "role": "title, institution",
@@ -201,7 +209,7 @@ PAPER, DESK, INK, TM, TD = '#F6F0E2', '#E6DCC4', '#14110C', '#3A3328', '#6B6152'
 EARTH, EARTH_DEEP, BLUE, MONEY, FILLET, HAIR = '#0B3D45', '#082A30', '#1F5F8B', '#7E5A0C', '#C9A13F', '#CFC2A4'
 SERIF = "Georgia,'Times New Roman',serif"
 CAPS = "'Barlow Condensed','Arial Narrow',sans-serif"
-ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII']
 
 PRIMARY = ('iadb.org', 'adb.org', 'afdb.org', 'eib.org', 'ebrd.com', 'ifc.org', 'worldbank.org', 'imf.org', 'aiib.org',
            'isdb.org', 'ndb.int', 'gov', 'gob', 'gouv', 'europa.eu', 'un.org', 'finance.gov.mv')
@@ -326,6 +334,31 @@ def check_routine(spec, data):
             sys.exit('Routine borrowing: Deal Note No. %d (%s, %s) %s. Routine treasury bills, treasury securities and '
                      'government bond tenders or auctions do not run in State of Nations; take it out of the issue.'
                      % (int(n), d.get('nation', ''), d.get('kicker', '').split(' · ')[0], where))
+
+
+OPED_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+               'November', 'December']
+
+
+def oped(d0):
+    """v4.7: the Founder's Op-Ed of the week, read from pages/home-founders-note.html; None outside its seven days."""
+    src = (ROOT / 'pages/home-founders-note.html').read_text(encoding='utf-8')
+
+    def grab(pat):
+        m = re.search(pat, src, re.S)
+        return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))).strip() if m else ''
+    eye = grab(r'<p class="fn-eye">(.*?)</p>')
+    title = grab(r'<h2 id="fn-title">(.*?)</h2>')
+    m = re.search(r'No\. (\d+) . (\d{1,2}) (%s) (\d{4})' % '|'.join(OPED_MONTHS), eye)
+    if not (title and m):
+        return None
+    when = date(int(m.group(4)), OPED_MONTHS.index(m.group(3)) + 1, int(m.group(2)))
+    if not 0 <= (d0 - when).days < 7:
+        return None
+    by = grab(r'<p class="fn-by">(.*?)</p>')
+    return {'no': int(m.group(1)), 'date': '%d %s %d' % (when.day, m.group(3), when.year), 'title': title,
+            'stand': grab(r'<p class="fn-stand">(.*?)</p>'), 'pull': grab(r'<p class="fn-pull">(.*?)</p>'),
+            'by': by.replace(' Founder and Chief Designer', ', Founder and Chief Designer', 1)}
 
 
 def check_spec(spec):
@@ -654,14 +687,16 @@ def body(spec, map_src=None):
     # the Founder, 9 Dec 2026: "I would like the newsletter heading to have the old vintage masthead. The green is too dark
     # to start." The cartouche ears of v2.3 either side of the seal, the serif nameplate in ink, the motto, the dateline
     # between a rule and a double rule, then the map (drawn on newsprint), the headline, the intro and the three counts.
+    op = oped(d0) if spec.get('oped', True) else None
     extra = []
     if spec.get('analysis'):
         extra.append('an Analysis')
+    if op:
+        extra.append('the Founder\u2019s Op-Ed')
     if spec.get('portrait'):
         extra.append('a Nation Portrait')
-    edition = '%d deals for %d nations%s' % (len(wire) + 1, len(nations), (', ' + ' and '.join(extra)) if extra else '')
-    if len(extra) == 2:
-        edition = '%d deals for %d nations, an Analysis and a Nation Portrait' % (len(wire) + 1, len(nations))
+    tail = (extra[0] if len(extra) == 1 else ', '.join(extra[:-1]) + ' and ' + extra[-1]) if extra else ''
+    edition = '%d deals for %d nations%s' % (len(wire) + 1, len(nations), (', ' + tail) if tail else '')
 
     def laurel(lines, colour):
         # v4.6: a laurel, two Earthrise branches drawn in code, round a small label in capitals (live text)
@@ -924,6 +959,28 @@ def body(spec, map_src=None):
         B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:3px double %s;background:%s"><tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>'
                  % (EARTH, CARD, ''.join(c)))
 
+    # ---- v4.7: the Founder's Op-Ed of the week, directly after the Analysis -------------------------------------------
+    if op:
+        n += 1
+        url = SON + '#op-ed'
+        c = [eyebrow(n, 'The Founder&#8217;s Op-Ed'),
+             '<p style="margin:0 0 8px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">No. %d &middot; %s</p>'
+             % (CAPS, TD, op['no'], e(op['date'])),
+             '<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:24px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+             % (SERIF, INK, e(url), INK, e(op['title']))]
+        if op['stand']:
+            c.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;font-style:italic;color:%s">%s</p>' % (SERIF, INK, e(op['stand'])))
+        if op['pull']:
+            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid %s;font-family:%s;font-size:20px;line-height:1.3;font-weight:700;color:%s">'
+                     '&ldquo;%s&rdquo;</p>' % (HAIR, SERIF, EARTH, e(op['pull'])))
+        if op['by']:
+            c.append('<p style="margin:12px 0 0;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
+                     % (CAPS, INK, e(op['by'])))
+        c.append(button('Read the Op-Ed', url, 'gold'))
+        B.append(double_rule())
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s;background:%s"><tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>'
+                 % (HAIR, CARD, ''.join(c)))
+
     # ---- X. the nation portrait, framed ----------------------------------------------------------------------------
     if spec.get('portrait'):
         n += 1
@@ -992,7 +1049,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.6', 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.7', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
