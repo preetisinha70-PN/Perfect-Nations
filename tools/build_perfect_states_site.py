@@ -699,6 +699,31 @@ def about():
   </div>
   <h2>A subsidiary of Perfect Nations LLC.</h2>
   <p>Perfect States is a subsidiary of Perfect Nations LLC. <a href="%s/">Perfect Nations</a> works with nations around the world on the same BASE standards.</p>
+  <h2>The logo.</h2>
+  <style>
+/* the logo explained (Preeti Sinha, Founder, 12 Dec 2026: "the logo is different from pn ... explain ps logo") */
+.ps-logo-ex{ display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:center; margin:14px 0 6px; }
+.ps-logo-ex__im{ margin:0; }
+.ps-logo-ex__im img{ display:block; width:100%%; height:auto; border-radius:22%%; box-shadow:0 22px 40px -22px rgba(16,38,43,.55); }
+.ps-about ul.ps-logo-ex__l{ margin:0; padding:0; list-style:none; }
+.ps-about ul.ps-logo-ex__l li{ margin:0 0 12px; }
+.ps-about p.ps-logo-ex__n{ margin:4px 0 0; font-size:.98rem; color:#5E6878; }
+@media (max-width:700px){
+  .ps-logo-ex{ grid-template-columns:1fr; gap:24px; }
+  .ps-logo-ex__im{ width:min(56%%,200px); margin:4px auto 0; }
+}
+  </style>
+  <div class="ps-logo-ex">
+    <figure class="ps-logo-ex__im"><img src="/assets/ps-logo.svg" alt="The Perfect States logo: a ring of fifty stars around a cup, in ivory on blue, with the top star in red" width="200" height="200" loading="lazy" decoding="async"></figure>
+    <div>
+      <ul class="ps-logo-ex__l">
+        <li><b>Fifty stars, one for each state.</b> They stand in a single ring, each the same size, so that no state is left outside the circle.</li>
+        <li><b>The cup.</b> It comes from Perfect Nations and stands for good governance, which holds the BASE standards for every resident.</li>
+        <li><b>The colors of the flag.</b> Ivory stars on Old Glory Blue, with the top star in flag red.</li>
+      </ul>
+      <p class="ps-logo-ex__n">The Perfect Nations logo sets the same cup in gold, inside laurels and stars, one for each BASE standard. Perfect States keeps the cup and gives it the fifty states.</p>
+    </div>
+  </div>
   <div class="ps-about__ctas"><a class="ps-404__b" href="/">See all 50 states</a> <a class="ps-404__b ps-404__b--line" href="/contact/">Contact Perfect States</a></div>
 </section>''' % (PN, PN)
 
@@ -727,7 +752,7 @@ def opening():
       <p class="ps-open__lead">From the harbors of Maine to the ranch country of Texas, from the farms of Iowa to the Pacific coast, families work for the same things: food on the table, clean water, a safe home, heat and light, a good school, care when they are sick, and honest work that pays. Perfect States shows, state by state, how each of the fifty can secure them for everyone who lives there.</p>
       <div class="ps-open__ctas"><a class="ps-btn" href="#pnus-list">Find your state</a><a class="ps-btn ps-btn--line" href="/about/">Our story</a></div>
     </div>
-    <figure class="ps-open__art"><img src="/assets/photos/porch-flag-1400.webp" srcset="/assets/photos/porch-flag-800.webp 800w, /assets/photos/porch-flag-1400.webp 1400w" sizes="(max-width:760px) 92vw, 48vw" alt="The flag of the United States hanging from a farmhouse porch over a wheat field at sunset" width="1400" height="1050" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
+    <figure class="ps-open__art"><img src="/assets/photos/flag-farm-1400.webp" srcset="/assets/photos/flag-farm-800.webp 800w, /assets/photos/flag-farm-1400.webp 1400w" sizes="(max-width:760px) 92vw, 48vw" alt="The flag of the United States flying high over a red barn, a white farmhouse and a wheat field at sunset" width="1400" height="1050" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
   </div>
 </section>
 <section class="ps-creed" aria-labelledby="ps-creed-h">
@@ -748,8 +773,8 @@ def opening():
 
 # The story bands (Preeti Sinha, Founder, 12 Dec 2026: photographs made in Canva for the Americana home page). Three
 # full-width photographs, each with one short line about the BASE standards. The files are kept in the repository in
-# sites/perfectstates/assets/photos (WebP, 1000 and 2000 pixels wide; the porch flag 800 and 1400), like the fonts.
-PHOTOS = ['porch-flag-800.webp', 'porch-flag-1400.webp'] + ['%s-%d.webp' % (n, w) for n in ('main-street', 'family-table', 'prairie-barn') for w in (1000, 2000)]
+# sites/perfectstates/assets/photos (WebP, 1000 and 2000 pixels wide; the flag 800 and 1400), like the fonts.
+PHOTOS = ['flag-farm-800.webp', 'flag-farm-1400.webp'] + ['%s-%d.webp' % (n, w) for n in ('main-street', 'family-table', 'prairie-barn') for w in (1000, 2000)]
 BANDS = {
     'main-street': ('Every town in America',
                     'The same BASE standards, on every Main Street.',
