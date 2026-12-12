@@ -34,6 +34,13 @@ SITE = us_extras.SITE
 PN = 'https://perfectnations.com'
 FONTS = [('Barlow Condensed', 'barlow-condensed', (400, 500, 600, 700, 800)),
          ('Barlow Semi Condensed', 'barlow-semi-condensed', (400, 500, 600, 700))]
+# The Americana redesign (Preeti Sinha, Founder, 12 Dec 2026: "more emotional and related to American culture"): the
+# headlines are set in Libre Caslon, a revival of the Caslon type that printed the Declaration of Independence in 1776
+# (SIL Open Font License, assets/fonts/OFL-Libre-Caslon.txt). Barlow stays for labels, figures in tables and forms.
+SERIF_FONTS = [('Libre Caslon Display', 'libre-caslon-display', 400, 'normal'),
+               ('Libre Caslon Text', 'libre-caslon-text', 400, 'normal'),
+               ('Libre Caslon Text', 'libre-caslon-text', 400, 'italic'),
+               ('Libre Caslon Text', 'libre-caslon-text', 700, 'normal')]
 STAR = 'M12 2.6l2.8 6 6.6.7-4.9 4.4 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.4 6.6-.7z'
 
 # Perfect States colors (Preeti, 3 Dec 2026): Old Glory Blue on ivory, with the Perfect Nations fonts and layout, and
@@ -241,6 +248,127 @@ body{ margin:0; background:#F4ECD8; color:#10262B; font-family:"Barlow Semi Cond
 .ps-404 a.ps-404__b{ display:inline-flex; margin-top:18px; padding:14px 26px 12px; border-radius:999px; background:#0A3161; color:#F4ECD8; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; }
 '''
 
+AMERICANA = r'''
+/* ===== Americana (Preeti Sinha, Founder, 12 Dec 2026: "redesign this website to make it more emotional and related to
+   American culture"). Heritage editorial: Caslon headlines, navy and ivory, flag red for small marks, square tailored
+   edges, paper grain, ribbon and star ornaments. Layered over the page styles, so every page takes it. ===== */
+:root{ --am-navy:#0A3161; --am-deep:#0A2240; --am-ink:#16233A; --am-ivory:#F5EFE2; --am-paper:#FBF8F0; --am-cream:#EFE6D2; --am-red:#B31942; --am-mut:#4E5A6E;
+  --am-serif:"Libre Caslon Display","Libre Caslon Text",Georgia,"Times New Roman",serif; --am-text:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --am-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --am-pin:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 10px); }
+body{ background:var(--am-ivory) var(--am-grain); color:var(--am-ink); }
+/* the masthead */
+.ps-hd{ background:var(--am-deep); border-bottom:0; box-shadow:0 1px 0 rgba(245,239,226,.14); }
+.ps-ribbon{ height:7px; background:linear-gradient(180deg,var(--am-red) 0 3px,var(--am-ivory) 3px 4px,var(--am-red) 4px 7px); }
+.ps-hd__in{ height:72px; }
+.ps-brand__t{ font-family:var(--am-serif); font-weight:400; font-size:1.62rem; letter-spacing:.01em; }
+.ps-brand__s{ margin-top:5px; font-size:.56rem; letter-spacing:.28em; color:rgba(245,239,226,.6); }
+.ps-nav > a,.ps-drop > summary{ border-radius:0; font-size:.74rem; letter-spacing:.2em; }
+.ps-nav > a:hover,.ps-drop > summary:hover,.ps-drop[open] > summary{ background:transparent; text-decoration:underline; text-decoration-color:var(--am-red); text-decoration-thickness:2px; text-underline-offset:8px; }
+.ps-nav > a.ps-cta{ background:transparent; color:var(--am-ivory); box-shadow:inset 0 0 0 1px rgba(245,239,226,.7); margin-left:10px; padding:0 18px; }
+.ps-nav > a.ps-cta:hover{ background:var(--am-ivory); color:var(--am-deep); text-decoration:none; }
+.ps-drop__p{ border-radius:2px; background:var(--am-deep); border-color:rgba(245,239,226,.2); }
+.ps-drop__p a{ border-radius:0; }
+.ps-menu > summary{ border-radius:0; }
+.ps-drop__p a.ps-menu__c{ border-radius:0; }
+.ps-menu__q,.ps-pick select,.ps-pick button{ border-radius:0 !important; }
+@media (max-width:760px){
+  .ps-hd__in{ height:60px; }
+  .ps-brand__t{ font-size:1.3rem; }
+  .ps-brand__s{ font-size:.5rem; letter-spacing:.22em; }
+  .ps-drop__p{ top:70px; }
+}
+/* type: Caslon headlines over every page */
+main h1,main h2,.ps-nl h2{ font-family:var(--am-serif) !important; font-weight:400 !important; letter-spacing:-.01em !important; text-transform:none !important; }
+main h1{ line-height:1 !important; }
+main h2{ line-height:1.06 !important; }
+main h3{ font-family:var(--am-text) !important; font-weight:400 !important; letter-spacing:0 !important; text-transform:none !important; line-height:1.18 !important; }
+main .pnst-line{ font-family:var(--am-text) !important; font-weight:400 !important; letter-spacing:0 !important; line-height:1.25 !important; }
+main .pnst-figs b,main .pnus-figs b,main .pnst-as__n,main .pnst-as__f,main .pnst-si__big,main .pnst-cap1__f,main .psw-f,main .psw-n b,main .ps-founder__f b,main .pnus-row__nm,main .pnst-std__nm{ font-family:var(--am-text) !important; font-weight:400 !important; letter-spacing:-.005em !important; }
+main .ps-about p.ps-about__t,main .ps-about p.ps-founder__n{ font-family:var(--am-text); font-weight:400; }
+main .ps-about p.ps-about__t{ font-style:italic; color:var(--am-navy); }
+main .pnst-eb::before,main .pnus-eb::before{ content:"\2605" !important; width:auto !important; height:auto !important; background:none !important; opacity:1 !important; color:var(--am-red); font-size:1.05em; letter-spacing:0; }
+main .pnst-hero .pnst-eb::before,main .pnus-hero .pnus-eb::before{ color:#E8A3B4; }
+main #pn-us h2.pnus-h1{ margin:0; max-width:none; color:var(--am-ivory) !important; font-size:clamp(2.6rem,5.4vw,5rem); }
+/* the bands: deep navy with a fine pinstripe; ivory and paper with grain */
+main .pnst-hero,main .pnus-hero,main .pnst-si,main .psw-h{ background:var(--am-pin),radial-gradient(70% 80% at 85% 20%,rgba(27,79,143,.35) 0%,rgba(27,79,143,0) 65%),var(--am-deep) !important; }
+main .pnst-iv,main .pnus-list,main .pnus-close{ background:var(--am-grain),var(--am-ivory) !important; }
+main .pnst-pp,main .pnus-how{ background:var(--am-grain),var(--am-paper) !important; }
+main .pnfx-bar{ background:var(--am-navy) !important; }
+/* tailored edges: square buttons and chips, cards with a hairline */
+main .pnst-btn,main .pnus-btn,main .pnst-chip,main .pnus-tab,main .pnus-chip,main .pnus-so,main .pnus-more,main .pnus-find input,main .pnfx-op,main .ps-404__b,main .psw-c,main .ps-ct button,main .ps-ct input,main .ps-ct select,main .ps-ct textarea,main .pnus-card__ac,main .pnus-row.is-live .pnus-row__ac{ border-radius:0 !important; }
+main .pnst-btn,main .pnus-btn,main .ps-404__b{ letter-spacing:.22em !important; }
+main .pnst-as,main .pnst-mapcard,main .pnst-sol,main .pnst-si__bill,main .pnst-si__card,main .pnfx-sy,main .pnus-card,main .pnus-step,main .pnst-hold,main .psw-i{ border-radius:2px !important; }
+main .pnst-iv .pnst-as:not(.pnst-as--lead),main .pnst-pp .pnst-mapcard,main .pnst-iv .pnst-sol,main .pnfx-sy,main .pnus-step,main .pnst-pp .pnst-sol{ background:var(--am-paper) !important; box-shadow:0 0 0 1px rgba(10,49,97,.16),0 18px 30px -26px rgba(10,34,64,.45) !important; border-color:transparent !important; }
+main .pnst-as--lead{ background:var(--am-pin),var(--am-navy) !important; }
+main .psw-i{ background:var(--am-paper); border-top:3px double var(--am-navy); box-shadow:0 0 0 1px rgba(10,49,97,.14); }
+main .pn-rule{ background:none !important; height:auto !important; border:0 !important; }
+/* the Wednesday letter on cream, the footer in deep navy with its closing line */
+.ps-nl{ background:var(--am-grain),var(--am-cream); color:var(--am-ink); border-top:1px solid rgba(10,49,97,.18); }
+.ps-nl p.ps-nl__k{ color:var(--am-red); }
+.ps-nl h2{ color:var(--am-navy); font-size:clamp(1.7rem,3.2vw,2.4rem); }
+.ps-nl p{ color:var(--am-mut); }
+.ps-nl input{ border-radius:0; box-shadow:inset 0 0 0 1px rgba(10,49,97,.3); }
+.ps-nl input:focus{ outline-color:var(--am-navy); }
+.ps-nl button{ border-radius:0; background:var(--am-navy); }
+.ps-nl button:hover{ background:var(--am-deep); }
+.ps-nl__fine{ color:var(--am-mut) !important; }
+.ps-nl__msg{ color:var(--am-navy) !important; }
+.ps-ft{ background:var(--am-pin),var(--am-deep); }
+.ps-ft__motto{ text-align:center; padding:clamp(34px,5vw,56px) 16px clamp(22px,3vw,30px); border-bottom:1px solid rgba(245,239,226,.12); max-width:1336px; margin:0 auto; }
+.ps-ft__stars{ margin:0 0 10px; font-size:.8rem; letter-spacing:.9em; color:rgba(245,239,226,.55); }
+.ps-ft__line{ margin:0; font-family:var(--am-text); font-style:italic; font-size:clamp(1.4rem,3vw,2.2rem); line-height:1.2; color:var(--am-ivory); }
+.ps-ft__brand{ font-family:var(--am-serif); font-weight:400; }
+.ps-ft__k{ color:#E8A3B4; }
+/* the home page opening: the flag and the promise */
+.ps-open{ background:var(--am-grain),var(--am-ivory); border-bottom:1px solid rgba(10,49,97,.14); }
+.ps-open__in{ display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:center; max-width:1336px; margin:0 auto; padding:clamp(40px,6vw,88px) clamp(16px,4vw,48px) clamp(36px,5vw,72px); }
+.ps-kick{ display:flex; align-items:center; gap:12px; margin:0 0 20px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--am-red); }
+.ps-kick::after{ content:""; flex:0 0 64px; height:1px; background:currentColor; opacity:.6; }
+main .ps-open h1{ margin:0; font-size:clamp(2.7rem,5.6vw,5.4rem); line-height:1 !important; color:var(--am-navy); text-wrap:balance; }
+main .ps-open h1 em{ font-family:var(--am-text); font-style:italic; color:var(--am-red); }
+.ps-open__lead{ margin:22px 0 0; max-width:54ch; font-family:var(--am-text); font-size:clamp(1.06rem,1.35vw,1.22rem); line-height:1.65; color:#2B3548; }
+.ps-open__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.ps-btn{ display:inline-flex; align-items:center; gap:12px; padding:16px 26px 14px; background:var(--am-navy); color:var(--am-ivory); font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; }
+.ps-btn:hover{ background:var(--am-deep); }
+.ps-btn--line{ background:transparent; color:var(--am-navy); box-shadow:inset 0 0 0 1px var(--am-navy); }
+.ps-btn--line:hover{ background:var(--am-navy); color:var(--am-ivory); }
+.ps-open__art{ margin:0; position:relative; }
+.ps-open__art img{ display:block; width:100%; height:auto; filter:drop-shadow(0 30px 30px rgba(10,34,64,.18)); }
+.ps-open__art figcaption{ margin:6px 0 0 9%; font-family:var(--am-text); font-style:italic; font-size:.95rem; color:var(--am-mut); }
+/* the creed: the Preamble and the seven standards */
+.ps-creed{ background:var(--am-grain),var(--am-paper); }
+.ps-creed__in{ max-width:1336px; margin:0 auto; padding:clamp(44px,6vw,84px) clamp(16px,4vw,48px); }
+.ps-creed blockquote{ max-width:900px; margin:0 auto; text-align:center; }
+.ps-creed blockquote p{ margin:0; font-family:var(--am-text); font-style:italic; font-size:clamp(1.25rem,2.3vw,1.85rem); line-height:1.45; color:var(--am-navy); }
+.ps-creed blockquote p b{ font-style:normal; font-weight:400; font-family:var(--am-serif); font-size:1.12em; }
+.ps-creed cite{ display:block; margin-top:16px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-style:normal; font-size:.74rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--am-red); }
+.ps-creed cite a{ color:inherit; text-underline-offset:3px; }
+.ps-orn{ display:flex; align-items:center; justify-content:center; gap:16px; margin:clamp(34px,4vw,52px) auto; color:var(--am-red); font-size:.9rem; }
+.ps-orn::before,.ps-orn::after{ content:""; width:min(160px,28vw); height:3px; border-top:1px solid rgba(10,49,97,.45); border-bottom:1px solid rgba(10,49,97,.45); }
+main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.3rem); color:var(--am-navy); max-width:22ch; }
+.ps-creed__sub{ margin:14px auto 0; max-width:60ch; text-align:center; font-size:1.08rem; line-height:1.6; color:var(--am-mut); }
+.ps-seven{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:clamp(28px,4vw,48px) 0 0; padding:0; list-style:none; border-top:1px solid rgba(10,49,97,.3); border-bottom:1px solid rgba(10,49,97,.3); }
+.ps-seven li{ padding:26px 18px 24px; border-left:1px solid rgba(10,49,97,.16); text-align:center; }
+.ps-seven li:first-child{ border-left:0; }
+.ps-seven__n{ display:block; font-family:var(--am-text); font-size:1rem; color:var(--am-red); letter-spacing:.06em; }
+.ps-seven__t{ display:block; margin-top:8px; font-family:var(--am-serif); font-size:1.65rem; line-height:1.05; color:var(--am-navy); }
+.ps-seven__d{ display:block; margin-top:10px; font-size:.98rem; line-height:1.45; color:var(--am-mut); }
+@media (max-width:1100px){ .ps-seven{ grid-template-columns:repeat(4,minmax(0,1fr)); } .ps-seven li:nth-child(5){ border-left:0; } .ps-seven li:nth-child(n+5){ border-top:1px solid rgba(10,49,97,.16); } }
+@media (max-width:760px){
+  .ps-open__in{ grid-template-columns:1fr; padding-top:30px; }
+  .ps-open__art{ order:-1; max-width:440px; }
+  .ps-kick{ font-size:.68rem; letter-spacing:.22em; margin-bottom:14px; }
+  .ps-seven{ grid-template-columns:1fr 1fr; }
+  .ps-seven li{ padding:20px 12px; border-left:0; border-top:1px solid rgba(10,49,97,.16); }
+  .ps-seven li:nth-child(even){ border-left:1px solid rgba(10,49,97,.16); }
+  .ps-seven li:first-child,.ps-seven li:nth-child(2){ border-top:0; }
+  .ps-seven li:last-child{ grid-column:1 / -1; border-left:0; }
+  .ps-seven__t{ font-size:1.4rem; }
+}
+'''
+
+
 SCRIPT = r'''
 (function(){
   /* other websites open in a new tab; the menus close on a click outside or Escape */
@@ -340,6 +468,11 @@ def font_css():
             if not (OUT / 'assets' / 'fonts' / f).exists():
                 sys.exit('missing font sites/perfectstates/assets/fonts/%s' % f)
             out.append("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url('/assets/fonts/%s') format('woff2')}" % (fam, w, f))
+    for fam, folder, w, style in SERIF_FONTS:
+        f = '%s-latin-%d-%s.woff2' % (folder, w, style)
+        if not (OUT / 'assets' / 'fonts' / f).exists():
+            sys.exit('missing font sites/perfectstates/assets/fonts/%s' % f)
+        out.append("@font-face{font-family:'%s';font-style:%s;font-weight:%d;font-display:swap;src:url('/assets/fonts/%s') format('woff2')}" % (fam, style, w, f))
     return '\n'.join(out)
 
 
@@ -349,8 +482,9 @@ def header(states):
     plain = ''.join('<li><a href="/%s/">%s</a></li>' % (s, ent(n)) for s, n in states)
     return '''<a class="ps-skip" href="#main">Skip to the page</a>
 <header class="ps-hd">
+  <div class="ps-ribbon" aria-hidden="true"></div>
   <div class="ps-hd__in">
-    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span></span></a>
+    <a class="ps-brand" href="/" aria-label="Perfect States, home">%s<span class="ps-brand__w"><span class="ps-brand__t">Perfect States</span><span class="ps-brand__s">Est. 2026 &middot; New York</span></span></a>
     <nav class="ps-nav" aria-label="Perfect States">
       <a class="ps-only-laptop" href="/#pnus-list">The 50 states</a>
       <details class="ps-drop ps-only-laptop">
@@ -417,6 +551,10 @@ def signup(h='h2'):
 
 def footer(states):
     return '''<footer class="ps-ft">
+  <div class="ps-ft__motto">
+    <p class="ps-ft__stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+    <p class="ps-ft__line">A more perfect Union, one state at a time.</p>
+  </div>
   <div class="ps-ft__in">
     <div class="ps-ft__b">
       <a class="ps-ft__brand" href="/">%s Perfect States</a>
@@ -464,12 +602,14 @@ def document(path, title, desc, body, states):
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0A3161">
+<meta name="theme-color" content="#0A2240">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com">
 <style>
+%s
 %s
 %s
 </style>
@@ -485,7 +625,7 @@ def document(path, title, desc, body, states):
 <script>%s</script>
 </body>
 </html>
-''' % (ent(title), ent(desc), url, ent(title), ent(desc), url, font_css(), CHROME.strip(), ld, header(states), body, signup(), footer(states), SCRIPT.strip())
+''' % (ent(title), ent(desc), url, ent(title), ent(desc), url, font_css(), CHROME.strip(), AMERICANA.strip(), ld, header(states), body, signup(), footer(states), SCRIPT.strip())
 
 
 def strip_banner(page):
@@ -537,6 +677,47 @@ def about():
   <p>Perfect States is a subsidiary of Perfect Nations LLC. <a href="%s/">Perfect Nations</a> works with nations around the world on the same the BASE standards.</p>
   <div class="ps-about__ctas"><a class="ps-404__b" href="/">See all 50 states</a> <a class="ps-404__b ps-404__b--line" href="/contact/">Contact Perfect States</a></div>
 </section>''' % (PN, PN)
+
+
+# The home page opening (Preeti Sinha, Founder, 12 Dec 2026: Americana): the flag and the promise, then the creed, the
+# Preamble of the Constitution and the seven standards, before the map of the fifty states.
+SEVEN = [('I', 'Food', 'Good food on every table, every day.'),
+         ('II', 'Water', 'Clean, safe water from every tap.'),
+         ('III', 'Shelter', 'A safe and decent home for every family.'),
+         ('IV', 'Energy', 'Heat in winter, light at night, power to work.'),
+         ('V', 'Education', 'A good school for every child.'),
+         ('VI', 'Health', 'Care close to home, when it is needed.'),
+         ('VII', 'Livelihood', 'Honest work that pays a decent living.')]
+PREAMBLE = 'https://www.archives.gov/founding-docs/constitution-transcript'
+
+
+def opening():
+    seven = ''.join('<li><span class="ps-seven__n">%s</span><span class="ps-seven__t">%s</span><span class="ps-seven__d">%s</span></li>' % s
+                    for s in SEVEN)
+    return '''<section class="ps-open" aria-labelledby="ps-open-h">
+  <div class="ps-open__in">
+    <div class="ps-open__t">
+      <p class="ps-kick">Fifty states &middot; One promise</p>
+      <h1 id="ps-open-h">A good life, within reach of <em>every</em> American.</h1>
+      <p class="ps-open__lead">From the harbors of Maine to the ranch country of Texas, from the farms of Iowa to the Pacific coast, families work for the same things: food on the table, clean water, a safe home, heat and light, a good school, care when they are sick, and honest work that pays. Perfect States shows, state by state, how each of the fifty can secure them for everyone who lives there.</p>
+      <div class="ps-open__ctas"><a class="ps-btn" href="#pnus-list">Find your state</a><a class="ps-btn ps-btn--line" href="/about/">Our story</a></div>
+    </div>
+    <figure class="ps-open__art"><img src="/assets/ps-flag.svg" alt="The flag of the United States on a wooden pole" width="900" height="640" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
+  </div>
+</section>
+<section class="ps-creed" aria-labelledby="ps-creed-h">
+  <div class="ps-creed__in">
+    <blockquote>
+      <p>&ldquo;<b>We the People</b> of the United States, in Order to form a more perfect Union, &hellip; promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity &hellip;&rdquo;</p>
+      <cite><a href="%s">The Preamble to the Constitution of the United States, 1787</a></cite>
+    </blockquote>
+    <p class="ps-orn" aria-hidden="true">&#9733;</p>
+    <h2 id="ps-creed-h">Seven basic standards of living, for every American.</h2>
+    <p class="ps-creed__sub">The same seven, in every one of the fifty states. Each blueprint shows where its residents stand on each one, and the steps that would secure all seven for everyone.</p>
+    <ol class="ps-seven">%s</ol>
+  </div>
+</section>
+''' % (PREAMBLE, seven)
 
 
 CONTACT_TO = 'contact@perfectstates.com'
@@ -738,6 +919,9 @@ def main():
               '<select id="ps-pick-s" name="state"><option value="">Choose a state</option>%s</select>'
               '<button type="submit">Open</button></div></form>\n      ' % opts)
     home = home.replace('<p class="pnfx-openk">', picker + '<p class="pnfx-openk">', 1)
+    # the opening carries the page's h1; the map band is headed The fifty states
+    home = home.replace('<h1 class="pnus-h1" id="pnus-h1">Perfect States</h1>', '<h2 class="pnus-h1" id="pnus-h1">The fifty states</h2>', 1)
+    home = opening() + home
     write('index.html', document('/', 'Perfect States | The BASE standards for every American',
                                  'What each of the 50 American states owns, what the BASE standards cost for every resident, '
                                  'and the steps that secure them. A Perfect Nations platform.', home, states))
@@ -772,6 +956,7 @@ def main():
     write('favicon.svg', LOGO)
     write('assets/ps-logo.svg', LOGO)
     write('assets/ps-mark.svg', MARK)
+    write('assets/ps-flag.svg', (ROOT / 'tools' / 'perfect_states_flag.svg').read_text(encoding='utf-8'))
     write('.htaccess', '''# perfectstates.com (built by tools/build_perfect_states_site.py; never edit by hand)
 Options -Indexes
 DirectoryIndex index.html
