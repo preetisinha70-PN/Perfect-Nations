@@ -5,6 +5,11 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.2 (12 Dec 2026, Preeti Sinha, Founder and Chief Designer: "On state of nations move op-ed to after analysis and use
+  same format as on homepage"): The Founder's Op-Ed, directly after Perfect Nations Analysis (v13.1), now takes the
+  homepage's own format: the ink nameplate, the head and pull quote beside the piece in two columns on laptops, and Read
+  the whole Op-Ed, Write an op-ed and See the Hotspots. Its style, page and script are read from
+  pages/home-founders-note.html, so the two never differ; only its frame is the State of Nations column.
 v13.1 (12 Dec 2026, Preeti Sinha, Founder and Chief Designer: "On state of nations I don't see op-ed yet. It should come
   after analysis."): The Founder's Op-Ed moves up, directly after Perfect Nations Analysis and before The Perfect
   Nations(R) Wire, so it is seen without scrolling past the whole wire.
@@ -1008,24 +1013,9 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   #pn-son .sn-mh__sub span{ display:none; }
 }
 
-/* ===== v13.0: THE FOUNDER'S OP-ED, after the Wire ===== */
-#pn-son .sn-op{ margin:30px 0 0; padding:22px clamp(14px,2.2vw,28px) 20px; background:#FBF7EC; border-top:3px double #14110C; border-bottom:1px solid #14110C; }
-#pn-son .sn-op__k{ margin:0; text-align:center; font-family:var(--hd); font-size:.7rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:#8A3A22; }
-#pn-son .sn-op__k span{ color:#6B6250; }
-#pn-son h2.sn-op__h{ margin:8px 0 0; text-align:center; font-family:Georgia,"Times New Roman",serif !important; font-weight:700; font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.04; letter-spacing:-.01em; color:#14110C !important; text-transform:none !important; }
-#pn-son .sn-op__s{ max-width:760px; margin:8px auto 0; text-align:center; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:1.08rem; line-height:1.45; color:#4A4436; }
-#pn-son .sn-op__by{ margin:10px 0 0; text-align:center; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#14110C; }
-#pn-son .sn-op__by small{ font-size:.68rem; color:#6B6250; letter-spacing:.12em; }
-#pn-son .sn-op__body{ max-width:760px; margin:14px auto 0; font-family:Georgia,"Times New Roman",serif; font-size:1.04rem; line-height:1.62; color:#2A2620; }
-#pn-son .sn-op__body.is-shut{ max-height:12.5em; overflow:hidden; position:relative; }
-#pn-son .sn-op__body.is-shut::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:4.5em; background:linear-gradient(180deg,rgba(251,247,236,0),#FBF7EC); }
-#pn-son .sn-op__body p{ margin:0 0 12px; }
-#pn-son .sn-op__body b{ font-family:var(--hd); font-size:1.1rem; letter-spacing:.02em; color:#14110C; }
-#pn-son .sn-op__body .fn-first::first-letter{ float:left; font-family:Georgia,serif; font-weight:700; font-size:3.4rem; line-height:.82; margin:6px 8px 0 0; color:#8A3A22; }
-#pn-son .sn-op__body .fn-close{ font-family:var(--hd); font-size:1.4rem; font-weight:700; color:#14110C; }
-#pn-son .sn-op__body .fn-src{ font-size:.82rem; color:#6B6250; }
-#pn-son .sn-op__body .fn-src a{ color:#6B6250; }
-#pn-son .sn-op__acts{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px 0 0; }
+/* ===== v13.2: THE FOUNDER'S OP-ED, after Perfect Nations Analysis, in the homepage's format ===== */
+#pn-son .sn-op{ margin:30px 0 0; }
+@media (max-width:600px){ #pn-son .sn-op{ margin-top:22px; } }
 
 /* ===== v13.0: SOLUTIONS IN DESIGN, in Earthrise green, from No. 1 ===== */
 #pn-son .sn-sd{ margin:30px calc(-1 * clamp(14px,2.2vw,28px)) 0; padding:22px clamp(14px,2.2vw,28px) 24px; background:radial-gradient(90% 80% at 85% 0%, #145560 0%, #0B3D45 50%, #093239 100%); color:#EAF3F1; }
@@ -1116,7 +1106,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <button type="button" class="sn-more sn-more--line" id="snDMore" hidden>All the analyses</button>
         </aside>
       </div>
-      <section class="sn-op" id="op-ed" aria-labelledby="sn-op-h">
+      <section class="sn-op" id="op-ed" aria-labelledby="fn-title">
 <!--pn:oped-->
       </section>
       <div class="sn-bar">
