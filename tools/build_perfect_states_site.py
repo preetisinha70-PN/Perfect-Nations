@@ -334,8 +334,31 @@ main .ps-open h1 em{ font-family:var(--am-text); font-style:italic; color:var(--
 .ps-btn--line{ background:transparent; color:var(--am-navy); box-shadow:inset 0 0 0 1px var(--am-navy); }
 .ps-btn--line:hover{ background:var(--am-navy); color:var(--am-ivory); }
 .ps-open__art{ margin:0; position:relative; }
-.ps-open__art img{ display:block; width:100%; height:auto; filter:drop-shadow(0 30px 30px rgba(10,34,64,.18)); }
-.ps-open__art figcaption{ margin:6px 0 0 9%; font-family:var(--am-text); font-style:italic; font-size:.95rem; color:var(--am-mut); }
+.ps-open__art img{ display:block; width:100%; height:auto; box-shadow:0 0 0 1px rgba(10,49,97,.16),0 30px 40px -28px rgba(10,34,64,.55); }
+.ps-open__art figcaption{ margin:10px 0 0; font-family:var(--am-text); font-style:italic; font-size:.95rem; color:var(--am-mut); }
+/* the story bands: a full-width photograph with one line about the seven standards */
+.ps-band{ position:relative; overflow:hidden; min-height:clamp(420px,62vh,640px); display:flex; align-items:flex-end; background:var(--am-deep); color:var(--am-ivory); }
+.ps-band picture,.ps-band img{ position:absolute; inset:0; width:100%; height:100%; }
+.ps-band img{ object-fit:cover; object-position:center 55%; }
+.ps-band::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,34,64,.86) 0%,rgba(10,34,64,.55) 38%,rgba(10,34,64,0) 70%),linear-gradient(0deg,rgba(10,34,64,.55) 0%,rgba(10,34,64,0) 45%); }
+.ps-band__in{ position:relative; z-index:1; width:100%; max-width:1336px; margin:0 auto; padding:clamp(40px,6vw,84px) clamp(16px,4vw,48px); }
+.ps-band__k{ display:flex; align-items:center; gap:12px; margin:0 0 14px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#F2B8C6; }
+.ps-band__k::before{ content:"\2605"; letter-spacing:0; }
+.ps-band__h{ margin:0; max-width:17ch; font-family:var(--am-serif); font-size:clamp(2rem,4.2vw,3.6rem); line-height:1.04; color:var(--am-ivory); text-wrap:balance; }
+.ps-band__p{ margin:18px 0 0; max-width:50ch; font-family:var(--am-text); font-size:clamp(1rem,1.3vw,1.15rem); line-height:1.6; color:rgba(245,239,226,.9); }
+main .ps-band + .pn-rule,main .pn-rule:has(+ .ps-band){ display:none !important; }
+.ps-band--family-table img{ object-position:center 60%; }
+.ps-band--prairie-barn img{ object-position:30% 60%; }
+@media (min-width:761px){
+  .ps-band--prairie-barn::after{ background:linear-gradient(270deg,rgba(10,34,64,.86) 0%,rgba(10,34,64,.55) 38%,rgba(10,34,64,0) 70%),linear-gradient(0deg,rgba(10,34,64,.55) 0%,rgba(10,34,64,0) 45%); }
+  .ps-band--prairie-barn .ps-band__in{ display:flex; flex-direction:column; align-items:flex-end; text-align:right; }
+  .ps-band--prairie-barn .ps-band__k{ flex-direction:row-reverse; }
+}
+@media (max-width:760px){
+  .ps-band{ min-height:520px; }
+  .ps-band::after{ background:linear-gradient(0deg,rgba(10,34,64,.92) 0%,rgba(10,34,64,.6) 48%,rgba(10,34,64,.05) 78%); }
+  .ps-band--main-street img{ object-position:58% 50%; }
+}
 /* the creed: the Preamble and the seven standards */
 .ps-creed{ background:var(--am-grain),var(--am-paper); }
 .ps-creed__in{ max-width:1336px; margin:0 auto; padding:clamp(44px,6vw,84px) clamp(16px,4vw,48px); }
@@ -702,7 +725,7 @@ def opening():
       <p class="ps-open__lead">From the harbors of Maine to the ranch country of Texas, from the farms of Iowa to the Pacific coast, families work for the same things: food on the table, clean water, a safe home, heat and light, a good school, care when they are sick, and honest work that pays. Perfect States shows, state by state, how each of the fifty can secure them for everyone who lives there.</p>
       <div class="ps-open__ctas"><a class="ps-btn" href="#pnus-list">Find your state</a><a class="ps-btn ps-btn--line" href="/about/">Our story</a></div>
     </div>
-    <figure class="ps-open__art"><img src="/assets/ps-flag.svg" alt="The flag of the United States on a wooden pole" width="900" height="640" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
+    <figure class="ps-open__art"><img src="/assets/photos/porch-flag-1400.webp" srcset="/assets/photos/porch-flag-800.webp 800w, /assets/photos/porch-flag-1400.webp 1400w" sizes="(max-width:760px) 92vw, 48vw" alt="The flag of the United States hanging from a farmhouse porch over a wheat field at sunset" width="1400" height="1050" fetchpriority="high"><figcaption>Fifty stars, one for every state.</figcaption></figure>
   </div>
 </section>
 <section class="ps-creed" aria-labelledby="ps-creed-h">
@@ -718,6 +741,39 @@ def opening():
   </div>
 </section>
 ''' % (PREAMBLE, seven)
+
+
+# The story bands (Preeti Sinha, Founder, 12 Dec 2026: photographs made in Canva for the Americana home page). Three
+# full-width photographs, each with one short line about the seven standards. The files are kept in the repository in
+# sites/perfectstates/assets/photos (WebP, 1000 and 2000 pixels wide; the porch flag 800 and 1400), like the fonts.
+PHOTOS = ['porch-flag-800.webp', 'porch-flag-1400.webp'] + ['%s-%d.webp' % (n, w) for n in ('main-street', 'family-table', 'prairie-barn') for w in (1000, 2000)]
+BANDS = {
+    'main-street': ('Every town in America',
+                    'The same seven standards, on every Main Street.',
+                    'Food, water, a safe home, energy, a good school, care close to home and honest work. Every town asks for the same seven, and every state can secure them.',
+                    'A small-town Main Street at dusk, with lit shop windows and street lamps'),
+    'family-table': ('Around the table',
+                     'Good food on every table, and a decent living to pay for it.',
+                     'A good life starts at home: a meal shared, a roof overhead, a job that pays. Each blueprint shows how close a state is to securing all seven for every family.',
+                     'A family passing bread and a water jug across a table set with a checked cloth'),
+    'prairie-barn': ('From the land',
+                     'Each state already holds what it needs.',
+                     'Land, water, energy and the people who work them. The blueprints show, state by state, how they can secure the seven standards for everyone who lives there.',
+                     'A red barn and a windmill on the open prairie at sunrise, with a dirt road and a wire fence'),
+}
+
+
+def band(key):
+    k, h, p, alt = BANDS[key]
+    return '''<section class="ps-band ps-band--%s" aria-label="%s">
+  <picture><img src="/assets/photos/%s-2000.webp" srcset="/assets/photos/%s-1000.webp 1000w, /assets/photos/%s-2000.webp 2000w" sizes="100vw" alt="%s" width="2000" height="1125" loading="lazy" decoding="async"></picture>
+  <div class="ps-band__in">
+    <p class="ps-band__k">%s</p>
+    <p class="ps-band__h">%s</p>
+    <p class="ps-band__p">%s</p>
+  </div>
+</section>
+''' % (key, ent(k), key, key, key, ent(alt), ent(k), ent(h), ent(p))
 
 
 CONTACT_TO = 'contact@perfectstates.com'
@@ -921,7 +977,13 @@ def main():
     home = home.replace('<p class="pnfx-openk">', picker + '<p class="pnfx-openk">', 1)
     # the opening carries the page's h1; the map band is headed The fifty states
     home = home.replace('<h1 class="pnus-h1" id="pnus-h1">Perfect States</h1>', '<h2 class="pnus-h1" id="pnus-h1">The fifty states</h2>', 1)
-    home = opening() + home
+    for f in PHOTOS:
+        if not (OUT / 'assets' / 'photos' / f).exists():
+            sys.exit('missing photograph sites/perfectstates/assets/photos/%s' % f)
+    # the story bands: Main Street after the creed, the family table before How it works, the prairie before the close
+    home = home.replace('<section class="pnus-band pnus-how"', band('family-table') + '<section class="pnus-band pnus-how"', 1)
+    home = home.replace('<section class="pnus-band pnus-close"', band('prairie-barn') + '<section class="pnus-band pnus-close"', 1)
+    home = opening() + band('main-street') + home
     write('index.html', document('/', 'Perfect States | The BASE standards for every American',
                                  'What each of the 50 American states owns, what the BASE standards cost for every resident, '
                                  'and the steps that secure them. A Perfect Nations platform.', home, states))
@@ -970,7 +1032,7 @@ RewriteCond %{HTTP_HOST} ^www\\.perfectstates\\.com$ [NC]
 RewriteRule ^ https://perfectstates.com%{REQUEST_URI} [L,R=301]
 </IfModule>
 <IfModule mod_headers.c>
-<FilesMatch "\\.(woff2|svg)$">
+<FilesMatch "\\.(woff2|svg|webp)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 <FilesMatch "\\.html$">
