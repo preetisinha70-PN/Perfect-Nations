@@ -1,5 +1,8 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v24.2 EARTHRISE - 2026-12-11
+PERFECT NATIONS - CUSTOM HEADER - v24.3 EARTHRISE - 2026-12-12
+v24.3 (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026, on the homepage Wire band: "In headline fix the R which is in
+  a terrible position"): the theme raises every sup by half its size (position:relative; top:-.5em), on top of the
+  raise the mark already has, so (R) still sat in the line above. Each sup.pn-reg now cancels that (top:0), on every page.
 v24.2 (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "under the story, put Design Studio first, Blueprint second.
   Hotspots third and solutions fourth ... you can leave State of the Nations under Solutions ... Remove the subsidiaries
   from the header ... make a heading, join the community, and put ... An account, about, contact under there subscribe"):
@@ -267,7 +270,7 @@ body.admin-bar .pn-hd__panel{ padding-top:136px; }
 }
 .pn-hd__brand:hover .pn-hd__word{ color:#F0D68F; }
 .pn-hd__word .pn-hd__reg{ font-size:.42em; letter-spacing:0; margin-left:2px; vertical-align:super; line-height:0; }
-sup.pn-reg{ font-size:.5em !important; font-weight:inherit; letter-spacing:0 !important; margin-left:.06em; vertical-align:super !important; line-height:0 !important; text-decoration:none; }
+sup.pn-reg{ font-size:.5em !important; font-weight:inherit; letter-spacing:0 !important; margin-left:.06em; vertical-align:super !important; line-height:0 !important; text-decoration:none;  position:relative !important; top:0 !important; }
 /* v24.1: Barlow's own (R) is already small and raised to the cap height, so it keeps the font size and the baseline */
 sup.pn-reg.pn-reg--b{ font-size:1em !important; vertical-align:baseline !important; margin-left:.03em; }
 .pn-hd__br{ display:none; }
