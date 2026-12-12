@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+<title id="t">Lignum vitae, the national flower of Jamaica, engraved in gold on deep teal</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#14606F"/><stop offset="1" stop-color="#0B3D45"/></radialGradient>
+</defs>
+<circle cx="120" cy="120" r="120" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="111" fill="none" stroke="#E3C258" stroke-opacity=".55" stroke-width="1.5"/>
+<defs><path id="p" d="M0-6C-12-12-19-30-12-41C-6-48 6-48 12-41C19-30 12-12 0-6Z"/><path id="lf" d="M0 0C-8-6-8-20 0-26C8-20 8-6 0 0Z"/>
+<g id="f" fill="#E3C258" stroke="#0B3D45" stroke-width="1.6"><use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/><circle r="8"/><path d="M0-8V-26M0-8L-10-24M0-8L10-24M-7-4L-24-11M7-4L24-11M-5 6L-17 20M5 6L17 20" fill="none" stroke-width="1.4"/></g>
+<g id="cl" fill="#E3C258" stroke="#0B3D45" stroke-width="1.4"><use href="#lf" transform="rotate(-55)"/><use href="#lf" transform="rotate(55)"/><use href="#lf" transform="translate(0 -16) rotate(-50)"/><use href="#lf" transform="translate(0 -16) rotate(50)"/></g></defs>
+<g fill="none" stroke="#E3C258" stroke-width="3" stroke-linecap="round">
+<path d="M66 206C86 180 104 156 116 128M96 168C118 166 140 160 162 146M108 150C88 146 72 136 62 120M150 154C160 164 168 172 176 180"/>
+</g>
+<use href="#cl" transform="translate(132 164) rotate(80)"/>
+<use href="#cl" transform="translate(80 140) rotate(-60)"/>
+<use href="#cl" transform="translate(84 186) rotate(-150)"/>
+<g fill="#E3C258" stroke="#0B3D45" stroke-width="1.4">
+<path d="M176 180C164 184 160 198 170 206C174 202 178 202 182 206C192 198 188 184 176 180Z"/>
+<path d="M176 180C176 190 176 198 176 204" fill="none"/>
+</g>
+<use href="#f" transform="translate(120 104) scale(1.12)"/>
+<use href="#f" transform="translate(176 104) scale(.58)"/>
+<use href="#f" transform="translate(62 98) scale(.52)"/>
+</svg>
