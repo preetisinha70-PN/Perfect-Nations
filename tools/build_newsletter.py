@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.8 (13 Dec 2026), Preeti Sinha, Founder and Chief Designer: "You make this section of explaining a product slightly shorter
+and compact. And I want you to move the analysis and the op-ed on the newsletter to after the Perfect Nations Wire. And
+put the analysis in Earthrise and the op-ed in the same format as on the homepage." (1) The Instrument, Explained is
+shorter and compact: the explanation 50 words at most (was 70), three steps at most (was four), each 25 words or fewer
+(was 35); a smaller term (22 px), smaller numbered circles and tighter spacing. (2) The Analysis and the Founder's Op-Ed
+come directly after the Perfect Nations(R) Wire, before The Instrument, Explained. (3) The Analysis sits in a deep
+Earthrise panel, as Perfect Nations Analysis does on State of Nations: ivory type, the pull quote in gold, a gold button.
+(4) The Op-Ed takes the homepage's format: the ink nameplate "The Founder's Op-Ed" between "By Perfect Nations" and
+"Every week, free to read", the lead line, the number and date, the title, the standfirst, the byline, the pull quote under
+a double rule, the opening paragraph with its drop cap, then Read the whole Op-Ed and Write an op-ed; one column, as on a
+phone. Its words are still read from pages/home-founders-note.html.
+
 v4.7 (12 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The op-Ed is also not in today's newsletter?" and, of
 State of Nations, "It should come after analysis." The Founder's Op-Ed of the week has its own section, directly after
 the Analysis: its number and date, the title (linking to /state-of-nations/#op-ed), the standfirst, the pull quote, the
@@ -153,7 +165,7 @@ SPEC.json holds the editorial choices of the day:
                "source": "the publisher", "url": "the page the quote is read on", "deal": 121},
      "thread": {"head": "a short headline", "text": "one paragraph, 110 words or fewer, only from the Deal Notes' facts",
                 "deals": [122, 124]},
-     "explainer": {"term": "Counter-guarantee", "text": "70 words or fewer, plain language", "deal": 130},
+     "explainer": {"term": "Counter-guarantee", "text": "50 words or fewer, plain language", "deal": 130},
      "coming": [{"date": "2026-12-10", "nation": "Kenya", "what": "one line", "source": "publisher", "url": "..."}],
      "banks": {"132": [["Lenders", "a bank the sources name"]]},  (optional: banks by role, where the Deal Note's terms lack them)
      "league": false,                  (optional: the League Table, out for now)
@@ -170,7 +182,7 @@ SPEC.json holds the editorial choices of the day:
      "headline": "What moved in development finance today",            (v4.0, optional)
      "know": 3,                        (v4.0: how many Wire deals become cards; the rest stay in columns)
      "number": {"figure": "1.5 million", "text": "one or two sentences", "deal": 81},   (v4.0, optional)
-     explainer.steps: [{"head": "Donors promise", "text": "..."}]     (v4.0, optional, up to four)
+     explainer.steps: [{"head": "Donors promise", "text": "25 words or fewer"}]  (v4.8: up to three)
      "chart": true, "chart_by": "type"}  (v4.0: the Wire in Numbers, by "type" or "region")
 
 Writes to OUTDIR:
@@ -356,9 +368,12 @@ def oped(d0):
     if not 0 <= (d0 - when).days < 7:
         return None
     by = grab(r'<p class="fn-by">(.*?)</p>')
+    role = grab(r'<p class="fn-by">.*?<small>(.*?)</small>')
     return {'no': int(m.group(1)), 'date': '%d %s %d' % (when.day, m.group(3), when.year), 'title': title,
             'stand': grab(r'<p class="fn-stand">(.*?)</p>'), 'pull': grab(r'<p class="fn-pull">(.*?)</p>'),
-            'by': by.replace(' Founder and Chief Designer', ', Founder and Chief Designer', 1)}
+            'by': by.replace(' Founder and Chief Designer', ', Founder and Chief Designer', 1),
+            'name': by[:-len(role)].strip() if role and by.endswith(role) else by, 'role': role,
+            'line': grab(r'<p class="fn-lead-line">(.*?)</p>'), 'first': grab(r'<p class="fn-first">(.*?)</p>')}
 
 
 def check_spec(spec):
@@ -379,8 +394,8 @@ def check_spec(spec):
     if t and words(t.get('text', '')) > 110:
         sys.exit('The Thread: %d words; 110 at most.' % words(t['text']))
     x = spec.get('explainer')
-    if x and words(x.get('text', '')) > 70:
-        sys.exit('The Instrument, explained: %d words; 70 at most.' % words(x['text']))
+    if x and words(x.get('text', '')) > 50:
+        sys.exit('The Instrument, Explained: %d words; 50 at most (v4.8: shorter and compact).' % words(x['text']))
     q = spec.get('quiz')
     if q:
         opts = q.get('options') or []
@@ -632,7 +647,7 @@ def wire_counts(data, year, by='type', top=8):
 
 def check_v4(spec, by):
     """v4.0: the new parts are drawn only from the Deal Notes: the Number must appear, as written, in its Deal Note; an
-    explainer's steps are at most four, each with a head and 35 words or fewer."""
+    explainer's steps are at most three, each with a head and 25 words or fewer (v4.8; were four and 35)."""
     nb = spec.get('number')
     if nb:
         if not nb.get('figure') or not nb.get('deal') or not nb.get('text'):
@@ -648,11 +663,11 @@ def check_v4(spec, by):
             sys.exit('The Number: %d words; 40 at most.' % words(nb['text']))
     x = spec.get('explainer') or {}
     st = x.get('steps') or []
-    if len(st) > 4:
-        sys.exit('The Instrument, Explained: four steps at most.')
+    if len(st) > 3:
+        sys.exit('The Instrument, Explained: three steps at most.')
     for s in st:
-        if not s.get('head') or not s.get('text') or words(s['text']) > 35:
-            sys.exit('The Instrument, Explained: each step needs a head and 35 words or fewer.')
+        if not s.get('head') or not s.get('text') or words(s['text']) > 25:
+            sys.exit('The Instrument, Explained: each step needs a head and 25 words or fewer.')
 
 
 def body(spec, map_src=None):
@@ -831,27 +846,93 @@ def body(spec, map_src=None):
                            SERIF, INK, e(href(d)), INK, e(d['title']), SANS, TD, e(u), TD, e(nm), e(href(d)), EARTH, banks_line(d, data, spec, 13)))
         B.append(card(tbl('', ''.join(rows)), pad='6px 16px'))
 
+    # ---- v4.8: the Analysis, in Earthrise, directly after the Wire (as Perfect Nations Analysis on State of Nations) -----
+    if spec.get('analysis'):
+        n += 1
+        a = an[int(spec['analysis'])]
+        c = [eyebrow(n, 'Perfect Nations Analysis', IVORY, GOLD, GOLD),
+             '<p style="margin:0 0 8px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#BFD6D1">Analysis No. %d &middot; %s</p>'
+             % (CAPS, int(a['an']), e(a.get('nation', ''))),
+             '<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:23px;line-height:1.18;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+             % (SERIF, IVORY, e(href(a)), IVORY, e(a['title'])),
+             '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:#DCE7E4">%s</p>' % (SERIF, e(a['standfirst']))]
+        if a.get('kick'):
+            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid #2F6670;font-family:%s;font-size:19px;line-height:1.35;font-style:italic;color:%s">'
+                     '&ldquo;%s&rdquo;</p>' % (SERIF, GOLD, e(a['kick'].rstrip('.')) + '.'))
+        c.append(button('Read the Analysis', href(a), 'gold'))
+        B.append(double_rule())
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s;border-top:4px solid %s">'
+                 '<tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
+
+    # ---- v4.8: the Founder's Op-Ed, in the homepage's format: the ink nameplate, then the page in one column ----------
+    if op:
+        n += 1
+        url = SON + '#op-ed'
+        NP, INK2, INK3, TC = '#F3EBD8', '#2E2A22', '#6B6250', '#8A3A22'
+        cap = 'margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6CDB8' % CAPS
+        mast = ('<tr><td align="center" style="background:%s;padding:9px 14px 10px">'
+                '<p style="%s"><span style="color:%s">%s</span> &middot; By Perfect Nations</p>'
+                '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; The Founder&#8217;s Op-Ed &nbsp;&#9671;</p>'
+                '<p style="%s">Every week &middot; free to read</p>'
+                '</td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
+        c = []
+        if op.get('line'):
+            c.append('<p style="margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid %s;text-align:center;font-family:%s;font-size:14px;line-height:1.4;font-style:italic;color:%s">%s</p>'
+                     % (INK, SERIF, INK3, e(op['line'])))
+        c.append('<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:%s">The Founder&#8217;s Op-Ed '
+                 '<span style="color:%s">&middot; No. %d &middot; %s</span></p>' % (CAPS, TC, INK3, op['no'], e(op['date'])))
+        c.append('<p class="pn-h2" style="margin:8px 0 0;font-family:%s;font-size:28px;line-height:1.06;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                 % (SERIF, INK, e(url), INK, e(op['title'])))
+        if op['stand']:
+            c.append('<p style="margin:10px 0 0;font-family:%s;font-size:17px;line-height:1.42;font-style:italic;color:%s">%s</p>' % (SERIF, INK2, e(op['stand'])))
+        if op.get('name'):
+            c.append('<p style="margin:14px 0 0;padding:10px 0 0;border-top:1px solid #C9BFA9;font-family:%s;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+                     '<span style="color:%s">&#9670;</span>&nbsp; %s &nbsp;<span style="font-size:12px;letter-spacing:.1em;color:%s">%s</span></p>'
+                     % (CAPS, INK, TC, e(op['name']), INK3, e(op.get('role', ''))))
+        if op['pull']:
+            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:3px double %s;font-family:%s;font-size:20px;line-height:1.22;font-weight:700;color:%s">'
+                     '<span style="display:block;font-size:40px;line-height:.7;height:20px;color:%s">&ldquo;</span>%s</p>' % (INK, SERIF, INK, TC, e(op['pull'])))
+        if op.get('first'):
+            t = op['first']
+            c.append('<p style="margin:16px 0 0;padding:14px 0 0;border-top:1px solid #C9BFA9;font-family:%s;font-size:16px;line-height:1.6;color:%s">'
+                     '<span style="float:left;font-family:%s;font-size:54px;line-height:44px;font-weight:700;margin:4px 8px 0 0;color:%s">%s</span>%s</p>'
+                     % (SERIF, INK2, SERIF, TC, e(t[0]), e(t[1:])))
+        act = ('display:inline-block;margin:0 8px 8px 0;padding:11px 16px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;'
+               'text-transform:uppercase;text-decoration:none;color:%s;' % (CAPS, INK))
+        foot = ('<p style="margin:14px 0 0;line-height:1">'
+                '<a href="%s" style="%sbackground:%s;border:1px solid %s">Read the whole Op-Ed &rarr;</a>'
+                '<a href="%s" style="%sborder:1px solid %s">Write an op-ed</a></p>'
+                % (e(url), act, GOLD, GOLD, e(SITE + '/contact/?about=op-ed'), act, INK))
+        c.append('<div style="clear:both;margin:16px 0 0;border-top:1px solid %s;font-size:0;line-height:0">&nbsp;</div>' % INK)
+        c.append(foot)
+        B.append(double_rule())
+        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s"><tr><td style="padding:5px">'
+                 '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s;background:%s">%s'
+                 '<tr><td class="pn-card" style="padding:16px 20px 18px">%s</td></tr></table></td></tr></table>'
+                 % (NP, INK, INK, NP, mast, ''.join(c)))
+
     # ---- IV. the instrument, explained: the Brief's deal explainer, in numbered steps -----------------------------------
     x = spec.get('explainer')
     if x:
         n += 1
         seen = by.get(int(x['deal'])) if x.get('deal') else None
         B.append(double_rule())
-        c = [eyebrow(n, 'The Instrument, Explained', EARTH, MONEY, EARTH), h2(e(x['term']), INK, 27)]
-        c.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(x['text'])))
+        c = [eyebrow(n, 'The Instrument, Explained', EARTH, MONEY, EARTH),
+             '<p class="pn-h3" style="margin:0 0 8px;font-family:%s;font-size:22px;line-height:1.15;font-weight:700;color:%s">%s</p>' % (SERIF, INK, e(x['term']))]
+        c.append('<p style="margin:0;font-family:%s;font-size:15px;line-height:1.5;color:%s">%s</p>' % (SERIF, INK, e(x['text'])))
         for i, s in enumerate(x.get('steps') or []):
-            c.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr>'
-                     '<td width="44" valign="top" style="width:44px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-                     '<td align="center" valign="middle" width="34" height="34" style="width:34px;height:34px;background:%s;border-radius:50%%;font-family:%s;font-size:17px;font-weight:700;color:%s">%d</td>'
-                     '</tr></table></td><td valign="top"><p style="margin:2px 0 2px;font-family:%s;font-size:16px;font-weight:700;color:%s">%s</p>'
-                     '<p style="margin:0;font-family:%s;font-size:15px;line-height:1.55;color:%s">%s</p></td></tr></table>'
-                     % (EARTH if i else BLUE, SERIF, IVORY, i + 1, SANS, INK, e(s['head']), SERIF, TM, e(s['text'])))
+            c.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0"><tr>'
+                     '<td width="34" valign="top" style="width:34px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+                     '<td align="center" valign="middle" width="24" height="24" style="width:24px;height:24px;background:%s;border-radius:50%%;font-family:%s;font-size:13px;font-weight:700;color:%s">%d</td>'
+                     '</tr></table></td><td valign="top"><p style="margin:1px 0 1px;font-family:%s;font-size:15px;line-height:1.3;font-weight:700;color:%s">%s</p>'
+                     '<p style="margin:0;font-family:%s;font-size:14px;line-height:1.45;color:%s">%s</p></td></tr></table>'
+                     % (EARTH if i else BLUE, SANS, IVORY, i + 1, SANS, INK, e(s['head']), SERIF, TM, e(s['text'])))
         if seen:
-            c.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;background:%s;border:1px solid %s"><tr><td style="padding:12px 16px">'
-                     '<p style="margin:0;font-family:%s;font-size:15px;line-height:1.5;color:%s"><strong style="font-family:%s;color:%s">Seen today.</strong> '
+            c.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;background:%s;border:1px solid %s"><tr><td style="padding:8px 12px">'
+                     '<p style="margin:0;font-family:%s;font-size:14px;line-height:1.45;color:%s"><strong style="font-family:%s;color:%s">Seen today.</strong> '
                      '<a href="%s" style="color:%s">%s</a></p></td></tr></table>'
                      % (CARD, HAIR, SERIF, INK, SANS, EARTH, e(href(seen)), INK, e(seen['title'])))
-        B.append(card(''.join(c), bg=TINT, border='#C9DAD5', pad='22px 24px'))
+        B.append(card(''.join(c), bg=TINT, border='#C9DAD5', pad='16px 18px'))
 
     # ---- V. the number of the day: one figure from one Deal Note, gold only when it is money ----------------------------
     nb = spec.get('number')
@@ -941,46 +1022,6 @@ def body(spec, map_src=None):
                       '<p style="margin:8px 0 0;font-family:%s;font-size:12px;font-style:italic;color:%s">The answer is at the foot of this edition.</p>'
                       % (SERIF, INK, e(q['q']), opts, SERIF, TD), EARTH, pad='16px 16px'))
 
-    # ---- IX. the analysis, in a double-ruled frame (the newspaper's leader) -------------------------------------------
-    if spec.get('analysis'):
-        n += 1
-        a = an[int(spec['analysis'])]
-        c = [eyebrow(n, 'The Analysis'),
-             '<p style="margin:0 0 8px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">Perfect Nations Analysis No. %d &middot; %s</p>'
-             % (CAPS, TD, int(a['an']), e(a.get('nation', ''))),
-             '<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:24px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-             % (SERIF, INK, e(href(a)), INK, e(a['title'])),
-             '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;color:%s">%s</p>' % (SERIF, INK, e(a['standfirst']))]
-        if a.get('kick'):
-            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid %s;text-align:center;font-family:%s;font-size:21px;line-height:1.35;font-style:italic;color:%s">'
-                     '&ldquo;%s&rdquo;</p>' % (HAIR, SERIF, EARTH, e(a['kick'].rstrip('.')) + '.'))
-        c.append(button('Read the Analysis', href(a), 'gold'))
-        B.append(double_rule())
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:3px double %s;background:%s"><tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>'
-                 % (EARTH, CARD, ''.join(c)))
-
-    # ---- v4.7: the Founder's Op-Ed of the week, directly after the Analysis -------------------------------------------
-    if op:
-        n += 1
-        url = SON + '#op-ed'
-        c = [eyebrow(n, 'The Founder&#8217;s Op-Ed'),
-             '<p style="margin:0 0 8px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">No. %d &middot; %s</p>'
-             % (CAPS, TD, op['no'], e(op['date'])),
-             '<p class="pn-h2" style="margin:0 0 10px;font-family:%s;font-size:24px;line-height:1.15;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-             % (SERIF, INK, e(url), INK, e(op['title']))]
-        if op['stand']:
-            c.append('<p style="margin:0;font-family:%s;font-size:16px;line-height:1.6;font-style:italic;color:%s">%s</p>' % (SERIF, INK, e(op['stand'])))
-        if op['pull']:
-            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid %s;font-family:%s;font-size:20px;line-height:1.3;font-weight:700;color:%s">'
-                     '&ldquo;%s&rdquo;</p>' % (HAIR, SERIF, EARTH, e(op['pull'])))
-        if op['by']:
-            c.append('<p style="margin:12px 0 0;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
-                     % (CAPS, INK, e(op['by'])))
-        c.append(button('Read the Op-Ed', url, 'gold'))
-        B.append(double_rule())
-        B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s;background:%s"><tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>'
-                 % (HAIR, CARD, ''.join(c)))
-
     # ---- X. the nation portrait, framed ----------------------------------------------------------------------------
     if spec.get('portrait'):
         n += 1
@@ -1049,7 +1090,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.7', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.8', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
