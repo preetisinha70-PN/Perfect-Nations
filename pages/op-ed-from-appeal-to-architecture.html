@@ -1,0 +1,209 @@
+<!-- ===========================================================================
+PERFECT NATIONS - OP-ED No. 1 (/from-appeal-to-architecture/) - PERFECT NATIONS OP-EDS - v3.0 - 2026-12-11
+BUILT by tools/build_op_eds.py from data/op-eds.json. Do not edit by hand: change the data, then run the build.
+v3.0 (14 Dec 2026): every Op-Ed on its own post, https://perfectnations.com/<slug>/, and all of them on
+  https://perfectnations.com/op-eds/; State of Nations shows the cards only (Preeti Sinha, Founder and Chief
+  Designer, on State of Nations: "The short cards are fine.").
+v2.2 (14 Dec 2026): no lead line under the nameplate (Preeti Sinha: "Remove views from founder and remove the
+  other line too", "Remove nations solutions, not blame").
+v2.1 (14 Dec 2026): the nameplate reads Perfect Nations Op-Eds (Preeti Sinha: "It should say Perfect Nations
+  Op-Eds instead of founders op-eds").
+v2.0 (14 Dec 2026): the latest six Op-Eds as cards, in one row on a laptop and two by two on a phone; while there
+  are fewer than six, the last card invites Co-Designers to write one.
+Op-Eds: No. 1 From Appeal to Architecture.
+=========================================================================== -->
+<style>
+#pn-oped{
+  --np:#F3EBD8; --ink:#14110C; --ink2:#2E2A22; --ink3:#6B6250; --tc:#8A3A22; --g:#E3C258;
+  --hd:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif);
+  --sf:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif;
+  position:relative; width:100vw; margin-left:calc(50% - 50vw); overflow-x:clip; box-sizing:border-box;
+  background:#F6F0E2; color:var(--ink); font-family:var(--sf); line-height:1.5; padding:clamp(20px,3.2vh,34px) 0;
+}
+#pn-oped *, #pn-oped *::before, #pn-oped *::after{ box-sizing:border-box; }
+#pn-oped h1, #pn-oped h2, #pn-oped h3{ text-shadow:none !important; margin:0; text-transform:none !important; }
+#pn-oped p{ margin:0; }
+#pn-oped a{ text-decoration:none; }
+#pn-oped .fn-in{ max-width:1240px; margin:0 auto; padding:0 clamp(16px,4vw,48px); }
+#pn-oped .fn-page{ background:var(--np); border:1px solid var(--ink); box-shadow:0 0 0 5px var(--np), 0 0 0 6px var(--ink), 0 18px 40px -28px rgba(20,17,12,.6); }
+/* the ink nameplate */
+#pn-oped .fn-mast{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px 18px; padding:10px clamp(14px,2.2vw,26px); background:var(--ink); color:#F4ECD8; }
+#pn-oped .fn-mast__k{ font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:rgba(244,236,216,.78); }
+#pn-oped .fn-mast__h{ display:flex; align-items:center; gap:16px; font-family:var(--sf) !important; font-style:normal; font-weight:700; font-size:clamp(1.5rem,2.4vw,2.1rem); line-height:1; letter-spacing:0; color:#F4ECD8 !important; }
+#pn-oped .fn-mast__h::before, #pn-oped .fn-mast__h::after{ content:""; flex:none; width:8px; height:8px; border:1px solid #F4ECD8; transform:rotate(45deg); }
+#pn-oped .fn-mast__n{ justify-self:end; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.78); }
+#pn-oped .fn-lead-line{ margin:0 clamp(14px,2.2vw,26px); padding:8px 0 7px; border-bottom:1px solid var(--ink); text-align:center; font-style:italic; font-size:.98rem; color:var(--ink3); }
+/* the Op-Eds: one row of columns on a laptop, the newest first */
+#pn-oped .fn-rail{ list-style:none; margin:0; padding:16px clamp(14px,2.2vw,26px) 4px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+#pn-oped .fn-card{ min-width:0; border-left:1px solid rgba(20,17,12,.3); }
+#pn-oped .fn-card:first-child{ border-left:0; }
+#pn-oped .fn-card > a{ display:flex; flex-direction:column; height:100%; padding:4px 18px 10px; color:var(--ink); }
+#pn-oped .fn-card:first-child > a{ padding-left:0; }
+#pn-oped .fn-card:last-child > a{ padding-right:0; }
+#pn-oped .fn-c-eye{ font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--tc); }
+#pn-oped .fn-c-eye span{ color:var(--ink3); }
+#pn-oped .fn-c-eye span.fn-c-new{ color:#F6F0E2; }
+#pn-oped .fn-c-new{ display:inline-block; margin-right:8px; padding:2px 6px 1px; background:var(--tc); color:#F6F0E2; letter-spacing:.14em; }
+#pn-oped .fn-c-t{ margin-top:7px; font-family:var(--sf) !important; font-weight:700; font-size:clamp(1.25rem,1.7vw,1.6rem); line-height:1.08; letter-spacing:-.005em; color:var(--ink) !important; }
+#pn-oped .fn-c-s{ margin-top:8px; font-style:italic; font-size:.98rem; line-height:1.42; color:var(--ink2); }
+#pn-oped .fn-c-by{ margin-top:10px; padding-top:8px; border-top:1px solid rgba(20,17,12,.22); font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
+#pn-oped .fn-c-by small{ font-size:.68rem; letter-spacing:.08em; color:var(--ink3); }
+#pn-oped .fn-c-f{ margin-top:10px; font-size:.95rem; line-height:1.55; color:var(--ink2); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; }
+#pn-oped .fn-c-f::first-letter{ float:left; font-weight:700; font-size:2.9rem; line-height:.8; margin:5px 6px 0 0; color:var(--tc); }
+#pn-oped .fn-c-go{ margin-top:auto; padding-top:12px; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); }
+#pn-oped .fn-c-go::after{ content:" \2192"; font-family:Arial,sans-serif; letter-spacing:0; }
+#pn-oped .fn-card > a:hover .fn-c-t, #pn-oped .fn-card > a:focus-visible .fn-c-t{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+#pn-oped .fn-card > a:focus-visible{ outline:2px solid var(--tc); outline-offset:2px; }
+#pn-oped .fn-card--you > a{ justify-content:flex-start; }
+#pn-oped .fn-card--you .fn-c-t{ color:var(--tc) !important; }
+#pn-oped .fn-card--you .fn-c-go{ align-self:flex-start; padding:9px 14px; background:var(--g); color:#14110C; margin-top:14px; }
+#pn-oped .fn-rail[data-n="5"] .fn-c-f, #pn-oped .fn-rail[data-n="6"] .fn-c-f{ display:none; }
+#pn-oped .fn-rail[data-n="5"] .fn-c-t, #pn-oped .fn-rail[data-n="6"] .fn-c-t{ font-size:clamp(1.05rem,1.35vw,1.25rem); }
+#pn-oped .fn-rail[data-n="5"] .fn-c-s, #pn-oped .fn-rail[data-n="6"] .fn-c-s{ font-size:.88rem; }
+/* every Op-Ed (the page of all Op-Eds): rows of three */
+#pn-oped .fn-rail--all{ grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 0; }
+#pn-oped .fn-rail--all .fn-card:nth-child(3n+1){ border-left:0; }
+#pn-oped .fn-rail--all .fn-card:nth-child(3n+1) > a{ padding-left:0; }
+#pn-oped .fn-rail--all .fn-card:nth-child(3n) > a{ padding-right:0; }
+/* the close */
+#pn-oped .fn-foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:8px clamp(14px,2.2vw,26px) 0; padding:12px 0 14px; border-top:1px solid var(--ink); }
+#pn-oped .fn-foot__q{ font-style:italic; font-size:.95rem; color:var(--ink3); }
+#pn-oped .fn-act{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+#pn-oped .fn-btn{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px; border:1px solid var(--ink); background:transparent; color:var(--ink) !important;
+  font-family:var(--hd); font-size:.84rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; cursor:pointer; }
+#pn-oped .fn-btn.gold{ background:var(--g); border-color:var(--g); color:#14110C !important; }
+#pn-oped .fn-btn.gold::after{ content:"\2192"; font-family:Arial,sans-serif; letter-spacing:0; }
+#pn-oped .fn-btn:hover{ background:#14110C; color:#F4ECD8 !important; }
+#pn-oped .fn-btn.gold:hover{ background:#F0D68F; color:#14110C !important; }
+#pn-oped .fn-btn:focus-visible{ outline:2px solid var(--tc); outline-offset:2px; }
+#pn-oped sup.pn-reg{ position:relative !important; top:0 !important; }
+@media (max-width:900px){
+  #pn-oped .fn-mast{ grid-template-columns:1fr; text-align:center; }
+  #pn-oped .fn-mast__h{ justify-content:center; }
+  #pn-oped .fn-mast__k, #pn-oped .fn-mast__n{ justify-self:center; }
+  #pn-oped .fn-mast__k:empty{ display:none; }
+  #pn-oped .fn-rail{ grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 0; }
+  #pn-oped .fn-card:nth-child(3n+1){ border-left:0; }
+  #pn-oped .fn-card:nth-child(3n+1) > a{ padding-left:0; }
+  #pn-oped .fn-c-f{ display:none; }
+}
+/* phones: compact cards, two by two */
+@media (max-width:600px){
+  #pn-oped{ padding:14px 0; }
+  #pn-oped .fn-in{ padding:0 10px; }
+  #pn-oped .fn-mast{ gap:2px; padding:8px 12px; }
+  #pn-oped .fn-mast__h{ gap:10px; font-size:1.3rem; }
+  #pn-oped .fn-mast__k, #pn-oped .fn-mast__n{ font-size:.58rem; }
+  #pn-oped .fn-lead-line{ margin:0 12px; padding:6px 0; font-size:.86rem; line-height:1.35; }
+  #pn-oped .fn-rail{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px 12px 2px; }
+  #pn-oped .fn-card, #pn-oped .fn-card:first-child{ border:1px solid rgba(20,17,12,.28); background:#F8F2E4; }
+  #pn-oped .fn-card:first-child{ border-top:3px solid var(--tc); }
+  #pn-oped .fn-card:last-child:nth-child(odd){ grid-column:1 / -1; }
+  #pn-oped .fn-card > a, #pn-oped .fn-card:first-child > a, #pn-oped .fn-card:last-child > a, #pn-oped .fn-card:nth-child(3n+1) > a{ padding:9px 10px 10px; }
+  #pn-oped .fn-c-eye{ font-size:.56rem; letter-spacing:.12em; }
+  #pn-oped .fn-c-new{ margin-right:5px; padding:1px 4px 0; }
+  #pn-oped .fn-c-t, #pn-oped .fn-rail[data-n="5"] .fn-c-t, #pn-oped .fn-rail[data-n="6"] .fn-c-t{ margin-top:5px; font-size:1.02rem; line-height:1.12; }
+  #pn-oped .fn-c-s, #pn-oped .fn-rail[data-n="5"] .fn-c-s, #pn-oped .fn-rail[data-n="6"] .fn-c-s{ margin-top:5px; font-size:.8rem; line-height:1.35; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+  #pn-oped .fn-c-by{ display:none; }
+  #pn-oped .fn-c-go{ padding-top:8px; font-size:.66rem; letter-spacing:.12em; }
+  #pn-oped .fn-card--you .fn-c-go{ margin-top:8px; padding:7px 10px; }
+  #pn-oped .fn-foot{ margin:6px 12px 0; padding:10px 0 12px; }
+  #pn-oped .fn-foot__q{ display:none; }
+  #pn-oped .fn-act{ width:100%; gap:8px; }
+  #pn-oped .fn-btn{ flex:1 1 0; justify-content:center; min-height:42px; padding:9px 12px; font-size:.74rem; letter-spacing:.12em; }
+}
+
+#pn-oped .fn-arts{ margin:6px clamp(14px,2.2vw,26px) 0; }
+#pn-oped .fn-art{ display:block; }
+#pn-oped .fn-mast a{ color:inherit !important; text-decoration:none; }
+#pn-oped .fn-more-h{ margin:18px clamp(14px,2.2vw,26px) 0; padding:10px 0 0; border-top:3px double var(--ink); font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--tc); }
+#pn-oped .fn-title{ font-size:clamp(1.9rem,3vw,2.7rem) !important; }
+/* a post sits inside the theme's padded containers: zero them on the post that holds an Op-Ed, and hide the theme title */
+body:has(#pn-oped){ background:#F6F0E2 !important; }
+.site-content:has(#pn-oped), #content:has(#pn-oped), .ast-container:has(#pn-oped), #primary:has(#pn-oped), .site-main:has(#pn-oped),
+article:has(#pn-oped), .entry-content:has(#pn-oped), .wp-block-html:has(#pn-oped), .elementor-widget-html:has(#pn-oped),
+.elementor-widget-wrap:has(#pn-oped), .e-con:has(#pn-oped), .e-con-inner:has(#pn-oped){
+  margin-top:0 !important; padding-top:0 !important; margin-bottom:0 !important; padding-bottom:0 !important;
+  border:0 !important; box-shadow:none !important; background:transparent !important; max-width:none !important; }
+article:has(#pn-oped) .entry-header, article:has(#pn-oped) .entry-meta, article:has(#pn-oped) .post-thumb,
+article:has(#pn-oped) .ast-single-post-order, article:has(#pn-oped) .post-thumb-img-content{ display:none !important; }
+#pn-oped .fn-cols{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr); gap:0; padding:16px 0 4px; }
+#pn-oped .fn-head{ padding-right:24px; border-right:1px solid rgba(20,17,12,.35); }
+#pn-oped .fn-eye{ font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--tc); }
+#pn-oped .fn-eye span{ color:var(--ink3); }
+#pn-oped .fn-title{ margin-top:8px; font-family:var(--sf) !important; font-weight:700; font-size:clamp(1.6rem,2.4vw,2.15rem); line-height:1.06; letter-spacing:-.01em; color:var(--ink) !important; }
+#pn-oped .fn-stand{ margin-top:10px; font-style:italic; font-size:1.08rem; line-height:1.42; color:var(--ink2); }
+#pn-oped .fn-by{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin-top:14px; padding-top:10px; border-top:1px solid rgba(20,17,12,.25); font-family:var(--hd); font-size:.84rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); }
+#pn-oped .fn-by i{ display:inline-block; width:8px; height:8px; transform:rotate(45deg); background:var(--tc); }
+#pn-oped .fn-by small{ font-size:.74rem; letter-spacing:.1em; color:var(--ink3); }
+#pn-oped .fn-pull{ margin-top:18px; padding:14px 0 0; border-top:3px double var(--ink); font-family:var(--sf); font-weight:700; font-size:1.25rem; line-height:1.2; color:var(--ink); }
+#pn-oped .fn-pull::before{ content:"\201C"; display:block; height:.5em; font-size:3rem; line-height:.8; color:var(--tc); }
+#pn-oped .fn-body{ padding-left:24px; }
+#pn-oped .fn-lead{ column-count:2; column-gap:26px; column-rule:1px solid rgba(20,17,12,.2); font-size:1.02rem; line-height:1.6; color:var(--ink2); }
+#pn-oped .fn-lead p + p{ margin-top:10px; }
+#pn-oped .fn-lead b{ font-family:var(--hd); font-size:1.08rem; letter-spacing:.02em; color:var(--ink); }
+#pn-oped .fn-first::first-letter{ float:left; font-weight:700; font-size:3.7rem; line-height:.8; margin:6px 8px 0 0; color:var(--tc); }
+#pn-oped .fn-close{ margin-top:12px !important; font-family:var(--hd); font-size:1.35rem; font-weight:700; line-height:1.15; color:var(--ink) !important; break-inside:avoid; }
+#pn-oped .fn-src{ margin-top:12px !important; padding-top:8px; border-top:1px solid rgba(20,17,12,.2); font-size:.8rem !important; line-height:1.45; color:var(--ink3); column-span:all; }
+#pn-oped .fn-src a{ color:var(--ink3); text-decoration:underline; }
+#pn-oped .fn-src b{ font-family:var(--hd); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--tc); }
+@media (max-width:900px){
+  #pn-oped .fn-cols{ grid-template-columns:1fr; }
+  #pn-oped .fn-head{ padding:0 0 14px; border-right:0; border-bottom:1px solid rgba(20,17,12,.35); }
+  #pn-oped .fn-body{ padding:14px 0 0; }
+  #pn-oped .fn-lead{ column-count:1; }
+}
+@media (max-width:600px){
+  #pn-oped .fn-arts{ margin:6px 12px 0; }
+  #pn-oped .fn-cols{ padding:10px 0 2px; }
+  #pn-oped .fn-eye{ font-size:.62rem; letter-spacing:.14em; }
+  #pn-oped .fn-title{ margin-top:6px; font-size:1.5rem; }
+  #pn-oped .fn-stand{ margin-top:6px; font-size:.95rem; line-height:1.38; }
+  #pn-oped .fn-by{ margin-top:10px; padding-top:8px; font-size:.76rem; }
+  #pn-oped .fn-by small{ font-size:.66rem; }
+  #pn-oped .fn-pull{ margin-top:12px; padding-top:10px; font-size:1.02rem; }
+  #pn-oped .fn-pull::before{ font-size:2.2rem; }
+  #pn-oped .fn-lead{ font-size:.95rem; line-height:1.5; }
+  #pn-oped .fn-first::first-letter{ margin:4px 6px 0 0; font-size:2.9rem; }
+}
+</style>
+<div id="pn-oped">
+<div class="fn-in"><div class="fn-page">
+<header class="fn-mast"><p class="fn-mast__k">The opinion page</p><p class="fn-mast__h"><a href="https://perfectnations.com/op-eds/">Perfect Nations Op-Eds</a></p><p class="fn-mast__n">Every week &#183; free to read</p></header>
+<div class="fn-arts">
+<article class="fn-art" aria-labelledby="op-ed-t">
+<div class="fn-cols"><div class="fn-head"><p class="fn-eye">Perfect Nations Op-Ed <span>&#183; No. 1 &#183; <time datetime="2026-12-11">11 December 2026</time></span></p><h1 class="fn-title" id="op-ed-t">From Appeal to Architecture</h1><p class="fn-stand">The world is asking for US$37 billion to keep 148 million people alive in 2027. The next step is to design their way out.</p><p class="fn-by"><i aria-hidden="true"></i>Preeti Sinha <small>Founder and Chief Designer, Perfect Nations</small></p><p class="fn-pull">Appeals keep people alive. Architecture lets them live.</p></div>
+<div class="fn-body"><div class="fn-lead">
+<p class="fn-first">This week the United Nations published its Global Humanitarian Overview for 2027. It counts 234 million people who will need humanitarian assistance next year, and asks for US$37 billion to reach 148 million of them.</p>
+<p>The other numbers of this season point the same way. The Hunger Hotspots report of FAO and the World Food Programme names 16 hotspots where hunger is expected to deepen between December 2026 and May 2027. In Sudan, a risk of famine is projected in 13 areas and settlements for displaced people across North Darfur and South Kordofan through January 2027. The INFORM Severity Index for September 2026 rates 21 crises &#8220;Very High&#8221;, with Myanmar, Sudan and South Sudan each at 9.5 on its ten-point scale.</p>
+<p>Behind every one of these figures are humanitarian workers who keep families alive in the hardest places on earth. Their work deserves full funding. But an appeal, however generous, is a promise for one year. It keeps people alive. It does not, on its own, lift them above the Living Line: the basic standard of living every citizen should stand above, across the BASE standards of food, water, shelter, energy, education, health and livelihood.</p>
+<p>That requires architecture: finance designed in advance, built on what a nation owns, and tied to results its citizens can see. The instruments already exist. They have simply never been assembled around the world&#8217;s hotspots.</p>
+<p><b>Arrange the money before the disaster.</b> In 2024 a sovereign drought insurance policy released US$11.2 million to Malawi after the El Ni&#241;o drought. In 2025 Hurricane Melissa triggered the full US$150 million of Jamaica&#8217;s World Bank catastrophe bond. Money agreed in calm times arrives in weeks, not after a pledging conference. Every hotspot with a known season of risk, whether drought, flood or storm, should hold finance that is released by the hazard itself.</p>
+<p><b>Turn debt into living standards.</b> C&#244;te d&#8217;Ivoire&#8217;s EUR 500 million debt-for-development swap, backed by a World Bank guarantee, replaced costly commercial debt with a cheaper, longer loan and will free about EUR 330 million for education. Barbados launched the world&#8217;s first debt-for-climate-resilience operation, US$300 million, with the savings going to water and sewerage. Where a crisis is easing and a government can borrow again, a debt conversion should be among the first instruments on the table, not the last.</p>
+<p><b>Finance results, not promises.</b> Tanzania&#8217;s US$588 million Program-for-Results with the World Bank releases each tranche only when gains in primary school learning are verified. Recovery in a hotspot can be financed the same way: wells running, clinics staffed, children learning, each one counted before the next tranche moves.</p>
+<p><b>Let super intelligence keep watch.</b> With super intelligence (SI), rainfall, food prices, displacement and clinic supplies can be followed for every district in near real time, so finance can move before a famine threshold is crossed rather than after. SI can match each hotspot to the instrument that fits its assets, and show donors and investors exactly which standard each dollar moves.</p>
+<p>None of this replaces the humanitarian appeal. It gives the appeal an exit.</p>
+<p>This month Perfect Nations opens Hotspots: a ranked map of the most severe crises for human beings, showing for each one which of the BASE standards are failing and what finance is already at work. Beside every hotspot is an invitation. Our Co-Designers, the invited members of the Perfect Nations Design Studio, will propose solutions and write op-eds on how each crisis can be resolved. There is one rule: solutions, not blame.</p>
+<p>The test for 2027 is simple. For every hotspot, a design that ends with citizens standing above the Living Line, not another appeal next December.</p>
+<p class="fn-close">Appeals keep people alive. Architecture lets them live.</p>
+<p class="fn-src"><b>Sources</b><br>
+<a href="https://humanitarianaction.info/document/global-humanitarian-overview-2027" target="_blank" rel="noopener">UN OCHA, Global Humanitarian Overview 2027, 7 December 2026</a> &#183;
+<a href="https://www.wfp.org/stories/5-hunger-hotspots-world-cannot-afford-ignore-2027" target="_blank" rel="noopener">FAO and WFP, Hunger Hotspots, 27 November 2026</a> &#183;
+<a href="https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/Severity/2026/INFORM%20Severity%20Index%20September%202026%20-%20All%20Crises.pdf" target="_blank" rel="noopener">INFORM Severity Index, September 2026 (JRC and ACAPS)</a> &#183;
+<a href="https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-and-african-risk-capacity-group-issue-112-million-insurance-payout-government-malawi-73593" target="_blank" rel="noopener">African Development Bank, August 2024 (Malawi)</a> &#183;
+<a href="https://www.worldbank.org/en/news/press-release/2025/11/07/hurricane-melissa-triggers-100-payout-of-150-million-world-bank-catastrophe-bond-for-jamaica" target="_blank" rel="noopener">World Bank, November 2025 (Jamaica)</a> &#183;
+<a href="https://www.worldbank.org/en/news/press-release/2024/12/05/c-te-d-ivoire-s-debt-for-development-swap-enabled-by-the-world-bank-group-will-free-up-funds-for-education" target="_blank" rel="noopener">World Bank, December 2024 (C&#244;te d&#8217;Ivoire)</a> &#183;
+<a href="https://www.iadb.org/en/news/barbados-launched-worlds-first-debt-climate-resilience-operation" target="_blank" rel="noopener">Inter-American Development Bank, 2024 (Barbados)</a> &#183;
+<a href="https://projects.worldbank.org/en/projects-operations/project-detail/P169380" target="_blank" rel="noopener">World Bank, project P169380 (Tanzania)</a>.
+Institutions are named for reference only.</p>
+</div></div></div>
+</article>
+</div>
+<p class="fn-more-h">More Perfect Nations Op-Eds</p>
+<ul class="fn-rail" data-n="2" aria-label="More Op-Eds">
+<li class="fn-card"><a href="https://perfectnations.com/the-green-trillions-need-an-address/"><p class="fn-c-eye"><span class="fn-c-new">Latest</span>No. 2 <span>&#183; 14 December 2026</span></p><h3 class="fn-c-t">The Green Trillions Need an Address</h3><p class="fn-c-s">The GSS+ bond market has passed US$6.8 trillion. The next test is whether it reaches the citizens furthest from the BASE standards.</p><p class="fn-c-by">Preeti Sinha <small>Founder and Chief Designer, Perfect Nations</small></p><p class="fn-c-f">This year the Climate Bonds Initiative counted US$6.8 trillion of green, social, sustainability and other labelled bonds, the market known as GSS+, aligned with its definitions by the end of 2025. For the third year running, more than US$1 trillion of them was issued in a single year.</p><span class="fn-c-go">Read the Op-Ed</span></a></li>
+<li class="fn-card fn-card--you"><a href="https://perfectnations.com/contact/?about=op-ed"><p class="fn-c-eye">Co-Designers</p><h3 class="fn-c-t">The next Op-Ed could be yours</h3><p class="fn-c-s">Invited Co-Designers write op-eds on how each crisis can be resolved, every figure with its source.</p><span class="fn-c-go">Write an op-ed</span></a></li>
+</ul>
+<div class="fn-foot"><p class="fn-act"><a class="fn-btn" href="https://perfectnations.com/op-eds/">All Op-Eds</a><a class="fn-btn gold" href="https://perfectnations.com/contact/?about=op-ed">Write an op-ed</a><a class="fn-btn" href="https://perfectnations.com/hotspots/">See the Hotspots</a></p></div>
+</div></div>
+</div>
