@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Perfect Nations Op-Eds, built from data/op-eds.json (newest first).
 
+v2.2 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "Remove views from founder and remove the other line
+too" and "Remove nations solutions, not blame". The lead line under the nameplate (The view from the Founder and Chief
+Designer of Perfect Nations: solutions, not blame.), two lines on a phone, is gone.
+
 v2.1 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "It should say Perfect Nations Op-Eds instead of founders
 op-eds." The nameplate reads Perfect Nations Op-Eds, beside The opinion page (was By Perfect Nations), and each Op-Ed
 reads Perfect Nations Op-Ed No. N.
@@ -35,7 +39,7 @@ SON = 'https://perfectnations.com/state-of-nations/'
 WRITE = 'https://perfectnations.com/contact/?about=op-ed'
 HOTSPOTS = 'https://perfectnations.com/hotspots/'
 SHOWN = 6
-VERSION = '2.1'
+VERSION = '2.2'
 
 
 def a(s):
@@ -80,7 +84,7 @@ CSS = r'''
 #pn-note .fn-mast__n{ justify-self:end; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.78); }
 #pn-note .fn-lead-line{ margin:0 clamp(14px,2.2vw,26px); padding:8px 0 7px; border-bottom:1px solid var(--ink); text-align:center; font-style:italic; font-size:.98rem; color:var(--ink3); }
 /* the Op-Eds: one row of columns on a laptop, the newest first */
-#pn-note .fn-rail{ list-style:none; margin:0; padding:14px clamp(14px,2.2vw,26px) 4px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+#pn-note .fn-rail{ list-style:none; margin:0; padding:16px clamp(14px,2.2vw,26px) 4px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
 #pn-note .fn-card{ min-width:0; border-left:1px solid rgba(20,17,12,.3); }
 #pn-note .fn-card:first-child{ border-left:0; }
 #pn-note .fn-card > a{ display:flex; flex-direction:column; height:100%; padding:4px 18px 10px; color:var(--ink); }
@@ -122,6 +126,7 @@ CSS = r'''
   #pn-note .fn-mast{ grid-template-columns:1fr; text-align:center; }
   #pn-note h2.fn-mast__h{ justify-content:center; }
   #pn-note .fn-mast__k, #pn-note .fn-mast__n{ justify-self:center; }
+  #pn-note .fn-mast__k:empty{ display:none; }
   #pn-note .fn-rail{ grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 0; }
   #pn-note .fn-card:nth-child(3n+1){ border-left:0; }
   #pn-note .fn-card:nth-child(3n+1) > a{ padding-left:0; }
@@ -234,10 +239,10 @@ def rail(eds, href_of):
 
 
 def mast(count):
+    """v2.2: the name between The opinion page and Every week, free to read; no lead line (14 Dec 2026)."""
     return ('<header class="fn-mast"><p class="fn-mast__k">The opinion page</p>'
             '<h2 class="fn-mast__h" id="fn-title">Perfect Nations Op-Eds</h2>'
-            '<p class="fn-mast__n">Every week &#183; free to read</p></header>\n'
-            '<p class="fn-lead-line">The view from the Founder and Chief Designer of Perfect Nations: solutions, not blame.</p>')
+            '<p class="fn-mast__n">Every week &#183; free to read</p></header>')
 
 
 def foot(all_href, invited):
@@ -270,6 +275,8 @@ def banner(where, eds):
     return ('<!-- ===========================================================================\n'
             'PERFECT NATIONS - %s - PERFECT NATIONS OP-EDS - v%s - %s\n'
             'BUILT by tools/build_op_eds.py from data/op-eds.json. Do not edit by hand: change the data, then run the build.\n'
+            'v2.2 (14 Dec 2026): no lead line under the nameplate (Preeti Sinha: "Remove views from founder and remove the\n'
+            '  other line too", "Remove nations solutions, not blame").\n'
             'v2.1 (14 Dec 2026): the nameplate reads Perfect Nations Op-Eds (Preeti Sinha, Founder and Chief Designer: "It should\n'
             '  say Perfect Nations Op-Eds instead of founders op-eds").\n'
             'v2.0 (14 Dec 2026, Preeti Sinha, Founder and Chief Designer: "display at least 6 opeds on the homepage horizontally\n'

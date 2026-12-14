@@ -1,6 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - PERFECT NATIONS OP-EDS - v2.1 - 2026-12-14
+PERFECT NATIONS - HOMEPAGE - PERFECT NATIONS OP-EDS - v2.2 - 2026-12-14
 BUILT by tools/build_op_eds.py from data/op-eds.json. Do not edit by hand: change the data, then run the build.
+v2.2 (14 Dec 2026): no lead line under the nameplate (Preeti Sinha: "Remove views from founder and remove the
+  other line too", "Remove nations solutions, not blame").
 v2.1 (14 Dec 2026): the nameplate reads Perfect Nations Op-Eds (Preeti Sinha, Founder and Chief Designer: "It should
   say Perfect Nations Op-Eds instead of founders op-eds").
 v2.0 (14 Dec 2026, Preeti Sinha, Founder and Chief Designer: "display at least 6 opeds on the homepage horizontally
@@ -31,7 +33,7 @@ Op-Eds: No. 2 The Green Trillions Need an Address, No. 1 From Appeal to Architec
 #pn-note .fn-mast__n{ justify-self:end; font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,216,.78); }
 #pn-note .fn-lead-line{ margin:0 clamp(14px,2.2vw,26px); padding:8px 0 7px; border-bottom:1px solid var(--ink); text-align:center; font-style:italic; font-size:.98rem; color:var(--ink3); }
 /* the Op-Eds: one row of columns on a laptop, the newest first */
-#pn-note .fn-rail{ list-style:none; margin:0; padding:14px clamp(14px,2.2vw,26px) 4px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+#pn-note .fn-rail{ list-style:none; margin:0; padding:16px clamp(14px,2.2vw,26px) 4px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
 #pn-note .fn-card{ min-width:0; border-left:1px solid rgba(20,17,12,.3); }
 #pn-note .fn-card:first-child{ border-left:0; }
 #pn-note .fn-card > a{ display:flex; flex-direction:column; height:100%; padding:4px 18px 10px; color:var(--ink); }
@@ -73,6 +75,7 @@ Op-Eds: No. 2 The Green Trillions Need an Address, No. 1 From Appeal to Architec
   #pn-note .fn-mast{ grid-template-columns:1fr; text-align:center; }
   #pn-note h2.fn-mast__h{ justify-content:center; }
   #pn-note .fn-mast__k, #pn-note .fn-mast__n{ justify-self:center; }
+  #pn-note .fn-mast__k:empty{ display:none; }
   #pn-note .fn-rail{ grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 0; }
   #pn-note .fn-card:nth-child(3n+1){ border-left:0; }
   #pn-note .fn-card:nth-child(3n+1) > a{ padding-left:0; }
@@ -107,7 +110,6 @@ Op-Eds: No. 2 The Green Trillions Need an Address, No. 1 From Appeal to Architec
 <section id="pn-note" aria-labelledby="fn-title">
 <div class="fn-in"><div class="fn-page">
 <header class="fn-mast"><p class="fn-mast__k">The opinion page</p><h2 class="fn-mast__h" id="fn-title">Perfect Nations Op-Eds</h2><p class="fn-mast__n">Every week &#183; free to read</p></header>
-<p class="fn-lead-line">The view from the Founder and Chief Designer of Perfect Nations: solutions, not blame.</p>
 <ul class="fn-rail" data-n="3" aria-label="The latest Op-Eds">
 <li class="fn-card"><a href="https://perfectnations.com/state-of-nations/#op-ed-2"><p class="fn-c-eye"><span class="fn-c-new">Latest</span>No. 2 <span>&#183; 14 December 2026</span></p><h3 class="fn-c-t">The Green Trillions Need an Address</h3><p class="fn-c-s">The GSS+ bond market has passed US$6.8 trillion. The next test is whether it reaches the citizens furthest from the BASE standards.</p><p class="fn-c-by">Preeti Sinha <small>Founder and Chief Designer, Perfect Nations</small></p><p class="fn-c-f">This year the Climate Bonds Initiative counted US$6.8 trillion of green, social, sustainability and other labelled bonds, the market known as GSS+, aligned with its definitions by the end of 2025. For the third year running, more than US$1 trillion of them was issued in a single year.</p><span class="fn-c-go">Read the Op-Ed</span></a></li>
 <li class="fn-card"><a href="https://perfectnations.com/state-of-nations/#op-ed-1"><p class="fn-c-eye">No. 1 <span>&#183; 11 December 2026</span></p><h3 class="fn-c-t">From Appeal to Architecture</h3><p class="fn-c-s">The world is asking for US$37 billion to keep 148 million people alive in 2027. The next step is to design their way out.</p><p class="fn-c-by">Preeti Sinha <small>Founder and Chief Designer, Perfect Nations</small></p><p class="fn-c-f">This week the United Nations published its Global Humanitarian Overview for 2027. It counts 234 million people who will need humanitarian assistance next year, and asks for US$37 billion to reach 148 million of them.</p><span class="fn-c-go">Read the Op-Ed</span></a></li>

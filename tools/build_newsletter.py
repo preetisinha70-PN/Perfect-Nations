@@ -3,7 +3,8 @@
 
 v4.9 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The newsletter should also feature latest 6 opeds ... with
 links to all opeds." and "It should say Perfect Nations Op-Eds instead of founders op-eds." The Perfect Nations
-Op-Eds section (its nameplate Perfect Nations Op-Eds, beside The opinion page) is in every issue and lists the latest six Op-Eds, read from
+Op-Eds section (the nameplate Perfect Nations Op-Eds beside The opinion page, with no lead line: "Remove views from founder
+and remove the other line too", "Remove nations solutions, not blame") is in every issue and lists the latest six Op-Eds, read from
 data/op-eds.json (built into the homepage and State of Nations by tools/build_op_eds.py): under the ink nameplate, the
 newest with its standfirst and byline, then the others, each a title with its number and date; every one links to the
 Op-Ed in full on State of Nations (#op-ed-N), and All Op-Eds and Write an op-ed close it. The edition line names the
@@ -372,8 +373,7 @@ def oped(d0):
     plain = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
     out = [{'no': int(x['no']), 'date': plain(x['label']), 'title': plain(x['title']), 'stand': plain(x['stand']),
             'name': plain(x['author']), 'role': plain(x['role']), 'url': SON + '#op-ed-%d' % int(x['no'])} for x in eds]
-    return {'eds': out, 'new': 0 <= (d0 - date.fromisoformat(eds[0]['date'])).days < 7,
-            'line': 'The view from the Founder and Chief Designer of Perfect Nations: solutions, not blame.'}
+    return {'eds': out, 'new': 0 <= (d0 - date.fromisoformat(eds[0]['date'])).days < 7}
 
 
 def check_spec(spec):
@@ -874,8 +874,7 @@ def body(spec, map_src=None):
                 '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; Perfect Nations Op-Eds &nbsp;&#9671;</p>'
                 '<p style="%s">Every week &middot; free to read</p>'
                 '</td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
-        c = ['<p style="margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid %s;text-align:center;font-family:%s;font-size:14px;line-height:1.4;font-style:italic;color:%s">%s</p>'
-             % (INK, SERIF, INK3, e(op['line']))]
+        c = []  # v4.9: no lead line under the nameplate (Preeti Sinha, 14 Dec 2026: "Remove views from founder")
         eye = ('<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s'
                'No. %d <span style="color:%s">&middot; %s</span></p>')
         for i, x in enumerate(op['eds']):
