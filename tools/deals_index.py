@@ -24,6 +24,8 @@ REGIONS = {'africa': 'Africa', 'americas': 'Americas', 'asia': 'Asia', 'europe':
 
 # One name for each funder, so a league table counts a group once.
 GROUPS = {
+    'British Asian India Foundation': 'British Asian Trust', 'CIFF': 'Children\u2019s Investment Fund Foundation',
+    "Children's Investment Fund Foundation": 'Children\u2019s Investment Fund Foundation',
     'World Bank': 'World Bank Group', 'World Bank (IDA)': 'World Bank Group', 'IDA': 'World Bank Group',
     'IBRD': 'World Bank Group', 'World Bank (IBRD)': 'World Bank Group', 'World Bank Group': 'World Bank Group',
     'IFC': 'World Bank Group', 'International Finance Corporation': 'World Bank Group', 'MIGA': 'World Bank Group',
@@ -109,7 +111,9 @@ for _t, _names in {
                 'Qair', 'Sunly', 'ACEA', 'Copenhagen Infrastructure Partners'],
     'impact': ['The Nature Conservancy', 'Conservation International', 'Acumen', 'responsAbility',
                'Save the Children Australia', 'GiveWell', 'Coefficient Giving', 'Gates Foundation',
-               'Development Partners International', 'GEF Capital Partners', 'Uptime Global'],
+               'Development Partners International', 'GEF Capital Partners', 'Uptime Global',
+               'British Asian Trust', 'Children\u2019s Investment Fund Foundation', 'Michael & Susan Dell Foundation',
+               'JSW Foundation', 'Dubai Cares'],
 }.items():
     for _n in _names:
         FUNDER_TYPE[_n] = _t
