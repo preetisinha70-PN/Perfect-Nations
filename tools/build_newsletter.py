@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.10 (14 Dec 2026): each Op-Ed links to its own post (https://perfectnations.com/<slug>/), and All Op-Eds to
+https://perfectnations.com/op-eds/ (Preeti Sinha: "Kindly proceed to do the best strategy").
+
 v4.9 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The newsletter should also feature latest 6 opeds ... with
 links to all opeds." and "It should say Perfect Nations Op-Eds instead of founders op-eds." The Perfect Nations
 Op-Eds section (the nameplate Perfect Nations Op-Eds beside The opinion page, with no lead line: "Remove views from founder
@@ -372,7 +375,7 @@ def oped(d0):
         return None
     plain = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
     out = [{'no': int(x['no']), 'date': plain(x['label']), 'title': plain(x['title']), 'stand': plain(x['stand']),
-            'name': plain(x['author']), 'role': plain(x['role']), 'url': SON + '#op-ed-%d' % int(x['no'])} for x in eds]
+            'name': plain(x['author']), 'role': plain(x['role']), 'url': SITE + '/%s/' % x['slug']} for x in eds]
     return {'eds': out, 'new': 0 <= (d0 - date.fromisoformat(eds[0]['date'])).days < 7}
 
 
@@ -901,7 +904,7 @@ def body(spec, map_src=None):
         c.append('<p style="margin:14px 0 0;line-height:1">'
                  '<a href="%s" style="%sbackground:%s;border:1px solid %s">All Op-Eds &rarr;</a>'
                  '<a href="%s" style="%sborder:1px solid %s">Write an op-ed</a></p>'
-                 % (e(SON + '#op-ed'), act, GOLD, GOLD, e(SITE + '/contact/?about=op-ed'), act, INK))
+                 % (e(SITE + '/op-eds/'), act, GOLD, GOLD, e(SITE + '/contact/?about=op-ed'), act, INK))
         B.append(double_rule())
         B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s"><tr><td style="padding:5px">'
                  '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s;background:%s">%s'

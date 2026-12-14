@@ -1,10 +1,12 @@
 {
  "page": "op-eds",
- "note": "Perfect Nations Op-Eds, newest first (Preeti Sinha, Founder and Chief Designer, 14 Dec 2026: \"display at least 6 opeds on the homepage horizontally ... The newsletter should also feature latest 6 opeds ... with links to all opeds\"). Built into pages/home-founders-note.html and pages/op-eds-son.html by tools/build_op_eds.py; read by tools/build_newsletter.py. Text is HTML with entities, ASCII only. Every figure has its source in sources.",
+ "note": "Perfect Nations Op-Eds, newest first. Each Op-Ed is a WordPress post at https://perfectnations.com/<slug>/ (category Op-Eds), served from pages/op-ed-<slug>.html by the Live Pages plugin (manifest key pn-oped@<slug>); https://perfectnations.com/op-eds/ lists them all (pages/op-eds.html, root pn-opeds). The homepage, State of Nations and the newsletter show the latest six as cards. Built by tools/build_op_eds.py; read by tools/build_newsletter.py. Text is HTML with entities, ASCII only. Every figure has its source in sources.",
  "updated": "2026-12-14",
  "eds": [
   {
    "no": 2,
+   "slug": "the-green-trillions-need-an-address",
+   "post": 19467,
    "date": "2026-12-14",
    "label": "14 December 2026",
    "title": "The Green Trillions Need an Address",
@@ -38,6 +40,8 @@
   },
   {
    "no": 1,
+   "slug": "from-appeal-to-architecture",
+   "post": 19466,
    "date": "2026-12-11",
    "label": "11 December 2026",
    "title": "From Appeal to Architecture",
@@ -95,5 +99,7 @@
    ],
    "draft": "claude/op-eds/2026-12-11-from-appeal-to-architecture.md"
   }
- ]
+ ],
+ "index_page": 19468,
+ "category": 678
 }
