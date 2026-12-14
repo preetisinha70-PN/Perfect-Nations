@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.13.0
+Version: 1.14.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,18 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.14.0 (14 December 2026) - Forums in every Nation Studio, and email digests
+- With bbPress active, every Nation Studio gets its own forum: one topic for each question, idea or
+  design, with threaded replies. The forums are made by themselves, forty studios each time an
+  administrator opens the dashboard, and by Set up the Design Studio. Safe to run again.
+- The forums are for Co-Designers alone, like the rest of the Studio: every forum page, feed and
+  request sends anyone else to sign in. Forums, topics, replies and topic tags are kept out of the
+  REST API (/wp-json/), the site search and every sitemap (WordPress, Rank Math and Jetpack).
+- With BuddyPress Group Email Subscription active, a Nation Studio with no default of its own sends
+  its members a daily digest, not an email for every post. Each member can still choose.
+- Settings > Perfect Nations Live shows whether the forums and the digests are on, and how many
+  Nation Studios have their forum.
+
 1.13.0 (7 December 2026) - The Membership Account page names your level
 - The Membership Account page says, in one card under My Account, the level you are signed in at:
   Administrator, Co-Designer, Observer, or the level's own name, with one line on what is open to you.
