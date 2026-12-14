@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.14.0
+Version: 1.15.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,17 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.15.0 (14 December 2026) - Live chat, badges and points, and events, for Co-Designers alone
+- Live chat (Better Messages): its REST API (/better-messages/) answers Co-Designers alone, so only
+  Co-Designers open, read or send chats.
+- Badges and points (GamiPress, with GamiPress - BuddyPress integration): every GamiPress post type,
+  each achievement and rank type the site creates, the user earnings and the logs are out of the REST
+  API, the site search and the sitemaps; their pages and AJAX are for Co-Designers.
+- Events (Events Manager, with its BuddyPress group events): events, locations and recurring events,
+  their categories and tags, the events pages, the calendar feeds (events.ics, ?ical=1) and Events
+  Manager's AJAX are for Co-Designers, checked first thing at init, before Events Manager answers.
+- Settings > Perfect Nations Live shows whether each add-on is on.
+
 1.14.0 (14 December 2026) - Forums in every Nation Studio, and email digests
 - With bbPress active, every Nation Studio gets its own forum: one topic for each question, idea or
   design, with threaded replies. The forums are made by themselves, forty studios each time an
