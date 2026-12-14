@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.9 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The newsletter should also feature latest 6 opeds ... with
+links to all opeds." and "It should say Perfect Nations Op-Eds instead of founders op-eds." The Perfect Nations
+Op-Eds section (the nameplate Perfect Nations Op-Eds beside The opinion page, with no lead line: "Remove views from founder
+and remove the other line too", "Remove nations solutions, not blame") is in every issue and lists the latest six Op-Eds, read from
+data/op-eds.json (built into the homepage and State of Nations by tools/build_op_eds.py): under the ink nameplate, the
+newest with its standfirst and byline, then the others, each a title with its number and date; every one links to the
+Op-Ed in full on State of Nations (#op-ed-N), and All Op-Eds and Write an op-ed close it. The edition line names the
+Op-Ed only in the seven days after a new one.
+
 v4.8 (13 Dec 2026), Preeti Sinha, Founder and Chief Designer: "You make this section of explaining a product slightly shorter
 and compact. And I want you to move the analysis and the op-ed on the newsletter to after the Perfect Nations Wire. And
 put the analysis in Earthrise and the op-ed in the same format as on the homepage." (1) The Instrument, Explained is
@@ -353,27 +362,18 @@ OPED_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 
 
 def oped(d0):
-    """v4.7: the Founder's Op-Ed of the week, read from pages/home-founders-note.html; None outside its seven days."""
-    src = (ROOT / 'pages/home-founders-note.html').read_text(encoding='utf-8')
-
-    def grab(pat):
-        m = re.search(pat, src, re.S)
-        return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))).strip() if m else ''
-    eye = grab(r'<p class="fn-eye">(.*?)</p>')
-    title = grab(r'<h2 id="fn-title">(.*?)</h2>')
-    m = re.search(r'No\. (\d+) . (\d{1,2}) (%s) (\d{4})' % '|'.join(OPED_MONTHS), eye)
-    if not (title and m):
+    """v4.9: the latest six Founder's Op-Eds, newest first, from data/op-eds.json; 'new' when the newest is under seven days old."""
+    try:
+        d = json.loads((ROOT / 'data/op-eds.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
         return None
-    when = date(int(m.group(4)), OPED_MONTHS.index(m.group(3)) + 1, int(m.group(2)))
-    if not 0 <= (d0 - when).days < 7:
+    eds = sorted(d.get('eds') or [], key=lambda x: (x['date'], x['no']), reverse=True)[:6]
+    if not eds:
         return None
-    by = grab(r'<p class="fn-by">(.*?)</p>')
-    role = grab(r'<p class="fn-by">.*?<small>(.*?)</small>')
-    return {'no': int(m.group(1)), 'date': '%d %s %d' % (when.day, m.group(3), when.year), 'title': title,
-            'stand': grab(r'<p class="fn-stand">(.*?)</p>'), 'pull': grab(r'<p class="fn-pull">(.*?)</p>'),
-            'by': by.replace(' Founder and Chief Designer', ', Founder and Chief Designer', 1),
-            'name': by[:-len(role)].strip() if role and by.endswith(role) else by, 'role': role,
-            'line': grab(r'<p class="fn-lead-line">(.*?)</p>'), 'first': grab(r'<p class="fn-first">(.*?)</p>')}
+    plain = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
+    out = [{'no': int(x['no']), 'date': plain(x['label']), 'title': plain(x['title']), 'stand': plain(x['stand']),
+            'name': plain(x['author']), 'role': plain(x['role']), 'url': SON + '#op-ed-%d' % int(x['no'])} for x in eds]
+    return {'eds': out, 'new': 0 <= (d0 - date.fromisoformat(eds[0]['date'])).days < 7}
 
 
 def check_spec(spec):
@@ -706,8 +706,8 @@ def body(spec, map_src=None):
     extra = []
     if spec.get('analysis'):
         extra.append('an Analysis')
-    if op:
-        extra.append('the Founder\u2019s Op-Ed')
+    if op and op['new']:
+        extra.append('a Perfect Nations Op-Ed')
     if spec.get('portrait'):
         extra.append('a Nation Portrait')
     tail = (extra[0] if len(extra) == 1 else ', '.join(extra[:-1]) + ' and ' + extra[-1]) if extra else ''
@@ -864,47 +864,44 @@ def body(spec, map_src=None):
         B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s;border-top:4px solid %s">'
                  '<tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
 
-    # ---- v4.8: the Founder's Op-Ed, in the homepage's format: the ink nameplate, then the page in one column ----------
+    # ---- v4.9: the Founder's Op-Eds, the latest six, under the homepage's ink nameplate -----------------------------
     if op:
         n += 1
-        url = SON + '#op-ed'
         NP, INK2, INK3, TC = '#F3EBD8', '#2E2A22', '#6B6250', '#8A3A22'
         cap = 'margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6CDB8' % CAPS
         mast = ('<tr><td align="center" style="background:%s;padding:9px 14px 10px">'
-                '<p style="%s"><span style="color:%s">%s</span> &middot; By Perfect Nations</p>'
-                '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; The Founder&#8217;s Op-Ed &nbsp;&#9671;</p>'
+                '<p style="%s"><span style="color:%s">%s</span> &middot; The opinion page</p>'
+                '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; Perfect Nations Op-Eds &nbsp;&#9671;</p>'
                 '<p style="%s">Every week &middot; free to read</p>'
                 '</td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
-        c = []
-        if op.get('line'):
-            c.append('<p style="margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid %s;text-align:center;font-family:%s;font-size:14px;line-height:1.4;font-style:italic;color:%s">%s</p>'
-                     % (INK, SERIF, INK3, e(op['line'])))
-        c.append('<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:%s">The Founder&#8217;s Op-Ed '
-                 '<span style="color:%s">&middot; No. %d &middot; %s</span></p>' % (CAPS, TC, INK3, op['no'], e(op['date'])))
-        c.append('<p class="pn-h2" style="margin:8px 0 0;font-family:%s;font-size:28px;line-height:1.06;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-                 % (SERIF, INK, e(url), INK, e(op['title'])))
-        if op['stand']:
-            c.append('<p style="margin:10px 0 0;font-family:%s;font-size:17px;line-height:1.42;font-style:italic;color:%s">%s</p>' % (SERIF, INK2, e(op['stand'])))
-        if op.get('name'):
-            c.append('<p style="margin:14px 0 0;padding:10px 0 0;border-top:1px solid #C9BFA9;font-family:%s;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
-                     '<span style="color:%s">&#9670;</span>&nbsp; %s &nbsp;<span style="font-size:12px;letter-spacing:.1em;color:%s">%s</span></p>'
-                     % (CAPS, INK, TC, e(op['name']), INK3, e(op.get('role', ''))))
-        if op['pull']:
-            c.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:3px double %s;font-family:%s;font-size:20px;line-height:1.22;font-weight:700;color:%s">'
-                     '<span style="display:block;font-size:40px;line-height:.7;height:20px;color:%s">&ldquo;</span>%s</p>' % (INK, SERIF, INK, TC, e(op['pull'])))
-        if op.get('first'):
-            t = op['first']
-            c.append('<p style="margin:16px 0 0;padding:14px 0 0;border-top:1px solid #C9BFA9;font-family:%s;font-size:16px;line-height:1.6;color:%s">'
-                     '<span style="float:left;font-family:%s;font-size:54px;line-height:44px;font-weight:700;margin:4px 8px 0 0;color:%s">%s</span>%s</p>'
-                     % (SERIF, INK2, SERIF, TC, e(t[0]), e(t[1:])))
+        c = []  # v4.9: no lead line under the nameplate (Preeti Sinha, 14 Dec 2026: "Remove views from founder")
+        eye = ('<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s'
+               'No. %d <span style="color:%s">&middot; %s</span></p>')
+        for i, x in enumerate(op['eds']):
+            if i == 0:
+                tag = '<span style="background:%s;color:%s;padding:1px 5px">Latest</span>&nbsp; ' % (TC, NP)
+                c.append(eye % (CAPS, TC, tag, x['no'], INK3, e(x['date'])))
+                c.append('<p class="pn-h2" style="margin:6px 0 0;font-family:%s;font-size:26px;line-height:1.08;font-weight:700"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                         % (SERIF, e(x['url']), INK, e(x['title'])))
+                if x['stand']:
+                    c.append('<p style="margin:8px 0 0;font-family:%s;font-size:16px;line-height:1.42;font-style:italic;color:%s">%s</p>' % (SERIF, INK2, e(x['stand'])))
+                c.append('<p style="margin:10px 0 0;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+                         '<span style="color:%s">&#9670;</span>&nbsp; %s &nbsp;<span style="font-size:11px;letter-spacing:.08em;color:%s">%s</span></p>'
+                         % (CAPS, INK, TC, e(x['name']), INK3, e(x['role'])))
+                c.append('<p style="margin:10px 0 0"><a href="%s" style="font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s;text-decoration:none">Read the Op-Ed &rarr;</a></p>'
+                         % (e(x['url']), CAPS, INK))
+            else:
+                c.append('<div style="margin:12px 0 0;padding:10px 0 0;border-top:%s">' % ('3px double ' + INK if i == 1 else '1px solid #C9BFA9'))
+                c.append(eye % (CAPS, TC, '', x['no'], INK3, e(x['date'])))
+                c.append('<p style="margin:4px 0 0;font-family:%s;font-size:18px;line-height:1.2;font-weight:700"><a href="%s" style="color:%s;text-decoration:none">%s</a></p></div>'
+                         % (SERIF, e(x['url']), INK, e(x['title'])))
         act = ('display:inline-block;margin:0 8px 8px 0;padding:11px 16px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;'
                'text-transform:uppercase;text-decoration:none;color:%s;' % (CAPS, INK))
-        foot = ('<p style="margin:14px 0 0;line-height:1">'
-                '<a href="%s" style="%sbackground:%s;border:1px solid %s">Read the whole Op-Ed &rarr;</a>'
-                '<a href="%s" style="%sborder:1px solid %s">Write an op-ed</a></p>'
-                % (e(url), act, GOLD, GOLD, e(SITE + '/contact/?about=op-ed'), act, INK))
-        c.append('<div style="clear:both;margin:16px 0 0;border-top:1px solid %s;font-size:0;line-height:0">&nbsp;</div>' % INK)
-        c.append(foot)
+        c.append('<div style="clear:both;margin:14px 0 0;border-top:1px solid %s;font-size:0;line-height:0">&nbsp;</div>' % INK)
+        c.append('<p style="margin:14px 0 0;line-height:1">'
+                 '<a href="%s" style="%sbackground:%s;border:1px solid %s">All Op-Eds &rarr;</a>'
+                 '<a href="%s" style="%sborder:1px solid %s">Write an op-ed</a></p>'
+                 % (e(SON + '#op-ed'), act, GOLD, GOLD, e(SITE + '/contact/?about=op-ed'), act, INK))
         B.append(double_rule())
         B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background:%s;border:1px solid %s"><tr><td style="padding:5px">'
                  '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid %s;background:%s">%s'
