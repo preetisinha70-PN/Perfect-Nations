@@ -2,7 +2,8 @@
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
 v4.9 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The newsletter should also feature latest 6 opeds ... with
-links to all opeds." The Founder's Op-Ed section is in every issue and lists the latest six Op-Eds, read from
+links to all opeds." and "It should say Perfect Nations Op-Eds instead of founders op-eds." The Perfect Nations
+Op-Eds section (its nameplate Perfect Nations Op-Eds, beside The opinion page) is in every issue and lists the latest six Op-Eds, read from
 data/op-eds.json (built into the homepage and State of Nations by tools/build_op_eds.py): under the ink nameplate, the
 newest with its standfirst and byline, then the others, each a title with its number and date; every one links to the
 Op-Ed in full on State of Nations (#op-ed-N), and All Op-Eds and Write an op-ed close it. The edition line names the
@@ -706,7 +707,7 @@ def body(spec, map_src=None):
     if spec.get('analysis'):
         extra.append('an Analysis')
     if op and op['new']:
-        extra.append('the Founder\u2019s Op-Ed')
+        extra.append('a Perfect Nations Op-Ed')
     if spec.get('portrait'):
         extra.append('a Nation Portrait')
     tail = (extra[0] if len(extra) == 1 else ', '.join(extra[:-1]) + ' and ' + extra[-1]) if extra else ''
@@ -869,8 +870,8 @@ def body(spec, map_src=None):
         NP, INK2, INK3, TC = '#F3EBD8', '#2E2A22', '#6B6250', '#8A3A22'
         cap = 'margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6CDB8' % CAPS
         mast = ('<tr><td align="center" style="background:%s;padding:9px 14px 10px">'
-                '<p style="%s"><span style="color:%s">%s</span> &middot; By Perfect Nations</p>'
-                '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; The Founder&#8217;s Op-Ed &nbsp;&#9671;</p>'
+                '<p style="%s"><span style="color:%s">%s</span> &middot; The opinion page</p>'
+                '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; Perfect Nations Op-Eds &nbsp;&#9671;</p>'
                 '<p style="%s">Every week &middot; free to read</p>'
                 '</td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
         c = ['<p style="margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid %s;text-align:center;font-family:%s;font-size:14px;line-height:1.4;font-style:italic;color:%s">%s</p>'

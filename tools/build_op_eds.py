@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""The Founder's Op-Eds, built from data/op-eds.json (newest first).
+"""Perfect Nations Op-Eds, built from data/op-eds.json (newest first).
+
+v2.1 (14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "It should say Perfect Nations Op-Eds instead of founders
+op-eds." The nameplate reads Perfect Nations Op-Eds, beside The opinion page (was By Perfect Nations), and each Op-Ed
+reads Perfect Nations Op-Ed No. N.
 
 Preeti Sinha, Founder and Chief Designer, 14 Dec 2026: "I would like all to display at least 6 opeds on the homepage
 horizontally in the oped section and as compact 6 cards on the mobile. The newsletter should also feature latest 6
@@ -31,7 +35,7 @@ SON = 'https://perfectnations.com/state-of-nations/'
 WRITE = 'https://perfectnations.com/contact/?about=op-ed'
 HOTSPOTS = 'https://perfectnations.com/hotspots/'
 SHOWN = 6
-VERSION = '2.0'
+VERSION = '2.1'
 
 
 def a(s):
@@ -230,8 +234,8 @@ def rail(eds, href_of):
 
 
 def mast(count):
-    return ('<header class="fn-mast"><p class="fn-mast__k">By Perfect Nations</p>'
-            '<h2 class="fn-mast__h" id="fn-title">The Founder&#8217;s Op-Ed</h2>'
+    return ('<header class="fn-mast"><p class="fn-mast__k">The opinion page</p>'
+            '<h2 class="fn-mast__h" id="fn-title">Perfect Nations Op-Eds</h2>'
             '<p class="fn-mast__n">Every week &#183; free to read</p></header>\n'
             '<p class="fn-lead-line">The view from the Founder and Chief Designer of Perfect Nations: solutions, not blame.</p>')
 
@@ -250,7 +254,7 @@ def article(e):
     pull = '<p class="fn-pull">%s</p>' % e['pull'] if e.get('pull') else ''
     return ('<article class="fn-art" id="op-ed-%d" aria-labelledby="op-ed-%d-t">\n'
             '<div class="fn-cols"><div class="fn-head">'
-            '<p class="fn-eye">The Founder&#8217;s Op-Ed <span>&#183; No. %d &#183; %s</span></p>'
+            '<p class="fn-eye">Perfect Nations Op-Ed <span>&#183; No. %d &#183; %s</span></p>'
             '<h3 class="fn-title" id="op-ed-%d-t">%s</h3>'
             '<p class="fn-stand">%s</p>'
             '<p class="fn-by"><i aria-hidden="true"></i>%s <small>%s</small></p>%s</div>\n'
@@ -264,8 +268,10 @@ def article(e):
 
 def banner(where, eds):
     return ('<!-- ===========================================================================\n'
-            'PERFECT NATIONS - %s - THE FOUNDER\'S OP-EDS - v%s - %s\n'
+            'PERFECT NATIONS - %s - PERFECT NATIONS OP-EDS - v%s - %s\n'
             'BUILT by tools/build_op_eds.py from data/op-eds.json. Do not edit by hand: change the data, then run the build.\n'
+            'v2.1 (14 Dec 2026): the nameplate reads Perfect Nations Op-Eds (Preeti Sinha, Founder and Chief Designer: "It should\n'
+            '  say Perfect Nations Op-Eds instead of founders op-eds").\n'
             'v2.0 (14 Dec 2026, Preeti Sinha, Founder and Chief Designer: "display at least 6 opeds on the homepage horizontally\n'
             '  in the oped section and as compact 6 cards on the mobile ... with links to all opeds"): the latest six Op-Eds as\n'
             '  cards, in one row of newspaper columns on a laptop and two by two on a phone; while there are fewer than six, the\n'
