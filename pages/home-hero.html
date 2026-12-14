@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.1 - 2026-12-12
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.2 - 2026-12-14
+v10.2 (homepage v16.24, 14 Dec 2026), Preeti Sinha, Founder and Chief Designer: "pn jumps to this when I open homepage"
+  (a phone opening the homepage partway down, at The BASE standards. A market in each). The homepage now always opens
+  at its top: the browser is told not to restore an old scroll position, and in the first eight seconds, until the
+  visitor touches, clicks, scrolls with a wheel or presses a key, any jump the visitor did not make is undone. A link
+  to a section (#...) still opens at that section.
 v10.1 (homepage v16.23, 12 Dec 2026), Preeti Sinha, Founder and Chief Designer: "The civilization redefined and designing
   the Prosperity fonts on homepage hero are too big. Use your best recommendations to Right the gonts so site looks
   beautiful." The two headlines keep their order and their roles, at the sizes of a display headline and its line:
@@ -1685,5 +1690,28 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
     document.addEventListener('click', function(e){ if (!box.contains(e.target)) { res.hidden = true; } });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', ready); } else { ready(); }
+})();
+//--></script>
+<script><!--
+/* v10.2: the homepage opens at its top (14 Dec 2026). Not when the address names a section (#...). */
+(function(){
+  if (window.location.hash && window.location.hash.length > 1) { return; }
+  try { if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; } } catch (e) {}
+  var t0 = Date.now(), done = false, evs = ['touchstart', 'wheel', 'keydown', 'mousedown', 'pointerdown'];
+  function stop(){
+    if (done) { return; }
+    done = true;
+    for (var i = 0; i < evs.length; i++) { window.removeEventListener(evs[i], stop, true); }
+    window.removeEventListener('scroll', back);
+  }
+  function back(){
+    if (done) { return; }
+    if (Date.now() - t0 > 8000) { stop(); return; }
+    if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 0) { window.scrollTo(0, 0); }
+  }
+  for (var i = 0; i < evs.length; i++) { window.addEventListener(evs[i], stop, { capture: true, passive: true }); }
+  window.addEventListener('scroll', back, { passive: true });
+  window.addEventListener('load', back);
+  window.setTimeout(stop, 8000);
 })();
 //--></script>
