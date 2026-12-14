@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.13.0
+ * Version:           1.15.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -122,6 +122,23 @@
  *    at observer level or co-designer level"): the Membership Account page says, in one card, the level one is signed
  *    in at (Administrator, Co-Designer, Observer, or the level's own name), in place of Paid Memberships Pro's
  *    My Memberships and Order History, which read "You do not have an active membership" to an administrator.
+ * 20. v1.14 (14 Dec 2026, Preeti Sinha, Founder and Chief Designer, asked what would make the Design Studio feel like
+ *    Mighty Networks or Discourse, and answered "Yes" to forums in the Nation Studios and email digests): with bbPress
+ *    active, every Nation Studio gets its own forum (one topic for each question, with threaded replies), created by
+ *    itself, forty studios at a time, the next times an administrator opens the dashboard, and by Set up the Design
+ *    Studio. The forums stay with the Co-Designers like the rest of the Studio: every bbPress page, feed and request
+ *    (bbp-ajax) is for Co-Designers alone; forums, topics, replies and topic tags are taken out of the REST API, the
+ *    site search and every sitemap (WordPress, Rank Math, Jetpack). With BuddyPress Group Email Subscription active,
+ *    a Nation Studio with no default of its own sends its members a daily digest, not an email for every post.
+ * 21. v1.15 (14 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Add all the features that you can to buddypress",
+ *    then "Live chat then badges and points then events"): the Studio's add-ons stay with the Co-Designers. Live chat
+ *    (Better Messages): its REST API (/better-messages/) answers Co-Designers alone. Badges and points (GamiPress and
+ *    its BuddyPress integration): every GamiPress post type (points, achievement and rank types, each achievement and
+ *    rank type the site creates, and their requirements) and its user earnings and logs are out of the REST API, the
+ *    search and the sitemaps, their pages and AJAX are for Co-Designers. Events (Events Manager, with its BuddyPress
+ *    group events): events, locations, recurring events and their categories and tags, the events pages, the
+ *    calendar feeds (events.ics, ?ical=1) and Events Manager's AJAX are for Co-Designers, checked at init, before
+ *    Events Manager answers. Each rule waits for its plugin and does nothing without it.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -130,7 +147,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.13.0';
+	const VERSION  = '1.15.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1556,7 +1573,7 @@ PN_Live_Pages::instance();
  */
 final class PN_Design_Studio {
 
-	const AJAX_PREFIXES = array( 'activity_', 'get_single_activity_content', 'delete_activity', 'new_activity_comment', 'post_update', 'bp_', 'blogs_filter', 'groups_', 'friends_', 'messages_', 'members_', 'notifications_', 'xprofile_' );
+	const AJAX_PREFIXES = array( 'activity_', 'get_single_activity_content', 'delete_activity', 'new_activity_comment', 'post_update', 'bp_', 'blogs_filter', 'groups_', 'friends_', 'messages_', 'members_', 'notifications_', 'xprofile_', 'gamipress_', 'em_', 'better_messages_' );  // v1.15: GamiPress, Events Manager, Better Messages
 	const FIELDS        = array(
 		array( 'Role and organisation', 'textbox', 'Your role, and the organisation you serve.' ),
 		array( 'Based in', 'textbox', 'The city and nation you work from.' ),
@@ -1598,6 +1615,18 @@ final class PN_Design_Studio {
 		add_action( 'add_attachment', array( $this, 'portraits_reset' ) );  // v1.11
 		add_action( 'delete_attachment', array( $this, 'portraits_reset' ) );
 		add_action( 'admin_post_pn_live_studio_setup', array( $this, 'handle_setup' ) );
+		// v1.14: the forums of the Nation Studios (bbPress) and the email digests (BuddyPress Group Email Subscription)
+		add_action( 'template_redirect', array( $this, 'forum_gate' ), 3 );
+		add_action( 'init', array( $this, 'early_gate' ), 0 );  // v1.15: Events Manager answers its feeds and AJAX at init
+		add_filter( 'register_post_type_args', array( $this, 'forum_type_args' ), 20, 2 );
+		add_filter( 'register_taxonomy_args', array( $this, 'forum_taxonomy_args' ), 20, 2 );
+		add_filter( 'wp_sitemaps_post_types', array( $this, 'sitemap_types' ) );
+		add_filter( 'wp_sitemaps_taxonomies', array( $this, 'sitemap_taxonomies' ) );
+		add_filter( 'jetpack_sitemap_post_types', array( $this, 'jetpack_sitemap_types' ) );
+		add_filter( 'rank_math/sitemap/exclude_post_type', array( $this, 'rank_math_exclude_type' ), 10, 2 );
+		add_filter( 'rank_math/sitemap/exclude_taxonomy', array( $this, 'rank_math_exclude_taxonomy' ), 10, 2 );
+		add_filter( 'ass_default_subscription_level', array( $this, 'digest_default' ), 10, 2 );
+		add_action( 'admin_init', array( $this, 'forums_once' ), 20 );
 		add_filter( 'bp_replace_the_content', array( $this, 'studio_head' ), 99 );  // v1.9.1
 		add_action( 'template_redirect', array( $this, 'approve' ), 1 );  // v1.10
 	}
@@ -2424,12 +2453,17 @@ final class PN_Design_Studio {
 		}
 	}
 
-	/** BuddyPress's REST routes: Co-Designers alone. */
+	/** BuddyPress's REST routes, and since v1.15 those of the live chat, the badges and the events: Co-Designers alone. */
 	public function rest_gate( $result, $server, $request ) {
 		if ( null !== $result || ! $this->ready() || ! is_object( $request ) || ! method_exists( $request, 'get_route' ) ) {
 			return $result;
 		}
-		if ( 0 === strpos( (string) $request->get_route(), '/buddypress/' ) && ! $this->is_co_designer() ) {
+		$route  = (string) $request->get_route();
+		$studio = 0 === strpos( $route, '/buddypress/' )
+			|| 0 === strpos( $route, '/better-messages/' )          // v1.15: live chat
+			|| false !== strpos( $route, 'gamipress' )               // v1.15: badges and points, user earnings and logs
+			|| false !== strpos( $route, 'events-manager' );         // v1.15: events
+		if ( $studio && ! $this->is_co_designer() ) {
 			return new WP_Error( 'pn_co_designers', 'The Design Studio is open to Co-Designers.', array( 'status' => is_user_logged_in() ? 403 : 401 ) );
 		}
 		return $result;
@@ -2557,11 +2591,11 @@ final class PN_Design_Studio {
 			wp_die( 'Not allowed.' );
 		}
 		check_admin_referer( 'pn_live_studio_setup' );
-		$made = array( 'fields' => 0, 'groups' => 0 );
+		$made = array( 'fields' => 0, 'groups' => 0, 'forums' => 0 );
 		if ( $this->ready() ) {
 			$made = $this->setup();
 		}
-		wp_safe_redirect( add_query_arg( array( 'page' => 'pn-live', 'pn-studio' => $made['fields'] . '-' . $made['groups'] ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'pn-live', 'pn-studio' => $made['fields'] . '-' . $made['groups'] . '-' . ( isset( $made['forums'] ) ? (int) $made['forums'] : 0 ) ), admin_url( 'options-general.php' ) ) );
 		exit;
 	}
 
@@ -2621,7 +2655,287 @@ final class PN_Design_Studio {
 				}
 			}
 		}
+		$made['forums'] = $this->setup_forums( 0 )['made'];  // v1.14
 		return $made;
+	}
+
+	/* ===== v1.14: the forums of the Nation Studios (bbPress), for Co-Designers alone ===== */
+
+	const FORUM_TYPES    = array( 'forum', 'topic', 'reply' );
+	const FORUM_TAXONOMY = 'topic-tag';
+
+	/** bbPress is active, with its BuddyPress group forums, and the Design Studio is ready. */
+	private function forums_ready() {
+		return $this->ready() && function_exists( 'bbpress' ) && function_exists( 'bbp_insert_forum' ) && function_exists( 'bbp_get_group_forum_ids' ) && function_exists( 'bbp_add_forum_id_to_group' );
+	}
+
+	/**
+	 * The post types of the Studio's add-ons, each only while its plugin is active: the forums (bbPress), the badges and
+	 * points (GamiPress, with every achievement and rank type the site creates) and the events (Events Manager).
+	 */
+	public function studio_types() {
+		$t = array();
+		if ( function_exists( 'bbpress' ) ) {
+			$t = array_merge( $t, self::FORUM_TYPES );
+		}
+		if ( function_exists( 'GamiPress' ) ) {
+			$t = array_merge( $t, array( 'points-type', 'achievement-type', 'rank-type', 'points-award', 'points-deduct', 'step', 'rank-requirement' ) );
+			$g = GamiPress();
+			foreach ( array( 'achievement_types', 'rank_types' ) as $k ) {
+				if ( is_object( $g ) && isset( $g->$k ) && is_array( $g->$k ) ) {
+					$t = array_merge( $t, array_keys( $g->$k ) );
+				}
+			}
+		}
+		if ( defined( 'EM_POST_TYPE_EVENT' ) ) {
+			$t = array_merge( $t, array( EM_POST_TYPE_EVENT, 'event-recurring', defined( 'EM_POST_TYPE_LOCATION' ) ? EM_POST_TYPE_LOCATION : 'location' ) );
+		}
+		return array_values( array_unique( array_filter( array_map( 'strval', $t ) ) ) );
+	}
+
+	/** Their taxonomies: topic tags (bbPress), event categories and tags (Events Manager). */
+	public function studio_taxonomies() {
+		$t = array();
+		if ( function_exists( 'bbpress' ) ) {
+			$t[] = self::FORUM_TAXONOMY;
+		}
+		if ( defined( 'EM_POST_TYPE_EVENT' ) ) {
+			$t[] = defined( 'EM_TAXONOMY_CATEGORY' ) ? EM_TAXONOMY_CATEGORY : 'event-categories';
+			$t[] = defined( 'EM_TAXONOMY_TAG' ) ? EM_TAXONOMY_TAG : 'event-tags';
+		}
+		return $t;
+	}
+
+	/** v1.15: the pages Events Manager answers on (events, locations, categories, tags, bookings), by their ids. */
+	private function events_pages() {
+		if ( ! defined( 'EM_POST_TYPE_EVENT' ) ) {
+			return array();
+		}
+		$ids = array();
+		foreach ( array( 'dbem_events_page', 'dbem_locations_page', 'dbem_categories_page', 'dbem_tags_page', 'dbem_my_bookings_page', 'dbem_edit_events_page', 'dbem_edit_locations_page', 'dbem_edit_bookings_page' ) as $o ) {
+			$id = (int) get_option( $o );
+			if ( $id > 0 ) {
+				$ids[] = $id;
+			}
+		}
+		return $ids;
+	}
+
+	/**
+	 * v1.15: Events Manager answers its calendar feeds (/events.ics, ?ical=1) and its AJAX (em_ajax, em_ajax_action)
+	 * at init, before any page is chosen, and answers every address under its events and locations slugs; so they are
+	 * checked here, first thing at init. Co-Designers pass; anyone else is sent to sign in, or answered 403.
+	 */
+	public function early_gate() {
+		if ( ! defined( 'EM_POST_TYPE_EVENT' ) || ! $this->ready() || ( is_admin() && ! wp_doing_ajax() ) ) {
+			return;
+		}
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore
+		$path = '/' . ltrim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+		// Events Manager reads em_ajax and em_ajax_action on every request, admin-ajax.php included, whatever the action
+		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$ajax   = ! empty( $_REQUEST['em_ajax'] ) || ! empty( $_REQUEST['em_ajax_action'] ) || ! empty( $_REQUEST['ical'] ) // phpcs:ignore WordPress.Security.NonceVerification
+			|| ( wp_doing_ajax() && 0 === strpos( $action, 'em_' ) );
+		$under = false;
+		foreach ( array( 'EM_POST_TYPE_EVENT_SLUG', 'EM_POST_TYPE_LOCATION_SLUG' ) as $c ) {
+			$slug = defined( $c ) ? trim( (string) constant( $c ), '/' ) : '';
+			if ( '' !== $slug && ( $path === '/' . $slug || 0 === strpos( $path, '/' . $slug . '/' ) ) ) {
+				$under = true;
+			}
+		}
+		$feed = (bool) preg_match( '#events\.ics$#', $path );
+		if ( ! $ajax && ! $under && ! $feed ) {
+			return;
+		}
+		nocache_headers();
+		if ( $this->is_co_designer() ) {
+			return;
+		}
+		if ( $ajax || $feed ) {
+			status_header( is_user_logged_in() ? 403 : 401 );
+			header( 'Content-Type: text/plain; charset=utf-8' );
+			echo 'The Design Studio is open to Co-Designers.';
+			exit;
+		}
+		wp_safe_redirect( $this->way_in( $this->current_url() ) );
+		exit;
+	}
+
+	/** Every page, feed and request of the forums, badges and events opens to Co-Designers alone, as the Studio does. */
+	public function forum_gate() {
+		if ( is_admin() || ! $this->ready() ) {
+			return;
+		}
+		$types = $this->studio_types();
+		$taxes = $this->studio_taxonomies();
+		if ( ! $types && ! $taxes ) {
+			return;
+		}
+		$ajax  = ! empty( $_REQUEST['bbp-ajax'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		$pages = $this->events_pages();
+		$hit   = $ajax
+			|| ( function_exists( 'is_bbpress' ) && is_bbpress() )
+			|| ( $types && ( is_singular( $types ) || is_post_type_archive( $types ) ) )
+			|| ( $taxes && is_tax( $taxes ) )
+			|| ( $pages && is_page( $pages ) )
+			|| '' !== (string) get_query_var( 'ical' )
+			|| ( is_feed() && array_intersect( (array) get_query_var( 'post_type' ), $types ) );
+		if ( ! $hit ) {
+			return;
+		}
+		nocache_headers();
+		if ( $this->is_co_designer() ) {
+			return;
+		}
+		if ( $ajax ) {
+			wp_send_json_error( array( 'feedback' => 'The Design Studio is open to Co-Designers.' ), 403 );
+		}
+		wp_safe_redirect( $this->way_in( $this->current_url() ) );
+		exit;
+	}
+
+	/** The add-ons' post types (forums, badges, events) stay out of the REST API and the site search. */
+	public function forum_type_args( $args, $type ) {
+		if ( is_array( $args ) && in_array( (string) $type, $this->studio_types(), true ) ) {
+			$args['show_in_rest']        = false;
+			$args['exclude_from_search'] = true;
+		}
+		return $args;
+	}
+
+	/** Their taxonomies (topic tags, event categories and tags) stay out of the REST API. */
+	public function forum_taxonomy_args( $args, $taxonomy ) {
+		if ( is_array( $args ) && in_array( (string) $taxonomy, $this->studio_taxonomies(), true ) ) {
+			$args['show_in_rest'] = false;
+		}
+		return $args;
+	}
+
+	/** None of them in WordPress's sitemaps. */
+	public function sitemap_types( $types ) {
+		foreach ( $this->studio_types() as $t ) {
+			unset( $types[ $t ] );
+		}
+		return $types;
+	}
+
+	public function sitemap_taxonomies( $taxonomies ) {
+		foreach ( $this->studio_taxonomies() as $t ) {
+			unset( $taxonomies[ $t ] );
+		}
+		return $taxonomies;
+	}
+
+	/** Nor in Jetpack's. */
+	public function jetpack_sitemap_types( $types ) {
+		return array_values( array_diff( (array) $types, $this->studio_types() ) );
+	}
+
+	/** Nor in Rank Math's. */
+	public function rank_math_exclude_type( $exclude, $type ) {
+		return in_array( (string) $type, $this->studio_types(), true ) ? true : $exclude;
+	}
+
+	public function rank_math_exclude_taxonomy( $exclude, $taxonomy ) {
+		return in_array( (string) $taxonomy, $this->studio_taxonomies(), true ) ? true : $exclude;
+	}
+
+	/** BuddyPress Group Email Subscription: a Nation Studio with no default of its own sends a daily digest. */
+	public function digest_default( $level, $group_id = 0 ) {
+		return ( $this->ready() && is_string( $level ) && in_array( $level, array( '', 'supersub' ), true ) ) ? 'dig' : $level;
+	}
+
+	/** The forums are made by themselves: forty Nation Studios each time an administrator opens the dashboard. */
+	public function forums_once() {
+		if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! $this->forums_ready() || ! bp_is_active( 'groups' ) ) {
+			return;
+		}
+		$want = self::VERSION_FORUMS . ':' . count( PN_Live_Pages::instance()->blueprint_nations() );
+		if ( get_option( 'pn_live_studio_forums' ) === $want ) {
+			return;
+		}
+		$r = $this->setup_forums( 40 );
+		if ( 0 === $r['left'] ) {
+			update_option( 'pn_live_studio_forums', $want, false );
+		}
+	}
+
+	const VERSION_FORUMS = '1.14';
+
+	/** How many Nation Studios have their forum, for the settings page. */
+	private function forum_count() {
+		if ( ! $this->forums_ready() || ! function_exists( 'groups_get_id' ) ) {
+			return '';
+		}
+		$n   = 0;
+		$all = 0;
+		foreach ( PN_Live_Pages::instance()->blueprint_nations() as $slug => $name ) {
+			$gid = (int) groups_get_id( 'perfect-' . $slug );
+			if ( $gid <= 0 ) {
+				continue;
+			}
+			++$all;
+			if ( ! empty( bbp_get_group_forum_ids( $gid ) ) ) {
+				++$n;
+			}
+		}
+		return $n . ' of ' . $all . ' Nation Studios';
+	}
+
+	/**
+	 * A forum for each Nation Studio that has none, as bbPress makes one when a group is created with a forum: under the
+	 * group forums' root, public for a public studio, joined to its group, and the group's forum switched on.
+	 *
+	 * @return array{made:int,left:int}
+	 */
+	private function setup_forums( $limit = 0 ) {
+		$out = array( 'made' => 0, 'left' => 0 );
+		if ( ! $this->forums_ready() || ! bp_is_active( 'groups' ) || ! function_exists( 'groups_get_id' ) ) {
+			return $out;
+		}
+		foreach ( PN_Live_Pages::instance()->blueprint_nations() as $slug => $name ) {
+			$gid = (int) groups_get_id( 'perfect-' . $slug );
+			if ( $gid <= 0 || ! empty( bbp_get_group_forum_ids( $gid ) ) ) {
+				continue;
+			}
+			if ( $limit && $out['made'] >= $limit ) {
+				++$out['left'];
+				continue;
+			}
+			$group = groups_get_group( $gid );
+			if ( empty( $group->id ) ) {
+				continue;
+			}
+			if ( 'hidden' === $group->status ) {
+				$status = bbp_get_hidden_status_id();
+			} elseif ( 'private' === $group->status ) {
+				$status = bbp_get_private_status_id();
+			} else {
+				$status = bbp_get_public_status_id();
+			}
+			$fid = bbp_insert_forum(
+				array(
+					'post_parent'  => function_exists( 'bbp_get_group_forums_root_id' ) ? bbp_get_group_forums_root_id() : 0,
+					'post_title'   => $group->name,
+					'post_content' => 'The forum of the Perfect ' . $name . ' Design Studio: one topic for each question, idea or design for ' . $name . ', with its replies.',
+					'post_status'  => $status,
+					'post_author'  => (int) $group->creator_id,
+				)
+			);
+			if ( empty( $fid ) || is_wp_error( $fid ) ) {
+				continue;
+			}
+			bbp_add_forum_id_to_group( $gid, $fid );
+			bbp_add_group_id_to_forum( $fid, $gid );
+			groups_update_groupmeta( $gid, '_bbp_forum_enabled_' . $fid, true );
+			$group->enable_forum = 1;
+			$group->save();
+			++$out['made'];
+		}
+		if ( $out['made'] && function_exists( 'bbp_repair_forum_visibility' ) ) {
+			bbp_repair_forum_visibility();
+		}
+		return $out;
 	}
 
 	/** The Design Studio, on Settings > Perfect Nations Live. */
@@ -2630,7 +2944,7 @@ final class PN_Design_Studio {
 		$done = isset( $_GET['pn-studio'] ) ? sanitize_text_field( wp_unslash( $_GET['pn-studio'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		if ( '' !== $done ) {
 			$p = array_map( 'intval', explode( '-', $done ) );
-			echo '<div class="notice notice-success"><p>Set up: ' . (int) $p[0] . ' profile fields and ' . (int) ( isset( $p[1] ) ? $p[1] : 0 ) . ' nation Design Studios added (those already there were left as they are).</p></div>';
+			echo '<div class="notice notice-success"><p>Set up: ' . (int) $p[0] . ' profile fields, ' . (int) ( isset( $p[1] ) ? $p[1] : 0 ) . ' nation Design Studios and ' . (int) ( isset( $p[2] ) ? $p[2] : 0 ) . ' Nation Studio forums added (those already there were left as they are).</p></div>';
 		}
 		$bp    = function_exists( 'buddypress' );
 		$pm    = function_exists( 'pmpro_hasMembershipLevel' );
@@ -2643,6 +2957,11 @@ final class PN_Design_Studio {
 			'Public registration'               => get_option( 'users_can_register' ) ? 'open (turn off: Settings &gt; General &gt; Membership), so that invitations are the only way in' : 'closed: invitations are the only way in',
 			'Components'                        => $bp ? implode( ', ', array_keys( (array) bp_get_option( 'bp-active-components', array() ) ) ) : '&mdash;',
 			'Co-Designers (with administrators)' => $pm ? (string) count( $this->co_designer_ids() ) : '&mdash;',
+			'Forums (bbPress, v1.14)'           => function_exists( 'bbpress' ) ? 'active: every Nation Studio has its own forum, for Co-Designers alone (' . esc_html( $this->forum_count() ) . ')' : 'not active (Plugins &gt; Add New &gt; bbPress)',
+			'Email digests (v1.14)'             => function_exists( 'ass_get_default_subscription' ) ? 'active: a Nation Studio with no default of its own sends a daily digest' : 'not active (Plugins &gt; Add New &gt; BuddyPress Group Email Subscription)',
+			'Live chat (v1.15)'                 => function_exists( 'Better_Messages' ) ? 'active (Better Messages): its REST API answers Co-Designers alone' : 'not active (Plugins &gt; Add New &gt; Better Messages)',
+			'Badges and points (v1.15)'         => function_exists( 'GamiPress' ) ? 'active (GamiPress): its pages, REST API and AJAX are for Co-Designers alone' : 'not active (Plugins &gt; Add New &gt; GamiPress, and GamiPress - BuddyPress integration)',
+			'Events (v1.15)'                    => defined( 'EM_POST_TYPE_EVENT' ) ? 'active (Events Manager): its pages, calendar feeds and AJAX are for Co-Designers alone' : 'not active (Plugins &gt; Add New &gt; Events Manager)',
 		);
 		echo '<table class="widefat striped" style="max-width:980px"><tbody>';
 		foreach ( $rows as $k => $v ) {

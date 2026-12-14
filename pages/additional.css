@@ -1,4 +1,8 @@
-/* Perfect Nations - Additional CSS - v1.9 - 7 December 2026
+/* Perfect Nations - Additional CSS - v1.10 - 14 December 2026
+   v1.10 (14 Dec 2026): section 26, the forums of the Nation Studios (bbPress, Live Pages 1.14) and the email options of
+   BuddyPress Group Email Subscription, in the Design Studio's look (Preeti Sinha, Founder and Chief Designer: "Yes" to
+   forums in the Nation Studios and email digests): paper-white topic lists with ink rules, the topic titles in the
+   heading face, gold only for the buttons, and the new-topic form on white with a gold edge.
    v1.9 (7 Dec 2026): section 25, the Jetpack Subscribe buttons and forms in gold (Preeti Sinha, Founder and Chief
    Designer: "Can you make the subscribe buttons more attractive? Maybe in gold. I've switched them on in Jetpack."):
    the button at the foot of posts and blueprints, the floating button and the pop-up, a gold pill with ink capitals,
@@ -1354,3 +1358,63 @@ body.buddypress #buddypress #whats-new-avatar img{width: 56px !important; height
   min-height: 46px !important; padding: 10px 20px !important; font-size: 1rem !important; box-shadow: none !important;}
 :is(.wp-block-jetpack-subscriptions, [class*="jetpack-subscribe"], [class*="jetpack-subscriptions"], .jetpack_subscription_widget)
   :is(input[type="email"], input[type="text"]):focus{border-color: #7E5A0C !important; outline: 2px solid rgba(227,194,88,0.55); outline-offset: 1px;}
+
+/* =========================================================================
+   26. The forums of the Nation Studios (bbPress, v1.10, 14 Dec 2026), inside a Nation Studio and on the forum pages,
+   and the email options of each studio (BuddyPress Group Email Subscription).
+   ========================================================================= */
+:is(body.buddypress, body.bbpress) #bbpress-forums{--fo-ink: #16252A; --fo-ink2: #4A585C; --fo-er: #0B3D45; --fo-card: #FFFCF2;
+  --fo-hair: rgba(22,37,42,0.13); --fo-gold: #E3C258; --fo-gold-d: #7E5A0C;
+  font-family: var(--pn-font-body, "Barlow Semi Condensed", Arial, sans-serif); font-size: 1rem; line-height: 1.5; color: var(--fo-ink);}
+:is(body.buddypress, body.bbpress) #bbpress-forums ul.bbp-forums,
+:is(body.buddypress, body.bbpress) #bbpress-forums ul.bbp-topics,
+:is(body.buddypress, body.bbpress) #bbpress-forums ul.bbp-replies,
+:is(body.buddypress, body.bbpress) #bbpress-forums ul.bbp-search-results{background: var(--fo-card); border: 1px solid var(--fo-hair) !important;
+  border-radius: 14px; overflow: hidden; margin: 0 0 18px; box-shadow: 0 10px 30px -22px rgba(11,61,69,0.45);}
+:is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-header{background: var(--fo-er) !important; color: #F4ECD8 !important; border: 0 !important;
+  padding: 10px 16px !important; font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif); font-size: 0.74rem;
+  font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;}
+:is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-header *{color: #F4ECD8 !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-footer{background: transparent !important; border-top: 1px solid var(--fo-hair) !important; padding: 6px 16px !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-body ul.topic,
+:is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-body ul.forum{background: transparent !important; border-top: 1px solid var(--fo-hair) !important; padding: 14px 16px !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-body ul.topic:hover{background: rgba(227,194,88,0.08) !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums a.bbp-topic-permalink,
+:is(body.buddypress, body.bbpress) #bbpress-forums a.bbp-forum-title{font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif);
+  font-size: 1.22rem; font-weight: 600; line-height: 1.15; color: var(--fo-er) !important; text-decoration: none;}
+:is(body.buddypress, body.bbpress) #bbpress-forums a.bbp-topic-permalink:hover{text-decoration: underline; text-underline-offset: 3px;}
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-topic-meta,
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-topic-freshness,
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-forum-freshness{font-size: 0.86rem; color: var(--fo-ink2) !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums div.bbp-reply-header,
+:is(body.buddypress, body.bbpress) #bbpress-forums div.bbp-topic-header{background: rgba(11,61,69,0.05) !important; border-top: 1px solid var(--fo-hair) !important;
+  font-size: 0.8rem; color: var(--fo-ink2);}
+:is(body.buddypress, body.bbpress) #bbpress-forums div.bbp-reply-content,
+:is(body.buddypress, body.bbpress) #bbpress-forums div.bbp-topic-content{font-size: 1.02rem; line-height: 1.6; color: var(--fo-ink);}
+:is(body.buddypress, body.bbpress) #bbpress-forums div.bbp-reply-author img.avatar,
+:is(body.buddypress, body.bbpress) #bbpress-forums div.bbp-topic-author img.avatar{border-radius: 50%; padding: 2px; background: var(--fo-gold);}
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-breadcrumb,
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-pagination{font-size: 0.86rem; color: var(--fo-ink2);}
+:is(body.buddypress, body.bbpress) #bbpress-forums fieldset.bbp-form{background: #FFFFFF; border: 1.5px solid #C9A13F !important; border-radius: 14px; padding: 16px 18px !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums fieldset.bbp-form legend{font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif);
+  font-size: 1.1rem; font-weight: 600; color: var(--fo-er); padding: 0 6px;}
+:is(body.buddypress, body.bbpress) #bbpress-forums :is(input[type="text"], textarea, select){border: 1px solid var(--fo-hair) !important; border-radius: 10px !important;
+  background: var(--fo-card) !important; color: var(--fo-ink) !important; font-size: 1rem !important; padding: 9px 12px !important;}
+:is(body.buddypress, body.bbpress) #bbpress-forums :is(button.button.submit, .bbp-submit-wrapper button, #bbp_topic_submit, #bbp_reply_submit){
+  background: linear-gradient(180deg, #EBCB6A 0%, #E3C258 48%, #C9A13F 100%) !important; color: #14110C !important; border: 1px solid var(--fo-gold-d) !important;
+  border-radius: 999px !important; min-height: 44px; padding: 10px 22px !important; font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif) !important;
+  font-size: 0.9rem !important; font-weight: 700 !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; cursor: pointer;}
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-template-notice{border-radius: 12px; border: 1px solid rgba(227,194,88,0.5) !important;
+  background: rgba(227,194,88,0.12) !important; color: var(--fo-ink) !important; padding: 10px 14px;}
+:is(body.buddypress, body.bbpress) #bbpress-forums .bbp-template-notice p{margin: 0; font-size: 0.95rem;}
+/* the email options of each Nation Studio (BuddyPress Group Email Subscription) */
+body.buddypress #buddypress :is(.ass-settings, #ass-email-subscriptions-options-page, .group-subscription-options){background: #FFFCF2;
+  border: 1px solid rgba(22,37,42,0.13); border-radius: 14px; padding: 16px 18px;}
+@media (max-width: 720px){
+  :is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-body ul.topic,
+  :is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-body ul.forum{padding: 12px !important;}
+  :is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-topic-title{width: 100% !important; float: none !important;}
+  :is(body.buddypress, body.bbpress) #bbpress-forums :is(li.bbp-topic-voice-count, li.bbp-topic-reply-count, li.bbp-forum-topic-count, li.bbp-forum-reply-count){display: none !important;}
+  :is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-topic-freshness{width: 100% !important; float: none !important; text-align: left !important; margin-top: 4px;}
+  :is(body.buddypress, body.bbpress) #bbpress-forums a.bbp-topic-permalink{font-size: 1.1rem;}
+}
