@@ -20,9 +20,10 @@ type Props = {
   compact?: boolean;
   note?: NoteLite;
   open?: boolean;
+  tag?: string;
 };
 
-export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open }: Props) {
+export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag }: Props) {
   const nations = (w.nations ?? []).slice(0, compact ? 3 : 6);
   const more = (w.nations?.length ?? 0) - nations.length;
   const col = stdColor(w.standard);
@@ -34,6 +35,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         <View style={st.top}>
           <Text style={[st.type, { color: kick }]} numberOfLines={1}>{w.deal_type}</Text>
           {w.sovereign ? <Chip label="Nation-led" tone="gold" /> : null}
+          {tag ? <Text style={st.tag}>{tag}</Text> : null}
           <Text style={st.date}>{ago(w.published_on)}</Text>
         </View>
         <MoneyText text={title ?? w.title} style={[st.title, compact ? { fontSize: 19, lineHeight: 22 } : {}]} numberOfLines={compact ? 3 : open ? undefined : 5} />
@@ -85,6 +87,7 @@ const st = StyleSheet.create({
   head: { paddingBottom: 4 },
   top: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 12 },
   type: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', flexShrink: 1 },
+  tag: { fontFamily: F.bodySemi, fontSize: 11.5, color: C.lagoon, backgroundColor: 'rgba(15,76,92,0.10)', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
   date: { marginLeft: 'auto', fontFamily: F.bodyMed, fontSize: 13, color: C.muted },
   title: { fontFamily: F.head, fontSize: 23, lineHeight: 26, color: C.earth, paddingHorizontal: 14, paddingTop: 6 },
   fig: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 14, marginTop: 10, marginBottom: 6, paddingLeft: 10, borderLeftWidth: 3 },

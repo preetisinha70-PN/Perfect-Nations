@@ -106,3 +106,57 @@ export async function fetchBlueprint(slug: string): Promise<any | null> {
   }
   return null;
 }
+
+// Search: words, meaning and topic buttons. Words and topics answer at once from the database; meaning comes from
+// the pn-search Edge Function, which adds deals that say the same thing in other words.
+export type SearchParams = { q: string; standards: string[]; regions: string[]; types: string[]; capital: 'public' | 'private' | null; nation_led: boolean };
+export const EMPTY_SEARCH: SearchParams = { q: '', standards: [], regions: [], types: [], capital: null, nation_led: false };
+export type Found = { w: Wire; how: string };
+export const searchActive = (p: SearchParams) =>
+  !!(p.q.trim() || p.standards.length || p.regions.length || p.types.length || p.capital || p.nation_led);
+
+export async function searchDeals(p: SearchParams, meaning: boolean): Promise<{ found: Found[]; meaning: boolean }> {
+  const args = { q: p.q.trim(), standards: p.standards, regions: p.regions, types: p.types, capital: p.capital, nation_led: p.nation_led };
+  if (meaning && args.q.length >= 3) {
+    const { data, error } = await supabase.functions.invoke('pn-search', { body: { mode: 'search', ...args } });
+    if (!error && Array.isArray(data?.results)) {
+      return { found: (data.results as { deal: Wire; how: string }[]).map((r) => ({ w: r.deal, how: r.how })), meaning: !!data.meaning };
+    }
+  }
+  const { data } = await supabase.rpc('search_deals', { ...args, q_embedding: null, lim: 60 });
+  return { found: (((data as { deal: Wire; how: string }[]) ?? [])).map((r) => ({ w: r.deal, how: r.how })), meaning: false };
+}
+
+export type Topic = SearchParams & { id: string; name: string; alerts: boolean; created_at: string };
+const TOPIC_COLS = 'id, name, q, standards, regions, types, capital, nation_led, alerts, created_at';
+export async function fetchTopics(): Promise<Topic[]> {
+  const { data } = await supabase.from('saved_topics').select(TOPIC_COLS).order('created_at');
+  return (data as Topic[]) ?? [];
+}
+export async function saveTopic(name: string, p: SearchParams, alerts: boolean): Promise<{ topic?: Topic; error?: string }> {
+  const { data, error } = await supabase.from('saved_topics')
+    .insert({ name: name.trim().slice(0, 80), q: p.q.trim().slice(0, 200), standards: p.standards, regions: p.regions, types: p.types, capital: p.capital, nation_led: p.nation_led, alerts })
+    .select(TOPIC_COLS).single();
+  if (error) return { error: /row-level security/i.test(error.message) ? 'You can keep up to 20 topics. Delete one to save another.' : error.message };
+  supabase.functions.invoke('pn-search', { body: { mode: 'topic', id: (data as Topic).id } }).catch(() => {});
+  return { topic: data as Topic };
+}
+export async function deleteTopic(id: string) { await supabase.from('saved_topics').delete().eq('id', id); }
+export async function setTopicAlerts(id: string, alerts: boolean) { await supabase.from('saved_topics').update({ alerts }).eq('id', id); }
+
+export function topicName(p: SearchParams): string {
+  const parts = [p.q.trim(), ...p.standards, ...p.regions, ...p.types,
+    p.capital ? (p.capital === 'public' ? 'Public capital' : 'Private capital') : '', p.nation_led ? 'Nation-led' : ''].filter(Boolean);
+  return parts.join(' · ').slice(0, 80) || 'All deals';
+}
+
+let typesCache: string[] | null = null;
+export async function dealTypes(): Promise<string[]> {
+  if (typesCache) return typesCache;
+  const { data } = await supabase.from('capital_wire').select('deal_type');
+  const n = new Map<string, number>();
+  ((data as { deal_type: string | null }[]) ?? []).forEach((r) => { if (r.deal_type) n.set(r.deal_type, (n.get(r.deal_type) ?? 0) + 1); });
+  typesCache = [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([t]) => t);
+  return typesCache;
+}
+export const REGIONS = ['Africa', 'Americas', 'Asia-Pacific', 'Europe', 'Middle East'];

@@ -3,17 +3,19 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useNavigation } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F, STANDARDS } from '../../lib/theme';
+import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchActivity, fetchMyPostLikes, fetchMyWireLikes, fetchNotes, fetchPosts, fetchWire, nations, POST_SELECT } from '../../lib/data';
+import { EMPTY_SEARCH, fetchActivity, fetchMyPostLikes, fetchMyWireLikes, fetchNotes, fetchPosts, fetchTopics, fetchWire, nations, POST_SELECT, searchActive, searchDeals } from '../../lib/data';
+import type { Found, SearchParams, Topic } from '../../lib/data';
 import { needSignIn, togglePostLike, toggleWireLike } from '../../lib/actions';
 import type { Nation, NationLanguage, NoteLite, Post, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
-import { Btn, Empty, Loading, StdChip } from '../../components/ui';
+import { Btn, Empty, Loading } from '../../components/ui';
+import { SearchPanel } from '../../components/SearchPanel';
 
-type Row = { key: string; t: number; w?: Wire; p?: Post };
+type Row = { key: string; t: number; w?: Wire; p?: Post; how?: string };
 const VIEWS = ['For you', 'Deals', 'People'] as const;
 
 export default function Feed() {
@@ -24,7 +26,13 @@ export default function Feed() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [act, setAct] = useState<Record<string, WireActivity>>({});
   const [notes, setNotes] = useState<Record<string, NoteLite>>({});
-  const [std, setStd] = useState<string | null>(null);
+  const [sp, setSp] = useState<SearchParams>(EMPTY_SEARCH);
+  const [text, setText] = useState('');
+  const [found, setFound] = useState<Found[] | null>(null);
+  const [meaning, setMeaning] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const ticket = useRef(0);
   const [wl, setWl] = useState<Set<string>>(new Set());
   const [pl, setPl] = useState<Set<string>>(new Set());
   const [maps, setMaps] = useState<{ byName: Map<string, Nation>; bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null>(null);
@@ -44,7 +52,7 @@ export default function Feed() {
   }, [session]);
 
   const load = useCallback(async () => {
-    const [ws, ps, n] = await Promise.all([fetchWire(0, 20, undefined, std ?? undefined), session ? fetchPosts({ size: 20 }) : Promise.resolve([] as Post[]), nations()]);
+    const [ws, ps, n] = await Promise.all([fetchWire(0, 20), session ? fetchPosts({ size: 20 }) : Promise.resolve([] as Post[]), nations()]);
     setMaps(n);
     setWires(ws);
     setPosts(ps);
@@ -55,9 +63,38 @@ export default function Feed() {
       setUnread(count ?? 0);
     }
     setLoading(false);
-  }, [session, enrich, std]);
+  }, [session, enrich]);
 
   useEffect(() => { load(); }, [load]);
+
+  const reloadTopics = useCallback(() => { if (session) fetchTopics().then(setTopics); else setTopics([]); }, [session]);
+  useEffect(() => { reloadTopics(); }, [reloadTopics]);
+
+  // Typing settles for a quarter of a second before the search runs.
+  useEffect(() => {
+    const t = setTimeout(() => setSp((o) => (o.q === text ? o : { ...o, q: text })), 250);
+    return () => clearTimeout(t);
+  }, [text]);
+
+  // Words and topic buttons answer at once; deals found by meaning follow a moment later.
+  useEffect(() => {
+    const my = ++ticket.current;
+    if (!searchActive(sp)) { setFound(null); setMeaning(false); setBusy(false); return; }
+    setBusy(true);
+    (async () => {
+      const quick = await searchDeals(sp, false);
+      if (my !== ticket.current) return;
+      setFound(quick.found);
+      setMeaning(false);
+      enrich(quick.found.map((f) => f.w), []);
+      if (sp.q.trim().length >= 3) {
+        const deep = await searchDeals(sp, true);
+        if (my !== ticket.current) return;
+        if (deep.meaning) { setFound(deep.found); setMeaning(true); enrich(deep.found.map((f) => f.w), []); }
+      }
+      if (my === ticket.current) setBusy(false);
+    })();
+  }, [sp, enrich]);
 
   useEffect(() => {
     nav.setOptions({
@@ -85,8 +122,8 @@ export default function Feed() {
     more.current.busy = true;
     const lastPost = posts[posts.length - 1];
     const [ws, ps] = await Promise.all([
-      view === 'People' ? Promise.resolve([] as Wire[]) : fetchWire(wires.length, 20, undefined, std ?? undefined),
-      session && view !== 'Deals' && !std && lastPost ? fetchPosts({ before: lastPost.created_at, size: 20 }) : Promise.resolve([] as Post[]),
+      view === 'People' ? Promise.resolve([] as Wire[]) : fetchWire(wires.length, 20),
+      session && view !== 'Deals' && lastPost ? fetchPosts({ before: lastPost.created_at, size: 20 }) : Promise.resolve([] as Post[]),
     ]);
     if (!ws.length && !ps.length) more.current.end = true;
     setWires((o) => [...o, ...ws.filter((w) => !o.some((x) => x.id === w.id))]);
@@ -97,10 +134,11 @@ export default function Feed() {
 
   const rows: Row[] = useMemo(() => {
     const r: Row[] = [];
+    if (found) return found.map((f, i) => ({ key: 'f' + f.w.id, t: -i, w: f.w, how: f.how }));
     if (view !== 'People') wires.forEach((w) => r.push({ key: 'w' + w.id, t: new Date(w.published_on + 'T12:00:00Z').getTime(), w }));
-    if (view !== 'Deals' && !std) posts.forEach((p) => r.push({ key: 'p' + p.id, t: new Date(p.created_at).getTime(), p }));
+    if (view !== 'Deals') posts.forEach((p) => r.push({ key: 'p' + p.id, t: new Date(p.created_at).getTime(), p }));
     return r.sort((a, b) => b.t - a.t);
-  }, [view, wires, posts, std]);
+  }, [view, wires, posts, found]);
 
   const likeWire = async (w: Wire) => {
     if (needSignIn(!!session)) return;
@@ -123,7 +161,8 @@ export default function Feed() {
       data={rows}
       keyExtractor={(r) => r.key}
       contentContainerStyle={{ paddingBottom: 28 }}
-      onEndReached={loadMore}
+      onEndReached={found ? undefined : loadMore}
+      keyboardShouldPersistTaps="handled"
       onEndReachedThreshold={0.6}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.earth} />}
       ListHeaderComponent={
@@ -141,21 +180,16 @@ export default function Feed() {
               <Ionicons name="create-outline" size={20} color={C.goldDeep} />
             </Pressable>
           )}
-          <View style={st.seg}>
-            {VIEWS.map((v) => (
-              <Pressable key={v} onPress={() => setView(v)} style={[st.segB, view === v && st.segOn]}>
-                <Text style={[st.segT, view === v && st.segTOn]}>{v}</Text>
-              </Pressable>
-            ))}
-          </View>
-          {view !== 'People' ? (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.stds}>
-              <Pressable onPress={() => setStd(null)} style={[st.all, !std && st.allOn]}>
-                <Text style={[st.allT, !std && { color: C.gold }]}>All deals</Text>
-              </Pressable>
-              <Text style={st.base}>BASE</Text>
-              {STANDARDS.map((s) => <StdChip key={s} s={s} on={std === s} onPress={() => setStd(std === s ? null : s)} />)}
-            </ScrollView>
+          <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
+            count={found ? found.length : null} meaning={meaning} busy={busy} />
+          {!found ? (
+            <View style={st.seg}>
+              {VIEWS.map((v) => (
+                <Pressable key={v} onPress={() => setView(v)} style={[st.segB, view === v && st.segOn]}>
+                  <Text style={[st.segT, view === v && st.segTOn]}>{v}</Text>
+                </Pressable>
+              ))}
+            </View>
           ) : null}
         </View>
       }
@@ -163,11 +197,11 @@ export default function Feed() {
         view === 'People' ? (
           <Empty title="No posts yet" line={session ? 'Be the first: share a deal, a question or a lesson from the field.' : 'Sign in to see what members are saying.'}
             action={<Btn label={session ? 'Write a post' : 'Sign in'} onPress={() => router.push(session ? '/compose' : '/sign-in')} />} />
-        ) : <Empty title={std ? `No ${std} deals on the wire yet` : 'No deals yet'} />
+        ) : found ? <Empty title="No deals match yet" line="Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives." /> : <Empty title="No deals yet" />
       }
       renderItem={({ item }) =>
         item.w ? (
-          <DealCard w={item.w} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w!)} byName={maps?.byName} lang={maps?.lang} />
+          <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w!)} byName={maps?.byName} lang={maps?.lang} />
         ) : (
           <PostCard p={item.p!} meId={session?.user.id} isAdmin={me?.is_admin} liked={pl.has(item.p!.id)} onLike={() => likePost(item.p!)} bySlug={maps?.bySlug}
             onGone={() => setPosts((o) => o.filter((x) => x.id !== item.p!.id))} />

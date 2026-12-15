@@ -30,13 +30,15 @@ export default function Notifications() {
     <FlatList
       data={rows}
       keyExtractor={(n) => String(n.id)}
-      ListEmptyComponent={<Empty title="Nothing yet" line="Likes, comments and requests to connect appear here." />}
+      ListEmptyComponent={<Empty title="Nothing yet" line="Likes, comments, requests to connect and new deals for your topics appear here." />}
       renderItem={({ item: n }) => (
         <Pressable style={[st.row, !n.read_at && { backgroundColor: 'rgba(227,194,88,0.14)' }]}
           onPress={() => (n.post_id ? router.push(`/post/${n.post_id}`) : n.wire_id ? router.push(`/deal/${n.wire_id}`) : n.kind.startsWith('connect') ? router.push('/connections') : null)}>
-          {n.kind === 'moderation' ? <View style={st.mod}><Ionicons name="shield-checkmark" size={20} color={C.paper} /></View> : <Avatar m={n.actor} size={40} />}
+          {n.kind === 'moderation' ? <View style={st.mod}><Ionicons name="shield-checkmark" size={20} color={C.paper} /></View>
+            : n.kind === 'topic' ? <View style={[st.mod, { backgroundColor: C.gold }]}><Ionicons name="notifications" size={20} color={C.depth} /></View>
+            : <Avatar m={n.actor} size={40} />}
           <View style={{ flex: 1 }}>
-            <Text style={st.t}>{n.kind === 'moderation' ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {WORDS[n.kind] ?? ''}</>}</Text>
+            <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {WORDS[n.kind] ?? ''}</>}</Text>
             <Text style={st.time}>{ago(n.created_at)}</Text>
           </View>
         </Pressable>
