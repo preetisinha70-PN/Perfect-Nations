@@ -24,7 +24,7 @@ export const F = {
 
 export const STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood'];
 
-// One colour for each of the seven standards, so a deal shows at a glance what it moves.
+// One colour for each of the BASE standards (the basic standards of living for everyone), so a deal shows at a glance what it moves.
 export const STD_COLOR: Record<string, string> = {
   Food: '#5E7D2B',
   Water: '#1F6FA3',

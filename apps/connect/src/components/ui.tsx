@@ -43,7 +43,7 @@ export function MoneyText({ text, style, numberOfLines }: { text: string; style?
   );
 }
 
-// One of the seven standards, in its own colour.
+// One of the BASE standards, in its own colour.
 export function StdChip({ s: std, on = true, onPress, small }: { s: string; on?: boolean; onPress?: () => void; small?: boolean }) {
   const col = stdColor(std, C.earth);
   return (

@@ -153,6 +153,7 @@ export default function Feed() {
               <Pressable onPress={() => setStd(null)} style={[st.all, !std && st.allOn]}>
                 <Text style={[st.allT, !std && { color: C.gold }]}>All deals</Text>
               </Pressable>
+              <Text style={st.base}>BASE</Text>
               {STANDARDS.map((s) => <StdChip key={s} s={s} on={std === s} onPress={() => setStd(std === s ? null : s)} />)}
             </ScrollView>
           ) : null}
@@ -191,6 +192,7 @@ const st = StyleSheet.create({
   stds: { gap: 6, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 2 },
   all: { paddingHorizontal: 12, minHeight: 28, borderRadius: 14, borderWidth: 1, borderColor: C.earth, justifyContent: 'center', backgroundColor: C.paper },
   allOn: { backgroundColor: C.earth },
+  base: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.4, color: C.goldDeep, alignSelf: 'center', marginLeft: 4 },
   allT: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth },
   dot: { position: 'absolute', top: -5, right: -8, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   dotT: { fontFamily: F.head, fontSize: 11, color: C.depth },

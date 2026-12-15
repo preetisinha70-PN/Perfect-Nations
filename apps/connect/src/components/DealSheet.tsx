@@ -127,7 +127,7 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
       <View style={[st.box, st.pad]}>
         <Kicker>The facts</Kicker>
         <Row k="Instrument">{w.deal_type}</Row>
-        {w.standard ? <Row k="Moves"><View style={{ flexDirection: 'row' }}><StdChip s={w.standard} small /></View></Row> : null}
+        {w.standard ? <Row k="BASE standard"><View style={{ flexDirection: 'row' }}><StdChip s={w.standard} small /></View></Row> : null}
         {w.agency ? <Row k="Announced by">{w.agency}</Row> : null}
         {w.place ? <Row k="Where">{w.place}</Row> : null}
         {w.nations?.length ? (

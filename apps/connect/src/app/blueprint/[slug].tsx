@@ -1,5 +1,5 @@
 // A nation's blueprint, inside the app: read from the same public file the website reads, so the two always agree.
-// Every figure shows the source it came from. No composite score is shown.
+// Every figure shows the source it came from. No composite score is shown. The BASE standards come last.
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
@@ -100,36 +100,6 @@ export default function Blueprint() {
         </Section>
       ) : null}
 
-      {g.length ? (
-        <Section k="The seven standards" h={`Where ${name} stands`}>
-          {furthest ? (
-            <View style={[st.far, { borderColor: stdColor(furthest, C.terracotta), backgroundColor: tint(stdColor(furthest, C.terracotta), 0.08) }]}>
-              <Text style={[st.farK, { color: stdColor(furthest, C.terracotta) }]}>Furthest from reach: {furthest}</Text>
-              {cov.gap ? <Text style={[st.farV, { color: stdColor(furthest, C.terracotta) }]}>{cov.gap}</Text> : null}
-              {cov.gap_text ? <Text style={st.p}>{cov.gap_text}</Text> : null}
-            </View>
-          ) : null}
-          {g.map((x, i) => {
-            const col = stdColor(x.name, C.earth);
-            const v = typeof x.value === 'number' ? Math.max(0, Math.min(100, x.value)) : null;
-            return (
-              <View key={i} style={st.std}>
-                <View style={st.stdTop}>
-                  <StdChip s={x.name} small />
-                  {x.name === furthest ? <Text style={st.farTag}>Furthest</Text> : null}
-                  <Text style={[st.stdV, { color: col }]}>{x.display ?? ''}</Text>
-                </View>
-                {v !== null ? (
-                  <View style={st.track}><View style={[st.fill, { width: `${v}%`, backgroundColor: col }]} /></View>
-                ) : null}
-                {x.note ? <Text style={st.small}>{x.note}</Text> : null}
-                <Source s={x} />
-              </View>
-            );
-          })}
-        </Section>
-      ) : null}
-
       {record.length ? (
         <Section k="Capital" h={bp.capital?.heading} col={C.goldDeep}>
           {record.map((x, i) => (
@@ -188,6 +158,37 @@ export default function Blueprint() {
               <Source s={x} />
             </View>
           ))}
+        </Section>
+      ) : null}
+
+      {g.length ? (
+        <Section k="The BASE standards" h={`Where ${name} stands`}>
+          <Text style={[st.p, { marginBottom: 8 }]}>The BASE standards are the basic standards of living for everyone: food, water, shelter, energy, education, health and livelihood.</Text>
+          {furthest ? (
+            <View style={[st.far, { borderColor: stdColor(furthest, C.terracotta), backgroundColor: tint(stdColor(furthest, C.terracotta), 0.08) }]}>
+              <Text style={[st.farK, { color: stdColor(furthest, C.terracotta) }]}>Furthest from reach: {furthest}</Text>
+              {cov.gap ? <Text style={[st.farV, { color: stdColor(furthest, C.terracotta) }]}>{cov.gap}</Text> : null}
+              {cov.gap_text ? <Text style={st.p}>{cov.gap_text}</Text> : null}
+            </View>
+          ) : null}
+          {g.map((x, i) => {
+            const col = stdColor(x.name, C.earth);
+            const v = typeof x.value === 'number' ? Math.max(0, Math.min(100, x.value)) : null;
+            return (
+              <View key={i} style={st.std}>
+                <View style={st.stdTop}>
+                  <StdChip s={x.name} small />
+                  {x.name === furthest ? <Text style={st.farTag}>Furthest</Text> : null}
+                  <Text style={[st.stdV, { color: col }]}>{x.display ?? ''}</Text>
+                </View>
+                {v !== null ? (
+                  <View style={st.track}><View style={[st.fill, { width: `${v}%`, backgroundColor: col }]} /></View>
+                ) : null}
+                {x.note ? <Text style={st.small}>{x.note}</Text> : null}
+                <Source s={x} />
+              </View>
+            );
+          })}
         </Section>
       ) : null}
 
