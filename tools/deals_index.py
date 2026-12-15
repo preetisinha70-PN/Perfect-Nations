@@ -77,6 +77,10 @@ GROUPS = {
     'RPFF': 'Rome Process/Mattei Plan Financing Facility',
     'Rome Process / Mattei Plan Financing Facility': 'Rome Process/Mattei Plan Financing Facility',
     'Uptime': 'Uptime Global', 'Uptime Catalyst Facility': 'Uptime Global',
+    'MicroBuild Fund': 'Habitat for Humanity, MicroBuild Fund', 'MicroBuild': 'Habitat for Humanity, MicroBuild Fund',
+    'MicroBuild Fund 1': 'Habitat for Humanity, MicroBuild Fund',
+    "Habitat for Humanity's MicroBuild Fund": 'Habitat for Humanity, MicroBuild Fund',
+    'Habitat for Humanity\u2019s MicroBuild Fund': 'Habitat for Humanity, MicroBuild Fund',
 }
 # The type of each funder, as the capital instruments register labels deal types (multi, regional, bilat,
 # private, impact). Known institutions are typed here; any other funder takes the most common type of its
@@ -113,7 +117,7 @@ for _t, _names in {
                'Save the Children Australia', 'GiveWell', 'Coefficient Giving', 'Gates Foundation',
                'Development Partners International', 'GEF Capital Partners', 'Uptime Global',
                'British Asian Trust', 'Children\u2019s Investment Fund Foundation', 'Michael & Susan Dell Foundation',
-               'JSW Foundation', 'Dubai Cares'],
+               'JSW Foundation', 'Dubai Cares', 'Habitat for Humanity, MicroBuild Fund'],
 }.items():
     for _n in _names:
         FUNDER_TYPE[_n] = _t
