@@ -10,6 +10,7 @@ import { useFonts, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold } from '
 import { BarlowSemiCondensed_400Regular, BarlowSemiCondensed_500Medium, BarlowSemiCondensed_600SemiBold } from '@expo-google-fonts/barlow-semi-condensed';
 import { AuthProvider } from '../lib/auth';
 import { C, F } from '../lib/theme';
+import { LogoTitle } from '../components/LogoTitle';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -39,6 +40,7 @@ export default function Root() {
     headerStyle: { backgroundColor: C.earth },
     headerTintColor: C.ivory,
     headerTitleStyle: { fontFamily: F.head, fontSize: 20, color: C.ivory },
+    headerTitle: (p: { children?: React.ReactNode }) => <LogoTitle>{p.children}</LogoTitle>,
     headerShadowVisible: false,
     contentStyle: { backgroundColor: C.ivory, paddingBottom: insets.bottom },
   };

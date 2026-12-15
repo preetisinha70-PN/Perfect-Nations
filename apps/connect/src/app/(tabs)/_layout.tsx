@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
+import { LogoTitle } from '../../components/LogoTitle';
 
 export default function TabsLayout() {
   const { session } = useAuth();
@@ -17,6 +18,7 @@ export default function TabsLayout() {
         headerStyle: { backgroundColor: C.earth },
         headerTintColor: C.ivory,
         headerTitleStyle: { fontFamily: F.head, fontSize: 21, color: C.ivory, letterSpacing: 0.4 },
+        headerTitle: (p) => <LogoTitle>{p.children}</LogoTitle>,
         headerShadowVisible: false,
         tabBarStyle: { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 58 + pad, paddingTop: 6, paddingBottom: pad },
         tabBarItemStyle: { height: 52 },
@@ -27,7 +29,7 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: C.ivory },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Deals', headerTitle: 'Perfect Nations', tabBarIcon: ({ color, size }) => <Ionicons name="trending-up" size={size} color={color as string} /> }} />
+      <Tabs.Screen name="index" options={{ title: 'Deals', headerTitle: () => <LogoTitle>Perfect Nations</LogoTitle>, tabBarIcon: ({ color, size }) => <Ionicons name="trending-up" size={size} color={color as string} /> }} />
       <Tabs.Screen name="nations" options={{ title: 'Nations', tabBarIcon: ({ color, size }) => <Ionicons name="earth" size={size} color={color as string} /> }} />
       <Tabs.Screen
         name="post"
