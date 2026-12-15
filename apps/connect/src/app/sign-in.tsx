@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
+import * as Linking from 'expo-linking';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../lib/theme';
 import { supabase } from '../lib/supabase';
@@ -20,7 +21,7 @@ export default function SignIn() {
   const go = async () => {
     setBusy(true);
     if (mode === 'join') {
-      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim() } } });
+      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim() }, emailRedirectTo: Linking.createURL('/') } });
       setBusy(false);
       if (error) return notice('Could not join', error.message);
       if (data.session) {
