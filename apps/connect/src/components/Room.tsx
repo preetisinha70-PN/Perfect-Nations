@@ -30,7 +30,7 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
     supabase.from(table).select(sel).eq(field, value).order('created_at', { ascending: false }).limit(200).then(({ data }) => {
       if (alive) setRows(((data as unknown as SaidT[]) ?? []).reverse());
     });
-    const ch = supabase.channel(`${table}-${value}`)
+    const ch = supabase.channel(`${table}-${value}-${Math.random().toString(36).slice(2, 10)}`)
       .on('postgres_changes', { event: '*', schema: 'public', table, filter: `${field}=eq.${value}` }, async (pl) => {
         const id = (pl.new as { id?: number })?.id ?? (pl.old as { id?: number })?.id;
         if (pl.eventType === 'DELETE') { setRows((o) => o.filter((r) => r.id !== id)); return; }

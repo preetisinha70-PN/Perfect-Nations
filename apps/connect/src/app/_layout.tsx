@@ -1,6 +1,8 @@
 // Perfect Nations app: the root. Fonts, sign-in state, and the screens above the tabs.
 import React, { useEffect } from 'react';
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
+import type { ErrorBoundaryProps } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold } from '@expo-google-fonts/barlow-condensed';
@@ -9,6 +11,19 @@ import { AuthProvider } from '../lib/auth';
 import { C, F } from '../lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// If a screen fails, say so (with the reason, to send to Perfect Nations) in place of a blank page.
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  const b = { minHeight: 46, borderRadius: 23, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: 18 };
+  return (
+    <View style={{ flex: 1, backgroundColor: C.ivory, padding: 24, justifyContent: 'center', gap: 14 }}>
+      <Text style={{ fontSize: 24, fontWeight: '700', color: C.earth }}>This screen could not open</Text>
+      <Text selectable style={{ fontSize: 14, color: C.muted }}>{String(error?.message ?? error)}</Text>
+      <Pressable onPress={retry} style={[b, { backgroundColor: C.gold }]}><Text style={{ fontWeight: '700', color: C.depth }}>TRY AGAIN</Text></Pressable>
+      <Pressable onPress={() => router.replace('/')} style={[b, { borderWidth: 1.5, borderColor: C.earth }]}><Text style={{ fontWeight: '700', color: C.earth }}>BACK TO DEALS</Text></Pressable>
+    </View>
+  );
+}
 
 export default function Root() {
   const [loaded] = useFonts({ BarlowCondensed_600SemiBold, BarlowCondensed_700Bold, BarlowSemiCondensed_400Regular, BarlowSemiCondensed_500Medium, BarlowSemiCondensed_600SemiBold });

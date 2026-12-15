@@ -1,6 +1,6 @@
 // Join or sign in. New members give their name and accept the Community Rules.
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,7 +21,7 @@ export default function SignIn() {
   const go = async () => {
     setBusy(true);
     if (mode === 'join') {
-      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim() }, emailRedirectTo: Linking.createURL('/') } });
+      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim() }, emailRedirectTo: Platform.OS === 'web' ? window.location.origin + window.location.pathname.replace(/sign-in\/?$/, '') : Linking.createURL('/') } });
       setBusy(false);
       if (error) return notice('Could not join', error.message);
       if (data.session) {

@@ -69,7 +69,7 @@ export default function Feed() {
 
   useEffect(() => {
     if (!session) return;
-    const ch = supabase.channel('feed-posts').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, async (pl) => {
+    const ch = supabase.channel(`feed-posts-${Math.random().toString(36).slice(2, 10)}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, async (pl) => {
       const id = (pl.new as { id: string }).id;
       const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', id).eq('is_hidden', false).maybeSingle();
       if (data) setPosts((o) => (o.some((x) => x.id === id) ? o : [data as unknown as Post, ...o]));

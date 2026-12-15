@@ -30,8 +30,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await load(data.session);
       setReady(true);
     });
+    // Keep the same session object while the same member stays signed in, so screens do not reload (and live
+    // channels do not resubscribe) each time the sign-in token is refreshed.
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s);
+      setSession((prev) => (prev && s && prev.user.id === s.user.id ? prev : s));
       load(s);
     });
     return () => sub.subscription.unsubscribe();
