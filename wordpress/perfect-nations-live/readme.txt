@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.19.0
+Version: 1.20.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,13 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.20.0 (15 December 2026) - The app's Wire tab and a shorter More
+- The third tab of the app's bottom bar reads Wire (State of Nations, the Perfect Nations Wire).
+- More is grouped: You (Messages, Events, Your profile; Sign in for a visitor), The platform (League
+  Tables, Funder Profiles, Innovator Profiles, Op-Eds, Capital Architecture, Sovereign Assets, Perfect
+  Capita, Art of Nations) and a row of small links (Home, Search, About, Contact). The Store leaves More
+  while the Art of Nations store is offline.
+
 1.19.0 (15 December 2026) - My nations, offline blueprints and notifications
 - The app opens on My nations (/my-nations/, answered by the plugin, no WordPress page): a card for
   each nation followed (its Solution, its standard furthest from reach, its three latest deals on the
