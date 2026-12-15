@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.15.0
+Version: 1.16.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,27 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.16.0 (15 December 2026) - The community's default settings, and Events Manager's requests closed
+- The default settings of the Design Studio's add-ons are set by themselves when an administrator
+  opens the dashboard (and by Set up the Design Studio), each once: a setting changed later in its
+  own plugin is never set back.
+- Live chat (Better Messages): a group chat in every Nation Studio; new private chats between
+  friends; a refresh every 5 seconds in an open conversation and every 20 elsewhere; an email for a
+  message unread after 15 minutes.
+- Badges and points (GamiPress): the points type Design Points, earned 5 for a forum topic (5 a day),
+  2 for a reply (20 a day) and 1 for an update (10 a day); the badges First Topic, First Reply,
+  Connector (a first friend, either side), Studio Member (joined a Nation Studio) and Founding
+  Co-Designer (given by an administrator). The forum parts need GamiPress - bbPress integration and
+  the update, Connector and Studio Member need GamiPress - BuddyPress integration; each part is set
+  when its integration is active.
+- Events (Events Manager): free RSVPs, confirmed at once, for signed-in Co-Designers only (no guest
+  bookings, so a booking never opens an account), on New York time. Every Nation Studio has its
+  Events tab.
+- Events Manager's own requests are refused at init to anyone who is not a Co-Designer: its event,
+  location, tag and category searches (some of them open to visitors through admin-ajax.php), its
+  bookings and its event and location forms.
+- Settings > Perfect Nations Live shows the defaults set, and what still waits for an integration.
+
 1.15.0 (14 December 2026) - Live chat, badges and points, and events, for Co-Designers alone
 - Live chat (Better Messages): its REST API (/better-messages/) answers Co-Designers alone, so only
   Co-Designers open, read or send chats.

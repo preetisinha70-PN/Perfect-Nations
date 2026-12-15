@@ -139,6 +139,19 @@
  *    group events): events, locations, recurring events and their categories and tags, the events pages, the
  *    calendar feeds (events.ics, ?ical=1) and Events Manager's AJAX are for Co-Designers, checked at init, before
  *    Events Manager answers. Each rule waits for its plugin and does nothing without it.
+ * 22. v1.16 (15 Dec 2026, Preeti Sinha, Founder and Chief Designer, said "Yes please" to the community's default
+ *    settings, set with one click): set once, then left to the Founder to change.
+ *    - Live chat (Better Messages): a group chat in every Nation Studio; new private chats between friends; the
+ *      conversation refreshes every 5 seconds and the rest of the site every 20 (gentle on shared hosting); an email
+ *      for messages unread after 15 minutes.
+ *    - Badges and points (GamiPress, with its bbPress and BuddyPress integrations): the points type Design Points
+ *      (5 for a forum topic, 2 for a reply and 1 for an update, each with a daily cap) and the badges First Topic,
+ *      First Reply, Connector (a first friend), Studio Member (joined a Nation Studio) and Founding Co-Designer (given
+ *      by an administrator). The BuddyPress parts wait for the GamiPress - BuddyPress integration.
+ *    - Events (Events Manager): free RSVPs, confirmed at once, for signed-in Co-Designers only (no guest bookings, so
+ *      no account is ever opened by a booking), on New York time; every Nation Studio has its Events tab.
+ *    - Events Manager's own requests (searches, bookings, event and location forms, through admin-ajax.php or any
+ *      address) are refused at init to anyone who is not a Co-Designer.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -147,7 +160,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.15.0';
+	const VERSION  = '1.16.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1627,6 +1640,7 @@ final class PN_Design_Studio {
 		add_filter( 'rank_math/sitemap/exclude_taxonomy', array( $this, 'rank_math_exclude_taxonomy' ), 10, 2 );
 		add_filter( 'ass_default_subscription_level', array( $this, 'digest_default' ), 10, 2 );
 		add_action( 'admin_init', array( $this, 'forums_once' ), 20 );
+		add_action( 'admin_init', array( $this, 'defaults_once' ), 25 );  // v1.16: the community's default settings
 		add_filter( 'bp_replace_the_content', array( $this, 'studio_head' ), 99 );  // v1.9.1
 		add_action( 'template_redirect', array( $this, 'approve' ), 1 );  // v1.10
 	}
@@ -2656,6 +2670,7 @@ final class PN_Design_Studio {
 			}
 		}
 		$made['forums'] = $this->setup_forums( 0 )['made'];  // v1.14
+		$this->community_defaults();                           // v1.16
 		return $made;
 	}
 
@@ -2726,6 +2741,12 @@ final class PN_Design_Studio {
 	 * at init, before any page is chosen, and answers every address under its events and locations slugs; so they are
 	 * checked here, first thing at init. Co-Designers pass; anyone else is sent to sign in, or answered 403.
 	 */
+	/**
+	 * v1.16: the actions Events Manager answers by name, through admin-ajax.php (some of them to visitors) or on any
+	 * address at init: its searches, its bookings and its event and location forms (Events Manager 7.10, em-actions.php).
+	 */
+	const EM_ACTIONS = array( 'search_events', 'search_events_grouped', 'search_locations', 'search_tags', 'search_cats', 'geocoding_search', 'search_states', 'search_towns', 'search_regions', 'locations_search', 'booking_add', 'booking_add_one', 'booking_cancel', 'booking_save', 'booking_set_status', 'booking_resend_email', 'booking_modify_person', 'bookings_add_note', 'booking_form', 'booking_form_summary', 'booking_form_nonces', 'booking_recurrences', 'booking_recurrence_dates', 'booking_rsvp_change', 'booking_set_rsvp_status', 'booking_checkout_card', 'booking_checkout_confirmation', 'event_save', 'event_duplicate', 'event_delete', 'event_detach', 'event_attach', 'location_save', 'location_delete', 'location_duplicate', 'convert_to_recurrence' );
+
 	public function early_gate() {
 		if ( ! defined( 'EM_POST_TYPE_EVENT' ) || ! $this->ready() || ( is_admin() && ! wp_doing_ajax() ) ) {
 			return;
@@ -2735,7 +2756,8 @@ final class PN_Design_Studio {
 		// Events Manager reads em_ajax and em_ajax_action on every request, admin-ajax.php included, whatever the action
 		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$ajax   = ! empty( $_REQUEST['em_ajax'] ) || ! empty( $_REQUEST['em_ajax_action'] ) || ! empty( $_REQUEST['ical'] ) // phpcs:ignore WordPress.Security.NonceVerification
-			|| ( wp_doing_ajax() && 0 === strpos( $action, 'em_' ) );
+			|| ( wp_doing_ajax() && 0 === strpos( $action, 'em_' ) )
+			|| in_array( $action, self::EM_ACTIONS, true );  // v1.16: Events Manager's searches, bookings and forms
 		$under = false;
 		foreach ( array( 'EM_POST_TYPE_EVENT_SLUG', 'EM_POST_TYPE_LOCATION_SLUG' ) as $c ) {
 			$slug = defined( $c ) ? trim( (string) constant( $c ), '/' ) : '';
@@ -2938,6 +2960,273 @@ final class PN_Design_Studio {
 		return $out;
 	}
 
+	/* ===== v1.16: the community's default settings (live chat, badges and points, events), each set once ===== */
+
+	const DEFAULTS_OPTION = 'pn_live_community_defaults';
+	const POINTS_SLUG     = 'design-points';
+	const BADGE_SLUG      = 'badge';
+
+	/**
+	 * The badges: slug => title, description, points on earning, how it is earned (triggers or admin), steps.
+	 * A step is: trigger, label, optional. Optional steps make an either-or badge (Connector).
+	 * 'bp' marks a badge that waits for the GamiPress - BuddyPress integration.
+	 */
+	const BADGES = array(
+		'first-topic'           => array( 'First Topic', 'Started a first topic in a Nation Studio forum.', 10, 'triggers', array( array( 'gamipress_bbp_new_topic', 'Start a topic in a forum', false ) ), false ),
+		'first-reply'           => array( 'First Reply', 'Replied for the first time in a Nation Studio forum.', 5, 'triggers', array( array( 'gamipress_bbp_new_reply', 'Reply to a topic', false ) ), false ),
+		'connector'             => array( 'Connector', 'Made a first friend in the Design Studio.', 5, 'triggers', array( array( 'gamipress_bp_friendship_accepted', 'Accept a friendship request', true ), array( 'gamipress_bp_get_friendship_accepted', 'Have a friendship request accepted', true ) ), true ),
+		'studio-member'         => array( 'Studio Member', 'Joined a Nation Studio.', 5, 'triggers', array( array( 'gamipress_bp_join_group', 'Join a Nation Studio', false ) ), true ),
+		'founding-co-designer'  => array( 'Founding Co-Designer', 'One of the first Co-Designers of the Perfect Nations Design Studio, named by the Founder.', 25, 'admin', array(), false ),
+	);
+
+	/** The ways to earn Design Points: trigger, label, points, daily cap, needs the BuddyPress integration. */
+	const POINTS_AWARDS = array(
+		array( 'gamipress_bbp_new_topic', 'Start a topic in a forum', 5, 5, false ),
+		array( 'gamipress_bbp_new_reply', 'Reply to a topic', 2, 20, false ),
+		array( 'gamipress_bp_publish_activity', 'Post an update', 1, 10, true ),
+	);
+
+	private function defaults_done() {
+		$d = get_option( self::DEFAULTS_OPTION, array() );
+		return is_array( $d ) ? $d : array();
+	}
+
+	/** Set when an administrator opens the dashboard, each part once its plugin is active. */
+	public function defaults_once() {
+		if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! $this->ready() ) {
+			return;
+		}
+		$this->community_defaults();
+	}
+
+	/** The GamiPress - BuddyPress integration is loaded (its triggers exist). */
+	private function gamipress_bp_ready() {
+		return function_exists( 'GamiPress' ) && function_exists( 'gamipress_bp_activity_triggers' );
+	}
+
+	/** The GamiPress - bbPress integration is loaded. */
+	private function gamipress_bbp_ready() {
+		return function_exists( 'GamiPress' ) && function_exists( 'gamipress_bbp_activity_triggers' );
+	}
+
+	/**
+	 * Sets every part not yet set whose plugin is active, and records it, so a setting the Founder changes later is
+	 * never set back. Returns the parts set now.
+	 *
+	 * @return string[]
+	 */
+	public function community_defaults() {
+		$done = $this->defaults_done();
+		$now  = array();
+		if ( empty( $done['chat'] ) && function_exists( 'Better_Messages' ) ) {
+			$set = get_option( 'bp-better-chat-settings', array() );
+			$set = is_array( $set ) ? $set : array();
+			$set['enableGroups']          = '1';   // a group chat in every Nation Studio
+			$set['friendsMode']           = '1';   // new private chats between friends
+			$set['thread_interval']       = 5;     // seconds, in an open conversation
+			$set['site_interval']         = 20;    // seconds, elsewhere on the site
+			$set['notificationsInterval'] = 15;    // minutes before an email for an unread message
+			update_option( 'bp-better-chat-settings', $set );
+			$done['chat'] = gmdate( 'Y-m-d' );
+			$now[]        = 'chat';
+		}
+		if ( empty( $done['events'] ) && defined( 'EM_POST_TYPE_EVENT' ) && get_option( 'dbem_version' ) ) {
+			update_option( 'dbem_rsvp_enabled', 1 );                       // RSVPs on
+			update_option( 'dbem_bookings_approval', 0 );                  // confirmed at once
+			update_option( 'dbem_bookings_anonymous', 0 );                 // signed-in Co-Designers only
+			update_option( 'dbem_bookings_registration_disable', 1 );      // a booking never opens an account
+			update_option( 'dbem_timezone_default', 'America/New_York' );  // New York time
+			$done['events'] = gmdate( 'Y-m-d' );
+			$now[]          = 'events';
+		}
+		// GamiPress: only when an integration is loaded whose part is not yet set, so a dashboard visit costs one option read
+		$gp_bbp = $this->gamipress_bbp_ready() && ( empty( $done['points'] ) || empty( $done['badges'] ) );
+		$gp_bp  = $this->gamipress_bp_ready() && ( empty( $done['points_bp'] ) || empty( $done['badges_bp'] ) );
+		if ( $gp_bbp || $gp_bp ) {
+			$made = $this->gamipress_defaults( $done );
+			$now  = array_merge( $now, $made );
+		}
+		if ( $now ) {
+			update_option( self::DEFAULTS_OPTION, $done, false );
+		}
+		return $now;
+	}
+
+	/** A published GamiPress post of this type and slug, or 0. */
+	private function gp_find( $type, $slug, $parent = -1 ) {
+		global $wpdb;
+		$sql = $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_name = %s AND post_status = 'publish'", $type, $slug );
+		if ( $parent >= 0 ) {
+			$sql .= $wpdb->prepare( ' AND post_parent = %d', $parent );
+		}
+		return (int) $wpdb->get_var( $sql . ' LIMIT 1' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+	}
+
+	/** A requirement (points award or step) under $parent with this trigger, or 0. */
+	private function gp_requirement( $type, $parent, $trigger ) {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON ( m.post_id = p.ID AND m.meta_key = '_gamipress_trigger_type' ) WHERE p.post_type = %s AND p.post_parent = %d AND m.meta_value = %s AND p.post_status = 'publish' LIMIT 1", $type, $parent, $trigger ) );
+	}
+
+	private function gp_insert( $args, $meta ) {
+		$id = wp_insert_post( array_merge( array( 'post_status' => 'publish', 'post_author' => get_current_user_id() ? get_current_user_id() : 1, 'comment_status' => 'closed', 'ping_status' => 'closed' ), $args ), true );
+		if ( is_wp_error( $id ) || ! $id ) {
+			return 0;
+		}
+		foreach ( $meta as $k => $v ) {
+			update_post_meta( $id, $k, $v );
+		}
+		return (int) $id;
+	}
+
+	/** A requirement (points award or step) with GamiPress's own fields. */
+	private function gp_add_requirement( $type, $parent, $order, $trigger, $label, $extra ) {
+		if ( $this->gp_requirement( $type, $parent, $trigger ) ) {
+			return 0;
+		}
+		return $this->gp_insert(
+			array( 'post_type' => $type, 'post_parent' => $parent, 'post_title' => $label, 'menu_order' => $order ),
+			array_merge( array( '_gamipress_trigger_type' => $trigger, '_gamipress_count' => 1, '_gamipress_limit' => 1, '_gamipress_limit_type' => 'unlimited' ), $extra )
+		);
+	}
+
+	/**
+	 * Design Points and the badges. The forum parts wait for the GamiPress - bbPress integration and the BuddyPress
+	 * parts for the GamiPress - BuddyPress integration; nothing is made twice.
+	 *
+	 * @return string[] the parts set now
+	 */
+	private function gamipress_defaults( &$done ) {
+		$now = array();
+		$bbp = $this->gamipress_bbp_ready();
+		$bp  = $this->gamipress_bp_ready();
+		// The points type: Design Point(s)
+		$pt = $this->gp_find( 'points-type', self::POINTS_SLUG );
+		if ( ! $pt ) {
+			$pt = $this->gp_insert(
+				array( 'post_type' => 'points-type', 'post_title' => 'Design Point', 'post_name' => self::POINTS_SLUG, 'post_content' => 'Design Points: earned for starting and joining the conversations of the Nation Studios.' ),
+				array( '_gamipress_plural_name' => 'Design Points' )
+			);
+			if ( $pt && function_exists( 'gamipress_register_points_type' ) ) {
+				gamipress_register_points_type( $pt, 'Design Point', 'Design Points', self::POINTS_SLUG );
+			}
+		}
+		if ( ! $pt ) {
+			return $now;
+		}
+		foreach ( self::POINTS_AWARDS as $i => $a ) {
+			if ( ( $a[4] && ! $bp ) || ( ! $a[4] && ! $bbp ) ) {
+				continue;
+			}
+			$this->gp_add_requirement( 'points-award', $pt, $i, $a[0], $a[1], array(
+				'_gamipress_points'           => $a[2],
+				'_gamipress_points_type'      => self::POINTS_SLUG,
+				'_gamipress_limit'            => $a[3],
+				'_gamipress_limit_type'       => 'daily',
+				'_gamipress_maximum_earnings' => 0,
+			) );
+		}
+		// The achievement type: Badge(s)
+		$bt = $this->gp_find( 'achievement-type', self::BADGE_SLUG );
+		if ( ! $bt ) {
+			$bt = $this->gp_insert(
+				array( 'post_type' => 'achievement-type', 'post_title' => 'Badge', 'post_name' => self::BADGE_SLUG ),
+				array( '_gamipress_plural_name' => 'Badges' )
+			);
+			if ( $bt && function_exists( 'gamipress_register_achievement_type' ) ) {
+				gamipress_register_achievement_type( $bt, 'Badge', 'Badges', self::BADGE_SLUG );
+			}
+		}
+		if ( ! $bt ) {
+			return $now;
+		}
+		$order = 0;
+		foreach ( self::BADGES as $slug => $b ) {
+			++$order;
+			if ( $b[5] && ! $bp ) {
+				continue;
+			}
+			$needs_bbp = false;
+			foreach ( $b[4] as $st ) {
+				$needs_bbp = $needs_bbp || 0 === strpos( $st[0], 'gamipress_bbp_' );
+			}
+			if ( $needs_bbp && ! $bbp ) {
+				continue;
+			}
+			$id = $this->gp_find( self::BADGE_SLUG, $slug );
+			if ( ! $id ) {
+				$id = $this->gp_insert(
+					array( 'post_type' => self::BADGE_SLUG, 'post_title' => $b[0], 'post_name' => $slug, 'post_content' => $b[1], 'menu_order' => $order ),
+					array(
+						'_gamipress_earned_by'                => $b[3],
+						'_gamipress_points'                   => $b[2],
+						'_gamipress_points_type'              => self::POINTS_SLUG,
+						'_gamipress_maximum_earnings'         => 1,
+						'_gamipress_global_maximum_earnings'  => 0,
+						'_gamipress_hidden'                   => 'show',
+						'_gamipress_congratulations_text'     => 'Congratulations: you have earned the ' . $b[0] . ' badge.',
+					)
+				);
+			}
+			if ( ! $id ) {
+				continue;
+			}
+			foreach ( $b[4] as $k => $st ) {
+				$this->gp_add_requirement( 'step', $id, $k, $st[0], $st[1], $st[2] ? array( '_gamipress_optional' => 'on' ) : array() );
+			}
+		}
+		// What is now complete
+		if ( $bbp ) {
+			if ( empty( $done['points'] ) ) {
+				$done['points'] = gmdate( 'Y-m-d' );
+				$now[]          = 'points';
+			}
+			if ( empty( $done['badges'] ) ) {
+				$done['badges'] = gmdate( 'Y-m-d' );
+				$now[]          = 'badges';
+			}
+		}
+		if ( $bp ) {
+			if ( empty( $done['points_bp'] ) ) {
+				$done['points_bp'] = gmdate( 'Y-m-d' );
+				$now[]             = 'points_bp';
+			}
+			if ( empty( $done['badges_bp'] ) ) {
+				$done['badges_bp'] = gmdate( 'Y-m-d' );
+				$now[]             = 'badges_bp';
+			}
+		}
+		if ( $now && function_exists( 'gamipress_flush_cache' ) ) {
+			gamipress_flush_cache();  // GamiPress caches which requirements listen to each trigger
+		}
+		return $now;
+	}
+
+	/** For the settings page: what the defaults have set, in words. */
+	private function defaults_status( $part ) {
+		$done = $this->defaults_done();
+		switch ( $part ) {
+			case 'chat':
+				return empty( $done['chat'] ) ? '' : ' Defaults set ' . esc_html( $done['chat'] ) . ': a group chat in every Nation Studio, new private chats between friends, refresh every 5 seconds in a conversation and 20 elsewhere, an email for messages unread after 15 minutes.';
+			case 'events':
+				return empty( $done['events'] ) ? '' : ' Defaults set ' . esc_html( $done['events'] ) . ': free RSVPs confirmed at once, for signed-in Co-Designers only (no guest bookings), New York time; an Events tab in every Nation Studio.';
+			case 'gamipress':
+				$out = array();
+				if ( ! empty( $done['badges'] ) ) {
+					$out[] = 'Design Points (5 for a topic, 2 for a reply) and the badges First Topic, First Reply and Founding Co-Designer, set ' . esc_html( $done['badges'] );
+				} elseif ( ! $this->gamipress_bbp_ready() ) {
+					$out[] = 'the forum points and badges wait for GamiPress - bbPress integration';
+				}
+				if ( ! empty( $done['badges_bp'] ) ) {
+					$out[] = '1 point for an update and the badges Connector and Studio Member, set ' . esc_html( $done['badges_bp'] );
+				} elseif ( ! $this->gamipress_bp_ready() ) {
+					$out[] = 'the update points and the badges Connector and Studio Member wait for GamiPress - BuddyPress integration (Plugins &gt; Activate)';
+				}
+				return $out ? ' ' . ucfirst( implode( '; ', $out ) ) . '.' : '';
+		}
+		return '';
+	}
+
 	/** The Design Studio, on Settings > Perfect Nations Live. */
 	public function admin_section() {
 		echo '<h2>The Perfect Nations Design Studio (Co-Designers)</h2>';
@@ -2959,9 +3248,9 @@ final class PN_Design_Studio {
 			'Co-Designers (with administrators)' => $pm ? (string) count( $this->co_designer_ids() ) : '&mdash;',
 			'Forums (bbPress, v1.14)'           => function_exists( 'bbpress' ) ? 'active: every Nation Studio has its own forum, for Co-Designers alone (' . esc_html( $this->forum_count() ) . ')' : 'not active (Plugins &gt; Add New &gt; bbPress)',
 			'Email digests (v1.14)'             => function_exists( 'ass_get_default_subscription' ) ? 'active: a Nation Studio with no default of its own sends a daily digest' : 'not active (Plugins &gt; Add New &gt; BuddyPress Group Email Subscription)',
-			'Live chat (v1.15)'                 => function_exists( 'Better_Messages' ) ? 'active (Better Messages): its REST API answers Co-Designers alone' : 'not active (Plugins &gt; Add New &gt; Better Messages)',
-			'Badges and points (v1.15)'         => function_exists( 'GamiPress' ) ? 'active (GamiPress): its pages, REST API and AJAX are for Co-Designers alone' : 'not active (Plugins &gt; Add New &gt; GamiPress, and GamiPress - BuddyPress integration)',
-			'Events (v1.15)'                    => defined( 'EM_POST_TYPE_EVENT' ) ? 'active (Events Manager): its pages, calendar feeds and AJAX are for Co-Designers alone' : 'not active (Plugins &gt; Add New &gt; Events Manager)',
+			'Live chat (v1.15)'                 => function_exists( 'Better_Messages' ) ? 'active (Better Messages): its REST API answers Co-Designers alone.' . $this->defaults_status( 'chat' ) : 'not active (Plugins &gt; Add New &gt; Better Messages)',
+			'Badges and points (v1.15)'         => function_exists( 'GamiPress' ) ? 'active (GamiPress): its pages, REST API and AJAX are for Co-Designers alone.' . $this->defaults_status( 'gamipress' ) : 'not active (Plugins &gt; Add New &gt; GamiPress, and GamiPress - BuddyPress integration)',
+			'Events (v1.15)'                    => defined( 'EM_POST_TYPE_EVENT' ) ? 'active (Events Manager): its pages, calendar feeds, searches, bookings and AJAX are for Co-Designers alone.' . $this->defaults_status( 'events' ) : 'not active (Plugins &gt; Add New &gt; Events Manager)',
 		);
 		echo '<table class="widefat striped" style="max-width:980px"><tbody>';
 		foreach ( $rows as $k => $v ) {
@@ -2971,7 +3260,7 @@ final class PN_Design_Studio {
 		if ( $bp ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:12px 0 16px 0">';
 			wp_nonce_field( 'pn_live_studio_setup' );
-			echo '<input type="hidden" name="action" value="pn_live_studio_setup"><button class="button button-primary">Set up the Design Studio</button> <span class="description">Adds the profile fields (Role and organisation, Based in, What I bring to the Design Studio) and one Design Studio for each published blueprint. Safe to press again.</span></form>';
+			echo '<input type="hidden" name="action" value="pn_live_studio_setup"><button class="button button-primary">Set up the Design Studio</button> <span class="description">Adds the profile fields (Role and organisation, Based in, What I bring to the Design Studio), one Design Studio for each published blueprint with its forum, and the default settings of the live chat, badges and points, and events (each set once). Safe to press again.</span></form>';
 		}
 	}
 }
