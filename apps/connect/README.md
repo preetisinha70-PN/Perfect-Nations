@@ -44,6 +44,15 @@ npx eas-cli@latest build -p android --profile production   # the bundle for Goog
 
 Builds run in Expo's cloud from this folder; they need an Expo account (free) signed in with `npx eas-cli login`.
 
+### The Android test build (no account needed)
+
+`.github/workflows/app-android.yml` builds the app on GitHub's machines whenever `apps/connect` changes on `main`
+(or on the app branch), and publishes the APK, always at the same address:
+https://github.com/preetisinha70-PN/Perfect-Nations/releases/download/android-test/perfect-nations-test.apk
+
+It is signed with the standard React Native test key, so each build installs over the last one. That key is for
+testing only: the Google Play version is signed with its own upload key, made when the Play account exists.
+
 ## Switches the owner sets (never in this repository)
 
 - **AI reviewer and translator**: Supabase > Edge Functions > Secrets > `ANTHROPIC_API_KEY`. Without it the database
