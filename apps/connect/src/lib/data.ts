@@ -1,9 +1,20 @@
 // Reading and writing the Perfect Nations record and the community.
 import { supabase } from './supabase';
-import type { DealNote, Nation, NationLanguage, NoteLite, Post, Wire, WireActivity } from './types';
+import type { DealNote, Nation, NationLanguage, NoteLite, Photo, Post, Wire, WireActivity } from './types';
 
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer';
-export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count)`;
+export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
+
+// The address of a photo in the post-photos bucket.
+export const photoUrl = (path: string) => supabase.storage.from('post-photos').getPublicUrl(path).data.publicUrl;
+
+// A member's photos for the grid on their profile (only photos that passed the check, unless they are yours).
+export async function fetchMemberPhotos(memberId: string, mine = false) {
+  let q = supabase.from('post_photos').select('id, post_id, path, width, height, position, ai_status, is_hidden').eq('author_id', memberId).order('created_at', { ascending: false }).limit(60);
+  if (!mine) q = q.eq('ai_status', 'ok');
+  const { data } = await q;
+  return (data as Photo[]) ?? [];
+}
 
 export const flagUrl = (iso2?: string | null, w = 80) => (iso2 ? `https://flagcdn.com/w${w}/${iso2.toLowerCase()}.png` : undefined);
 
@@ -35,12 +46,13 @@ export async function fetchMyPostLikes(memberId: string, ids: string[]): Promise
   return new Set((data ?? []).map((r: { post_id: string }) => r.post_id));
 }
 
-export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; author?: string; size?: number } = {}): Promise<Post[]> {
+export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; author?: string; authors?: string[]; size?: number } = {}): Promise<Post[]> {
   let q = supabase.from('posts').select(POST_SELECT).eq('is_hidden', false).order('created_at', { ascending: false }).limit(opts.size ?? 20);
   if (opts.before) q = q.lt('created_at', opts.before);
   if (opts.nation) q = q.eq('nation_slug', opts.nation);
   if (opts.wire) q = q.eq('wire_id', opts.wire);
   if (opts.author) q = q.eq('author_id', opts.author);
+  if (opts.authors) q = q.in('author_id', opts.authors.length ? opts.authors : ['00000000-0000-0000-0000-000000000000']);
   const { data } = await q;
   return (data as unknown as Post[]) ?? [];
 }

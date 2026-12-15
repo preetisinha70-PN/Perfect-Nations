@@ -3,7 +3,8 @@
 //   from the gte-small model built into Supabase Edge Functions (no outside service, no key).
 // mode "topic": gives a member's saved topic its meaning vector, so new deals can match it by meaning.
 // mode "index": gives new or changed deals their meaning vector, then sends topic alerts (woken every minute by
-//   pg_cron through private.search_kick, only when something waits).
+//   pg_cron through private.search_kick, only when something waits). Five deals per call, to stay within the
+//   CPU allowance of one function call.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -20,7 +21,7 @@ const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...CORS, "content-type": "application/json" } });
 
 async function embed(text: string): Promise<string> {
-  const out = await model.run(text.slice(0, 2000), { mean_pool: true, normalize: true });
+  const out = await model.run(text.slice(0, 1500), { mean_pool: true, normalize: true });
   return `[${Array.from(out as number[]).join(",")}]`;
 }
 const list = (x: unknown) => (Array.isArray(x) ? x.filter((s) => typeof s === "string" && s.length <= 80).slice(0, 16) : []);
@@ -33,19 +34,15 @@ Deno.serve(async (req) => {
   const mode = body?.mode ?? "search";
   try {
     if (mode === "index") {
-      const t0 = Date.now();
+      // A few deals per call: each function call has a small CPU allowance (private.search_kick calls several times).
       let done = 0;
-      while (Date.now() - t0 < 40000) {
-        const { data, error } = await sb.from("deal_search").select("wire_id, doc, doc_hash").eq("needs_embedding", true).limit(10);
-        if (error) throw error;
-        if (!data?.length) break;
-        for (const r of data) {
-          const v = await embed(r.doc);
-          const { error: e2 } = await sb.from("deal_search").update({ embedding: v, embedded_hash: r.doc_hash }).eq("wire_id", r.wire_id);
-          if (e2) throw e2;
-          done++;
-          if (Date.now() - t0 > 40000) break;
-        }
+      const { data, error } = await sb.from("deal_search").select("wire_id, doc, doc_hash").eq("needs_embedding", true).limit(5);
+      if (error) throw error;
+      for (const r of data ?? []) {
+        const v = await embed(r.doc);
+        const { error: e2 } = await sb.from("deal_search").update({ embedding: v, embedded_hash: r.doc_hash }).eq("wire_id", r.wire_id);
+        if (e2) throw e2;
+        done++;
       }
       const { count } = await sb.from("deal_search").select("wire_id", { count: "exact", head: true }).eq("needs_embedding", true);
       let alerts = null;

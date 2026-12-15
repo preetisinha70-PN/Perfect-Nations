@@ -1,29 +1,25 @@
-// Deals: the home feed. New development finance deals from the Capital Wire, and what members post about them.
+// Deals: the home feed. New development finance deals from the Capital Wire, with search by words, meaning and topics.
+// What members share (words and photos) is on the Community tab.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router, useNavigation } from 'expo-router';
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_SEARCH, fetchActivity, fetchMyPostLikes, fetchMyWireLikes, fetchNotes, fetchPosts, fetchTopics, fetchWire, nations, POST_SELECT, searchActive, searchDeals } from '../../lib/data';
+import { EMPTY_SEARCH, fetchActivity, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
 import type { Found, SearchParams, Topic } from '../../lib/data';
-import { needSignIn, togglePostLike, toggleWireLike } from '../../lib/actions';
-import type { Nation, NationLanguage, NoteLite, Post, Wire, WireActivity } from '../../lib/types';
+import { needSignIn, toggleWireLike } from '../../lib/actions';
+import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
-import { PostCard } from '../../components/PostCard';
 import { Btn, Empty, Loading } from '../../components/ui';
 import { SearchPanel } from '../../components/SearchPanel';
 
-type Row = { key: string; t: number; w?: Wire; p?: Post; how?: string };
-const VIEWS = ['For you', 'Deals', 'People'] as const;
+type Row = { key: string; w: Wire; how?: string };
 
 export default function Feed() {
-  const { session, me } = useAuth();
-  const nav = useNavigation();
-  const [view, setView] = useState<(typeof VIEWS)[number]>('For you');
+  const { session } = useAuth();
   const [wires, setWires] = useState<Wire[]>([]);
-  const [posts, setPosts] = useState<Post[]>([]);
   const [act, setAct] = useState<Record<string, WireActivity>>({});
   const [notes, setNotes] = useState<Record<string, NoteLite>>({});
   const [sp, setSp] = useState<SearchParams>(EMPTY_SEARCH);
@@ -34,34 +30,26 @@ export default function Feed() {
   const [topics, setTopics] = useState<Topic[]>([]);
   const ticket = useRef(0);
   const [wl, setWl] = useState<Set<string>>(new Set());
-  const [pl, setPl] = useState<Set<string>>(new Set());
   const [maps, setMaps] = useState<{ byName: Map<string, Nation>; bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [unread, setUnread] = useState(0);
   const more = useRef({ busy: false, end: false });
 
-  const enrich = useCallback(async (ws: Wire[], ps: Post[]) => {
+  const enrich = useCallback(async (ws: Wire[]) => {
     fetchNotes(ws.map((w) => w.id)).then((n) => setNotes((o) => ({ ...o, ...n })));
     if (!session) return;
     const ids = ws.map((w) => w.id);
-    const [a, l, p] = await Promise.all([fetchActivity(ids), fetchMyWireLikes(session.user.id, ids), fetchMyPostLikes(session.user.id, ps.map((x) => x.id))]);
+    const [a, l] = await Promise.all([fetchActivity(ids), fetchMyWireLikes(session.user.id, ids)]);
     setAct((o) => ({ ...o, ...a }));
     setWl((o) => new Set([...o, ...l]));
-    setPl((o) => new Set([...o, ...p]));
   }, [session]);
 
   const load = useCallback(async () => {
-    const [ws, ps, n] = await Promise.all([fetchWire(0, 20), session ? fetchPosts({ size: 20 }) : Promise.resolve([] as Post[]), nations()]);
+    const [ws, n] = await Promise.all([fetchWire(0, 20), nations()]);
     setMaps(n);
     setWires(ws);
-    setPosts(ps);
     more.current = { busy: false, end: false };
-    await enrich(ws, ps);
-    if (session) {
-      const { count } = await supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null);
-      setUnread(count ?? 0);
-    }
+    await enrich(ws);
     setLoading(false);
   }, [session, enrich]);
 
@@ -86,59 +74,30 @@ export default function Feed() {
       if (my !== ticket.current) return;
       setFound(quick.found);
       setMeaning(false);
-      enrich(quick.found.map((f) => f.w), []);
+      enrich(quick.found.map((f) => f.w));
       if (sp.q.trim().length >= 3) {
         const deep = await searchDeals(sp, true);
         if (my !== ticket.current) return;
-        if (deep.meaning) { setFound(deep.found); setMeaning(true); enrich(deep.found.map((f) => f.w), []); }
+        if (deep.meaning) { setFound(deep.found); setMeaning(true); enrich(deep.found.map((f) => f.w)); }
       }
       if (my === ticket.current) setBusy(false);
     })();
   }, [sp, enrich]);
 
-  useEffect(() => {
-    nav.setOptions({
-      headerRight: () => (
-        <Pressable onPress={() => (session ? router.push('/notifications') : router.push('/sign-in'))} style={{ marginRight: 16 }} hitSlop={10}>
-          <Ionicons name="notifications-outline" size={23} color={C.ivory} />
-          {unread ? <View style={st.dot}><Text style={st.dotT}>{unread > 9 ? '9+' : unread}</Text></View> : null}
-        </Pressable>
-      ),
-    });
-  }, [nav, session, unread]);
-
-  useEffect(() => {
-    if (!session) return;
-    const ch = supabase.channel(`feed-posts-${Math.random().toString(36).slice(2, 10)}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, async (pl) => {
-      const id = (pl.new as { id: string }).id;
-      const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', id).eq('is_hidden', false).maybeSingle();
-      if (data) setPosts((o) => (o.some((x) => x.id === id) ? o : [data as unknown as Post, ...o]));
-    }).subscribe();
-    return () => { supabase.removeChannel(ch); };
-  }, [session]);
-
   const loadMore = async () => {
     if (more.current.busy || more.current.end) return;
     more.current.busy = true;
-    const lastPost = posts[posts.length - 1];
-    const [ws, ps] = await Promise.all([
-      view === 'People' ? Promise.resolve([] as Wire[]) : fetchWire(wires.length, 20),
-      session && view !== 'Deals' && lastPost ? fetchPosts({ before: lastPost.created_at, size: 20 }) : Promise.resolve([] as Post[]),
-    ]);
-    if (!ws.length && !ps.length) more.current.end = true;
+    const ws = await fetchWire(wires.length, 20);
+    if (!ws.length) more.current.end = true;
     setWires((o) => [...o, ...ws.filter((w) => !o.some((x) => x.id === w.id))]);
-    setPosts((o) => [...o, ...ps.filter((p) => !o.some((x) => x.id === p.id))]);
-    await enrich(ws, ps);
+    await enrich(ws);
     more.current.busy = false;
   };
 
-  const rows: Row[] = useMemo(() => {
-    const r: Row[] = [];
-    if (found) return found.map((f, i) => ({ key: 'f' + f.w.id, t: -i, w: f.w, how: f.how }));
-    if (view !== 'People') wires.forEach((w) => r.push({ key: 'w' + w.id, t: new Date(w.published_on + 'T12:00:00Z').getTime(), w }));
-    if (view !== 'Deals') posts.forEach((p) => r.push({ key: 'p' + p.id, t: new Date(p.created_at).getTime(), p }));
-    return r.sort((a, b) => b.t - a.t);
-  }, [view, wires, posts, found]);
+  const rows: Row[] = useMemo(
+    () => (found ? found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how })) : wires.map((w) => ({ key: 'w' + w.id, w }))),
+    [wires, found],
+  );
 
   const likeWire = async (w: Wire) => {
     if (needSignIn(!!session)) return;
@@ -147,14 +106,6 @@ export default function Feed() {
     setAct((o) => ({ ...o, [w.id]: { ...(o[w.id] ?? { wire_id: w.id, likes: 0, room_messages: 0, posts: 0 }), likes: Math.max(0, (o[w.id]?.likes ?? 0) + (liked ? -1 : 1)) } }));
     await toggleWireLike(session!.user.id, w.id, liked);
   };
-  const likePost = async (p: Post) => {
-    if (needSignIn(!!session)) return;
-    const liked = pl.has(p.id);
-    setPl((o) => { const n = new Set(o); liked ? n.delete(p.id) : n.add(p.id); return n; });
-    setPosts((o) => o.map((x) => (x.id === p.id ? { ...x, likes: [{ count: Math.max(0, (x.likes?.[0]?.count ?? 0) + (liked ? -1 : 1)) }] } : x)));
-    await togglePostLike(session!.user.id, p.id, liked);
-  };
-
   if (loading) return <Loading />;
   return (
     <FlatList
@@ -174,39 +125,17 @@ export default function Feed() {
               <Text style={st.heroL}>Follow nations, talk in each deal room, connect with the people behind the deals.</Text>
               <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
             </View>
-          ) : (
-            <Pressable style={st.compose} onPress={() => router.push('/compose')}>
-              <Text style={st.composeT}>What are you discussing today, {me?.display_name?.split(' ')[0] ?? 'friend'}?</Text>
-              <Ionicons name="create-outline" size={20} color={C.goldDeep} />
-            </Pressable>
-          )}
+          ) : null}
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
             count={found ? found.length : null} meaning={meaning} busy={busy} />
-          {!found ? (
-            <View style={st.seg}>
-              {VIEWS.map((v) => (
-                <Pressable key={v} onPress={() => setView(v)} style={[st.segB, view === v && st.segOn]}>
-                  <Text style={[st.segT, view === v && st.segTOn]}>{v}</Text>
-                </Pressable>
-              ))}
-            </View>
-          ) : null}
         </View>
       }
       ListEmptyComponent={
-        view === 'People' ? (
-          <Empty title="No posts yet" line={session ? 'Be the first: share a deal, a question or a lesson from the field.' : 'Sign in to see what members are saying.'}
-            action={<Btn label={session ? 'Write a post' : 'Sign in'} onPress={() => router.push(session ? '/compose' : '/sign-in')} />} />
-        ) : found ? <Empty title="No deals match yet" line="Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives." /> : <Empty title="No deals yet" />
+        found ? <Empty title="No deals match yet" line="Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives." /> : <Empty title="No deals yet" />
       }
-      renderItem={({ item }) =>
-        item.w ? (
-          <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w!)} byName={maps?.byName} lang={maps?.lang} />
-        ) : (
-          <PostCard p={item.p!} meId={session?.user.id} isAdmin={me?.is_admin} liked={pl.has(item.p!.id)} onLike={() => likePost(item.p!)} bySlug={maps?.bySlug}
-            onGone={() => setPosts((o) => o.filter((x) => x.id !== item.p!.id))} />
-        )
-      }
+      renderItem={({ item }) => (
+        <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
+      )}
     />
   );
 }

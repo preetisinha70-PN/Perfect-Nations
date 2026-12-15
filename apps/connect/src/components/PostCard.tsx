@@ -9,6 +9,7 @@ import { Avatar, Chip, Sheet, SheetItem } from './ui';
 import { Said } from './Said';
 import { block, report } from '../lib/actions';
 import { supabase } from '../lib/supabase';
+import { PostPhotos, visiblePhotos } from './Photos';
 
 type Props = { p: Post; meId?: string; isAdmin?: boolean; liked?: boolean; onLike?: () => void; bySlug?: Map<string, Nation>; onGone?: () => void; full?: boolean };
 
@@ -18,8 +19,14 @@ export function PostCard({ p, meId, isAdmin, liked, onLike, bySlug, onGone, full
   const likes = p.likes?.[0]?.count ?? 0;
   const comments = p.comments?.[0]?.count ?? 0;
   const mine = meId === p.author_id;
+  const photos = visiblePhotos(p.photos, mine);
   const items: SheetItem[] = [];
-  if (mine) items.push({ label: 'Delete this post', danger: true, onPress: async () => { await supabase.from('posts').delete().eq('id', p.id); onGone?.(); } });
+  if (mine) items.push({ label: 'Delete this post', danger: true, onPress: async () => {
+    const files = (p.photos ?? []).map((x) => x.path);
+    if (files.length) await supabase.storage.from('post-photos').remove(files);
+    await supabase.from('posts').delete().eq('id', p.id);
+    onGone?.();
+  } });
   if (!mine) {
     items.push({ label: 'Report this post', onPress: () => report('post', p.id) });
     if (a) items.push({ label: `Block ${a.display_name}`, danger: true, onPress: () => block(a.id, a.display_name) });
@@ -39,8 +46,9 @@ export function PostCard({ p, meId, isAdmin, liked, onLike, bySlug, onGone, full
         <Pressable onPress={() => setMenu(true)} hitSlop={10}><Ionicons name="ellipsis-horizontal" size={20} color={C.muted} /></Pressable>
       </View>
       <Pressable onPress={() => !full && router.push(`/post/${p.id}`)} disabled={full}>
-        <Said body={p.body} body_en={p.body_en} lang={p.lang} lines={full ? undefined : 8} style={{ paddingHorizontal: 14, paddingTop: 10 }} />
+        {p.body ? <Said body={p.body} body_en={p.body_en} lang={p.lang} lines={full ? undefined : 8} style={{ paddingHorizontal: 14, paddingTop: 10 }} /> : null}
       </Pressable>
+      <PostPhotos photos={photos} />
       {nation || p.wire_id ? (
         <View style={st.tags}>
           {nation ? <Chip label={nation.name} onPress={() => router.push(`/nation/${nation.slug}`)} /> : null}
@@ -63,7 +71,7 @@ export function PostCard({ p, meId, isAdmin, liked, onLike, bySlug, onGone, full
 }
 
 const st = StyleSheet.create({
-  card: { backgroundColor: C.paper, borderRadius: 18, marginHorizontal: 12, marginTop: 12, borderWidth: 1, borderColor: C.line },
+  card: { backgroundColor: C.paper, borderRadius: 18, marginHorizontal: 12, marginTop: 12, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 12 },
   who: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontFamily: F.head, fontSize: 18, color: C.earth },

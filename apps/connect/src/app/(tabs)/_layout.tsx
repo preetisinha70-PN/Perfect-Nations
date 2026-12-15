@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { LogoTitle } from '../../components/LogoTitle';
+import { HeaderRight } from '../../components/HeaderRight';
 
 export default function TabsLayout() {
   const { session } = useAuth();
@@ -19,6 +20,7 @@ export default function TabsLayout() {
         headerTintColor: C.ivory,
         headerTitleStyle: { fontFamily: F.head, fontSize: 21, color: C.ivory, letterSpacing: 0.4 },
         headerTitle: (p) => <LogoTitle>{p.children}</LogoTitle>,
+        headerRight: () => <HeaderRight />,
         headerShadowVisible: false,
         tabBarStyle: { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 58 + pad, paddingTop: 6, paddingBottom: pad },
         tabBarItemStyle: { height: 52 },
@@ -30,7 +32,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Deals', headerTitle: () => <LogoTitle>Perfect Nations</LogoTitle>, tabBarIcon: ({ color, size }) => <Ionicons name="trending-up" size={size} color={color as string} /> }} />
-      <Tabs.Screen name="nations" options={{ title: 'Nations', tabBarIcon: ({ color, size }) => <Ionicons name="earth" size={size} color={color as string} /> }} />
+      <Tabs.Screen name="community" options={{ title: 'Community', tabBarIcon: ({ color, size }) => <Ionicons name="people" size={size} color={color as string} /> }} />
       <Tabs.Screen
         name="post"
         options={{
@@ -44,8 +46,9 @@ export default function TabsLayout() {
         }}
         listeners={{ tabPress: (e) => { e.preventDefault(); router.push(session ? '/compose' : '/sign-in'); } }}
       />
+      <Tabs.Screen name="nations" options={{ title: 'Nations', tabBarIcon: ({ color, size }) => <Ionicons name="earth" size={size} color={color as string} /> }} />
       <Tabs.Screen name="messages" options={{ title: 'Messages', tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles" size={size} color={color as string} /> }} />
-      <Tabs.Screen name="me" options={{ title: 'You', tabBarIcon: ({ color, size }) => <Ionicons name="person-circle" size={size} color={color as string} /> }} />
+      <Tabs.Screen name="me" options={{ title: 'You', href: null }} />
     </Tabs>
   );
 }

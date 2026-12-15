@@ -54,7 +54,11 @@ export type Post = {
   author: MemberLite | null;
   likes: { count: number }[];
   comments: { count: number }[];
+  photos?: Photo[];
 };
+
+// A photo in a post. Shown to others only once the AI check has passed (ai_status 'ok').
+export type Photo = { id: string; post_id?: string; path: string; width: number | null; height: number | null; position: number; ai_status: string; is_hidden: boolean };
 
 export type Nation = {
   slug: string;

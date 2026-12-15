@@ -5,9 +5,10 @@ import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchPosts, nations } from '../../lib/data';
+import { fetchMemberPhotos, fetchPosts, nations } from '../../lib/data';
+import { PhotoGrid } from '../../components/Photos';
 import { block, notice, report } from '../../lib/actions';
-import type { Member, Nation, NationLanguage, Post } from '../../lib/types';
+import type { Photo, Member, Nation, NationLanguage, Post } from '../../lib/types';
 import { PostCard } from '../../components/PostCard';
 import { Avatar, Btn, Chip, Flag, Kicker, Loading, Sheet } from '../../components/ui';
 
@@ -17,6 +18,7 @@ export default function MemberPage() {
   const { session, me } = useAuth();
   const [m, setM] = useState<Member | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [pics, setPics] = useState<Photo[]>([]);
   const [follows, setFollows] = useState<string[]>([]);
   const [conn, setConn] = useState<{ status: string; requester: string } | null>(null);
   const [maps, setMaps] = useState<{ bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null>(null);
@@ -32,6 +34,7 @@ export default function MemberPage() {
       nations(),
     ]);
     setM(data as Member);
+    fetchMemberPhotos(id, id === session.user.id).then(setPics);
     if (data) nav.setOptions({ title: (data as Member).display_name });
     setPosts(ps);
     setFollows((f ?? []).map((r: { nation_slug: string }) => r.nation_slug));
@@ -80,6 +83,14 @@ export default function MemberPage() {
           <Kicker>Follows</Kicker>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {follows.map((s) => <Chip key={s} label={maps?.bySlug.get(s)?.name ?? s} left={<Flag iso2={maps?.lang.get(s)?.iso2} size={16} />} onPress={() => router.push(`/nation/${s}`)} />)}
+          </View>
+        </View>
+      ) : null}
+      {pics.length ? (
+        <View>
+          <Text style={st.h}>Photos</Text>
+          <View style={{ marginHorizontal: 12, marginTop: 8, borderRadius: 14, overflow: 'hidden' }}>
+            <PhotoGrid photos={pics} onOpen={(p) => router.push(`/post/${p.post_id}`)} />
           </View>
         </View>
       ) : null}

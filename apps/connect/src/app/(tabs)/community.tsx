@@ -1,0 +1,154 @@
+// Community: what members share, in words and photos. Everyone, or only your connections. New posts arrive live.
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { C, F } from '../../lib/theme';
+import { useAuth } from '../../lib/auth';
+import { supabase } from '../../lib/supabase';
+import { fetchMyPostLikes, fetchPosts, nations, POST_SELECT } from '../../lib/data';
+import { myConnections } from '../../lib/people';
+import { togglePostLike } from '../../lib/actions';
+import type { Nation, Post } from '../../lib/types';
+import { PostCard } from '../../components/PostCard';
+import { visiblePhotos } from '../../components/Photos';
+import { Avatar, Btn, Empty, Loading } from '../../components/ui';
+
+const VIEWS = ['Everyone', 'My connections'] as const;
+
+export default function Community() {
+  const { session, me } = useAuth();
+  const [view, setView] = useState<(typeof VIEWS)[number]>('Everyone');
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [liked, setLiked] = useState<Set<string>>(new Set());
+  const [bySlug, setBySlug] = useState<Map<string, Nation> | undefined>();
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const circle = useRef<string[] | null>(null);
+  const more = useRef({ busy: false, end: false });
+
+  const authors = useCallback(async () => {
+    if (view === 'Everyone' || !session) return undefined;
+    if (!circle.current) circle.current = (await myConnections(session.user.id)).filter((c) => c.status === 'accepted').map((c) => c.other.id);
+    return circle.current;
+  }, [view, session]);
+
+  // A post shows when it has words, or at least one photo the reader may see.
+  const shown = useCallback((ps: Post[]) => ps.filter((p) => p.body || visiblePhotos(p.photos, p.author_id === session?.user.id).length), [session]);
+
+  const load = useCallback(async () => {
+    if (!session) { setLoading(false); return; }
+    const [ps, n] = await Promise.all([fetchPosts({ size: 20, authors: await authors() }), nations()]);
+    setBySlug(n.bySlug);
+    setPosts(ps);
+    more.current = { busy: false, end: false };
+    setLiked(await fetchMyPostLikes(session.user.id, ps.map((p) => p.id)));
+    setLoading(false);
+  }, [session, authors]);
+  useEffect(() => { setLoading(true); load(); }, [load]);
+
+  useEffect(() => {
+    if (!session) return;
+    const add = async (id: string) => {
+      const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', id).eq('is_hidden', false).maybeSingle();
+      if (!data) return;
+      const p = data as unknown as Post;
+      if (circle.current && view !== 'Everyone' && !circle.current.includes(p.author_id) && p.author_id !== session.user.id) return;
+      setPosts((o) => (o.some((x) => x.id === p.id) ? o.map((x) => (x.id === p.id ? p : x)) : [p, ...o]));
+    };
+    const ch = supabase.channel(`community-${Math.random().toString(36).slice(2, 10)}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, (pl) => add((pl.new as { id: string }).id))
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'post_photos' }, (pl) => add((pl.new as { post_id: string }).post_id))
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [session, view]);
+
+  const loadMore = async () => {
+    if (!session || more.current.busy || more.current.end || !posts.length) return;
+    more.current.busy = true;
+    const ps = await fetchPosts({ before: posts[posts.length - 1].created_at, size: 20, authors: await authors() });
+    if (!ps.length) more.current.end = true;
+    setPosts((o) => [...o, ...ps.filter((p) => !o.some((x) => x.id === p.id))]);
+    const l = await fetchMyPostLikes(session.user.id, ps.map((p) => p.id));
+    setLiked((o) => new Set([...o, ...l]));
+    more.current.busy = false;
+  };
+
+  const like = async (p: Post) => {
+    if (!session) return;
+    const was = liked.has(p.id);
+    setLiked((o) => { const n = new Set(o); was ? n.delete(p.id) : n.add(p.id); return n; });
+    setPosts((o) => o.map((x) => (x.id === p.id ? { ...x, likes: [{ count: Math.max(0, (x.likes?.[0]?.count ?? 0) + (was ? -1 : 1)) }] } : x)));
+    await togglePostLike(session.user.id, p.id, was);
+  };
+
+  if (!session) {
+    return (
+      <View style={{ flex: 1 }}>
+        <View style={st.hero}>
+          <Text style={st.heroK}>The Perfect Nations community</Text>
+          <Text style={st.heroH}>Updates, photos and lessons from the people who finance development.</Text>
+          <Text style={st.heroL}>Members share what they see in the field, from new schools and clinics to the deals that build them.</Text>
+          <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+        </View>
+      </View>
+    );
+  }
+  if (loading) return <Loading />;
+  const data = shown(posts);
+  return (
+    <FlatList
+      data={data}
+      keyExtractor={(p) => p.id}
+      contentContainerStyle={{ paddingBottom: 28 }}
+      onEndReached={loadMore}
+      onEndReachedThreshold={0.6}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); circle.current = null; await load(); setRefreshing(false); }} tintColor={C.earth} />}
+      ListHeaderComponent={
+        <View>
+          <View style={st.share}>
+            <Avatar m={me} size={40} />
+            <Pressable style={st.shareBox} onPress={() => router.push('/compose')}>
+              <Text style={st.shareT}>Share an update, {me?.display_name?.split(' ')[0] ?? 'friend'}</Text>
+            </Pressable>
+            <Pressable onPress={() => router.push('/compose?photos=1')} hitSlop={8} style={st.photoBtn} accessibilityLabel="Share photos">
+              <Ionicons name="images" size={22} color={C.depth} />
+            </Pressable>
+          </View>
+          <View style={st.seg}>
+            {VIEWS.map((v) => (
+              <Pressable key={v} onPress={() => { circle.current = null; setView(v); }} style={[st.segB, view === v && st.segOn]}>
+                <Text style={[st.segT, view === v && st.segTOn]}>{v}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      }
+      ListEmptyComponent={
+        <Empty title={view === 'Everyone' ? 'No posts yet' : 'Nothing from your connections yet'}
+          line={view === 'Everyone' ? 'Be the first: share an update or a photo from the field.' : 'Connect with members to see their updates here.'}
+          action={<Btn label="Share an update" onPress={() => router.push('/compose')} />} />
+      }
+      renderItem={({ item }) => (
+        <PostCard p={item} meId={session.user.id} isAdmin={me?.is_admin} liked={liked.has(item.id)} onLike={() => like(item)} bySlug={bySlug}
+          onGone={() => setPosts((o) => o.filter((x) => x.id !== item.id))} />
+      )}
+    />
+  );
+}
+
+const st = StyleSheet.create({
+  hero: { backgroundColor: C.earth, padding: 18, paddingBottom: 22 },
+  heroK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
+  heroH: { fontFamily: F.head, fontSize: 29, lineHeight: 31, color: C.ivory, marginTop: 6 },
+  heroL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: 'rgba(244,236,216,0.86)', marginTop: 8 },
+  share: { flexDirection: 'row', alignItems: 'center', gap: 10, margin: 12, marginBottom: 0, padding: 10, borderRadius: 18, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold },
+  shareBox: { flex: 1, minHeight: 40, borderRadius: 20, justifyContent: 'center', paddingHorizontal: 12, backgroundColor: C.ivory },
+  shareT: { fontFamily: F.bodyMed, fontSize: 15, color: C.muted },
+  photoBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
+  seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
+  segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },
+  segOn: { backgroundColor: C.earth, borderColor: C.earth },
+  segT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  segTOn: { color: C.gold },
+});

@@ -8,18 +8,23 @@ import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import { notice } from '../../lib/actions';
 import { Avatar, Btn, Empty, Sheet } from '../../components/ui';
+import { PhotoGrid } from '../../components/Photos';
+import { fetchMemberPhotos } from '../../lib/data';
+import type { Photo } from '../../lib/types';
 
 export default function Me() {
   const { session, me, signOut, refresh } = useAuth();
   const [standing, setStanding] = useState<{ strikes: number; posting_blocked_until: string | null } | null>(null);
   const [counts, setCounts] = useState({ conn: 0, req: 0, notes: 0, nations: 0 });
   const [del, setDel] = useState(false);
+  const [pics, setPics] = useState<Photo[]>([]);
 
   useFocusEffect(useCallback(() => {
     if (!session) return;
     refresh();
     (async () => {
       const id = session.user.id;
+      fetchMemberPhotos(id, true).then(setPics);
       const [{ data: s }, c, r, n, f] = await Promise.all([
         supabase.rpc('my_standing'),
         supabase.from('connections').select('requester', { count: 'exact', head: true }).eq('status', 'accepted').or(`requester.eq.${id},addressee.eq.${id}`),
@@ -56,6 +61,17 @@ export default function Me() {
         <View style={st.stat}><Text style={st.statN}>{counts.nations}</Text><Text style={st.statL}>Nations followed</Text></View>
         <View style={st.stat}><Text style={[st.statN, (standing?.strikes ?? 0) > 0 && { color: C.danger }]}>{standing?.strikes ?? 0}</Text><Text style={st.statL}>Strikes (30 days)</Text></View>
       </View>
+      <View style={st.list}>
+        {row('person-outline', 'See my profile as members see it', () => router.push(`/member/${session.user.id}`))}
+      </View>
+      {pics.length ? (
+        <View style={{ marginHorizontal: 12, marginTop: 12 }}>
+          <Text style={st.ph}>My photos</Text>
+          <View style={{ borderRadius: 14, overflow: 'hidden', marginTop: 6 }}>
+            <PhotoGrid photos={pics.slice(0, 12)} onOpen={(p) => router.push(`/post/${p.post_id}`)} />
+          </View>
+        </View>
+      ) : null}
       {paused ? <Text style={st.paused}>Posting is paused{standing!.posting_blocked_until!.startsWith('infinity') ? '. To appeal, write to contact@perfectnations.com.' : ` until ${new Date(standing!.posting_blocked_until!).toLocaleDateString('en-GB')}.`}</Text> : null}
       <View style={st.list}>
         {row('notifications-outline', 'Notifications', () => router.push('/notifications'), counts.notes)}
@@ -87,6 +103,7 @@ const st = StyleSheet.create({
   stat: { flex: 1, alignItems: 'center', paddingVertical: 12 },
   statN: { fontFamily: F.head, fontSize: 26, color: C.earth },
   statL: { fontFamily: F.body, fontSize: 12.5, color: C.muted, textAlign: 'center' },
+  ph: { fontFamily: F.head, fontSize: 20, color: C.earth },
   paused: { marginHorizontal: 12, padding: 12, borderRadius: 12, backgroundColor: 'rgba(155,44,44,0.08)', color: C.danger, fontFamily: F.bodySemi, fontSize: 14.5 },
   list: { marginHorizontal: 12, marginTop: 12, backgroundColor: C.paper, borderRadius: 16, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, minHeight: 52, borderBottomWidth: 1, borderColor: C.line },
