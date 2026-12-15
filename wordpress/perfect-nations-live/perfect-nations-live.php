@@ -186,6 +186,9 @@
  *    nation, read from data/solutions-by-nation.json at most hourly. The app's clock is /?rest_route=/pn-app/v1/tick,
  *    called by the pages at most hourly from each phone. Activating the plugin refreshes the pages and runs Set up
  *    the Design Studio, so both can be done without the dashboard. The plugin header now carries its version.
+ *    - The manifest is linked at /?rest_route=/pn-app/v1/manifest (the old /pn-app.webmanifest still answers): the
+ *      coming-soon rule lets that address through, so Google's server, which builds the Android app without the
+ *      visitor's cookies, can read it (Preeti Sinha, 15 Dec 2026: "I saw install clicked it but still no app on phone").
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -3629,7 +3632,7 @@ final class PN_Design_Studio {
 			'Email digests (v1.14)'             => function_exists( 'ass_get_default_subscription' ) ? 'active: a Nation Studio with no default of its own sends a daily digest' : 'not active (Plugins &gt; Add New &gt; BuddyPress Group Email Subscription)',
 			'Live chat (v1.15)'                 => function_exists( 'Better_Messages' ) ? 'active (Better Messages): its REST API answers Co-Designers alone.' . $this->defaults_status( 'chat' ) : 'not active (Plugins &gt; Add New &gt; Better Messages)',
 			'Badges and points (v1.15)'         => function_exists( 'GamiPress' ) ? 'active (GamiPress): its pages, REST API and AJAX are for Co-Designers alone.' . $this->defaults_status( 'gamipress' ) : 'not active (Plugins &gt; Add New &gt; GamiPress, and GamiPress - BuddyPress integration)',
-			'The app (v1.18, v1.19)'            => 'installable from any page (/pn-app.webmanifest, /pn-sw.js); it opens on My nations (/my-nations/). Notifications ' . esc_html( PN_App::instance()->status() ),
+			'The app (v1.18, v1.19)'            => 'installable from any page (the manifest at /?rest_route=/pn-app/v1/manifest, readable through the coming-soon page, and /pn-sw.js); it opens on My nations (/my-nations/). Notifications ' . esc_html( PN_App::instance()->status() ),
 			'Events (v1.15)'                    => defined( 'EM_POST_TYPE_EVENT' ) ? 'active (Events Manager): its pages, calendar feeds, searches, bookings and AJAX are for Co-Designers alone.' . $this->defaults_status( 'events' ) : 'not active (Plugins &gt; Add New &gt; Events Manager)',
 		);
 		echo '<table class="widefat striped" style="max-width:980px"><tbody>';
@@ -3771,7 +3774,10 @@ final class PN_App {
 	/** The manifest and the service worker, answered first thing, before WordPress chooses a page. */
 	public function serve() {
 		$path = $this->path();
-		if ( '/pn-app.webmanifest' === $path ) {
+		// The manifest also answers at /?rest_route=/pn-app/v1/manifest, an address the coming-soon rule lets through,
+		// so that Google's server, which builds the Android app without the visitor's cookies, can read it (15 Dec 2026).
+		$rr = isset( $_GET['rest_route'] ) ? (string) wp_unslash( $_GET['rest_route'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( '/pn-app.webmanifest' === $path || ( '/' === $path && '/pn-app/v1/manifest' === $rr ) ) {
 			$this->send( 'application/manifest+json', wp_json_encode( $this->manifest(), JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) );
 		}
 		if ( '/pn-sw.js' === $path ) {
@@ -3891,7 +3897,7 @@ JS;
 	public function head() {
 		$i = self::CDN;
 		echo "\n<!-- Perfect Nations app (Live Pages " . esc_html( PN_Live_Pages::VERSION ) . ") -->\n"
-			. '<link rel="manifest" href="' . esc_url( home_url( '/pn-app.webmanifest' ) ) . '" crossorigin="use-credentials">' . "\n"
+			. '<link rel="manifest" href="' . esc_url( home_url( '/?rest_route=/pn-app/v1/manifest' ) ) . '" crossorigin="use-credentials">' . "\n"
 			. '<meta name="theme-color" content="' . esc_attr( self::THEME ) . '">' . "\n"
 			. '<meta name="mobile-web-app-capable" content="yes">' . "\n"
 			. '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n"

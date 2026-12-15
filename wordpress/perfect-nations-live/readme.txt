@@ -90,6 +90,8 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   forums at once, then 25 after each visit), so neither needs the dashboard.
 - The plugin header carries its version again (it read 1.15.0 since 1.16).
 - Needs Additional CSS v1.13 (section 29).
+- The app's manifest is linked at /?rest_route=/pn-app/v1/manifest, an address the coming-soon page
+  lets through, so Google can build the Android app; /pn-app.webmanifest still answers.
 
 1.18.0 (15 December 2026) - Perfect Nations as an installable app
 - The app's manifest is answered at /pn-app.webmanifest: Perfect Nations, opening on the homepage, the
