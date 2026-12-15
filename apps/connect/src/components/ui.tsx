@@ -1,0 +1,105 @@
+// Small building blocks shared by every screen.
+import React from 'react';
+import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
+import { Image } from 'expo-image';
+import { C, F } from '../lib/theme';
+import { flagUrl } from '../lib/data';
+import type { MemberLite } from '../lib/types';
+
+export function Avatar({ m, size = 40 }: { m?: Pick<MemberLite, 'display_name' | 'is_co_designer'> | null; size?: number }) {
+  const name = m?.display_name ?? '?';
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('');
+  return (
+    <View style={[s.av, { width: size, height: size, borderRadius: size / 2, borderWidth: m?.is_co_designer ? 2.5 : 0 }]}>
+      <Text style={[s.avT, { fontSize: size * 0.38 }]}>{initials || '?'}</Text>
+    </View>
+  );
+}
+
+export function Flag({ iso2, size = 22 }: { iso2?: string | null; size?: number }) {
+  const uri = flagUrl(iso2, size > 30 ? 160 : 80);
+  if (!uri) return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: C.line }} />;
+  return <Image source={{ uri }} style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 1, borderColor: C.line }} contentFit="cover" />;
+}
+
+export function Chip({ label, onPress, tone = 'line', left }: { label: string; onPress?: () => void; tone?: 'line' | 'gold' | 'earth' | 'terra' | 'solid'; left?: React.ReactNode }) {
+  const st = tone === 'solid' ? s.chipSolid : tone === 'gold' ? s.chipGold : tone === 'earth' ? s.chipEarth : tone === 'terra' ? s.chipTerra : s.chipLine;
+  const tt = tone === 'solid' ? { color: C.depth } : tone === 'earth' ? { color: C.ivory } : tone === 'terra' ? { color: C.paper } : { color: C.earth };
+  return (
+    <Pressable onPress={onPress} disabled={!onPress} style={[s.chip, st]} hitSlop={4}>
+      {left}
+      <Text style={[s.chipT, tt]} numberOfLines={1}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function Btn({ label, onPress, kind = 'gold', disabled, style, small }: { label: string; onPress?: () => void; kind?: 'gold' | 'line' | 'earth' | 'danger'; disabled?: boolean; style?: ViewStyle; small?: boolean }) {
+  const bg = kind === 'gold' ? C.gold : kind === 'earth' ? C.earth : kind === 'danger' ? C.danger : 'transparent';
+  const fg = kind === 'gold' ? C.depth : kind === 'line' ? C.earth : C.paper;
+  return (
+    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [s.btn, small && s.btnSmall, { backgroundColor: bg, borderColor: kind === 'line' ? C.earth : bg, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }, style]}>
+      <Text style={[s.btnT, small && { fontSize: 14 }, { color: fg }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function Kicker({ children, style }: { children: React.ReactNode; style?: TextStyle }) {
+  return <Text style={[s.kicker, style]}>{children}</Text>;
+}
+
+export function Empty({ title, line, action }: { title: string; line?: string; action?: React.ReactNode }) {
+  return (
+    <View style={s.empty}>
+      <Text style={s.emptyH}>{title}</Text>
+      {line ? <Text style={s.emptyL}>{line}</Text> : null}
+      {action}
+    </View>
+  );
+}
+
+export function Loading() {
+  return <View style={{ padding: 32 }}><ActivityIndicator color={C.earth} /></View>;
+}
+
+export type SheetItem = { label: string; onPress: () => void; danger?: boolean };
+export function Sheet({ open, onClose, title, items }: { open: boolean; onClose: () => void; title?: string; items: SheetItem[] }) {
+  return (
+    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
+      <Pressable style={s.scrim} onPress={onClose}>
+        <Pressable style={s.sheet} onPress={() => {}}>
+          {title ? <Text style={s.sheetH}>{title}</Text> : null}
+          {items.map((it) => (
+            <Pressable key={it.label} style={s.sheetI} onPress={() => { onClose(); it.onPress(); }}>
+              <Text style={[s.sheetIT, it.danger && { color: C.danger }]}>{it.label}</Text>
+            </Pressable>
+          ))}
+          <Btn label="Close" kind="line" onPress={onClose} style={{ marginTop: 8 }} />
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
+export const s = StyleSheet.create({
+  av: { backgroundColor: C.earth, alignItems: 'center', justifyContent: 'center', borderColor: C.gold },
+  avT: { color: C.ivory, fontFamily: F.head },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, minHeight: 28, borderRadius: 14, borderWidth: 1 },
+  chipLine: { borderColor: C.line, backgroundColor: C.paper },
+  chipSolid: { borderColor: C.gold, backgroundColor: C.gold },
+  chipGold: { borderColor: C.gold, backgroundColor: 'rgba(227,194,88,0.18)' },
+  chipEarth: { borderColor: C.earth, backgroundColor: C.earth },
+  chipTerra: { borderColor: C.terracotta, backgroundColor: C.terracotta },
+  chipT: { fontFamily: F.bodySemi, fontSize: 13, maxWidth: 220 },
+  btn: { minHeight: 44, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  btnSmall: { minHeight: 36, paddingHorizontal: 14, borderRadius: 18 },
+  btnT: { fontFamily: F.head, fontSize: 16, letterSpacing: 0.6, textTransform: 'uppercase' },
+  kicker: { fontFamily: F.head, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase', color: C.terracotta },
+  empty: { padding: 28, alignItems: 'center', gap: 8 },
+  emptyH: { fontFamily: F.head, fontSize: 22, color: C.earth, textAlign: 'center' },
+  emptyL: { fontFamily: F.body, fontSize: 15, color: C.muted, textAlign: 'center', lineHeight: 21 },
+  scrim: { flex: 1, backgroundColor: 'rgba(8,42,48,0.55)', justifyContent: 'flex-end' },
+  sheet: { backgroundColor: C.ivory, padding: 18, paddingBottom: 30, borderTopLeftRadius: 22, borderTopRightRadius: 22, borderTopWidth: 3, borderColor: C.gold },
+  sheetH: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase', color: C.terracotta, marginBottom: 6 },
+  sheetI: { paddingVertical: 13, borderBottomWidth: 1, borderColor: C.line },
+  sheetIT: { fontFamily: F.bodySemi, fontSize: 16, color: C.earth },
+});

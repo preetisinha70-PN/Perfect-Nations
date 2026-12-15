@@ -1,0 +1,161 @@
+// A nation's page, in the nation's own language (with English one tap away): its deals, its news, its community.
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { C, F, ago } from '../../lib/theme';
+import { useAuth } from '../../lib/auth';
+import { supabase } from '../../lib/supabase';
+import { fetchPosts, fetchWire, nations, translateTexts } from '../../lib/data';
+import { needSignIn } from '../../lib/actions';
+import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
+import { DealCard } from '../../components/DealCard';
+import { PostCard } from '../../components/PostCard';
+import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
+
+type News = { id: string; published_on: string; title: string; source: string; url: string };
+const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
+  'Furthest from reach', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room'];
+
+export default function NationPage() {
+  const { slug } = useLocalSearchParams<{ slug: string }>();
+  const nav = useNavigation();
+  const { session, me } = useAuth();
+  const [n, setN] = useState<Nation | null>(null);
+  const [l, setL] = useState<NationLanguage | null>(null);
+  const [wires, setWires] = useState<Wire[]>([]);
+  const [news, setNews] = useState<News[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [followers, setFollowers] = useState(0);
+  const [on, setOn] = useState(false);
+  const [useLocal, setUseLocal] = useState(true);
+  const [tr, setTr] = useState<Map<string, string>>(new Map());
+  const [trNote, setTrNote] = useState('');
+  const [maps, setMaps] = useState<Awaited<ReturnType<typeof nations>> | null>(null);
+
+  const load = useCallback(async () => {
+    const all = await nations();
+    setMaps(all);
+    const nat = all.bySlug.get(slug) ?? null;
+    setN(nat);
+    setL(all.lang.get(slug) ?? null);
+    if (!nat) return;
+    nav.setOptions({ title: nat.name });
+    const [ws, nw, ps] = await Promise.all([
+      fetchWire(0, 12, nat.name),
+      supabase.from('newswire').select('id, published_on, title, source, url').eq('nation_slug', slug).order('published_on', { ascending: false }).limit(8),
+      session ? fetchPosts({ nation: slug, size: 20 }) : Promise.resolve([] as Post[]),
+    ]);
+    setWires(ws);
+    setNews((nw.data as News[]) ?? []);
+    setPosts(ps);
+    if (session) {
+      const [{ data: a }, { data: f }] = await Promise.all([
+        supabase.from('nation_activity').select('followers').eq('nation_slug', slug).maybeSingle(),
+        supabase.from('nation_follows').select('nation_slug').eq('member_id', session.user.id).eq('nation_slug', slug),
+      ]);
+      setFollowers((a as { followers: number } | null)?.followers ?? 0);
+      setOn(!!f?.length);
+    }
+  }, [slug, session, nav]);
+  useEffect(() => { load(); }, [load]);
+
+  const local = !!l && l.lang !== 'en' && useLocal;
+  const texts = useMemo(() => {
+    if (!n) return [] as string[];
+    return [...LABELS, n.name, n.gap_text ?? '', ...wires.flatMap((w) => [w.title, w.deal_type]), ...news.map((x) => x.title),
+      ...posts.filter((p) => p.lang !== l?.lang).map((p) => p.body)].filter(Boolean);
+  }, [n, wires, news, posts, l]);
+
+  useEffect(() => {
+    if (!l || l.lang === 'en' || !texts.length) return;
+    let alive = true;
+    translateTexts(l.lang, texts).then(({ out, available }) => {
+      if (!alive) return;
+      const m = new Map<string, string>();
+      texts.forEach((t, i) => m.set(t, out[i] ?? t));
+      setTr(m);
+      setTrNote(available ? '' : `${l.lang_native}: ${session ? 'translation starts once the translator is switched on' : 'sign in to read this page in ' + l.lang_en}.`);
+    });
+    return () => { alive = false; };
+  }, [texts, l, session]);
+
+  const t = (s: string) => (local ? tr.get(s) ?? s : s);
+  if (!n) return <Loading />;
+
+  const toggle = async () => {
+    if (needSignIn(!!session)) return;
+    setOn(!on);
+    setFollowers((x) => Math.max(0, x + (on ? -1 : 1)));
+    if (on) await supabase.from('nation_follows').delete().eq('member_id', session!.user.id).eq('nation_slug', slug);
+    else await supabase.from('nation_follows').insert({ member_id: session!.user.id, nation_slug: slug });
+  };
+
+  return (
+    <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
+      <View style={st.hero}>
+        <Flag iso2={l?.iso2} size={64} />
+        <Text style={st.name}>{t(n.name)}</Text>
+        {local && t(n.name) !== n.name ? <Text style={st.sub}>{n.name}</Text> : null}
+        <View style={st.row}>
+          <Btn small kind={on ? 'earth' : 'gold'} label={t(on ? 'Following' : 'Follow')} onPress={toggle} />
+          {session ? <Text style={st.count}>{followers} {t('followers')}</Text> : null}
+        </View>
+        {l && l.lang !== 'en' ? (
+          <View style={st.langs}>
+            <Chip label={l.lang_native} tone={useLocal ? 'solid' : 'line'} onPress={() => setUseLocal(true)} />
+            <Chip label="English" tone={!useLocal ? 'solid' : 'line'} onPress={() => setUseLocal(false)} />
+          </View>
+        ) : null}
+        {local && trNote ? <Text style={st.trNote}>{trNote}</Text> : null}
+      </View>
+
+      {n.gap_text ? (
+        <View style={st.gap}>
+          <Kicker>{t('Furthest from reach')}{n.weakest_standard ? ` · ${n.weakest_standard}` : ''}</Kicker>
+          <Text style={st.gapT}>{t(n.gap_text)}</Text>
+        </View>
+      ) : null}
+
+      <Text style={st.h}>{t('Latest deals')}</Text>
+      {wires.length ? wires.map((w) => (
+        <DealCard key={w.id} w={w} compact byName={maps?.byName} lang={maps?.lang} title={local ? t(w.title) : undefined} />
+      )) : <Text style={st.none}>{t('No deals on the wire for this nation yet.')}</Text>}
+
+      {news.length ? <Text style={st.h}>{t('In the news')}</Text> : null}
+      {news.map((x) => (
+        <Pressable key={x.id} style={st.news} onPress={() => WebBrowser.openBrowserAsync(x.url)}>
+          <Text style={st.newsT}>{t(x.title)}</Text>
+          <Text style={st.newsS}>{x.source} {'·'} {ago(x.published_on)}</Text>
+        </Pressable>
+      ))}
+
+      <Text style={st.h}>{t('From the community')}</Text>
+      {session ? <Btn small kind="line" label={`${t('Write a post about')} ${t(n.name)}`} onPress={() => router.push(`/compose?nation=${slug}`)} style={{ marginHorizontal: 12, alignSelf: 'flex-start' }} />
+        : <Btn small label="Sign in" onPress={() => router.push('/sign-in')} style={{ marginHorizontal: 12, alignSelf: 'flex-start' }} />}
+      {posts.length ? posts.map((p) => (
+        <PostCard key={p.id} p={local && p.lang !== l?.lang ? { ...p, body: t(p.body), body_en: null, lang: null } : p}
+          meId={session?.user.id} isAdmin={me?.is_admin} bySlug={maps?.bySlug} onGone={() => setPosts((o) => o.filter((x) => x.id !== p.id))} />
+      )) : <Text style={st.none}>{t('No posts yet. Start the conversation.')}</Text>}
+
+      {n.url ? <Btn kind="line" label={t('Open the blueprint')} onPress={() => WebBrowser.openBrowserAsync(n.url!)} style={{ margin: 16 }} /> : null}
+    </ScrollView>
+  );
+}
+
+const st = StyleSheet.create({
+  hero: { backgroundColor: C.earth, alignItems: 'center', padding: 20, gap: 6 },
+  name: { fontFamily: F.head, fontSize: 34, color: C.ivory, textAlign: 'center', marginTop: 6 },
+  sub: { fontFamily: F.bodyMed, fontSize: 14, color: 'rgba(244,236,216,0.75)' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
+  count: { fontFamily: F.bodySemi, fontSize: 14, color: C.gold },
+  langs: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  trNote: { fontFamily: F.body, fontSize: 12.5, color: 'rgba(244,236,216,0.75)', textAlign: 'center', marginTop: 4 },
+  gap: { margin: 12, padding: 14, borderRadius: 14, backgroundColor: C.paper, borderLeftWidth: 4, borderColor: C.terracotta, gap: 4 },
+  gapT: { fontFamily: F.bodyMed, fontSize: 15.5, lineHeight: 21, color: C.ink },
+  h: { fontFamily: F.head, fontSize: 24, color: C.earth, marginHorizontal: 14, marginTop: 22, marginBottom: 4 },
+  none: { fontFamily: F.body, fontSize: 14.5, color: C.muted, marginHorizontal: 14, marginTop: 8 },
+  news: { marginHorizontal: 12, marginTop: 8, padding: 12, borderRadius: 12, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line },
+  newsT: { fontFamily: F.bodySemi, fontSize: 15.5, lineHeight: 20, color: C.earth },
+  newsS: { fontFamily: F.body, fontSize: 12.5, color: C.muted, marginTop: 4 },
+});

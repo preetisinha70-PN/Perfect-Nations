@@ -1,0 +1,87 @@
+// Join or sign in. New members give their name and accept the Community Rules.
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { C, F } from '../lib/theme';
+import { supabase } from '../lib/supabase';
+import { notice } from '../lib/actions';
+import { Btn } from '../components/ui';
+
+export default function SignIn() {
+  const [mode, setMode] = useState<'join' | 'in'>('join');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [pw, setPw] = useState('');
+  const [rules, setRules] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const go = async () => {
+    setBusy(true);
+    if (mode === 'join') {
+      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim() } } });
+      setBusy(false);
+      if (error) return notice('Could not join', error.message);
+      if (data.session) {
+        await supabase.from('members').update({ accepted_rules_at: new Date().toISOString() }).eq('id', data.session.user.id);
+        router.back();
+      } else setSent(true);
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
+      setBusy(false);
+      if (error) return notice('Could not sign in', error.message);
+      const { data: m } = await supabase.from('members').select('accepted_rules_at').eq('id', data.user.id).maybeSingle();
+      if (m && !m.accepted_rules_at) router.replace('/rules');
+      else router.back();
+    }
+  };
+
+  if (sent) {
+    return (
+      <View style={{ padding: 24, gap: 12 }}>
+        <Text style={st.h}>Check your email</Text>
+        <Text style={st.l}>A link to confirm {email.trim()} is on its way. Open it on this phone, then sign in here.</Text>
+        <Btn label="Sign in" onPress={() => { setSent(false); setMode('in'); }} />
+      </View>
+    );
+  }
+  const ok = mode === 'in' ? email.includes('@') && pw.length >= 8 : name.trim().length > 1 && email.includes('@') && pw.length >= 8 && rules;
+  return (
+    <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }} keyboardShouldPersistTaps="handled">
+      <Text style={st.k}>Perfect Nations</Text>
+      <Text style={st.h}>{mode === 'join' ? 'The people behind the deals for the nations.' : 'Welcome back.'}</Text>
+      <View style={st.tabs}>
+        <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>Join</Text></Pressable>
+        <Pressable onPress={() => setMode('in')} style={[st.tab, mode === 'in' && st.tabOn]}><Text style={[st.tabT, mode === 'in' && st.tabTOn]}>Sign in</Text></Pressable>
+      </View>
+      {mode === 'join' ? <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} /> : null}
+      <TextInput value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={C.muted} style={st.input} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+      <TextInput value={pw} onChangeText={setPw} placeholder="Password (8 characters or more)" placeholderTextColor={C.muted} style={st.input} secureTextEntry autoComplete={mode === 'join' ? 'new-password' : 'current-password'} />
+      {mode === 'join' ? (
+        <Pressable style={st.check} onPress={() => setRules(!rules)}>
+          <Ionicons name={rules ? 'checkbox' : 'square-outline'} size={24} color={rules ? C.goldDeep : C.muted} />
+          <Text style={st.checkT}>I accept the <Text style={st.link} onPress={() => router.push('/rules')}>Community Rules</Text>: no gibberish, spam, scams, harassment, hate, threats or sexual content. Breaking them pauses posting.</Text>
+        </Pressable>
+      ) : null}
+      <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join' : 'Sign in'} onPress={go} disabled={!ok || busy} />
+      <Text style={st.small}>Membership is free. Your email is never shown to other members.</Text>
+    </ScrollView>
+  );
+}
+
+const st = StyleSheet.create({
+  k: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.8, textTransform: 'uppercase', color: C.terracotta },
+  h: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.earth },
+  l: { fontFamily: F.body, fontSize: 16, lineHeight: 22, color: C.ink },
+  tabs: { flexDirection: 'row', gap: 8, marginVertical: 4 },
+  tab: { flex: 1, minHeight: 40, borderRadius: 20, borderWidth: 1, borderColor: C.earth, alignItems: 'center', justifyContent: 'center' },
+  tabOn: { backgroundColor: C.earth },
+  tabT: { fontFamily: F.head, fontSize: 16, color: C.earth, textTransform: 'uppercase', letterSpacing: 0.6 },
+  tabTOn: { color: C.gold },
+  input: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 18, fontFamily: F.body, fontSize: 16.5, color: C.ink },
+  check: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  checkT: { flex: 1, fontFamily: F.body, fontSize: 14.5, lineHeight: 20, color: C.ink },
+  link: { color: C.goldDeep, fontFamily: F.bodySemi, textDecorationLine: 'underline' },
+  small: { fontFamily: F.body, fontSize: 13, color: C.muted, textAlign: 'center' },
+});

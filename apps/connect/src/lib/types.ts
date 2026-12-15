@@ -1,0 +1,80 @@
+export type Member = {
+  id: string;
+  handle: string;
+  display_name: string;
+  headline: string | null;
+  institution: string | null;
+  role_kind: string | null;
+  country: string | null;
+  bio: string | null;
+  avatar_path: string | null;
+  language: string;
+  is_co_designer: boolean;
+  is_admin: boolean;
+  posting_blocked_until: string | null;
+  accepted_rules_at: string | null;
+  created_at: string;
+};
+export type MemberLite = Pick<Member, 'id' | 'handle' | 'display_name' | 'headline' | 'institution' | 'avatar_path' | 'is_co_designer'>;
+
+export type Wire = {
+  id: string;
+  published_on: string;
+  source: string;
+  deal_type: string;
+  title: string;
+  url: string;
+  parties: string[] | null;
+  agency: string | null;
+  place: string | null;
+  nations: string[] | null;
+  region: string | null;
+  capital: string | null;
+  standard: string | null;
+  arrangers: string[] | null;
+  arrangers_source: string | null;
+  sovereign: boolean | null;
+  position: number;
+};
+export type WireActivity = { wire_id: string; likes: number; room_messages: number; posts: number };
+
+export type Post = {
+  id: string;
+  author_id: string;
+  body: string;
+  image_path: string | null;
+  wire_id: string | null;
+  nation_slug: string | null;
+  lang: string | null;
+  body_en: string | null;
+  ai_status: string;
+  is_hidden: boolean;
+  hidden_reason: string | null;
+  created_at: string;
+  author: MemberLite | null;
+  likes: { count: number }[];
+  comments: { count: number }[];
+};
+
+export type Nation = {
+  slug: string;
+  name: string;
+  region: string | null;
+  url: string | null;
+  weakest_standard: string | null;
+  gap_text: string | null;
+  population: number | null;
+};
+export type NationLanguage = { nation_slug: string; iso2: string; lang: string; lang_en: string; lang_native: string };
+
+export type Said = {
+  id: string | number;
+  author_id: string;
+  body: string;
+  lang: string | null;
+  body_en: string | null;
+  is_hidden: boolean;
+  hidden_reason: string | null;
+  created_at: string;
+  author?: MemberLite | null;
+};

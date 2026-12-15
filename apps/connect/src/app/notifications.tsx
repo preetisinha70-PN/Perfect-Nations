@@ -1,0 +1,54 @@
+// Notifications: likes, comments, connection requests, and notices from the Community Rules.
+import React, { useEffect, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { C, F, ago } from '../lib/theme';
+import { useAuth } from '../lib/auth';
+import { supabase } from '../lib/supabase';
+import { MEMBER_LITE } from '../lib/data';
+import type { MemberLite } from '../lib/types';
+import { Avatar, Empty, Loading } from '../components/ui';
+
+type Note = { id: number; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; read_at: string | null; actor: MemberLite | null };
+const WORDS: Record<string, string> = { like: 'liked your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room' };
+
+export default function Notifications() {
+  const { session } = useAuth();
+  const [rows, setRows] = useState<Note[] | null>(null);
+  useEffect(() => {
+    if (!session) return;
+    supabase.from('notifications').select(`id, kind, post_id, wire_id, body, created_at, read_at, actor:members!notifications_actor_id_fkey(${MEMBER_LITE})`)
+      .order('created_at', { ascending: false }).limit(100)
+      .then(async ({ data }) => {
+        setRows((data as unknown as Note[]) ?? []);
+        await supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null).eq('member_id', session.user.id);
+      });
+  }, [session]);
+  if (!rows) return <Loading />;
+  return (
+    <FlatList
+      data={rows}
+      keyExtractor={(n) => String(n.id)}
+      ListEmptyComponent={<Empty title="Nothing yet" line="Likes, comments and requests to connect appear here." />}
+      renderItem={({ item: n }) => (
+        <Pressable style={[st.row, !n.read_at && { backgroundColor: 'rgba(227,194,88,0.14)' }]}
+          onPress={() => (n.post_id ? router.push(`/post/${n.post_id}`) : n.wire_id ? router.push(`/deal/${n.wire_id}`) : n.kind.startsWith('connect') ? router.push('/connections') : null)}>
+          {n.kind === 'moderation' ? <View style={st.mod}><Ionicons name="shield-checkmark" size={20} color={C.paper} /></View> : <Avatar m={n.actor} size={40} />}
+          <View style={{ flex: 1 }}>
+            <Text style={st.t}>{n.kind === 'moderation' ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {WORDS[n.kind] ?? ''}</>}</Text>
+            <Text style={st.time}>{ago(n.created_at)}</Text>
+          </View>
+        </Pressable>
+      )}
+    />
+  );
+}
+
+const st = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line },
+  mod: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.terracotta, alignItems: 'center', justifyContent: 'center' },
+  t: { fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.ink },
+  b: { fontFamily: F.bodySemi, color: C.earth },
+  time: { fontFamily: F.body, fontSize: 12, color: C.muted, marginTop: 2 },
+});
