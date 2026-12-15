@@ -1,4 +1,9 @@
-/* Perfect Nations - Additional CSS - v1.10 - 14 December 2026
+/* Perfect Nations - Additional CSS - v1.11 - 15 December 2026
+   v1.11 (15 Dec 2026): section 27, the Studio home in the manner of a social network (Live Pages 1.17; Preeti Sinha,
+   Founder and Chief Designer: "Hiw can I make the design studio more like Facebook", then "Yes please"): three columns
+   on a laptop (you and the Studio menu; the post box and the feed; events, People you may know, new Co-Designers and
+   the Design Points leaders), one column on a phone with People you may know as a strip and a bar fixed at the foot of
+   every Studio page, and a Like heart with its count on every post.
    v1.10 (14 Dec 2026): section 26, the forums of the Nation Studios (bbPress, Live Pages 1.14) and the email options of
    BuddyPress Group Email Subscription, in the Design Studio's look (Preeti Sinha, Founder and Chief Designer: "Yes" to
    forums in the Nation Studios and email digests): paper-white topic lists with ink rules, the topic titles in the
@@ -1417,4 +1422,124 @@ body.buddypress #buddypress :is(.ass-settings, #ass-email-subscriptions-options-
   :is(body.buddypress, body.bbpress) #bbpress-forums :is(li.bbp-topic-voice-count, li.bbp-topic-reply-count, li.bbp-forum-topic-count, li.bbp-forum-reply-count){display: none !important;}
   :is(body.buddypress, body.bbpress) #bbpress-forums li.bbp-topic-freshness{width: 100% !important; float: none !important; text-align: left !important; margin-top: 4px;}
   :is(body.buddypress, body.bbpress) #bbpress-forums a.bbp-topic-permalink{font-size: 1.1rem;}
+}
+
+/* =========================================================================
+   27. The Studio home in the manner of a social network (v1.11, 15 Dec 2026; Live Pages 1.17), for Co-Designers.
+   Paper cards on ivory, ink text, gold for what one can act on, terracotta for unread counts.
+   ========================================================================= */
+body.buddypress .pn-fb{box-sizing: border-box; display: grid; grid-template-columns: 248px minmax(0,1fr) 300px; gap: 22px; align-items: start;
+  max-width: 1300px; margin: 0 auto; padding: 0 clamp(12px,2.4vw,28px) 48px;}
+body.buddypress .pn-fb-main{min-width: 0;}
+body.buddypress .pn-fb-main #buddypress{max-width: none !important; padding: 0 !important;}
+body.buddypress .pn-fb-left{position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin;
+  display: flex; flex-direction: column; gap: 6px;}
+body.buddypress .pn-fb-right{display: flex; flex-direction: column; gap: 14px;}
+body.buddypress .pn-fb-card{background: var(--ds-card); border: 1px solid var(--ds-hair); border-radius: 14px; padding: 14px 16px;
+  box-shadow: 0 10px 30px -24px rgba(11,61,69,0.5);}
+body.buddypress .pn-fb .pn-fb-h{margin: 0 0 10px !important; font-family: var(--ds-hd) !important; font-size: 0.78rem !important; font-weight: 700 !important;
+  letter-spacing: 0.18em; line-height: 1.2 !important; text-transform: uppercase; color: var(--ds-er) !important; text-shadow: none !important;}
+body.buddypress .pn-fb ul,
+body.buddypress .pn-fb ol{list-style: none; margin: 0; padding: 0;}
+body.buddypress .pn-fb img.avatar{border-radius: 50%; object-fit: cover; flex: none;}
+body.buddypress .pn-fb-more{display: inline-block; margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: var(--ds-er) !important; text-decoration: none;}
+body.buddypress .pn-fb-more:hover{text-decoration: underline; text-underline-offset: 3px;}
+body.buddypress .pn-fb-empty{margin: 0; font-size: 0.92rem; line-height: 1.45; color: var(--ds-ink2) !important;}
+/* the left column: you, the menu, your Nation Studios */
+body.buddypress .pn-fb-me{display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; text-decoration: none; color: var(--ds-ink) !important;}
+body.buddypress .pn-fb-me:hover{background: rgba(11,61,69,0.06);}
+body.buddypress .pn-fb-me img.avatar{width: 52px; height: 52px; padding: 2px; background: linear-gradient(135deg, #EDD27C, #B48A2C);}
+body.buddypress .pn-fb-me span{display: flex; flex-direction: column; min-width: 0;}
+body.buddypress .pn-fb-me b{font-family: var(--ds-hd); font-size: 1.15rem; font-weight: 600; line-height: 1.1; color: var(--ds-er);}
+body.buddypress .pn-fb-me em{font-style: normal; font-size: 0.85rem; font-weight: 600; color: #7E5A0C;}
+body.buddypress .pn-fb-menu{display: flex; flex-direction: column; gap: 2px; margin: 4px 0 8px;}
+body.buddypress .pn-fb-menu a{position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 12px;
+  font-size: 1rem; font-weight: 600; color: var(--ds-ink) !important; text-decoration: none;}
+body.buddypress .pn-fb-menu a .pn-fb-ico{box-sizing: content-box; width: 20px; height: 20px; padding: 7px; border-radius: 50%; color: var(--ds-er);
+  background: rgba(11,61,69,0.08);}
+body.buddypress .pn-fb-menu a:hover{background: rgba(11,61,69,0.06);}
+body.buddypress .pn-fb-menu a.is-on{background: rgba(var(--ds-grgb),0.2);}
+body.buddypress .pn-fb-menu a.is-on .pn-fb-ico{background: var(--ds-gold); color: #14110C;}
+body.buddypress .pn-fb-n{display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  margin-left: auto; background: #8A3A22; color: #FFFCF2 !important; font-size: 0.72rem; font-weight: 700; line-height: 1;}
+body.buddypress .pn-fb-left .pn-fb-h{margin: 8px 10px 6px !important;}
+body.buddypress .pn-fb-studios a{display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border-radius: 12px; text-decoration: none;
+  font-size: 0.95rem; color: var(--ds-ink) !important;}
+body.buddypress .pn-fb-studios a:hover{background: rgba(11,61,69,0.06);}
+body.buddypress .pn-fb-studios img.avatar{width: 36px; height: 36px; border-radius: 10px;}
+body.buddypress .pn-fb-left .pn-fb-more{margin: 2px 10px 0;}
+/* the header is lighter on the home: the left menu takes the place of its tabs on a laptop */
+body.buddypress .pn-ds-head--home{padding-top: clamp(18px,3vh,32px);}
+body.buddypress .pn-ds-head--home .pn-ds-title{font-size: clamp(1.9rem,3.6vw,2.8rem) !important;}
+@media (min-width: 1081px){ body.buddypress .pn-ds-head--home .pn-ds-nav{display: none;} body.buddypress .pn-ds-head--home{padding-bottom: clamp(18px,3vh,30px);} }
+/* the right column */
+body.buddypress .pn-fb-events li{display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--ds-hair);}
+body.buddypress .pn-fb-events li:first-child{border-top: 0; padding-top: 0;}
+body.buddypress .pn-fb-date{display: flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; height: 50px; flex: none;
+  border-radius: 10px; background: #FFFFFF; border: 1px solid var(--ds-hair2); line-height: 1;}
+body.buddypress .pn-fb-date i{font-style: normal; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8A3A22;}
+body.buddypress .pn-fb-date b{font-family: var(--ds-hd); font-size: 1.4rem; font-weight: 600; color: var(--ds-er);}
+body.buddypress .pn-fb-events a{display: flex; flex-direction: column; font-weight: 600; line-height: 1.25; color: var(--ds-ink) !important; text-decoration: none;}
+body.buddypress .pn-fb-events a em{font-style: normal; font-weight: 400; font-size: 0.85rem; color: var(--ds-ink2);}
+body.buddypress .pn-fb-people li{display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ds-hair);}
+body.buddypress .pn-fb-people li:first-child{border-top: 0; padding-top: 0;}
+body.buddypress .pn-fb-who{display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; text-decoration: none; color: var(--ds-ink) !important;}
+body.buddypress .pn-fb-who img.avatar{width: 44px; height: 44px;}
+body.buddypress .pn-fb-who span{display: flex; flex-direction: column; min-width: 0;}
+body.buddypress .pn-fb-who b{font-weight: 700; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+body.buddypress .pn-fb-who em{font-style: normal; font-size: 0.82rem; color: var(--ds-ink2);}
+body.buddypress .pn-fb-add{box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  background: linear-gradient(180deg, #EBCB6A 0%, #E3C258 48%, #C9A13F 100%); border: 1px solid #7E5A0C; color: #14110C !important; text-decoration: none;
+  font-family: var(--ds-hd); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;}
+body.buddypress .pn-fb-add:hover{filter: brightness(1.05);}
+body.buddypress .pn-fb-people--card li{flex-wrap: wrap; row-gap: 6px;}
+body.buddypress .pn-fb-people--card .pn-fb-who{flex: 1 1 100%;}
+body.buddypress .pn-fb-people--card .pn-fb-add{margin-left: 54px; min-height: 34px; padding: 0 16px;}
+body.buddypress .pn-fb-faces{display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px;}
+body.buddypress .pn-fb-faces a{display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ds-ink) !important; font-size: 0.78rem; text-align: center;}
+body.buddypress .pn-fb-faces img.avatar{width: 44px; height: 44px; padding: 2px; background: linear-gradient(135deg, #EDD27C, #B48A2C);}
+body.buddypress .pn-fb-faces span{max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+body.buddypress .pn-fb-leaders li{display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--ds-hair);}
+body.buddypress .pn-fb-leaders li:first-child{border-top: 0;}
+body.buddypress .pn-fb-rank{display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; flex: none;
+  background: rgba(var(--ds-grgb),0.3); font-size: 0.78rem; font-weight: 700; color: var(--ds-ink);}
+body.buddypress .pn-fb-leaders a{flex: 1; min-width: 0; font-weight: 600; color: var(--ds-ink) !important; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+body.buddypress .pn-fb-leaders b{font-family: var(--ds-hd); font-weight: 600; color: #7E5A0C;}
+/* People you may know as a strip above the feed: phones and narrow laptops only */
+body.buddypress .pn-fb-people--strip{display: none; margin-bottom: 16px; padding: 14px 0 14px 14px;}
+body.buddypress .pn-fb-people--strip ul{display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-right: 14px; scrollbar-width: none;}
+body.buddypress .pn-fb-people--strip ul::-webkit-scrollbar{display: none;}
+body.buddypress .pn-fb-people--strip li{box-sizing: border-box; flex: 0 0 140px; scroll-snap-align: start; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 10px !important;
+  border: 1px solid var(--ds-hair) !important; border-radius: 12px; background: #FFFFFF;}
+body.buddypress .pn-fb-people--strip .pn-fb-who{flex-direction: column; text-align: center;}
+body.buddypress .pn-fb-people--strip .pn-fb-who img.avatar{width: 84px; height: 84px; padding: 2px; background: linear-gradient(135deg, #EDD27C, #B48A2C);}
+body.buddypress .pn-fb-people--strip .pn-fb-who span{align-items: center; width: 100%;}
+body.buddypress .pn-fb-people--strip .pn-fb-who b{max-width: 100%;}
+body.buddypress .pn-fb-people--strip .pn-fb-add{min-height: 44px; width: 100%;}
+/* Likes: a heart and the count, in place of BuddyPress's favourite star */
+body.buddypress #buddypress .activity-meta .button.pn-like{display: inline-flex; align-items: center; gap: 4px;}
+body.buddypress #buddypress .activity-meta .button.pn-like::before{content: "\f487" !important; font-family: dashicons !important; font-size: 18px; color: var(--ds-ink2);}
+body.buddypress #buddypress .activity-meta .button.pn-like.unfav::before{color: #B3261E;}
+body.buddypress #buddypress .activity-meta .button.pn-like .pn-like-n{font-size: 0.85rem; font-weight: 700; color: var(--ds-ink2) !important;}
+body.buddypress #buddypress .activity-meta .button.pn-like.unfav .pn-like-n{color: #B3261E !important;}
+/* the bar at the foot of every Studio page, on phones */
+body.buddypress .pn-fb-bar{display: none;}
+@media (max-width: 1180px){
+  body.buddypress .pn-fb{grid-template-columns: 224px minmax(0,1fr);}
+  body.buddypress .pn-fb-right{display: none;}
+  body.buddypress .pn-fb-people--strip{display: block;}
+}
+@media (max-width: 820px){
+  body.buddypress .pn-fb{display: block; padding: 0 10px 24px;}
+  body.buddypress .pn-fb-left{display: none;}
+  body.buddypress .pn-ds-head--home .pn-ds-nav{display: none;}
+  body.buddypress .pn-ds-head--home{padding-bottom: 18px;}
+  body.buddypress .pn-fb-bar{position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; display: flex; justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--ds-er2); border-top: 1px solid rgba(var(--ds-grgb),0.45);
+    box-shadow: 0 -8px 24px -12px rgba(0,0,0,0.5);}
+  body.buddypress .pn-fb-bar a{position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 4px 2px;
+    color: rgba(245,241,232,0.78) !important; text-decoration: none; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;}
+  body.buddypress .pn-fb-bar a.is-on{color: var(--ds-gold) !important;}
+  body.buddypress .pn-fb-bar .pn-fb-n{position: absolute; top: 0; left: calc(50% + 6px); margin: 0; min-width: 18px; height: 18px; font-size: 0.66rem;}
+  body.buddypress{padding-bottom: calc(64px + env(safe-area-inset-bottom));}
 }

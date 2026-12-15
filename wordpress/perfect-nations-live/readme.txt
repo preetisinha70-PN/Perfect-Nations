@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.16.0
+Version: 1.17.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,20 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.17.0 (15 December 2026) - The Studio home, in the manner of a social network
+- The Studio home (/studio/), for Co-Designers, in three columns on a laptop: on the left, your photo,
+  name and Design Points, the Studio menu with icons and unread counts (Messages, Notifications), and
+  your Nation Studios; in the middle, the post box ("What are you designing today?") and the feed; on
+  the right, upcoming events, People you may know, new Co-Designers and the Design Points leaders.
+- On narrower laptops, two columns, with People you may know as a strip above the feed. On a phone,
+  one column, the strip, and a bar fixed at the foot of every Studio page: Feed, Studios, Messages,
+  Events and You, with unread counts.
+- Likes: BuddyPress's Favorite becomes a Like heart with the post's count of likes; "My Favorites"
+  reads Liked. The count follows each press of the heart.
+- People you may know: Co-Designers who share the most Nation Studios with you and are not yet your
+  friends (nor waiting on a request), then the newest Co-Designers, each with Add friend.
+- Needs Additional CSS v1.11 (section 27), served by this plugin from the repository.
+
 1.16.0 (15 December 2026) - The community's default settings, and Events Manager's requests closed
 - The default settings of the Design Studio's add-ons are set by themselves when an administrator
   opens the dashboard (and by Set up the Design Studio), each once: a setting changed later in its
