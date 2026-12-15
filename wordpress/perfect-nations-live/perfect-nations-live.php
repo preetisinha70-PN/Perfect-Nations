@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.19.0
+ * Version:           1.20.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -189,6 +189,13 @@
  *    - The manifest is linked at /?rest_route=/pn-app/v1/manifest (the old /pn-app.webmanifest still answers): the
  *      coming-soon rule lets that address through, so Google's server, which builds the Android app without the
  *      visitor's cookies, can read it (Preeti Sinha, 15 Dec 2026: "I saw install clicked it but still no app on phone").
+ * 26. v1.20 (15 Dec 2026, Preeti Sinha, Founder and Chief Designer, on the installed app: "the solutions goes to state of
+ *     nations... maybe change name in bottom bar to Wire ? Shld it show all these pages ?"):
+ *    - The bottom bar's third tab reads Wire (State of Nations, the Perfect Nations Wire), and so does its shortcut.
+ *    - More is shorter and grouped: You (Messages, Events and Your profile for a Co-Designer; Sign in for a visitor),
+ *      The platform (League Tables, Funder Profiles, Innovator Profiles, Op-Eds, Capital Architecture, Sovereign
+ *      Assets, Perfect Capita, Art of Nations), then one row of small links (Home, Search, About, Contact). The Store
+ *      leaves More while the Art of Nations store is offline.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -197,7 +204,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.19.0';
+	const VERSION  = '1.20.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -3632,7 +3639,7 @@ final class PN_Design_Studio {
 			'Email digests (v1.14)'             => function_exists( 'ass_get_default_subscription' ) ? 'active: a Nation Studio with no default of its own sends a daily digest' : 'not active (Plugins &gt; Add New &gt; BuddyPress Group Email Subscription)',
 			'Live chat (v1.15)'                 => function_exists( 'Better_Messages' ) ? 'active (Better Messages): its REST API answers Co-Designers alone.' . $this->defaults_status( 'chat' ) : 'not active (Plugins &gt; Add New &gt; Better Messages)',
 			'Badges and points (v1.15)'         => function_exists( 'GamiPress' ) ? 'active (GamiPress): its pages, REST API and AJAX are for Co-Designers alone.' . $this->defaults_status( 'gamipress' ) : 'not active (Plugins &gt; Add New &gt; GamiPress, and GamiPress - BuddyPress integration)',
-			'The app (v1.18, v1.19)'            => 'installable from any page (the manifest at /?rest_route=/pn-app/v1/manifest, readable through the coming-soon page, and /pn-sw.js); it opens on My nations (/my-nations/). Notifications ' . esc_html( PN_App::instance()->status() ),
+			'The app (v1.18 to v1.20)'          => 'tabs My nations, Blueprints, Wire, Studio and More; installable from any page (the manifest at /?rest_route=/pn-app/v1/manifest, readable through the coming-soon page, and /pn-sw.js); it opens on My nations (/my-nations/). Notifications ' . esc_html( PN_App::instance()->status() ),
 			'Events (v1.15)'                    => defined( 'EM_POST_TYPE_EVENT' ) ? 'active (Events Manager): its pages, calendar feeds, searches, bookings and AJAX are for Co-Designers alone.' . $this->defaults_status( 'events' ) : 'not active (Plugins &gt; Add New &gt; Events Manager)',
 		);
 		echo '<table class="widefat striped" style="max-width:980px"><tbody>';
@@ -3820,7 +3827,7 @@ final class PN_App {
 			'shortcuts'        => array(
 				array( 'name' => 'My nations', 'short_name' => 'My nations', 'url' => '/my-nations/?source=app', 'icons' => $ic ),
 				array( 'name' => 'Blueprints', 'short_name' => 'Blueprints', 'url' => '/blueprints/?source=app', 'icons' => $ic ),
-				array( 'name' => 'State of Nations', 'short_name' => 'Solutions', 'url' => '/state-of-nations/?source=app', 'icons' => $ic ),
+				array( 'name' => 'State of Nations, the Perfect Nations Wire', 'short_name' => 'Wire', 'url' => '/state-of-nations/?source=app', 'icons' => $ic ),
 				array( 'name' => 'The Design Studio', 'short_name' => 'Studio', 'url' => '/studio/?source=app', 'icons' => $ic ),
 			),
 		);
@@ -3916,37 +3923,52 @@ JS;
 		return array(
 			array( 'My nations', home_url( '/my-nations/' ), '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>' ),
 			array( 'Blueprints', home_url( '/blueprints/' ), '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>' ),
-			array( 'Solutions', home_url( '/state-of-nations/' ), '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>' ),
+			array( 'Wire', home_url( '/state-of-nations/' ), '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>' ),
 			array( 'Studio', $studio, '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/>' ),
 		);
 	}
 
+	/**
+	 * More, in groups (v1.20): You, The platform, then one row of small links.
+	 *
+	 * @return array<int,array{h:string,small:bool,l:array}>
+	 */
 	private function more() {
-		$l = array(
-			array( 'Home', home_url( '/' ) ),
-			array( 'Op-Eds', home_url( '/op-eds/' ) ),
-			array( 'Sovereign Assets', home_url( '/sovereign-assets/' ) ),
-			array( 'Capital Architecture', home_url( '/capital-architecture/' ) ),
-			array( 'Perfect Capita', home_url( '/perfect-capita/' ) ),
-			array( 'Art of Nations', home_url( '/art-of-nations/' ) ),
-			array( 'Store', home_url( '/store/' ) ),
-			array( 'About', home_url( '/about/' ) ),
-			array( 'Contact', home_url( '/contact/' ) ),
-		);
+		$you = array();
 		$uid = get_current_user_id();
 		if ( $uid && function_exists( 'bp_members_get_user_url' ) && $this->co_designer() ) {
 			if ( function_exists( 'bp_is_active' ) && bp_is_active( 'messages' ) && function_exists( 'bp_members_get_path_chunks' ) ) {
-				array_splice( $l, 1, 0, array( array( 'Messages', bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_messages_slug() ) ) ) ) ) );
+				$you[] = array( 'Messages', bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_messages_slug() ) ) ) );
 			}
 			$ev = defined( 'EM_POST_TYPE_EVENT' ) ? (int) get_option( 'dbem_events_page' ) : 0;
 			if ( $ev > 0 ) {
-				array_splice( $l, 2, 0, array( array( 'Events', (string) get_permalink( $ev ) ) ) );
+				$you[] = array( 'Events', (string) get_permalink( $ev ) );
 			}
-			$l[] = array( 'Your profile', bp_members_get_user_url( $uid ) );
+			$you[] = array( 'Your profile', bp_members_get_user_url( $uid ) );
 		} elseif ( ! $uid ) {
-			$l[] = array( 'Sign in', home_url( '/login/' ) );
+			$you[] = array( 'Sign in', home_url( '/login/' ) );
 		}
-		return $l;
+		$out = array();
+		if ( $you ) {
+			$out[] = array( 'h' => 'You', 'small' => false, 'l' => $you );
+		}
+		$out[] = array( 'h' => 'The platform', 'small' => false, 'l' => array(
+			array( 'League Tables', home_url( '/league-tables/' ) ),
+			array( 'Funder Profiles', home_url( '/funders/' ) ),
+			array( 'Innovator Profiles', home_url( '/innovators/' ) ),
+			array( 'Op-Eds', home_url( '/op-eds/' ) ),
+			array( 'Capital Architecture', home_url( '/capital-architecture/' ) ),
+			array( 'Sovereign Assets', home_url( '/sovereign-assets/' ) ),
+			array( 'Perfect Capita', home_url( '/perfect-capita/' ) ),
+			array( 'Art of Nations', home_url( '/art-of-nations/' ) ),
+		) );
+		$out[] = array( 'h' => '', 'small' => true, 'l' => array(
+			array( 'Home', home_url( '/' ) ),
+			array( 'Search', home_url( '/search/' ) ),
+			array( 'About', home_url( '/about/' ) ),
+			array( 'Contact', home_url( '/contact/' ) ),
+		) );
+		return $out;
 	}
 
 	/** Every nation with a blueprint: slug => name. */
@@ -4375,11 +4397,15 @@ JS;
 			$o .= '<a href="' . esc_url( $t[1] ) . '"' . ( $on ? ' class="is-on" aria-current="page"' : '' ) . '><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $t[2] . '</svg><span>' . esc_html( $t[0] ) . '</span></a>';
 		}
 		$o .= '<button type="button" class="pn-app-more" aria-expanded="false" aria-controls="pn-app-sheet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button></nav>';
-		$o .= '<div class="pn-app-sheet" id="pn-app-sheet" hidden><div class="pn-app-sheet__in" role="dialog" aria-label="More of Perfect Nations"><p class="pn-app-sheet__h">Perfect Nations</p><ul>';
-		foreach ( $this->more() as $m ) {
-			$o .= '<li><a href="' . esc_url( $m[1] ) . '">' . esc_html( $m[0] ) . '</a></li>';
+		$o .= '<div class="pn-app-sheet" id="pn-app-sheet" hidden><div class="pn-app-sheet__in" role="dialog" aria-label="More of Perfect Nations">';
+		foreach ( $this->more() as $g ) {
+			$o .= ( '' !== $g['h'] ? '<p class="pn-app-sheet__h">' . esc_html( $g['h'] ) . '</p>' : '' ) . '<ul' . ( $g['small'] ? ' class="is-small"' : ( 3 === count( $g['l'] ) ? ' class="is-three"' : '' ) ) . '>';
+			foreach ( $g['l'] as $m ) {
+				$o .= '<li><a href="' . esc_url( $m[1] ) . '">' . esc_html( $m[0] ) . '</a></li>';
+			}
+			$o .= '</ul>';
 		}
-		$o .= '</ul><button type="button" class="pn-app-sheet__close">Close</button></div></div>';
+		$o .= '<button type="button" class="pn-app-sheet__close">Close</button></div></div>';
 		$o .= '<aside class="pn-app-get" hidden aria-label="The Perfect Nations app"><img src="' . esc_url( self::CDN . 'icon-192.png' ) . '" alt="" width="48" height="48"><div><b>The Perfect Nations app</b>'
 			. '<span class="pn-app-get__ios">Tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><span class="pn-app-get__and">Every nation, every Solution and the Design Studio, one tap away.</span></div>'
 			. '<button type="button" class="pn-app-get__go">Install</button><button type="button" class="pn-app-get__x" aria-label="Not now">&times;</button></aside>';

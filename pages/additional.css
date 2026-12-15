@@ -1,4 +1,6 @@
-/* Perfect Nations - Additional CSS - v1.13 - 15 December 2026
+/* Perfect Nations - Additional CSS - v1.14 - 15 December 2026
+   v1.14 (15 Dec 2026): section 28, the app's More is compact and grouped (You, The platform, then one row of small
+   links), Live Pages 1.20 (Preeti Sinha, Founder and Chief Designer: "Shld it show all these pages ?").
    v1.13 (15 Dec 2026): section 29, My nations and the blueprint's Follow and Save for offline (Live Pages 1.19; Preeti
    Sinha, Founder and Chief Designer: "Add these: Notifications ... My nations ... Offline blueprints"): the page the app
    opens on, with a card for each nation followed, the nation picker, the notification choices and the blueprints saved
@@ -1584,11 +1586,14 @@ html.pn-in-app body.buddypress .pn-ds-head--home .pn-ds-nav{display: flex !impor
 .pn-app-sheet{position: fixed; inset: 0; z-index: 99995; display: flex; align-items: flex-end; background: rgba(4,20,24,0.55);}
 .pn-app-sheet__in{box-sizing: border-box; width: 100%; max-height: 80vh; overflow-y: auto; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
   background: #F4ECD8; border-radius: 20px 20px 0 0; border-top: 3px solid #E3C258; font-family: var(--pn-font-body, "Barlow Semi Condensed", Arial, sans-serif);}
-.pn-app-sheet__h{margin: 0 0 10px; font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif); font-size: 0.78rem; font-weight: 700;
+.pn-app-sheet__h{margin: 4px 0 8px; font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif); font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.2em; text-transform: uppercase; color: #8A3A22;}
-.pn-app-sheet ul{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;}
-.pn-app-sheet li a{box-sizing: border-box; display: flex; align-items: center; min-height: 48px; padding: 8px 14px; border-radius: 12px; background: #FFFCF2;
-  border: 1px solid rgba(22,37,42,0.13); color: #0B3D45 !important; text-decoration: none; font-size: 1rem; font-weight: 600; line-height: 1.2;}
+.pn-app-sheet ul{list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;}
+.pn-app-sheet ul.is-three{grid-template-columns: repeat(3, 1fr);}
+.pn-app-sheet ul.is-small{grid-template-columns: repeat(4, 1fr); margin-bottom: 0;}
+.pn-app-sheet ul.is-small li a{justify-content: center; padding: 6px 4px; background: transparent; font-size: 0.86rem; font-weight: 600; text-align: center;}
+.pn-app-sheet li a{box-sizing: border-box; display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 12px; background: #FFFCF2;
+  border: 1px solid rgba(22,37,42,0.13); color: #0B3D45 !important; text-decoration: none; font-size: 0.95rem; font-weight: 600; line-height: 1.15;}
 .pn-app-sheet__close{display: block; width: 100%; min-height: 46px; margin-top: 12px; border: 1px solid #7E5A0C; border-radius: 999px; cursor: pointer;
   background: linear-gradient(180deg, #EBCB6A 0%, #E3C258 48%, #C9A13F 100%); color: #14110C; font-family: var(--pn-font-heading, "Barlow Condensed", Arial, sans-serif);
   font-size: 0.86rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;}
