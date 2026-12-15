@@ -163,6 +163,18 @@
  *    - Likes: BuddyPress's Favorite becomes a Like heart with its count on every post ("My Favorites" reads Liked).
  *    - People you may know: Co-Designers who share the most Nation Studios with you and are not yet your friends,
  *      then the newest Co-Designers, each with Add friend.
+ * 24. v1.18 (15 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Yes make installable perfect nations web app",
+ *    then "I would like to see all on perfect nations on the app"): Perfect Nations as an installable web app, the
+ *    whole site in it.
+ *    - The app's manifest (/pn-app.webmanifest): Perfect Nations, opening on the homepage, the whole site in scope,
+ *      the gold logo on Earthrise as its icon (assets/app/), and shortcuts to Blueprints, State of Nations and the
+ *      Design Studio. Its service worker (/pn-sw.js) shows a Perfect Nations page when there is no connection and
+ *      keeps no copy of any page (the Studio is private).
+ *    - Inside the app only (display-mode standalone), a tab bar at the foot of every page: Home, Blueprints,
+ *      Solutions (State of Nations), Studio and More (Op-Eds, the other pages, Messages and Events, your profile).
+ *      In the app it takes the place of the Studio's phone bar. The website in a browser is unchanged.
+ *    - On a phone browser, from the second page of a visit, a small card offers the app: Install on Android, and on
+ *      an iPhone the two taps (Share, then Add to Home Screen). Closed, it stays away for 30 days.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -171,7 +183,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.17.0';
+	const VERSION  = '1.18.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -3584,6 +3596,203 @@ final class PN_Design_Studio {
 }
 
 PN_Design_Studio::instance();
+
+/**
+ * v1.18: Perfect Nations as an installable web app, the whole site in it.
+ */
+final class PN_App {
+
+	const THEME = '#0B3D45';
+	const CDN   = 'https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/app/';
+	const SW    = 'pn-app-1.18';
+
+	private static $instance = null;
+
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	private function __construct() {
+		add_action( 'init', array( $this, 'serve' ), 0 );
+		add_action( 'wp_head', array( $this, 'head' ), 2 );
+		add_action( 'wp_footer', array( $this, 'footer' ), 40 );
+	}
+
+	private function path() {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore
+		return '/' . ltrim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+	}
+
+	/** The manifest and the service worker, answered first thing, before WordPress chooses a page. */
+	public function serve() {
+		$path = $this->path();
+		if ( '/pn-app.webmanifest' === $path ) {
+			$this->send( 'application/manifest+json', wp_json_encode( $this->manifest(), JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) );
+		}
+		if ( '/pn-sw.js' === $path ) {
+			$this->send( 'application/javascript', $this->worker() );
+		}
+	}
+
+	private function send( $type, $body ) {
+		status_header( 200 );
+		header( 'Content-Type: ' . $type . '; charset=utf-8' );
+		header( 'Cache-Control: no-cache, max-age=0' );
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header( 'X-Content-Type-Options: nosniff' );
+		echo $body; // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	}
+
+	public function manifest() {
+		$i = self::CDN;
+		return array(
+			'id'               => '/?app=perfect-nations',
+			'name'             => 'Perfect Nations',
+			'short_name'       => 'Perfect Nations',
+			'description'      => 'Designing the prosperity of nations: a blueprint for every nation, the Solutions that finance basic standards of living for all, and the Design Studio of Co-Designers.',
+			'lang'             => 'en',
+			'dir'              => 'ltr',
+			'start_url'        => '/?source=app',
+			'scope'            => '/',
+			'display'          => 'standalone',
+			'background_color' => self::THEME,
+			'theme_color'      => self::THEME,
+			'categories'       => array( 'news', 'finance', 'social' ),
+			'icons'            => array(
+				array( 'src' => $i . 'icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+				array( 'src' => $i . 'icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
+				array( 'src' => $i . 'maskable-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable' ),
+				array( 'src' => $i . 'maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
+			),
+			'shortcuts'        => array(
+				array( 'name' => 'Blueprints', 'short_name' => 'Blueprints', 'url' => '/blueprints/?source=app', 'icons' => array( array( 'src' => $i . 'icon-192.png', 'sizes' => '192x192' ) ) ),
+				array( 'name' => 'State of Nations', 'short_name' => 'Solutions', 'url' => '/state-of-nations/?source=app', 'icons' => array( array( 'src' => $i . 'icon-192.png', 'sizes' => '192x192' ) ) ),
+				array( 'name' => 'The Design Studio', 'short_name' => 'Studio', 'url' => '/studio/?source=app', 'icons' => array( array( 'src' => $i . 'icon-192.png', 'sizes' => '192x192' ) ) ),
+			),
+		);
+	}
+
+	/** The service worker: every page from the network, a Perfect Nations page when there is no connection, no copies kept. */
+	public function worker() {
+		$off = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perfect Nations</title>'
+			. '<style>html,body{margin:0;height:100%;background:#0B3D45;color:#F4ECD8;font-family:Arial,sans-serif}main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;box-sizing:border-box;text-align:center}'
+			. 'img{width:112px;height:112px;border-radius:24px}h1{margin:0;font-size:1.6rem;font-weight:600}p{margin:0;max-width:30ch;line-height:1.45;color:rgba(244,236,216,.82)}'
+			. 'button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #7E5A0C;background:#E3C258;color:#14110C;font-weight:700;letter-spacing:.12em;text-transform:uppercase}</style></head>'
+			. '<body><main><img src="' . self::CDN . 'icon-192.png" alt="The Perfect Nations logo"><h1>You are offline</h1><p>Perfect Nations opens again as soon as your phone is back online.</p><button onclick="location.reload()">Try again</button></main></body></html>';
+		return "/* Perfect Nations app - service worker - Live Pages " . PN_Live_Pages::VERSION . " */\n"
+			. "const V = '" . self::SW . "', OFF = '/pn-offline/';\n"
+			. 'const PAGE = ' . wp_json_encode( $off, JSON_UNESCAPED_SLASHES ) . ";\n"
+			. "self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.put(OFF, new Response(PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); }).then(function () { return self.skipWaiting(); })); });\n"
+			. "self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V && k.indexOf('pn-app') === 0; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });\n"
+			. "self.addEventListener('fetch', function (e) { var r = e.request; if (r.method !== 'GET' || r.mode !== 'navigate') { return; } var u = new URL(r.url); if (u.origin !== self.location.origin || /^\\/(wp-admin|wp-login)/.test(u.pathname)) { return; } e.respondWith(fetch(r).catch(function () { return caches.match(OFF); })); });\n";
+	}
+
+	public function head() {
+		$i = self::CDN;
+		echo "\n<!-- Perfect Nations app (Live Pages " . esc_html( PN_Live_Pages::VERSION ) . ") -->\n"
+			. '<link rel="manifest" href="' . esc_url( home_url( '/pn-app.webmanifest' ) ) . '" crossorigin="use-credentials">' . "\n"
+			. '<meta name="theme-color" content="' . esc_attr( self::THEME ) . '">' . "\n"
+			. '<meta name="mobile-web-app-capable" content="yes">' . "\n"
+			. '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n"
+			. '<meta name="apple-mobile-web-app-title" content="Perfect Nations">' . "\n"
+			. '<meta name="apple-mobile-web-app-status-bar-style" content="black">' . "\n"
+			. '<link rel="apple-touch-icon" href="' . esc_url( $i . 'apple-touch-icon.png' ) . '">' . "\n";
+	}
+
+	/** The pages of the app's tabs and of More. */
+	private function tabs() {
+		$studio = class_exists( 'PN_Design_Studio' ) && PN_Design_Studio::instance()->is_co_designer() && function_exists( 'bp_get_activity_directory_permalink' ) ? bp_get_activity_directory_permalink() : home_url( '/design-studio/' );
+		return array(
+			array( 'Home', home_url( '/' ), '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>' ),
+			array( 'Blueprints', home_url( '/blueprints/' ), '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>' ),
+			array( 'Solutions', home_url( '/state-of-nations/' ), '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>' ),
+			array( 'Studio', $studio, '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/>' ),
+		);
+	}
+
+	private function more() {
+		$l = array(
+			array( 'Op-Eds', home_url( '/op-eds/' ) ),
+			array( 'Sovereign Assets', home_url( '/sovereign-assets/' ) ),
+			array( 'Capital Architecture', home_url( '/capital-architecture/' ) ),
+			array( 'Perfect Capita', home_url( '/perfect-capita/' ) ),
+			array( 'Art of Nations', home_url( '/art-of-nations/' ) ),
+			array( 'Store', home_url( '/store/' ) ),
+			array( 'About', home_url( '/about/' ) ),
+			array( 'Contact', home_url( '/contact/' ) ),
+		);
+		$uid = get_current_user_id();
+		if ( $uid && function_exists( 'bp_members_get_user_url' ) && class_exists( 'PN_Design_Studio' ) && PN_Design_Studio::instance()->is_co_designer() ) {
+			if ( function_exists( 'bp_is_active' ) && bp_is_active( 'messages' ) && function_exists( 'bp_members_get_path_chunks' ) ) {
+				array_unshift( $l, array( 'Messages', bp_members_get_user_url( $uid, bp_members_get_path_chunks( array( bp_get_messages_slug() ) ) ) ) );
+			}
+			$ev = defined( 'EM_POST_TYPE_EVENT' ) ? (int) get_option( 'dbem_events_page' ) : 0;
+			if ( $ev > 0 ) {
+				array_splice( $l, 1, 0, array( array( 'Events', (string) get_permalink( $ev ) ) ) );
+			}
+			$l[] = array( 'Your profile', bp_members_get_user_url( $uid ) );
+		} elseif ( ! $uid ) {
+			$l[] = array( 'Sign in', home_url( '/login/' ) );
+		}
+		return $l;
+	}
+
+	public function footer() {
+		if ( is_admin() ) {
+			return;
+		}
+		$here = trailingslashit( strtok( home_url( $this->path() ), '?' ) );
+		$tabs = $this->tabs();
+		$best = '';
+		foreach ( $tabs as $t ) {
+			$u = trailingslashit( strtok( $t[1], '?' ) );
+			if ( 0 === strpos( $here, $u ) && strlen( $u ) > strlen( $best ) ) {
+				$best = $u;
+			}
+		}
+		$o = '<nav class="pn-app-bar" aria-label="Perfect Nations">';
+		foreach ( $tabs as $t ) {
+			$on = trailingslashit( strtok( $t[1], '?' ) ) === $best;
+			$o .= '<a href="' . esc_url( $t[1] ) . '"' . ( $on ? ' class="is-on" aria-current="page"' : '' ) . '><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $t[2] . '</svg><span>' . esc_html( $t[0] ) . '</span></a>';
+		}
+		$o .= '<button type="button" class="pn-app-more" aria-expanded="false" aria-controls="pn-app-sheet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button></nav>';
+		$o .= '<div class="pn-app-sheet" id="pn-app-sheet" hidden><div class="pn-app-sheet__in" role="dialog" aria-label="More of Perfect Nations"><p class="pn-app-sheet__h">Perfect Nations</p><ul>';
+		foreach ( $this->more() as $m ) {
+			$o .= '<li><a href="' . esc_url( $m[1] ) . '">' . esc_html( $m[0] ) . '</a></li>';
+		}
+		$o .= '</ul><button type="button" class="pn-app-sheet__close">Close</button></div></div>';
+		$o .= '<aside class="pn-app-get" hidden aria-label="The Perfect Nations app"><img src="' . esc_url( self::CDN . 'icon-192.png' ) . '" alt="" width="48" height="48"><div><b>The Perfect Nations app</b>'
+			. '<span class="pn-app-get__ios">Tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><span class="pn-app-get__and">Every nation, every Solution and the Design Studio, one tap away.</span></div>'
+			. '<button type="button" class="pn-app-get__go">Install</button><button type="button" class="pn-app-get__x" aria-label="Not now">&times;</button></aside>';
+		$o .= '<script id="pn-app">' . $this->script() . '</script>';
+		echo $o; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+
+	private function script() {
+		return "(function(){var d=document,w=window,ls=null;try{ls=w.localStorage;}catch(e){}"
+			. "if('serviceWorker' in navigator){w.addEventListener('load',function(){navigator.serviceWorker.register('/pn-sw.js',{scope:'/'}).catch(function(){});});}"
+			. "var app=(w.matchMedia&&w.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(app){d.documentElement.classList.add('pn-in-app');}"
+			// More
+			. "var mb=d.querySelector('.pn-app-more'),sh=d.getElementById('pn-app-sheet');function tog(o){if(!sh)return;sh.hidden=!o;if(mb)mb.setAttribute('aria-expanded',o?'true':'false');}"
+			. "if(mb)mb.addEventListener('click',function(){tog(sh.hidden);});if(sh){sh.addEventListener('click',function(e){if(e.target===sh||e.target.classList.contains('pn-app-sheet__close'))tog(false);});}"
+			. "d.addEventListener('keydown',function(e){if(e.key==='Escape')tog(false);});"
+			// The offer to install, on a phone browser, from the second page of a visit
+			. "if(app)return;var g=d.querySelector('.pn-app-get');if(!g||!w.matchMedia||!w.matchMedia('(max-width: 820px)').matches)return;"
+			. "var now=Date.now(),off=0;try{off=parseInt(ls&&ls.getItem('pn-app-off')||'0',10)||0;}catch(e){}if(now-off<2592e6)return;"
+			. "var n=0;try{n=(parseInt(sessionStorage.getItem('pn-app-n')||'0',10)||0)+1;sessionStorage.setItem('pn-app-n',String(n));}catch(e){n=2;}if(n<2)return;"
+			. "var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),ev=null;function show(){g.hidden=false;g.classList.add(ios?'is-ios':'is-and');}"
+			. "g.querySelector('.pn-app-get__x').addEventListener('click',function(){g.hidden=true;try{ls&&ls.setItem('pn-app-off',String(Date.now()));}catch(e){}});"
+			. "g.querySelector('.pn-app-get__go').addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){g.hidden=true;ev=null;});});"
+			. "if(ios){show();}else{w.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;show();});}"
+			. "w.addEventListener('appinstalled',function(){g.hidden=true;});})();";
+	}
+}
+
+PN_App::instance();
 
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'pn_live_refresh_event' );

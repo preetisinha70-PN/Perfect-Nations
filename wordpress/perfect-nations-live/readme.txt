@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.17.0
+Version: 1.18.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,21 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.18.0 (15 December 2026) - Perfect Nations as an installable app
+- The app's manifest is answered at /pn-app.webmanifest: Perfect Nations, opening on the homepage, the
+  whole site in scope, the gold logo on Earthrise as its icon (assets/app/ in the repository), and
+  shortcuts to Blueprints, State of Nations and the Design Studio.
+- Its service worker is answered at /pn-sw.js: every page comes from the network as before; with no
+  connection, a Perfect Nations page says so and offers Try again. No page is ever stored, so nothing
+  private from the Design Studio stays on a phone.
+- Inside the installed app only, a tab bar at the foot of every page: Home, Blueprints, Solutions
+  (State of Nations), Studio and More (Messages, Events, Op-Eds, the other pages, your profile, or
+  Sign in). In the app it takes the place of the Studio's phone bar. The website in a browser is
+  unchanged.
+- On a phone browser, from the second page of a visit, a small card offers the app: Install on
+  Android; on an iPhone, Share then Add to Home Screen. Closed, it stays away for 30 days.
+- Needs Additional CSS v1.12 (section 28).
+
 1.17.0 (15 December 2026) - The Studio home, in the manner of a social network
 - The Studio home (/studio/), for Co-Designers, in three columns on a laptop: on the left, your photo,
   name and Design Points, the Studio menu with icons and unread counts (Messages, Notifications), and
