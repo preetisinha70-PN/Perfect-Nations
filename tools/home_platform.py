@@ -183,6 +183,15 @@ SEARCH_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#E3C258" stroke-wid
                '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>')
 
 
+def inv_total():
+    """Every innovation on Innovator Profiles, the Innovator Directory included (data/innovators-total.json, written by
+    tools/build_innovators.py); the profiles alone if that file is missing."""
+    try:
+        return int(di.load_json('data/innovators-total.json')['total'])
+    except Exception:  # noqa: BLE001
+        return len(di.load_json('data/innovators.json')['innovators'])
+
+
 def build():
     deals = di.build()
     stds = {}
@@ -321,13 +330,13 @@ def build():
         '    </div>\n'
         '    <p class="pp-note">Deals on record, then funders or nations reached. Counts, never sums: the amounts are in many currencies.</p>\n'
         '    <div class="pp-row pp-invrow"><div><p class="pp-k">Innovator Profiles &#183; Perfect Nations Intelligence</p><h3 class="pp-h3">The technology already closing the gaps.</h3></div>'
-        '<a class="pp-more" href="https://perfectnations.com/innovators/">All %d innovators &#8594;</a></div>\n'
+        '<a class="pp-more" href="https://perfectnations.com/innovators/">All %s innovations &#8594;</a></div>\n'
         '    <div class="pp-inv">%s</div>\n'
         '  </div></div>\n'
         '<script><!--%s//--></script>\n'
         '</section>\n'
     ) % (CSS, len(bp), len(funders), '{:,}'.format(len(deals)), SEARCH_ICON, '{:,}'.format(len(deals)), len(bp), len(funders),
-         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, len(inv), ivcards, JS.replace('/*pn:index*/null', index))
+         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, '{:,}'.format(inv_total()), ivcards, JS.replace('/*pn:index*/null', index))
     bad = [c for c in html if ord(c) > 127]
     if bad:
         sys.exit('home-platform: non-ASCII characters %r' % sorted(set(bad))[:8])

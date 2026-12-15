@@ -20,8 +20,8 @@ import deals_index as di  # noqa: E402
 from build_standards import esc, SVG, label_of, lslug, PLURAL  # noqa: E402
 from build_league import base_parts, nav, fill, MIN_NATIONS  # noqa: E402
 
-VERSION = '1.6'  # 1.6: SI innovations in place of AI innovations, and the SI tag; each innovation keeps its own word in its description (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.5: one running list of every innovation (the profiles, the AI innovations, robotics, innovations and enterprises of the seven standard pages, and the AI programmes of every blueprint); no Solutions; funds move to the funders (Preeti Sinha, Founder, 5 Dec 2026). 1.4: AI by nation, the programmes each blueprint shows under How AI is helping <Nation> develop (Preeti Sinha, Founder, 4 Dec 2026). 1.3: the Pipeline in the data menu (30 Nov 2026). 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
-ASOF = '2026-12-05'
+VERSION = '2.0'  # 2.0: the Innovator Directory, uncapped (data/innovator-directory.json, read live by the page, 24 cards at a time, with search, kind and standard; Preeti Sinha, Founder and Chief Designer, 15 Dec 2026: "I want thousands of innovators in the site", then "Yes please on the innovators go ahead").  # 1.6: SI innovations in place of AI innovations, and the SI tag; each innovation keeps its own word in its description (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.5: one running list of every innovation (the profiles, the AI innovations, robotics, innovations and enterprises of the seven standard pages, and the AI programmes of every blueprint); no Solutions; funds move to the funders (Preeti Sinha, Founder, 5 Dec 2026). 1.4: AI by nation, the programmes each blueprint shows under How AI is helping <Nation> develop (Preeti Sinha, Founder, 4 Dec 2026). 1.3: the Pipeline in the data menu (30 Nov 2026). 1.2: BASE, the seven standards (29 Nov 2026). 1.1: Energy counts by purpose and labels by fuel (29 Nov 2026)
+ASOF = '2026-12-15'
 STD = di.STANDARDS
 KINDS = ['AI', 'Robotics', 'Solar', 'Mobile money', 'Enterprise', 'Social enterprise', 'Public programme']
 ORG_LABEL = {'Enterprise': 'Innovative enterprise', 'Social enterprise': 'Social enterprise', 'Public programme': 'Public programme'}
@@ -203,7 +203,7 @@ def main():
         '<div class="st-kpi"><b>%d</b><span>in robotics</span></div>' % kc['Robotics'],
         '<div class="st-kpi"><b>%d</b><span>nations where they work</span></div>' % n_nat,
     ])
-    db = {'p': profiles}
+    db = {'p': profiles, 'nat': {n: v[1] for n, v in sorted(by_name.items())}}
     data = json.dumps(db, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
     with open(os.path.join(ROOT, 'src', 'innovators.html'), encoding='utf-8') as f:
         page = f.read()
@@ -213,6 +213,10 @@ def main():
                  'kinds': ''.join(kind_btns), 'stds': ''.join(std_btns), 'cards': ''.join(cards)}, 'pn-innovators')
     with open(os.path.join(ROOT, 'pages', 'innovators.html'), 'w', encoding='utf-8') as f:
         f.write(page)
+    # v2.0: the count the homepage and About show: the innovations of this page and those of the Innovator Directory
+    dirn = len(di.load_json('data/innovator-directory.json').get('innovators', []))
+    with open(os.path.join(ROOT, 'data', 'innovators-total.json'), 'w', encoding='utf-8') as f:
+        f.write(json.dumps({'asof': ASOF, 'total': len(order) + dirn, 'profiles': len(order), 'directory': dirn}, indent=2) + '\n')
     print('pages/innovators.html v%s: %d innovations (%s), %d with funders matched, %d nations, %d characters'
           % (VERSION, len(order), ', '.join('%s %d' % (k, kc[k]) for k in CHIPS if kc[k]), sum(1 for p in profiles if p['fun']), n_nat, len(page)))
 
