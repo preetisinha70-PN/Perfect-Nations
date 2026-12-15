@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.18.0
+Version: 1.19.0
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,27 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.19.0 (15 December 2026) - My nations, offline blueprints and notifications
+- The app opens on My nations (/my-nations/, answered by the plugin, no WordPress page): a card for
+  each nation followed (its Solution, its standard furthest from reach, its three latest deals on the
+  Perfect Nations Wire, its blueprint), a picker of every nation, the notification choices, and the
+  blueprints saved for offline reading. A signed-in reader's nations are kept with the account; a
+  visitor's on the phone.
+- Every blueprint has Follow and Save for offline. The service worker keeps only the blueprints a
+  reader saves (the page and what it loaded), and opens them with no connection. It never keeps a
+  Studio page.
+- Notifications by Web Push, sent by the site itself: no outside service. The key is made on the
+  server and its private half never leaves it (RFC 8291 and 8292, PHP's OpenSSL). They tell of:
+  a new message (at most one in two minutes), reply, mention, friend request or forum reply in the
+  Design Studio (Co-Designers only, in plain words, never the message itself); the morning State of
+  Nations issue, from 7:30 am New York; a new Solution for a followed nation (read hourly at most).
+  Only the push services of Google, Mozilla, Apple and Microsoft are accepted.
+- The app's clock is /?rest_route=/pn-app/v1/tick, called by the pages at most hourly from each phone.
+- Activating the plugin refreshes the pages from GitHub and runs Set up the Design Studio (forty
+  forums at once, then 25 after each visit), so neither needs the dashboard.
+- The plugin header carries its version again (it read 1.15.0 since 1.16).
+- Needs Additional CSS v1.13 (section 29).
+
 1.18.0 (15 December 2026) - Perfect Nations as an installable app
 - The app's manifest is answered at /pn-app.webmanifest: Perfect Nations, opening on the homepage, the
   whole site in scope, the gold logo on Earthrise as its icon (assets/app/ in the repository), and
