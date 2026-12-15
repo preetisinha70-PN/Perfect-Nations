@@ -152,6 +152,17 @@
  *      no account is ever opened by a booking), on New York time; every Nation Studio has its Events tab.
  *    - Events Manager's own requests (searches, bookings, event and location forms, through admin-ajax.php or any
  *      address) are refused at init to anyone who is not a Co-Designer.
+ * 23. v1.17 (15 Dec 2026, Preeti Sinha, Founder and Chief Designer: "Hiw can I make the design studio more like
+ *    Facebook", then "Yes please"): the Studio home (/studio/) in the manner of a social network, for Co-Designers.
+ *    - On a laptop, three columns: on the left, your photo and name with your Design Points, the Studio menu with
+ *      icons and unread counts, and your Nation Studios; in the middle, the post box ("What are you designing
+ *      today?") and the feed; on the right, upcoming events, People you may know, new Co-Designers and the leaders
+ *      in Design Points.
+ *    - On a phone, one column: People you may know as a swipeable strip above the feed, and a bar fixed at the foot
+ *      of every Studio page (Feed, Studios, Messages, Events, You).
+ *    - Likes: BuddyPress's Favorite becomes a Like heart with its count on every post ("My Favorites" reads Liked).
+ *    - People you may know: Co-Designers who share the most Nation Studios with you and are not yet your friends,
+ *      then the newest Co-Designers, each with Add friend.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -160,7 +171,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.16.0';
+	const VERSION  = '1.17.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1641,6 +1652,10 @@ final class PN_Design_Studio {
 		add_filter( 'ass_default_subscription_level', array( $this, 'digest_default' ), 10, 2 );
 		add_action( 'admin_init', array( $this, 'forums_once' ), 20 );
 		add_action( 'admin_init', array( $this, 'defaults_once' ), 25 );  // v1.16: the community's default settings
+		// v1.17: the Studio home, likes and the phone bar
+		add_filter( 'bp_nouveau_get_activity_entry_buttons', array( $this, 'like_button' ), 20, 2 );
+		add_filter( 'gettext', array( $this, 'studio_words' ), 20, 3 );
+		add_action( 'wp_footer', array( $this, 'studio_js' ), 30 );
 		add_filter( 'bp_replace_the_content', array( $this, 'studio_head' ), 99 );  // v1.9.1
 		add_action( 'template_redirect', array( $this, 'approve' ), 1 );  // v1.10
 	}
@@ -1946,10 +1961,313 @@ final class PN_Design_Studio {
 		$line = $join ? 'A Co-Designer invited you. Choose your name and password, and every nation opens to you in full.' : ( $item ? '' : $this->lead() );
 		$wall = $item ? '' : $this->wall();
 		$head = $item ? '' : '<h1 class="pn-ds-title">' . esc_html( $title ) . '</h1>' . ( '' !== $line ? '<p class="pn-ds-line">' . esc_html( $line ) . '</p>' : '' );
-		$cls  = 'pn-ds-head' . ( $item ? ' pn-ds-head--item' : '' ) . ( '' !== $wall ? ' pn-ds-head--wall' : '' );
+		$home = ! $join && ! $item && $this->is_studio_home();  // v1.17
+		$cls  = 'pn-ds-head' . ( $item ? ' pn-ds-head--item' : '' ) . ( '' !== $wall ? ' pn-ds-head--wall' : '' ) . ( $home ? ' pn-ds-head--home' : '' );
+		if ( $home ) {
+			$content = '<div class="pn-fb">' . $this->home_left() . '<div class="pn-fb-main">' . $this->people_block( 'strip' ) . $content . '</div>' . $this->home_right() . '</div>';
+		}
+		$bar = ( ! $join && $this->is_co_designer() ) ? $this->phone_bar() : '';
 		return ( $item ? $this->cover_style() : '' )
 			. '<header class="' . $cls . '">' . $wall . '<div class="pn-ds-head__in"><p class="pn-ds-eb"><a href="' . esc_url( home_url( '/design-studio/' ) ) . '">The Perfect Nations Design Studio</a></p>'
-			. $head . $nav . '</div><span class="pn-ds-spectrum" aria-hidden="true"></span></header>' . $content;
+			. $head . $nav . '</div><span class="pn-ds-spectrum" aria-hidden="true"></span></header>' . $content . $bar;
+	}
+
+	/* ===== v1.17: the Studio home, in the manner of a social network ===== */
+
+	/** Small line icons for the Studio menu (24 x 24, stroked in currentColor). */
+	const ICONS = array(
+		'feed'    => '<path d="M4 5h16M4 12h16M4 19h10"/>',
+		'studios' => '<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/>',
+		'people'  => '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/>',
+		'chat'    => '<path d="M4 5h16v11H9l-5 4z"/>',
+		'bell'    => '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+		'events'  => '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+		'invite'  => '<circle cx="10" cy="8" r="3.4"/><path d="M3 20c0-3.6 3.1-6.4 7-6.4"/><path d="M18 13v7M14.5 16.5h7"/>',
+		'me'      => '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.6 3.9-6 7.5-6s6.7 2.4 7.5 6"/>',
+	);
+
+	private function icon( $k ) {
+		return '<svg class="pn-fb-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( isset( self::ICONS[ $k ] ) ? self::ICONS[ $k ] : '' ) . '</svg>';
+	}
+
+	/** The Studio home is the activity directory (/studio/), opened by a Co-Designer. */
+	private function is_studio_home() {
+		return function_exists( 'bp_is_activity_directory' ) && bp_is_activity_directory() && $this->is_co_designer();
+	}
+
+	/** A user's page within the Studio, with optional path chunks. */
+	private function user_url( $uid, $chunks = array() ) {
+		if ( function_exists( 'bp_members_get_user_url' ) ) {
+			return $chunks && function_exists( 'bp_members_get_path_chunks' ) ? bp_members_get_user_url( $uid, bp_members_get_path_chunks( $chunks ) ) : bp_members_get_user_url( $uid );
+		}
+		return home_url( '/' );
+	}
+
+	/** The events page of Events Manager, or ''. */
+	private function events_url() {
+		$id = defined( 'EM_POST_TYPE_EVENT' ) ? (int) get_option( 'dbem_events_page' ) : 0;
+		return $id > 0 ? (string) get_permalink( $id ) : '';
+	}
+
+	/** The Studio menu: label, url, icon, unread count. */
+	private function home_links( $uid ) {
+		$l = array();
+		if ( bp_is_active( 'activity' ) ) {
+			$l[] = array( 'Feed', bp_get_activity_directory_permalink(), 'feed', 0 );
+		}
+		if ( bp_is_active( 'groups' ) ) {
+			$l[] = array( 'Nation Studios', bp_get_groups_directory_url(), 'studios', 0 );
+		}
+		$l[] = array( 'Co-Designers', bp_get_members_directory_permalink(), 'people', 0 );
+		if ( bp_is_active( 'messages' ) ) {
+			$n   = function_exists( 'messages_get_unread_count' ) ? (int) messages_get_unread_count( $uid ) : 0;
+			$l[] = array( 'Messages', $this->user_url( $uid, array( bp_get_messages_slug() ) ), 'chat', $n );
+		}
+		if ( bp_is_active( 'notifications' ) && function_exists( 'bp_get_notifications_slug' ) ) {
+			$n   = function_exists( 'bp_notifications_get_unread_notification_count' ) ? (int) bp_notifications_get_unread_notification_count( $uid ) : 0;
+			$l[] = array( 'Notifications', $this->user_url( $uid, array( bp_get_notifications_slug() ) ), 'bell', $n );
+		}
+		if ( '' !== $this->events_url() ) {
+			$l[] = array( 'Events', $this->events_url(), 'events', 0 );
+		}
+		if ( function_exists( 'bp_get_members_invitations_send_invites_permalink' ) && function_exists( 'bp_get_members_invitations_allowed' ) && bp_get_members_invitations_allowed() ) {
+			$l[] = array( 'Invite a Co-Designer', bp_get_members_invitations_send_invites_permalink( $uid ), 'invite', 0 );
+		}
+		return $l;
+	}
+
+	private function count_pill( $n ) {
+		return $n > 0 ? '<span class="pn-fb-n" aria-label="' . (int) $n . ' unread">' . ( $n > 99 ? '99+' : (int) $n ) . '</span>' : '';
+	}
+
+	/** A user's Design Points, or null when the points type is not there. */
+	private function design_points( $uid ) {
+		if ( ! function_exists( 'gamipress_get_user_points' ) || ! function_exists( 'gamipress_get_points_types' ) ) {
+			return null;
+		}
+		$types = gamipress_get_points_types();
+		return isset( $types[ self::POINTS_SLUG ] ) ? (int) gamipress_get_user_points( $uid, self::POINTS_SLUG ) : null;
+	}
+
+	/** The left column: you, the Studio menu and your Nation Studios. */
+	private function home_left() {
+		$uid  = get_current_user_id();
+		$name = function_exists( 'bp_core_get_user_displayname' ) ? bp_core_get_user_displayname( $uid ) : wp_get_current_user()->display_name;
+		$pic  = function_exists( 'bp_core_fetch_avatar' ) ? bp_core_fetch_avatar( array( 'item_id' => $uid, 'object' => 'user', 'type' => 'thumb', 'width' => 52, 'height' => 52, 'html' => true, 'alt' => '' ) ) : '';
+		$pts  = $this->design_points( $uid );
+		$o    = '<aside class="pn-fb-left" aria-label="Your Studio"><a class="pn-fb-me" href="' . esc_url( $this->user_url( $uid ) ) . '">' . $pic . '<span><b>' . esc_html( $name ) . '</b>'
+			. ( null !== $pts ? '<em>' . number_format( $pts ) . ' Design Points</em>' : '<em>Your profile</em>' ) . '</span></a><nav class="pn-fb-menu" aria-label="The Design Studio">';
+		foreach ( $this->home_links( $uid ) as $k ) {
+			$on = ( 'Feed' === $k[0] );
+			$o .= '<a href="' . esc_url( $k[1] ) . '"' . ( $on ? ' class="is-on" aria-current="page"' : '' ) . '>' . $this->icon( $k[2] ) . '<span>' . esc_html( $k[0] ) . '</span>' . $this->count_pill( $k[3] ) . '</a>';
+		}
+		$o .= '</nav>';
+		if ( bp_is_active( 'groups' ) && function_exists( 'groups_get_groups' ) ) {
+			$g = groups_get_groups( array( 'user_id' => $uid, 'per_page' => 6, 'type' => 'active', 'show_hidden' => true, 'update_meta_cache' => false ) );
+			if ( ! empty( $g['groups'] ) ) {
+				$o .= '<h2 class="pn-fb-h">Your Nation Studios</h2><ul class="pn-fb-studios">';
+				foreach ( $g['groups'] as $gr ) {
+					$url = function_exists( 'bp_get_group_url' ) ? bp_get_group_url( $gr ) : bp_get_group_permalink( $gr );
+					$av  = bp_core_fetch_avatar( array( 'item_id' => $gr->id, 'object' => 'group', 'type' => 'thumb', 'width' => 36, 'height' => 36, 'html' => true, 'alt' => '' ) );
+					$o  .= '<li><a href="' . esc_url( $url ) . '">' . $av . '<span>' . esc_html( preg_replace( '/ Design Studio$/', '', (string) $gr->name ) ) . '</span></a></li>';
+				}
+				$o .= '</ul><a class="pn-fb-more" href="' . esc_url( bp_get_groups_directory_url() ) . '">See every Nation Studio</a>';
+			}
+		}
+		return $o . '</aside>';
+	}
+
+	/**
+	 * People you may know: Co-Designers who share the most Nation Studios with you and are not yet your friends (nor
+	 * waiting on a request), then the newest Co-Designers. user id => studios in common.
+	 */
+	private $pymk = null;
+
+	private function people_you_may_know( $n = 5 ) {
+		if ( null === $this->pymk ) {
+			$this->pymk = $this->find_people( 8 );
+		}
+		return array_slice( $this->pymk, 0, $n, true );
+	}
+
+	private function find_people( $n ) {
+		global $wpdb;
+		$uid = get_current_user_id();
+		$co  = array_flip( $this->co_designer_ids() );
+		unset( $co[ $uid ] );
+		if ( ! $co ) {
+			return array();
+		}
+		$cands = array();
+		if ( bp_is_active( 'groups' ) && class_exists( 'BP_Groups_Member' ) ) {
+			$mine = BP_Groups_Member::get_group_ids( $uid, 60 );
+			$gids = array_filter( array_map( 'intval', isset( $mine['groups'] ) ? (array) $mine['groups'] : array() ) );
+			if ( $gids ) {
+				$table = buddypress()->groups->table_name_members;
+				$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, COUNT(*) AS n FROM {$table} WHERE group_id IN (" . implode( ',', $gids ) . ') AND is_confirmed = 1 AND is_banned = 0 AND user_id <> %d GROUP BY user_id ORDER BY n DESC LIMIT 80', $uid ) ); // phpcs:ignore WordPress.DB
+				foreach ( (array) $rows as $r ) {
+					$cands[ (int) $r->user_id ] = (int) $r->n;
+				}
+			}
+		}
+		$newest = get_users( array( 'include' => array_keys( $co ), 'orderby' => 'registered', 'order' => 'DESC', 'number' => 40, 'fields' => 'ID' ) );
+		foreach ( $newest as $id ) {
+			if ( ! isset( $cands[ (int) $id ] ) ) {
+				$cands[ (int) $id ] = 0;
+			}
+		}
+		$out = array();
+		foreach ( $cands as $id => $shared ) {
+			if ( ! isset( $co[ $id ] ) ) {
+				continue;
+			}
+			if ( bp_is_active( 'friends' ) && function_exists( 'friends_check_friendship_status' ) && 'not_friends' !== friends_check_friendship_status( $uid, $id ) ) {
+				continue;
+			}
+			$out[ $id ] = $shared;
+			if ( count( $out ) >= $n ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
+	/** The link that sends a friendship request, as BuddyPress's own Add Friend button does, then comes back. */
+	private function add_friend_url( $id ) {
+		$me = get_current_user_id();
+		return wp_nonce_url( $this->user_url( $me, array( bp_get_friends_slug(), 'add-friend', array( (int) $id ) ) ), 'friends_add_friend' );
+	}
+
+	/** People you may know, as a card list (laptop) or a swipeable strip (phone). */
+	private function people_block( $mode ) {
+		$p = $this->people_you_may_know( 'strip' === $mode ? 8 : 5 );
+		if ( ! $p ) {
+			return '';
+		}
+		$o = '<section class="pn-fb-card pn-fb-people pn-fb-people--' . esc_attr( $mode ) . '" aria-label="People you may know"><h2 class="pn-fb-h">People you may know</h2><ul>';
+		foreach ( $p as $id => $shared ) {
+			$name = bp_core_get_user_displayname( $id );
+			$pic  = bp_core_fetch_avatar( array( 'item_id' => $id, 'object' => 'user', 'type' => 'full', 'width' => 'strip' === $mode ? 84 : 44, 'height' => 'strip' === $mode ? 84 : 44, 'html' => true, 'alt' => '' ) );
+			$why  = $shared > 0 ? ( 1 === $shared ? '1 Nation Studio in common' : $shared . ' Nation Studios in common' ) : 'New Co-Designer';
+			$add  = bp_is_active( 'friends' ) ? '<a class="pn-fb-add" href="' . esc_url( $this->add_friend_url( $id ) ) . '">Add friend</a>' : '';
+			$o   .= '<li><a class="pn-fb-who" href="' . esc_url( $this->user_url( $id ) ) . '">' . $pic . '<span><b>' . esc_html( $name ) . '</b><em>' . esc_html( $why ) . '</em></span></a>' . $add . '</li>';
+		}
+		return $o . '</ul></section>';
+	}
+
+	/** The right column: upcoming events, People you may know, new Co-Designers, the leaders in Design Points. */
+	private function home_right() {
+		$o = '<aside class="pn-fb-right" aria-label="Around the Studio">';
+		if ( class_exists( 'EM_Events' ) ) {
+			$evs = EM_Events::get( array( 'scope' => 'future', 'limit' => 3, 'orderby' => 'event_start_date,event_start_time' ) );
+			$o  .= '<section class="pn-fb-card"><h2 class="pn-fb-h">Upcoming events</h2>';
+			if ( $evs ) {
+				$o .= '<ul class="pn-fb-events">';
+				foreach ( $evs as $e ) {
+					$t  = strtotime( trim( $e->event_start_date . ' ' . $e->event_start_time ) );
+					$o .= '<li><span class="pn-fb-date"><i>' . esc_html( wp_date( 'M', $t ) ) . '</i><b>' . esc_html( wp_date( 'j', $t ) ) . '</b></span><a href="' . esc_url( $e->get_permalink() ) . '">' . esc_html( $e->event_name ) . '<em>' . esc_html( wp_date( 'l, g:i a', $t ) ) . '</em></a></li>';
+				}
+				$o .= '</ul>';
+			} else {
+				$o .= '<p class="pn-fb-empty">No events yet. A Nation Studio&rsquo;s administrators can add one from its Events tab.</p>';
+			}
+			$url = $this->events_url();
+			$o  .= ( '' !== $url ? '<a class="pn-fb-more" href="' . esc_url( $url ) . '">See every event</a>' : '' ) . '</section>';
+		}
+		$o  .= $this->people_block( 'card' );
+		$uid = get_current_user_id();
+		$ids = array_values( array_diff( $this->co_designer_ids(), array( $uid ) ) );
+		if ( $ids ) {
+			$new = get_users( array( 'include' => $ids, 'orderby' => 'registered', 'order' => 'DESC', 'number' => 4 ) );
+			$o  .= '<section class="pn-fb-card"><h2 class="pn-fb-h">New Co-Designers</h2><ul class="pn-fb-faces">';
+			foreach ( $new as $u ) {
+				$o .= '<li><a href="' . esc_url( $this->user_url( $u->ID ) ) . '" title="' . esc_attr( bp_core_get_user_displayname( $u->ID ) ) . '">' . bp_core_fetch_avatar( array( 'item_id' => $u->ID, 'object' => 'user', 'type' => 'thumb', 'width' => 44, 'height' => 44, 'html' => true, 'alt' => bp_core_get_user_displayname( $u->ID ) ) ) . '<span>' . esc_html( bp_core_get_user_displayname( $u->ID ) ) . '</span></a></li>';
+			}
+			$o .= '</ul><a class="pn-fb-more" href="' . esc_url( bp_get_members_directory_permalink() ) . '">See every Co-Designer</a></section>';
+		}
+		if ( null !== $this->design_points( $uid ) ) {
+			$top = get_users( array( 'include' => $this->co_designer_ids(), 'meta_key' => '_gamipress_' . self::POINTS_SLUG . '_points', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'number' => 5 ) );
+			$rows = '';
+			$i    = 0;
+			foreach ( $top as $u ) {
+				$pts = (int) get_user_meta( $u->ID, '_gamipress_' . self::POINTS_SLUG . '_points', true );
+				if ( $pts <= 0 ) {
+					continue;
+				}
+				++$i;
+				$rows .= '<li><span class="pn-fb-rank">' . $i . '</span><a href="' . esc_url( $this->user_url( $u->ID ) ) . '">' . esc_html( bp_core_get_user_displayname( $u->ID ) ) . '</a><b>' . number_format( $pts ) . '</b></li>';
+			}
+			$o .= '<section class="pn-fb-card"><h2 class="pn-fb-h">Design Points leaders</h2>' . ( '' !== $rows ? '<ol class="pn-fb-leaders">' . $rows . '</ol>' : '<p class="pn-fb-empty">Start a topic in a Nation Studio forum to earn the first Design Points and the First Topic badge.</p>' ) . '</section>';
+		}
+		return $o . '</aside>';
+	}
+
+	/** The bar fixed at the foot of every Studio page on a phone. */
+	private function phone_bar() {
+		$uid   = get_current_user_id();
+		$items = array();
+		if ( bp_is_active( 'activity' ) ) {
+			$items[] = array( 'Feed', bp_get_activity_directory_permalink(), 'feed', 0 );
+		}
+		if ( bp_is_active( 'groups' ) ) {
+			$items[] = array( 'Studios', bp_get_groups_directory_url(), 'studios', 0 );
+		}
+		if ( bp_is_active( 'messages' ) ) {
+			$items[] = array( 'Messages', $this->user_url( $uid, array( bp_get_messages_slug() ) ), 'chat', function_exists( 'messages_get_unread_count' ) ? (int) messages_get_unread_count( $uid ) : 0 );
+		}
+		if ( '' !== $this->events_url() ) {
+			$items[] = array( 'Events', $this->events_url(), 'events', 0 );
+		}
+		$items[] = array( 'You', $this->user_url( $uid ), 'me', ( bp_is_active( 'notifications' ) && function_exists( 'bp_notifications_get_unread_notification_count' ) ) ? (int) bp_notifications_get_unread_notification_count( $uid ) : 0 );
+		$here = $this->current_url();
+		$best = '';
+		foreach ( $items as $it ) {
+			if ( 0 === strpos( $here, untrailingslashit( $it[1] ) ) && strlen( $it[1] ) > strlen( $best ) ) {
+				$best = $it[1];
+			}
+		}
+		$o = '<nav class="pn-fb-bar" aria-label="The Design Studio">';
+		foreach ( $items as $it ) {
+			$o .= '<a href="' . esc_url( $it[1] ) . '"' . ( $it[1] === $best ? ' class="is-on" aria-current="page"' : '' ) . '>' . $this->icon( $it[2] ) . $this->count_pill( $it[3] ) . '<span>' . esc_html( $it[0] ) . '</span></a>';
+		}
+		return $o . '</nav>';
+	}
+
+	/** Likes: BuddyPress's Favorite button shows a heart and the post's count of likes. */
+	public function like_button( $buttons, $activity_id = 0 ) {
+		if ( ! is_array( $buttons ) || empty( $buttons['activity_favorite'] ) || ! $this->ready() ) {
+			return $buttons;
+		}
+		$b     = $buttons['activity_favorite'];
+		$liked = isset( $b['button_attr']['class'] ) && false !== strpos( (string) $b['button_attr']['class'], 'unfav' );
+		$n     = function_exists( 'bp_activity_get_meta' ) ? (int) bp_activity_get_meta( (int) $activity_id, 'favorite_count', true ) : 0;
+		$buttons['activity_favorite']['link_text'] = '<span class="pn-like-n">' . ( $n > 0 ? $n : '' ) . '</span><span class="bp-screen-reader-text">' . ( $liked ? 'Unlike' : 'Like' ) . '</span>';
+		$buttons['activity_favorite']['button_attr']['data-bp-tooltip'] = $liked ? 'Unlike' : 'Like';
+		$buttons['activity_favorite']['button_attr']['class']           = trim( (string) ( isset( $b['button_attr']['class'] ) ? $b['button_attr']['class'] : '' ) . ' pn-like' );
+		return $buttons;
+	}
+
+	/** BuddyPress's words in the Studio: Like for Favorite, and the post box's question. */
+	const WORDS = array(
+		'Mark as Favorite'  => 'Like',
+		'Remove Favorite'   => 'Unlike',
+		'My Favorites'      => 'Liked',
+		"What's new, %s?"   => 'What are you designing today, %s?',
+	);
+
+	public function studio_words( $translated, $text, $domain ) {
+		if ( 'buddypress' === $domain && isset( self::WORDS[ $text ] ) ) {
+			return self::WORDS[ $text ];
+		}
+		return $translated;
+	}
+
+	/** On Studio pages: keep each Like count right when a heart is pressed (BuddyPress swaps fav and unfav). */
+	public function studio_js() {
+		if ( ! function_exists( 'is_buddypress' ) || ! is_buddypress() || ! $this->is_co_designer() ) {
+			return;
+		}
+		echo "<script id=\"pn-studio-likes\">(function(){var d=document;d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pn-like,.fav,.unfav');if(!b||!b.closest('.activity-meta'))return;var was=b.classList.contains('unfav'),t=0,iv=setInterval(function(){t++;var now=b.classList.contains('unfav');if(now!==was||t>40){clearInterval(iv);if(now===was)return;var s=b.querySelector('.pn-like-n');if(!s){s=d.createElement('span');s.className='pn-like-n';b.insertBefore(s,b.firstChild);}var n=parseInt(s.textContent,10)||0;n=Math.max(0,n+(now?1:-1));s.textContent=n>0?String(n):'';b.classList.add('pn-like');b.setAttribute('data-bp-tooltip',now?'Unlike':'Like');var r=b.querySelector('.bp-screen-reader-text');if(r)r.textContent=now?'Unlike':'Like';}},150);},true);})();</script>\n";
 	}
 
 	/** A nation's studio (perfect-<slug>), as the nation's blueprint slug, or '' for any other group. */
