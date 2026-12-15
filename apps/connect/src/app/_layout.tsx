@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { Stack, router } from 'expo-router';
 import type { ErrorBoundaryProps } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold } from '@expo-google-fonts/barlow-condensed';
@@ -29,6 +30,8 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 }
 
 export default function Root() {
+  // Phones that draw under the Android navigation bar: keep every screen's bottom edge (and its buttons) above it.
+  const insets = useSafeAreaInsets();
   const [loaded] = useFonts({ BarlowCondensed_600SemiBold, BarlowCondensed_700Bold, BarlowSemiCondensed_400Regular, BarlowSemiCondensed_500Medium, BarlowSemiCondensed_600SemiBold });
   useEffect(() => { if (loaded) SplashScreen.hideAsync().catch(() => {}); }, [loaded]);
   if (!loaded) return null;
@@ -37,13 +40,13 @@ export default function Root() {
     headerTintColor: C.ivory,
     headerTitleStyle: { fontFamily: F.head, fontSize: 20, color: C.ivory },
     headerShadowVisible: false,
-    contentStyle: { backgroundColor: C.ivory },
+    contentStyle: { backgroundColor: C.ivory, paddingBottom: insets.bottom },
   };
   return (
     <AuthProvider>
       <StatusBar style="light" />
       <Stack screenOptions={header}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: C.ivory } }} />
         <Stack.Screen name="deal/[id]" options={{ title: 'The deal' }} />
         <Stack.Screen name="blueprint/[slug]" options={{ title: 'Blueprint' }} />
         <Stack.Screen name="nation/[slug]" options={{ title: '' }} />
