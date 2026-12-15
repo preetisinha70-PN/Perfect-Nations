@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -40,7 +40,7 @@
     },
     "pn-about": {
       "file": "pages/about.html",
-      "version": "14.15",
+      "version": "14.16",
       "title": "About (Preeti Sinha, Founder, alone: the platform for development finance; the logo, the Vision and the Mission, the numbers, her Founder’s Vision, her band with the record and Education, Governance, the Vision, the platform in seven products, and the close; the homepage parts and the platform are written in by tools/build_about.py)",
       "url": "https://perfectnations.com/about/"
     },
@@ -658,7 +658,7 @@
     },
     "pn-home": {
       "file": "pages/home.html",
-      "version": "16.26",
+      "version": "16.27",
       "title": "Homepage, the whole page in one file (paste once into one Custom HTML widget; built by tools/build_home.py): Civilization Re-Defined over the golden planet, the Capital Wire, The Founder’s Op-Ed (the Founder’s signed op-ed), State of Nations (the newswire for development finance), the platform, the Blueprints of Nations, the Concept of the week, Membership and Perfect Nations, the Convenor",
       "url": "https://perfectnations.com/"
     },
@@ -1894,8 +1894,8 @@
     },
     "pn-innovators": {
       "file": "pages/innovators.html",
-      "version": "1.6",
-      "title": "Innovator Profiles (page 18737), presented by Perfect Nations Intelligence: AI, robotics, clean energy, mobile money and the enterprises, social enterprises and public programmes already closing the gaps, each deployed or piloted with a dated primary source (/innovators/#<slug>). Built by tools/build_innovators.py from data/innovators.json and the deal index.",
+      "version": "2.0",
+      "title": "Innovator Profiles (page 18737), presented by Perfect Nations Intelligence: AI, robotics, clean energy, mobile money and the enterprises, social enterprises and public programmes already closing the gaps, each deployed or piloted with a dated primary source (/innovators/#<slug>). Built by tools/build_innovators.py from data/innovators.json and the deal index; from v2.0 it also reads the Innovator Directory (data/innovator-directory.json) live, 24 at a time, uncapped.",
       "url": "https://perfectnations.com/innovators/"
     },
     "pn-us-california": {
