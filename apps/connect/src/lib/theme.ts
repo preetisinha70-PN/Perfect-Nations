@@ -24,6 +24,46 @@ export const F = {
 
 export const STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood'];
 
+// One colour for each of the seven standards, so a deal shows at a glance what it moves.
+export const STD_COLOR: Record<string, string> = {
+  Food: '#5E7D2B',
+  Water: '#1F6FA3',
+  Shelter: '#A4532C',
+  Energy: '#B26B00',
+  Education: '#5B4B9A',
+  Health: '#B03A4E',
+  Livelihood: '#0E7C6B',
+};
+export const STD_ICON: Record<string, string> = {
+  Food: 'nutrition', Water: 'water', Shelter: 'home', Energy: 'flash', Education: 'school', Health: 'medkit', Livelihood: 'briefcase',
+};
+// "Livelihoods" in a blueprint file is the same standard as "Livelihood".
+export const stdKey = (s?: string | null) => (s ? (STD_COLOR[s] ? s : s.replace(/s$/, '')) : '');
+export const stdColor = (s?: string | null, fallback: string = C.gold) => STD_COLOR[stdKey(s)] || fallback;
+export function tint(hex: string, a: number) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map((x) => x + x).join('') : h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+// Money figures as a headline writes them: "$2.3bn", "US$ 1.8 Billion", "100 millions $", "JPY 80B".
+const CUR = '(?:US\\$|A\\$|C\\$|R\\$|NZ\\$|HK\\$|S\\$|\\$|\u20ac|\u00a3|\u00a5|\u20b9|\u20a6|USD|EUR|GBP|JPY|CNY|RMB|KES|INR|NGN|ZAR|EGP|BRL|MXN|XOF|XAF|SDR|CHF)';
+const NUM = '\\d[\\d,.]*\\d|\\d';
+const SC = '(?:bn|billions?|milliards?|mn|millions?|millones|mil millones|trillions?|tn|crores?|[bmk])';
+const MONEY = new RegExp(`${CUR}\\s?(?:${NUM})(?:\\s?${SC}\\b)?|(?:${NUM})\\s?${SC}\\s?(?:de\\s)?(?:\\$|\u20ac|\u00a3|USD|EUR|dollars|d\u00f3lares|euros?)`, 'gi');
+export function moneyParts(text: string): { t: string; money: boolean }[] {
+  const out: { t: string; money: boolean }[] = [];
+  let last = 0;
+  for (const m of text.matchAll(MONEY)) {
+    const i = m.index ?? 0;
+    if (i > last) out.push({ t: text.slice(last, i), money: false });
+    out.push({ t: m[0], money: true });
+    last = i + m[0].length;
+  }
+  if (last < text.length) out.push({ t: text.slice(last), money: false });
+  return out;
+}
+
 export function ago(iso: string | null | undefined): string {
   if (!iso) return '';
   const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);

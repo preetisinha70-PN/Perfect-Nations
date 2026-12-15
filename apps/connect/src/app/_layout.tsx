@@ -12,6 +12,9 @@ import { C, F } from '../lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+// A link straight to a deal or a blueprint still has the feed underneath, so the back arrow always leads home.
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
 // If a screen fails, say so (with the reason, to send to Perfect Nations) in place of a blank page.
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   const b = { minHeight: 46, borderRadius: 23, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: 18 };
@@ -41,7 +44,8 @@ export default function Root() {
       <StatusBar style="light" />
       <Stack screenOptions={header}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="deal/[id]" options={{ title: 'Deal room' }} />
+        <Stack.Screen name="deal/[id]" options={{ title: 'The deal' }} />
+        <Stack.Screen name="blueprint/[slug]" options={{ title: 'Blueprint' }} />
         <Stack.Screen name="nation/[slug]" options={{ title: '' }} />
         <Stack.Screen name="post/[id]" options={{ title: 'Post' }} />
         <Stack.Screen name="chat/[id]" options={{ title: 'Messages' }} />

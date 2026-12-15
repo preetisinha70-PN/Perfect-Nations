@@ -1,17 +1,17 @@
 // Deals: the home feed. New development finance deals from the Capital Wire, and what members post about them.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useNavigation } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F } from '../../lib/theme';
+import { C, F, STANDARDS } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchActivity, fetchMyPostLikes, fetchMyWireLikes, fetchPosts, fetchWire, nations, POST_SELECT } from '../../lib/data';
+import { fetchActivity, fetchMyPostLikes, fetchMyWireLikes, fetchNotes, fetchPosts, fetchWire, nations, POST_SELECT } from '../../lib/data';
 import { needSignIn, togglePostLike, toggleWireLike } from '../../lib/actions';
-import type { Nation, NationLanguage, Post, Wire, WireActivity } from '../../lib/types';
+import type { Nation, NationLanguage, NoteLite, Post, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
-import { Btn, Empty, Loading } from '../../components/ui';
+import { Btn, Empty, Loading, StdChip } from '../../components/ui';
 
 type Row = { key: string; t: number; w?: Wire; p?: Post };
 const VIEWS = ['For you', 'Deals', 'People'] as const;
@@ -23,6 +23,8 @@ export default function Feed() {
   const [wires, setWires] = useState<Wire[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
   const [act, setAct] = useState<Record<string, WireActivity>>({});
+  const [notes, setNotes] = useState<Record<string, NoteLite>>({});
+  const [std, setStd] = useState<string | null>(null);
   const [wl, setWl] = useState<Set<string>>(new Set());
   const [pl, setPl] = useState<Set<string>>(new Set());
   const [maps, setMaps] = useState<{ byName: Map<string, Nation>; bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null>(null);
@@ -32,6 +34,7 @@ export default function Feed() {
   const more = useRef({ busy: false, end: false });
 
   const enrich = useCallback(async (ws: Wire[], ps: Post[]) => {
+    fetchNotes(ws.map((w) => w.id)).then((n) => setNotes((o) => ({ ...o, ...n })));
     if (!session) return;
     const ids = ws.map((w) => w.id);
     const [a, l, p] = await Promise.all([fetchActivity(ids), fetchMyWireLikes(session.user.id, ids), fetchMyPostLikes(session.user.id, ps.map((x) => x.id))]);
@@ -41,7 +44,7 @@ export default function Feed() {
   }, [session]);
 
   const load = useCallback(async () => {
-    const [ws, ps, n] = await Promise.all([fetchWire(0, 20), session ? fetchPosts({ size: 20 }) : Promise.resolve([] as Post[]), nations()]);
+    const [ws, ps, n] = await Promise.all([fetchWire(0, 20, undefined, std ?? undefined), session ? fetchPosts({ size: 20 }) : Promise.resolve([] as Post[]), nations()]);
     setMaps(n);
     setWires(ws);
     setPosts(ps);
@@ -52,7 +55,7 @@ export default function Feed() {
       setUnread(count ?? 0);
     }
     setLoading(false);
-  }, [session, enrich]);
+  }, [session, enrich, std]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -82,8 +85,8 @@ export default function Feed() {
     more.current.busy = true;
     const lastPost = posts[posts.length - 1];
     const [ws, ps] = await Promise.all([
-      view === 'People' ? Promise.resolve([] as Wire[]) : fetchWire(wires.length, 20),
-      session && view !== 'Deals' && lastPost ? fetchPosts({ before: lastPost.created_at, size: 20 }) : Promise.resolve([] as Post[]),
+      view === 'People' ? Promise.resolve([] as Wire[]) : fetchWire(wires.length, 20, undefined, std ?? undefined),
+      session && view !== 'Deals' && !std && lastPost ? fetchPosts({ before: lastPost.created_at, size: 20 }) : Promise.resolve([] as Post[]),
     ]);
     if (!ws.length && !ps.length) more.current.end = true;
     setWires((o) => [...o, ...ws.filter((w) => !o.some((x) => x.id === w.id))]);
@@ -95,9 +98,9 @@ export default function Feed() {
   const rows: Row[] = useMemo(() => {
     const r: Row[] = [];
     if (view !== 'People') wires.forEach((w) => r.push({ key: 'w' + w.id, t: new Date(w.published_on + 'T12:00:00Z').getTime(), w }));
-    if (view !== 'Deals') posts.forEach((p) => r.push({ key: 'p' + p.id, t: new Date(p.created_at).getTime(), p }));
+    if (view !== 'Deals' && !std) posts.forEach((p) => r.push({ key: 'p' + p.id, t: new Date(p.created_at).getTime(), p }));
     return r.sort((a, b) => b.t - a.t);
-  }, [view, wires, posts]);
+  }, [view, wires, posts, std]);
 
   const likeWire = async (w: Wire) => {
     if (needSignIn(!!session)) return;
@@ -134,7 +137,7 @@ export default function Feed() {
             </View>
           ) : (
             <Pressable style={st.compose} onPress={() => router.push('/compose')}>
-              <Text style={st.composeT}>What are you financing today, {me?.display_name?.split(' ')[0] ?? 'friend'}?</Text>
+              <Text style={st.composeT}>What are you discussing today, {me?.display_name?.split(' ')[0] ?? 'friend'}?</Text>
               <Ionicons name="create-outline" size={20} color={C.goldDeep} />
             </Pressable>
           )}
@@ -145,17 +148,25 @@ export default function Feed() {
               </Pressable>
             ))}
           </View>
+          {view !== 'People' ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.stds}>
+              <Pressable onPress={() => setStd(null)} style={[st.all, !std && st.allOn]}>
+                <Text style={[st.allT, !std && { color: C.gold }]}>All deals</Text>
+              </Pressable>
+              {STANDARDS.map((s) => <StdChip key={s} s={s} on={std === s} onPress={() => setStd(std === s ? null : s)} />)}
+            </ScrollView>
+          ) : null}
         </View>
       }
       ListEmptyComponent={
         view === 'People' ? (
           <Empty title="No posts yet" line={session ? 'Be the first: share a deal, a question or a lesson from the field.' : 'Sign in to see what members are saying.'}
             action={<Btn label={session ? 'Write a post' : 'Sign in'} onPress={() => router.push(session ? '/compose' : '/sign-in')} />} />
-        ) : <Empty title="No deals yet" />
+        ) : <Empty title={std ? `No ${std} deals on the wire yet` : 'No deals yet'} />
       }
       renderItem={({ item }) =>
         item.w ? (
-          <DealCard w={item.w} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w!)} byName={maps?.byName} lang={maps?.lang} />
+          <DealCard w={item.w} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w!)} byName={maps?.byName} lang={maps?.lang} />
         ) : (
           <PostCard p={item.p!} meId={session?.user.id} isAdmin={me?.is_admin} liked={pl.has(item.p!.id)} onLike={() => likePost(item.p!)} bySlug={maps?.bySlug}
             onGone={() => setPosts((o) => o.filter((x) => x.id !== item.p!.id))} />
@@ -177,6 +188,10 @@ const st = StyleSheet.create({
   segOn: { backgroundColor: C.earth, borderColor: C.earth },
   segT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
   segTOn: { color: C.gold },
+  stds: { gap: 6, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 2 },
+  all: { paddingHorizontal: 12, minHeight: 28, borderRadius: 14, borderWidth: 1, borderColor: C.earth, justifyContent: 'center', backgroundColor: C.paper },
+  allOn: { backgroundColor: C.earth },
+  allT: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth },
   dot: { position: 'absolute', top: -5, right: -8, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   dotT: { fontFamily: F.head, fontSize: 11, color: C.depth },
 });

@@ -3,11 +3,14 @@ import React from 'react';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 
 export default function TabsLayout() {
   const { session } = useAuth();
+  const insets = useSafeAreaInsets();
+  const pad = Math.max(insets.bottom, 8);
   return (
     <Tabs
       screenOptions={{
@@ -15,10 +18,12 @@ export default function TabsLayout() {
         headerTintColor: C.ivory,
         headerTitleStyle: { fontFamily: F.head, fontSize: 21, color: C.ivory, letterSpacing: 0.4 },
         headerShadowVisible: false,
-        tabBarStyle: { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', paddingTop: 4 },
+        tabBarStyle: { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 58 + pad, paddingTop: 6, paddingBottom: pad },
+        tabBarItemStyle: { height: 52 },
+        tabBarIconStyle: { marginTop: 0 },
         tabBarActiveTintColor: C.gold,
         tabBarInactiveTintColor: 'rgba(244,236,216,0.72)',
-        tabBarLabelStyle: { fontFamily: F.bodySemi, fontSize: 11.5 },
+        tabBarLabelStyle: { fontFamily: F.bodySemi, fontSize: 12, lineHeight: 15, marginTop: 2 },
         sceneStyle: { backgroundColor: C.ivory },
       }}
     >

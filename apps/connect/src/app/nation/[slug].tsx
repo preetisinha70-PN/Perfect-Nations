@@ -113,9 +113,11 @@ export default function NationPage() {
       {n.gap_text ? (
         <View style={st.gap}>
           <Kicker>{t('Furthest from reach')}{n.weakest_standard ? ` · ${n.weakest_standard}` : ''}</Kicker>
+          {n.gap ? <Text style={st.gapV}>{n.gap}</Text> : null}
           <Text style={st.gapT}>{t(n.gap_text)}</Text>
         </View>
       ) : null}
+      {n.url ? <Btn small label={t('Open the blueprint')} onPress={() => router.push(`/blueprint/${slug}`)} style={{ marginHorizontal: 12, alignSelf: 'flex-start' }} /> : null}
 
       <Text style={st.h}>{t('Latest deals')}</Text>
       {wires.length ? wires.map((w) => (
@@ -138,7 +140,7 @@ export default function NationPage() {
           meId={session?.user.id} isAdmin={me?.is_admin} bySlug={maps?.bySlug} onGone={() => setPosts((o) => o.filter((x) => x.id !== p.id))} />
       )) : <Text style={st.none}>{t('No posts yet. Start the conversation.')}</Text>}
 
-      {n.url ? <Btn kind="line" label={t('Open the blueprint')} onPress={() => WebBrowser.openBrowserAsync(n.url!)} style={{ margin: 16 }} /> : null}
+      {n.url ? <Btn label={t('Open the blueprint')} onPress={() => router.push(`/blueprint/${slug}`)} style={{ margin: 16 }} /> : null}
     </ScrollView>
   );
 }
@@ -152,6 +154,7 @@ const st = StyleSheet.create({
   langs: { flexDirection: 'row', gap: 8, marginTop: 10 },
   trNote: { fontFamily: F.body, fontSize: 12.5, color: 'rgba(244,236,216,0.75)', textAlign: 'center', marginTop: 4 },
   gap: { margin: 12, padding: 14, borderRadius: 14, backgroundColor: C.paper, borderLeftWidth: 4, borderColor: C.terracotta, gap: 4 },
+  gapV: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.terracotta },
   gapT: { fontFamily: F.bodyMed, fontSize: 15.5, lineHeight: 21, color: C.ink },
   h: { fontFamily: F.head, fontSize: 24, color: C.earth, marginHorizontal: 14, marginTop: 22, marginBottom: 4 },
   none: { fontFamily: F.body, fontSize: 14.5, color: C.muted, marginHorizontal: 14, marginTop: 8 },

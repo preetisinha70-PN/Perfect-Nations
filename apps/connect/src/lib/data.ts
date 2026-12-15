@@ -1,15 +1,16 @@
 // Reading and writing the Perfect Nations record and the community.
 import { supabase } from './supabase';
-import type { Nation, NationLanguage, Post, Wire, WireActivity } from './types';
+import type { DealNote, Nation, NationLanguage, NoteLite, Post, Wire, WireActivity } from './types';
 
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count)`;
 
 export const flagUrl = (iso2?: string | null, w = 80) => (iso2 ? `https://flagcdn.com/w${w}/${iso2.toLowerCase()}.png` : undefined);
 
-export async function fetchWire(from = 0, size = 20, nationName?: string): Promise<Wire[]> {
+export async function fetchWire(from = 0, size = 20, nationName?: string, standard?: string): Promise<Wire[]> {
   let q = supabase.from('capital_wire').select('*').order('published_on', { ascending: false }).order('position').range(from, from + size - 1);
   if (nationName) q = q.contains('nations', [nationName]);
+  if (standard) q = q.eq('standard', standard);
   const { data } = await q;
   return (data as Wire[]) ?? [];
 }
@@ -48,7 +49,7 @@ let nationsCache: { list: Nation[]; byName: Map<string, Nation>; bySlug: Map<str
 export async function nations() {
   if (nationsCache) return nationsCache;
   const [{ data: n }, { data: l }] = await Promise.all([
-    supabase.from('nations').select('slug, name, region, url, weakest_standard, gap_text, population').order('name'),
+    supabase.from('nations').select('slug, name, region, url, weakest_standard, gap, gap_text, population').order('name'),
     supabase.from('nation_languages').select('*'),
   ]);
   const list = (n as Nation[]) ?? [];
@@ -79,3 +80,29 @@ export const LANG_NAMES: Record<string, string> = {
   hi: 'Hindi', sw: 'Swahili', id: 'Indonesian', tr: 'Turkish', ja: 'Japanese', ko: 'Korean', bn: 'Bangla', ur: 'Urdu', fa: 'Persian',
   am: 'Amharic', ha: 'Hausa', yo: 'Yoruba', vi: 'Vietnamese', th: 'Thai', nl: 'Dutch', pl: 'Polish', uk: 'Ukrainian',
 };
+
+// The term sheets: a light version for cards, the whole sheet for a deal page.
+export async function fetchNotes(ids: string[]): Promise<Record<string, NoteLite>> {
+  if (!ids.length) return {};
+  const { data } = await supabase.from('deal_notes').select('no, wire_id, title, figure, caption, kicker').in('wire_id', ids).order('no');
+  const out: Record<string, NoteLite> = {};
+  ((data as NoteLite[]) ?? []).forEach((n) => { out[n.wire_id] = n; });
+  return out;
+}
+export async function fetchNote(wireId: string): Promise<DealNote | null> {
+  const { data } = await supabase.from('deal_notes').select('*').eq('wire_id', wireId).order('no', { ascending: false }).limit(1).maybeSingle();
+  return (data as DealNote) ?? null;
+}
+
+// A nation's blueprint, read from the same public file the website reads.
+const bpCache = new Map<string, any>();
+export async function fetchBlueprint(slug: string): Promise<any | null> {
+  if (bpCache.has(slug)) return bpCache.get(slug);
+  for (const base of ['https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/', 'https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/']) {
+    try {
+      const r = await fetch(`${base}${encodeURIComponent(slug)}.json`, { cache: 'no-cache' } as RequestInit);
+      if (r.ok) { const j = await r.json(); bpCache.set(slug, j); return j; }
+    } catch { /* try the next copy */ }
+  }
+  return null;
+}

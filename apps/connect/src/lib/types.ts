@@ -62,6 +62,7 @@ export type Nation = {
   region: string | null;
   url: string | null;
   weakest_standard: string | null;
+  gap: string | null;
   gap_text: string | null;
   population: number | null;
 };
@@ -77,4 +78,23 @@ export type Said = {
   hidden_reason: string | null;
   created_at: string;
   author?: MemberLite | null;
+};
+
+// A Perfect Nations term sheet (Deal Note) for a deal on the wire.
+export type NoteLite = { no: number; wire_id: string; title: string; figure: string | null; caption: string | null; kicker: string | null };
+export type DealNote = NoteLite & {
+  kind: string;
+  published_on: string | null;
+  nation: string | null;
+  standards: string[];
+  standfirst: string | null;
+  terms: [string, string][];
+  unstated: string[];
+  view: string | null;
+  sources: { url?: string; label?: string; text?: string }[];
+  challenge: string | null;
+  advises: string | null;
+  body: string[] | string | null;
+  figures: [string, string][] | null;
+  kick: string | null;
 };

@@ -2,7 +2,8 @@
 import React from 'react';
 import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
-import { C, F } from '../lib/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { C, F, STD_ICON, moneyParts, stdColor, stdKey } from '../lib/theme';
 import { flagUrl } from '../lib/data';
 import type { MemberLite } from '../lib/types';
 
@@ -29,6 +30,27 @@ export function Chip({ label, onPress, tone = 'line', left }: { label: string; o
     <Pressable onPress={onPress} disabled={!onPress} style={[s.chip, st]} hitSlop={4}>
       {left}
       <Text style={[s.chipT, tt]} numberOfLines={1}>{label}</Text>
+    </Pressable>
+  );
+}
+
+// A headline with its money figures picked out in gold.
+export function MoneyText({ text, style, numberOfLines }: { text: string; style?: TextStyle | TextStyle[]; numberOfLines?: number }) {
+  return (
+    <Text style={style} numberOfLines={numberOfLines}>
+      {moneyParts(text).map((p, i) => (p.money ? <Text key={i} style={s.money}>{p.t}</Text> : p.t))}
+    </Text>
+  );
+}
+
+// One of the seven standards, in its own colour.
+export function StdChip({ s: std, on = true, onPress, small }: { s: string; on?: boolean; onPress?: () => void; small?: boolean }) {
+  const col = stdColor(std, C.earth);
+  return (
+    <Pressable onPress={onPress} disabled={!onPress} hitSlop={4}
+      style={[s.chip, { backgroundColor: on ? col : C.paper, borderColor: col, gap: 5 }, small && { minHeight: 28, paddingHorizontal: 9 }]}>
+      {STD_ICON[stdKey(std)] ? <Ionicons name={STD_ICON[stdKey(std)] as any} size={small ? 13 : 15} color={on ? C.paper : col} /> : null}
+      <Text style={[s.chipT, { color: on ? C.paper : col }, small && { fontSize: 13 }]} numberOfLines={1}>{std}</Text>
     </Pressable>
   );
 }
@@ -81,6 +103,7 @@ export function Sheet({ open, onClose, title, items }: { open: boolean; onClose:
 }
 
 export const s = StyleSheet.create({
+  money: { color: C.goldDeep, backgroundColor: 'rgba(227,194,88,0.30)' },
   av: { backgroundColor: C.earth, alignItems: 'center', justifyContent: 'center', borderColor: C.gold },
   avT: { color: C.ivory, fontFamily: F.head },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, minHeight: 28, borderRadius: 14, borderWidth: 1 },
