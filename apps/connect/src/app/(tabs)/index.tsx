@@ -8,7 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_SEARCH, registerCount, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
+import { EMPTY_REG, EMPTY_SEARCH, registerCount, searchRegister, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
 import type { DealText } from '../../lib/data';
 import { LANGS, useLang, useT } from '../../lib/lang';
 import type { Found, SearchParams, Topic } from '../../lib/data';
@@ -33,6 +33,8 @@ export default function Feed() {
   const [sp, setSp] = useState<SearchParams>(EMPTY_SEARCH);
   const [text, setText] = useState('');
   const [found, setFound] = useState<Found[] | null>(null);
+  const [regHint, setRegHint] = useState<{ q: string; n: number } | null>(null);
+  const [regQ, setRegQ] = useState('');
   const [meaning, setMeaning] = useState(false);
   const [busy, setBusy] = useState(false);
   const [topics, setTopics] = useState<Topic[]>([]);
@@ -78,12 +80,17 @@ export default function Feed() {
   // Words and topic buttons answer at once; deals found by meaning follow a moment later.
   useEffect(() => {
     const my = ++ticket.current;
-    if (!searchActive(sp)) { setFound(null); setMeaning(false); setBusy(false); return; }
+    if (!searchActive(sp)) { setFound(null); setMeaning(false); setBusy(false); setRegHint(null); return; }
     setBusy(true);
     (async () => {
       const quick = await searchDeals(sp, false);
       if (my !== ticket.current) return;
       setFound(quick.found);
+      // No deal in Latest news names these words: say so, and count the deals in Every deal that do.
+      const q = sp.q.trim();
+      if (q.length >= 3 && !quick.found.some((f) => f.how.includes('words'))) {
+        searchRegister({ ...EMPTY_REG, q }, 0, false, 1).then((r) => { if (my === ticket.current) setRegHint({ q, n: r.total }); });
+      } else setRegHint(null);
       setMeaning(false);
       enrich(quick.found.map((f) => f.w));
       if (sp.q.trim().length >= 3) {
@@ -153,7 +160,7 @@ export default function Feed() {
           <Ionicons name="pulse-outline" size={17} color={mode === 'news' ? C.gold : C.earth} />
           <Text style={[st.modeT, mode === 'news' && { color: C.gold }]}>{t('Latest news')}</Text>
         </Pressable>
-        <Pressable onPress={() => setMode('all')} style={[st.mode, mode === 'all' && st.modeOn]}>
+        <Pressable onPress={() => { setRegQ(''); setMode('all'); }} style={[st.mode, mode === 'all' && st.modeOn]}>
           <Ionicons name="albums-outline" size={17} color={mode === 'all' ? C.gold : C.earth} />
           <Text style={[st.modeT, mode === 'all' && { color: C.gold }]}>{regN ? t('Every deal · {n}', { n: regN.toLocaleString('en-US') }) : t('Every deal')}</Text>
         </Pressable>
@@ -161,7 +168,7 @@ export default function Feed() {
           <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006, from the capital instruments registers.')}</Text>
     </View>
   );
-  if (mode === 'all') return <Register header={top} />;
+  if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;
   if (loading) return <Loading />;
   return (
     <FlatList
@@ -177,6 +184,15 @@ export default function Feed() {
           {top}
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
             count={found ? found.length : null} meaning={meaning} busy={busy} />
+          {regHint ? (
+            <Pressable onPress={() => { setRegQ(regHint.q); setMode('all'); }} style={st.hint}>
+              <Ionicons name="albums-outline" size={22} color={C.depth} />
+              <View style={{ flex: 1 }}>
+                <Text style={st.hintH}>{t('No deal in Latest news names “{q}”.', { q: regHint.q })}</Text>
+                <Text style={st.hintL}>{regHint.n ? t('Every deal: {n} found. Open ›', { n: regHint.n }) : session ? t('Search it in Every deal ›') : t('Every deal holds 3,300 deals for members. Open ›')}</Text>
+              </View>
+            </Pressable>
+          ) : null}
         </View>
       }
       ListEmptyComponent={
@@ -190,6 +206,9 @@ export default function Feed() {
 }
 
 const st = StyleSheet.create({
+  hint: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 12, marginTop: 4, marginBottom: 8, padding: 14, borderRadius: 16, backgroundColor: C.gold },
+  hintH: { fontFamily: F.head, fontSize: 17, color: C.depth },
+  hintL: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.depth, marginTop: 2 },
   hero: { backgroundColor: C.earth, padding: 18, paddingBottom: 20 },
   heroK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
   heroH: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.ivory, marginTop: 6 },

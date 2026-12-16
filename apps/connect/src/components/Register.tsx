@@ -15,10 +15,10 @@ import { RegisterCard } from './RegisterCard';
 const toggle = (a: string[], x: string) => (a.includes(x) ? a.filter((y) => y !== x) : [...a, x]);
 const PAGE = 30;
 
-export function Register({ header, nation }: { header?: React.ReactElement; nation?: string | null }) {
+export function Register({ header, nation, q0 }: { header?: React.ReactElement; nation?: string | null; q0?: string }) {
   const t = useT();
-  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null });
-  const [text, setText] = useState('');
+  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null, q: q0 ?? '' });
+  const [text, setText] = useState(q0 ?? '');
   const [rows, setRows] = useState<RegFound[] | null>(null);
   const [total, setTotal] = useState(0);
   const [meaning, setMeaning] = useState(false);

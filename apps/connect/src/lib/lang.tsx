@@ -53,6 +53,10 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  'No deal in Latest news names “{q}”.': { fr: 'Aucune opération de l’actualité ne mentionne « {q} ».', es: 'Ninguna operación de la actualidad menciona «{q}».' },
+  'Every deal: {n} found. Open ›': { fr: 'Toutes les opérations : {n} trouvée(s). Ouvrir ›', es: 'Todas las operaciones: {n} encontrada(s). Abrir ›' },
+  'Search it in Every deal ›': { fr: 'Cherchez dans Toutes les opérations ›', es: 'Búsquelo en Todas las operaciones ›' },
+  'Every deal holds 3,300 deals for members. Open ›': { fr: 'Toutes les opérations : 3 300 opérations pour les membres. Ouvrir ›', es: 'Todas las operaciones: 3.300 operaciones para los miembros. Abrir ›' },
   'Search members: a name, an institution, a city, a country': { fr: 'Chercher des membres : un nom, une institution, une ville, un pays', es: 'Buscar miembros: un nombre, una institución, una ciudad, un país' },
   'Email notifications': { fr: 'Notifications par e-mail', es: 'Notificaciones por correo' },
   'Join the Community to choose your email notifications.': { fr: 'Rejoignez la Communauté pour choisir vos notifications par e-mail.', es: 'Únase a la Comunidad para elegir sus notificaciones por correo.' },
