@@ -13,6 +13,7 @@ import { C, F } from '../lib/theme';
 import { LogoTitle } from '../components/LogoTitle';
 import { LangProvider } from '../lib/lang';
 import { WideShell } from '../components/WideShell';
+import { Opening } from '../components/Opening';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -81,6 +82,7 @@ export default function Root() {
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
       </Stack>
       </WideShell>
+      <Opening />
     </AuthProvider>
     </LangProvider>
   );

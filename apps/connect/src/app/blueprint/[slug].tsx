@@ -10,6 +10,7 @@ import { C, F, stdColor, tint } from '../../lib/theme';
 import { fetchBlueprint, nations } from '../../lib/data';
 import type { NationLanguage } from '../../lib/types';
 import { Btn, Empty, Flag, Kicker, Loading, StdChip } from '../../components/ui';
+import { GoldLine } from '../../components/GoldLine';
 
 type Src = { source?: string; url?: string };
 const isMoney = (v?: string) => !!v && /^(US\$|\$|€|£|¥|[A-Z]{3}\s?\d)/.test(v.trim());
@@ -26,10 +27,13 @@ function Source({ s }: { s: Src }) {
 
 function Section({ k, h, children, col }: { k: string; h?: string; children: React.ReactNode; col?: string }) {
   return (
+    <View>
+    <GoldLine style={{ marginTop: 14, marginHorizontal: 12 }} />
     <View style={st.sec}>
       <Kicker style={col ? { color: col } : undefined}>{k}</Kicker>
       {h ? <Text style={st.h}>{h}</Text> : null}
       {children}
+    </View>
     </View>
   );
 }
@@ -209,7 +213,7 @@ const st = StyleSheet.create({
   stat: { flex: 1, padding: 10, borderRadius: 12, backgroundColor: 'rgba(244,236,216,0.08)', borderWidth: 1, borderColor: 'rgba(227,194,88,0.3)' },
   statV: { fontFamily: F.head, fontSize: 24, color: C.ivory },
   statL: { fontFamily: F.body, fontSize: 12.5, lineHeight: 16, color: 'rgba(244,236,216,0.8)', marginTop: 2 },
-  sec: { marginHorizontal: 12, marginTop: 12, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line, gap: 4 },
+  sec: { marginHorizontal: 12, marginTop: 6, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line, gap: 4 },
   h: { fontFamily: F.head, fontSize: 23, lineHeight: 26, color: C.earth, marginBottom: 4 },
   p: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink },
   small: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.muted },

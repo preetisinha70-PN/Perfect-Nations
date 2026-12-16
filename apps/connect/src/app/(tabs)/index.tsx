@@ -18,6 +18,7 @@ import { DealCard } from '../../components/DealCard';
 import { Btn, Empty, Loading } from '../../components/ui';
 import { SearchPanel } from '../../components/SearchPanel';
 import { Register } from '../../components/Register';
+import { GoldLine } from '../../components/GoldLine';
 
 type Row = { key: string; w: Wire; how?: string };
 
@@ -138,6 +139,7 @@ export default function Feed() {
           <Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
         </View>
       ) : null}
+      {!session ? <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} /> : null}
       <View style={st.langs}>
         <Ionicons name="language" size={18} color={C.earth} />
         {LANGS.map((l) => (

@@ -15,6 +15,7 @@ import { needSignIn, toggleWireLike } from '../../lib/actions';
 import type { DealNote, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { DealSheet } from '../../components/DealSheet';
+import { GoldLine } from '../../components/GoldLine';
 import { Loading } from '../../components/ui';
 
 export default function DealRoom() {
@@ -99,6 +100,7 @@ export default function DealRoom() {
         }
         moreDeals={more.length ? (
           <View>
+            <GoldLine style={{ marginTop: 22, marginBottom: -11, zIndex: 2 }} />
             <View style={st.divider}>
               <Ionicons name="pulse-outline" size={22} color={C.gold} />
               <Text style={st.dividerT}>{t('More deals in {x}', { x: nn(w.nations?.[0] ?? '', (() => { const f = maps?.byName.get(w.nations?.[0] ?? ''); return f ? maps?.lang.get(f.slug)?.iso2 : undefined; })()) })}</Text>
@@ -114,6 +116,6 @@ const st = StyleSheet.create({
   post: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch', backgroundColor: C.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16 },
   postT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.depth },
   postL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.depth, marginTop: 1 },
-  divider: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 26, paddingHorizontal: 16, paddingVertical: 14, backgroundColor: C.earth, borderTopWidth: 4, borderColor: C.gold },
+  divider: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 18, paddingBottom: 14, backgroundColor: C.earth },
   dividerT: { flex: 1, fontFamily: F.head, fontSize: 22, color: C.ivory },
 });
