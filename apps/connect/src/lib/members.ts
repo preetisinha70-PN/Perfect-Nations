@@ -5,7 +5,7 @@ import { myConnections } from './people';
 
 export type MemberRow = {
   id: string; handle: string; display_name: string; headline: string | null; institution: string | null;
-  role_kind: string | null; country: string | null; avatar_path: string | null; is_co_designer: boolean; created_at: string;
+  role_kind: string | null; city: string | null; country: string | null; avatar_path: string | null; is_co_designer: boolean; created_at: string;
 };
 export const FIELDS: [string, string[] | null][] = [
   ['All members', null],
@@ -17,13 +17,13 @@ export const FIELDS: [string, string[] | null][] = [
   ['Students and universities', ['student', 'academia']],
   ['Media', ['media']],
 ];
-const COLS = 'id, handle, display_name, headline, institution, role_kind, country, avatar_path, is_co_designer, created_at';
+const COLS = 'id, handle, display_name, headline, institution, role_kind, city, country, avatar_path, is_co_designer, created_at';
 
 export async function listMembers(meId: string, q: string, roles: string[] | null, off: number, lim = 30) {
   let qb = supabase.from('members').select(COLS, { count: 'exact' }).neq('id', meId)
     .order('created_at', { ascending: false }).range(off, off + lim - 1);
   const s = q.replace(/[,()*%\\"]/g, ' ').replace(/\s+/g, ' ').trim();
-  if (s) qb = qb.or(['display_name', 'headline', 'institution', 'country', 'handle'].map((c) => `${c}.ilike."*${s}*"`).join(','));
+  if (s) qb = qb.or(['display_name', 'headline', 'institution', 'city', 'country', 'handle'].map((c) => `${c}.ilike."*${s}*"`).join(','));
   if (roles) qb = qb.in('role_kind', roles);
   const { data, count } = await qb;
   return { rows: (data as MemberRow[] | null) ?? [], total: count ?? 0 };

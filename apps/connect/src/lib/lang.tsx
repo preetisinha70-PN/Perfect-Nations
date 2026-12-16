@@ -53,6 +53,7 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  'Search members: a name, an institution, a city, a country': { fr: 'Chercher des membres : un nom, une institution, une ville, un pays', es: 'Buscar miembros: un nombre, una institución, una ciudad, un país' },
   'Email notifications': { fr: 'Notifications par e-mail', es: 'Notificaciones por correo' },
   'Join the Community to choose your email notifications.': { fr: 'Rejoignez la Communauté pour choisir vos notifications par e-mail.', es: 'Únase a la Comunidad para elegir sus notificaciones por correo.' },
   'Your notifications and topic alerts also come by email from contact@perfectnations.com, to {e}.': { fr: 'Vos notifications et vos alertes de sujets arrivent aussi par e-mail, de contact@perfectnations.com, à {e}.', es: 'Sus notificaciones y alertas de temas también llegan por correo, desde contact@perfectnations.com, a {e}.' },

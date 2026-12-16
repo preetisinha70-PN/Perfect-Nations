@@ -77,7 +77,7 @@ export default function People() {
         <View>
           <View style={st.search}>
             <Ionicons name="search" size={18} color={C.muted} />
-            <TextInput value={q} onChangeText={setQ} placeholder={t('Search members: a name, an institution, a country')} placeholderTextColor={C.muted}
+            <TextInput value={q} onChangeText={setQ} placeholder={t('Search members: a name, an institution, a city, a country')} placeholderTextColor={C.muted}
               style={st.input} autoCorrect={false} returnKeyType="search" />
             {q ? <Pressable onPress={() => setQ('')} hitSlop={8}><Ionicons name="close-circle" size={18} color={C.muted} /></Pressable> : null}
           </View>
@@ -116,7 +116,7 @@ export default function People() {
                 {isNew(m.created_at) ? <Text style={st.new}>{t('New member')}</Text> : null}
               </View>
               {m.headline || m.institution ? <Text style={st.sub} numberOfLines={1}>{[m.headline, m.institution].filter(Boolean).join(' · ')}</Text> : null}
-              {m.country || m.role_kind ? <Text style={st.meta} numberOfLines={1}>{[m.country, m.role_kind ? t(m.role_kind.charAt(0).toUpperCase() + m.role_kind.slice(1)) : null].filter(Boolean).join(' · ')}</Text> : null}
+              {m.city || m.country || m.role_kind ? <Text style={st.meta} numberOfLines={1}>{[[m.city, m.country].filter(Boolean).join(', ') || null, m.role_kind ? t(m.role_kind.charAt(0).toUpperCase() + m.role_kind.slice(1)) : null].filter(Boolean).join(' · ')}</Text> : null}
             </View>
           </Pressable>
           {action(m)}

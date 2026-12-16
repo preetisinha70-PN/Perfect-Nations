@@ -12,8 +12,8 @@ const ROLES = ['government', 'development bank', 'investor', 'bank', 'company', 
 
 export default function EditProfile() {
   const { session, me, refresh } = useAuth();
-  const [f, setF] = useState({ display_name: '', handle: '', headline: '', institution: '', country: '', bio: '', role_kind: '' });
-  useEffect(() => { if (me) setF({ display_name: me.display_name, handle: me.handle, headline: me.headline ?? '', institution: me.institution ?? '', country: me.country ?? '', bio: me.bio ?? '', role_kind: me.role_kind ?? '' }); }, [me]);
+  const [f, setF] = useState({ display_name: '', handle: '', headline: '', institution: '', city: '', country: '', bio: '', role_kind: '' });
+  useEffect(() => { if (me) setF({ display_name: me.display_name, handle: me.handle, headline: me.headline ?? '', institution: me.institution ?? '', city: me.city ?? '', country: me.country ?? '', bio: me.bio ?? '', role_kind: me.role_kind ?? '' }); }, [me]);
   const set = (k: keyof typeof f) => (v: string) => setF((o) => ({ ...o, [k]: v }));
   const save = async () => {
     if (!session) return;
@@ -21,7 +21,7 @@ export default function EditProfile() {
     if (!/^[a-z0-9_]{3,30}$/.test(handle)) return notice('Handle', 'Use 3 to 30 lower-case letters, numbers or underscores.');
     const { error } = await supabase.from('members').update({
       display_name: f.display_name.trim() || me?.display_name, handle, headline: f.headline.trim() || null, institution: f.institution.trim() || null,
-      country: f.country.trim() || null, bio: f.bio.trim() || null, role_kind: f.role_kind || null, updated_at: new Date().toISOString(),
+      city: f.city.trim() || null, country: f.country.trim() || null, bio: f.bio.trim() || null, role_kind: f.role_kind || null, updated_at: new Date().toISOString(),
     }).eq('id', session.user.id);
     if (error) return notice('Not saved', /duplicate/i.test(error.message) ? 'That handle is taken.' : error.message);
     await refresh();
@@ -37,9 +37,10 @@ export default function EditProfile() {
     <ScrollView contentContainerStyle={{ padding: 16, gap: 8, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       {field('Name', 'display_name', 80)}
       {field('Handle', 'handle', 30)}
-      {field('Headline (your role)', 'headline', 120)}
-      {field('Institution', 'institution', 120)}
-      {field('Country', 'country', 60)}
+      {field('Title', 'headline', 120)}
+      {field('Organization', 'institution', 120)}
+      {field('City', 'city', 80)}
+      {field('Country', 'country', 80)}
       <Kicker>You work in</Kicker>
       <Text style={st.tip}>Tap one.</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>

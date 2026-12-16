@@ -5,6 +5,7 @@ export type Member = {
   headline: string | null;
   institution: string | null;
   role_kind: string | null;
+  city?: string | null;
   country: string | null;
   bio: string | null;
   avatar_path: string | null;

@@ -1,6 +1,6 @@
-// Join (new Community members) or sign in (members who have joined). New members give their name and accept the
-// Community Rules.
-import React, { useState } from 'react';
+// Join (new Community members) or sign in (members who have joined). New members give their name, their city and
+// country (required), their title and organization (optional), and accept the Community Rules.
+import React, { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
@@ -9,10 +9,23 @@ import { C, F } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 import { notice } from '../lib/actions';
 import { Btn } from '../components/ui';
+import { nations } from '../lib/data';
 
 export default function SignIn() {
   const [mode, setMode] = useState<'join' | 'in'>('join');
   const [name, setName] = useState('');
+  const [title, setTitle] = useState('');
+  const [org, setOrg] = useState('');
+  const [city, setCity] = useState('');
+  const [country, setCountry] = useState('');
+  const [all, setAll] = useState<string[]>([]);
+  useEffect(() => { nations().then((n) => setAll(n.list.map((x) => x.name).sort((a, b) => a.localeCompare(b)))); }, []);
+  const exact = useMemo(() => all.find((n) => n.toLowerCase() === country.trim().toLowerCase()), [all, country]);
+  const hints = useMemo(() => {
+    const q = country.trim().toLowerCase();
+    if (!q || exact) return [];
+    return [...all.filter((n) => n.toLowerCase().startsWith(q)), ...all.filter((n) => !n.toLowerCase().startsWith(q) && n.toLowerCase().includes(q))].slice(0, 5);
+  }, [all, country, exact]);
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -23,7 +36,7 @@ export default function SignIn() {
   const go = async () => {
     setBusy(true);
     if (mode === 'join') {
-      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim() }, emailRedirectTo: Platform.OS === 'web' ? window.location.origin + window.location.pathname.replace(/sign-in\/?$/, '') : Linking.createURL('/') } });
+      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim(), title: title.trim(), organization: org.trim(), city: city.trim(), country: exact ?? country.trim() }, emailRedirectTo: Platform.OS === 'web' ? window.location.origin + window.location.pathname.replace(/sign-in\/?$/, '') : Linking.createURL('/') } });
       setBusy(false);
       if (error) return notice('Could not join', error.message);
       if (data.session) {
@@ -49,7 +62,7 @@ export default function SignIn() {
       </View>
     );
   }
-  const ok = mode === 'in' ? email.includes('@') && pw.length >= 8 : name.trim().length > 1 && email.includes('@') && pw.length >= 8 && rules;
+  const ok = mode === 'in' ? email.includes('@') && pw.length >= 8 : name.trim().length > 1 && city.trim().length > 1 && !!exact && email.includes('@') && pw.length >= 8 && rules;
   return (
     <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }} keyboardShouldPersistTaps="handled">
       <Text style={st.k}>Perfect Nations</Text>
@@ -59,7 +72,21 @@ export default function SignIn() {
         <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>New member</Text></Pressable>
         <Pressable onPress={() => setMode('in')} style={[st.tab, mode === 'in' && st.tabOn]}><Text style={[st.tabT, mode === 'in' && st.tabTOn]}>Sign in</Text></Pressable>
       </View>
-      {mode === 'join' ? <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} /> : null}
+      {mode === 'join' ? (
+        <>
+          <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} />
+          <TextInput value={title} onChangeText={setTitle} placeholder="Title (optional), for example Director of Debt" placeholderTextColor={C.muted} style={st.input} autoComplete="organization-title" maxLength={120} />
+          <TextInput value={org} onChangeText={setOrg} placeholder="Organization (optional)" placeholderTextColor={C.muted} style={st.input} autoComplete="organization" maxLength={120} />
+          <TextInput value={city} onChangeText={setCity} placeholder="City" placeholderTextColor={C.muted} style={st.input} maxLength={80} />
+          <TextInput value={country} onChangeText={setCountry} placeholder="Country" placeholderTextColor={C.muted} style={[st.input, exact ? st.okIn : null]} autoComplete="country" maxLength={80} />
+          {hints.length ? (
+            <View style={st.hints}>
+              {hints.map((h) => <Pressable key={h} onPress={() => setCountry(h)} style={st.hint}><Text style={st.hintT}>{h}</Text></Pressable>)}
+            </View>
+          ) : country.trim() && !exact ? <Text style={st.small2}>Choose your country from the list as it appears.</Text> : null}
+          <Text style={st.small2}>City and country are required. Title and organization help members find you.</Text>
+        </>
+      ) : null}
       <TextInput value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={C.muted} style={st.input} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
       <View style={st.pwBox}>
         <TextInput value={pw} onChangeText={setPw} placeholder="Password (8 characters or more)" placeholderTextColor={C.muted} style={[st.input, st.pwInput]}
@@ -98,4 +125,9 @@ const st = StyleSheet.create({
   checkT: { flex: 1, fontFamily: F.body, fontSize: 14.5, lineHeight: 20, color: C.ink },
   link: { color: C.goldDeep, fontFamily: F.bodySemi, textDecorationLine: 'underline' },
   small: { fontFamily: F.body, fontSize: 13, color: C.muted, textAlign: 'center' },
+  small2: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: -4 },
+  okIn: { borderColor: C.gold },
+  hints: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -4 },
+  hint: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, borderWidth: 1, borderColor: C.earth, backgroundColor: C.paper },
+  hintT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
 });
