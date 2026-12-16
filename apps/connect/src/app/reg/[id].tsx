@@ -37,7 +37,7 @@ export default function RegDealScreen() {
   if (d === null) {
     return session
       ? <Empty title={t('This deal is no longer in the register')} line={t('It may have been updated by a Steward. Search Every deal to find it.')} action={<Btn label={t('Every deal')} onPress={() => router.replace('/register')} />} />
-      : <Empty title={t('Join to see every deal')} line={t('Join the Community, free, to see every deal of {n} nations.', { n: 195 })} action={<Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} />} />;
+      : <Empty title={t('Join to see every deal')} line={t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: 195 })} action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   }
   const name = nn(d.nation ?? d.nation_slug, iso2);
   const write = () => { if (needSignIn(!!session)) return; router.push(`/compose?deal=${encodeURIComponent(d.id)}`); };

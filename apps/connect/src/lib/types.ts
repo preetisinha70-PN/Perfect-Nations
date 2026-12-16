@@ -11,13 +11,16 @@ export type Member = {
   avatar_path: string | null;
   language: string;
   is_co_designer: boolean;
+  is_founding?: boolean;
+  is_verified_official?: boolean;
+  co_designer_since?: string | null;
   is_admin: boolean;
   posting_blocked_until: string | null;
   accepted_rules_at: string | null;
   email_notes?: string;
   created_at: string;
 };
-export type MemberLite = Pick<Member, 'id' | 'handle' | 'display_name' | 'headline' | 'institution' | 'avatar_path' | 'is_co_designer'>;
+export type MemberLite = Pick<Member, 'id' | 'handle' | 'display_name' | 'headline' | 'institution' | 'avatar_path' | 'is_co_designer' | 'is_founding' | 'is_verified_official'>;
 
 export type Wire = {
   id: string;
@@ -47,6 +50,7 @@ export type Post = {
   image_path: string | null;
   wire_id: string | null;
   deal_id?: string | null;
+  audience?: 'all' | 'co_designers';
   deal_title?: string | null;
   nation_slug: string | null;
   lang: string | null;

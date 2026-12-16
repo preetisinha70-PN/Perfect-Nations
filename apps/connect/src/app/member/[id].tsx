@@ -11,6 +11,8 @@ import { block, notice, report } from '../../lib/actions';
 import type { Photo, Member, Nation, NationLanguage, Post } from '../../lib/types';
 import { PostCard } from '../../components/PostCard';
 import { Avatar, Btn, Chip, Flag, Kicker, Loading, Sheet } from '../../components/ui';
+import { Badges } from '../../components/Badges';
+import { inviteCoDesigner, setVerifiedOfficial } from '../../lib/tiers';
 
 export default function MemberPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -66,13 +68,21 @@ export default function MemberPage() {
         <Text style={st.name}>{m.display_name}</Text>
         <Text style={st.sub}>{[m.headline, m.institution].filter(Boolean).join(' · ')}</Text>
         <Text style={st.handle}>@{m.handle}{m.country ? ` · ${m.country}` : ''}{m.role_kind ? ` · ${m.role_kind}` : ''}</Text>
-        {m.is_co_designer ? <Text style={st.co}>{'✦'} Co-Designer</Text> : null}
+        <Badges m={m} size="md" dark />
         {!self ? (
           <View style={st.acts}>
             {!conn ? <Btn small label="Connect" onPress={connect} /> : null}
             {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="line" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
             {conn?.status === 'pending' && conn.requester === id ? <Btn small label="Accept" onPress={accept} /> : null}
             {conn?.status === 'accepted' || me?.is_admin ? <Btn small kind="gold" label="Message" onPress={message} /> : null}
+            {(me?.is_co_designer || me?.is_admin) && !m.is_co_designer ? (
+              <Btn small kind="gold" label={me?.is_admin ? 'Make Co-Designer' : 'Invite as Co-Designer'} onPress={async () => {
+                const { data, error } = await inviteCoDesigner(m.id);
+                if (error) return notice('Not sent', error.message);
+                if (data === 'approved') { setM({ ...m, is_co_designer: true }); notice(`${m.display_name} is now a Co-Designer`); }
+                else notice('Invitation sent', 'Perfect Nations will review it, and you will both hear when it is decided.');
+              }} />
+            ) : null}
             <Btn small kind="line" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />
           </View>
         ) : <Btn small label="Edit profile" onPress={() => router.push('/edit-profile')} style={{ marginTop: 10 }} />}
@@ -106,6 +116,7 @@ export default function MemberPage() {
         ...(me?.is_admin && !self ? [
           { label: 'Pause posting for 30 days (admin)', danger: true, onPress: async () => { await supabase.rpc('set_member_block', { member: m.id, until: new Date(Date.now() + 30 * 86400000).toISOString(), reason: 'admin' }); notice('Posting paused for 30 days'); } },
           { label: 'Lift any pause (admin)', onPress: async () => { await supabase.rpc('set_member_block', { member: m.id, until: null }); notice('Pause lifted'); } },
+          { label: m.is_verified_official ? 'Remove Verified official (admin)' : 'Mark as Verified official (admin)', onPress: async () => { const v = !m.is_verified_official; const { error } = await setVerifiedOfficial(m.id, v); if (error) return notice('Not saved', error.message); setM({ ...m, is_verified_official: v }); } },
         ] : []),
       ]} />
     </ScrollView>

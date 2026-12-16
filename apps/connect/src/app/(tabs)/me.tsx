@@ -8,6 +8,7 @@ import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import { notice } from '../../lib/actions';
 import { Avatar, Btn, Empty, Sheet } from '../../components/ui';
+import { Badges } from '../../components/Badges';
 import { PhotoGrid } from '../../components/Photos';
 import { fetchMemberPhotos } from '../../lib/data';
 import type { Photo } from '../../lib/types';
@@ -53,7 +54,7 @@ export default function Me() {
         <Avatar m={me} size={84} />
         <Text style={st.name}>{me?.display_name}</Text>
         <Text style={st.sub}>{[me?.headline, me?.institution].filter(Boolean).join(' · ') || `@${me?.handle}`}</Text>
-        {me?.is_co_designer ? <Text style={st.co}>{'✦'} Co-Designer</Text> : null}
+        <Badges m={me} size="md" />
         <Btn small kind="gold" label="Edit profile" onPress={() => router.push('/edit-profile')} style={{ marginTop: 10 }} />
       </View>
       <View style={st.stats}>
@@ -78,6 +79,7 @@ export default function Me() {
         {row('mail-outline', 'Email notifications', () => router.push('/email-settings'))}
         {row('people-outline', 'Connections and requests', () => router.push('/connections'), counts.req)}
         {row('search-outline', 'Find members', () => router.push('/people'))}
+        {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
       </View>

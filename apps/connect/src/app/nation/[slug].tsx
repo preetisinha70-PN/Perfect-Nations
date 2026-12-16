@@ -7,6 +7,7 @@ import { C, F, ago } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import { fetchPosts, fetchWire, nations, translateTexts } from '../../lib/data';
+import { CoRoom } from '../../components/CoRoom';
 import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
@@ -142,6 +143,8 @@ export default function NationPage() {
         <PostCard key={p.id} p={local && p.lang !== l?.lang ? { ...p, body: t(p.body), body_en: null, lang: null } : p}
           meId={session?.user.id} isAdmin={me?.is_admin} bySlug={maps?.bySlug} onGone={() => setPosts((o) => o.filter((x) => x.id !== p.id))} />
       )) : <Text style={st.none}>{t('No posts yet. Start the conversation.')}</Text>}
+
+      <CoRoom slug={slug} name={n.name} bySlug={maps?.bySlug} />
 
       {n.url ? <Btn label={t('Open the blueprint')} onPress={() => router.push(`/blueprint/${slug}`)} style={{ margin: 16 }} /> : null}
     </ScrollView>

@@ -46,8 +46,8 @@ export default function People() {
   };
 
   if (!session) {
-    return <Empty title={t('Meet the members')} line={t('Join the Community, free, to connect with officials, bankers and students in 195 nations.')}
-      action={<Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} />} />;
+    return <Empty title={t('Meet the members')} line={t('Join Perfect Nations, free, to connect with officials, bankers and students in 195 nations.')}
+      action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   }
   const set = (id: string, s: ConnState) => setStates((o) => new Map(o).set(id, s));
   const message = async (id: string) => {

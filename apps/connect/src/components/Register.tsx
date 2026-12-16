@@ -11,11 +11,15 @@ import type { NationLanguage } from '../lib/types';
 import { useT } from '../lib/lang';
 import { Btn, Chip, Empty, Loading, StdChip } from './ui';
 import { RegisterCard } from './RegisterCard';
+import { useAuth } from '../lib/auth';
+import { notice } from '../lib/actions';
+import { downloadRegister } from '../lib/tiers';
 
 const toggle = (a: string[], x: string) => (a.includes(x) ? a.filter((y) => y !== x) : [...a, x]);
 const PAGE = 30;
 
 export function Register({ header, nation, q0 }: { header?: React.ReactElement; nation?: string | null; q0?: string }) {
+  const { me } = useAuth();
   const t = useT();
   const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null, q: q0 ?? '' });
   const [text, setText] = useState(q0 ?? '');
@@ -86,16 +90,29 @@ export function Register({ header, nation, q0 }: { header?: React.ReactElement; 
           ))}
         </ScrollView>
       )}
-      <Text style={st.sum}>
-        {busy && rows === null ? t('Searching…') : t(total === 1 ? '1 deal' : '{n} deals', { n: total.toLocaleString('en-US') })}
-        {meaning ? ` · ${t('words and meaning')}` : ''}
-        {busy && rows !== null ? ` · ${t('searching…')}` : ''}
-      </Text>
+      <View style={st.sumRow}>
+        <Text style={[st.sum, { flex: 1 }]}>
+          {busy && rows === null ? t('Searching…') : t(total === 1 ? '1 deal' : '{n} deals', { n: total.toLocaleString('en-US') })}
+          {meaning ? ` · ${t('words and meaning')}` : ''}
+          {busy && rows !== null ? ` · ${t('searching…')}` : ''}
+        </Text>
+        {!visitor && total > 0 ? (
+          <Pressable style={st.dl} hitSlop={6} onPress={async () => {
+            if (!(me?.is_co_designer || me?.is_admin)) { router.push('/co-designer'); return; }
+            const r = await downloadRegister(p);
+            if (r.error === 'web') notice(t('Download on a computer'), t('Open app.perfectnations.com in a browser to download the spreadsheet.'));
+            else if (r.error) notice(t('Not downloaded'), r.error);
+          }}>
+            <Ionicons name={me?.is_co_designer || me?.is_admin ? 'download-outline' : 'lock-closed'} size={16} color={C.goldDeep} />
+            <Text style={st.dlT}>{t(me?.is_co_designer || me?.is_admin ? 'Download' : 'Download: Co-Designers')}</Text>
+          </Pressable>
+        ) : null}
+      </View>
       {visitor ? (
         <View style={st.join}>
           <Text style={st.joinH}>{t('You are seeing {a} of {b} deals.', { a: count!.preview, b: count!.deals.toLocaleString('en-US') })}</Text>
-          <Text style={st.joinL}>{t('Join the Community, free, to see every deal of {n} nations.', { n: count!.nations })}</Text>
-          <Btn small label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+          <Text style={st.joinL}>{t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: count!.nations })}</Text>
+          <Btn small label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
         </View>
       ) : null}
     </View>
@@ -120,6 +137,9 @@ export function Register({ header, nation, q0 }: { header?: React.ReactElement; 
 }
 
 const st = StyleSheet.create({
+  sumRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  dl: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, borderWidth: 1, borderColor: C.gold, marginRight: 12, marginTop: 12 },
+  dlT: { fontFamily: F.bodySemi, fontSize: 13, color: C.goldDeep },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 12, paddingHorizontal: 14, minHeight: 46, borderRadius: 23, backgroundColor: C.paper, borderWidth: 1.5, borderColor: C.earth },
   input: { flex: 1, fontFamily: F.bodyMed, fontSize: 15.5, color: C.ink, paddingVertical: 10 },
   row: { gap: 6, paddingHorizontal: 12, paddingTop: 10, alignItems: 'center' },

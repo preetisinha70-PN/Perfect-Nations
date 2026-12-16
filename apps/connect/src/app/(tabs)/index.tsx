@@ -143,7 +143,7 @@ export default function Feed() {
           <Text style={st.heroK}>{t('The deal flow of development finance')}</Text>
           <Text style={st.heroH}>{t('Every new deal for the nations, and the people who make them.')}</Text>
           <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
-          <Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+          <Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
         </View>
       ) : null}
       {!session ? <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} /> : null}

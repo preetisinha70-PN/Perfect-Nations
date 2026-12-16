@@ -107,8 +107,8 @@ function RightRail() {
       ) : (
         <View style={[st.box, { backgroundColor: C.earth }]}>
           <Text style={[st.boxH, { color: C.ivory }]}>{t('Meet the people behind the deals')}</Text>
-          <Text style={[st.boxL, { color: 'rgba(244,236,216,0.86)' }]}>{t('Join the Community, free, to connect with officials, bankers and students in 195 nations.')}</Text>
-          <Btn small label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+          <Text style={[st.boxL, { color: 'rgba(244,236,216,0.86)' }]}>{t('Join Perfect Nations, free, to connect with officials, bankers and students in 195 nations.')}</Text>
+          <Btn small label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
         </View>
       )}
       <View style={st.box}>

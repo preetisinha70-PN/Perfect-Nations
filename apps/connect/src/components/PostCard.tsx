@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, ago } from '../lib/theme';
 import type { Nation, Post } from '../lib/types';
+import { Badges } from './Badges';
 import { Avatar, Chip, Sheet, SheetItem } from './ui';
 import { Said } from './Said';
 import { block, needSignIn, notice, report } from '../lib/actions';
@@ -78,7 +79,10 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
           <Pressable onPress={() => a && router.push(`/member/${a.id}`)} style={st.who}>
             <Avatar m={a} size={42} />
             <View style={{ flex: 1 }}>
-              <Text style={st.name} numberOfLines={1}>{a?.display_name ?? 'Member'}{a?.is_co_designer ? '  ✦' : ''}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <Text style={[st.name, { flexShrink: 1 }]} numberOfLines={1}>{a?.display_name ?? 'Member'}</Text>
+                <Badges m={a} />
+              </View>
               <Text style={st.line} numberOfLines={1}>{[a?.headline, a?.institution].filter(Boolean).join(' · ') || `@${a?.handle ?? ''}`} {'·'} {ago(p.created_at)}</Text>
             </View>
           </Pressable>
@@ -98,8 +102,9 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
         </>
       )}
 
-      {!quick && (nation || p.wire_id || p.deal_id) ? (
+      {!quick && (nation || p.wire_id || p.deal_id || p.audience === 'co_designers') ? (
         <View style={st.tags}>
+          {p.audience === 'co_designers' ? <Chip label="Co-Designers’ room" tone="gold" /> : null}
           {nation ? <Chip label={nation.name} onPress={() => router.push(`/nation/${nation.slug}`)} /> : null}
           {p.wire_id ? <Chip label="On a deal" tone="gold" onPress={() => router.push(`/deal/${p.wire_id}`)} /> : null}
           {p.deal_id ? <Chip label={p.deal_title ? `On a deal: ${p.deal_title.length > 40 ? p.deal_title.slice(0, 40) + '…' : p.deal_title}` : 'On a deal'} tone="gold" onPress={() => router.push(`/reg/${p.deal_id}`)} /> : null}
@@ -130,10 +135,12 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
             </Pressable>
           </>
         )}
-        <Pressable style={st.act} onPress={() => setShare(true)} hitSlop={8}>
-          <Ionicons name="repeat" size={20} color={C.earth} />
-          <Text style={st.actT}>Repost</Text>
-        </Pressable>
+        {p.audience === 'co_designers' ? null : (
+          <Pressable style={st.act} onPress={() => setShare(true)} hitSlop={8}>
+            <Ionicons name="repeat" size={20} color={C.earth} />
+            <Text style={st.actT}>Repost</Text>
+          </Pressable>
+        )}
       </View>
       <Sheet open={menu} onClose={() => setMenu(false)} title="This post" items={items} />
       <Sheet open={share} onClose={() => setShare(false)} title="Repost" items={[

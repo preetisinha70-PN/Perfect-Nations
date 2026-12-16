@@ -17,7 +17,7 @@ import { PostCard } from '../../components/PostCard';
 import { visiblePhotos } from '../../components/Photos';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
 
-const VIEWS = ['Everyone', 'My connections'] as const;
+const VIEWS = ['Everyone', 'My connections', 'Co-Designers'] as const;
 
 export default function Community() {
   const { session, me } = useAuth();
@@ -33,7 +33,7 @@ export default function Community() {
   const more = useRef({ busy: false, end: false });
 
   const authors = useCallback(async () => {
-    if (view === 'Everyone' || !session) return undefined;
+    if (view === 'Everyone' || view === 'Co-Designers' || !session) return undefined;
     if (!circle.current) circle.current = (await myConnections(session.user.id)).filter((c) => c.status === 'accepted').map((c) => c.other.id);
     return circle.current;
   }, [view, session]);
@@ -43,14 +43,14 @@ export default function Community() {
 
   const load = useCallback(async () => {
     if (!session) { setLoading(false); return; }
-    const [ps, n] = await Promise.all([fetchPosts({ size: 20, authors: await authors() }), nations()]);
+    const [ps, n] = await Promise.all([fetchPosts({ size: 20, authors: await authors(), audience: view === 'Co-Designers' ? 'co_designers' : 'all' }), nations()]);
     setBySlug(n.bySlug);
     setPosts(ps);
     more.current = { busy: false, end: false };
     setLiked(await fetchMyPostLikes(session.user.id, ps.map((p) => p.id)));
     setLoading(false);
     loadStories();
-  }, [session, authors, loadStories]);
+  }, [session, authors, loadStories, view]);
   useEffect(() => { setLoading(true); load(); }, [load]);
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export default function Community() {
   const loadMore = async () => {
     if (!session || more.current.busy || more.current.end || !posts.length) return;
     more.current.busy = true;
-    const ps = await fetchPosts({ before: posts[posts.length - 1].created_at, size: 20, authors: await authors() });
+    const ps = await fetchPosts({ before: posts[posts.length - 1].created_at, size: 20, authors: await authors(), audience: view === 'Co-Designers' ? 'co_designers' : 'all' });
     if (!ps.length) more.current.end = true;
     setPosts((o) => [...o, ...ps.filter((p) => !o.some((x) => x.id === p.id))]);
     const l = await fetchMyPostLikes(session.user.id, ps.map((p) => p.id));
@@ -96,7 +96,7 @@ export default function Community() {
           <Text style={st.heroK}>The Perfect Nations community</Text>
           <Text style={st.heroH}>Updates, photos and lessons from the people who finance development.</Text>
           <Text style={st.heroL}>Members share what they see in the field, from new schools and clinics to the deals that build them.</Text>
-          <Btn label="Join the Community" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+          <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
         </View>
       </View>
     );
@@ -125,7 +125,7 @@ export default function Community() {
           </View>
           <PeopleStrip />
           <View style={st.seg}>
-            {VIEWS.map((v) => (
+            {VIEWS.filter((v) => v !== 'Co-Designers' || me?.is_co_designer || me?.is_admin).map((v) => (
               <Pressable key={v} onPress={() => { circle.current = null; setView(v); }} style={[st.segB, view === v && st.segOn]}>
                 <Text style={[st.segT, view === v && st.segTOn]}>{v}</Text>
               </Pressable>

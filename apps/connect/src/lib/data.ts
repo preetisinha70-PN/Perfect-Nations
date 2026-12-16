@@ -2,7 +2,7 @@
 import { supabase } from './supabase';
 import type { DealNote, Nation, NationLanguage, NoteLite, Photo, Post, Story, Wire, WireActivity } from './types';
 
-export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer';
+export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer, is_founding, is_verified_official';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
 
 // The address of a photo in the post-photos bucket.
@@ -46,8 +46,9 @@ export async function fetchMyPostLikes(memberId: string, ids: string[]): Promise
   return new Set((data ?? []).map((r: { post_id: string }) => r.post_id));
 }
 
-export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; deal?: string; author?: string; authors?: string[]; size?: number } = {}): Promise<Post[]> {
-  let q = supabase.from('posts').select(POST_SELECT).eq('is_hidden', false).order('created_at', { ascending: false }).limit(opts.size ?? 20);
+export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; deal?: string; author?: string; authors?: string[]; size?: number; audience?: 'all' | 'co_designers' } = {}): Promise<Post[]> {
+  // Everyone's posts by default; the Co-Designers' room (audience co_designers) only when asked for, and only for Co-Designers.
+  let q = supabase.from('posts').select(POST_SELECT).eq('is_hidden', false).eq('audience', opts.audience ?? 'all').order('created_at', { ascending: false }).limit(opts.size ?? 20);
   if (opts.before) q = q.lt('created_at', opts.before);
   if (opts.nation) q = q.eq('nation_slug', opts.nation);
   if (opts.wire) q = q.eq('wire_id', opts.wire);

@@ -18,7 +18,8 @@ import { Btn, Chip, Kicker } from '../components/ui';
 
 export default function Compose() {
   const { session, me } = useAuth();
-  const params = useLocalSearchParams<{ nation?: string; wire?: string; deal?: string; photos?: string; repost?: string }>();
+  const params = useLocalSearchParams<{ nation?: string; wire?: string; deal?: string; photos?: string; repost?: string; audience?: string }>();
+  const [audience, setAudience] = useState<'all' | 'co_designers'>(params.audience === 'co_designers' ? 'co_designers' : 'all');
   const [body, setBody] = useState('');
   const [nation, setNation] = useState<{ slug: string; name: string } | null>(null);
   const [wire, setWire] = useState<Wire | null>(null);
@@ -80,7 +81,7 @@ export default function Compose() {
     if (!session || (!body.trim() && !photos.length && !orig)) return;
     setBusy(true);
     const { data, error } = await supabase.from('posts')
-      .insert({ author_id: session.user.id, body: body.trim(), nation_slug: nation?.slug ?? null, wire_id: wire?.id ?? null, deal_id: deal?.id ?? null, repost_of: orig?.id ?? null })
+      .insert({ author_id: session.user.id, body: body.trim(), nation_slug: nation?.slug ?? null, wire_id: wire?.id ?? null, deal_id: deal?.id ?? null, repost_of: orig?.id ?? null, audience: orig ? 'all' : audience })
       .select('id, is_hidden, hidden_reason').single();
     if (error) { setBusy(false); return notice('Not posted', /row-level security/i.test(error.message) ? 'Posting is paused for this account, or the Community Rules have not been accepted yet.' : error.message); }
     if (data.is_hidden) { setBusy(false); return notice('Not published', `This post was not published because ${REASON_WORDS[data.hidden_reason ?? ''] ?? 'it broke the Community Rules'}. It counts as a strike: three in 30 days pause posting for 30 days.`); }
@@ -128,6 +129,15 @@ export default function Compose() {
         <Ionicons name="images-outline" size={22} color={C.earth} />
         <Text style={st.addT}>{photos.length ? `Add more photos (${photos.length} of 10)` : 'Add photos'}</Text>
       </Pressable>
+      {(me?.is_co_designer || me?.is_admin) && !orig ? (
+        <View style={{ gap: 6 }}>
+          <Kicker>Who sees it</Kicker>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            <Chip label="Everyone" tone={audience === 'all' ? 'gold' : undefined} onPress={() => setAudience('all')} />
+            <Chip label="Co-Designers only" tone={audience === 'co_designers' ? 'gold' : undefined} onPress={() => setAudience('co_designers')} />
+          </View>
+        </View>
+      ) : null}
       {(nation || wire || deal) ? (
         <View style={{ gap: 6 }}>
           <Kicker>About</Kicker>

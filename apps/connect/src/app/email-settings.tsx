@@ -26,7 +26,7 @@ export default function EmailSettings() {
     supabase.from('members').select('email_notes').eq('id', session.user.id).maybeSingle()
       .then(({ data }) => setV((data as { email_notes: string } | null)?.email_notes ?? 'instant'));
   }, [session]);
-  if (!session) return <Empty title={t('Email notifications')} line={t('Join the Community to choose your email notifications.')} action={<Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} />} />;
+  if (!session) return <Empty title={t('Email notifications')} line={t('Join Perfect Nations to choose your email notifications.')} action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   const pick = async (k: string) => {
     const before = v;
     setV(k);

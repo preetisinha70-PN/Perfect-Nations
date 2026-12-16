@@ -1,4 +1,4 @@
-// Join (new Community members) or sign in (members who have joined). New members give their name, their city and
+// Join Perfect Nations (new members) or sign in (members who have joined). New members give their name, their city and
 // country (required), their title and organization (optional), and accept the Community Rules.
 import React, { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -10,6 +10,7 @@ import { supabase } from '../lib/supabase';
 import { notice } from '../lib/actions';
 import { Btn } from '../components/ui';
 import { nations } from '../lib/data';
+import { TierLines } from '../components/TierLines';
 
 export default function SignIn() {
   const [mode, setMode] = useState<'join' | 'in'>('join');
@@ -66,8 +67,9 @@ export default function SignIn() {
   return (
     <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }} keyboardShouldPersistTaps="handled">
       <Text style={st.k}>Perfect Nations</Text>
-      <Text style={st.h}>{mode === 'join' ? 'Join the Perfect Nations Community.' : 'Welcome back.'}</Text>
-      <Text style={st.lead}>{mode === 'join' ? 'Joining is for new Community members. Already a member? Tap Sign in.' : 'For Community members who have already joined. New here? Tap New member.'}</Text>
+      <Text style={st.h}>{mode === 'join' ? 'Join Perfect Nations.' : 'Welcome back.'}</Text>
+      <Text style={st.lead}>{mode === 'join' ? 'Joining is for new members, and free. Already a member? Tap Sign in.' : 'For members who have already joined. New here? Tap New member.'}</Text>
+      {mode === 'join' ? <View style={st.tiers}><TierLines /></View> : null}
       <View style={st.tabs}>
         <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>New member</Text></Pressable>
         <Pressable onPress={() => setMode('in')} style={[st.tab, mode === 'in' && st.tabOn]}><Text style={[st.tabT, mode === 'in' && st.tabTOn]}>Sign in</Text></Pressable>
@@ -101,7 +103,7 @@ export default function SignIn() {
           <Text style={st.checkT}>I accept the <Text style={st.link} onPress={() => router.push('/rules')}>Community Rules</Text>: no gibberish, spam, scams, harassment, hate, threats or sexual content. Breaking them pauses posting.</Text>
         </Pressable>
       ) : null}
-      <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join the Community' : 'Sign in'} onPress={go} disabled={!ok || busy} />
+      <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join Perfect Nations' : 'Sign in'} onPress={go} disabled={!ok || busy} />
       <Text style={st.small}>Membership is free. Your email is never shown to other members.</Text>
     </ScrollView>
   );
@@ -125,6 +127,7 @@ const st = StyleSheet.create({
   checkT: { flex: 1, fontFamily: F.body, fontSize: 14.5, lineHeight: 20, color: C.ink },
   link: { color: C.goldDeep, fontFamily: F.bodySemi, textDecorationLine: 'underline' },
   small: { fontFamily: F.body, fontSize: 13, color: C.muted, textAlign: 'center' },
+  tiers: { padding: 12, borderRadius: 14, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper },
   small2: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: -4 },
   okIn: { borderColor: C.gold },
   hints: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -4 },
