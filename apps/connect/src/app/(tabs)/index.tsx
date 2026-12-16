@@ -1,0 +1,162 @@
+// Deals: the home feed. New development finance deals from the Capital Wire, with search by words, meaning and topics.
+// What members share (words and photos) is on the Community tab.
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { C, F } from '../../lib/theme';
+import { useAuth } from '../../lib/auth';
+import { supabase } from '../../lib/supabase';
+import { EMPTY_SEARCH, fetchActivity, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
+import type { Found, SearchParams, Topic } from '../../lib/data';
+import { needSignIn, toggleWireLike } from '../../lib/actions';
+import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
+import { DealCard } from '../../components/DealCard';
+import { Btn, Empty, Loading } from '../../components/ui';
+import { SearchPanel } from '../../components/SearchPanel';
+
+type Row = { key: string; w: Wire; how?: string };
+
+export default function Feed() {
+  const { session } = useAuth();
+  const [wires, setWires] = useState<Wire[]>([]);
+  const [act, setAct] = useState<Record<string, WireActivity>>({});
+  const [notes, setNotes] = useState<Record<string, NoteLite>>({});
+  const [sp, setSp] = useState<SearchParams>(EMPTY_SEARCH);
+  const [text, setText] = useState('');
+  const [found, setFound] = useState<Found[] | null>(null);
+  const [meaning, setMeaning] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const ticket = useRef(0);
+  const [wl, setWl] = useState<Set<string>>(new Set());
+  const [maps, setMaps] = useState<{ byName: Map<string, Nation>; bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const more = useRef({ busy: false, end: false });
+
+  const enrich = useCallback(async (ws: Wire[]) => {
+    fetchNotes(ws.map((w) => w.id)).then((n) => setNotes((o) => ({ ...o, ...n })));
+    if (!session) return;
+    const ids = ws.map((w) => w.id);
+    const [a, l] = await Promise.all([fetchActivity(ids), fetchMyWireLikes(session.user.id, ids)]);
+    setAct((o) => ({ ...o, ...a }));
+    setWl((o) => new Set([...o, ...l]));
+  }, [session]);
+
+  const load = useCallback(async () => {
+    const [ws, n] = await Promise.all([fetchWire(0, 20), nations()]);
+    setMaps(n);
+    setWires(ws);
+    more.current = { busy: false, end: false };
+    await enrich(ws);
+    setLoading(false);
+  }, [session, enrich]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const reloadTopics = useCallback(() => { if (session) fetchTopics().then(setTopics); else setTopics([]); }, [session]);
+  useEffect(() => { reloadTopics(); }, [reloadTopics]);
+
+  // Typing settles for a quarter of a second before the search runs.
+  useEffect(() => {
+    const t = setTimeout(() => setSp((o) => (o.q === text ? o : { ...o, q: text })), 250);
+    return () => clearTimeout(t);
+  }, [text]);
+
+  // Words and topic buttons answer at once; deals found by meaning follow a moment later.
+  useEffect(() => {
+    const my = ++ticket.current;
+    if (!searchActive(sp)) { setFound(null); setMeaning(false); setBusy(false); return; }
+    setBusy(true);
+    (async () => {
+      const quick = await searchDeals(sp, false);
+      if (my !== ticket.current) return;
+      setFound(quick.found);
+      setMeaning(false);
+      enrich(quick.found.map((f) => f.w));
+      if (sp.q.trim().length >= 3) {
+        const deep = await searchDeals(sp, true);
+        if (my !== ticket.current) return;
+        if (deep.meaning) { setFound(deep.found); setMeaning(true); enrich(deep.found.map((f) => f.w)); }
+      }
+      if (my === ticket.current) setBusy(false);
+    })();
+  }, [sp, enrich]);
+
+  const loadMore = async () => {
+    if (more.current.busy || more.current.end) return;
+    more.current.busy = true;
+    const ws = await fetchWire(wires.length, 20);
+    if (!ws.length) more.current.end = true;
+    setWires((o) => [...o, ...ws.filter((w) => !o.some((x) => x.id === w.id))]);
+    await enrich(ws);
+    more.current.busy = false;
+  };
+
+  const rows: Row[] = useMemo(
+    () => (found ? found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how })) : wires.map((w) => ({ key: 'w' + w.id, w }))),
+    [wires, found],
+  );
+
+  const likeWire = async (w: Wire) => {
+    if (needSignIn(!!session)) return;
+    const liked = wl.has(w.id);
+    setWl((o) => { const n = new Set(o); liked ? n.delete(w.id) : n.add(w.id); return n; });
+    setAct((o) => ({ ...o, [w.id]: { ...(o[w.id] ?? { wire_id: w.id, likes: 0, room_messages: 0, posts: 0 }), likes: Math.max(0, (o[w.id]?.likes ?? 0) + (liked ? -1 : 1)) } }));
+    await toggleWireLike(session!.user.id, w.id, liked);
+  };
+  if (loading) return <Loading />;
+  return (
+    <FlatList
+      data={rows}
+      keyExtractor={(r) => r.key}
+      contentContainerStyle={{ paddingBottom: 28 }}
+      onEndReached={found ? undefined : loadMore}
+      keyboardShouldPersistTaps="handled"
+      onEndReachedThreshold={0.6}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.earth} />}
+      ListHeaderComponent={
+        <View>
+          {!session ? (
+            <View style={st.hero}>
+              <Text style={st.heroK}>The deal flow of development finance</Text>
+              <Text style={st.heroH}>Every new deal for the nations, and the people who make them.</Text>
+              <Text style={st.heroL}>Follow nations, talk in each deal room, connect with the people behind the deals.</Text>
+              <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+            </View>
+          ) : null}
+          <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
+            count={found ? found.length : null} meaning={meaning} busy={busy} />
+        </View>
+      }
+      ListEmptyComponent={
+        found ? <Empty title="No deals match yet" line="Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives." /> : <Empty title="No deals yet" />
+      }
+      renderItem={({ item }) => (
+        <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
+      )}
+    />
+  );
+}
+
+const st = StyleSheet.create({
+  hero: { backgroundColor: C.earth, padding: 18, paddingBottom: 20 },
+  heroK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
+  heroH: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.ivory, marginTop: 6 },
+  heroL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: 'rgba(244,236,216,0.86)', marginTop: 8 },
+  compose: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', margin: 12, marginBottom: 0, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold },
+  composeT: { fontFamily: F.bodyMed, fontSize: 15.5, color: C.muted, flex: 1 },
+  seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
+  segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },
+  segOn: { backgroundColor: C.earth, borderColor: C.earth },
+  segT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  segTOn: { color: C.gold },
+  stds: { gap: 6, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 2 },
+  all: { paddingHorizontal: 12, minHeight: 28, borderRadius: 14, borderWidth: 1, borderColor: C.earth, justifyContent: 'center', backgroundColor: C.paper },
+  allOn: { backgroundColor: C.earth },
+  base: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.4, color: C.goldDeep, alignSelf: 'center', marginLeft: 4 },
+  allT: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth },
+  dot: { position: 'absolute', top: -5, right: -8, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  dotT: { fontFamily: F.head, fontSize: 11, color: C.depth },
+});

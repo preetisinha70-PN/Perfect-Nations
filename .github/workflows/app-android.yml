@@ -1,0 +1,69 @@
+# Perfect Nations - the app for Android, as a test build anyone can install on a phone.
+# Builds apps/connect into an APK on GitHub's own machines (no Expo account needed) and publishes it on the
+# release "android-test", always at the same address:
+#   https://github.com/preetisinha70-PN/Perfect-Nations/releases/download/android-test/perfect-nations-test.apk
+# Signed with the standard React Native test key, so each new build installs over the last one and members
+# stay signed in. The Google Play version will be signed with its own upload key, made with the Play account.
+name: app-android
+on:
+  push:
+    branches: [main, app-connect-2026-12-15]
+    paths: ['apps/connect/**', '.github/workflows/app-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: app-android
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: apps/connect
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/connect/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install the app's packages
+        run: npm ci
+
+      - name: Write the native Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+          EXPO_NO_TELEMETRY: 1
+
+      - name: Number this build
+        run: |
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          grep -nE "versionCode|versionName|signingConfig" android/app/build.gradle
+
+      - name: Build the APK
+        working-directory: apps/connect/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
+
+      - name: Publish it on the android-test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk perfect-nations-test.apk
+          ls -la perfect-nations-test.apk
+          sha256sum perfect-nations-test.apk
+          gh release delete android-test --cleanup-tag --yes || true
+          gh release create android-test perfect-nations-test.apk --prerelease --target "${{ github.sha }}" \
+            --title "Perfect Nations app for Android, test build ${{ github.run_number }}" \
+            --notes "A test build of the Perfect Nations app for Android phones (64-bit), built from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Install: open this page on the phone, tap perfect-nations-test.apk, then Open, and allow Chrome to install apps if Android asks. Each new build installs over the last one."

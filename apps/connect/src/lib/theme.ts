@@ -1,0 +1,76 @@
+// Perfect Nations app: the design system. Earthrise grounds, ivory paper, gold only for what a member can act on.
+export const C = {
+  earth: '#0B3D45',
+  lagoon: '#0F4C5C',
+  depth: '#082A30',
+  ivory: '#F4ECD8',
+  paper: '#FFFCF2',
+  gold: '#E3C258',
+  goldDeep: '#7E5A0C',
+  terracotta: '#8A3A22',
+  ink: '#10262B',
+  muted: '#53676B',
+  line: 'rgba(11,61,69,0.14)',
+  danger: '#9B2C2C',
+};
+
+export const F = {
+  head: 'BarlowCondensed_700Bold',
+  headSemi: 'BarlowCondensed_600SemiBold',
+  body: 'BarlowSemiCondensed_400Regular',
+  bodyMed: 'BarlowSemiCondensed_500Medium',
+  bodySemi: 'BarlowSemiCondensed_600SemiBold',
+};
+
+export const STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood'];
+
+// One colour for each of the BASE standards (the basic standards of living for everyone), so a deal shows at a glance what it moves.
+export const STD_COLOR: Record<string, string> = {
+  Food: '#5E7D2B',
+  Water: '#1F6FA3',
+  Shelter: '#A4532C',
+  Energy: '#B26B00',
+  Education: '#5B4B9A',
+  Health: '#B03A4E',
+  Livelihood: '#0E7C6B',
+};
+export const STD_ICON: Record<string, string> = {
+  Food: 'nutrition', Water: 'water', Shelter: 'home', Energy: 'flash', Education: 'school', Health: 'medkit', Livelihood: 'briefcase',
+};
+// "Livelihoods" in a blueprint file is the same standard as "Livelihood".
+export const stdKey = (s?: string | null) => (s ? (STD_COLOR[s] ? s : s.replace(/s$/, '')) : '');
+export const stdColor = (s?: string | null, fallback: string = C.gold) => STD_COLOR[stdKey(s)] || fallback;
+export function tint(hex: string, a: number) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map((x) => x + x).join('') : h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+// Money figures as a headline writes them: "$2.3bn", "US$ 1.8 Billion", "100 millions $", "JPY 80B".
+const CUR = '(?:US\\$|A\\$|C\\$|R\\$|NZ\\$|HK\\$|S\\$|\\$|\u20ac|\u00a3|\u00a5|\u20b9|\u20a6|USD|EUR|GBP|JPY|CNY|RMB|KES|INR|NGN|ZAR|EGP|BRL|MXN|XOF|XAF|SDR|CHF)';
+const NUM = '\\d[\\d,.]*\\d|\\d';
+const SC = '(?:bn|billions?|milliards?|mn|millions?|millones|mil millones|trillions?|tn|crores?|[bmk])';
+const MONEY = new RegExp(`${CUR}\\s?(?:${NUM})(?:\\s?${SC}\\b)?|(?:${NUM})\\s?${SC}\\s?(?:de\\s)?(?:\\$|\u20ac|\u00a3|USD|EUR|dollars|d\u00f3lares|euros?)`, 'gi');
+export function moneyParts(text: string): { t: string; money: boolean }[] {
+  const out: { t: string; money: boolean }[] = [];
+  let last = 0;
+  for (const m of text.matchAll(MONEY)) {
+    const i = m.index ?? 0;
+    if (i > last) out.push({ t: text.slice(last, i), money: false });
+    out.push({ t: m[0], money: true });
+    last = i + m[0].length;
+  }
+  if (last < text.length) out.push({ t: text.slice(last), money: false });
+  return out;
+}
+
+export function ago(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
+  const s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+  if (s < 60) return 'now';
+  if (s < 3600) return Math.floor(s / 60) + ' min';
+  if (s < 86400) return Math.floor(s / 3600) + ' h';
+  if (s < 86400 * 7) return Math.floor(s / 86400) + ' d';
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: s > 86400 * 300 ? 'numeric' : undefined });
+}

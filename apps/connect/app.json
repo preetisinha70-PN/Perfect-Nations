@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Perfect Nations",
+    "slug": "perfect-nations-connect",
+    "scheme": "perfectnations",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#0B3D45",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.perfectnations.app"
+    },
+    "android": {
+      "package": "com.perfectnations.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B3D45",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "Perfect Nations",
+      "themeColor": "#0B3D45",
+      "backgroundColor": "#0B3D45"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B3D45",
+          "image": "./assets/icon.png",
+          "imageWidth": 160
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Perfect Nations uses your photos so that you can add them to your posts.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
