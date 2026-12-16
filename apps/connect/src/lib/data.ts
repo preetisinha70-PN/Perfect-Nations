@@ -46,11 +46,12 @@ export async function fetchMyPostLikes(memberId: string, ids: string[]): Promise
   return new Set((data ?? []).map((r: { post_id: string }) => r.post_id));
 }
 
-export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; author?: string; authors?: string[]; size?: number } = {}): Promise<Post[]> {
+export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; deal?: string; author?: string; authors?: string[]; size?: number } = {}): Promise<Post[]> {
   let q = supabase.from('posts').select(POST_SELECT).eq('is_hidden', false).order('created_at', { ascending: false }).limit(opts.size ?? 20);
   if (opts.before) q = q.lt('created_at', opts.before);
   if (opts.nation) q = q.eq('nation_slug', opts.nation);
   if (opts.wire) q = q.eq('wire_id', opts.wire);
+  if (opts.deal) q = q.eq('deal_id', opts.deal);
   if (opts.author) q = q.eq('author_id', opts.author);
   if (opts.authors) q = q.in('author_id', opts.authors.length ? opts.authors : ['00000000-0000-0000-0000-000000000000']);
   const { data } = await q;

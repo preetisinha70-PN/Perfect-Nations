@@ -53,6 +53,12 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  'Deals since March 2026: the news, term sheets and the Perfect Nations analysis.': { fr: 'Les opérations depuis mars 2026 : l’actualité, les fiches de termes et l’analyse de Perfect Nations.', es: 'Operaciones desde marzo de 2026: la noticia, las fichas de términos y el análisis de Perfect Nations.' },
+  'Every deal of 195 nations since 2006, from the capital instruments registers.': { fr: 'Toutes les opérations de 195 nations depuis 2006, tirées des registres des instruments de capital.', es: 'Todas las operaciones de 195 naciones desde 2006, de los registros de instrumentos de capital.' },
+  'Every deal in {x}': { fr: 'Toutes les opérations · {x}', es: 'Todas las operaciones · {x}' },
+  'This deal is no longer in the register': { fr: 'Cette opération ne figure plus au registre', es: 'Esta operación ya no figura en el registro' },
+  'It may have been updated by a Steward. Search Every deal to find it.': { fr: 'Elle a peut-être été mise à jour. Cherchez-la dans Toutes les opérations.', es: 'Puede que se haya actualizado. Búsquela en Todas las operaciones.' },
+  'Join to see every deal': { fr: 'Rejoignez la Communauté pour voir toutes les opérations', es: 'Únase para ver todas las operaciones' },
   'Members': { fr: 'Membres', es: 'Miembros' },
   'Find members': { fr: 'Trouver des membres', es: 'Buscar miembros' },
   'See all members': { fr: 'Voir tous les membres', es: 'Ver todos los miembros' },

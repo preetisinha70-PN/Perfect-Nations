@@ -1,5 +1,6 @@
 // One deal of a nation's capital instruments register: the nation, when, its status, the deal, the amount in gold,
-// who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source.
+// who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source; Write a post
+// to discuss it in the Community.
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -9,17 +10,20 @@ import { C, F, stdColor, tint } from '../lib/theme';
 import type { RegDeal } from '../lib/data';
 import { locale, useLang, useNationName, useT } from '../lib/lang';
 import { Chip, Flag, StdChip } from './ui';
+import { useAuth } from '../lib/auth';
+import { needSignIn } from '../lib/actions';
 
 const when = (d: RegDeal, loc: string) => {
   if (d.year && d.month) return new Date(Date.UTC(d.year, d.month - 1, 15)).toLocaleDateString(loc, { month: 'short', year: 'numeric' });
   return d.year ? String(d.year) : '';
 };
 
-export function RegisterCard({ d, iso2, tag }: { d: RegDeal; iso2?: string; tag?: string }) {
+export function RegisterCard({ d, iso2, tag, startOpen = false, noWrite = false }: { d: RegDeal; iso2?: string; tag?: string; startOpen?: boolean; noWrite?: boolean }) {
+  const { session } = useAuth();
   const t = useT();
   const nn = useNationName();
   const { lang } = useLang();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   const std = d.standards?.[0];
   const col = stdColor(std, C.lagoon);
   const funders = (d.funders?.length ? d.funders : d.named_parties) ?? [];
@@ -60,6 +64,12 @@ export function RegisterCard({ d, iso2, tag }: { d: RegDeal; iso2?: string; tag?
           <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={C.earth} />
           <Text style={st.actT}>{t(open ? 'Less' : 'More')}</Text>
         </View>
+        {noWrite ? null : (
+          <Pressable style={[st.act, { marginLeft: 18 }]} hitSlop={8} onPress={() => { if (needSignIn(!!session)) return; router.push(`/compose?deal=${encodeURIComponent(d.id)}`); }}>
+            <Ionicons name="create-outline" size={18} color={C.earth} />
+            <Text style={st.actT}>{t('Write a post')}</Text>
+          </Pressable>
+        )}
         {d.url ? (
           <Pressable style={[st.act, { marginLeft: 'auto' }]} onPress={() => WebBrowser.openBrowserAsync(d.url!)} hitSlop={8}>
             <Ionicons name="open-outline" size={18} color={C.earth} />

@@ -98,10 +98,11 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
         </>
       )}
 
-      {!quick && (nation || p.wire_id) ? (
+      {!quick && (nation || p.wire_id || p.deal_id) ? (
         <View style={st.tags}>
           {nation ? <Chip label={nation.name} onPress={() => router.push(`/nation/${nation.slug}`)} /> : null}
           {p.wire_id ? <Chip label="On a deal" tone="gold" onPress={() => router.push(`/deal/${p.wire_id}`)} /> : null}
+          {p.deal_id ? <Chip label={p.deal_title ? `On a deal: ${p.deal_title.length > 40 ? p.deal_title.slice(0, 40) + '…' : p.deal_title}` : 'On a deal'} tone="gold" onPress={() => router.push(`/reg/${p.deal_id}`)} /> : null}
         </View>
       ) : null}
 

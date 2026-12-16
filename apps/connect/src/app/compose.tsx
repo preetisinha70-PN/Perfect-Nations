@@ -18,10 +18,11 @@ import { Btn, Chip, Kicker } from '../components/ui';
 
 export default function Compose() {
   const { session, me } = useAuth();
-  const params = useLocalSearchParams<{ nation?: string; wire?: string; photos?: string; repost?: string }>();
+  const params = useLocalSearchParams<{ nation?: string; wire?: string; deal?: string; photos?: string; repost?: string }>();
   const [body, setBody] = useState('');
   const [nation, setNation] = useState<{ slug: string; name: string } | null>(null);
   const [wire, setWire] = useState<Wire | null>(null);
+  const [deal, setDeal] = useState<{ id: string; deal: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [photos, setPhotos] = useState<{ uri: string; width: number; height: number }[]>([]);
   const [orig, setOrig] = useState<Post | null>(null);
@@ -66,10 +67,11 @@ export default function Compose() {
     (async () => {
       if (params.nation) { const n = (await nations()).bySlug.get(params.nation); if (n) setNation({ slug: n.slug, name: n.name }); }
       if (params.wire) { const { data } = await supabase.from('capital_wire').select('*').eq('id', params.wire).maybeSingle(); setWire(data as Wire); }
+      if (params.deal) { const { data } = await supabase.from('deals').select('id, deal').eq('id', params.deal).maybeSingle(); setDeal(data as { id: string; deal: string } | null); }
       if (params.photos) pick();
       if (params.repost) { const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', params.repost).maybeSingle(); if (data) setOrig(data as unknown as Post); }
     })();
-  }, [session, params.nation, params.wire]);
+  }, [session, params.nation, params.wire, params.deal]);
 
   const needsRules = me && !me.accepted_rules_at;
   const paused = me?.posting_blocked_until && new Date(me.posting_blocked_until) > new Date();
@@ -78,7 +80,7 @@ export default function Compose() {
     if (!session || (!body.trim() && !photos.length && !orig)) return;
     setBusy(true);
     const { data, error } = await supabase.from('posts')
-      .insert({ author_id: session.user.id, body: body.trim(), nation_slug: nation?.slug ?? null, wire_id: wire?.id ?? null, repost_of: orig?.id ?? null })
+      .insert({ author_id: session.user.id, body: body.trim(), nation_slug: nation?.slug ?? null, wire_id: wire?.id ?? null, deal_id: deal?.id ?? null, repost_of: orig?.id ?? null })
       .select('id, is_hidden, hidden_reason').single();
     if (error) { setBusy(false); return notice('Not posted', /row-level security/i.test(error.message) ? 'Posting is paused for this account, or the Community Rules have not been accepted yet.' : error.message); }
     if (data.is_hidden) { setBusy(false); return notice('Not published', `This post was not published because ${REASON_WORDS[data.hidden_reason ?? ''] ?? 'it broke the Community Rules'}. It counts as a strike: three in 30 days pause posting for 30 days.`); }
@@ -126,12 +128,13 @@ export default function Compose() {
         <Ionicons name="images-outline" size={22} color={C.earth} />
         <Text style={st.addT}>{photos.length ? `Add more photos (${photos.length} of 10)` : 'Add photos'}</Text>
       </Pressable>
-      {(nation || wire) ? (
+      {(nation || wire || deal) ? (
         <View style={{ gap: 6 }}>
           <Kicker>About</Kicker>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {nation ? <Chip label={`${nation.name}  ✕`} onPress={() => setNation(null)} /> : null}
             {wire ? <Chip tone="gold" label={`${wire.title.slice(0, 48)}${wire.title.length > 48 ? '…' : ''}  ✕`} onPress={() => setWire(null)} /> : null}
+            {deal ? <Chip tone="gold" label={`${deal.deal.slice(0, 48)}${deal.deal.length > 48 ? '…' : ''}  ✕`} onPress={() => setDeal(null)} /> : null}
           </View>
         </View>
       ) : null}

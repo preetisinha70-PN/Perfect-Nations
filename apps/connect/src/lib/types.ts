@@ -44,6 +44,8 @@ export type Post = {
   body: string;
   image_path: string | null;
   wire_id: string | null;
+  deal_id?: string | null;
+  deal_title?: string | null;
   nation_slug: string | null;
   lang: string | null;
   body_en: string | null;

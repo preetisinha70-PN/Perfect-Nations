@@ -158,6 +158,7 @@ export default function Feed() {
           <Text style={[st.modeT, mode === 'all' && { color: C.gold }]}>{regN ? t('Every deal · {n}', { n: regN.toLocaleString('en-US') }) : t('Every deal')}</Text>
         </Pressable>
       </View>
+          <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006, from the capital instruments registers.')}</Text>
     </View>
   );
   if (mode === 'all') return <Register header={top} />;
@@ -199,6 +200,7 @@ const st = StyleSheet.create({
   mode: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 42, borderRadius: 21, borderWidth: 1.5, borderColor: C.earth, backgroundColor: C.paper },
   modeOn: { backgroundColor: C.earth },
   modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth },
+  modeLine: { fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
   seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
   segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },
   segOn: { backgroundColor: C.earth, borderColor: C.earth },
