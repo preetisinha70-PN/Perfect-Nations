@@ -232,9 +232,14 @@ export async function markStorySeen(storyId: string) {
 export type DealText = { wire_id: string; title: string | null; deal_type?: string | null; note?: Partial<DealNote> | null };
 export async function fetchDealText(ids: string[], lang: string): Promise<Record<string, DealText>> {
   if (!ids.length) return {};
-  const cols = lang === 'en' ? 'wire_id, title' : 'wire_id, title, deal_type, note';
-  const { data } = await supabase.from('deal_text').select(cols).eq('lang', lang).in('wire_id', ids);
+  // French and Spanish come with the English headline, shown while a translation is still on its way.
+  const cols = lang === 'en' ? 'wire_id, lang, title' : 'wire_id, lang, title, deal_type, note';
+  const { data } = await supabase.from('deal_text').select(cols).in('lang', lang === 'en' ? ['en'] : [lang, 'en']).in('wire_id', ids);
+  const rows = (data as unknown as (DealText & { lang: string })[]) ?? [];
+  const en: Record<string, string | null> = {};
+  rows.forEach((d) => { if (d.lang === 'en') en[d.wire_id] = d.title; });
   const out: Record<string, DealText> = {};
-  ((data as unknown as DealText[]) ?? []).forEach((d) => { out[d.wire_id] = d; });
+  rows.forEach((d) => { if (d.lang === lang) out[d.wire_id] = { ...d, title: d.title ?? en[d.wire_id] ?? null }; });
+  if (lang !== 'en') Object.keys(en).forEach((id) => { if (!out[id] && en[id]) out[id] = { wire_id: id, title: en[id] } as DealText; });
   return out;
 }
