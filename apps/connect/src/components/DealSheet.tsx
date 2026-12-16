@@ -188,7 +188,7 @@ const st = StyleSheet.create({
   sub: { fontFamily: F.head, fontSize: 19, color: C.earth, marginTop: 10 },
   p: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink, marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
-  postRow: { marginHorizontal: 12, marginTop: 14, alignItems: 'flex-start' },
+  postRow: { marginHorizontal: 12, marginTop: 16 },
   nationRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginHorizontal: 12, marginTop: 10 },
   view: { margin: 12, marginTop: 4, padding: 14, borderRadius: 14, backgroundColor: C.earth },
   viewK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', color: C.gold },

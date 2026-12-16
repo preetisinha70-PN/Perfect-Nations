@@ -1,7 +1,8 @@
-// A deal: the deal on top, the full term sheet and facts, where the nation stands, more deals there,
-// then the live discussion of everyone following it.
+// A deal: the deal on top, the full term sheet and facts, Write a post (posts go to the Community feed, linked to the
+// deal), the nation's blueprint and follow buttons, then more deals in the same nation. No chat on this page.
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { C, F } from '../../lib/theme';
 import { supabase } from '../../lib/supabase';
@@ -14,8 +15,7 @@ import { needSignIn, toggleWireLike } from '../../lib/actions';
 import type { DealNote, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { DealSheet } from '../../components/DealSheet';
-import { Room } from '../../components/Room';
-import { Btn, Kicker, Loading } from '../../components/ui';
+import { Loading } from '../../components/ui';
 
 export default function DealRoom() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -75,8 +75,9 @@ export default function DealRoom() {
   }, [id, session]);
 
   if (!w) return <Loading />;
-  const header = (
-    <View>
+  const write = () => { if (needSignIn(!!session)) return; router.push(`/compose?wire=${id}`); };
+  return (
+    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
       <DealCard w={w} note={note ?? undefined} text={text} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
         onLike={async () => {
           if (needSignIn(!!session)) return;
@@ -85,24 +86,33 @@ export default function DealRoom() {
           await toggleWireLike(session!.user.id, id, liked);
         }} />
       <DealSheet w={w} note={note} text={text} noteChecked={noteChecked} byName={maps?.byName} lang={maps?.lang}
-        post={<Btn small kind="line" label={t('Write a post about this deal')} onPress={() => { if (needSignIn(!!session)) return; router.push(`/compose?wire=${id}`); }} />}
+        post={
+          <Pressable onPress={write} style={({ pressed }) => [st.post, pressed && { opacity: 0.85 }]}>
+            <Ionicons name="create-outline" size={24} color={C.depth} />
+            <View style={{ flex: 1 }}>
+              <Text style={st.postT}>{t('Write a post about this deal')}</Text>
+              <Text style={st.postL}>{t('Your post appears in the Community feed, linked to this deal.')}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={C.depth} />
+          </Pressable>
+        }
         moreDeals={more.length ? (
           <View>
-            <Text style={st.h}>{t('More deals in {x}', { x: w.nations?.[0] ?? '' })}</Text>
+            <View style={st.divider}>
+              <Ionicons name="pulse-outline" size={22} color={C.gold} />
+              <Text style={st.dividerT}>{t('More deals in {x}', { x: w.nations?.[0] ?? '' })}</Text>
+            </View>
             {more.map((x) => <DealCard key={x.id} w={x} compact note={moreNotes[x.id]} text={moreTexts[x.id]} byName={maps?.byName} lang={maps?.lang} />)}
           </View>
         ) : null} />
-      <View style={st.roomHead}>
-        <Kicker style={{ color: C.goldDeep }}>{t('The deal room')}</Kicker>
-        <Text style={st.roomL}>{t('Ask who arranged it, what it finances and what comes next. Every message is checked and shown in English.')}</Text>
-      </View>
-    </View>
+    </ScrollView>
   );
-  return <Room table="room_messages" field="wire_id" value={id} header={header} emptyLine="No one has spoken yet. Open the discussion." />;
 }
 
 const st = StyleSheet.create({
-  h: { fontFamily: F.head, fontSize: 22, color: C.earth, marginHorizontal: 14, marginTop: 20 },
-  roomHead: { paddingHorizontal: 16, paddingTop: 22, paddingBottom: 6, marginTop: 14, borderTopWidth: 1, borderColor: C.line },
-  roomL: { fontFamily: F.body, fontSize: 14.5, color: C.muted, marginTop: 4, lineHeight: 20 },
+  post: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch', backgroundColor: C.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16 },
+  postT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.depth },
+  postL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.depth, marginTop: 1 },
+  divider: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 26, paddingHorizontal: 16, paddingVertical: 14, backgroundColor: C.earth, borderTopWidth: 4, borderColor: C.gold },
+  dividerT: { flex: 1, fontFamily: F.head, fontSize: 22, color: C.ivory },
 });

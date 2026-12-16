@@ -37,7 +37,7 @@ export default function Me() {
     })();
   }, [session]));
 
-  if (!session) return <Empty title="Your Perfect Nations" line="Join to follow nations, talk in deal rooms and connect with the people behind the deals." action={<Btn label="Join or sign in" onPress={() => router.push('/sign-in')} />} />;
+  if (!session) return <Empty title="Your Perfect Nations" line="Join to follow nations, discuss deals in the Community and connect with the people behind the deals." action={<Btn label="Join or sign in" onPress={() => router.push('/sign-in')} />} />;
   const paused = standing?.posting_blocked_until && new Date(standing.posting_blocked_until) > new Date();
   const row = (icon: keyof typeof Ionicons.glyphMap, label: string, onPress: () => void, badge?: number) => (
     <Pressable style={st.row} onPress={onPress}>

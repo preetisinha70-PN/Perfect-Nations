@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import { Stack, router } from 'expo-router';
 import type { ErrorBoundaryProps } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -49,6 +49,9 @@ export default function Root() {
     <LangProvider>
     <AuthProvider>
       <StatusBar style="light" />
+      {/* On a laptop or tablet the app sits in a centred column, so lines stay short enough to read. */}
+      <View style={Platform.OS === 'web' ? { flex: 1, backgroundColor: C.depth } : { flex: 1 }}>
+      <View style={Platform.OS === 'web' ? { flex: 1, width: '100%', maxWidth: 760, alignSelf: 'center', overflow: 'hidden' } : { flex: 1 }}>
       <Stack screenOptions={header}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: C.ivory } }} />
         <Stack.Screen name="deal/[id]" options={{ title: 'The deal' }} />
@@ -67,6 +70,8 @@ export default function Root() {
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
       </Stack>
+      </View>
+      </View>
     </AuthProvider>
     </LangProvider>
   );

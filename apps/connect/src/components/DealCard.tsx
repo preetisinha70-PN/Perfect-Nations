@@ -76,7 +76,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         {open ? null : (
           <Pressable style={st.act} onPress={() => router.push(`/deal/${w.id}`)} hitSlop={8}>
             <Ionicons name="document-text-outline" size={20} color={C.earth} />
-            <Text style={st.actT}>{act?.room_messages ? t('Deal · {n} talking', { n: act.room_messages }) : t('Full deal')}</Text>
+            <Text style={st.actT}>{act?.posts ? t(act.posts === 1 ? 'Full deal · 1 post' : 'Full deal · {n} posts', { n: act.posts }) : t('Full deal')}</Text>
           </Pressable>
         )}
         <Pressable style={[st.act, { marginLeft: 'auto' }]} onPress={() => WebBrowser.openBrowserAsync(w.url)} hitSlop={8}>
