@@ -10,6 +10,25 @@ import type { DealNote, Nation, NationLanguage, Wire } from '../lib/types';
 import type { DealText } from '../lib/data';
 import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Btn, Chip, Flag, Kicker, StdChip } from './ui';
+import { NATION_NAMES } from '../lib/nationNames';
+
+// The view analyses this deal alone (Preeti Sinha, 16 Dec 2026: "don't mention another nation where it could be done.
+// It would confuse the reader. Just analyze the current deal"): a sentence that names another nation where the deal
+// could be repeated is left out, in English, French or Spanish. A section headed "Could it work elsewhere" too.
+const CUE = /\b(could|would|might|may)\s+(also\s+)?(serve|work|suit|help|apply|be (used|repeated|copied|replicated))|\bsame (way|pairing|model|structure|approach|design)\b|\bnext\b|\bas well\b|pourrai(en)?t (servir|s.appliquer|convenir|aider)|m[eê]me (montage|mod[eè]le|fa[cç]on|mani[eè]re|sch[eé]ma)|podr[ií]a(n)? (servir|aplicarse|ayudar)|mism[oa] (modelo|esquema|forma|manera)/i;
+const ELSEWHERE = /elsewhere|ailleurs|otros? lugar|otra parte/i;
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function thisDealOnly(text: string | null | undefined, own: string[], all: string[]): string | null {
+  if (!text) return null;
+  const others = all.filter((n) => !own.includes(n)).sort((a, b) => b.length - a.length);
+  const kept = text.split(/(?<=[.!?])\s+/).filter((sentence) => {
+    let rest = sentence;
+    for (const o of own) rest = rest.replace(new RegExp(`(^|[^\\p{L}])${esc(o)}(?=$|[^\\p{L}])`, 'gu'), '$1');
+    const named = others.some((o) => new RegExp(`(^|[^\\p{L}])${esc(o)}(?=$|[^\\p{L}])`, 'u').test(rest));
+    return !(named && CUE.test(sentence));
+  });
+  return kept.join(' ').trim() || text;
+}
 
 export const longDate = (iso?: string | null, loc = 'en-GB') =>
   iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -55,7 +74,20 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
   // The nation this deal belongs to: the first with an open blueprint, or else the first listed.
   const known = (w.nations ?? []).map((n) => byName?.get(n)).filter((n): n is Nation => !!n);
   const home = known.find((n) => n.url) ?? known[0] ?? null;
-  const body = Array.isArray(note?.body) ? note!.body : note?.body ? String(note.body).split(/\n\n+/) : [];
+  // Every nation's name in the three languages, and this deal's own nations.
+  const allNames = [...(byName ? [...byName.keys()] : []), ...Object.values(NATION_NAMES).flat()];
+  const ownNames = (w.nations ?? []).flatMap((n) => {
+    const iso = byName?.get(n) ? lang?.get(byName.get(n)!.slug)?.iso2 : undefined;
+    return [n, ...(iso && NATION_NAMES[iso.toUpperCase()] ? NATION_NAMES[iso.toUpperCase()] : [])];
+  });
+  const view = thisDealOnly(note?.view, ownNames, allNames);
+  const advises = thisDealOnly(note?.advises, ownNames, allNames);
+  const rawBody = Array.isArray(note?.body) ? note!.body : note?.body ? String(note.body).split(/\n\n+/) : [];
+  let skip = false;
+  const body = rawBody.filter((para) => {
+    if (para.startsWith('## ')) skip = ELSEWHERE.test(para);
+    return !skip;
+  });
   return (
     <View>
       {note ? (
@@ -108,11 +140,11 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
             </View>
           ) : null}
 
-          {note.view || note.advises ? (
+          {view || advises ? (
             <View style={st.view}>
-              <Text style={st.viewK}>{t(note.advises ? 'What Perfect Nations advises' : 'The Perfect Nations view')}</Text>
-              <Text style={st.viewT}>{note.advises ?? note.view}</Text>
-              {note.advises && note.view ? <Text style={[st.viewT, { marginTop: 8 }]}>{note.view}</Text> : null}
+              <Text style={st.viewK}>{t(advises ? 'What Perfect Nations advises' : 'The Perfect Nations view')}</Text>
+              <Text style={st.viewT}>{advises ?? view}</Text>
+              {advises && view ? <Text style={[st.viewT, { marginTop: 8 }]}>{view}</Text> : null}
               {note.kick ? <Text style={st.kick}>{note.kick}</Text> : null}
             </View>
           ) : null}
