@@ -1,5 +1,9 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v24.3 EARTHRISE - 2026-12-12
+PERFECT NATIONS - CUSTOM HEADER - v24.4 EARTHRISE - 2026-12-16
+v24.4 (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Yes", to an Open the Community button in the site's menu
+  and homepage): the Perfect Nations app, at app.perfectnations.com, opens from the header. On a laptop a gold-edged
+  Community button sits in the bar before Sign in; in the menu, Open the Community leads the Join the community band;
+  on a phone the menu panel carries an Open the Community button above Subscribe free. Each opens the app in a new tab.
 v24.3 (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026, on the homepage Wire band: "In headline fix the R which is in
   a terrible position"): the theme raises every sup by half its size (position:relative; top:-.5em), on top of the
   raise the mark already has, so (R) still sat in the line above. Each sup.pn-reg now cancels that (top:0), on every page.
@@ -312,6 +316,24 @@ sup.pn-reg.pn-reg--b{ font-size:1em !important; vertical-align:baseline !importa
 }
 .pn-hd__signin:hover,.pn-hd__signin:focus-visible{ color:var(--pn-gold); border-color:var(--pn-gold); }
 .pn-hd__signin-t{ font-weight:inherit; }
+
+/* v24.4: the Community button (the app at app.perfectnations.com), on laptops in the bar, on phones in the menu panel */
+.pn-hd__app{ display:none; }
+@media (min-width:900px){
+  .pn-hd__app{
+    display:inline-flex; align-items:center; min-height:42px; padding:0 16px; margin-right:8px; border-radius:999px;
+    border:1px solid var(--pn-gold); color:var(--pn-gold);
+    font-family:var(--pn-head); font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; line-height:1;
+    transition:background .2s ease, color .2s ease;
+  }
+  .pn-hd__app:hover,.pn-hd__app:focus-visible{ background:var(--pn-gold); color:var(--pn-on-gold); }
+}
+.pn-hd__mapp{
+  text-align:center; padding:15px 22px; border-radius:999px; border:1.5px solid var(--pn-gold); color:var(--pn-gold);
+  font-family:var(--pn-head); font-size:14px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  transition:background .2s ease, color .2s ease;
+}
+.pn-hd__mapp:hover{ background:var(--pn-gold); color:var(--pn-on-gold); }
 
 /* optional bar items: add pn-hd--withcta or pn-hd--withcart to the header tag */
 .pn-hd__cta,
@@ -661,6 +683,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
     </a>
 
     <div class="pn-hd__right">
+      <a class="pn-hd__app" href="https://app.perfectnations.com/" target="_blank" rel="noopener">Community</a>
       <a class="pn-hd__signin" href="https://perfectnations.com/login/">Sign in</a>
       <a class="pn-hd__cta" href="https://perfectnations.com/subscribe/">Subscribe free</a>
       <a class="pn-hd__cart" href="https://perfectnations.com/cart/" aria-label="Cart">
@@ -711,6 +734,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         <div class="pn-hd__grp pn-hd__grp--join">
           <p class="pn-hd__gh" id="pn-hd-g6">Join the community</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g6">
+            <li><a href="https://app.perfectnations.com/" target="_blank" rel="noopener"><span class="pn-hd__gt">Open the Community<small>The app: every deal, the people behind them, the conversation</small></span></a></li>
             <li><a href="https://perfectnations.com/membership/"><span class="pn-hd__gt">Become a <span class="pn-hd__nw">Co-Designer</span><small>Membership: join by invitation, with no fees</small></span></a></li>
             <li><a class="pn-hd__signin-li" href="https://perfectnations.com/login/"><span class="pn-hd__gt"><b class="pn-hd__signin-t">Account</b><small>Sign in as an Observer or a Co-Designer</small></span></a></li>
             <li><a href="https://perfectnations.com/about/"><span class="pn-hd__gt">About<small>The Vision, the Mission and the Founder</small></span></a></li>
@@ -735,6 +759,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
           <ul class="pn-hd__res" id="pn-hd-res" role="listbox" aria-label="Results" hidden></ul>
         </div>
 
+        <a class="pn-hd__mapp" href="https://app.perfectnations.com/" target="_blank" rel="noopener">Open the Community</a>
         <a class="pn-hd__mcta" href="https://perfectnations.com/subscribe/">Subscribe free</a>
         <a class="pn-hd__mcart" href="https://perfectnations.com/cart/">View Cart<span class="pn-hd__mcartcount"></span></a>
       </div>
