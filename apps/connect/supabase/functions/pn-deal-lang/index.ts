@@ -2,7 +2,7 @@
 // Woken every minute by the database (private.lang_kick) while deals wait. Puts every headline into English (headlines
 // published in another language), and every headline, instrument and term sheet into French and Spanish, in
 // public.deal_text. Figures, amounts, dates and the names of institutions, programmes and places stay as in the
-// source, and a translation is saved only when its numbers match the source. Needs the secret ANTHROPIC_API_KEY.
+// source, and a translation is saved only when its figures match the source. Needs the secret ANTHROPIC_API_KEY.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -39,10 +39,39 @@ type Row = { wire_id: string; lang: string; src_hash: string; src: { title?: str
 
 const now = () => new Date().toISOString();
 
-// Every number in a translation must match the source: the same numbers, as many times (59.5 and 59,5 match; 59.7
-// does not). A translation that fails this check is never saved.
-const digits = (o: unknown) => (JSON.stringify(o ?? "").match(/\d+/g) ?? []).map((d) => String(parseInt(d, 10))).sort().join(",");
-const fits = (src: unknown, out: unknown) => !!out && typeof out === "object" && digits(src) === digits(out);
+// Every figure in a translation must match the source. Amounts with a scale word are compared by value, so 1.5 billion
+// matches "1.500 millones" and "1,5 milliard" (the way each language writes it), and every other number by its digits
+// (59.5 matches 59,5; 59.7 never matches). A translation that fails this check is never saved.
+const SCALES: Record<string, [RegExp, number][]> = {
+  en: [[/^(billions?|bn|b)$/i, 1e9], [/^(millions?|mn|m)$/i, 1e6]],
+  fr: [[/^milliards?$/i, 1e9], [/^billions?$/i, 1e12], [/^(millions?|mn|m)$/i, 1e6], [/^(mds?|md)$/i, 1e9]],
+  es: [[/^mil millones$/i, 1e9], [/^(billones|bill[o\u00f3]n)$/i, 1e12], [/^(millones|mill[o\u00f3]n|mn|m)$/i, 1e6], [/^(billions?|bn)$/i, 1e9]],
+};
+const AMOUNT = /(\d{1,3}(?:[ \u00a0\u202f.,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)\s?(mil millones|milliards?|billones|bill[o\u00f3]n|billions?|millones|mill[o\u00f3]n|millions?|mds?|bn|mn|b|m)(?![\p{L}\p{N}])/giu;
+function toNumber(s: string): number {
+  s = s.replace(/[ \u00a0\u202f]/g, "");
+  const dots = (s.match(/\./g) || []).length, commas = (s.match(/,/g) || []).length;
+  if (dots && commas) { const dec = s.lastIndexOf(".") > s.lastIndexOf(",") ? "." : ","; return Number(s.split(dec === "." ? "," : ".").join("").replace(",", ".")); }
+  const sep = dots ? "." : commas ? "," : "";
+  if (!sep) return Number(s);
+  const parts = s.split(sep);
+  if (parts.length > 2 || parts[parts.length - 1].length === 3) return Number(parts.join(""));
+  return Number(parts.join("."));
+}
+function figures(o: unknown, lang: string): string {
+  const out: string[] = [];
+  const text = JSON.stringify(o ?? "").replace(AMOUNT, (m: string, num: string, word: string) => {
+    const sc = (SCALES[lang] ?? SCALES.en).find(([re]) => re.test(word.trim()));
+    if (!sc) return m;
+    out.push("A" + Math.round(toNumber(num) * sc[1]));
+    return " ";
+  });
+  for (const d of text.match(/\d+/g) ?? []) out.push(String(parseInt(d, 10)));
+  return out.sort().join(",");
+}
+// The source of French and Spanish is English. A headline put into English may come from any of the three languages.
+const same = (src: unknown, srcLangs: string[], out: unknown, lang: string) => srcLangs.some((l) => figures(src, l) === figures(out, lang));
+const fits = (src: unknown, out: unknown, lang: string) => !!out && typeof out === "object" && same(src, ["en"], out, lang);
 
 // French or Spanish for a few deals. A deal whose answer fails the check is tried again alone; if it fails again it is
 // saved with only its headline and instrument (if their numbers match), and the app shows the published term sheet.
@@ -65,8 +94,8 @@ async function foreign(part: Row[]): Promise<number> {
       // Failed: keep the headline and instrument if their numbers match, and show the published term sheet. Marked
       // with the source hash, so the deal is tried again only when its source changes.
       wire_id: r.wire_id, lang, src_hash: `failed:${r.src_hash}`,
-      title: part0 && typeof part0.title === "string" && digits(part0.title) === digits(r.src.title) ? part0.title : null,
-      deal_type: part0 && typeof part0.deal_type === "string" && digits(part0.deal_type) === digits(r.src.deal_type) ? part0.deal_type : null,
+      title: part0 && typeof part0.title === "string" && same(r.src.title, ["en"], part0.title, lang) ? part0.title : null,
+      deal_type: part0 && typeof part0.deal_type === "string" && same(r.src.deal_type, ["en"], part0.deal_type, lang) ? part0.deal_type : null,
       note: null, updated_at: now(),
     };
     const { error } = await sb.from("deal_text").upsert(row);
@@ -78,10 +107,10 @@ async function foreign(part: Row[]): Promise<number> {
   for (let i = 0; i < part.length; i++) {
     const r = part[i];
     let o = out[i];
-    if (!fits(r.src, o)) {
+    if (!fits(r.src, o, lang)) {
       try { o = (await ask4([r], 8000))[0]; } catch (e) { o = null; console.error(`${lang} ${r.wire_id}`, String(e).slice(0, 200)); }
-      if (!fits(r.src, o)) {
-        const a = digits(r.src).split(","), b = digits(o).split(",");
+      if (!fits(r.src, o, lang)) {
+        const a = figures(r.src, "en").split(","), b = figures(o, lang).split(",");
         const less = (x: string[], y: string[]) => { const z = [...y]; return x.filter((v) => { const k = z.indexOf(v); if (k < 0) return true; z.splice(k, 1); return false; }); };
         console.error(`${lang} ${r.wire_id}: numbers lost [${less(a, b).join(" ")}] added [${less(b, a).join(" ")}]`);
         await save(r, null, o ?? out[i]);
@@ -111,7 +140,7 @@ Deno.serve(async () => {
           en.map((r) => r.src.title ?? ""), { type: "string" }, 4000,
         );
         if (out.length !== en.length) return json({ error: "English answer did not match", done });
-        const up = en.map((r, i) => ({ wire_id: r.wire_id, lang: "en", src_hash: r.src_hash, title: typeof out[i] === "string" && (out[i] as string).trim() && digits(out[i]) === digits(r.src.title) ? out[i] : r.src.title, updated_at: now() }));
+        const up = en.map((r, i) => ({ wire_id: r.wire_id, lang: "en", src_hash: r.src_hash, title: typeof out[i] === "string" && (out[i] as string).trim() && same(r.src.title, ["en", "fr", "es"], out[i], "en") ? out[i] : r.src.title, updated_at: now() }));
         const { error: e2 } = await sb.from("deal_text").upsert(up);
         if (e2) return json({ error: e2.message, done });
         done += up.length;
