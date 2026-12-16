@@ -30,6 +30,7 @@ function LeftNav() {
     { icon: 'trending-up', label: 'Deals', go: () => router.navigate('/'), on: path === '/' },
     { icon: 'albums-outline', label: 'Every deal', go: () => router.navigate('/register'), on: path === '/register' },
     { icon: 'people', label: 'Community', go: () => router.navigate('/community'), on: path === '/community' },
+    { icon: 'person-add-outline', label: 'Members', go: () => router.navigate('/people'), on: path === '/people' },
     { icon: 'earth', label: 'Nations', go: () => router.navigate('/nations'), on: path === '/nations' },
     { icon: 'chatbubbles', label: 'Messages', go: () => router.navigate('/messages'), on: path === '/messages' },
     { icon: 'notifications-outline', label: 'Notifications', go: () => router.navigate('/notifications'), on: path === '/notifications' },
@@ -101,6 +102,7 @@ function RightRail() {
               )}
             </View>
           )) : <Text style={st.boxL}>{t('As members join and follow nations, people you may know appear here.')}</Text>}
+          <Pressable onPress={() => router.push('/people')} hitSlop={6} style={{ marginTop: 10 }}><Text style={st.pWhy}>{t('See all members')} ›</Text></Pressable>
         </View>
       ) : (
         <View style={[st.box, { backgroundColor: C.earth }]}>

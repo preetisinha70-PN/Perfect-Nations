@@ -9,6 +9,7 @@ import { supabase } from '../../lib/supabase';
 import { fetchMyPostLikes, fetchPosts, fetchStories, nations, POST_SELECT, withExtras } from '../../lib/data';
 import type { StoryGroup } from '../../lib/data';
 import { StoriesRow } from '../../components/Stories';
+import { PeopleStrip } from '../../components/PeopleStrip';
 import { myConnections } from '../../lib/people';
 import { togglePostLike } from '../../lib/actions';
 import type { Nation, Post } from '../../lib/types';
@@ -122,6 +123,7 @@ export default function Community() {
               <Ionicons name="images" size={22} color={C.depth} />
             </Pressable>
           </View>
+          <PeopleStrip />
           <View style={st.seg}>
             {VIEWS.map((v) => (
               <Pressable key={v} onPress={() => { circle.current = null; setView(v); }} style={[st.segB, view === v && st.segOn]}>

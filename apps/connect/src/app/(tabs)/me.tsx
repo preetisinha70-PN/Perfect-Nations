@@ -76,6 +76,7 @@ export default function Me() {
       <View style={st.list}>
         {row('notifications-outline', 'Notifications', () => router.push('/notifications'), counts.notes)}
         {row('people-outline', 'Connections and requests', () => router.push('/connections'), counts.req)}
+        {row('search-outline', 'Find members', () => router.push('/people'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
       </View>
