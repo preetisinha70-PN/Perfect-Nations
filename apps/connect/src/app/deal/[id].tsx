@@ -9,7 +9,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { fetchActivity, fetchDealText, fetchMyWireLikes, fetchNote, fetchNotes, fetchWire, nations } from '../../lib/data';
 import type { DealText } from '../../lib/data';
-import { useLang, useT } from '../../lib/lang';
+import { useLang, useNationName, useT } from '../../lib/lang';
 import { useNavigation } from 'expo-router';
 import { needSignIn, toggleWireLike } from '../../lib/actions';
 import type { DealNote, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
@@ -22,6 +22,7 @@ export default function DealRoom() {
   const { session } = useAuth();
   const { lang } = useLang();
   const t = useT();
+  const nn = useNationName();
   const nav = useNavigation();
   const [text, setText] = useState<DealText | undefined>();
   const [moreTexts, setMoreTexts] = useState<Record<string, DealText>>({});
@@ -100,7 +101,7 @@ export default function DealRoom() {
           <View>
             <View style={st.divider}>
               <Ionicons name="pulse-outline" size={22} color={C.gold} />
-              <Text style={st.dividerT}>{t('More deals in {x}', { x: w.nations?.[0] ?? '' })}</Text>
+              <Text style={st.dividerT}>{t('More deals in {x}', { x: nn(w.nations?.[0] ?? '', (() => { const f = maps?.byName.get(w.nations?.[0] ?? ''); return f ? maps?.lang.get(f.slug)?.iso2 : undefined; })()) })}</Text>
             </View>
             {more.map((x) => <DealCard key={x.id} w={x} compact note={moreNotes[x.id]} text={moreTexts[x.id]} byName={maps?.byName} lang={maps?.lang} />)}
           </View>

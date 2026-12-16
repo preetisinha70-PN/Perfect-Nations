@@ -8,7 +8,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { C, F, stdColor, tint } from '../lib/theme';
 import type { DealNote, Nation, NationLanguage, Wire } from '../lib/types';
 import type { DealText } from '../lib/data';
-import { locale, useLang, useT } from '../lib/lang';
+import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Btn, Chip, Flag, Kicker, StdChip } from './ui';
 
 export const longDate = (iso?: string | null, loc = 'en-GB') =>
@@ -45,6 +45,8 @@ type Props = {
 
 export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals, post, text }: Props) {
   const t = useT();
+  const dt = useDealType();
+  const nn = useNationName();
   const { lang: L } = useLang();
   // In French or Spanish, the term sheet's words come translated; figures and sources stay as published.
   const tn = (text?.note ?? null) as Partial<DealNote> | null;
@@ -131,7 +133,7 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
 
       <View style={[st.box, st.pad]}>
         <Kicker>{t('The facts')}</Kicker>
-        <Row k={t('Instrument')}>{text?.deal_type ?? w.deal_type}</Row>
+        <Row k={t('Instrument')}>{dt(w.deal_type, text?.deal_type)}</Row>
         {w.standard ? <Row k={t('BASE standard')}><View style={{ flexDirection: 'row' }}><StdChip s={w.standard} small /></View></Row> : null}
         {w.agency ? <Row k={t('Announced by')}>{w.agency}</Row> : null}
         {w.place ? <Row k={t('Where')}>{w.place}</Row> : null}
@@ -140,7 +142,8 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
             <View style={st.chips}>
               {w.nations.map((n) => {
                 const nat = byName?.get(n);
-                return <Chip key={n} label={n} left={<Flag iso2={nat ? lang?.get(nat.slug)?.iso2 : undefined} size={16} />} onPress={nat ? () => router.push(`/nation/${nat.slug}`) : undefined} />;
+                const iso2 = nat ? lang?.get(nat.slug)?.iso2 : undefined;
+                return <Chip key={n} label={nn(n, iso2)} left={<Flag iso2={iso2} size={16} />} onPress={nat ? () => router.push(`/nation/${nat.slug}`) : undefined} />;
               })}
             </View>
           </Row>
@@ -162,8 +165,8 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
 
       {home ? (
         <View style={st.nationRow}>
-          {home.url ? <Btn small label={t('Open the {x} blueprint', { x: home.name })} onPress={() => router.push(`/blueprint/${home.slug}`)} /> : null}
-          <Btn small kind="line" label={t('Follow {x}', { x: home.name })} onPress={() => router.push(`/nation/${home.slug}`)} />
+          {home.url ? <Btn small label={t('Open the {x} blueprint', { x: nn(home.name, lang?.get(home.slug)?.iso2) })} onPress={() => router.push(`/blueprint/${home.slug}`)} /> : null}
+          <Btn small kind="line" label={t('Follow {x}', { x: nn(home.name, lang?.get(home.slug)?.iso2) })} onPress={() => router.push(`/nation/${home.slug}`)} />
         </View>
       ) : null}
 

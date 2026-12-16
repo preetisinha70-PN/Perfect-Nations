@@ -95,7 +95,7 @@ export default function Community() {
           <Text style={st.heroK}>The Perfect Nations community</Text>
           <Text style={st.heroH}>Updates, photos and lessons from the people who finance development.</Text>
           <Text style={st.heroL}>Members share what they see in the field, from new schools and clinics to the deals that build them.</Text>
-          <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+          <Btn label="Join the Community" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
         </View>
       </View>
     );

@@ -1,6 +1,7 @@
 // The language of the deals: English, French or Spanish, chosen on the Deals tab and kept on the phone.
 // Deal headlines and term sheets come translated from public.deal_text; the words of the app come from DICT below.
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { NATION_NAMES } from './nationNames';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type Lang = 'en' | 'fr' | 'es';
@@ -31,9 +32,72 @@ export function useT() {
     return out;
   };
 }
+// An instrument in the chosen language: the checked list first, then the deal's own translation, then English.
+export function useDealType() {
+  const t = useT();
+  return (type: string | null | undefined, translated?: string | null) => {
+    if (!type) return translated ?? '';
+    const known = t(type);
+    return known !== type ? known : translated ?? type;
+  };
+}
+// A nation's name in the chosen language, by its two-letter code (English names stay as published).
+export function useNationName() {
+  const { lang } = useLang();
+  return (name: string, iso2?: string | null) => {
+    if (lang === 'en' || !iso2) return name;
+    const n = NATION_NAMES[iso2.toUpperCase()];
+    return n ? n[lang === 'fr' ? 0 : 1] : name;
+  };
+}
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  // The instruments, translated once and checked (the AI translation is used only for a new instrument).
+  'Development bank loan': { fr: 'Prêt de banque de développement', es: 'Préstamo de banco de desarrollo' },
+  'Development bank financing': { fr: 'Financement de banque de développement', es: 'Financiación de banco de desarrollo' },
+  'Development bank grant': { fr: 'Don de banque de développement', es: 'Donación de banco de desarrollo' },
+  'Development bank facility': { fr: 'Facilité de banque de développement', es: 'Facilidad de banco de desarrollo' },
+  'Eurobond': { fr: 'Euro-obligation', es: 'Eurobono' },
+  'Guarantee': { fr: 'Garantie', es: 'Garantía' },
+  'IMF programme': { fr: 'Programme du FMI', es: 'Programa del FMI' },
+  'Sukuk': { fr: 'Sukuk', es: 'Sukuk' },
+  'Liability management': { fr: 'Gestion du passif', es: 'Gestión de pasivos' },
+  'Results-based finance': { fr: 'Financement axé sur les résultats', es: 'Financiación basada en resultados' },
+  'Green bond': { fr: 'Obligation verte', es: 'Bono verde' },
+  'Catastrophe bond': { fr: 'Obligation catastrophe', es: 'Bono catastrófico' },
+  'Project finance': { fr: 'Financement de projet', es: 'Financiación de proyectos' },
+  'Blended finance': { fr: 'Financement mixte', es: 'Financiación combinada' },
+  'Contingent credit': { fr: 'Crédit conditionnel', es: 'Crédito contingente' },
+  'Forest fund': { fr: 'Fonds forestier', es: 'Fondo forestal' },
+  'Bilateral loan': { fr: 'Prêt bilatéral', es: 'Préstamo bilateral' },
+  'Local-currency bond': { fr: 'Obligation en monnaie locale', es: 'Bono en moneda local' },
+  'Sustainability bond': { fr: 'Obligation durable', es: 'Bono sostenible' },
+  'EU loan': { fr: 'Prêt de l’UE', es: 'Préstamo de la UE' },
+  'Syndicated loan': { fr: 'Prêt syndiqué', es: 'Préstamo sindicado' },
+  'Parametric insurance': { fr: 'Assurance paramétrique', es: 'Seguro paramétrico' },
+  'Budget support': { fr: 'Appui budgétaire', es: 'Apoyo presupuestario' },
+  'Private equity fund': { fr: 'Fonds de capital-investissement', es: 'Fondo de capital privado' },
+  'Equity investment': { fr: 'Prise de participation', es: 'Inversión en capital' },
+  'Panda bond': { fr: 'Obligation panda', es: 'Bono panda' },
+  'Currency hedge': { fr: 'Couverture de change', es: 'Cobertura cambiaria' },
+  'Tokenised bond': { fr: 'Obligation tokenisée', es: 'Bono tokenizado' },
+  'Tokenised note': { fr: 'Titre tokenisé', es: 'Título tokenizado' },
+  'Social bond': { fr: 'Obligation sociale', es: 'Bono social' },
+  'Biodiversity bond': { fr: 'Obligation biodiversité', es: 'Bono de biodiversidad' },
+  'Quasi-sovereign bond': { fr: 'Obligation quasi souveraine', es: 'Bono cuasisoberano' },
+  'Securitisation': { fr: 'Titrisation', es: 'Titulización' },
+  'Climate fund grant': { fr: 'Don d’un fonds climatique', es: 'Donación de un fondo climático' },
+  'EU growth facility': { fr: 'Facilité de croissance de l’UE', es: 'Facilidad de crecimiento de la UE' },
+  'Debt-for-development swap': { fr: 'Échange de dette contre développement', es: 'Canje de deuda por desarrollo' },
+  'Municipal bond': { fr: 'Obligation municipale', es: 'Bono municipal' },
+  'Credit insurance': { fr: 'Assurance-crédit', es: 'Seguro de crédito' },
+  'EU recovery funds': { fr: 'Fonds de relance de l’UE', es: 'Fondos de recuperación de la UE' },
+  'Pooled bond': { fr: 'Obligation groupée', es: 'Bono agrupado' },
+  'Venture capital fund': { fr: 'Fonds de capital-risque', es: 'Fondo de capital riesgo' },
+  'Debt-for-nature swap': { fr: 'Échange de dette contre nature', es: 'Canje de deuda por naturaleza' },
+  'Transition bond': { fr: 'Obligation de transition', es: 'Bono de transición' },
+  'Currency swap': { fr: 'Swap de devises', es: 'Swap de divisas' },
   // The BASE standards and the regions
   Food: { fr: 'Alimentation', es: 'Alimentación' },
   Water: { fr: 'Eau', es: 'Agua' },
@@ -63,7 +127,7 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'The deal flow of development finance': { fr: 'Le flux des financements du développement', es: 'El flujo de la financiación del desarrollo' },
   'Every new deal for the nations, and the people who make them.': { fr: 'Chaque nouvelle opération pour les nations, et les personnes qui les réalisent.', es: 'Cada nueva operación para las naciones, y las personas que las hacen posibles.' },
   'Follow nations, discuss every deal in the Community, connect with the people behind the deals.': { fr: 'Suivez les nations, discutez de chaque opération dans la Communauté, rencontrez les personnes derrière les opérations.', es: 'Siga a las naciones, comente cada operación en la Comunidad y conecte con las personas detrás de cada operación.' },
-  'Join Perfect Nations': { fr: 'Rejoindre Perfect Nations', es: 'Unirse a Perfect Nations' },
+  'Join the Community': { fr: 'Rejoindre la Communauté', es: 'Unirse a la Comunidad' },
   'Deals in': { fr: 'Opérations en', es: 'Operaciones en' },
   'No deals match yet': { fr: 'Aucune opération ne correspond pour l’instant', es: 'Todavía no hay operaciones que coincidan' },
   'Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives.': { fr: 'Essayez moins de mots ou moins de thèmes, ou enregistrez ce thème pour être prévenu de la prochaine opération.', es: 'Pruebe con menos palabras o menos temas, o guarde este tema para recibir un aviso cuando llegue una operación.' },
@@ -112,9 +176,9 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Read the report at {x}': { fr: 'Lire l’article sur {x}', es: 'Leer la noticia en {x}' },
   'Where {x} stands': { fr: 'Où en est {x}', es: 'Dónde está {x}' },
   'Furthest from reach': { fr: 'Le plus loin d’être atteint', es: 'Lo más lejos de alcanzarse' },
-  'Open the {x} blueprint': { fr: 'Ouvrir le plan de {x}', es: 'Abrir el plan de {x}' },
+  'Open the {x} blueprint': { fr: 'Ouvrir le plan · {x}', es: 'Abrir el plan de {x}' },
   'Follow {x}': { fr: 'Suivre {x}', es: 'Seguir a {x}' },
-  'More deals in {x}': { fr: 'Autres opérations en {x}', es: 'Más operaciones en {x}' },
+  'More deals in {x}': { fr: 'Autres opérations · {x}', es: 'Más operaciones en {x}' },
   'Write a post about this deal': { fr: 'Publier sur cette opération', es: 'Publicar sobre esta operación' },
   'Your post appears in the Community feed, linked to this deal.': { fr: 'Votre publication paraît dans le fil de la Communauté, liée à cette opération.', es: 'Su publicación aparece en el muro de la Comunidad, vinculada a esta operación.' },
   'Headlines and term sheets in {x} arrive within the hour for new deals.': { fr: 'Les titres et les fiches en {x} arrivent dans l’heure pour les nouvelles opérations.', es: 'Los titulares y las fichas en {x} llegan en menos de una hora para las nuevas operaciones.' },

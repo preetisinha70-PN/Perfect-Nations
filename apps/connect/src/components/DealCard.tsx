@@ -8,7 +8,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { C, F, ago, stdColor, tint } from '../lib/theme';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import type { DealText } from '../lib/data';
-import { useT } from '../lib/lang';
+import { useDealType, useNationName, useT } from '../lib/lang';
 import { Chip, Flag, MoneyText, StdChip } from './ui';
 
 type Props = {
@@ -28,6 +28,8 @@ type Props = {
 
 export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text }: Props) {
   const t = useT();
+  const dt = useDealType();
+  const nn = useNationName();
   const head = title ?? text?.title ?? w.title;
   const translated = !title && !!text?.title && text.title !== w.title;
   const caption = (text?.note?.caption as string | undefined) ?? note?.caption;
@@ -40,7 +42,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       <View style={[st.band, { backgroundColor: col }]} />
       <View style={[st.head, { backgroundColor: tint(col, 0.07) }]}>
         <View style={st.top}>
-          <Text style={[st.type, { color: kick }]} numberOfLines={1}>{text?.deal_type ?? w.deal_type}</Text>
+          <Text style={[st.type, { color: kick }]} numberOfLines={1}>{dt(w.deal_type, text?.deal_type)}</Text>
           {w.sovereign ? <Chip label={t('Nation-led')} tone="gold" /> : null}
           {tag ? <Text style={st.tag}>{t(tag)}</Text> : translated ? <Text style={st.tag}>{t('Translated')}</Text> : null}
           <Text style={st.date}>{ago(w.published_on)}</Text>
@@ -61,8 +63,9 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         {w.standard ? <StdChip s={w.standard} /> : null}
         {nations.map((n) => {
           const nat = byName?.get(n);
+          const iso2 = nat ? lang?.get(nat.slug)?.iso2 : undefined;
           return (
-            <Chip key={n} label={n} left={<Flag iso2={nat ? lang?.get(nat.slug)?.iso2 : undefined} size={16} />}
+            <Chip key={n} label={nn(n, iso2)} left={<Flag iso2={iso2} size={16} />}
               onPress={nat ? () => router.push(`/nation/${nat.slug}`) : undefined} />
           );
         })}

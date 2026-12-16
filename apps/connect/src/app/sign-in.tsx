@@ -1,4 +1,5 @@
-// Join or sign in. New members give their name and accept the Community Rules.
+// Join (new Community members) or sign in (members who have joined). New members give their name and accept the
+// Community Rules.
 import React, { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
@@ -51,9 +52,10 @@ export default function SignIn() {
   return (
     <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }} keyboardShouldPersistTaps="handled">
       <Text style={st.k}>Perfect Nations</Text>
-      <Text style={st.h}>{mode === 'join' ? 'The people behind the deals for the nations.' : 'Welcome back.'}</Text>
+      <Text style={st.h}>{mode === 'join' ? 'Join the Perfect Nations Community.' : 'Welcome back.'}</Text>
+      <Text style={st.lead}>{mode === 'join' ? 'Joining is for new Community members. Already a member? Tap Sign in.' : 'For Community members who have already joined. New here? Tap New member.'}</Text>
       <View style={st.tabs}>
-        <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>Join</Text></Pressable>
+        <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>New member</Text></Pressable>
         <Pressable onPress={() => setMode('in')} style={[st.tab, mode === 'in' && st.tabOn]}><Text style={[st.tabT, mode === 'in' && st.tabTOn]}>Sign in</Text></Pressable>
       </View>
       {mode === 'join' ? <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} /> : null}
@@ -65,7 +67,7 @@ export default function SignIn() {
           <Text style={st.checkT}>I accept the <Text style={st.link} onPress={() => router.push('/rules')}>Community Rules</Text>: no gibberish, spam, scams, harassment, hate, threats or sexual content. Breaking them pauses posting.</Text>
         </Pressable>
       ) : null}
-      <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join' : 'Sign in'} onPress={go} disabled={!ok || busy} />
+      <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join the Community' : 'Sign in'} onPress={go} disabled={!ok || busy} />
       <Text style={st.small}>Membership is free. Your email is never shown to other members.</Text>
     </ScrollView>
   );
@@ -74,6 +76,7 @@ export default function SignIn() {
 const st = StyleSheet.create({
   k: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.8, textTransform: 'uppercase', color: C.terracotta },
   h: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.earth },
+  lead: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: C.ink, marginTop: -4 },
   l: { fontFamily: F.body, fontSize: 16, lineHeight: 22, color: C.ink },
   tabs: { flexDirection: 'row', gap: 8, marginVertical: 4 },
   tab: { flex: 1, minHeight: 40, borderRadius: 20, borderWidth: 1, borderColor: C.earth, alignItems: 'center', justifyContent: 'center' },
