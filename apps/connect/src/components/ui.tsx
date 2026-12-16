@@ -4,6 +4,7 @@ import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, TextStyle, View,
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, STD_ICON, moneyParts, stdColor, stdKey } from '../lib/theme';
+import { useT } from '../lib/lang';
 import { flagUrl } from '../lib/data';
 import type { MemberLite } from '../lib/types';
 
@@ -45,12 +46,13 @@ export function MoneyText({ text, style, numberOfLines }: { text: string; style?
 
 // One of the BASE standards, in its own colour.
 export function StdChip({ s: std, on = true, onPress, small }: { s: string; on?: boolean; onPress?: () => void; small?: boolean }) {
+  const t = useT();
   const col = stdColor(std, C.earth);
   return (
     <Pressable onPress={onPress} disabled={!onPress} hitSlop={4}
       style={[s.chip, { backgroundColor: on ? col : C.paper, borderColor: col, gap: 5 }, small && { minHeight: 28, paddingHorizontal: 9 }]}>
       {STD_ICON[stdKey(std)] ? <Ionicons name={STD_ICON[stdKey(std)] as any} size={small ? 13 : 15} color={on ? C.paper : col} /> : null}
-      <Text style={[s.chipT, { color: on ? C.paper : col }, small && { fontSize: 13 }]} numberOfLines={1}>{std}</Text>
+      <Text style={[s.chipT, { color: on ? C.paper : col }, small && { fontSize: 13 }]} numberOfLines={1}>{t(std)}</Text>
     </Pressable>
   );
 }

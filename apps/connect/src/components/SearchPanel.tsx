@@ -9,6 +9,7 @@ import { REGIONS, dealTypes, deleteTopic, saveTopic, searchActive, setTopicAlert
 import type { SearchParams, Topic } from '../lib/data';
 import { notice } from '../lib/actions';
 import { Btn, Chip, Kicker, Sheet, StdChip } from './ui';
+import { useT } from '../lib/lang';
 
 type Props = {
   sp: SearchParams;
@@ -30,6 +31,7 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
   const [saving, setSaving] = useState(false);
   const [menu, setMenu] = useState<Topic | null>(null);
   const [types, setTypes] = useState<string[]>([]);
+  const tt = useT();
   const active = searchActive(sp);
   const extra = sp.regions.length + sp.types.length + (sp.capital ? 1 : 0) + (sp.nation_led ? 1 : 0);
 
@@ -48,7 +50,7 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
         <TextInput
           value={text}
           onChangeText={setText}
-          placeholder="Search deals: a nation, an instrument, an idea"
+          placeholder={tt('Search deals: a nation, an instrument, an idea')}
           placeholderTextColor={C.muted}
           style={st.input}
           returnKeyType="search"
@@ -61,7 +63,7 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
 
       {signedIn && topics.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
-          <Text style={st.lab}>YOUR TOPICS</Text>
+          <Text style={st.lab}>{tt('YOUR TOPICS')}</Text>
           {topics.map((t) => (
             <Pressable key={t.id} onPress={() => apply(t)} onLongPress={() => setMenu(t)} delayLongPress={350} style={st.topic}>
               <Ionicons name={t.alerts ? 'notifications' : 'bookmark'} size={13} color={C.goldDeep} />
@@ -74,34 +76,34 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
         <Pressable onPress={clearAll} style={[st.all, !active && st.allOn]}>
-          <Text style={[st.allT, !active && { color: C.gold }]}>All deals</Text>
+          <Text style={[st.allT, !active && { color: C.gold }]}>{tt('All deals')}</Text>
         </Pressable>
         <Text style={st.lab}>BASE</Text>
         {STANDARDS.map((s) => <StdChip key={s} s={s} on={sp.standards.includes(s)} onPress={() => setSp({ ...sp, standards: toggle(sp.standards, s) })} />)}
         <Pressable onPress={() => setMore(true)} style={[st.all, extra ? st.allOn : null, { flexDirection: 'row', alignItems: 'center', gap: 5 }]}>
           <Ionicons name="options-outline" size={15} color={extra ? C.gold : C.earth} />
-          <Text style={[st.allT, extra ? { color: C.gold } : null]}>{extra ? `More topics · ${extra}` : 'More topics'}</Text>
+          <Text style={[st.allT, extra ? { color: C.gold } : null]}>{extra ? tt('More topics · {n}', { n: extra }) : tt('More topics')}</Text>
         </Pressable>
       </ScrollView>
 
       {extra ? (
         <View style={st.wrap}>
-          {sp.regions.map((r) => <Chip key={r} label={`${r}  ×`} tone="earth" onPress={() => setSp({ ...sp, regions: toggle(sp.regions, r) })} />)}
+          {sp.regions.map((r) => <Chip key={r} label={`${tt(r)}  ×`} tone="earth" onPress={() => setSp({ ...sp, regions: toggle(sp.regions, r) })} />)}
           {sp.types.map((r) => <Chip key={r} label={`${r}  ×`} tone="earth" onPress={() => setSp({ ...sp, types: toggle(sp.types, r) })} />)}
-          {sp.capital ? <Chip label={`${sp.capital === 'public' ? 'Public' : 'Private'} capital  ×`} tone="earth" onPress={() => setSp({ ...sp, capital: null })} /> : null}
-          {sp.nation_led ? <Chip label="Nation-led  ×" tone="gold" onPress={() => setSp({ ...sp, nation_led: false })} /> : null}
+          {sp.capital ? <Chip label={`${tt(sp.capital === 'public' ? 'Public capital' : 'Private capital')}  ×`} tone="earth" onPress={() => setSp({ ...sp, capital: null })} /> : null}
+          {sp.nation_led ? <Chip label={`${tt('Nation-led')}  ×`} tone="gold" onPress={() => setSp({ ...sp, nation_led: false })} /> : null}
         </View>
       ) : null}
 
       {active ? (
         <View style={st.sum}>
           <Text style={st.sumT}>
-            {busy && count === null ? 'Searching…' : `${count ?? 0} ${count === 1 ? 'deal' : 'deals'}`}
-            {sp.q.trim().length >= 3 ? (meaning ? ' · by words and meaning' : busy ? ' · adding deals found by meaning…' : ' · by words') : ''}
+            {busy && count === null ? tt('Searching…') : count === 1 ? tt('1 deal') : tt('{n} deals', { n: count ?? 0 })}
+            {sp.q.trim().length >= 3 ? tt(meaning ? ' · by words and meaning' : busy ? ' · adding deals found by meaning…' : ' · by words') : ''}
           </Text>
           <Pressable onPress={() => (signedIn ? setSaving(true) : router.push('/sign-in'))} style={st.save} hitSlop={6}>
             <Ionicons name="notifications-outline" size={16} color={C.depth} />
-            <Text style={st.saveT}>Save topic</Text>
+            <Text style={st.saveT}>{tt('Save topic')}</Text>
           </Pressable>
         </View>
       ) : null}
@@ -119,28 +121,29 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
 }
 
 function TopicsSheet({ open, onClose, sp, setSp, types }: { open: boolean; onClose: () => void; sp: SearchParams; setSp: (p: SearchParams) => void; types: string[] }) {
+  const tt = useT();
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={st.scrim} onPress={onClose}>
         <Pressable style={st.sheet} onPress={() => {}}>
-          <Text style={st.sheetH}>Combine topics</Text>
+          <Text style={st.sheetH}>{tt('Combine topics')}</Text>
           <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ gap: 6, paddingBottom: 8 }}>
-            <Kicker>BASE standards</Kicker>
+            <Kicker>{tt('BASE standards')}</Kicker>
             <View style={st.wrap0}>{STANDARDS.map((s) => <StdChip key={s} s={s} on={sp.standards.includes(s)} onPress={() => setSp({ ...sp, standards: toggle(sp.standards, s) })} />)}</View>
-            <Kicker style={{ marginTop: 10 }}>Region</Kicker>
-            <View style={st.wrap0}>{REGIONS.map((r) => <Chip key={r} label={r} tone={sp.regions.includes(r) ? 'earth' : 'line'} onPress={() => setSp({ ...sp, regions: toggle(sp.regions, r) })} />)}</View>
-            <Kicker style={{ marginTop: 10 }}>Instrument</Kicker>
+            <Kicker style={{ marginTop: 10 }}>{tt('Region')}</Kicker>
+            <View style={st.wrap0}>{REGIONS.map((r) => <Chip key={r} label={tt(r)} tone={sp.regions.includes(r) ? 'earth' : 'line'} onPress={() => setSp({ ...sp, regions: toggle(sp.regions, r) })} />)}</View>
+            <Kicker style={{ marginTop: 10 }}>{tt('Instrument')}</Kicker>
             <View style={st.wrap0}>{types.map((r) => <Chip key={r} label={r} tone={sp.types.includes(r) ? 'earth' : 'line'} onPress={() => setSp({ ...sp, types: toggle(sp.types, r) })} />)}</View>
-            <Kicker style={{ marginTop: 10 }}>Capital</Kicker>
+            <Kicker style={{ marginTop: 10 }}>{tt('Capital')}</Kicker>
             <View style={st.wrap0}>
-              <Chip label="Public capital" tone={sp.capital === 'public' ? 'earth' : 'line'} onPress={() => setSp({ ...sp, capital: sp.capital === 'public' ? null : 'public' })} />
-              <Chip label="Private capital" tone={sp.capital === 'private' ? 'earth' : 'line'} onPress={() => setSp({ ...sp, capital: sp.capital === 'private' ? null : 'private' })} />
-              <Chip label="Nation-led" tone={sp.nation_led ? 'gold' : 'line'} onPress={() => setSp({ ...sp, nation_led: !sp.nation_led })} />
+              <Chip label={tt('Public capital')} tone={sp.capital === 'public' ? 'earth' : 'line'} onPress={() => setSp({ ...sp, capital: sp.capital === 'public' ? null : 'public' })} />
+              <Chip label={tt('Private capital')} tone={sp.capital === 'private' ? 'earth' : 'line'} onPress={() => setSp({ ...sp, capital: sp.capital === 'private' ? null : 'private' })} />
+              <Chip label={tt('Nation-led')} tone={sp.nation_led ? 'gold' : 'line'} onPress={() => setSp({ ...sp, nation_led: !sp.nation_led })} />
             </View>
           </ScrollView>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
-            <Btn kind="line" label="Clear" onPress={() => setSp({ ...sp, standards: [], regions: [], types: [], capital: null, nation_led: false })} style={{ flex: 1 }} />
-            <Btn label="Show deals" onPress={onClose} style={{ flex: 2 }} />
+            <Btn kind="line" label={tt('Clear')} onPress={() => setSp({ ...sp, standards: [], regions: [], types: [], capital: null, nation_led: false })} style={{ flex: 1 }} />
+            <Btn label={tt('Show deals')} onPress={onClose} style={{ flex: 2 }} />
           </View>
         </Pressable>
       </Pressable>

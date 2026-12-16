@@ -6,7 +6,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { C, F } from '../../lib/theme';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
-import { fetchActivity, fetchMyWireLikes, fetchNote, fetchNotes, fetchWire, nations } from '../../lib/data';
+import { fetchActivity, fetchDealText, fetchMyWireLikes, fetchNote, fetchNotes, fetchWire, nations } from '../../lib/data';
+import type { DealText } from '../../lib/data';
+import { useLang, useT } from '../../lib/lang';
+import { useNavigation } from 'expo-router';
 import { needSignIn, toggleWireLike } from '../../lib/actions';
 import type { DealNote, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
@@ -17,6 +20,11 @@ import { Btn, Kicker, Loading } from '../../components/ui';
 export default function DealRoom() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
+  const { lang } = useLang();
+  const t = useT();
+  const nav = useNavigation();
+  const [text, setText] = useState<DealText | undefined>();
+  const [moreTexts, setMoreTexts] = useState<Record<string, DealText>>({});
   const [w, setW] = useState<Wire | null>(null);
   const [note, setNote] = useState<DealNote | null>(null);
   const [noteChecked, setNoteChecked] = useState(false);
@@ -42,10 +50,18 @@ export default function DealRoom() {
         if (!alive) return;
         setMore(ws);
         setMoreNotes(await fetchNotes(ws.map((x) => x.id)));
+        setMoreTexts(await fetchDealText(ws.map((x) => x.id), lang));
       }
     })();
     return () => { alive = false; };
-  }, [id]);
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    nav.setOptions({ title: t('The deal') });
+    let alive = true;
+    fetchDealText([id], lang).then((m) => { if (alive) setText(m[id]); });
+    return () => { alive = false; };
+  }, [id, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!session) return;
@@ -61,24 +77,24 @@ export default function DealRoom() {
   if (!w) return <Loading />;
   const header = (
     <View>
-      <DealCard w={w} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
+      <DealCard w={w} text={text} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
         onLike={async () => {
           if (needSignIn(!!session)) return;
           setLiked(!liked);
           setAct((a) => ({ ...(a ?? { wire_id: id, likes: 0, room_messages: 0, posts: 0 }), likes: Math.max(0, (a?.likes ?? 0) + (liked ? -1 : 1)) }));
           await toggleWireLike(session!.user.id, id, liked);
         }} />
-      <DealSheet w={w} note={note} noteChecked={noteChecked} byName={maps?.byName} lang={maps?.lang}
+      <DealSheet w={w} note={note} text={text} noteChecked={noteChecked} byName={maps?.byName} lang={maps?.lang}
         moreDeals={more.length ? (
           <View>
-            <Text style={st.h}>More deals in {w.nations?.[0]}</Text>
-            {more.map((x) => <DealCard key={x.id} w={x} compact note={moreNotes[x.id]} byName={maps?.byName} lang={maps?.lang} />)}
+            <Text style={st.h}>{t('More deals in {x}', { x: w.nations?.[0] ?? '' })}</Text>
+            {more.map((x) => <DealCard key={x.id} w={x} compact note={moreNotes[x.id]} text={moreTexts[x.id]} byName={maps?.byName} lang={maps?.lang} />)}
           </View>
         ) : null} />
       <View style={st.roomHead}>
-        <Kicker style={{ color: C.goldDeep }}>The deal room</Kicker>
-        <Text style={st.roomL}>Ask who arranged it, what it finances and what comes next. Every message is checked and shown in English.</Text>
-        {session ? <Btn small kind="line" label="Write a post about this deal" onPress={() => router.push(`/compose?wire=${id}`)} style={{ alignSelf: 'flex-start', marginTop: 10 }} /> : null}
+        <Kicker style={{ color: C.goldDeep }}>{t('The deal room')}</Kicker>
+        <Text style={st.roomL}>{t('Ask who arranged it, what it finances and what comes next. Every message is checked and shown in English.')}</Text>
+        {session ? <Btn small kind="line" label={t('Write a post about this deal')} onPress={() => router.push(`/compose?wire=${id}`)} style={{ alignSelf: 'flex-start', marginTop: 10 }} /> : null}
       </View>
     </View>
   );

@@ -7,6 +7,8 @@ import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import { C, F, ago, stdColor, tint } from '../lib/theme';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
+import type { DealText } from '../lib/data';
+import { useT } from '../lib/lang';
 import { Chip, Flag, MoneyText, StdChip } from './ui';
 
 type Props = {
@@ -21,9 +23,14 @@ type Props = {
   note?: NoteLite;
   open?: boolean;
   tag?: string;
+  text?: DealText;
 };
 
-export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag }: Props) {
+export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text }: Props) {
+  const t = useT();
+  const head = title ?? text?.title ?? w.title;
+  const translated = !title && !!text?.title && text.title !== w.title;
+  const caption = (text?.note?.caption as string | undefined) ?? note?.caption;
   const nations = (w.nations ?? []).slice(0, compact ? 3 : 6);
   const more = (w.nations?.length ?? 0) - nations.length;
   const col = stdColor(w.standard);
@@ -33,22 +40,22 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       <View style={[st.band, { backgroundColor: col }]} />
       <View style={[st.head, { backgroundColor: tint(col, 0.07) }]}>
         <View style={st.top}>
-          <Text style={[st.type, { color: kick }]} numberOfLines={1}>{w.deal_type}</Text>
-          {w.sovereign ? <Chip label="Nation-led" tone="gold" /> : null}
-          {tag ? <Text style={st.tag}>{tag}</Text> : null}
+          <Text style={[st.type, { color: kick }]} numberOfLines={1}>{text?.deal_type ?? w.deal_type}</Text>
+          {w.sovereign ? <Chip label={t('Nation-led')} tone="gold" /> : null}
+          {tag ? <Text style={st.tag}>{t(tag)}</Text> : translated ? <Text style={st.tag}>{t('Translated')}</Text> : null}
           <Text style={st.date}>{ago(w.published_on)}</Text>
         </View>
-        <MoneyText text={title ?? w.title} style={[st.title, compact ? { fontSize: 19, lineHeight: 22 } : {}]} numberOfLines={compact ? 3 : open ? undefined : 5} />
+        <MoneyText text={head} style={[st.title, compact ? { fontSize: 19, lineHeight: 22 } : {}]} numberOfLines={compact ? 3 : open ? undefined : 5} />
         {note?.figure ? (
           <View style={[st.fig, { borderColor: C.gold }]}>
             <Text style={st.figV}>{note.figure}</Text>
-            {note.caption ? <Text style={st.figC} numberOfLines={2}>{note.caption}</Text> : null}
+            {caption ? <Text style={st.figC} numberOfLines={2}>{caption}</Text> : null}
           </View>
         ) : null}
       </View>
       <Text style={st.src} numberOfLines={1}>
-        {w.source}{w.region ? ` · ${w.region}` : ''}
-        {w.capital ? <Text style={{ color: w.capital === 'private' ? C.lagoon : C.terracotta }}>{` · ${w.capital === 'private' ? 'Private capital' : 'Public capital'}`}</Text> : null}
+        {w.source}{w.region ? ` · ${t(w.region)}` : ''}
+        {w.capital ? <Text style={{ color: w.capital === 'private' ? C.lagoon : C.terracotta }}>{` · ${t(w.capital === 'private' ? 'Private capital' : 'Public capital')}`}</Text> : null}
       </Text>
       <View style={st.chips}>
         {w.standard ? <StdChip s={w.standard} /> : null}
@@ -64,17 +71,17 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       <View style={st.bar}>
         <Pressable style={st.act} onPress={onLike} hitSlop={8}>
           <Ionicons name={liked ? 'heart' : 'heart-outline'} size={21} color={liked ? C.terracotta : C.earth} />
-          <Text style={st.actT}>{act?.likes ? act.likes : 'Like'}</Text>
+          <Text style={st.actT}>{act?.likes ? act.likes : t('Like')}</Text>
         </Pressable>
         {open ? null : (
           <Pressable style={st.act} onPress={() => router.push(`/deal/${w.id}`)} hitSlop={8}>
             <Ionicons name="document-text-outline" size={20} color={C.earth} />
-            <Text style={st.actT}>{act?.room_messages ? `Deal · ${act.room_messages} talking` : 'Full deal'}</Text>
+            <Text style={st.actT}>{act?.room_messages ? t('Deal · {n} talking', { n: act.room_messages }) : t('Full deal')}</Text>
           </Pressable>
         )}
         <Pressable style={[st.act, { marginLeft: 'auto' }]} onPress={() => WebBrowser.openBrowserAsync(w.url)} hitSlop={8}>
           <Ionicons name="open-outline" size={19} color={C.earth} />
-          <Text style={st.actT}>Source</Text>
+          <Text style={st.actT}>{t('Source')}</Text>
         </Pressable>
       </View>
     </Pressable>

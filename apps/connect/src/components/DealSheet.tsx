@@ -7,10 +7,12 @@ import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import { C, F, stdColor, tint } from '../lib/theme';
 import type { DealNote, Nation, NationLanguage, Wire } from '../lib/types';
+import type { DealText } from '../lib/data';
+import { locale, useLang, useT } from '../lib/lang';
 import { Btn, Chip, Flag, Kicker, StdChip } from './ui';
 
-export const longDate = (iso?: string | null) =>
-  iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+export const longDate = (iso?: string | null, loc = 'en-GB') =>
+  iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
 function Row({ k, children }: { k: string; children: React.ReactNode }) {
   return (
@@ -37,9 +39,15 @@ type Props = {
   byName?: Map<string, Nation>;
   lang?: Map<string, NationLanguage>;
   moreDeals?: React.ReactNode;
+  text?: DealText;
 };
 
-export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Props) {
+export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals, text }: Props) {
+  const t = useT();
+  const { lang: L } = useLang();
+  // In French or Spanish, the term sheet's words come translated; figures and sources stay as published.
+  const tn = (text?.note ?? null) as Partial<DealNote> | null;
+  const note: DealNote | null = base && tn ? { ...base, ...Object.fromEntries(Object.entries(tn).filter(([, v]) => v !== null && v !== undefined)) } as DealNote : base;
   const col = stdColor(w.standard ?? note?.standards?.[0], C.gold);
   const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text) ?? null;
   const body = Array.isArray(note?.body) ? note!.body : note?.body ? String(note.body).split(/\n\n+/) : [];
@@ -49,7 +57,7 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
         <View style={[st.box, { borderColor: tint(col, 0.45) }]}>
           <View style={[st.boxBand, { backgroundColor: col }]} />
           <View style={st.pad}>
-            <Kicker style={{ color: col === C.gold ? C.goldDeep : col }}>The term sheet{note.kicker ? ` · ${note.kicker}` : ''}</Kicker>
+            <Kicker style={{ color: col === C.gold ? C.goldDeep : col }}>{t('The term sheet')}{note.kicker ? ` · ${note.kicker}` : ''}</Kicker>
             <Text style={st.h}>{note.title}</Text>
             {note.figure ? (
               <View style={st.fig}>
@@ -83,7 +91,7 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
           ) : null}
 
           {note.challenge ? (
-            <View style={st.pad}><Kicker>The challenge</Kicker><Text style={st.p}>{note.challenge}</Text></View>
+            <View style={st.pad}><Kicker>{t('The challenge')}</Kicker><Text style={st.p}>{note.challenge}</Text></View>
           ) : null}
 
           {body.length ? (
@@ -96,14 +104,14 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
 
           {note.unstated?.length ? (
             <View style={st.pad}>
-              <Kicker>Not stated in the sources</Kicker>
+              <Kicker>{t('Not stated in the sources')}</Kicker>
               <View style={st.chips}>{note.unstated.map((u) => <Chip key={u} label={u} />)}</View>
             </View>
           ) : null}
 
           {note.view || note.advises ? (
             <View style={st.view}>
-              <Text style={st.viewK}>{note.advises ? 'What Perfect Nations advises' : 'The Perfect Nations view'}</Text>
+              <Text style={st.viewK}>{t(note.advises ? 'What Perfect Nations advises' : 'The Perfect Nations view')}</Text>
               <Text style={st.viewT}>{note.advises ?? note.view}</Text>
               {note.advises && note.view ? <Text style={[st.viewT, { marginTop: 8 }]}>{note.view}</Text> : null}
               {note.kick ? <Text style={st.kick}>{note.kick}</Text> : null}
@@ -112,26 +120,26 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
 
           {note.sources?.length ? (
             <View style={st.pad}>
-              <Kicker>Sources</Kicker>
+              <Kicker>{t('Sources')}</Kicker>
               {note.sources.map((s, i) => <SourceLink key={i} label={s.label ?? s.text ?? s.url ?? ''} url={s.url} />)}
             </View>
           ) : null}
         </View>
       ) : noteChecked ? (
         <View style={[st.box, st.pad]}>
-          <Kicker>About this deal</Kicker>
-          <Text style={st.p}>Perfect Nations has not published a term sheet for this deal. The facts below come from the wire, and the full report is at the source.</Text>
+          <Kicker>{t('About this deal')}</Kicker>
+          <Text style={st.p}>{t('Perfect Nations has not published a term sheet for this deal. The facts below come from the wire, and the full report is at the source.')}</Text>
         </View>
       ) : null}
 
       <View style={[st.box, st.pad]}>
-        <Kicker>The facts</Kicker>
-        <Row k="Instrument">{w.deal_type}</Row>
-        {w.standard ? <Row k="BASE standard"><View style={{ flexDirection: 'row' }}><StdChip s={w.standard} small /></View></Row> : null}
-        {w.agency ? <Row k="Announced by">{w.agency}</Row> : null}
-        {w.place ? <Row k="Where">{w.place}</Row> : null}
+        <Kicker>{t('The facts')}</Kicker>
+        <Row k={t('Instrument')}>{text?.deal_type ?? w.deal_type}</Row>
+        {w.standard ? <Row k={t('BASE standard')}><View style={{ flexDirection: 'row' }}><StdChip s={w.standard} small /></View></Row> : null}
+        {w.agency ? <Row k={t('Announced by')}>{w.agency}</Row> : null}
+        {w.place ? <Row k={t('Where')}>{w.place}</Row> : null}
         {w.nations?.length ? (
-          <Row k={w.nations.length > 1 ? 'Nations' : 'Nation'}>
+          <Row k={t(w.nations.length > 1 ? 'Nations' : 'Nation')}>
             <View style={st.chips}>
               {w.nations.map((n) => {
                 const nat = byName?.get(n);
@@ -140,34 +148,34 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
             </View>
           </Row>
         ) : null}
-        {w.region ? <Row k="Region">{w.region}</Row> : null}
-        {w.capital ? <Row k="Capital">{w.capital === 'private' ? 'Private capital' : 'Public capital'}</Row> : null}
-        {w.sovereign ? <Row k="Nation-led">The nation raised or committed this money itself, for development.</Row> : null}
+        {w.region ? <Row k={t('Region')}>{t(w.region)}</Row> : null}
+        {w.capital ? <Row k={t('Capital')}>{t(w.capital === 'private' ? 'Private capital' : 'Public capital')}</Row> : null}
+        {w.sovereign ? <Row k={t('Nation-led')}>{t('The nation raised or committed this money itself, for development.')}</Row> : null}
         {w.arrangers?.length ? (
-          <Row k="Arranged by">
+          <Row k={t('Arranged by')}>
             <Text style={st.rowV}>{w.arrangers.join(', ')}</Text>
-            {w.arrangers_source ? <SourceLink label="Where the arrangers are named" url={w.arrangers_source} /> : null}
+            {w.arrangers_source ? <SourceLink label={t('Where the arrangers are named')} url={w.arrangers_source} /> : null}
           </Row>
         ) : null}
-        <Row k="Reported">{`${w.source}${w.parties?.length ? `, by ${w.parties.join(', ')}` : ''}, ${longDate(w.published_on)}`}</Row>
-        <Btn small kind="line" label={`Read the report at ${w.source}`} onPress={() => WebBrowser.openBrowserAsync(w.url)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+        <Row k={t('Reported')}>{`${w.source}${w.parties?.length ? `, ${t('by {x}', { x: w.parties.join(', ') })}` : ''}, ${longDate(w.published_on, locale(L))}`}</Row>
+        <Btn small kind="line" label={t('Read the report at {x}', { x: w.source })} onPress={() => WebBrowser.openBrowserAsync(w.url)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
       </View>
 
       {home ? (
         <View style={[st.box, st.pad, { borderLeftWidth: 4, borderLeftColor: stdColor(home.weakest_standard, C.terracotta) }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Flag iso2={lang?.get(home.slug)?.iso2} size={22} />
-            <Kicker>Where {home.name} stands</Kicker>
+            <Kicker>{t('Where {x} stands', { x: home.name })}</Kicker>
           </View>
-          <Text style={st.p}>Furthest from reach{home.weakest_standard ? ':' : ''}</Text>
+          <Text style={st.p}>{t('Furthest from reach')}{home.weakest_standard ? ':' : ''}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 }}>
             {home.weakest_standard ? <StdChip s={home.weakest_standard} /> : null}
             {home.gap ? <Text style={[st.figV, { color: stdColor(home.weakest_standard, C.terracotta) }]}>{home.gap}</Text> : null}
           </View>
           <Text style={st.p}>{home.gap_text}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-            <Btn small label={`Open the ${home.name} blueprint`} onPress={() => router.push(`/blueprint/${home.slug}`)} />
-            <Btn small kind="line" label={`Follow ${home.name}`} onPress={() => router.push(`/nation/${home.slug}`)} />
+            <Btn small label={t('Open the {x} blueprint', { x: home.name })} onPress={() => router.push(`/blueprint/${home.slug}`)} />
+            <Btn small kind="line" label={t('Follow {x}', { x: home.name })} onPress={() => router.push(`/nation/${home.slug}`)} />
           </View>
         </View>
       ) : null}

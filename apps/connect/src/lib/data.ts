@@ -226,3 +226,15 @@ export async function fetchStories(meId: string): Promise<StoryGroup[]> {
 export async function markStorySeen(storyId: string) {
   await supabase.from('story_views').upsert({ story_id: storyId }, { onConflict: 'story_id,viewer_id', ignoreDuplicates: true });
 }
+
+// A deal's headline, instrument and term sheet in the chosen language (English: only headlines published in another
+// language). Missing while a new deal waits for its translation: the original shows meanwhile.
+export type DealText = { wire_id: string; title: string | null; deal_type?: string | null; note?: Partial<DealNote> | null };
+export async function fetchDealText(ids: string[], lang: string): Promise<Record<string, DealText>> {
+  if (!ids.length) return {};
+  const cols = lang === 'en' ? 'wire_id, title' : 'wire_id, title, deal_type, note';
+  const { data } = await supabase.from('deal_text').select(cols).eq('lang', lang).in('wire_id', ids);
+  const out: Record<string, DealText> = {};
+  ((data as unknown as DealText[]) ?? []).forEach((d) => { out[d.wire_id] = d; });
+  return out;
+}

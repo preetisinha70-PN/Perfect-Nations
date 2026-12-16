@@ -7,7 +7,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_SEARCH, fetchActivity, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
+import { EMPTY_SEARCH, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
+import type { DealText } from '../../lib/data';
+import { LANGS, useLang, useT } from '../../lib/lang';
 import type { Found, SearchParams, Topic } from '../../lib/data';
 import { needSignIn, toggleWireLike } from '../../lib/actions';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
@@ -19,6 +21,9 @@ type Row = { key: string; w: Wire; how?: string };
 
 export default function Feed() {
   const { session } = useAuth();
+  const { lang, setLang } = useLang();
+  const t = useT();
+  const [texts, setTexts] = useState<Record<string, DealText>>({});
   const [wires, setWires] = useState<Wire[]>([]);
   const [act, setAct] = useState<Record<string, WireActivity>>({});
   const [notes, setNotes] = useState<Record<string, NoteLite>>({});
@@ -94,6 +99,18 @@ export default function Feed() {
     more.current.busy = false;
   };
 
+  // Headlines (and, in French or Spanish, instruments and term sheets) in the chosen language.
+  useEffect(() => {
+    const ids = [...new Set([...wires.map((w) => w.id), ...(found ?? []).map((f) => f.w.id)])].filter((id) => !texts[id + ':' + lang]);
+    if (!ids.length) return;
+    let alive = true;
+    fetchDealText(ids, lang).then((m) => {
+      if (!alive) return;
+      setTexts((o) => { const n = { ...o }; ids.forEach((id) => { n[id + ':' + lang] = m[id] ?? { wire_id: id, title: null }; }); return n; });
+    });
+    return () => { alive = false; };
+  }, [wires, found, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const rows: Row[] = useMemo(
     () => (found ? found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how })) : wires.map((w) => ({ key: 'w' + w.id, w }))),
     [wires, found],
@@ -120,21 +137,29 @@ export default function Feed() {
         <View>
           {!session ? (
             <View style={st.hero}>
-              <Text style={st.heroK}>The deal flow of development finance</Text>
-              <Text style={st.heroH}>Every new deal for the nations, and the people who make them.</Text>
-              <Text style={st.heroL}>Follow nations, talk in each deal room, connect with the people behind the deals.</Text>
-              <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+              <Text style={st.heroK}>{t('The deal flow of development finance')}</Text>
+              <Text style={st.heroH}>{t('Every new deal for the nations, and the people who make them.')}</Text>
+              <Text style={st.heroL}>{t('Follow nations, talk in each deal room, connect with the people behind the deals.')}</Text>
+              <Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
             </View>
           ) : null}
+          <View style={st.langs}>
+            <Ionicons name="language" size={18} color={C.earth} />
+            {LANGS.map((l) => (
+              <Pressable key={l.code} onPress={() => setLang(l.code)} style={[st.lang, lang === l.code && st.langOn]} accessibilityLabel={l.label}>
+                <Text style={[st.langT, lang === l.code && { color: C.gold }]}>{l.label}</Text>
+              </Pressable>
+            ))}
+          </View>
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
             count={found ? found.length : null} meaning={meaning} busy={busy} />
         </View>
       }
       ListEmptyComponent={
-        found ? <Empty title="No deals match yet" line="Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives." /> : <Empty title="No deals yet" />
+        found ? <Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives.')} /> : <Empty title={t('No deals yet')} />
       }
       renderItem={({ item }) => (
-        <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
+        <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
       )}
     />
   );
@@ -157,6 +182,10 @@ const st = StyleSheet.create({
   allOn: { backgroundColor: C.earth },
   base: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.4, color: C.goldDeep, alignSelf: 'center', marginLeft: 4 },
   allT: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth },
+  langs: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingTop: 12 },
+  lang: { paddingHorizontal: 12, minHeight: 30, borderRadius: 15, borderWidth: 1, borderColor: C.earth, justifyContent: 'center', backgroundColor: C.paper },
+  langOn: { backgroundColor: C.earth },
+  langT: { fontFamily: F.bodySemi, fontSize: 13.5, color: C.earth },
   dot: { position: 'absolute', top: -5, right: -8, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   dotT: { fontFamily: F.head, fontSize: 11, color: C.depth },
 });

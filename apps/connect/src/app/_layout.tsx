@@ -11,6 +11,7 @@ import { BarlowSemiCondensed_400Regular, BarlowSemiCondensed_500Medium, BarlowSe
 import { AuthProvider } from '../lib/auth';
 import { C, F } from '../lib/theme';
 import { LogoTitle } from '../components/LogoTitle';
+import { LangProvider } from '../lib/lang';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -45,6 +46,7 @@ export default function Root() {
     contentStyle: { backgroundColor: C.ivory, paddingBottom: insets.bottom },
   };
   return (
+    <LangProvider>
     <AuthProvider>
       <StatusBar style="light" />
       <Stack screenOptions={header}>
@@ -66,5 +68,6 @@ export default function Root() {
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
       </Stack>
     </AuthProvider>
+    </LangProvider>
   );
 }
