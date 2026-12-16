@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'capital'
-VERSION = '6.6'  # 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
+VERSION = '6.7'  # 6.7: new photographs for the five we lead with, made in Canva, and the line under them removed (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Can you replace with more realistic images generated in Canva and take out that line AI generated under the images").  # 6.6: 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
 # 6.2: each family pairs the finance with the AI that makes it work, its "ai" line under the family line (Preeti Sinha, Founder, 24 Nov 2026)
 NOT_NATIONS = {'state-of-nations', 'ticker', 'blueprints', 'capital-architecture'}
 
@@ -167,7 +167,7 @@ def hero(doc, n_inst, n_fam):
         src = '<span>%s</span><span>%s%s</span>' % (where, src, more)
         tiles.append(
             '<li style="--i:%d"><article class="pca-t%s">'
-            '<span class="pca-t__ph"><img src="%s" alt="%s" width="768" height="480" loading="%s" decoding="async">'
+            '<span class="pca-t__ph"><img src="%s" alt="%s" width="768" height="432" loading="%s" decoding="async">'
             '<span class="pca-t__n">%02d</span></span>'
             '<span class="pca-t__b"><span class="pca-t__k">%s</span><h3>%s</h3><p class="pca-t__hl">%s</p>'
             '<span class="pca-t__fig"><b>%s</b><span>%s</span></span>'
@@ -182,10 +182,11 @@ def hero(doc, n_inst, n_fam):
         '<h1 class="pca-h1" id="pca-h1">%s</h1><p class="pca-lead">%s</p></div>'
         '<figure class="pca-mark">%s<figcaption>%s</figcaption></figure></div>'
         '<div class="pca-five-h"><h2>%s</h2><a href="#pca-index">All %d instruments</a></div>'
-        '<ul class="pca-five">%s</ul><p class="pca-note">%s</p>'
+        '<ul class="pca-five">%s</ul>%s'
         '</div></section>'
         % (defs, ent(h['eyebrow']), ent(h['title']), ent(one_line(fill(h['lead'], doc))[0]), art, ent(h.get('mark', '')),
-           ent(five['label']), n_inst, ''.join(tiles), ent(five['note'])))
+           ent(five['label']), n_inst, ''.join(tiles),
+           ('<p class="pca-note">%s</p>' % ent(five['note'])) if five.get('note') else ''))
 
 
 def counts(doc):
