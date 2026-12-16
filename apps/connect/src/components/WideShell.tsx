@@ -92,7 +92,7 @@ function RightRail() {
               <Pressable onPress={() => router.push(`/member/${p.id}`)} style={st.personL}>
                 <Avatar m={p} size={42} />
                 <View style={{ flex: 1 }}>
-                  <Text style={st.pName} numberOfLines={1}>{p.display_name}</Text>
+                  <Text style={st.pName} numberOfLines={2}>{p.display_name}</Text>
                   {p.headline || p.institution ? <Text style={st.pLine} numberOfLines={1}>{p.headline || p.institution}</Text> : null}
                   <Text style={st.pWhy} numberOfLines={1}>{t(p.reason)}</Text>
                 </View>

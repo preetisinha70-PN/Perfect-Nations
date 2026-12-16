@@ -27,9 +27,9 @@ export function PeopleStrip({ title = 'People you may know', seeAll = true }: { 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 12 }}>
           {people.map((p) => (
             <View key={p.id} style={st.card}>
-              <Pressable onPress={() => router.push(`/member/${p.id}`)} style={{ alignItems: 'center' }}>
+              <Pressable onPress={() => router.push(`/member/${p.id}`)} style={{ alignItems: 'center', alignSelf: 'stretch' }}>
                 <Avatar m={p} size={56} />
-                <Text style={st.name} numberOfLines={1}>{p.display_name}</Text>
+                <Text style={st.name} numberOfLines={2}>{p.display_name}</Text>
                 <Text style={st.line} numberOfLines={2}>{p.headline || p.institution || t(p.reason)}</Text>
               </Pressable>
               {asked.has(p.id) ? <Text style={st.sent}>{t('Asked')}</Text> : (
@@ -55,8 +55,8 @@ const st = StyleSheet.create({
   h: { fontFamily: F.head, fontSize: 17, color: C.earth },
   all: { fontFamily: F.bodySemi, fontSize: 14, color: C.goldDeep },
   card: { width: 142, padding: 10, borderRadius: 14, borderWidth: 1, borderColor: C.line, backgroundColor: C.ivory, alignItems: 'center', justifyContent: 'space-between' },
-  name: { fontFamily: F.head, fontSize: 15.5, color: C.earth, marginTop: 6, textAlign: 'center' },
-  line: { fontFamily: F.body, fontSize: 12.5, lineHeight: 16, color: C.muted, textAlign: 'center', marginTop: 2, minHeight: 32 },
+  name: { fontFamily: F.head, fontSize: 15.5, lineHeight: 18, color: C.earth, marginTop: 6, textAlign: 'center', alignSelf: 'stretch' },
+  line: { fontFamily: F.body, fontSize: 12.5, lineHeight: 16, color: C.muted, textAlign: 'center', marginTop: 2, minHeight: 32, alignSelf: 'stretch' },
   btn: { marginTop: 8, alignSelf: 'stretch', paddingVertical: 7, borderRadius: 18, borderWidth: 1.5, borderColor: C.earth, alignItems: 'center' },
   btnT: { fontFamily: F.bodySemi, fontSize: 13.5, color: C.earth },
   sent: { marginTop: 8, paddingVertical: 8, fontFamily: F.bodySemi, fontSize: 13.5, color: C.muted },
