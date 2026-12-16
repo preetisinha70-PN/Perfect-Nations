@@ -70,8 +70,8 @@ end $function$;
 
 select cron.schedule('pn-deal-lang', '* * * * *', 'select private.lang_kick();');
 
--- French and Spanish are translated from the English headline, and a deal whose translation failed waits at the back
--- of the queue (so one hard deal never holds up the others). French and Spanish are translated from the English headline (so a headline first published in French or Spanish is
+-- French and Spanish are translated from the English headline. A deal whose translation failed twice is marked
+-- 'failed:<source hash>' and tried again only when its source changes, so the queue empties (and a headline first published in French or Spanish is
 -- still put into the other languages).
 create or replace function public.deal_text_todo(lim integer default 20)
 returns table (wire_id text, lang text, src_hash text, src jsonb)
@@ -97,7 +97,7 @@ as $function$
   select w.id, w.lang, w.h, w.j
   from want w
   left join public.deal_text t on t.wire_id = w.id and t.lang = w.lang
-  where t.src_hash is distinct from w.h
-  order by (w.lang = 'en') desc, coalesce(t.src_hash = 'failed', false), w.published_on desc nulls last, w.id
+  where t.src_hash is distinct from w.h and t.src_hash is distinct from 'failed:' || w.h
+  order by (w.lang = 'en') desc, w.published_on desc nulls last, w.id
   limit greatest(1, least(coalesce(lim, 20), 200));
 $function$;
