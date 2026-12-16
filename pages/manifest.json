@@ -2693,6 +2693,34 @@
       "version": "3.0",
       "title": "Perfect Nations Op-Ed No. 1: From Appeal to Architecture",
       "url": "https://perfectnations.com/from-appeal-to-architecture/"
+    },
+    "pn-dr-guyana": {
+      "file": "pages/data-room-guyana.html",
+      "version": "1.8",
+      "title": "Perfect Guyana · Perfect Nations Design Studio (root pn-dr-guyana): the capital already committed (14 lines), the Living Line (7 standards, priced), the asset ledger (65 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-guyana.sealed.json, members set dr-guyana). Built by tools/build_data_room.py from data/guyana.json and the locked private input (data/vault/private/guyana.json.enc).",
+      "url": "https://perfectnations.com/blueprints/guyana/data-room/",
+      "virtual": true
+    },
+    "pn-dr-haiti": {
+      "file": "pages/data-room-haiti.html",
+      "version": "1.8",
+      "title": "Perfect Haiti · Perfect Nations Design Studio (root pn-dr-haiti): the capital already committed (13 lines), the Living Line (7 standards, priced), the asset ledger (62 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-haiti.sealed.json, members set dr-haiti). Built by tools/build_data_room.py from data/haiti.json and the locked private input (data/vault/private/haiti.json.enc).",
+      "url": "https://perfectnations.com/blueprints/haiti/data-room/",
+      "virtual": true
+    },
+    "pn-dr-holy-see": {
+      "file": "pages/data-room-holy-see.html",
+      "version": "1.8",
+      "title": "Perfect Holy See · Perfect Nations Design Studio (root pn-dr-holy-see): the capital already committed (1 lines), the Living Line (7 standards, not yet priced), the asset ledger (38 lines) and the PN Pipeline (0 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-holy-see.sealed.json, members set dr-holy-see). Built by tools/build_data_room.py from data/holy-see.json and the locked private input (data/vault/private/holy-see.json.enc).",
+      "url": "https://perfectnations.com/blueprints/holy-see/data-room/",
+      "virtual": true
+    },
+    "pn-dr-honduras": {
+      "file": "pages/data-room-honduras.html",
+      "version": "1.8",
+      "title": "Perfect Honduras · Perfect Nations Design Studio (root pn-dr-honduras): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (64 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-honduras.sealed.json, members set dr-honduras). Built by tools/build_data_room.py from data/honduras.json and the locked private input (data/vault/private/honduras.json.enc).",
+      "url": "https://perfectnations.com/blueprints/honduras/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -3836,6 +3864,66 @@
         6
       ],
       "about": "The whole of Perfect Guinea-Bissau. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-guyana": {
+      "file": "data/vault/dr-guyana.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Guyana. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-haiti": {
+      "file": "data/vault/dr-haiti.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Haiti. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-holy-see": {
+      "file": "data/vault/dr-holy-see.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Holy See. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-honduras": {
+      "file": "data/vault/dr-honduras.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Honduras. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
