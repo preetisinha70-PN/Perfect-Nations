@@ -4,7 +4,8 @@
 // Email notifications: as they happen (all waiting notifications in one email), once a day (8 am New York time) or
 // never. The mailbox password is the secret PN_SMTP_PASSWORD, which the Steward-General adds in Supabase; until it
 // is there, nothing is sent and nothing is marked, so no notification is lost. Message content never travels by
-// email. Body {"dry": true} composes without sending or marking and returns only counts (no names or addresses).
+// email. Open the Community (and any alert without its own page) opens the Deals page (the Steward-General,
+// 16 Dec 2026). Body {"dry": true} composes without sending or marking and returns only counts (no names or addresses).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
@@ -30,7 +31,7 @@ const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { sta
 function line(n: Note, names: Map<string, string>): { text: string; href: string } {
   const who = (n.actor_id && names.get(n.actor_id)) || "A member";
   const text = n.kind === "topic" || n.kind === "moderation" ? (n.body ?? "An update from Perfect Nations") : `${who} ${WORDS[n.kind] ?? "has an update for you"}`;
-  const href = n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections` : `${APP}/notifications`;
+  const href = n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections` : n.kind === "moderation" ? `${APP}/notifications` : `${APP}/`;
   return { text, href };
 }
 
@@ -50,10 +51,10 @@ function compose(first: string, items: { text: string; href: string }[], daily: 
 <tr><td style="height:2px;background:#E3C258;font-size:0;line-height:0">&nbsp;</td></tr>
 <tr><td style="padding:20px 22px 6px;font:17px/1.4 Arial,sans-serif;color:#0B3D45">Hello ${esc(first)},<br>${daily ? "Here is what happened in the Community today." : "Here is what is new for you in the Community."}</td></tr>
 <tr><td style="padding:0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>${more}</td></tr>
-<tr><td style="padding:20px 22px"><a href="${APP}/notifications" style="display:inline-block;background:#E3C258;color:#082A30;font:bold 15px Arial,sans-serif;padding:12px 22px;border-radius:24px;text-decoration:none">Open the Community</a></td></tr>
+<tr><td style="padding:20px 22px"><a href="${APP}/" style="display:inline-block;background:#E3C258;color:#082A30;font:bold 15px Arial,sans-serif;padding:12px 22px;border-radius:24px;text-decoration:none">Open the Community</a></td></tr>
 <tr><td style="padding:0 22px 22px;font:12.5px/1.5 Arial,sans-serif;color:#53676B">You receive this email as a member of the Perfect Nations Community. To change how often, or to stop these emails, open <a href="${APP}/email-settings" style="color:#7E5A0C">Email notifications</a> in the app.<br>Perfect Nations &middot; perfectnations.com</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `Hello ${first},\n\n${items.map((i) => `- ${i.text}\n  ${i.href}`).join("\n")}\n\nOpen the Community: ${APP}/notifications\nTo change how often, or to stop these emails: ${APP}/email-settings\n\nPerfect Nations · perfectnations.com`;
+  const text = `Hello ${first},\n\n${items.map((i) => `- ${i.text}\n  ${i.href}`).join("\n")}\n\nOpen the Community: ${APP}/\nTo change how often, or to stop these emails: ${APP}/email-settings\n\nPerfect Nations · perfectnations.com`;
   return { subject, html, text };
 }
 
