@@ -1,5 +1,11 @@
 <!-- ==========================================================================
-PERFECT NATIONS - CUSTOM HEADER - v24.4 EARTHRISE - 2026-12-16
+PERFECT NATIONS - CUSTOM HEADER - v24.5 EARTHRISE - 2026-12-16
+v24.5 (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "switch off bbpress and all the related plugins remove from
+  header and footer. We are going to use the app for community", then "Also membership is off for now"): the community
+  lives in the Perfect Nations app, so the Design Studio leaves The Story, and Become a Co-Designer and Account leave
+  Join the community; Sign in leaves the bar, and the search no longer offers the Design Studio or Membership. The Story
+  numbers from 01 Blueprints of Nations to 04 State of Nations, The Comparables 05 to 08 and The Structure 09 and 10.
+  The Community button and Open the Community stay.
 v24.4 (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Yes", to an Open the Community button in the site's menu
   and homepage): the Perfect Nations app, at app.perfectnations.com, opens from the header. On a laptop a gold-edged
   Community button sits in the bar before Sign in; in the menu, Open the Community leads the Join the community band;
@@ -494,7 +500,7 @@ html:has(.pn-hd__toggle:checked){ overflow:hidden; }
   .pn-hd__grp--join .pn-hd__gl{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; }
 }
 @media (min-width:1100px){
-  .pn-hd__grp--join .pn-hd__gl{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 22px; }
+  .pn-hd__grp--join .pn-hd__gl{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 22px; }  /* v24.5: four items */
 }
 @media (max-width:560px){
   .pn-hd__groups{ gap:18px; }
@@ -684,7 +690,6 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
 
     <div class="pn-hd__right">
       <a class="pn-hd__app" href="https://app.perfectnations.com/" target="_blank" rel="noopener">Community</a>
-      <a class="pn-hd__signin" href="https://perfectnations.com/login/">Sign in</a>
       <a class="pn-hd__cta" href="https://perfectnations.com/subscribe/">Subscribe free</a>
       <a class="pn-hd__cart" href="https://perfectnations.com/cart/" aria-label="Cart">
         <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 4h2.2l2.1 10.4a1.6 1.6 0 0 0 1.6 1.3h7.4a1.6 1.6 0 0 0 1.6-1.2L19.6 8H6.1"/><circle cx="9.6" cy="19" r="1.15"/><circle cx="16.4" cy="19" r="1.15"/></svg>
@@ -708,35 +713,32 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
         <div class="pn-hd__grp pn-hd__grp--story">
           <p class="pn-hd__gh" id="pn-hd-g1">The Story</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g1">
-            <li><a href="https://perfectnations.com/design-studio/"><span class="pn-hd__gn">01</span><span class="pn-hd__gt">Design Studio<small>The community of Co-Designers: a studio for each nation</small></span></a></li>
-            <li><a href="https://perfectnations.com/blueprints/"><span class="pn-hd__gn">02</span><span class="pn-hd__gt">Blueprints of Nations<small>What each nation owns, who finances it, and the gap still open</small></span></a></li>
-            <li><a href="https://perfectnations.com/hotspots/"><span class="pn-hd__gn">03</span><span class="pn-hd__gt">Hotspots<small>The most severe crises for human beings, ranked</small></span></a></li>
-            <li><a href="https://perfectnations.com/solutions/"><span class="pn-hd__gn">04</span><span class="pn-hd__gt">Solutions<small>The way to the Living Line, standard by standard</small></span></a></li>
-            <li><a href="https://perfectnations.com/state-of-nations/"><span class="pn-hd__gn">05</span><span class="pn-hd__gt">State of Nations<small>The Perfect Nations&#174; Wire for development finance</small></span></a></li>
+            <li><a href="https://perfectnations.com/blueprints/"><span class="pn-hd__gn">01</span><span class="pn-hd__gt">Blueprints of Nations<small>What each nation owns, who finances it, and the gap still open</small></span></a></li>
+            <li><a href="https://perfectnations.com/hotspots/"><span class="pn-hd__gn">02</span><span class="pn-hd__gt">Hotspots<small>The most severe crises for human beings, ranked</small></span></a></li>
+            <li><a href="https://perfectnations.com/solutions/"><span class="pn-hd__gn">03</span><span class="pn-hd__gt">Solutions<small>The way to the Living Line, standard by standard</small></span></a></li>
+            <li><a href="https://perfectnations.com/state-of-nations/"><span class="pn-hd__gn">04</span><span class="pn-hd__gt">State of Nations<small>The Perfect Nations&#174; Wire for development finance</small></span></a></li>
           </ul>
         </div>
         <div class="pn-hd__grp pn-hd__grp--comp">
           <p class="pn-hd__gh" id="pn-hd-g2">The Comparables</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g2">
-            <li><a href="https://perfectnations.com/pipeline/"><span class="pn-hd__gn">06</span><span class="pn-hd__gt">The Pipeline<small>Development finance deals before they close, and the debt falling due</small></span></a></li>
-            <li><a href="https://perfectnations.com/funders/"><span class="pn-hd__gn">07</span><span class="pn-hd__gt">Funder Profiles<small>Every funder: its deals, nations and standards</small></span></a></li>
-            <li><a href="https://perfectnations.com/innovators/"><span class="pn-hd__gn">08</span><span class="pn-hd__gt">Innovator Profiles<small>SI, robotics and enterprises already closing the gaps</small></span></a></li>
-            <li><a href="https://perfectnations.com/league-tables/"><span class="pn-hd__gn">09</span><span class="pn-hd__gt">League Tables<small>Development finance, ranked</small></span></a></li>
+            <li><a href="https://perfectnations.com/pipeline/"><span class="pn-hd__gn">05</span><span class="pn-hd__gt">The Pipeline<small>Development finance deals before they close, and the debt falling due</small></span></a></li>
+            <li><a href="https://perfectnations.com/funders/"><span class="pn-hd__gn">06</span><span class="pn-hd__gt">Funder Profiles<small>Every funder: its deals, nations and standards</small></span></a></li>
+            <li><a href="https://perfectnations.com/innovators/"><span class="pn-hd__gn">07</span><span class="pn-hd__gt">Innovator Profiles<small>SI, robotics and enterprises already closing the gaps</small></span></a></li>
+            <li><a href="https://perfectnations.com/league-tables/"><span class="pn-hd__gn">08</span><span class="pn-hd__gt">League Tables<small>Development finance, ranked</small></span></a></li>
           </ul>
         </div>
         <div class="pn-hd__grp pn-hd__grp--struct">
           <p class="pn-hd__gh" id="pn-hd-g3">The Structure</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g3">
-            <li><a href="https://perfectnations.com/perfect-capita/"><span class="pn-hd__gn">10</span><span class="pn-hd__gt">Perfect Capita<small>The BASE standards for everyone, priced nation by nation</small></span></a></li>
-            <li><a href="https://perfectnations.com/capital-architecture/"><span class="pn-hd__gn">11</span><span class="pn-hd__gt">Capital Architecture<small>The instruments of innovative financing for development</small></span></a></li>
+            <li><a href="https://perfectnations.com/perfect-capita/"><span class="pn-hd__gn">09</span><span class="pn-hd__gt">Perfect Capita<small>The BASE standards for everyone, priced nation by nation</small></span></a></li>
+            <li><a href="https://perfectnations.com/capital-architecture/"><span class="pn-hd__gn">10</span><span class="pn-hd__gt">Capital Architecture<small>The instruments of innovative financing for development</small></span></a></li>
           </ul>
         </div>
         <div class="pn-hd__grp pn-hd__grp--join">
           <p class="pn-hd__gh" id="pn-hd-g6">Join the community</p>
           <ul class="pn-hd__gl" aria-labelledby="pn-hd-g6">
             <li><a href="https://app.perfectnations.com/" target="_blank" rel="noopener"><span class="pn-hd__gt">Open the Community<small>The app: every deal, the people behind them, the conversation</small></span></a></li>
-            <li><a href="https://perfectnations.com/membership/"><span class="pn-hd__gt">Become a <span class="pn-hd__nw">Co-Designer</span><small>Membership: join by invitation, with no fees</small></span></a></li>
-            <li><a class="pn-hd__signin-li" href="https://perfectnations.com/login/"><span class="pn-hd__gt"><b class="pn-hd__signin-t">Account</b><small>Sign in as an Observer or a Co-Designer</small></span></a></li>
             <li><a href="https://perfectnations.com/about/"><span class="pn-hd__gt">About<small>The Vision, the Mission and the Founder</small></span></a></li>
             <li><a href="https://perfectnations.com/contact/"><span class="pn-hd__gt">Contact<small>Speak to Perfect Nations</small></span></a></li>
             <li><a href="https://perfectnations.com/subscribe/"><span class="pn-hd__gt">Subscribe free<small>State of Nations, every morning</small></span></a></li>
@@ -784,14 +786,6 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
   var toggle = document.getElementById('pn-hd-toggle');
   var panel  = document.getElementById('pn-hd-panel');
 
-  // v23.2: a member already signed in sees My account in place of Sign in
-  if(document.body && document.body.classList.contains('logged-in')){
-    var acct = 'https://perfectnations.com/membership-account/';
-    var sb = hd.querySelector('.pn-hd__signin');
-    if(sb){ sb.href = acct; sb.textContent = 'My account'; }
-    var sl = hd.querySelector('.pn-hd__signin-li');
-    if(sl){ sl.href = acct; var st = sl.querySelector('.pn-hd__signin-t'); if(st){ st.textContent = 'My account'; } }
-  }
   var menubtn = hd.querySelector('.pn-hd__menubtn');
 
   function onScroll(){
@@ -871,7 +865,6 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       ['Sovereign Assets', '/sovereign-assets/', 'assets land water forest minerals coast energy wealth'],
       ['Perfect Capita', '/perfect-capita/', 'base basic standards for everyone the BASE standards living line sdgs pillars food water shelter energy education health livelihood cost per person'],
       ['Capital Architecture', '/capital-architecture/', 'finance financing bonds debt swaps guarantees instruments capital investors'],
-      ['Design Studio', '/design-studio/', 'design studio co-designer co-designers codesigner community invitation invite members messages profiles redesign'],
       ['The Nation Briefing', '/blueprints/barbados/nation-briefing/', 'nation briefing mandate i session three hours gap barbados'],
       ['The Blueprint Lab', '/blueprints/barbados/blueprint-lab/', 'blueprint lab mandate ii three days structure term sheet barbados'],
       ['The Sovereign Mandate', '/blueprints/barbados/sovereign-mandate/', 'sovereign mandate iii end to end market close barbados'],
@@ -893,7 +886,7 @@ html:has(#pn-hd), html:has(#pn-hd) body{ overflow-x:clip; }
       ['About', '/about/', 'about mission vision founder president ceo preeti sinha logo story'],
       ['For Funders', '/for-funders/', 'funders funder investors investor impact pipeline deal pipeline development banks foundations climate funds blended finance'],
       ['Contact', '/contact/', 'contact conversation partner invest enquiry email'],
-      ['Membership', '/membership/', 'membership member join observer portal co-designer codesigner invitation free deal maker data room subscribe'],
+      ['Open the Community', 'https://app.perfectnations.com/', 'community app members join sign in sign up connect people messages posts deals discussion co-designer membership account login'],
       ['Subscribe free', '/subscribe/', 'subscribe newsletter monday email free state of nations sign up']
     ];
     var EXTRA = [];        /* the Letters to the Nations, from the live pages list */
