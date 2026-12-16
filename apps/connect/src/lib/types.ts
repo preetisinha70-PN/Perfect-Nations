@@ -13,6 +13,7 @@ export type Member = {
   is_admin: boolean;
   posting_blocked_until: string | null;
   accepted_rules_at: string | null;
+  email_notes?: string;
   created_at: string;
 };
 export type MemberLite = Pick<Member, 'id' | 'handle' | 'display_name' | 'headline' | 'institution' | 'avatar_path' | 'is_co_designer'>;

@@ -53,6 +53,16 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  'Email notifications': { fr: 'Notifications par e-mail', es: 'Notificaciones por correo' },
+  'Join the Community to choose your email notifications.': { fr: 'Rejoignez la Communauté pour choisir vos notifications par e-mail.', es: 'Únase a la Comunidad para elegir sus notificaciones por correo.' },
+  'Your notifications and topic alerts also come by email from contact@perfectnations.com, to {e}.': { fr: 'Vos notifications et vos alertes de sujets arrivent aussi par e-mail, de contact@perfectnations.com, à {e}.', es: 'Sus notificaciones y alertas de temas también llegan por correo, desde contact@perfectnations.com, a {e}.' },
+  'As they happen': { fr: 'Dès qu’elles arrivent', es: 'En cuanto llegan' },
+  'New notifications arrive in one email, at most one every five minutes.': { fr: 'Les nouvelles notifications arrivent dans un seul e-mail, au plus un toutes les cinq minutes.', es: 'Las nuevas notificaciones llegan en un solo correo, como máximo uno cada cinco minutos.' },
+  'Once a day': { fr: 'Une fois par jour', es: 'Una vez al día' },
+  'One summary each morning at 8 am New York time.': { fr: 'Un résumé chaque matin à 8 h, heure de New York.', es: 'Un resumen cada mañana a las 8, hora de Nueva York.' },
+  'Never': { fr: 'Jamais', es: 'Nunca' },
+  'Notifications stay in the app only.': { fr: 'Les notifications restent dans l’application.', es: 'Las notificaciones quedan solo en la aplicación.' },
+  'Emails say who did what and link to the app. The words of your messages are never sent by email.': { fr: 'Les e-mails disent qui a fait quoi et renvoient à l’application. Le texte de vos messages n’est jamais envoyé par e-mail.', es: 'Los correos dicen quién hizo qué y enlazan a la aplicación. El texto de sus mensajes nunca se envía por correo.' },
   'Deals since March 2026: the news, term sheets and the Perfect Nations analysis.': { fr: 'Les opérations depuis mars 2026 : l’actualité, les fiches de termes et l’analyse de Perfect Nations.', es: 'Operaciones desde marzo de 2026: la noticia, las fichas de términos y el análisis de Perfect Nations.' },
   'Every deal of 195 nations since 2006, from the capital instruments registers.': { fr: 'Toutes les opérations de 195 nations depuis 2006, tirées des registres des instruments de capital.', es: 'Todas las operaciones de 195 naciones desde 2006, de los registros de instrumentos de capital.' },
   'Every deal in {x}': { fr: 'Toutes les opérations · {x}', es: 'Todas las operaciones · {x}' },

@@ -80,6 +80,7 @@ export default function Root() {
         <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
         <Stack.Screen name="connections" options={{ title: 'Connections' }} />
         <Stack.Screen name="people" options={{ title: 'Members' }} />
+        <Stack.Screen name="email-settings" options={{ title: 'Email notifications' }} />
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
       </Stack>

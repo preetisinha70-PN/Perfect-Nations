@@ -75,6 +75,7 @@ export default function Me() {
       {paused ? <Text style={st.paused}>Posting is paused{standing!.posting_blocked_until!.startsWith('infinity') ? '. To appeal, write to contact@perfectnations.com.' : ` until ${new Date(standing!.posting_blocked_until!).toLocaleDateString('en-GB')}.`}</Text> : null}
       <View style={st.list}>
         {row('notifications-outline', 'Notifications', () => router.push('/notifications'), counts.notes)}
+        {row('mail-outline', 'Email notifications', () => router.push('/email-settings'))}
         {row('people-outline', 'Connections and requests', () => router.push('/connections'), counts.req)}
         {row('search-outline', 'Find members', () => router.push('/people'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}

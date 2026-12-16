@@ -30,6 +30,12 @@ export default function Notifications() {
     <FlatList
       data={rows}
       keyExtractor={(n) => String(n.id)}
+      ListHeaderComponent={
+        <Pressable onPress={() => router.push('/email-settings')} style={st.mail}>
+          <Ionicons name="mail-outline" size={18} color={C.goldDeep} />
+          <Text style={st.mailT}>Your notifications also come by email. Change how often ›</Text>
+        </Pressable>
+      }
       ListEmptyComponent={<Empty title="Nothing yet" line="Likes, comments, requests to connect and new deals for your topics appear here." />}
       renderItem={({ item: n }) => (
         <Pressable style={[st.row, !n.read_at && { backgroundColor: 'rgba(227,194,88,0.14)' }]}
@@ -48,6 +54,8 @@ export default function Notifications() {
 }
 
 const st = StyleSheet.create({
+  mail: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: '#FBF3DC', borderBottomWidth: 1, borderColor: C.line },
+  mailT: { fontFamily: F.bodyMed, fontSize: 14, color: C.goldDeep, flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line },
   mod: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.terracotta, alignItems: 'center', justifyContent: 'center' },
   t: { fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.ink },
