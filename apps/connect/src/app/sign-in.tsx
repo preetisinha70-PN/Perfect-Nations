@@ -15,6 +15,7 @@ export default function SignIn() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const [rules, setRules] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -60,7 +61,13 @@ export default function SignIn() {
       </View>
       {mode === 'join' ? <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} /> : null}
       <TextInput value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={C.muted} style={st.input} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-      <TextInput value={pw} onChangeText={setPw} placeholder="Password (8 characters or more)" placeholderTextColor={C.muted} style={st.input} secureTextEntry autoComplete={mode === 'join' ? 'new-password' : 'current-password'} />
+      <View style={st.pwBox}>
+        <TextInput value={pw} onChangeText={setPw} placeholder="Password (8 characters or more)" placeholderTextColor={C.muted} style={[st.input, st.pwInput]}
+          secureTextEntry={!showPw} autoCapitalize="none" autoCorrect={false} autoComplete={mode === 'join' ? 'new-password' : 'current-password'} />
+        <Pressable onPress={() => setShowPw(!showPw)} style={st.eye} hitSlop={10} accessibilityLabel={showPw ? 'Hide the password' : 'Show the password'}>
+          <Ionicons name={showPw ? 'eye-off-outline' : 'eye-outline'} size={22} color={C.earth} />
+        </Pressable>
+      </View>
       {mode === 'join' ? (
         <Pressable style={st.check} onPress={() => setRules(!rules)}>
           <Ionicons name={rules ? 'checkbox' : 'square-outline'} size={24} color={rules ? C.goldDeep : C.muted} />
@@ -84,6 +91,9 @@ const st = StyleSheet.create({
   tabT: { fontFamily: F.head, fontSize: 16, color: C.earth, textTransform: 'uppercase', letterSpacing: 0.6 },
   tabTOn: { color: C.gold },
   input: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 18, fontFamily: F.body, fontSize: 16.5, color: C.ink },
+  pwBox: { justifyContent: 'center' },
+  pwInput: { paddingRight: 48 },
+  eye: { position: 'absolute', right: 14, height: 44, justifyContent: 'center' },
   check: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   checkT: { flex: 1, fontFamily: F.body, fontSize: 14.5, lineHeight: 20, color: C.ink },
   link: { color: C.goldDeep, fontFamily: F.bodySemi, textDecorationLine: 'underline' },

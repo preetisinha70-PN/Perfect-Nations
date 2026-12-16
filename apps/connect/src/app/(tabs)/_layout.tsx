@@ -8,11 +8,13 @@ import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { LogoTitle } from '../../components/LogoTitle';
 import { HeaderRight } from '../../components/HeaderRight';
+import { useWide } from '../../components/WideShell';
 
 export default function TabsLayout() {
   const { session } = useAuth();
   const insets = useSafeAreaInsets();
   const pad = Math.max(insets.bottom, 8);
+  const wide = useWide(); // on a laptop the menu is the left-hand column
   return (
     <Tabs
       screenOptions={{
@@ -22,7 +24,7 @@ export default function TabsLayout() {
         headerTitle: (p) => <LogoTitle>{p.children}</LogoTitle>,
         headerRight: () => <HeaderRight />,
         headerShadowVisible: false,
-        tabBarStyle: { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 58 + pad, paddingTop: 6, paddingBottom: pad },
+        tabBarStyle: wide ? { display: 'none' } : { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 58 + pad, paddingTop: 6, paddingBottom: pad },
         tabBarItemStyle: { height: 52 },
         tabBarIconStyle: { marginTop: 0 },
         tabBarActiveTintColor: C.gold,

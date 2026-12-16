@@ -276,3 +276,11 @@ export async function registerCount(): Promise<{ deals: number; nations: number;
   const { data } = await supabase.rpc('register_count');
   return (data as { deals: number; nations: number; preview: number; full: boolean }) ?? { deals: 0, nations: 0, preview: 0, full: false };
 }
+
+// People you may know (right-hand column on laptops): mutual connections, shared nations, same field and country.
+export type Suggestion = { id: string; display_name: string; headline: string | null; institution: string | null; role_kind: string | null;
+  country: string | null; avatar_path: string | null; is_co_designer: boolean; reason: string; score: number };
+export async function suggestPeople(lim = 6): Promise<Suggestion[]> {
+  const { data } = await supabase.rpc('suggest_people', { lim });
+  return (data as Suggestion[] | null) ?? [];
+}

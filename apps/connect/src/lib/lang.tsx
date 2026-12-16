@@ -53,6 +53,33 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  // The laptop columns
+  'Deals': { fr: 'Opérations', es: 'Operaciones' },
+  'Community': { fr: 'Communauté', es: 'Comunidad' },
+  'Messages': { fr: 'Messages', es: 'Mensajes' },
+  'Notifications': { fr: 'Notifications', es: 'Notificaciones' },
+  'Profile': { fr: 'Profil', es: 'Perfil' },
+  'Join or sign in': { fr: 'Rejoindre ou se connecter', es: 'Unirse o iniciar sesión' },
+  'Write a post': { fr: 'Publier', es: 'Publicar' },
+  'On the website': { fr: 'Sur le site', es: 'En el sitio web' },
+  'Blueprints': { fr: 'Plans', es: 'Planes' },
+  'State of Nations': { fr: 'State of Nations', es: 'State of Nations' },
+  'Community Rules': { fr: 'Règles de la Communauté', es: 'Normas de la Comunidad' },
+  'People you may know': { fr: 'Personnes que vous connaissez peut-être', es: 'Personas que quizá conozca' },
+  'Asked': { fr: 'Demandé', es: 'Solicitado' },
+  'Connect': { fr: 'Se connecter', es: 'Conectar' },
+  'As members join and follow nations, people you may know appear here.': { fr: 'À mesure que des membres rejoignent la Communauté et suivent des nations, les personnes que vous connaissez peut-être apparaissent ici.', es: 'A medida que los miembros se unen y siguen naciones, aquí aparecen las personas que quizá conozca.' },
+  'Meet the people behind the deals': { fr: 'Rencontrez les personnes derrière les opérations', es: 'Conozca a las personas detrás de las operaciones' },
+  'Join the Community, free, to connect with officials, bankers and students in 195 nations.': { fr: 'Rejoignez gratuitement la Communauté pour échanger avec des responsables publics, des banquiers et des étudiants de 195 nations.', es: 'Únase gratis a la Comunidad para conectar con funcionarios, banqueros y estudiantes de 195 naciones.' },
+  'Who the Community is for': { fr: 'À qui s’adresse la Communauté', es: 'Para quién es la Comunidad' },
+  'Government officials': { fr: 'Responsables publics', es: 'Funcionarios públicos' },
+  'Share what your nation needs to finance its own way to the BASE standards.': { fr: 'Dites ce que votre nation doit financer pour atteindre par elle-même les normes BASE.', es: 'Comparta lo que su nación necesita financiar para alcanzar por sí misma los estándares BASE.' },
+  'Bankers and investors': { fr: 'Banquiers et investisseurs', es: 'Banqueros e inversores' },
+  'Follow every deal, its terms and the people behind it.': { fr: 'Suivez chaque opération, ses conditions et les personnes qui la portent.', es: 'Siga cada operación, sus condiciones y las personas que la impulsan.' },
+  'Students': { fr: 'Étudiants', es: 'Estudiantes' },
+  'Learn how capital is made to do good, one real deal at a time.': { fr: 'Apprenez comment le capital sert le bien commun, une opération réelle après l’autre.', es: 'Aprenda cómo el capital se pone al servicio del bien, una operación real tras otra.' },
+  'New member': { fr: 'Nouveau membre', es: 'Nuevo miembro' },
+  'Perfect Nations member': { fr: 'Membre de Perfect Nations', es: 'Miembro de Perfect Nations' },
   // Every deal (the registers)
   'Latest news': { fr: 'Dernières nouvelles', es: 'Últimas noticias' },
   'Every deal': { fr: 'Toutes les opérations', es: 'Todas las operaciones' },

@@ -12,6 +12,7 @@ import { AuthProvider } from '../lib/auth';
 import { C, F } from '../lib/theme';
 import { LogoTitle } from '../components/LogoTitle';
 import { LangProvider } from '../lib/lang';
+import { WideShell } from '../components/WideShell';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -20,6 +21,16 @@ export const unstable_settings = { initialRouteName: '(tabs)' };
 
 // If a screen fails, say so (with the reason, to send to Perfect Nations) in place of a blank page.
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  // On the web, a page left open while a new version is published asks for a file that has been replaced: load the
+  // new version once, quietly, instead of showing an error.
+  const msg = String(error?.message ?? error);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !/Loading module|ChunkLoadError|dynamically imported module|Importing a module script failed/i.test(msg)) return;
+    try {
+      const w = globalThis as unknown as { sessionStorage: Storage; location: Location };
+      if (w.sessionStorage.getItem('pn-reloaded') !== msg) { w.sessionStorage.setItem('pn-reloaded', msg); w.location.reload(); }
+    } catch { /* storage closed: show the screen below */ }
+  }, [msg]);
   const b = { minHeight: 46, borderRadius: 23, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: 18 };
   return (
     <View style={{ flex: 1, backgroundColor: C.ivory, padding: 24, justifyContent: 'center', gap: 14 }}>
@@ -49,9 +60,7 @@ export default function Root() {
     <LangProvider>
     <AuthProvider>
       <StatusBar style="light" />
-      {/* On a laptop or tablet the app sits in a centred column, so lines stay short enough to read. */}
-      <View style={Platform.OS === 'web' ? { flex: 1, backgroundColor: C.depth } : { flex: 1 }}>
-      <View style={Platform.OS === 'web' ? { flex: 1, width: '100%', maxWidth: 760, alignSelf: 'center', overflow: 'hidden' } : { flex: 1 }}>
+      <WideShell>
       <Stack screenOptions={header}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: C.ivory } }} />
         <Stack.Screen name="deal/[id]" options={{ title: 'The deal' }} />
@@ -71,8 +80,7 @@ export default function Root() {
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
       </Stack>
-      </View>
-      </View>
+      </WideShell>
     </AuthProvider>
     </LangProvider>
   );
