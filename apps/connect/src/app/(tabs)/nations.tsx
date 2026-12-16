@@ -8,7 +8,11 @@ import { supabase } from '../../lib/supabase';
 import { nations } from '../../lib/data';
 import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage } from '../../lib/types';
-import { Btn, Flag, Kicker, Loading } from '../../components/ui';
+import { Btn, Flag, Loading } from '../../components/ui';
+import { Image } from 'expo-image';
+import { GoldLine } from '../../components/GoldLine';
+
+const PLANET = require('../../../assets/planet-512.png');
 
 export default function Nations() {
   const { session } = useAuth();
@@ -52,10 +56,21 @@ export default function Nations() {
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ paddingBottom: 24 }}
       ListHeaderComponent={
-        <View style={{ padding: 12, gap: 8 }}>
-          <Kicker>{list.length} nations, one page each</Kicker>
+        <View>
+        <View style={st.hero}>
+          <View style={st.glow} />
+          <Image source={PLANET} style={st.planet} contentFit="contain" accessibilityLabel="The golden planet of Perfect Nations" />
+          <View style={{ flex: 1 }}>
+            <Text style={st.eyebrow}>The nations</Text>
+            <Text style={st.heroH}>{list.length} nations, one page each</Text>
+            <Text style={st.heroL}>Follow the nations you work on: their deals and posts come first.</Text>
+          </View>
+        </View>
+        <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} />
+        <View style={{ padding: 12, paddingTop: 16, gap: 8 }}>
           <TextInput value={q} onChangeText={setQ} placeholder="Find a nation or a region" placeholderTextColor={C.muted} style={st.search} />
           {follows.size ? <Text style={st.note}>Following {follows.size}. Their deals and posts come first.</Text> : null}
+        </View>
         </View>
       }
       renderItem={({ item: n }) => {
@@ -77,6 +92,12 @@ export default function Nations() {
 }
 
 const st = StyleSheet.create({
+  hero: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, paddingTop: 16, paddingBottom: 22, backgroundColor: C.earth, overflow: 'hidden' },
+  glow: { position: 'absolute', left: -10, top: 0, width: 170, height: 170, borderRadius: 85, backgroundColor: 'rgba(227,194,88,0.10)' },
+  planet: { width: 128, height: 128 },
+  eyebrow: { fontFamily: F.headSemi, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', color: C.gold },
+  heroH: { fontFamily: F.head, fontSize: 25, lineHeight: 27, color: C.ivory, marginTop: 2 },
+  heroL: { fontFamily: F.body, fontSize: 14.5, lineHeight: 19, color: 'rgba(244,236,216,0.86)', marginTop: 4 },
   search: { minHeight: 44, borderRadius: 22, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 16, fontFamily: F.body, fontSize: 16, color: C.ink },
   note: { fontFamily: F.bodyMed, fontSize: 13.5, color: C.goldDeep },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: C.line },
