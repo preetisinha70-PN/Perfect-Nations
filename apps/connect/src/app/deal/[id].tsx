@@ -77,7 +77,7 @@ export default function DealRoom() {
   if (!w) return <Loading />;
   const header = (
     <View>
-      <DealCard w={w} text={text} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
+      <DealCard w={w} note={note ?? undefined} text={text} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
         onLike={async () => {
           if (needSignIn(!!session)) return;
           setLiked(!liked);
@@ -85,6 +85,7 @@ export default function DealRoom() {
           await toggleWireLike(session!.user.id, id, liked);
         }} />
       <DealSheet w={w} note={note} text={text} noteChecked={noteChecked} byName={maps?.byName} lang={maps?.lang}
+        post={<Btn small kind="line" label={t('Write a post about this deal')} onPress={() => { if (needSignIn(!!session)) return; router.push(`/compose?wire=${id}`); }} />}
         moreDeals={more.length ? (
           <View>
             <Text style={st.h}>{t('More deals in {x}', { x: w.nations?.[0] ?? '' })}</Text>
@@ -94,7 +95,6 @@ export default function DealRoom() {
       <View style={st.roomHead}>
         <Kicker style={{ color: C.goldDeep }}>{t('The deal room')}</Kicker>
         <Text style={st.roomL}>{t('Ask who arranged it, what it finances and what comes next. Every message is checked and shown in English.')}</Text>
-        {session ? <Btn small kind="line" label={t('Write a post about this deal')} onPress={() => router.push(`/compose?wire=${id}`)} style={{ alignSelf: 'flex-start', marginTop: 10 }} /> : null}
       </View>
     </View>
   );

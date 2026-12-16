@@ -1,5 +1,5 @@
-// The full deal: the Perfect Nations term sheet when there is one, the facts from the wire, where the nation stands,
-// and more deals in the same nation. Every figure carries the source it came from.
+// The full deal: the Perfect Nations term sheet when there is one, the facts from the wire, Write a post, the nation's
+// blueprint and follow buttons, and more deals in the same nation. Every figure carries the source it came from.
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -39,17 +39,20 @@ type Props = {
   byName?: Map<string, Nation>;
   lang?: Map<string, NationLanguage>;
   moreDeals?: React.ReactNode;
+  post?: React.ReactNode;
   text?: DealText;
 };
 
-export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals, text }: Props) {
+export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals, post, text }: Props) {
   const t = useT();
   const { lang: L } = useLang();
   // In French or Spanish, the term sheet's words come translated; figures and sources stay as published.
   const tn = (text?.note ?? null) as Partial<DealNote> | null;
   const note: DealNote | null = base && tn ? { ...base, ...Object.fromEntries(Object.entries(tn).filter(([, v]) => v !== null && v !== undefined)) } as DealNote : base;
   const col = stdColor(w.standard ?? note?.standards?.[0], C.gold);
-  const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text) ?? null;
+  // The nation this deal belongs to: the first with an open blueprint, or else the first listed.
+  const known = (w.nations ?? []).map((n) => byName?.get(n)).filter((n): n is Nation => !!n);
+  const home = known.find((n) => n.url) ?? known[0] ?? null;
   const body = Array.isArray(note?.body) ? note!.body : note?.body ? String(note.body).split(/\n\n+/) : [];
   return (
     <View>
@@ -58,13 +61,7 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
           <View style={[st.boxBand, { backgroundColor: col }]} />
           <View style={st.pad}>
             <Kicker style={{ color: col === C.gold ? C.goldDeep : col }}>{t('The term sheet')}{note.kicker ? ` · ${note.kicker}` : ''}</Kicker>
-            <Text style={st.h}>{note.title}</Text>
-            {note.figure ? (
-              <View style={st.fig}>
-                <Text style={st.figV}>{note.figure}</Text>
-                {note.caption ? <Text style={st.figC}>{note.caption}</Text> : null}
-              </View>
-            ) : null}
+            {/* The headline and the headline figure are in the deal card above, so the term sheet opens on its summary. */}
             {note.standfirst ? <Text style={st.lead}>{note.standfirst}</Text> : null}
           </View>
 
@@ -161,22 +158,12 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
         <Btn small kind="line" label={t('Read the report at {x}', { x: w.source })} onPress={() => WebBrowser.openBrowserAsync(w.url)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
       </View>
 
+      {post ? <View style={st.postRow}>{post}</View> : null}
+
       {home ? (
-        <View style={[st.box, st.pad, { borderLeftWidth: 4, borderLeftColor: stdColor(home.weakest_standard, C.terracotta) }]}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Flag iso2={lang?.get(home.slug)?.iso2} size={22} />
-            <Kicker>{t('Where {x} stands', { x: home.name })}</Kicker>
-          </View>
-          <Text style={st.p}>{t('Furthest from reach')}{home.weakest_standard ? ':' : ''}</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 }}>
-            {home.weakest_standard ? <StdChip s={home.weakest_standard} /> : null}
-            {home.gap ? <Text style={[st.figV, { color: stdColor(home.weakest_standard, C.terracotta) }]}>{home.gap}</Text> : null}
-          </View>
-          <Text style={st.p}>{home.gap_text}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-            <Btn small label={t('Open the {x} blueprint', { x: home.name })} onPress={() => router.push(`/blueprint/${home.slug}`)} />
-            <Btn small kind="line" label={t('Follow {x}', { x: home.name })} onPress={() => router.push(`/nation/${home.slug}`)} />
-          </View>
+        <View style={st.nationRow}>
+          {home.url ? <Btn small label={t('Open the {x} blueprint', { x: home.name })} onPress={() => router.push(`/blueprint/${home.slug}`)} /> : null}
+          <Btn small kind="line" label={t('Follow {x}', { x: home.name })} onPress={() => router.push(`/nation/${home.slug}`)} />
         </View>
       ) : null}
 
@@ -189,11 +176,7 @@ const st = StyleSheet.create({
   box: { marginHorizontal: 12, marginTop: 12, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },
   boxBand: { height: 6 },
   pad: { padding: 14, gap: 4 },
-  h: { fontFamily: F.head, fontSize: 24, lineHeight: 27, color: C.earth, marginTop: 2 },
-  fig: { marginTop: 10, paddingLeft: 10, borderLeftWidth: 3, borderColor: C.gold },
-  figV: { fontFamily: F.head, fontSize: 32, lineHeight: 34, color: C.goldDeep },
-  figC: { fontFamily: F.bodyMed, fontSize: 14, color: C.ink },
-  lead: { fontFamily: F.bodyMed, fontSize: 16, lineHeight: 22, color: C.ink, marginTop: 10 },
+  lead: { fontFamily: F.bodyMed, fontSize: 16, lineHeight: 22, color: C.ink, marginTop: 6 },
   terms: { borderTopWidth: 1, borderColor: C.line },
   term: { paddingHorizontal: 14, paddingVertical: 9, borderBottomWidth: 1, borderColor: C.line },
   termK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.2, textTransform: 'uppercase' },
@@ -205,6 +188,8 @@ const st = StyleSheet.create({
   sub: { fontFamily: F.head, fontSize: 19, color: C.earth, marginTop: 10 },
   p: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink, marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  postRow: { marginHorizontal: 12, marginTop: 14, alignItems: 'flex-start' },
+  nationRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginHorizontal: 12, marginTop: 10 },
   view: { margin: 12, marginTop: 4, padding: 14, borderRadius: 14, backgroundColor: C.earth },
   viewK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', color: C.gold },
   viewT: { fontFamily: F.body, fontSize: 15.5, lineHeight: 22, color: C.ivory, marginTop: 6 },

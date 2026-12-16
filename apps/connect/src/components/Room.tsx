@@ -103,7 +103,7 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
       />
       {session ? (
         <View style={st.bar}>
-          <TextInput value={text} onChangeText={setText} placeholder="Write in any language" placeholderTextColor={C.muted} style={st.input} multiline maxLength={table === 'messages' ? 4000 : 2000} />
+          <TextInput value={text} onChangeText={setText} placeholder={table === 'messages' ? 'Write a message, in any language' : 'Write to the deal room, in any language'} placeholderTextColor={C.muted} style={st.input} multiline maxLength={table === 'messages' ? 4000 : 2000} />
           <Pressable onPress={send} disabled={busy || !text.trim()} style={[st.send, (!text.trim() || busy) && { opacity: 0.4 }]}>
             <Ionicons name="arrow-up" size={22} color={C.depth} />
           </Pressable>

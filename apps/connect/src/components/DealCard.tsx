@@ -49,7 +49,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         {note?.figure ? (
           <View style={[st.fig, { borderColor: C.gold }]}>
             <Text style={st.figV}>{note.figure}</Text>
-            {caption ? <Text style={st.figC} numberOfLines={2}>{caption}</Text> : null}
+            {caption ? <Text style={st.figC} numberOfLines={open ? undefined : 2}>{caption}</Text> : null}
           </View>
         ) : null}
       </View>
