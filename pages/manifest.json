@@ -2198,7 +2198,7 @@
     "pn-dr-armenia": {
       "file": "pages/data-room-armenia.html",
       "version": "1.8",
-      "title": "Perfect Armenia · Perfect Nations Design Studio (root pn-dr-armenia): the capital already committed (38 lines), the Living Line (7 standards, priced), the asset ledger (41 lines) and the PN Pipeline (49 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-armenia.sealed.json, members set dr-armenia). Built by tools/build_data_room.py from data/armenia.json and the locked private input (data/vault/private/armenia.json.enc).",
+      "title": "Perfect Armenia · Perfect Nations Design Studio (root pn-dr-armenia): the capital already committed (40 lines), the Living Line (7 standards, priced), the asset ledger (57 lines) and the PN Pipeline (38 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-armenia.sealed.json, members set dr-armenia). Built by tools/build_data_room.py from data/armenia.json and the locked private input (data/vault/private/armenia.json.enc).",
       "url": "https://perfectnations.com/blueprints/armenia/data-room/",
       "virtual": true
     },
@@ -2422,7 +2422,7 @@
     "pn-dr-china": {
       "file": "pages/data-room-china.html",
       "version": "1.8",
-      "title": "Perfect China · Perfect Nations Design Studio (root pn-dr-china): the capital already committed (33 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (24 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-china.sealed.json, members set dr-china). Built by tools/build_data_room.py from data/china.json and the locked private input (data/vault/private/china.json.enc).",
+      "title": "Perfect China · Perfect Nations Design Studio (root pn-dr-china): the capital already committed (39 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (28 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-china.sealed.json, members set dr-china). Built by tools/build_data_room.py from data/china.json and the locked private input (data/vault/private/china.json.enc).",
       "url": "https://perfectnations.com/blueprints/china/data-room/",
       "virtual": true
     },
@@ -2748,6 +2748,34 @@
       "version": "1.8",
       "title": "Perfect Indonesia · Perfect Nations Design Studio (root pn-dr-indonesia): the capital already committed (40 lines), the Living Line (7 standards, priced), the asset ledger (65 lines) and the PN Pipeline (32 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-indonesia.sealed.json, members set dr-indonesia). Built by tools/build_data_room.py from data/indonesia.json and the locked private input (data/vault/private/indonesia.json.enc).",
       "url": "https://perfectnations.com/blueprints/indonesia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-iran": {
+      "file": "pages/data-room-iran.html",
+      "version": "1.8",
+      "title": "Perfect Iran · Perfect Nations Design Studio (root pn-dr-iran): the capital already committed (6 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (0 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-iran.sealed.json, members set dr-iran). Built by tools/build_data_room.py from data/iran.json and the locked private input (data/vault/private/iran.json.enc).",
+      "url": "https://perfectnations.com/blueprints/iran/data-room/",
+      "virtual": true
+    },
+    "pn-dr-iraq": {
+      "file": "pages/data-room-iraq.html",
+      "version": "1.8",
+      "title": "Perfect Iraq · Perfect Nations Design Studio (root pn-dr-iraq): the capital already committed (6 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (4 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-iraq.sealed.json, members set dr-iraq). Built by tools/build_data_room.py from data/iraq.json and the locked private input (data/vault/private/iraq.json.enc).",
+      "url": "https://perfectnations.com/blueprints/iraq/data-room/",
+      "virtual": true
+    },
+    "pn-dr-ireland": {
+      "file": "pages/data-room-ireland.html",
+      "version": "1.8",
+      "title": "Perfect Ireland · Perfect Nations Design Studio (root pn-dr-ireland): the capital already committed (14 lines), the Living Line (7 standards, priced), the asset ledger (60 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-ireland.sealed.json, members set dr-ireland). Built by tools/build_data_room.py from data/ireland.json and the locked private input (data/vault/private/ireland.json.enc).",
+      "url": "https://perfectnations.com/blueprints/ireland/data-room/",
+      "virtual": true
+    },
+    "pn-dr-israel": {
+      "file": "pages/data-room-israel.html",
+      "version": "1.8",
+      "title": "Perfect Israel · Perfect Nations Design Studio (root pn-dr-israel): the capital already committed (4 lines), the Living Line (7 standards, priced), the asset ledger (61 lines) and the PN Pipeline (1 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-israel.sealed.json, members set dr-israel). Built by tools/build_data_room.py from data/israel.json and the locked private input (data/vault/private/israel.json.enc).",
+      "url": "https://perfectnations.com/blueprints/israel/data-room/",
       "virtual": true
     }
   },
@@ -4014,6 +4042,66 @@
         6
       ],
       "about": "The whole of Perfect Indonesia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-iran": {
+      "file": "data/vault/dr-iran.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Iran. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-iraq": {
+      "file": "data/vault/dr-iraq.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Iraq. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-ireland": {
+      "file": "data/vault/dr-ireland.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Ireland. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-israel": {
+      "file": "data/vault/dr-israel.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Israel. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
