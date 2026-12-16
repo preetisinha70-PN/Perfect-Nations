@@ -1,0 +1,134 @@
+// Every deal: the capital instruments registers of 195 nations in one list, newest first, with search by words and
+// meaning and the BASE standards and regions as buttons. Members see every deal; visitors see the preview and Join.
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { C, F, STANDARDS } from '../lib/theme';
+import { EMPTY_REG, REG_REGIONS, nations, registerCount, searchRegister } from '../lib/data';
+import type { RegFound, RegParams } from '../lib/data';
+import type { NationLanguage } from '../lib/types';
+import { useT } from '../lib/lang';
+import { Btn, Chip, Empty, Loading, StdChip } from './ui';
+import { RegisterCard } from './RegisterCard';
+
+const toggle = (a: string[], x: string) => (a.includes(x) ? a.filter((y) => y !== x) : [...a, x]);
+const PAGE = 30;
+
+export function Register({ header, nation }: { header?: React.ReactElement; nation?: string | null }) {
+  const t = useT();
+  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null });
+  const [text, setText] = useState('');
+  const [rows, setRows] = useState<RegFound[] | null>(null);
+  const [total, setTotal] = useState(0);
+  const [meaning, setMeaning] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [count, setCount] = useState<{ deals: number; nations: number; preview: number; full: boolean } | null>(null);
+  const [iso, setIso] = useState<Map<string, NationLanguage> | null>(null);
+  const ticket = useRef(0);
+  const more = useRef({ busy: false });
+
+  useEffect(() => { registerCount().then(setCount); nations().then((n) => setIso(n.lang)); }, []);
+  useEffect(() => {
+    const h = setTimeout(() => setP((o) => (o.q === text ? o : { ...o, q: text })), 250);
+    return () => clearTimeout(h);
+  }, [text]);
+
+  // Words answer at once; deals found by meaning follow a moment later.
+  useEffect(() => {
+    const my = ++ticket.current;
+    setBusy(true);
+    (async () => {
+      const quick = await searchRegister(p, 0, false, PAGE);
+      if (my !== ticket.current) return;
+      setRows(quick.rows); setTotal(quick.total); setMeaning(false);
+      if (p.q.trim().length >= 3) {
+        const deep = await searchRegister(p, 0, true, PAGE);
+        if (my !== ticket.current) return;
+        if (deep.meaning) { setRows(deep.rows); setTotal(deep.total); setMeaning(true); }
+      }
+      if (my === ticket.current) setBusy(false);
+    })();
+  }, [p]);
+
+  const loadMore = useCallback(async () => {
+    if (!rows || more.current.busy || rows.length >= total) return;
+    more.current.busy = true;
+    const my = ticket.current;
+    const next = await searchRegister(p, rows.length, meaning, PAGE);
+    if (my === ticket.current) setRows((o) => [...(o ?? []), ...next.rows.filter((r) => !(o ?? []).some((x) => x.d.id === r.d.id))]);
+    more.current.busy = false;
+  }, [rows, total, p, meaning]);
+
+  const active = !!(p.q.trim() || p.standards.length || p.regions.length);
+  const visitor = count && !count.full;
+
+  const top = (
+    <View>
+      {header}
+      <View style={st.bar}>
+        <Ionicons name="search" size={19} color={C.muted} />
+        <TextInput value={text} onChangeText={setText} placeholder={t('Search every deal: a nation, a funder, an idea')} placeholderTextColor={C.muted}
+          style={st.input} returnKeyType="search" autoCorrect={false} />
+        {text ? <Pressable onPress={() => setText('')} hitSlop={10}><Ionicons name="close-circle" size={19} color={C.muted} /></Pressable> : null}
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
+        <Pressable onPress={() => { setText(''); setP({ ...EMPTY_REG, nation: nation ?? null }); }} style={[st.all, !active && st.allOn]}>
+          <Text style={[st.allT, !active && { color: C.gold }]}>{t('All deals')}</Text>
+        </Pressable>
+        <Text style={st.lab}>BASE</Text>
+        {STANDARDS.map((s) => <StdChip key={s} s={s} on={p.standards.includes(s)} onPress={() => setP({ ...p, standards: toggle(p.standards, s) })} />)}
+      </ScrollView>
+      {nation ? null : (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
+          {REG_REGIONS.map(([slug, label]) => (
+            <Chip key={slug} label={t(label)} tone={p.regions.includes(slug) ? 'earth' : 'line'} onPress={() => setP({ ...p, regions: toggle(p.regions, slug) })} />
+          ))}
+        </ScrollView>
+      )}
+      <Text style={st.sum}>
+        {busy && rows === null ? t('Searching…') : t(total === 1 ? '1 deal' : '{n} deals', { n: total.toLocaleString('en-US') })}
+        {meaning ? ` · ${t('words and meaning')}` : ''}
+        {busy && rows !== null ? ` · ${t('searching…')}` : ''}
+      </Text>
+      {visitor ? (
+        <View style={st.join}>
+          <Text style={st.joinH}>{t('You are seeing {a} of {b} deals.', { a: count!.preview, b: count!.deals.toLocaleString('en-US') })}</Text>
+          <Text style={st.joinL}>{t('Join the Community, free, to see every deal of {n} nations.', { n: count!.nations })}</Text>
+          <Btn small label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+        </View>
+      ) : null}
+    </View>
+  );
+
+  if (rows === null) return <View style={{ flex: 1 }}>{top}<Loading /></View>;
+  return (
+    <FlatList
+      data={rows}
+      keyExtractor={(r) => r.d.id}
+      contentContainerStyle={{ paddingBottom: 28 }}
+      keyboardShouldPersistTaps="handled"
+      onEndReached={loadMore}
+      onEndReachedThreshold={0.6}
+      ListHeaderComponent={top}
+      ListEmptyComponent={<Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics.')} />}
+      renderItem={({ item }) => (
+        <RegisterCard d={item.d} iso2={iso?.get(item.d.nation_slug)?.iso2} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} />
+      )}
+    />
+  );
+}
+
+const st = StyleSheet.create({
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 12, paddingHorizontal: 14, minHeight: 46, borderRadius: 23, backgroundColor: C.paper, borderWidth: 1.5, borderColor: C.earth },
+  input: { flex: 1, fontFamily: F.bodyMed, fontSize: 15.5, color: C.ink, paddingVertical: 10 },
+  row: { gap: 6, paddingHorizontal: 12, paddingTop: 10, alignItems: 'center' },
+  lab: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.3, color: C.goldDeep, marginLeft: 2 },
+  all: { paddingHorizontal: 12, minHeight: 28, borderRadius: 14, borderWidth: 1, borderColor: C.earth, justifyContent: 'center', backgroundColor: C.paper },
+  allOn: { backgroundColor: C.earth },
+  allT: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth },
+  sum: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth, marginHorizontal: 14, marginTop: 12 },
+  join: { margin: 12, marginBottom: 2, padding: 14, borderRadius: 16, backgroundColor: C.earth },
+  joinH: { fontFamily: F.head, fontSize: 20, color: C.ivory },
+  joinL: { fontFamily: F.body, fontSize: 14.5, lineHeight: 20, color: 'rgba(244,236,216,0.86)', marginTop: 4 },
+});

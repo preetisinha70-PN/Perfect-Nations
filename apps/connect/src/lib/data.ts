@@ -243,3 +243,36 @@ export async function fetchDealText(ids: string[], lang: string): Promise<Record
   if (lang !== 'en') Object.keys(en).forEach((id) => { if (!out[id] && en[id]) out[id] = { wire_id: id, title: en[id] } as DealText; });
   return out;
 }
+
+// Every deal of the capital instruments registers (3,290 in 195 nations on 16 Dec 2026). Signed-in members see every
+// deal; visitors see the preview lines (public.search_register decides). Words answer at once from the database;
+// meaning comes from the pn-search Edge Function.
+export type RegDeal = {
+  id: string; nation_slug: string; nation: string | null; region: string | null; deal: string; detail: string | null;
+  amount: string | null; status: string | null; funder_type: string | null; date_text: string | null; year: number | null;
+  month: number | null; standards: string[] | null; enabler: string | null; funders: string[] | null; named_parties: string[] | null;
+  url: string | null; note: string | null; summary: string | null; is_preview: boolean;
+};
+export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null };
+export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null };
+export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
+export type RegFound = { d: RegDeal; how: string };
+
+export async function searchRegister(p: RegParams, off: number, meaning: boolean, lim = 30): Promise<{ rows: RegFound[]; total: number; meaning: boolean }> {
+  const args = { q: p.q.trim(), standards: p.standards, regions: p.regions, nation: p.nation };
+  const shape = (data: unknown) => {
+    const rs = (data as { deal: RegDeal; how: string; total: number }[] | null) ?? [];
+    return { rows: rs.map((r) => ({ d: r.deal, how: r.how })), total: rs.length ? Number(rs[0].total) : 0 };
+  };
+  if (meaning && args.q.length >= 3) {
+    const { data, error } = await supabase.functions.invoke('pn-search', { body: { mode: 'register', ...args, lim, off } });
+    if (!error && Array.isArray(data?.results)) return { ...shape(data.results), meaning: !!data.meaning };
+  }
+  const { data } = await supabase.rpc('search_register', { ...args, q_embedding: null, lim, off });
+  return { ...shape(data), meaning: false };
+}
+
+export async function registerCount(): Promise<{ deals: number; nations: number; preview: number; full: boolean }> {
+  const { data } = await supabase.rpc('register_count');
+  return (data as { deals: number; nations: number; preview: number; full: boolean }) ?? { deals: 0, nations: 0, preview: 0, full: false };
+}

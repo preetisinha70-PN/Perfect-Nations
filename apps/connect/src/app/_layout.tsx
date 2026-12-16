@@ -55,6 +55,7 @@ export default function Root() {
       <Stack screenOptions={header}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: C.ivory } }} />
         <Stack.Screen name="deal/[id]" options={{ title: 'The deal' }} />
+        <Stack.Screen name="register" options={{ title: 'Every deal' }} />
         <Stack.Screen name="blueprint/[slug]" options={{ title: 'Blueprint' }} />
         <Stack.Screen name="nation/[slug]" options={{ title: '' }} />
         <Stack.Screen name="post/[id]" options={{ title: 'Post' }} />

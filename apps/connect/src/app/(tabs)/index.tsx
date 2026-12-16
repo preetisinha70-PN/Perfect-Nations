@@ -1,4 +1,5 @@
-// Deals: the home feed. New development finance deals from the Capital Wire, with search by words, meaning and topics.
+// Deals: the home feed. Latest news: new development finance deals from the Capital Wire, with search by words, meaning
+// and topics. Every deal: the capital instruments registers of 195 nations (components/Register).
 // What members share (words and photos) is on the Community tab.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -7,7 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_SEARCH, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
+import { EMPTY_SEARCH, registerCount, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
 import type { DealText } from '../../lib/data';
 import { LANGS, useLang, useT } from '../../lib/lang';
 import type { Found, SearchParams, Topic } from '../../lib/data';
@@ -16,6 +17,7 @@ import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../..
 import { DealCard } from '../../components/DealCard';
 import { Btn, Empty, Loading } from '../../components/ui';
 import { SearchPanel } from '../../components/SearchPanel';
+import { Register } from '../../components/Register';
 
 type Row = { key: string; w: Wire; how?: string };
 
@@ -39,6 +41,9 @@ export default function Feed() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const more = useRef({ busy: false, end: false });
+  const [mode, setMode] = useState<'news' | 'all'>('news');
+  const [regN, setRegN] = useState<number | null>(null);
+  useEffect(() => { registerCount().then((c) => setRegN(c.deals)); }, [session]);
 
   const enrich = useCallback(async (ws: Wire[]) => {
     fetchNotes(ws.map((w) => w.id)).then((n) => setNotes((o) => ({ ...o, ...n })));
@@ -123,6 +128,37 @@ export default function Feed() {
     setAct((o) => ({ ...o, [w.id]: { ...(o[w.id] ?? { wire_id: w.id, likes: 0, room_messages: 0, posts: 0 }), likes: Math.max(0, (o[w.id]?.likes ?? 0) + (liked ? -1 : 1)) } }));
     await toggleWireLike(session!.user.id, w.id, liked);
   };
+  const top = (
+    <View>
+          {!session ? (
+        <View style={st.hero}>
+          <Text style={st.heroK}>{t('The deal flow of development finance')}</Text>
+          <Text style={st.heroH}>{t('Every new deal for the nations, and the people who make them.')}</Text>
+          <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
+          <Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+        </View>
+      ) : null}
+      <View style={st.langs}>
+        <Ionicons name="language" size={18} color={C.earth} />
+        {LANGS.map((l) => (
+          <Pressable key={l.code} onPress={() => setLang(l.code)} style={[st.lang, lang === l.code && st.langOn]} accessibilityLabel={l.label}>
+            <Text style={[st.langT, lang === l.code && { color: C.gold }]}>{l.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+          <View style={st.modes}>
+        <Pressable onPress={() => setMode('news')} style={[st.mode, mode === 'news' && st.modeOn]}>
+          <Ionicons name="pulse-outline" size={17} color={mode === 'news' ? C.gold : C.earth} />
+          <Text style={[st.modeT, mode === 'news' && { color: C.gold }]}>{t('Latest news')}</Text>
+        </Pressable>
+        <Pressable onPress={() => setMode('all')} style={[st.mode, mode === 'all' && st.modeOn]}>
+          <Ionicons name="albums-outline" size={17} color={mode === 'all' ? C.gold : C.earth} />
+          <Text style={[st.modeT, mode === 'all' && { color: C.gold }]}>{regN ? t('Every deal · {n}', { n: regN.toLocaleString('en-US') }) : t('Every deal')}</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+  if (mode === 'all') return <Register header={top} />;
   if (loading) return <Loading />;
   return (
     <FlatList
@@ -135,22 +171,7 @@ export default function Feed() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.earth} />}
       ListHeaderComponent={
         <View>
-          {!session ? (
-            <View style={st.hero}>
-              <Text style={st.heroK}>{t('The deal flow of development finance')}</Text>
-              <Text style={st.heroH}>{t('Every new deal for the nations, and the people who make them.')}</Text>
-              <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
-              <Btn label={t('Join the Community')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
-            </View>
-          ) : null}
-          <View style={st.langs}>
-            <Ionicons name="language" size={18} color={C.earth} />
-            {LANGS.map((l) => (
-              <Pressable key={l.code} onPress={() => setLang(l.code)} style={[st.lang, lang === l.code && st.langOn]} accessibilityLabel={l.label}>
-                <Text style={[st.langT, lang === l.code && { color: C.gold }]}>{l.label}</Text>
-              </Pressable>
-            ))}
-          </View>
+          {top}
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
             count={found ? found.length : null} meaning={meaning} busy={busy} />
         </View>
@@ -172,6 +193,10 @@ const st = StyleSheet.create({
   heroL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: 'rgba(244,236,216,0.86)', marginTop: 8 },
   compose: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', margin: 12, marginBottom: 0, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold },
   composeT: { fontFamily: F.bodyMed, fontSize: 15.5, color: C.muted, flex: 1 },
+  modes: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
+  mode: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 42, borderRadius: 21, borderWidth: 1.5, borderColor: C.earth, backgroundColor: C.paper },
+  modeOn: { backgroundColor: C.earth },
+  modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth },
   seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
   segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },
   segOn: { backgroundColor: C.earth, borderColor: C.earth },

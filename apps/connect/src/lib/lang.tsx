@@ -53,6 +53,25 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  // Every deal (the registers)
+  'Latest news': { fr: 'Dernières nouvelles', es: 'Últimas noticias' },
+  'Every deal': { fr: 'Toutes les opérations', es: 'Todas las operaciones' },
+  'Every deal · {n}': { fr: 'Toutes les opérations · {n}', es: 'Todas las operaciones · {n}' },
+  'Search every deal: a nation, a funder, an idea': { fr: 'Chercher parmi toutes les opérations : une nation, un financeur, une idée', es: 'Buscar en todas las operaciones: una nación, un financiador, una idea' },
+  'words and meaning': { fr: 'mots et sens', es: 'palabras y sentido' },
+  'searching…': { fr: 'recherche…', es: 'buscando…' },
+  'You are seeing {a} of {b} deals.': { fr: 'Vous voyez {a} opérations sur {b}.', es: 'Está viendo {a} de {b} operaciones.' },
+  'Join the Community, free, to see every deal of {n} nations.': { fr: 'Rejoignez gratuitement la Communauté pour voir toutes les opérations de {n} nations.', es: 'Únase gratis a la Comunidad para ver todas las operaciones de {n} naciones.' },
+  'Try fewer words or fewer topics.': { fr: 'Essayez moins de mots ou de thèmes.', es: 'Pruebe con menos palabras o menos temas.' },
+  'More': { fr: 'Plus', es: 'Más' },
+  'Less': { fr: 'Moins', es: 'Menos' },
+  'Asia': { fr: 'Asie', es: 'Asia' },
+  'Oceania': { fr: 'Océanie', es: 'Oceanía' },
+  'Climate': { fr: 'Climat', es: 'Clima' },
+  'Trade': { fr: 'Commerce', es: 'Comercio' },
+  'Governance': { fr: 'Gouvernance', es: 'Gobernanza' },
+  'Transport': { fr: 'Transport', es: 'Transporte' },
+  'Digital': { fr: 'Numérique', es: 'Digital' },
   // The instruments, translated once and checked (the AI translation is used only for a new instrument).
   'Development bank loan': { fr: 'Prêt de banque de développement', es: 'Préstamo de banco de desarrollo' },
   'Development bank financing': { fr: 'Financement de banque de développement', es: 'Financiación de banco de desarrollo' },

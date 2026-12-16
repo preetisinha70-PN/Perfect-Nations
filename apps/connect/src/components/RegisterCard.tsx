@@ -1,0 +1,96 @@
+// One deal of a nation's capital instruments register: the nation, when, its status, the deal, the amount in gold,
+// who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source.
+import React, { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import * as WebBrowser from 'expo-web-browser';
+import { C, F, stdColor, tint } from '../lib/theme';
+import type { RegDeal } from '../lib/data';
+import { locale, useLang, useNationName, useT } from '../lib/lang';
+import { Chip, Flag, StdChip } from './ui';
+
+const when = (d: RegDeal, loc: string) => {
+  if (d.year && d.month) return new Date(Date.UTC(d.year, d.month - 1, 15)).toLocaleDateString(loc, { month: 'short', year: 'numeric' });
+  return d.year ? String(d.year) : '';
+};
+
+export function RegisterCard({ d, iso2, tag }: { d: RegDeal; iso2?: string; tag?: string }) {
+  const t = useT();
+  const nn = useNationName();
+  const { lang } = useLang();
+  const [open, setOpen] = useState(false);
+  const std = d.standards?.[0];
+  const col = stdColor(std, C.lagoon);
+  const funders = (d.funders?.length ? d.funders : d.named_parties) ?? [];
+  return (
+    <Pressable onPress={() => setOpen(!open)} style={({ pressed }) => [st.card, pressed && { opacity: 0.94 }]}>
+      <View style={[st.band, { backgroundColor: col }]} />
+      <View style={[st.head, { backgroundColor: tint(col, 0.06) }]}>
+        <View style={st.top}>
+          <Pressable onPress={() => router.push(`/nation/${d.nation_slug}`)} style={st.nation} hitSlop={6}>
+            <Flag iso2={iso2} size={18} />
+            <Text style={st.nationT} numberOfLines={1}>{nn(d.nation ?? d.nation_slug, iso2)}</Text>
+          </Pressable>
+          {tag ? <Text style={st.tag}>{t(tag)}</Text> : null}
+          <Text style={st.date}>{when(d, locale(lang))}</Text>
+        </View>
+        <Text style={st.title}>{d.deal}</Text>
+        <View style={st.amountRow}>
+          {d.amount ? <Text style={st.amount}>{d.amount}</Text> : null}
+          {d.status ? <Text style={st.status}>{d.status}</Text> : null}
+        </View>
+      </View>
+      {funders.length ? <Text style={st.by} numberOfLines={open ? undefined : 1}>{funders.join(' · ')}</Text> : null}
+      {d.standards?.length || d.enabler ? (
+        <View style={st.chips}>
+          {(d.standards ?? []).map((s) => <StdChip key={s} s={s} small />)}
+          {d.enabler && d.enabler !== 'other' ? <Chip label={t(d.enabler[0].toUpperCase() + d.enabler.slice(1))} /> : null}
+        </View>
+      ) : null}
+      {d.summary ? <Text style={st.sum} numberOfLines={open ? undefined : 2}>{d.summary}</Text> : null}
+      {open ? (
+        <View style={st.more}>
+          {d.detail ? <Text style={st.detail}>{d.detail}</Text> : null}
+          {d.note ? <Text style={st.note}>{d.note}</Text> : null}
+        </View>
+      ) : null}
+      <View style={st.bar}>
+        <View style={st.act}>
+          <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={C.earth} />
+          <Text style={st.actT}>{t(open ? 'Less' : 'More')}</Text>
+        </View>
+        {d.url ? (
+          <Pressable style={[st.act, { marginLeft: 'auto' }]} onPress={() => WebBrowser.openBrowserAsync(d.url!)} hitSlop={8}>
+            <Ionicons name="open-outline" size={18} color={C.earth} />
+            <Text style={st.actT}>{t('Source')}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    </Pressable>
+  );
+}
+
+const st = StyleSheet.create({
+  card: { backgroundColor: C.paper, borderRadius: 16, marginHorizontal: 12, marginTop: 10, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
+  band: { height: 4 },
+  head: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 8 },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  nation: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
+  nationT: { fontFamily: F.head, fontSize: 14, letterSpacing: 0.8, textTransform: 'uppercase', color: C.terracotta, flexShrink: 1 },
+  tag: { fontFamily: F.bodySemi, fontSize: 12, color: C.lagoon, backgroundColor: 'rgba(15,76,92,0.08)', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8 },
+  date: { marginLeft: 'auto', fontFamily: F.bodyMed, fontSize: 13.5, color: C.muted },
+  title: { fontFamily: F.head, fontSize: 20, lineHeight: 23, color: C.earth, marginTop: 4 },
+  amountRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, flexWrap: 'wrap' },
+  amount: { fontFamily: F.head, fontSize: 22, color: C.goldDeep },
+  status: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth, borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 1 },
+  by: { fontFamily: F.bodyMed, fontSize: 14, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 14, paddingTop: 8 },
+  sum: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink, paddingHorizontal: 14, paddingTop: 8 },
+  more: { paddingHorizontal: 14, paddingTop: 6, gap: 6 },
+  detail: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.muted },
+  note: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.ink, fontStyle: 'italic' },
+  bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, marginTop: 6, borderTopWidth: 1, borderColor: C.line },
+  act: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  actT: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.earth },
+});

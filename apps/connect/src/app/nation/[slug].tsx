@@ -15,7 +15,7 @@ import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
 const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
-  'Furthest from reach', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room'];
+  'Furthest from reach', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal'];
 
 export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -117,7 +117,10 @@ export default function NationPage() {
           <Text style={st.gapT}>{t(n.gap_text)}</Text>
         </View>
       ) : null}
-      {n.url ? <Btn small label={t('Open the blueprint')} onPress={() => router.push(`/blueprint/${slug}`)} style={{ marginHorizontal: 12, alignSelf: 'flex-start' }} /> : null}
+      <View style={[st.row, { marginHorizontal: 12, flexWrap: 'wrap' }]}>
+        {n.url ? <Btn small label={t('Open the blueprint')} onPress={() => router.push(`/blueprint/${slug}`)} /> : null}
+        <Btn small kind="line" label={t('Every deal')} onPress={() => router.push({ pathname: '/register', params: { nation: slug, name: n.name } })} />
+      </View>
 
       <Text style={st.h}>{t('Latest deals')}</Text>
       {wires.length ? wires.map((w) => (
