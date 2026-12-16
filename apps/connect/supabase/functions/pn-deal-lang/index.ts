@@ -73,6 +73,36 @@ function figures(o: unknown, lang: string): string {
 const same = (src: unknown, srcLangs: string[], out: unknown, lang: string) => srcLangs.some((l) => figures(src, l) === figures(out, lang));
 const fits = (src: unknown, out: unknown, lang: string) => !!out && typeof out === "object" && same(src, ["en"], out, lang);
 
+// The banks' abbreviations, corrected after every translation: the model confuses the Asian and African Development
+// Banks (both "BAD" to it) and the Islamic and Inter-American Development Banks (both "BID").
+type Fix = { has: RegExp; not?: RegExp; fr: [RegExp, string][]; es: [RegExp, string][] };
+const FIXES: Fix[] = [
+  { has: /\bADB\b|Asian Development Bank/, not: /\bAfDB\b|African Development Bank/,
+    fr: [[/\b(BAD|ADB|BAfD)\b/g, "BAsD"], [/Banque africaine de développement/g, "Banque asiatique de développement"]],
+    es: [[/\b(BAD|ADB|BAfD)\b/g, "BAsD"], [/Banco Africano de Desarrollo/g, "Banco Asiático de Desarrollo"]] },
+  { has: /\bAfDB\b|African Development Bank/, not: /\bADB\b|Asian Development Bank/,
+    fr: [[/\b(AfDB|BAfD)\b/g, "BAD"], [/Banque asiatique de développement/g, "Banque africaine de développement"]],
+    es: [[/\b(AfDB|BAD)\b/g, "BAfD"], [/Banco Asiático de Desarrollo/g, "Banco Africano de Desarrollo"]] },
+  { has: /\bIsDB\b|Islamic Development Bank/, not: /\bIDB\b|Inter-American/,
+    fr: [[/\b(BID|IsDB|IDB)\b/g, "BIsD"], [/Banque interaméricaine de développement/g, "Banque islamique de développement"]],
+    es: [[/\b(BID|IsDB|IDB)\b/g, "BIsD"], [/Banco Interamericano de Desarrollo/g, "Banco Islámico de Desarrollo"]] },
+  { has: /\bIDB\b|Inter-American Development Bank/, not: /\bIsDB\b|Islamic Development Bank/,
+    fr: [[/\bIDB\b/g, "BID"], [/\bBIsD\b/g, "BID"]], es: [[/\bIDB\b/g, "BID"], [/\bBIsD\b/g, "BID"]] },
+  { has: /\bAIIB\b/, fr: [[/\bAIIB\b/g, "BAII"]], es: [[/\bAIIB\b/g, "BAII"]] },
+  { has: /\bEBRD\b/, fr: [[/\bEBRD\b/g, "BERD"]], es: [[/\bEBRD\b/g, "BERD"]] },
+  { has: /\bEIB\b/, fr: [[/\bEIB\b/g, "BEI"]], es: [[/\bEIB\b/g, "BEI"]] },
+];
+function fixNames<T>(src: unknown, out: T, lang: string): T {
+  if (lang !== "fr" && lang !== "es" || out == null) return out;
+  const from = JSON.stringify(src ?? "");
+  let s = JSON.stringify(out);
+  for (const f of FIXES) {
+    if (!f.has.test(from) || (f.not && f.not.test(from))) continue;
+    for (const [re, to] of f[lang as "fr" | "es"]) s = s.replace(re, to);
+  }
+  return JSON.parse(s) as T;
+}
+
 // French or Spanish for a few deals. A deal whose answer fails the check is tried again alone; if it fails again it is
 // saved with only its headline and instrument (if their numbers match), and the app shows the published term sheet.
 async function foreign(part: Row[]): Promise<number> {
@@ -84,6 +114,8 @@ async function foreign(part: Row[]): Promise<number> {
     return out;
   };
   const save = async (r: Row, o: Record<string, unknown> | null, part0: Record<string, unknown> | null = null) => {
+    o = fixNames(r.src, o, lang);
+    part0 = fixNames(r.src, part0, lang);
     const row = o ? {
       wire_id: r.wire_id, lang, src_hash: r.src_hash,
       title: typeof o.title === "string" ? o.title : r.src.title,
