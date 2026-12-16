@@ -55,7 +55,15 @@ export type Post = {
   likes: { count: number }[];
   comments: { count: number }[];
   photos?: Photo[];
+  repost_of?: string | null;
+  // Added by withExtras: reaction counts, the reader's own reaction, the post it reposts, and how often it was reposted.
+  reactions?: Record<string, number>;
+  my_reaction?: string | null;
+  original?: Post | null;
+  repost_count?: number;
 };
+
+export type Story = { id: string; author_id: string; path: string; width: number | null; height: number | null; caption: string; ai_status: string; is_hidden: boolean; created_at: string; expires_at: string; author: MemberLite | null };
 
 // A photo in a post. Shown to others only once the AI check has passed (ai_status 'ok').
 export type Photo = { id: string; post_id?: string; path: string; width: number | null; height: number | null; position: number; ai_status: string; is_hidden: boolean };

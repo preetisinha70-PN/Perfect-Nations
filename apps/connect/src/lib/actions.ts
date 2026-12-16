@@ -14,7 +14,7 @@ export function needSignIn(signedIn: boolean): boolean {
   return true;
 }
 
-export async function report(kind: 'post' | 'comment' | 'room_message' | 'message' | 'member', id: string, reason = 'harmful') {
+export async function report(kind: 'post' | 'comment' | 'room_message' | 'message' | 'member' | 'story' | 'photo', id: string, reason = 'harmful') {
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) return router.push('/sign-in');
   const { error } = await supabase.from('reports').insert({ reporter: u.user.id, target_kind: kind, target_id: id, reason });

@@ -10,19 +10,21 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { C, F } from '../lib/theme';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
-import { nations, REASON_WORDS } from '../lib/data';
+import { nations, POST_SELECT, REASON_WORDS } from '../lib/data';
 import { notice } from '../lib/actions';
-import type { Wire } from '../lib/types';
+import type { Post, Wire } from '../lib/types';
+import { Original } from '../components/PostCard';
 import { Btn, Chip, Kicker } from '../components/ui';
 
 export default function Compose() {
   const { session, me } = useAuth();
-  const params = useLocalSearchParams<{ nation?: string; wire?: string; photos?: string }>();
+  const params = useLocalSearchParams<{ nation?: string; wire?: string; photos?: string; repost?: string }>();
   const [body, setBody] = useState('');
   const [nation, setNation] = useState<{ slug: string; name: string } | null>(null);
   const [wire, setWire] = useState<Wire | null>(null);
   const [busy, setBusy] = useState(false);
   const [photos, setPhotos] = useState<{ uri: string; width: number; height: number }[]>([]);
+  const [orig, setOrig] = useState<Post | null>(null);
   const [step, setStep] = useState('');
 
   const pick = async () => {
@@ -65,6 +67,7 @@ export default function Compose() {
       if (params.nation) { const n = (await nations()).bySlug.get(params.nation); if (n) setNation({ slug: n.slug, name: n.name }); }
       if (params.wire) { const { data } = await supabase.from('capital_wire').select('*').eq('id', params.wire).maybeSingle(); setWire(data as Wire); }
       if (params.photos) pick();
+      if (params.repost) { const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', params.repost).maybeSingle(); if (data) setOrig(data as unknown as Post); }
     })();
   }, [session, params.nation, params.wire]);
 
@@ -72,10 +75,10 @@ export default function Compose() {
   const paused = me?.posting_blocked_until && new Date(me.posting_blocked_until) > new Date();
 
   const post = async () => {
-    if (!session || (!body.trim() && !photos.length)) return;
+    if (!session || (!body.trim() && !photos.length && !orig)) return;
     setBusy(true);
     const { data, error } = await supabase.from('posts')
-      .insert({ author_id: session.user.id, body: body.trim(), nation_slug: nation?.slug ?? null, wire_id: wire?.id ?? null })
+      .insert({ author_id: session.user.id, body: body.trim(), nation_slug: nation?.slug ?? null, wire_id: wire?.id ?? null, repost_of: orig?.id ?? null })
       .select('id, is_hidden, hidden_reason').single();
     if (error) { setBusy(false); return notice('Not posted', /row-level security/i.test(error.message) ? 'Posting is paused for this account, or the Community Rules have not been accepted yet.' : error.message); }
     if (data.is_hidden) { setBusy(false); return notice('Not published', `This post was not published because ${REASON_WORDS[data.hidden_reason ?? ''] ?? 'it broke the Community Rules'}. It counts as a strike: three in 30 days pause posting for 30 days.`); }
@@ -118,6 +121,7 @@ export default function Compose() {
           ))}
         </ScrollView>
       ) : null}
+      {orig ? <View><Kicker>Reposting</Kicker><Original o={orig} meId={session?.user.id} /></View> : null}
       <Pressable onPress={pick} style={st.add} disabled={busy}>
         <Ionicons name="images-outline" size={22} color={C.earth} />
         <Text style={st.addT}>{photos.length ? `Add more photos (${photos.length} of 10)` : 'Add photos'}</Text>
@@ -132,7 +136,7 @@ export default function Compose() {
         </View>
       ) : null}
       <Text style={st.note}>Every post is checked: gibberish, spam, harassment, hate, threats and scams are not published, and count as strikes. Posts in other languages are shown in English to everyone. Photos are checked before anyone else sees them, usually within a minute.</Text>
-      <Btn label={busy ? (step || 'Posting…') : 'Post'} onPress={post} disabled={busy || (!body.trim() && !photos.length)} />
+      <Btn label={busy ? (step || 'Posting…') : 'Post'} onPress={post} disabled={busy || (!body.trim() && !photos.length && !orig)} />
     </ScrollView>
   );
 }

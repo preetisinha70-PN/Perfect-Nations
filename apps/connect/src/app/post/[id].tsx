@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F, ago } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchMyPostLikes, MEMBER_LITE, nations, POST_SELECT, REASON_WORDS } from '../../lib/data';
+import { withExtras, fetchMyPostLikes, MEMBER_LITE, nations, POST_SELECT, REASON_WORDS } from '../../lib/data';
 import { block, needSignIn, notice, report, togglePostLike } from '../../lib/actions';
 import type { Nation, Post, Said as SaidT } from '../../lib/types';
 import { PostCard } from '../../components/PostCard';
@@ -31,7 +31,7 @@ export default function PostPage() {
       supabase.from('post_comments').select(sel).eq('post_id', id).order('created_at'),
       nations(),
     ]);
-    setP(data as unknown as Post);
+    setP(data ? (await withExtras([data as unknown as Post]))[0] : null);
     setCs((c as unknown as SaidT[]) ?? []);
     setBySlug(n.bySlug);
     setLiked((await fetchMyPostLikes(session.user.id, [id])).has(id));

@@ -1,6 +1,6 @@
 // Reading and writing the Perfect Nations record and the community.
 import { supabase } from './supabase';
-import type { DealNote, Nation, NationLanguage, NoteLite, Photo, Post, Wire, WireActivity } from './types';
+import type { DealNote, Nation, NationLanguage, NoteLite, Photo, Post, Story, Wire, WireActivity } from './types';
 
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
@@ -54,7 +54,7 @@ export async function fetchPosts(opts: { before?: string; nation?: string; wire?
   if (opts.author) q = q.eq('author_id', opts.author);
   if (opts.authors) q = q.in('author_id', opts.authors.length ? opts.authors : ['00000000-0000-0000-0000-000000000000']);
   const { data } = await q;
-  return (data as unknown as Post[]) ?? [];
+  return withExtras((data as unknown as Post[]) ?? []);
 }
 
 let nationsCache: { list: Nation[]; byName: Map<string, Nation>; bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null = null;
@@ -172,3 +172,57 @@ export async function dealTypes(): Promise<string[]> {
   return typesCache;
 }
 export const REGIONS = ['Africa', 'Americas', 'Asia-Pacific', 'Europe', 'Middle East'];
+
+// Reactions, the reader's own reaction, reposts and the posts being reposted, added to a list of posts.
+export async function withExtras(posts: Post[]): Promise<Post[]> {
+  if (!posts.length) return posts;
+  const me = (await supabase.auth.getSession()).data.session?.user.id;
+  const ids = posts.map((p) => p.id);
+  const origIds = [...new Set(posts.map((p) => p.repost_of).filter((x): x is string => !!x))];
+  const [counts, mine, origs, reps] = await Promise.all([
+    supabase.from('post_reaction_counts').select('post_id, reaction, n').in('post_id', ids),
+    me ? supabase.from('post_likes').select('post_id, reaction').eq('member_id', me).in('post_id', ids) : Promise.resolve({ data: [] as { post_id: string; reaction: string }[] }),
+    origIds.length ? supabase.from('posts').select(POST_SELECT).in('id', origIds) : Promise.resolve({ data: [] }),
+    supabase.from('posts').select('repost_of').in('repost_of', ids),
+  ]);
+  const rc: Record<string, Record<string, number>> = {};
+  ((counts.data as { post_id: string; reaction: string; n: number }[]) ?? []).forEach((r) => { (rc[r.post_id] ??= {})[r.reaction] = r.n; });
+  const my: Record<string, string> = {};
+  ((mine.data as { post_id: string; reaction: string }[]) ?? []).forEach((r) => { my[r.post_id] = r.reaction; });
+  const og = new Map(((origs.data as unknown as Post[]) ?? []).map((o) => [o.id, o]));
+  const rp: Record<string, number> = {};
+  ((reps.data as { repost_of: string }[]) ?? []).forEach((r) => { rp[r.repost_of] = (rp[r.repost_of] ?? 0) + 1; });
+  return posts.map((p) => ({ ...p, reactions: rc[p.id] ?? {}, my_reaction: my[p.id] ?? null, original: p.repost_of ? og.get(p.repost_of) ?? null : undefined, repost_count: rp[p.id] ?? 0 }));
+}
+
+export async function setReaction(postId: string, now: string | null, before: string | null) {
+  const me = (await supabase.auth.getSession()).data.session?.user.id;
+  if (!me) return;
+  if (!now) await supabase.from('post_likes').delete().eq('post_id', postId).eq('member_id', me);
+  else if (!before) await supabase.from('post_likes').insert({ post_id: postId, member_id: me, reaction: now });
+  else await supabase.from('post_likes').update({ reaction: now }).eq('post_id', postId).eq('member_id', me);
+}
+
+// Stories from the last 24 hours, grouped by member (yours first), with what you have already seen.
+export type StoryGroup = { author: Story['author']; author_id: string; stories: Story[]; seen: boolean };
+export async function fetchStories(meId: string): Promise<StoryGroup[]> {
+  const { data } = await supabase.from('stories')
+    .select(`id, author_id, path, width, height, caption, ai_status, is_hidden, created_at, expires_at, author:members!stories_author_id_fkey(${MEMBER_LITE})`)
+    .gt('expires_at', new Date().toISOString()).order('created_at');
+  const list = (data as unknown as Story[]) ?? [];
+  const ids = list.map((s) => s.id);
+  const { data: v } = ids.length ? await supabase.from('story_views').select('story_id').eq('viewer_id', meId).in('story_id', ids) : { data: [] };
+  const seen = new Set(((v as { story_id: string }[]) ?? []).map((x) => x.story_id));
+  const groups = new Map<string, StoryGroup>();
+  list.forEach((s) => {
+    const g = groups.get(s.author_id) ?? { author: s.author, author_id: s.author_id, stories: [], seen: true };
+    g.stories.push(s);
+    if (!seen.has(s.id) && s.author_id !== meId) g.seen = false;
+    groups.set(s.author_id, g);
+  });
+  const all = [...groups.values()];
+  return [...all.filter((g) => g.author_id === meId), ...all.filter((g) => g.author_id !== meId && !g.seen), ...all.filter((g) => g.author_id !== meId && g.seen)];
+}
+export async function markStorySeen(storyId: string) {
+  await supabase.from('story_views').upsert({ story_id: storyId }, { onConflict: 'story_id,viewer_id', ignoreDuplicates: true });
+}

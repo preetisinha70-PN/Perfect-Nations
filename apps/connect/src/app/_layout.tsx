@@ -56,6 +56,7 @@ export default function Root() {
         <Stack.Screen name="chat/[id]" options={{ title: 'Messages' }} />
         <Stack.Screen name="member/[id]" options={{ title: '' }} />
         <Stack.Screen name="compose" options={{ title: 'New post', presentation: 'modal' }} />
+        <Stack.Screen name="story-new" options={{ title: 'New story', presentation: 'modal' }} />
         <Stack.Screen name="sign-in" options={{ title: 'Join Perfect Nations', presentation: 'modal' }} />
         <Stack.Screen name="rules" options={{ title: 'Community Rules' }} />
         <Stack.Screen name="edit-profile" options={{ title: 'Your profile' }} />

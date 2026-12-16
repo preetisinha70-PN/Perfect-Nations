@@ -6,7 +6,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchMyPostLikes, fetchPosts, nations, POST_SELECT } from '../../lib/data';
+import { fetchMyPostLikes, fetchPosts, fetchStories, nations, POST_SELECT, withExtras } from '../../lib/data';
+import type { StoryGroup } from '../../lib/data';
+import { StoriesRow } from '../../components/Stories';
 import { myConnections } from '../../lib/people';
 import { togglePostLike } from '../../lib/actions';
 import type { Nation, Post } from '../../lib/types';
@@ -24,6 +26,8 @@ export default function Community() {
   const [bySlug, setBySlug] = useState<Map<string, Nation> | undefined>();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [stories, setStories] = useState<StoryGroup[]>([]);
+  const loadStories = useCallback(async () => { if (session) setStories(await fetchStories(session.user.id)); }, [session]);
   const circle = useRef<string[] | null>(null);
   const more = useRef({ busy: false, end: false });
 
@@ -34,7 +38,7 @@ export default function Community() {
   }, [view, session]);
 
   // A post shows when it has words, or at least one photo the reader may see.
-  const shown = useCallback((ps: Post[]) => ps.filter((p) => p.body || visiblePhotos(p.photos, p.author_id === session?.user.id).length), [session]);
+  const shown = useCallback((ps: Post[]) => ps.filter((p) => p.body || p.repost_of || visiblePhotos(p.photos, p.author_id === session?.user.id).length), [session]);
 
   const load = useCallback(async () => {
     if (!session) { setLoading(false); return; }
@@ -44,7 +48,8 @@ export default function Community() {
     more.current = { busy: false, end: false };
     setLiked(await fetchMyPostLikes(session.user.id, ps.map((p) => p.id)));
     setLoading(false);
-  }, [session, authors]);
+    loadStories();
+  }, [session, authors, loadStories]);
   useEffect(() => { setLoading(true); load(); }, [load]);
 
   useEffect(() => {
@@ -52,16 +57,17 @@ export default function Community() {
     const add = async (id: string) => {
       const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', id).eq('is_hidden', false).maybeSingle();
       if (!data) return;
-      const p = data as unknown as Post;
+      const p = (await withExtras([data as unknown as Post]))[0];
       if (circle.current && view !== 'Everyone' && !circle.current.includes(p.author_id) && p.author_id !== session.user.id) return;
       setPosts((o) => (o.some((x) => x.id === p.id) ? o.map((x) => (x.id === p.id ? p : x)) : [p, ...o]));
     };
     const ch = supabase.channel(`community-${Math.random().toString(36).slice(2, 10)}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, (pl) => add((pl.new as { id: string }).id))
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'post_photos' }, (pl) => add((pl.new as { post_id: string }).post_id))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'stories' }, () => loadStories())
       .subscribe();
     return () => { supabase.removeChannel(ch); };
-  }, [session, view]);
+  }, [session, view, loadStories]);
 
   const loadMore = async () => {
     if (!session || more.current.busy || more.current.end || !posts.length) return;
@@ -106,6 +112,7 @@ export default function Community() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); circle.current = null; await load(); setRefreshing(false); }} tintColor={C.earth} />}
       ListHeaderComponent={
         <View>
+          <StoriesRow groups={stories} me={me} meId={session.user.id} onChanged={loadStories} />
           <View style={st.share}>
             <Avatar m={me} size={40} />
             <Pressable style={st.shareBox} onPress={() => router.push('/compose')}>
