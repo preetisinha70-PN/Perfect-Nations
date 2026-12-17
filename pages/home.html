@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.36 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.37 - 2026-12-17
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -13,7 +13,14 @@ v10.1: Gold line in place of the painted botanical seams (the Steward-General, 9
 =========================================================================== -->
 <div id="pn-home" hidden></div>
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.1 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.2 - 2026-12-17
+v1.2 (homepage v16.37, 17 Dec 2026), Preeti Sinha, President and CEO: "Still jumping to base standards????", with a
+  photograph of the watch reading "No jump so far" while the page stood at the BASE tiles. The watch looked only at
+  single moves of more than 300 px, so a smooth (animated) scroll, or a page that the browser opened already scrolled,
+  went unseen. It now samples the position four times a second, writes the address with any #section, how the page
+  was opened (a new visit, a reload, Back, or the back-forward cache), the position when the page started, when its
+  text was ready, when it loaded and now, every field that took the focus in the first 20 seconds, whether the
+  WordPress bar is fixed, and what is at the top of the screen. Signed-in visitors only, until 24 Dec 2026.
 v1.1 (homepage v16.36, 17 Dec 2026), Preeti Sinha, President and CEO: "its stil jumping on the phone". The jump could
   not be reproduced on a laptop or in a phone-sized test. A jump watch is added for signed-in visitors only, until
   24 Dec 2026: when the page moves by more than 300 px with no finger, wheel or key before it, a small box at the
@@ -85,15 +92,17 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
 })();
 //--></script>
 <script><!--
-/* v1.1: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
+/* v1.2: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
 (function(){
   var T0 = Date.now();
   if (T0 > Date.UTC(2026, 11, 24)) { return; }
-  var log = [], lastY = 0, lastIntent = -1e9, loadAt = null, box = null;
+  var lines = [], marks = [], lastIntent = -1e9, box = null, samples = [], loadAt = null, how = '?', touched = 0;
   function t(){ return ((Date.now() - T0) / 1000).toFixed(1); }
-  function y(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
-  function intent(){ lastIntent = Date.now(); }
+  function y(){ return Math.round(window.pageYOffset || document.documentElement.scrollTop || 0); }
+  function intent(e){ lastIntent = Date.now(); if (e && e.type === 'touchmove') { touched++; } }
   ['touchmove', 'wheel', 'keydown'].forEach(function(e){ window.addEventListener(e, intent, { capture: true, passive: true }); });
+  try { var nv = performance.getEntriesByType('navigation'); if (nv && nv[0]) { how = nv[0].type; } } catch (e) {}
+  marks.push('start ' + y());
   function describe(el){
     if (!el || !el.tagName) { return '-'; }
     var s = el.tagName.toLowerCase();
@@ -102,12 +111,13 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     if (sec && sec !== el) { s += ' in #' + sec.id; }
     return s;
   }
+  function atTop(){ try { return describe(document.elementFromPoint(Math.round(window.innerWidth / 2), 120)); } catch (e) { return '-'; } }
   function signedIn(){ return !!(document.body && document.body.classList.contains('logged-in')); }
   function show(){
     if (!signedIn()) { return; }
     if (!box) {
       box = document.createElement('div');
-      box.setAttribute('style', 'position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:88vw;background:#14110C;color:#F4ECD8;font:12px/1.35 Arial,sans-serif;padding:8px 30px 8px 10px;border:1px solid #E3C258;border-radius:8px;white-space:pre-wrap;text-align:left');
+      box.setAttribute('style', 'position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:92vw;max-height:46vh;overflow:auto;background:#14110C;color:#F4ECD8;font:11px/1.35 Arial,sans-serif;padding:8px 30px 8px 10px;border:1px solid #E3C258;border-radius:8px;white-space:pre-wrap;text-align:left');
       var x = document.createElement('button');
       x.type = 'button'; x.textContent = 'x'; x.setAttribute('aria-label', 'Close the jump watch');
       x.setAttribute('style', 'position:absolute;right:6px;top:4px;background:none;border:0;color:#E3C258;font:15px Arial,sans-serif;cursor:pointer');
@@ -115,19 +125,36 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
       box.appendChild(x); box.appendChild(document.createElement('span'));
       document.body.appendChild(box);
     }
-    box.lastChild.textContent = 'Jump watch (signed-in only)\nPage loaded at ' + (loadAt === null ? '...' : loadAt + ' s') + '\n' + (log.length ? log.slice(-4).join('\n') : 'No jump so far');
+    var bar = document.getElementById('wpadminbar'), barPos = '-';
+    try { if (bar) { barPos = window.getComputedStyle(bar).position; } } catch (e) {}
+    var head = [
+      'Jump watch v1.2 (signed-in only)',
+      'Address: ' + window.location.pathname + (window.location.search || '') + (window.location.hash || ''),
+      'Opened as: ' + how + '; loaded at ' + (loadAt === null ? '...' : loadAt + ' s'),
+      'Position (px): ' + marks.join(', ') + ', now ' + y(),
+      'Screen ' + window.innerWidth + 'x' + window.innerHeight + '; WordPress bar ' + barPos + '; finger moves ' + touched,
+      'At the top: ' + atTop()
+    ];
+    box.lastChild.textContent = head.concat(lines.length ? lines.slice(-6) : ['No jump so far']).join('\n');
   }
-  window.addEventListener('scroll', function(){
-    var now = y();
-    if (Math.abs(now - lastY) > 300 && Date.now() - lastIntent > 800) {
-      var at = '-';
-      try { at = describe(document.elementFromPoint(Math.round(window.innerWidth / 2), 140)); } catch (e) {}
-      log.push(t() + ' s: ' + Math.round(lastY) + ' to ' + Math.round(now) + ' px; focus ' + describe(document.activeElement) + '; top now ' + at);
-      show();
+  function note(s){ lines.push(t() + ' s: ' + s); show(); }
+  document.addEventListener('DOMContentLoaded', function(){ marks.push('text ready ' + y()); });
+  window.addEventListener('load', function(){ loadAt = t(); marks.push('loaded ' + y()); show(); });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) { how = 'back-forward cache'; note('restored from the back-forward cache at ' + y() + ' px'); } });
+  window.addEventListener('hashchange', function(){ note('address changed to ' + window.location.hash); });
+  document.addEventListener('focusin', function(e){ if (Date.now() - T0 < 20000) { note('focus to ' + describe(e.target) + ' at ' + y() + ' px'); } }, true);
+  var timer = window.setInterval(function(){
+    var now = Date.now(), cur = y();
+    samples.push([now, cur]);
+    while (samples.length && now - samples[0][0] > 1000) { samples.shift(); }
+    var first = samples[0][1];
+    if (Math.abs(cur - first) > 300 && now - lastIntent > 1200) {
+      note('moved ' + first + ' to ' + cur + ' px with no finger, wheel or key; focus ' + describe(document.activeElement) + '; top ' + atTop());
+      samples = [[now, cur]];
     }
-    lastY = now;
-  }, { passive: true });
-  window.addEventListener('load', function(){ loadAt = t(); show(); });
+    if (now - T0 > 60000) { window.clearInterval(timer); }
+    if (box) { show(); }
+  }, 250);
 })();
 //--></script>
 <!-- ===========================================================================
@@ -4439,7 +4466,11 @@ Op-Eds: No. 2 The Green Trillions Need an Address, No. 1 From Appeal to Architec
 <div class="pn-rule" aria-hidden="true"></div>
 <!-- ======== part: pages/home-platform.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.9 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v2.0 - 2026-12-17
+v2.0 (homepage v16.37, Preeti Sinha, President and CEO, 17 Dec 2026: "if needed, can you reformat the base standard
+  so that they don't have a grid structure, so that it doesn't jump to it?"): on phones the BASE standards are a
+  compact list, one line per standard (its icon, name, figure, what the figure counts, and its deals), inside one
+  card. There is no row that scrolls sideways any more, so nothing in this section can pull the page down to it.
 v1.9 (homepage v16.35, Preeti Sinha, President and CEO, 17 Dec 2026: "near tab jumps to standards on homepage"): on
   phones the row of BASE tiles no longer snaps (scroll-snap-type x mandatory). A snapping row can pull the whole page
   down to itself while the page is still loading on Chrome for Android, which opened the homepage at the BASE
@@ -4570,9 +4601,17 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
   #pn-platform .pp-q{ min-height:52px; font-size:1rem; }
   #pn-platform .pp-search svg{ top:16px; }
   #pn-platform .pp-res{ top:58px; }
-  #pn-platform .pp-std{ display:flex; overflow-x:auto; scroll-snap-type:none; overflow-anchor:none; scrollbar-width:none; gap:8px; margin:0 calc(-1 * clamp(16px,3.4vw,40px)); padding:0 clamp(16px,3.4vw,40px) 4px; }
-  #pn-platform .pp-std::-webkit-scrollbar{ display:none; }
-  #pn-platform .pp-tile{ flex:0 0 46%; }
+  #pn-platform .pp-std{ display:block; background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  #pn-platform .pp-tile{ display:grid; grid-template-columns:34px minmax(0,1fr) auto; grid-template-areas:"i s b" "i m m" "i n n"; column-gap:12px; row-gap:2px; align-items:center; border:0; border-top:1px solid var(--rule2); border-radius:0; padding:10px 12px; background:none; }
+  #pn-platform .pp-tile:first-child{ border-top:0; }
+  #pn-platform .pp-tile:hover{ transform:none; box-shadow:none; background:var(--iv2); }
+  #pn-platform .pp-tile i{ grid-area:i; align-self:start; width:34px; height:34px; border-radius:9px; }
+  #pn-platform .pp-tile i svg{ width:21px; height:21px; }
+  #pn-platform .pp-tile em{ display:none; }
+  #pn-platform .pp-tile strong{ grid-area:s; font-size:1.12rem; }
+  #pn-platform .pp-tile b{ grid-area:b; font-size:1.15rem; margin:0; text-align:right; }
+  #pn-platform .pp-tile small{ grid-area:m; font-size:.76rem; }
+  #pn-platform .pp-tile span{ grid-area:n; font-size:.72rem; margin:0; padding:0; border:0; }
   #pn-platform .pp-li{ grid-template-columns:26px minmax(0,1fr) 90px 36px; padding:9px 12px; }
 }
 </style>
