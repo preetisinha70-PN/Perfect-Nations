@@ -240,7 +240,19 @@
             "label": "for affordable homes",
             "source": "Inter-American Development Bank, 2020",
             "url": "https://www.iadb.org/en/news/ecuador-issues-worlds-first-sovereign-social-bond-support-idb-guarantee",
-            "nation": "ecuador"
+            "nation": "ecuador",
+            "also": [
+              {
+                "where": "France",
+                "year": "2020",
+                "figure": "€18.9B",
+                "label": "of social bonds in five issues, refinancing health and old-age debt",
+                "who": "CADES, the State body that amortises France’s social debt",
+                "source": "CADES, social bond report 2020",
+                "url": "https://www.cades.fr/pdf/investisseurs/uk/rapport_emissions_sociales_2020_va.pdf",
+                "nation": "france"
+              }
+            ]
           },
           {
             "id": "sustainability-linked-bond",
@@ -1272,7 +1284,7 @@
   },
   "record": {
     "eyebrow": "Capital already committed",
-    "count": 3360,
+    "count": 3370,
     "nations": 195,
     "by": [
       {
@@ -1291,13 +1303,13 @@
         "cat": "private",
         "label": "Private",
         "sub": "Investors, banks and funds",
-        "n": 505
+        "n": 514
       },
       {
         "cat": "govt",
         "label": "Issued by the nation",
         "sub": "Its own bonds and programmes",
-        "n": 490
+        "n": 491
       },
       {
         "cat": "bilat",
@@ -1340,7 +1352,7 @@
       {
         "slug": "egypt",
         "name": "Egypt",
-        "n": 43,
+        "n": 44,
         "url": "https://perfectnations.com/blueprints/egypt/",
         "top": "Sustainability Samurai bond",
         "amount": "JPY 80B",
@@ -1353,6 +1365,15 @@
         "url": "https://perfectnations.com/blueprints/mexico/",
         "top": "Results-based payments for forest conservation and sustainable livestock (FP324)",
         "amount": "$85.3M",
+        "money": true
+      },
+      {
+        "slug": "turkiye",
+        "name": "Türkiye",
+        "n": 41,
+        "url": "https://perfectnations.com/blueprints/turkiye/",
+        "top": "Green bond in euros due 2034",
+        "amount": "1.25 billion euros",
         "money": true
       },
       {
@@ -1380,15 +1401,6 @@
         "url": "https://perfectnations.com/blueprints/china/",
         "top": "RMB treasury bonds issued in Hong Kong: sixth issue of 2026",
         "amount": "CNY 9bn",
-        "money": true
-      },
-      {
-        "slug": "turkiye",
-        "name": "Türkiye",
-        "n": 35,
-        "url": "https://perfectnations.com/blueprints/turkiye/",
-        "top": "Green bond in euros due 2034",
-        "amount": "1.25 billion euros",
         "money": true
       },
       {
@@ -1502,7 +1514,7 @@
       {
         "slug": "uzbekistan",
         "name": "Uzbekistan",
-        "n": 29,
+        "n": 30,
         "url": "https://perfectnations.com/blueprints/uzbekistan/",
         "top": "Sovereign international bonds in soum (three years, 12.25%)",
         "amount": "UZS 12.2tn",
@@ -2175,6 +2187,15 @@
         "money": true
       },
       {
+        "slug": "georgia",
+        "name": "Georgia",
+        "n": 16,
+        "url": "https://perfectnations.com/blueprints/georgia/",
+        "top": "Eurobond of the Government of Georgia, coupon 5.125%",
+        "amount": "$500M",
+        "money": true
+      },
+      {
         "slug": "north-macedonia",
         "name": "North Macedonia",
         "n": 16,
@@ -2316,15 +2337,6 @@
         "url": "https://perfectnations.com/blueprints/djibouti/",
         "top": "Horn of Africa Initiative: Djibouti Regional Economic Corridor",
         "amount": "$45M",
-        "money": true
-      },
-      {
-        "slug": "georgia",
-        "name": "Georgia",
-        "n": 14,
-        "url": "https://perfectnations.com/blueprints/georgia/",
-        "top": "Eurobond of the Government of Georgia, coupon 5.125%",
-        "amount": "$500M",
         "money": true
       },
       {
@@ -3076,7 +3088,7 @@
       }
     ],
     "note": "Counts, never sums: the amounts are in many currencies. Every line is dated and sourced on its blueprint.",
-    "as_of": "2026-12-16T22:11Z"
+    "as_of": "2026-12-17T16:14Z"
   },
   "funders": {
     "eyebrow": "Who finances the Living Line",

@@ -184,6 +184,12 @@
 #pn-arch .pca-links a{ font-family:var(--hd); font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--gd); border-bottom:1px solid rgba(126,90,12,.35); }
 #pn-arch .pca-links a:hover{ border-color:var(--gd); }
 #pn-arch .pca-row--own summary{ background:linear-gradient(90deg, rgba(227,194,88,.16), rgba(227,194,88,0) 70%); }
+/* v6.8: Also at work, a second deal on the same line */
+#pn-arch .pca-also{ margin-top:10px; padding-top:9px; border-top:1px dashed rgba(16,38,43,.18); }
+#pn-arch .pca-more .pca-also__k{ font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; line-height:1.35; color:var(--tc); }
+#pn-arch .pca-more .pca-also__d{ margin-top:3px; }
+#pn-arch .pca-also__d b{ font-weight:700; color:var(--ink); margin-right:6px; }
+#pn-arch .pca-also__d .pca-fig{ font-size:.95rem; margin-right:4px; }
 #pn-arch .pca-row--own .pca-lm{ color:var(--tc); }
 
 /* ---------- 3 on record: Lagoon ---------- */
