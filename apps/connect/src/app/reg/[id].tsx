@@ -7,7 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { C, F } from '../../lib/theme';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
-import { nations } from '../../lib/data';
+import { nations, scopeLabel } from '../../lib/data';
 import type { RegDeal } from '../../lib/data';
 import { useNationName, useT } from '../../lib/lang';
 import { needSignIn } from '../../lib/actions';
@@ -15,7 +15,7 @@ import { RegisterCard } from '../../components/RegisterCard';
 import { GoldLine } from '../../components/GoldLine';
 import { Btn, Empty, Loading } from '../../components/ui';
 
-const COLS = 'id, nation_slug, deal, detail, amount, status, funder_type, date_text, year, month, standards, enabler, funders, named_parties, url, note, summary, is_preview';
+const COLS = 'id, nation_slug, scope, region, deal, detail, amount, status, funder_type, date_text, year, month, standards, enabler, funders, named_parties, url, note, summary, is_preview';
 
 export default function RegDealScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -28,9 +28,10 @@ export default function RegDealScreen() {
     (async () => {
       const [{ data }, n] = await Promise.all([supabase.from('deals').select(COLS).eq('id', id).maybeSingle(), nations()]);
       if (!data) return setD(null);
-      const nat = n.bySlug.get((data as { nation_slug: string }).nation_slug);
-      setIso2(n.lang.get((data as { nation_slug: string }).nation_slug)?.iso2 ?? undefined);
-      setD({ ...(data as unknown as RegDeal), nation: nat?.name ?? null, region: nat?.region ?? null });
+      const row = data as unknown as RegDeal;
+      const nat = row.nation_slug ? n.bySlug.get(row.nation_slug) : undefined;
+      setIso2(row.nation_slug ? n.lang.get(row.nation_slug)?.iso2 ?? undefined : undefined);
+      setD({ ...row, nation: nat?.name ?? (scopeLabel(row.scope, row.region) || null), region: nat?.region ?? row.region ?? null });
     })();
   }, [id]);
   if (d === undefined) return <Loading />;
@@ -39,7 +40,7 @@ export default function RegDealScreen() {
       ? <Empty title={t('This deal is no longer in the register')} line={t('It may have been updated by a Steward. Search Every deal to find it.')} action={<Btn label={t('Every deal')} onPress={() => router.replace('/register')} />} />
       : <Empty title={t('Join to see every deal')} line={t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: 195 })} action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   }
-  const name = nn(d.nation ?? d.nation_slug, iso2);
+  const name = nn(d.nation ?? d.nation_slug ?? '', iso2);
   const write = () => { if (needSignIn(!!session)) return; router.push(`/compose?deal=${encodeURIComponent(d.id)}`); };
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
@@ -55,11 +56,19 @@ export default function RegDealScreen() {
         </Pressable>
       </View>
       <GoldLine style={{ marginTop: 22, marginBottom: -11, zIndex: 2 }} />
-      <Pressable style={st.more} onPress={() => router.push({ pathname: '/register', params: { nation: d.nation_slug, name } })}>
-        <Ionicons name="albums-outline" size={20} color={C.gold} />
-        <Text style={st.moreT}>{t('Every deal in {x}', { x: name })}</Text>
-        <Ionicons name="chevron-forward" size={18} color={C.gold} style={{ marginLeft: 'auto' }} />
-      </Pressable>
+      {d.nation_slug ? (
+        <Pressable style={st.more} onPress={() => router.push({ pathname: '/register', params: { nation: d.nation_slug!, name } })}>
+          <Ionicons name="albums-outline" size={20} color={C.gold} />
+          <Text style={st.moreT}>{t('Every deal in {x}', { x: name })}</Text>
+          <Ionicons name="chevron-forward" size={18} color={C.gold} style={{ marginLeft: 'auto' }} />
+        </Pressable>
+      ) : (
+        <Pressable style={st.more} onPress={() => router.push('/register')}>
+          <Ionicons name="albums-outline" size={20} color={C.gold} />
+          <Text style={st.moreT}>{t('Every deal')}</Text>
+          <Ionicons name="chevron-forward" size={18} color={C.gold} style={{ marginLeft: 'auto' }} />
+        </Pressable>
+      )}
     </ScrollView>
   );
 }

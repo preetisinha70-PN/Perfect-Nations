@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import { C, F, stdColor, tint } from '../lib/theme';
+import { scopeLabel } from '../lib/data';
 import type { RegDeal } from '../lib/data';
 import { locale, useLang, useNationName, useT } from '../lib/lang';
 import { Chip, Flag, StdChip } from './ui';
@@ -32,10 +33,17 @@ export function RegisterCard({ d, iso2, tag, startOpen = false, noWrite = false 
       <View style={[st.band, { backgroundColor: col }]} />
       <View style={[st.head, { backgroundColor: tint(col, 0.06) }]}>
         <View style={st.top}>
-          <Pressable onPress={() => router.push(`/nation/${d.nation_slug}`)} style={st.nation} hitSlop={6}>
-            <Flag iso2={iso2} size={18} />
-            <Text style={st.nationT} numberOfLines={1}>{nn(d.nation ?? d.nation_slug, iso2)}</Text>
-          </Pressable>
+          {d.nation_slug ? (
+            <Pressable onPress={() => router.push(`/nation/${d.nation_slug}`)} style={st.nation} hitSlop={6}>
+              <Flag iso2={iso2} size={18} />
+              <Text style={st.nationT} numberOfLines={1}>{nn(d.nation ?? d.nation_slug, iso2)}</Text>
+            </Pressable>
+          ) : (
+            <View style={st.nation}>
+              <Ionicons name="globe-outline" size={17} color={C.lagoon} />
+              <Text style={st.nationT} numberOfLines={1}>{t(d.nation || scopeLabel(d.scope, d.region) || 'Global')}</Text>
+            </View>
+          )}
           {tag ? <Text style={st.tag}>{t(tag)}</Text> : null}
           <Text style={st.date}>{when(d, locale(lang))}</Text>
         </View>

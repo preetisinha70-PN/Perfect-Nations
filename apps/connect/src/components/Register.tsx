@@ -6,7 +6,7 @@ import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, STANDARDS } from '../lib/theme';
-import { EMPTY_REG, REG_REGIONS, REG_SOURCES, nations, registerCount, registerSources, searchRegister } from '../lib/data';
+import { EMPTY_REG, REG_REGIONS, REG_SCOPES, REG_SOURCES, nations, registerCount, registerSources, searchRegister } from '../lib/data';
 import type { RegFound, RegParams, RegSources } from '../lib/data';
 import type { NationLanguage } from '../lib/types';
 import { useT } from '../lib/lang';
@@ -88,6 +88,9 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       </ScrollView>
       {nation ? null : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
+          {REG_SCOPES.map(([slug, label]) => (
+            <Chip key={slug} label={t(label)} tone={p.regions.includes(slug) ? 'earth' : 'line'} onPress={() => setP({ ...p, regions: toggle(p.regions, slug) })} />
+          ))}
           {REG_REGIONS.map(([slug, label]) => (
             <Chip key={slug} label={t(label)} tone={p.regions.includes(slug) ? 'earth' : 'line'} onPress={() => setP({ ...p, regions: toggle(p.regions, slug) })} />
           ))}
@@ -145,7 +148,7 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       ListHeaderComponent={top}
       ListEmptyComponent={<Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics.')} />}
       renderItem={({ item }) => (
-        <RegisterCard d={item.d} iso2={iso?.get(item.d.nation_slug)?.iso2} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} />
+        <RegisterCard d={item.d} iso2={(item.d.nation_slug ? iso?.get(item.d.nation_slug)?.iso2 : undefined)} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} />
       )}
     />
   );

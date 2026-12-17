@@ -253,7 +253,7 @@ export async function fetchDealText(ids: string[], lang: string): Promise<Record
 // once from the database; meaning comes from the pn-search Edge Function. The Capital and Source filters travel in the
 // regions list as 'capital:private' and 'source:ifc' (see regFilters).
 export type RegDeal = {
-  id: string; nation_slug: string; nation: string | null; region: string | null; deal: string; detail: string | null;
+  id: string; nation_slug: string | null; scope?: 'nation' | 'regional' | 'global' | null; nation: string | null; region: string | null; deal: string; detail: string | null;
   amount: string | null; status: string | null; funder_type: string | null; date_text: string | null; year: number | null;
   month: number | null; standards: string[] | null; enabler: string | null; funders: string[] | null; named_parties: string[] | null;
   url: string | null; note: string | null; summary: string | null; is_preview: boolean;
@@ -261,7 +261,13 @@ export type RegDeal = {
 };
 export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[] };
 export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null, capital: null, sources: [] };
-export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['indigo', 'Impact bonds'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC']];
+export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['wire', 'The Wire'], ['research', 'Research'], ['indigo', 'Impact bonds'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC']];
+// Deals of a region with no single nation, and deals of no single region (17 Dec 2026, Preeti Sinha: "a category called
+// regional or global in addition to the nations"). They travel in the regions list as 'scope:regional' and 'scope:global'.
+export const REG_SCOPES: [string, string][] = [['scope:regional', 'Regional'], ['scope:global', 'Global']];
+// The label of a deal with no single nation: "Regional · Africa" or "Global" (public.search_register gives the same).
+export const scopeLabel = (scope?: string | null, region?: string | null) =>
+  scope === 'global' ? 'Global' : scope === 'regional' ? 'Regional' + (region ? ' · ' + region.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '') : '';
 export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`capital:${p.capital}`] : []), ...(p.sources ?? []).map((x) => `source:${x}`)];
 export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
 export type RegFound = { d: RegDeal; how: string };
