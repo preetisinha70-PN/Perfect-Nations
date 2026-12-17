@@ -1,0 +1,67 @@
+<!-- ===========================================================================
+PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.0 - 2026-12-17
+The first script of the homepage (tools/build_home.py puts it before every part).
+v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect nations.com is slow to load and
+  jumps to this section of homepage" (a phone opening the homepage at The BASE standards. A market in each, as on
+  14 Dec). The guard of hero v10.2 ran only after the menu and the planet had loaded, gave up after eight
+  seconds, and stopped at the first touch, so on a slow phone the browser could still put the visitor back where
+  the page was last read. It moves here, first on the page, and now holds the top until two seconds after the
+  page has finished loading (at most 30 seconds). It lets go the moment the visitor scrolls (a finger that
+  moves, a wheel, a scrolling key) or opens a link or button; a tap on the page alone no longer ends it. A link
+  to a section (#...) still opens at that section.
+=========================================================================== -->
+<script><!--
+(function(){
+  if (window.location.hash && window.location.hash.length > 1) { return; }
+  try { if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; } } catch (e) {}
+  var t0 = Date.now(), done = false, loaded = 0, sx = 0, sy = 0;
+  var KEYS = { ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, End: 1, Home: 1, ' ': 1, Spacebar: 1, Tab: 1 };
+  function y(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function stop(){
+    if (done) { return; }
+    done = true;
+    window.removeEventListener('scroll', back);
+    window.removeEventListener('touchstart', down, true);
+    window.removeEventListener('touchmove', move, true);
+    window.removeEventListener('wheel', stop, true);
+    window.removeEventListener('keydown', key, true);
+    window.removeEventListener('click', click, true);
+    window.removeEventListener('hashchange', stop);
+  }
+  function over(){
+    var now = Date.now();
+    if (now - t0 > 30000) { return true; }
+    return loaded > 0 && now - loaded > 2000;
+  }
+  function back(){
+    if (done) { return; }
+    if (over()) { stop(); return; }
+    if (window.location.hash && window.location.hash.length > 1) { stop(); return; }
+    if (y() > 0) { window.scrollTo(0, 0); }
+  }
+  function down(e){ var t = e.touches ? e.touches[0] : null; if (t) { sx = t.clientX; sy = t.clientY; } }
+  function move(e){
+    var t = e.touches ? e.touches[0] : null;
+    if (!t) { stop(); return; }
+    if (Math.abs(t.clientY - sy) > 8 || Math.abs(t.clientX - sx) > 8) { stop(); }
+  }
+  function key(e){ if (KEYS[e.key]) { stop(); } }
+  function click(e){
+    var el = e.target;
+    while (el && el !== document) {
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'a' || tag === 'button' || tag === 'summary' || tag === 'input' || tag === 'select' || tag === 'textarea' || (el.getAttribute && el.getAttribute('role') === 'button')) { stop(); return; }
+      el = el.parentNode;
+    }
+  }
+  window.addEventListener('scroll', back, { passive: true });
+  window.addEventListener('touchstart', down, { capture: true, passive: true });
+  window.addEventListener('touchmove', move, { capture: true, passive: true });
+  window.addEventListener('wheel', stop, { capture: true, passive: true });
+  window.addEventListener('keydown', key, true);
+  window.addEventListener('click', click, true);
+  window.addEventListener('hashchange', stop);
+  window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(stop, 2100); });
+  window.setTimeout(stop, 30000);
+})();
+//--></script>
