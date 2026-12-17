@@ -2,7 +2,8 @@
 
 Every page part that shows the total number of deals marks the number with data-pn-deals="<template>", where {n} stands
 for the number ("{n}", or "{n} deals &#183; 195 nations"), and carries LIVE_JS once in a script. The first copy on a page
-asks the deal database of the Perfect Nations app for the count (the public function register_count, through the app's
+asks the deal database of the Perfect Nations app for the count (the public function register_count, which
+answers {"deals": N, "nations": 195, ...}, through the app's
 publishable key, which is public by design) and writes it into every marked element; later copies only re-apply it,
 after their own scripts have drawn. The count built into the page stays when the database cannot be reached within six
 seconds, or answers with fewer deals than the page was built with.
@@ -41,6 +42,7 @@ def live_js(built):
     headers: { 'apikey': '%s', 'Content-Type': 'application/json' }, body: '{}'
   }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
     clearTimeout(timer);
+    if (n !== null) { if (typeof n === 'object') { n = n.deals; } }  // the function answers {deals, nations, ...}
     n = parseInt(n, 10);
     if (n >= BUILT) { N = n; apply(); setTimeout(apply, 2500); }
   })['catch'](function () { clearTimeout(timer); });
