@@ -131,11 +131,11 @@ def decode(ring):
 # ---------------------------------------------------------------- inputs
 def read_world():
     src = (PAGES / 'home-hero.html').read_text(encoding='utf-8')
-    w = re.search(r'window\.PNHG_WORLD=(\[.*?\]\]\]\]);', src, re.S)
     c = re.search(r'window\.PNHG_CFG=(\{.*?\});\s*\n', src, re.S)
-    if not w or not c:
-        sys.exit('pages/home-hero.html no longer declares PNHG_WORLD and PNHG_CFG; the map has no source')
-    return json.loads(w.group(1)), json.loads(c.group(1))
+    wf = ROOT / 'assets' / 'home' / 'pnhg-world.json'   # the outlines left home-hero.html on 17 Dec 2026 (hero v10.6)
+    if not wf.exists() or not c:
+        sys.exit('assets/home/pnhg-world.json or the PNHG_CFG of pages/home-hero.html is missing; the map has no source')
+    return json.loads(wf.read_text(encoding='utf-8')), json.loads(c.group(1))
 
 
 def read_open(nations):
