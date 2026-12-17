@@ -24,6 +24,11 @@ Choose one verdict:
 - "partial": the source describes this deal but does not state the amount or the date, or states a larger package that contains the recorded amount, without contradicting the record.
 - "mismatch": the source contradicts the record: a different amount, a date more than two months away, a different nation, a different institution or a different instrument.
 - "not_found": the source does not describe this deal.
+Notes on the record:
+- A nation of "Global" or "Regional · <region>" is a Perfect Nations category for a deal that covers many nations or none. It is never a difference, and the source need not state it.
+- The record's instrument may be a Perfect Nations classification (for example "Social bond" for a vaccine bond). It is a difference only when the source names a different kind of instrument (a loan where the record says equity, for example).
+- When the record describes a larger package and its detail says the package includes the amount the source gives (one lender's share, for example), the verdict is "partial", not "mismatch".
+- A date in the record that is the month of a later stage named in its detail (signed, invested, closed) fits.
 Record the verdict with the record_verdict tool. Never guess. Quote figures exactly as the source writes them.`;
 
 // The answer is taken through a tool, so that it is always well-formed JSON.
@@ -139,10 +144,11 @@ async function judge(d: Deal, src: Src) {
 async function ifcRecord(url: string): Promise<Src | null> {
   const m = url.match(/disclosures\.ifc\.org\/project-detail\/[A-Za-z]+\/(\d+)/);
   if (!m) return null;
-  const { data } = await sb.from("deals").select("deal, company, detail, amount, date_text, status, url").eq("id", `ifc-${m[1]}`).maybeSingle();
+  const { data } = await sb.from("deals").select("deal, company, detail, amount, date_text, status, url, nation_slug").eq("id", `ifc-${m[1]}`).maybeSingle();
   if (!data) return null;
   const x = data as Record<string, string | null>;
-  return { kind: "text", text: `IFC's own record of project ${m[1]} (IFC Investment Services Projects, World Bank Finances One, CC BY 4.0).\nProject name: ${x.deal}\nCompany: ${x.company ?? ""}\nDetail: ${x.detail ?? ""}\nAmount: ${x.amount ?? ""}\nDate: ${x.date_text ?? ""}\nStatus: ${x.status ?? ""}\nProject page: ${x.url ?? url}` };
+  const { data: nt } = x.nation_slug ? await sb.from("nations").select("name").eq("slug", x.nation_slug).maybeSingle() : { data: null };
+  return { kind: "text", text: `IFC's own record of project ${m[1]} (IFC Investment Services Projects, World Bank Finances One, CC BY 4.0).\nProject name: ${x.deal}\nCountry: ${(nt as { name?: string } | null)?.name ?? ""}\nCompany: ${x.company ?? ""}\nDetail: ${x.detail ?? ""}\nAmount: ${x.amount ?? ""}\nDate: ${x.date_text ?? ""}\nStatus: ${x.status ?? ""}\nProject page: ${x.url ?? url}` };
 }
 
 async function checkOne(d: Deal) {
