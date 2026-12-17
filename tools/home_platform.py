@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
+import live_deals  # noqa: E402  (v1.8: the live deal count)
 from build_standards import esc, ICONS  # noqa: E402
 
 CSS = r"""
@@ -178,26 +179,6 @@ JS = r"""
     document.addEventListener('click', function (e) { if (!root.querySelector('.pp-search').contains(e.target)) { res.hidden = true; } });
     q.addEventListener('focus', function () { if (q.value) { draw(); } });
   }
-  // v1.8: the deal count is read live from the deal database of the Perfect Nations app, so it grows as the
-  // database grows (Preeti Sinha, 17 Dec 2026: "This should update automatically"). The count built into the
-  // page stays if the database cannot be reached within six seconds.
-  (function () {
-    var els = root.querySelectorAll('[data-pp-deals]');
-    if (!els.length || !window.fetch) { return; }
-    var built = parseInt(String(els[0].textContent).replace(/[^0-9]/g, ''), 10) || 0;
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) { ctl.abort(); } }, 6000);
-    fetch('https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/rpc/register_count', {
-      method: 'POST', cache: 'no-cache', signal: ctl ? ctl.signal : undefined,
-      headers: { 'apikey': 'sb_publishable_mWTJ89WE7UVVx3f-xswk_Q_FvdYnLNQ', 'Content-Type': 'application/json' }, body: '{}'
-    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
-      clearTimeout(timer);
-      n = parseInt(n, 10);
-      if (!n || n < built) { return; }
-      var txt = n.toLocaleString('en-US');
-      for (var k = 0; k < els.length; k++) { els[k].textContent = txt + (els[k].getAttribute('data-pp-deals') === 'h' ? ' deals.' : ''); }
-    })['catch'](function () { clearTimeout(timer); });
-  })();
 })();
 """
 
@@ -302,7 +283,8 @@ def build():
         '<!-- ===========================================================================\n'
         'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.8 - 2026-12-17\n'
         'v1.8 (homepage v16.30, Preeti Sinha, 17 Dec 2026: "This should update automatically"): the number of deals in the\n'
-        '  heading and the first figure is read live from the deal database of the Perfect Nations app, so it grows with it\n'
+        '  heading and the first figure is read live from the deal database of the Perfect Nations app (tools/live_deals.py,\n'
+        '  shared with the tape, the newswire and the About page), so it grows with it\n'
         '  (the built count stays if the database cannot be reached); the figure opens Every deal in the app.\n'
         'v1.7 (homepage v16.16, Preeti Sinha, Founder, 5 Dec 2026: "reduce any emphasis on 7 or seven standards"): the tiles\n'
         '  read BASE, with no number, and the heading reads "The BASE standards. A market in each."\n'
@@ -328,7 +310,7 @@ def build():
         '<section id="pn-platform" aria-labelledby="pp-h">\n'
         '  <div class="pp-top"><div class="pp-in">\n'
         '    <p class="pp-eb">The development finance platform</p>\n'
-        '    <h2 class="pp-h2" id="pp-h">Search %d nations, %d funders and <span data-pp-deals="h">%s deals.</span></h2>\n'
+        '    <h2 class="pp-h2" id="pp-h">Search %d nations, %d funders and <span data-pn-deals="{n} deals.">%s deals.</span></h2>\n'
         '    <div class="pp-search" role="search">%s<input class="pp-q" id="pp-q" type="search" autocomplete="off" '
         'placeholder="Search a nation, a funder or a standard" aria-label="Search nations, funders and standards" '
         'aria-controls="pp-res"><ul class="pp-res" id="pp-res" hidden></ul></div>\n'
@@ -338,7 +320,7 @@ def build():
         '<a class="pp-chip" href="https://perfectnations.com/innovators/">Innovator Profiles</a>'
         '<a class="pp-chip" href="https://perfectnations.com/state-of-nations/">State of Nations</a>'
         '<a class="pp-chip" href="https://perfectnations.com/blueprints/">Blueprints</a></div>\n'
-        '    <div class="pp-kpis"><a class="pp-kpi pp-kpi--go" href="https://app.perfectnations.com/register" target="_blank" rel="noopener"><b data-pp-deals="n">%s</b><span>deals on record, each with its source</span></a>'
+        '    <div class="pp-kpis"><a class="pp-kpi pp-kpi--go" href="https://app.perfectnations.com/register" target="_blank" rel="noopener"><b data-pn-deals="{n}">%s</b><span>deals on record, each with its source</span></a>'
         '<div class="pp-kpi"><b>%d</b><span>nations, each with a blueprint</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>funders profiled</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>finance solutions and innovations proven across BASE</span></div></div>\n'
@@ -359,9 +341,10 @@ def build():
         '    <div class="pp-inv">%s</div>\n'
         '  </div></div>\n'
         '<script><!--%s//--></script>\n'
+        '<script><!--%s//--></script>\n'
         '</section>\n'
     ) % (CSS, len(bp), len(funders), '{:,}'.format(len(deals)), SEARCH_ICON, '{:,}'.format(len(deals)), len(bp), len(funders),
-         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, '{:,}'.format(inv_total()), ivcards, JS.replace('/*pn:index*/null', index))
+         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, '{:,}'.format(inv_total()), ivcards, JS.replace('/*pn:index*/null', index), live_deals.live_js(len(deals)))
     bad = [c for c in html if ord(c) > 127]
     if bad:
         sys.exit('home-platform: non-ASCII characters %r' % sorted(set(bad))[:8])

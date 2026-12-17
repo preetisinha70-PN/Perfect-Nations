@@ -270,6 +270,7 @@ def write_newswire():
     # v16.0: one count on the homepage, the platform's deal index (Preeti Sinha, 2 Dec 2026), not the ticker's own count
     n_deals, n_nations = record_count()
     code = put(code, 'WIRE-DEALS', '{:,}'.format(n_deals), inline=True)
+    code = live_block(code, n_deals)  # v16.30: the live deal count
     code = put(code, 'WIRE-NATIONS', str(n_nations), inline=True)
     up = str(tk.get('updated', ''))
     if re.match(r'^\d{4}-\d{2}-\d{2}$', up):
@@ -306,6 +307,17 @@ def write_dataroom():
 _RECORD = []
 
 
+def live_block(code, n_deals):
+    """v16.30: the script that reads the live deal count (tools/live_deals.py), between GENERATED:LIVE-DEALS markers,
+    added at the end of the part the first time."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import live_deals
+    body = '<script><!--%s//--></script>' % live_deals.live_js(n_deals)
+    if '<!-- GENERATED:LIVE-DEALS -->' not in code:
+        code = code.rstrip('\n') + '\n<!-- GENERATED:LIVE-DEALS -->\n<!-- /GENERATED:LIVE-DEALS -->\n'
+    return put(code, 'LIVE-DEALS', body)
+
+
 def record_count():
     """Deals on record and the nations they reach, from the deal index (the same count as the platform section)."""
     if not _RECORD:
@@ -323,7 +335,10 @@ def write_tape():
     n_deals, n_nations = record_count()
     cnt = '{:,} deals &#183; {} nations'.format(n_deals, n_nations)
     code, k1 = re.subn(r'(<div id="pn-tick" data-count=")[^"]*(")', lambda m: m.group(1) + cnt + m.group(2), code, count=1)
-    code, k2 = re.subn(r'(<b class="cw-cnt">)[^<]*(</b>)', lambda m: m.group(1) + cnt + m.group(2), code)
+    # v16.30: each count is marked for the live deal count of the app's database (tools/live_deals.py)
+    live = '{n} deals &#183; %d nations' % n_nations
+    code, k2 = re.subn(r'<b class="cw-cnt"[^>]*>[^<]*</b>', lambda m: '<b class="cw-cnt" data-pn-deals="%s">%s</b>' % (live, cnt), code)
+    code = live_block(code, n_deals)
     tk = json.loads((DATA / 'ticker.json').read_text(encoding='utf-8'))
     up = str(tk.get('updated', ''))
     k3 = 0
