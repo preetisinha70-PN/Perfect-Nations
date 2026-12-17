@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / 'tools' / 'mandates'
 PAGES = ROOT / 'pages'
-VERSION = '2.4'  # 2.4: the turning word ends "every standard", and the Sovereign chip reads "Every BASE standard below 100%" (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # v2.3: Kenya, priced (floors/kenya.md, audited 25 Nov 2026) and locked like Barbados; the Sovereign Mandate links to contact/?about=commission
+VERSION = '2.5'  # 2.5: her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app").  # 2.4: the turning word ends "every standard", and the Sovereign chip reads "Every BASE standard below 100%" (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # v2.3: Kenya, priced (floors/kenya.md, audited 25 Nov 2026) and locked like Barbados; the Sovereign Mandate links to contact/?about=commission
 # v2.2: v2.2: shared on request: the site shows the hero and a request dialog (Preeti Sinha, Founder, 24 Nov 2026)
 # v2.1: our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)
 KINDS = {

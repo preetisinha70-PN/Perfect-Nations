@@ -18,8 +18,9 @@ an element with the class pn-vision (for example "Built for the age of super int
 everywhere in Perfect Nations' own voice; AI only in quoted names, other people's tools as their sources describe
 them, URLs and fundraising for AI grants.] The abbreviation SI is
 still refused in the copy everywhere: a visitor reads the words in full.
-From 2 Dec 2026 (Preeti Sinha: "change my title to Founder instead of President and CEO"): her title is Founder, and
-the whole file, comments and scripts included, is refused if it calls her President and CEO. Her past role at FFD
+From 16 Dec 2026 (Preeti Sinha: "Yes change everywhere to President and CEO on website and app"): her title is
+President and CEO, and a page is refused if its copy, alt text or scripts call her Founder or Founder and Chief Designer
+(the comments keep the history; from 2 to 16 Dec 2026 the rule was the other way round). Her past role at FFD
 Financing for Development keeps its title on the About page's record.
 Exit status 1 if anything fails. Needs: pip install tinycss2, and node.
 """
@@ -38,11 +39,19 @@ NO_SI = re.compile(r'(?i:super ?intelligence|superintelligence)|\(SI\)|SI Resear
 STEWARD = re.compile(r'\bStewards?\b')
 CONTACT_STEWARD = re.compile(r'\ba Nation Steward\b')   # the Contact page, 21 Nov 2026: who reads every letter
 CONTRACTION = re.compile(r"\b\w+(n['’]t|['’](re|ve|ll|d|m))\b|\b(it|that|there|here|what|who|let)['’]s\b", re.I)
-# Her title is Founder (Preeti Sinha, 2 Dec 2026: "change my title to Founder instead of President and CEO").
-# Checked across the whole file, comments and scripts included, because the page source is public. Her past role
-# at FFD Financing for Development (Geneva) keeps its title on the About page's record, and another organization's
-# "President and CEO of ..." is left alone.
-OLD_TITLE = re.compile(r'President\s+(?:and|&amp;|&)\s+(?:CEO|Chief\s+Executive)')
+# Her title is President and CEO (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website
+# and app"). It replaces Founder (2 Dec 2026) and Founder and Chief Designer (6 Dec 2026). Checked in the copy, the alt
+# text and the scripts; the comments keep the history of her decisions ("Preeti Sinha, Founder, 3 Dec 2026") and are
+# left alone. Another person's "founder" (an enterprise's, a fund's) is not her title and is left alone.
+OLD_TITLE = re.compile(r"Founder(?:\s+and\s+Chief\s+Designer)?(?:,\s*|\s+of\s+)Perfect\s+Nations|Meet the Founder|"
+                       r"led (?:personally )?by the Founder|The Founder(?:&#8217;|\u2019|')s Vision|the Mission and the Founder|"
+                       r"ab-ceo__title\">\s*Founder|<h3>\s*Founder|<small>\s*Founder|Preeti Sinha, Founder and Chief Designer\.")
+
+
+def _no_comments(src):
+    """The source with HTML and block comments blanked, line numbers kept."""
+    blank = lambda m: re.sub(r'[^\n]', ' ', m.group(0))
+    return re.sub(r'/\*.*?\*/', blank, re.sub(r'<!--.*?-->', blank, src, flags=re.S), flags=re.S)
 
 
 # WordPress's wptexturize (wp-includes/formatting.php), the part that breaks scripts: the content is split at
@@ -145,14 +154,10 @@ def check(path):
                     walk(tinycss2.parse_blocks_contents(n.content) if n.type == 'at-rule' else
                          tinycss2.parse_declaration_list(n.content))
         walk(rules)
-    for m in OLD_TITLE.finditer(src):
-        after = src[m.end():m.end() + 200]
-        if re.match(r'\s*</h3>\s*<span class="ab-org">FFD Financing for Development', after):
-            continue   # her past role in the About page's record
-        if re.match(r'\s+of\s+(?!Perfect\s+Nations)', after):
-            continue
-        bad.append('line %d: her title is Founder, not President and CEO (Preeti Sinha, 2 Dec 2026)'
-                   % (src.count('\n', 0, m.start()) + 1))
+    vis = _no_comments(src)
+    for m in OLD_TITLE.finditer(vis):
+        bad.append('line %d: her title is President and CEO, not Founder (Preeti Sinha, 16 Dec 2026)'
+                   % (vis.count('\n', 0, m.start()) + 1))
     if re.search(r'backdrop-filter', src, re.I):
         bad.append('backdrop-filter is used')
     if re.search(r'<script[^>]*\ssrc\s*=', src, re.I):

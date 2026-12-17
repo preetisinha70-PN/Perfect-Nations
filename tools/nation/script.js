@@ -511,7 +511,7 @@
       if (seen[key]) return; seen[key] = 1;
       /* v14.0: a Solution or Deal Note from the research desk is signed by the firm; no Steward is named (16 Nov 2026) */
       var st = p.who === 'steward';
-      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'Founder and Chief Designer, Perfect Nations'));
+      cards.push(solCard(p.x, st ? 'Perfect Nations Intelligence' : 'Preeti Sinha', st ? '' : 'President and CEO, Perfect Nations'));
     });
     if (!lead && !cards.length) return;
     ul.textContent = ''; ul.classList.remove('is-all');

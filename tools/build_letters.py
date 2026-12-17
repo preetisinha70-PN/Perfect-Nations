@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools'
-VERSION = '8.2'
+VERSION = '8.3'  # 8.3: the Letters are signed President and CEO, Perfect Nations; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app")
 TEMPLATE = PAGES / 'letter-dear-kenya.html'
 TEMPLATE_ROOT = 'pn-letter-ke'
 ORDER = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihoods']
@@ -166,7 +166,7 @@ def build(slug, w, man, today):
            '    <blockquote class="lt-q">%s</blockquote>\n'
            '    <p class="lt-p">%s</p>\n'
            '    <div class="lt-sig">\n'
-           '      <div><p>Yours in design,</p><b>Preeti Sinha</b><p style="font-size:.92rem;margin-top:4px;">Founder and Chief Designer, Perfect Nations</p></div>\n'
+           '      <div><p>Yours in design,</p><b>Preeti Sinha</b><p style="font-size:.92rem;margin-top:4px;">President and CEO, Perfect Nations</p></div>\n'
            '      <span class="lt-seal" aria-hidden="true"><i>Letter</i><b>%s</b></span>\n'
            '    </div>\n'
            '  </article>\n'
