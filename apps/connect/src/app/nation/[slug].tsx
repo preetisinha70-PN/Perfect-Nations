@@ -121,6 +121,7 @@ export default function NationPage() {
       <View style={[st.row, { marginHorizontal: 12, flexWrap: 'wrap' }]}>
         {n.url ? <Btn small label={t('Open the blueprint')} onPress={() => router.push(`/blueprint/${slug}`)} /> : null}
         <Btn small kind="line" label={t('Every deal')} onPress={() => router.push({ pathname: '/register', params: { nation: slug, name: n.name } })} />
+        <Btn small kind="line" label={`Perfect ${n.name} · ${t('Data Room')}`} onPress={() => router.push(`/dataroom/${slug}`)} />
       </View>
 
       <Text style={st.h}>{t('Latest deals')}</Text>

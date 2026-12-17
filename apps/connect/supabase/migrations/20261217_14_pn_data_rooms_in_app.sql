@@ -1,0 +1,4 @@
+-- See the migration applied as pn_data_rooms_in_app (17 Dec 2026): public.data_room(slug) and public.data_rooms_index().
+-- The Data Rooms move into the app's Co-Designer tier (Preeti Sinha, 16 Dec 2026: "Move the Data Rooms into the app's
+-- Co-Designer tier"). Co-Designers (and administrators) get every room in full; members and visitors the counts and the
+-- first lines, as on the website. The private input stays in data_rooms.inputs, which no client can read directly.
