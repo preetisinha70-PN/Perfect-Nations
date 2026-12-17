@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.11 (17 Dec 2026), Preeti Sinha, President and CEO, of the Educate Girls impact bond (2015-2018) among the day's deals:
+"This is an old deal.. we need to put this in analysis". A Deal Note that carries a Perfect Nations Analysis number
+(its "an") is an Analysis, never one of the day's deals: the builder takes it out of the Wire list and, when the issue
+has no Analysis yet, makes it the Analysis of the issue; an issue that leads with one is refused. The Quiz, the Number
+and the Thread may still draw on it.
+
 v4.10 (14 Dec 2026): each Op-Ed links to its own post (https://perfectnations.com/<slug>/), and All Op-Eds to
 https://perfectnations.com/op-eds/ (Preeti Sinha: "Kindly proceed to do the best strategy").
 
@@ -408,7 +414,7 @@ def check_spec(spec):
             sys.exit('The Quiz: the question has %d words; 30 at most.' % words(q['q']))
         if not q.get('deal'):
             sys.exit('The Quiz: name the Deal Note that holds the answer.')
-        days = [int(spec['lead'])] + [int(x) for x in spec.get('wire', [])]
+        days = [int(spec['lead'])] + [int(x) for x in spec.get('wire', [])] + list(spec.get('_analyses', []))
         if int(q['deal']) not in days:
             sys.exit('The Quiz: the answer must come from one of today\'s deals.')
     for c in spec.get('coming') or []:
@@ -673,8 +679,27 @@ def check_v4(spec, by):
             sys.exit('The Instrument, Explained: each step needs a head and 25 words or fewer.')
 
 
+def analyses_out(spec, data):
+    """v4.11: a Deal Note with an Analysis number ("an") goes in the Analysis section, never among the day's deals."""
+    an_of = {int(x['no']): int(x['an']) for x in data['deals'] if x.get('no') is not None and x.get('an')}
+    if spec.get('lead') is not None and int(spec['lead']) in an_of:
+        sys.exit('The lead: Deal Note No. %s is Perfect Nations Analysis No. %d, not a new deal; lead with a deal of the day.'
+                 % (spec['lead'], an_of[int(spec['lead'])]))
+    moved = [int(n) for n in spec.get('wire', []) if int(n) in an_of]
+    if moved:
+        spec['wire'] = [n for n in spec.get('wire', []) if int(n) not in an_of]
+        spec['_analyses'] = moved
+        if not spec.get('analysis'):
+            spec['analysis'] = an_of[moved[0]]
+        print('v4.11: Deal Note No. %s %s Perfect Nations Analysis, so out of the Wire%s.'
+              % (', '.join(str(n) for n in moved), 'is a' if len(moved) == 1 else 'are',
+                 '; Analysis No. %s leads the Analysis section' % spec['analysis']))
+    return spec
+
+
 def body(spec, map_src=None):
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
+    spec = analyses_out(spec, data)
     check_lead(spec, data)
     check_spec(spec)
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
@@ -1090,7 +1115,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.8', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.11', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
