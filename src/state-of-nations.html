@@ -5,6 +5,10 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.6 (16 Dec 2026, Preeti Sinha: "Yes", to the State of Nations search opening the Deal Database):
+  the search under the dateline opens the Perfect Nations Deal Database in the app (app.perfectnations.com/register?q=),
+  every deal of the registers, the impact bonds, IFC and DFC, in a new tab; a short line under it says so. The search of
+  the wire, further down, still filters the wire in place.
 v13.5 (14 Dec 2026, Preeti Sinha, Founder and Chief Designer: "The short cards are fine."): the Op-Ed section shows
   the latest six Perfect Nations Op-Eds as cards only; each opens its own post (https://perfectnations.com/<slug>/),
   and All Op-Eds opens https://perfectnations.com/op-eds/.
@@ -628,6 +632,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son .sn-find button{ flex:none; min-height:48px; margin:0; padding:0 24px; border:1px solid #0B3D45; border-radius:0; background:#0B3D45; color:#F4ECD8; cursor:pointer; font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
 #pn-son .sn-find button:hover,#pn-son .sn-find button:focus-visible{ background:#8A3A22; border-color:#8A3A22; }
 @media (max-width:640px){ #pn-son .sn-find button{ padding:0 16px; } }
+/* v13.6: the search opens the Deal Database in the app (Preeti Sinha, 16 Dec 2026: "Yes") */
+#pn-son .sn-find__note{ margin:-4px 0 10px; font-family:var(--bd); font-size:.82rem; line-height:1.35; color:#6B6152; }
 /* the tape: the ticker, ink on paper */
 #pn-son .sn-paper .sn-tick{ margin:0; border-top:0; border-bottom:1px solid var(--hair); background:transparent; }
 #pn-son .sn-paper .sn-tick__k{ padding:0 12px 0 0; background:#F6F0E2; color:#8A3A22; }
@@ -1091,12 +1097,13 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
         <span class="sn-ed">Edition of <!--pn:edition--></span>
         <span><b data-count-w><!--pn:n-wire--></b> deals &middot; <b data-count-wn><!--pn:n-wnat2--></b> nations</span>
       </div>
-      <form class="sn-find" action="https://perfectnations.com/search/" method="get" aria-label="Search every deal">
-        <label class="sn-sr" for="snFind">Search every deal and the Perfect Nations&#174; Wire</label>
+      <form class="sn-find" action="https://app.perfectnations.com/register" method="get" target="_blank" rel="noopener" aria-label="Search the Deal Database">
+        <label class="sn-sr" for="snFind">Search every deal in the Perfect Nations Deal Database</label>
         <svg aria-hidden="true" focusable="false"><use href="#pnso-q"></use></svg>
-        <input id="snFind" type="search" name="q" placeholder="Search every deal and the Perfect Nations&#174; Wire" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input id="snFind" type="search" name="q" placeholder="Search every deal: a nation, a funder, an instrument" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="submit">Search</button>
       </form>
+      <p class="sn-find__note">Opens the Perfect Nations Deal Database in the app: registers, impact bonds, IFC and DFC, in 195 nations.</p>
       <div class="sn-tick" aria-label="Latest from State of Nations">
         <span class="sn-tick__k"><i aria-hidden="true"></i>Latest</span>
         <div class="sn-tick__track"><!--pn:tick--></div>
@@ -1216,6 +1223,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   var SOL_LIMIT = 7, WIRE_LIMIT = phone ? 4 : 12, D_LIMIT = phone ? 99 : 4;
   var findBox = document.getElementById('snFind');
   if (findBox && phone) { findBox.placeholder = 'Search every deal'; }
+  /* v13.6: an empty search opens the whole Deal Database, without an empty q in the address */
+  if (findBox && findBox.form) { findBox.form.addEventListener('submit', function (e) { var v = findBox.value.replace(/^\s+|\s+$/g, ''); if (!v) { e.preventDefault(); window.open('https://app.perfectnations.com/register', '_blank', 'noopener'); } }); }
   var SITE = 'https://perfectnations.com';
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
   function pad(n) { n = +n; return n < 10 ? '0' + n : String(n); }
