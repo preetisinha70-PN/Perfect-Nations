@@ -5,10 +5,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
-import { C, F, ago, stdColor, tint } from '../lib/theme';
+import { C, F, dayText, stdColor, tint } from '../lib/theme';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import type { DealText } from '../lib/data';
-import { useDealType, useNationName, useT } from '../lib/lang';
+import { useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Chip, Flag, MoneyText, StdChip } from './ui';
 
 type Props = {
@@ -28,6 +28,7 @@ type Props = {
 
 export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text }: Props) {
   const t = useT();
+  const { lang: ui } = useLang();
   const dt = useDealType();
   const nn = useNationName();
   const head = title ?? text?.title ?? w.title;
@@ -45,7 +46,6 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
           <Text style={[st.type, { color: kick }]} numberOfLines={1}>{dt(w.deal_type, text?.deal_type)}</Text>
           {w.sovereign ? <Chip label={t('Nation-led')} tone="gold" /> : null}
           {tag ? <Text style={st.tag}>{t(tag)}</Text> : translated ? <Text style={st.tag}>{t('Translated')}</Text> : null}
-          <Text style={st.date}>{ago(w.published_on)}</Text>
         </View>
         <MoneyText text={head} style={[st.title, compact ? { fontSize: 19, lineHeight: 22 } : {}]} numberOfLines={compact ? 3 : open ? undefined : 5} />
         {note?.figure ? (
@@ -55,8 +55,8 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
           </View>
         ) : null}
       </View>
-      <Text style={st.src} numberOfLines={1}>
-        {w.source}{w.region ? ` · ${t(w.region)}` : ''}
+      <Text style={st.src} numberOfLines={2}>
+        {w.source}{w.published_on ? <Text style={st.srcDate}>{` · ${dayText(w.published_on, ui)}`}</Text> : null}{w.region ? ` · ${t(w.region)}` : ''}
         {w.capital ? <Text style={{ color: w.capital === 'private' ? C.lagoon : C.terracotta }}>{` · ${t(w.capital === 'private' ? 'Private capital' : 'Public capital')}`}</Text> : null}
       </Text>
       <View style={st.chips}>
@@ -104,6 +104,7 @@ const st = StyleSheet.create({
   figV: { fontFamily: F.head, fontSize: 26, color: C.goldDeep },
   figC: { flex: 1, fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 17, color: C.ink },
   src: { fontFamily: F.bodyMed, fontSize: 13.5, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
+  srcDate: { fontFamily: F.bodySemi, color: C.depth },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 14, paddingTop: 10 },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 14, paddingVertical: 12, marginTop: 10, borderTopWidth: 1, borderColor: C.line },
   act: { flexDirection: 'row', alignItems: 'center', gap: 6 },

@@ -166,6 +166,7 @@ export default function Feed() {
         </Pressable>
       </View>
           <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
+          {mode === 'news' ? <Text style={st.disclaim}>{t('Each headline links to the original article, which belongs to its publisher. Perfect Nations is not affiliated with the publishers. Figures as each source states them; not investment advice.')}</Text> : null}
     </View>
   );
   if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;
@@ -220,6 +221,7 @@ const st = StyleSheet.create({
   modeOn: { backgroundColor: C.earth },
   modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth },
   modeLine: { fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
+  disclaim: { fontFamily: F.body, fontSize: 12, lineHeight: 16, color: C.muted, paddingHorizontal: 14, paddingTop: 4, opacity: 0.85 },
   seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
   segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },
   segOn: { backgroundColor: C.earth, borderColor: C.earth },

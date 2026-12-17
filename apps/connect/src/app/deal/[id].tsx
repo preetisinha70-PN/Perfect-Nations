@@ -108,11 +108,13 @@ export default function DealRoom() {
             {more.map((x) => <DealCard key={x.id} w={x} compact note={moreNotes[x.id]} text={moreTexts[x.id]} byName={maps?.byName} lang={maps?.lang} />)}
           </View>
         ) : null} />
+      <Text style={st.disclaim}>{t('Each headline links to the original article, which belongs to its publisher. Perfect Nations is not affiliated with the publishers. Figures as each source states them; not investment advice.')}</Text>
     </ScrollView>
   );
 }
 
 const st = StyleSheet.create({
+  disclaim: { fontFamily: F.body, fontSize: 12, lineHeight: 16, color: C.muted, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24 },
   post: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch', backgroundColor: C.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16 },
   postT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.depth },
   postL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.depth, marginTop: 1 },

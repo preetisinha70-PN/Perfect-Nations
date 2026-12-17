@@ -64,6 +64,21 @@ export function moneyParts(text: string): { t: string; money: boolean }[] {
   return out;
 }
 
+// The day an article or deal was published, as a date a reader can cite: 16 Dec 2026 (16 déc. 2026, 16 dic 2026).
+// Preeti Sinha, 17 Dec 2026: "I need the dates on the news articles."
+const MONTHS: Record<string, string[]> = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+};
+export function dayText(iso: string | null | undefined, lang: string = 'en'): string {
+  if (!iso) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return '';
+  const names = MONTHS[lang] ?? MONTHS.en;
+  return `${Number(m[3])} ${names[Number(m[2]) - 1] ?? ''} ${m[1]}`;
+}
+
 export function ago(iso: string | null | undefined): string {
   if (!iso) return '';
   const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);

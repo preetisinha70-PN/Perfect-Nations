@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { C, F, ago } from '../../lib/theme';
+import { C, F, dayText } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import { fetchPosts, fetchWire, nations, translateTexts } from '../../lib/data';
@@ -12,6 +12,7 @@ import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
+import { useLang } from '../../lib/lang';
 import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
@@ -22,6 +23,7 @@ export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const nav = useNavigation();
   const { session, me } = useAuth();
+  const { lang: ui } = useLang();
   const [n, setN] = useState<Nation | null>(null);
   const [l, setL] = useState<NationLanguage | null>(null);
   const [wires, setWires] = useState<Wire[]>([]);
@@ -133,7 +135,7 @@ export default function NationPage() {
       {news.map((x) => (
         <Pressable key={x.id} style={st.news} onPress={() => WebBrowser.openBrowserAsync(x.url)}>
           <Text style={st.newsT}>{t(x.title)}</Text>
-          <Text style={st.newsS}>{x.source} {'·'} {ago(x.published_on)}</Text>
+          <Text style={st.newsS}>{x.source} {'·'} {dayText(x.published_on, ui)}</Text>
         </Pressable>
       ))}
 
