@@ -1,5 +1,9 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.9 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v2.0 - 2026-12-17
+v2.0 (homepage v16.37, Preeti Sinha, President and CEO, 17 Dec 2026: "if needed, can you reformat the base standard
+  so that they don't have a grid structure, so that it doesn't jump to it?"): on phones the BASE standards are a
+  compact list, one line per standard (its icon, name, figure, what the figure counts, and its deals), inside one
+  card. There is no row that scrolls sideways any more, so nothing in this section can pull the page down to it.
 v1.9 (homepage v16.35, Preeti Sinha, President and CEO, 17 Dec 2026: "near tab jumps to standards on homepage"): on
   phones the row of BASE tiles no longer snaps (scroll-snap-type x mandatory). A snapping row can pull the whole page
   down to itself while the page is still loading on Chrome for Android, which opened the homepage at the BASE
@@ -130,9 +134,17 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
   #pn-platform .pp-q{ min-height:52px; font-size:1rem; }
   #pn-platform .pp-search svg{ top:16px; }
   #pn-platform .pp-res{ top:58px; }
-  #pn-platform .pp-std{ display:flex; overflow-x:auto; scroll-snap-type:none; overflow-anchor:none; scrollbar-width:none; gap:8px; margin:0 calc(-1 * clamp(16px,3.4vw,40px)); padding:0 clamp(16px,3.4vw,40px) 4px; }
-  #pn-platform .pp-std::-webkit-scrollbar{ display:none; }
-  #pn-platform .pp-tile{ flex:0 0 46%; }
+  #pn-platform .pp-std{ display:block; background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+  #pn-platform .pp-tile{ display:grid; grid-template-columns:34px minmax(0,1fr) auto; grid-template-areas:"i s b" "i m m" "i n n"; column-gap:12px; row-gap:2px; align-items:center; border:0; border-top:1px solid var(--rule2); border-radius:0; padding:10px 12px; background:none; }
+  #pn-platform .pp-tile:first-child{ border-top:0; }
+  #pn-platform .pp-tile:hover{ transform:none; box-shadow:none; background:var(--iv2); }
+  #pn-platform .pp-tile i{ grid-area:i; align-self:start; width:34px; height:34px; border-radius:9px; }
+  #pn-platform .pp-tile i svg{ width:21px; height:21px; }
+  #pn-platform .pp-tile em{ display:none; }
+  #pn-platform .pp-tile strong{ grid-area:s; font-size:1.12rem; }
+  #pn-platform .pp-tile b{ grid-area:b; font-size:1.15rem; margin:0; text-align:right; }
+  #pn-platform .pp-tile small{ grid-area:m; font-size:.76rem; }
+  #pn-platform .pp-tile span{ grid-area:n; font-size:.72rem; margin:0; padding:0; border:0; }
   #pn-platform .pp-li{ grid-template-columns:26px minmax(0,1fr) 90px 36px; padding:9px 12px; }
 }
 </style>
