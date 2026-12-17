@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.38 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.39 - 2026-12-17
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -13,7 +13,15 @@ v10.1: Gold line in place of the painted botanical seams (the Steward-General, 9
 =========================================================================== -->
 <div id="pn-home" hidden></div>
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.3 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.4 - 2026-12-17
+v1.4 (homepage v16.39, 17 Dec 2026), Preeti Sinha, President and CEO: "Still jumping - this is becoming tiresome ...
+  can u fix it finally please". The cause, found by the watch of v1.3: nothing scrolls. On her phone the body of the
+  page is laid out as a centred box one screen tall (display flex, centred, 100vh, centred text, the style of the
+  Coming soon page), so the homepage, much taller than one screen, sits centred on it: about half of it, from the
+  menu to the BASE standards, is pushed above the top of the page, where no one can scroll. The page therefore
+  seemed to open at the BASE standards. The body of the homepage is now always a normal page: block, its own
+  height, text from the left (a style rule, and a script for browsers without :has). The watch also writes how the
+  body is laid out.
 v1.3 (homepage v16.38, 17 Dec 2026), Preeti Sinha, President and CEO: "Still jumping to the standard section", with
   the watch reading "Position (px): start 0, text ready 0, loaded 0, now 0" and the BASE standards at the top. The
   page itself never moved, so the part that scrolls on her phone is not the page but a box inside it (the body or a
@@ -42,6 +50,31 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
   moves, a wheel, a scrolling key) or opens a link or button; a tap on the page alone no longer ends it. A link
   to a section (#...) still opens at that section.
 =========================================================================== -->
+<style>
+/* v1.4: the homepage's body is a normal page, never a centred box one screen tall (the Coming soon page's style) */
+html body:has(#pn-home){ display:block !important; height:auto !important; min-height:0 !important; max-height:none !important; align-items:normal !important; justify-content:normal !important; text-align:left !important; }
+</style>
+<script><!--
+/* v1.4: the same rule for a browser without :has, as soon as the body exists */
+(function(){
+  function flat(){
+    var b = document.body;
+    if (!b || !document.getElementById('pn-home')) { return; }
+    var c = window.getComputedStyle(b);
+    if (c.display !== 'block' || c.justifyContent !== 'normal' || c.alignItems !== 'normal') {
+      b.style.setProperty('display', 'block', 'important');
+      b.style.setProperty('height', 'auto', 'important');
+      b.style.setProperty('min-height', '0', 'important');
+      b.style.setProperty('max-height', 'none', 'important');
+      b.style.setProperty('justify-content', 'normal', 'important');
+      b.style.setProperty('align-items', 'normal', 'important');
+      b.style.setProperty('text-align', 'left', 'important');
+    }
+  }
+  document.addEventListener('DOMContentLoaded', flat);
+  window.addEventListener('load', flat);
+})();
+//--></script>
 <script><!--
 (function(){
   if (window.location.hash && window.location.hash.length > 1) { return; }
@@ -109,7 +142,7 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
 })();
 //--></script>
 <script><!--
-/* v1.3: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
+/* v1.4: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
 (function(){
   var T0 = Date.now();
   if (T0 > Date.UTC(2026, 11, 24)) { return; }
@@ -152,6 +185,9 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
   function how2(el){
     try { var c = window.getComputedStyle(el); return 'overflow ' + c.overflowX + '/' + c.overflowY + ', height ' + Math.round(el.getBoundingClientRect().height) + ' of ' + el.scrollHeight; } catch (e) { return '-'; }
   }
+  function lay(el){
+    try { var c = window.getComputedStyle(el); return c.display + ', ' + c.flexDirection + ', justify ' + c.justifyContent + ', align ' + c.alignItems + ', text ' + c.textAlign; } catch (e) { return '-'; }
+  }
   function parts(){
     var out = [], all = document.querySelectorAll('[id^="pn-"]');
     for (var i = 0; i !== all.length && out.length < 9; i++) {
@@ -178,7 +214,7 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     var bar = document.getElementById('wpadminbar'), barPos = '-';
     try { if (bar) { barPos = window.getComputedStyle(bar).position; } } catch (e) {}
     var head = [
-      'Jump watch v1.3 (signed-in only)',
+      'Jump watch v1.4 (signed-in only)',
       'Address: ' + window.location.pathname + (window.location.search || '') + (window.location.hash || ''),
       'Opened as: ' + how + '; loaded at ' + (loadAt === null ? '...' : loadAt + ' s'),
       'Position (px): ' + marks.join(', ') + ', now ' + y(),
@@ -186,6 +222,7 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
       'At the top: ' + atTop(),
       'Scrolled boxes: ' + scrolledBoxes(),
       'Page: ' + how2(document.documentElement) + '; body: ' + how2(document.body),
+      'Body layout: ' + lay(document.body),
       'Parts (top/height): ' + parts()
     ];
     box.lastChild.textContent = head.concat(lines.length ? lines.slice(-6) : ['No jump so far']).join('\n');
