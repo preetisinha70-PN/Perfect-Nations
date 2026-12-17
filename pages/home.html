@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.34 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.35 - 2026-12-17
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -4388,7 +4388,11 @@ Op-Eds: No. 2 The Green Trillions Need an Address, No. 1 From Appeal to Architec
 <div class="pn-rule" aria-hidden="true"></div>
 <!-- ======== part: pages/home-platform.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.8 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v1.9 - 2026-12-17
+v1.9 (homepage v16.35, Preeti Sinha, President and CEO, 17 Dec 2026: "near tab jumps to standards on homepage"): on
+  phones the row of BASE tiles no longer snaps (scroll-snap-type x mandatory). A snapping row can pull the whole page
+  down to itself while the page is still loading on Chrome for Android, which opened the homepage at the BASE
+  tiles even in a new tab. The tiles still slide sideways with a finger.
 v1.8 (homepage v16.30, Preeti Sinha, 17 Dec 2026: "This should update automatically"): the number of deals in the
   heading and the first figure is read live from the deal database of the Perfect Nations app (tools/live_deals.py,
   shared with the tape, the newswire and the About page), so it grows with it
@@ -4515,9 +4519,9 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
   #pn-platform .pp-q{ min-height:52px; font-size:1rem; }
   #pn-platform .pp-search svg{ top:16px; }
   #pn-platform .pp-res{ top:58px; }
-  #pn-platform .pp-std{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 clamp(16px,3.4vw,40px); scrollbar-width:none; gap:8px; margin:0 calc(-1 * clamp(16px,3.4vw,40px)); padding:0 clamp(16px,3.4vw,40px) 4px; }
+  #pn-platform .pp-std{ display:flex; overflow-x:auto; scroll-snap-type:none; overflow-anchor:none; scrollbar-width:none; gap:8px; margin:0 calc(-1 * clamp(16px,3.4vw,40px)); padding:0 clamp(16px,3.4vw,40px) 4px; }
   #pn-platform .pp-std::-webkit-scrollbar{ display:none; }
-  #pn-platform .pp-tile{ flex:0 0 46%; scroll-snap-align:start; }
+  #pn-platform .pp-tile{ flex:0 0 46%; }
   #pn-platform .pp-li{ grid-template-columns:26px minmax(0,1fr) 90px 36px; padding:9px 12px; }
 }
 </style>
