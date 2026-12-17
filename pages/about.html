@@ -894,6 +894,7 @@ TO CHANGE THE PORTRAIT: replace the address inside src="..." of the img in #ab-p
     headers: { 'apikey': 'sb_publishable_mWTJ89WE7UVVx3f-xswk_Q_FvdYnLNQ', 'Content-Type': 'application/json' }, body: '{}'
   }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
     clearTimeout(timer);
+    if (n !== null) { if (typeof n === 'object') { n = n.deals; } }  // the function answers {deals, nations, ...}
     n = parseInt(n, 10);
     if (n >= BUILT) { N = n; apply(); setTimeout(apply, 2500); }
   })['catch'](function () { clearTimeout(timer); });
