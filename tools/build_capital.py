@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'capital'
-VERSION = '6.8'  # 6.8: the Social Bond line keeps Ecuador (2020, $400M for affordable homes) and adds France's CADES (2020, EUR 18.9 billion of social bonds in five issues, from CADES's own report), shown under Also at work when the line opens (Preeti Sinha, President and CEO, 17 Dec 2026: "Yes for French Cades and Ecuador social housing").  # 6.7: new photographs for the five we lead with, made in Canva, and the line under them removed (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Can you replace with more realistic images generated in Canva and take out that line AI generated under the images").  # 6.6: 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
+VERSION = '6.9'  # 6.9: the record counts every deal in the Perfect Nations deal database, once (the blueprint registers, IFC, DFC and INDIGO), by who finances it and nation by nation, from its snapshot (tools/site_data.py), so Capital Architecture shows the same total as the homepage, the League Tables and the app (Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all your recommendations").  # 6.8: the Social Bond line keeps Ecuador (2020, $400M for affordable homes) and adds France's CADES (2020, EUR 18.9 billion of social bonds in five issues, from CADES's own report), shown under Also at work when the line opens (Preeti Sinha, President and CEO, 17 Dec 2026: "Yes for French Cades and Ecuador social housing").  # 6.7: new photographs for the five we lead with, made in Canva, and the line under them removed (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Can you replace with more realistic images generated in Canva and take out that line AI generated under the images").  # 6.6: 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
 # 6.2: each family pairs the finance with the AI that makes it work, its "ai" line under the family line (Preeti Sinha, Founder, 24 Nov 2026)
 NOT_NATIONS = {'state-of-nations', 'ticker', 'blueprints', 'capital-architecture'}
 
@@ -106,13 +106,25 @@ def count_record(doc):
             'n': len(reg), 'url': bps[slug],
             'top': plain(top.get('name')), 'amount': plain(top.get('amount')), 'money': bool(top.get('money')),
         })
+    # v6.9: the one deal database. With its snapshot (tools/site_data.py), the record counts every deal there, once
+    # (the blueprint registers, IFC, DFC and INDIGO; humanitarian appeals stay out, as everywhere), by who finances it,
+    # and each nation's deals; each nation's leading line stays its register's first line.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import site_data
+    site_data.fetch()
+    snap_c, snap_n = site_data.load('counts'), site_data.load('nations')
+    if snap_c and snap_n:
+        cats = {c: int(n) for c, n in snap_c.get('types', {}).items() if c in CATS}
+        for r in rows:
+            if r['slug'] in snap_n['n']:
+                r['n'] = int(snap_n['n'][r['slug']][0])
     rows.sort(key=lambda r: (-r['n'], r['name']))
     by = [{'cat': c, 'label': CATS[c][0], 'sub': CATS[c][1], 'n': n}
           for c, n in sorted(cats.items(), key=lambda kv: -kv[1])]
     rec = doc['record']
     rec.update({
         'as_of': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-        'count': sum(r['n'] for r in rows), 'nations': len(rows), 'by': by, 'list': rows,
+        'count': int(snap_c['deals']) if (snap_c and snap_n) else sum(r['n'] for r in rows), 'nations': len(rows), 'by': by, 'list': rows,
     })
     return doc
 

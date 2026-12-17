@@ -1,5 +1,10 @@
 """The live deal count (17 Dec 2026, Preeti Sinha: "This should update automatically" and "Yes update everywhere").
 
+Since step 1 of One deal database (17 Dec 2026, "Go ahead with all your recommendations"), the count comes from the
+website's snapshot of the deal database, site/counts.json on the branch site-data, written every 15 minutes by
+.github/workflows/site-snapshot.yml (tools/site_data.py), so visitors never ask the database themselves. What
+follows describes the marks, which are unchanged.
+
 Every page part that shows the total number of deals marks the number with data-pn-deals="<template>", where {n} stands
 for the number ("{n}", or "{n} deals &#183; 195 nations"), and carries LIVE_JS once in a script. The first copy on a page
 asks the deal database of the Perfect Nations app for the count (the public function register_count, which
@@ -23,8 +28,10 @@ def _key():
 
 
 def live_js(built):
-    """The script (no <script> tag), for a page built with `built` deals. ASCII only, no ampersand pairs, no '<'."""
-    return r"""
+    """The script (no <script> tag), for a page built with `built` deals. ASCII only, no ampersand pairs, no '<'.
+    It carries the shared loader of tools/site_data.py and writes counts.json's `deals` into every data-pn-deals mark."""
+    import site_data
+    return site_data.LOADER_JS + r"""
 (function () {
   if (window.pnDealsApply) { window.pnDealsApply(); return; }
   var BUILT = %d, N = 0;
@@ -34,17 +41,9 @@ def live_js(built):
     for (var i = 0; i !== els.length; i++) { els[i].textContent = (els[i].getAttribute('data-pn-deals') || '{n}').replace('{n}', t); }
   }
   window.pnDealsApply = apply;
-  if (!window.fetch) { return; }
-  var ctl = window.AbortController ? new AbortController() : null;
-  var timer = setTimeout(function () { if (ctl) { ctl.abort(); } }, 6000);
-  fetch('https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/rpc/register_count', {
-    method: 'POST', cache: 'no-cache', signal: ctl ? ctl.signal : undefined,
-    headers: { 'apikey': '%s', 'Content-Type': 'application/json' }, body: '{}'
-  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
-    clearTimeout(timer);
-    if (n !== null) { if (typeof n === 'object') { n = n.deals; } }  // the function answers {deals, nations, ...}
-    n = parseInt(n, 10);
+  window.pnSnap('counts', function (c) {
+    var n = parseInt(c.deals, 10);
     if (n >= BUILT) { N = n; apply(); setTimeout(apply, 2500); }
-  })['catch'](function () { clearTimeout(timer); });
+  });
 })();
-""" % (int(built), _key())
+""" % int(built)

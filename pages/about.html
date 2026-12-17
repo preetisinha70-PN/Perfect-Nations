@@ -481,7 +481,7 @@ TO CHANGE THE PORTRAIT: replace the address inside src="..." of the img in #ab-p
           <a class="ab-btn ab-btn--line" href="#ab-ceo">Meet the President and CEO</a>
         </div>
         <!-- GENERATED:NUMBERS (from the deal index and the standard files by tools/build_about.py; do not edit here) -->
-        <dl class="ab-nums ab-rise ab-rise--4"><div><dt data-pn-deals="{n}">3,308</dt><dd>deals on record, each with its source</dd></div><div><dt>195</dt><dd>nations, each with a blueprint</dd></div><div><dt>151</dt><dd>funders profiled</dd></div><div><dt>57</dt><dd>finance solutions and innovations proven across BASE</dd></div></dl>
+        <dl class="ab-nums ab-rise ab-rise--4"><div><dt data-pn-deals="{n}">8,960</dt><dd>deals on record, each with its source</dd></div><div><dt>195</dt><dd>nations, each with a blueprint</dd></div><div><dt data-pn-n="funders">181</dt><dd>funders profiled</dd></div><div><dt>57</dt><dd>finance solutions and innovations proven across BASE</dd></div></dl>
 <!-- /GENERATED:NUMBERS -->
       </div>
     </div>
@@ -862,11 +862,11 @@ TO CHANGE THE PORTRAIT: replace the address inside src="..." of the img in #ab-p
 <!-- GENERATED:PLATFORM (the platform, from the deal index and the data files by tools/build_about.py; do not edit here) -->
   <section class="ab-band ab-plat" id="ab-platform" aria-labelledby="ab-plat-h">
     <div class="ab-in">
-      <div class="ab-plat__head"><div><p class="ab-eb">The platform</p><h2 class="ab-h2" id="ab-plat-h">Development finance, in one place.</h2></div><p class="ab-lead">Nine products, one record: <span data-pn-deals="{n}">3,308</span> deals in 195 nations, each with its source.</p></div>
+      <div class="ab-plat__head"><div><p class="ab-eb">The platform</p><h2 class="ab-h2" id="ab-plat-h">Development finance, in one place.</h2></div><p class="ab-lead">Nine products, one record: <span data-pn-deals="{n}">8,960</span> deals in 195 nations, each with its source.</p></div>
       <div class="ab-plat__grid">
-        <a class="ab-pt" href="https://perfectnations.com/state-of-nations/"><i>01</i><b>State of Nations</b><span>The Perfect Nations&#174; Wire for development finance, every morning.</span><strong>302 deals on the Perfect Nations&#174; Wire</strong></a>
-        <a class="ab-pt" href="https://perfectnations.com/league-tables/"><i>02</i><b>League Tables</b><span>Development finance, ranked by funder, standard, region and nation.</span><strong>151 funders ranked</strong></a>
-        <a class="ab-pt" href="https://perfectnations.com/funders/"><i>03</i><b>Funder Profiles</b><span>Every funder: its deals, the nations it reaches and the standards it finances.</span><strong>151 profiles</strong></a>
+        <a class="ab-pt" href="https://perfectnations.com/state-of-nations/"><i>01</i><b>State of Nations</b><span>The Perfect Nations&#174; Wire for development finance, every morning.</span><strong>309 deals on the Perfect Nations&#174; Wire</strong></a>
+        <a class="ab-pt" href="https://perfectnations.com/league-tables/"><i>02</i><b>League Tables</b><span>Development finance, ranked by funder, standard, region and nation.</span><strong>181 funders ranked</strong></a>
+        <a class="ab-pt" href="https://perfectnations.com/funders/"><i>03</i><b>Funder Profiles</b><span>Every funder: its deals, the nations it reaches and the standards it finances.</span><strong>181 profiles</strong></a>
         <a class="ab-pt" href="https://perfectnations.com/innovators/"><i>04</i><b>Innovator Profiles</b><span>Super intelligence (SI), robotics and the enterprises already closing the gaps, each with its source.</span><strong>225 innovations</strong></a>
         <a class="ab-pt" href="https://perfectnations.com/food/"><i>05</i><b>The BASE standards</b><span>Basic Standards for Everyone, food to livelihood: what works, the deals and the gaps.</span><strong>57 proven</strong></a>
         <a class="ab-pt" href="https://perfectnations.com/blueprints/"><i>06</i><b>Blueprints of Nations</b><span>What each nation owns, who finances it, and the gap still open.</span><strong>195 nations</strong></a>
@@ -878,26 +878,60 @@ TO CHANGE THE PORTRAIT: replace the address inside src="..." of the img in #ab-p
   </section>
   <script><!--
 (function () {
+  if (window.pnSnap) { return; }
+  var BASES = ['https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/site-data/site/', 'https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@site-data/site/'], got = {};
+  function fetchOne(name) {
+    if (got[name]) { return got[name]; }
+    got[name] = new Promise(function (done) {
+      var i = 0;
+      (function next() {
+        if (i === BASES.length || !window.fetch) { done(null); return; }
+        var url = BASES[i++] + name + '.json';
+        var ctl = window.AbortController ? new AbortController() : null;
+        var t = setTimeout(function () { if (ctl) { ctl.abort(); } }, 6000);
+        fetch(url, { cache: 'no-cache', signal: ctl ? ctl.signal : undefined }).then(function (r) {
+          if (!r.ok) { throw new Error('status'); }
+          return r.json();
+        }).then(function (j) { clearTimeout(t); if (j ? j.v : 0) { done(j); } else { next(); } })['catch'](function () { clearTimeout(t); next(); });
+      })();
+    });
+    return got[name];
+  }
+  function later(fn) {
+    var go = function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 300); })(fn); };
+    if (document.readyState === 'complete') { go(); } else { window.addEventListener('load', go); }
+  }
+  function pick(o, path) {
+    var parts = String(path).split('.');
+    for (var i = 0; i !== parts.length; i++) { if (o === null || o === undefined) { return null; } o = o[parts[i]]; }
+    return o;
+  }
+  function fill(c) {
+    var els = document.querySelectorAll('[data-pn-n]');
+    for (var i = 0; i !== els.length; i++) {
+      var v = pick(c, els[i].getAttribute('data-pn-n'));
+      if (typeof v !== 'number') { continue; }
+      els[i].textContent = (els[i].getAttribute('data-pn-tpl') || '{n}').replace('{n}', v.toLocaleString('en-US'));
+    }
+  }
+  window.pnSnap = function (name, fn) { later(function () { fetchOne(name).then(function (j) { if (j) { try { fn(j); } catch (e) {} } }); }); };
+  window.pnSnapFill = fill;
+  window.pnSnap('counts', function (c) { fill(c); setTimeout(function () { fill(c); }, 2500); });
+})();
+
+(function () {
   if (window.pnDealsApply) { window.pnDealsApply(); return; }
-  var BUILT = 3308, N = 0;
+  var BUILT = 8960, N = 0;
   function apply() {
     if (!N) { return; }
     var els = document.querySelectorAll('[data-pn-deals]'), t = N.toLocaleString('en-US');
     for (var i = 0; i !== els.length; i++) { els[i].textContent = (els[i].getAttribute('data-pn-deals') || '{n}').replace('{n}', t); }
   }
   window.pnDealsApply = apply;
-  if (!window.fetch) { return; }
-  var ctl = window.AbortController ? new AbortController() : null;
-  var timer = setTimeout(function () { if (ctl) { ctl.abort(); } }, 6000);
-  fetch('https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/rpc/register_count', {
-    method: 'POST', cache: 'no-cache', signal: ctl ? ctl.signal : undefined,
-    headers: { 'apikey': 'sb_publishable_mWTJ89WE7UVVx3f-xswk_Q_FvdYnLNQ', 'Content-Type': 'application/json' }, body: '{}'
-  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
-    clearTimeout(timer);
-    if (n !== null) { if (typeof n === 'object') { n = n.deals; } }  // the function answers {deals, nations, ...}
-    n = parseInt(n, 10);
+  window.pnSnap('counts', function (c) {
+    var n = parseInt(c.deals, 10);
     if (n >= BUILT) { N = n; apply(); setTimeout(apply, 2500); }
-  })['catch'](function () { clearTimeout(timer); });
+  });
 })();
 //--></script>
 <!-- /GENERATED:PLATFORM -->
