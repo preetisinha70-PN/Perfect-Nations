@@ -82,6 +82,7 @@ export default function Me() {
         {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
+        {me?.is_admin ? row('shield-checkmark-outline', 'Deals to check (admin)', () => router.push('/verify')) : null}
       </View>
       <View style={st.list}>
         {row('log-out-outline', 'Sign out', () => signOut())}
