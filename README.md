@@ -41,9 +41,9 @@ Every nation file, Barbados included since 6 November 2026, carries `checked`: t
 
 Rules: every figure must have a primary source; no contractions; plain ASCII where possible. A file that breaks these rules (wrong nation, not seven standards, a value outside 0 to 100) is ignored by the page, which then keeps its pasted version.
 
-## Her title: Founder (Preeti Sinha, 2 December 2026)
+## Her title: President and CEO (Preeti Sinha, 16 December 2026)
 
-"Change my title, Preeti Sinha, to Founder instead of President and CEO." Everywhere on the site, in the copy, in alt text and in the comments of the page source, she is **Preeti Sinha, Founder** ("Founder, Perfect Nations" under a signature; "Meet the Founder" and "led by the Founder" on the pages). Her past role at FFD Financing for Development (Geneva) keeps its own title in the record on the About page. `tools/check_page.py` refuses any page that calls her President and CEO, so every Steward writes Founder in new pages, notes and pull requests.
+"Yes change everywhere to President and CEO on website and app." Everywhere on the site and in the app she is **Preeti Sinha, President and CEO** ("President and CEO, Perfect Nations" under a signature or a byline; "Meet the President and CEO", "led by the President and CEO" and "The President’s Vision" on the pages). It replaces Founder (2 December 2026) and Founder and Chief Designer (6 December 2026). `tools/check_page.py` refuses a page whose copy, alt text or scripts call her Founder; the comments keep the history of her decisions and are left alone. Her past role at FFD Financing for Development (Geneva) keeps its own title in the record on the About page.
 
 ## Now possible with AI: AI after the finance (Preeti Sinha, Founder, 24 November 2026)
 
