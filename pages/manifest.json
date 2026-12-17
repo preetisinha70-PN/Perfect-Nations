@@ -2805,6 +2805,34 @@
       "title": "Perfect Jordan · Perfect Nations Design Studio (root pn-dr-jordan): the capital already committed (30 lines), the Living Line (7 standards, priced), the asset ledger (52 lines) and the PN Pipeline (28 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-jordan.sealed.json, members set dr-jordan). Built by tools/build_data_room.py from data/jordan.json and the locked private input (data/vault/private/jordan.json.enc).",
       "url": "https://perfectnations.com/blueprints/jordan/data-room/",
       "virtual": true
+    },
+    "pn-dr-kazakhstan": {
+      "file": "pages/data-room-kazakhstan.html",
+      "version": "1.9",
+      "title": "Perfect Kazakhstan · Perfect Nations Design Studio (root pn-dr-kazakhstan): the capital already committed (25 lines), the Living Line (7 standards, priced), the asset ledger (44 lines) and the PN Pipeline (22 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-kazakhstan.sealed.json, members set dr-kazakhstan). Built by tools/build_data_room.py from data/kazakhstan.json and the locked private input (data/vault/private/kazakhstan.json.enc).",
+      "url": "https://perfectnations.com/blueprints/kazakhstan/data-room/",
+      "virtual": true
+    },
+    "pn-dr-kenya": {
+      "file": "pages/data-room-kenya.html",
+      "version": "1.9",
+      "title": "Perfect Kenya · Perfect Nations Design Studio (root pn-dr-kenya): the capital already committed (30 lines), the Living Line (7 standards, priced), the asset ledger (48 lines) and the PN Pipeline (22 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-kenya.sealed.json, members set dr-kenya). Built by tools/build_data_room.py from data/kenya.json and the locked private input (data/vault/private/kenya.json.enc).",
+      "url": "https://perfectnations.com/blueprints/kenya/data-room/",
+      "virtual": true
+    },
+    "pn-dr-kiribati": {
+      "file": "pages/data-room-kiribati.html",
+      "version": "1.9",
+      "title": "Perfect Kiribati · Perfect Nations Design Studio (root pn-dr-kiribati): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (39 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-kiribati.sealed.json, members set dr-kiribati). Built by tools/build_data_room.py from data/kiribati.json and the locked private input (data/vault/private/kiribati.json.enc).",
+      "url": "https://perfectnations.com/blueprints/kiribati/data-room/",
+      "virtual": true
+    },
+    "pn-dr-kuwait": {
+      "file": "pages/data-room-kuwait.html",
+      "version": "1.9",
+      "title": "Perfect Kuwait · Perfect Nations Design Studio (root pn-dr-kuwait): the capital already committed (4 lines), the Living Line (7 standards, priced), the asset ledger (43 lines) and the PN Pipeline (1 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-kuwait.sealed.json, members set dr-kuwait). Built by tools/build_data_room.py from data/kuwait.json and the locked private input (data/vault/private/kuwait.json.enc).",
+      "url": "https://perfectnations.com/blueprints/kuwait/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -4190,6 +4218,66 @@
         6
       ],
       "about": "The whole of Perfect Jordan. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-kazakhstan": {
+      "file": "data/vault/dr-kazakhstan.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Kazakhstan. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-kenya": {
+      "file": "data/vault/dr-kenya.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Kenya. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-kiribati": {
+      "file": "data/vault/dr-kiribati.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Kiribati. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-kuwait": {
+      "file": "data/vault/dr-kuwait.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Kuwait. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
