@@ -5,6 +5,10 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.9 (17 Dec 2026, Preeti Sinha: "I want only one database from which even the state of nations pulls"): the wire
+  is read from the one deal database. Every wire entry is a mark on a deal in the database; the snapshot
+  (site/wire.json on the branch site-data, written every 15 minutes from public.site_wire()) is read first, and the
+  wire in data/state-of-nations.json, which stays the Correspondent's input, only if the snapshot cannot be read.
 v13.8 (17 Dec 2026, Preeti Sinha: "I need a date here for the top article"): the lead story carries its date in its
   top line, after the instrument and the nation (16 December 2026), with a Deal Note or without one.
 v13.6 (16 Dec 2026, Preeti Sinha: "Yes", to the State of Nations search opening the Deal Database):
@@ -157,9 +161,10 @@ v7.0 (7 Nov 2026): the page is about Solutions. Dispatches become Solutions: eac
   close. Compact: laptops show the newest four Solutions, four nations a standard and six wire items;
   phones swipe through the Solutions and show two nations and three wire items; the rest is one tap
   away, and the filters scroll in one line.
-On every visit the page reads data/state-of-nations.json (Solutions, Deal Notes and wire) and
-data/solutions-by-nation.json (the seven standards of each nation) from GitHub; if either cannot be read,
-the copy below shows.
+On every visit the page reads the wire from the one deal database (site/wire.json, the snapshot on the branch
+site-data), data/state-of-nations.json (Solutions and Deal Notes, and the wire if the snapshot cannot be read) and
+data/solutions-by-nation.json (the seven standards of each nation) from GitHub; if they cannot be read, the copy
+below shows.
 =========================================================================== -->
 <style>
 #pn-son{
@@ -1083,7 +1088,8 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   </defs>
 </svg>
 <div id="pn-son" data-cat="dispatches"
-  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json">
+  data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json"
+  data-wire="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/site-data/site/wire.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@site-data/site/wire.json">
 
   <section class="sn-band sn-paper" id="sn-wire" aria-labelledby="sn-h1">
     <div class="sn-in">
@@ -1773,8 +1779,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
 
   /* ===== THE LIVE RECORD =====
-     On every visit the page reads data/state-of-nations.json (the Concepts, the Deal Notes and the wire) from the
-     Perfect Nations GitHub repository; if it cannot be read, the copy above stays. */
+     On every visit the page reads the wire from the one deal database (data-wire: site/wire.json, the snapshot
+     written every 15 minutes from public.site_wire()) and data/state-of-nations.json (the Concepts and the Deal Notes,
+     and the wire only if the snapshot cannot be read) from the Perfect Nations GitHub repository; if neither can be
+     read, the copy above stays. */
   function feedsOf(attr) { return (root.getAttribute(attr) || '').split(/\s+/).filter(safe); }
   /* v9.0: every text from the data passes noSI() first; the rule is in tools/no_si.py (16 Nov 2026) */
   var NOSI_T = /super ?intelligence|\(SI\)|\bSI\b(?![.\-\/=])/i;
@@ -1840,7 +1848,16 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
   }
   function warn(m, e) { if (window.console) { console.warn('[pn-son] ' + m, e && e.message); } }
   var postsP = getPosts().catch(function (e) { warn('archive posts not read:', e); return null; });
+  var wireP = getJSON(feedsOf('data-wire'), 0).catch(function (e) { warn('database wire not read; the file is used:', e); return null; });
   getJSON(feedsOf('data-feed'), 0)
+    .catch(function (e) { warn('file not read:', e); return null; })
+    .then(function (d) {
+      return wireP.then(function (w) {
+        if (w && w.page === 'wire' && w.wire && w.wire.length >= 100) { d = d || { page: 'state-of-nations' }; d.wire = w.wire; }
+        if (!d) { throw new Error('no feed'); }
+        return d;
+      });
+    })
     .then(function (d) { try { useFeed(d); } catch (e) { warn('live record not used:', e); } })
     .catch(function (e) { warn('live record not read; the page shows its own copy:', e); })
     .then(function () { return postsP; })

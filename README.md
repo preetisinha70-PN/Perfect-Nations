@@ -94,6 +94,19 @@ DFC and INDIGO. The website reads its numbers from there, never from a copy in t
   deals already public on the blueprints.
 - **Retired.** `data/deals.json` (a copy of the registers, last built 29 November 2026) is gone;
   `tools/deals_index.py` stays as the library that reads the registers.
+- **The wire is in the same database (step 2, 17 December 2026).** Preeti Sinha: "I want only one database from which
+  even the state of nations pulls ... a category called regional or global in addition to the nations". The
+  Correspondent still writes the wire in `data/state-of-nations.json`, as the Nation Stewards write the registers, and
+  `private.sync_wire()` (run on every change to main) marks each entry on the deal the database already holds: the same
+  address, a match checked by hand (`private.wire_same`), or the same nation and month with a closely similar
+  description. An entry with no match becomes a deal of its own (source `wire`); a second entry for the same deal stays
+  on the wire and is counted once. `public.capital_wire` (the app's wire) is rebuilt from the marked deals, and
+  `public.site_wire()` gives the website its copy: `site/wire.json` on the branch site-data, read by State of Nations.
+- **Regional and Global.** A deal belongs to one nation (`scope` nation), to one region with no single nation
+  (`scope` regional, `region` africa, americas, asia, europe, middle-east or oceania) or to no single region (`scope`
+  global), such as a fund that invests across emerging markets. They count once in the totals, appear in the app as
+  "Regional · Africa" or "Global", and are found with the Regional and Global filters ('scope:regional',
+  'scope:global'). Deals that Perfect Nations research adds directly to the database carry source `research`.
 
 ## Pages (the code of each page)
 

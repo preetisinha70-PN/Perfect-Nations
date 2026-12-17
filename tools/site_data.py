@@ -4,12 +4,20 @@
 
 Every deal lives in the deal database of the Perfect Nations app (Supabase). Every 15 minutes the GitHub workflow
 .github/workflows/site-snapshot.yml asks it for the website's numbers (the function public.site_snapshot, counts
-only, never a deal line) and writes three small files to the branch site-data, never to main:
+only, never a deal line) and public.site_wire (the Perfect Nations Wire, public by design), and writes four small
+files to the branch site-data, never to main:
 
-    site/counts.json    the totals, the deals of each BASE standard, the most active funders and nations
+    site/counts.json    the totals, the deals of each BASE standard, the most active funders and nations, and the
+                        Regional and Global deals (scope)
     site/league.json    every funder active in two nations or more, the regions and every nation, for the League
                         Tables and the Funder Profiles
     site/nations.json   for each nation, its deals in the database and the lines of its capital instruments register
+    site/wire.json      the Perfect Nations Wire as the database holds it, read by State of Nations (step 2, 17 Dec
+                        2026: "I want only one database from which even the state of nations pulls")
+
+A deal belongs to one nation, to a region (Regional) or to no single region (Global). Every wire entry is a mark on a
+deal: the Correspondent still writes the wire in data/state-of-nations.json, and the database matches each entry to
+the deal it already holds or keeps it as a deal of its own (private.sync_wire).
 
 The website never asks the database itself. A page reads these files after it has loaded (LOADER_JS, shared by
 every page part that uses them), and a builder reads them through load() so the page is built with the same
@@ -32,7 +40,7 @@ _cache = {}
 
 
 def load(name):
-    """The snapshot file `name` (counts, league or nations) from the site-data branch, or None if it cannot be read.
+    """The snapshot file `name` (counts, league, nations or wire) from the site-data branch, or None if it cannot be read.
     Reads origin/site-data (fetched by the builder), then a local copy in data/site/ if one was placed there for a
     test. Never raises."""
     if name in _cache:
