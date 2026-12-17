@@ -14,7 +14,7 @@ begin
     'https://jaehxbsqmodbbanaulbl.supabase.co/functions/v1/pn-deal-import',
     jsonb_build_object('source', p_source)::text, 'application/json');
   begin body := resp.content::jsonb; exception when others then body := jsonb_build_object('raw', left(resp.content, 500)); end;
-  update private.import_runs set finished_at = now(),
+  update private.import_runs set finished_at = clock_timestamp(),
     fetched = (body->>'fetched')::int, upserted = (body->>'upserted')::int,
     skipped = (select coalesce(sum(value::int), 0) from jsonb_each_text(coalesce(body->'skipped', '{}'))),
     note = case when resp.status = 200 then (body->'skipped')::text || ' standards ' || (body->'standards')::text
@@ -22,7 +22,7 @@ begin
   where id = run_id;
   return jsonb_build_object('run', run_id, 'status', resp.status) || coalesce(body, '{}');
 exception when others then
-  update private.import_runs set finished_at = now(), note = 'error: ' || sqlerrm where id = run_id;
+  update private.import_runs set finished_at = clock_timestamp(), note = 'error: ' || sqlerrm where id = run_id;
   return jsonb_build_object('run', run_id, 'error', sqlerrm);
 end $$;
 revoke all on function private.run_deal_import(text) from public, anon, authenticated;
