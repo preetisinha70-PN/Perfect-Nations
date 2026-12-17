@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'capital'
-VERSION = '6.7'  # 6.7: new photographs for the five we lead with, made in Canva, and the line under them removed (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Can you replace with more realistic images generated in Canva and take out that line AI generated under the images").  # 6.6: 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
+VERSION = '6.8'  # 6.8: the Social Bond line keeps Ecuador (2020, $400M for affordable homes) and adds France's CADES (2020, EUR 18.9 billion of social bonds in five issues, from CADES's own report), shown under Also at work when the line opens (Preeti Sinha, President and CEO, 17 Dec 2026: "Yes for French Cades and Ecuador social housing").  # 6.7: new photographs for the five we lead with, made in Canva, and the line under them removed (Preeti Sinha, Founder and Chief Designer, 16 Dec 2026: "Can you replace with more realistic images generated in Canva and take out that line AI generated under the images").  # 6.6: 6.6: the Sovereign SI Dividend Fund, designed by Perfect Nations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # v6.5.2: two of the fifteen sources newer, Climate Bonds H1 2026 and GIIN 2026 (Capital Architecture Steward, 1 Dec 2026)  # v6.5.1: Myanmar joins the record, now 195 nations (Capital Architecture Steward, 1 Dec 2026)  # v6.5: With Perfect Nations Intelligence; our AI is called Perfect Nations Intelligence; other people's programmes keep their own word (Preeti Sinha, Founder, 24 Nov 2026)  # Who finances the Living Line: fifteen sources of capital in three families (the Steward-General, 24 Nov 2026)
 # 6.2: each family pairs the finance with the AI that makes it work, its "ai" line under the family line (Preeti Sinha, Founder, 24 Nov 2026)
 NOT_NATIONS = {'state-of-nations', 'ticker', 'blueprints', 'capital-architecture'}
 
@@ -239,14 +239,28 @@ def index(doc, bps):
                     sys.exit('%s links to the %s blueprint, which is not open' % (it['id'], it['nation']))
                 links.append('<a class="pca-bp" href="%s">%s blueprint</a>'
                              % (ent(bps[it['nation']] + '#bp-register'), ent(names.get(it['nation'], it['where']))))
+            # v6.8: a second deal on the same line, under Also at work when the line opens (17 Dec 2026)
+            also = []
+            for a in it.get('also', []):
+                lm.append('also <i>%s</i>' % ent(a['where']))
+                al = ['<a href="%s" target="_blank" rel="noopener">Source: %s</a>' % (ent(https(a['url'])), ent(a['source']))]
+                if a.get('nation'):
+                    if a['nation'] not in bps:
+                        sys.exit('%s links to the %s blueprint, which is not open' % (it['id'], a['nation']))
+                    al.append('<a class="pca-bp" href="%s">%s blueprint</a>'
+                              % (ent(bps[a['nation']] + '#bp-register'), ent(names.get(a['nation'], a['where']))))
+                also.append('<div class="pca-also"><p class="pca-also__k">Also at work</p>'
+                            '<p class="pca-also__d"><b>%s &#183; %s</b>%s %s. %s.</p><p class="pca-links">%s</p></div>'
+                            % (ent(a['where']), ent(a.get('year', '')), fig_html(a, 'pca-fig'), ent(a['label']),
+                               ent(a['who']), ''.join(al)))
             rows.append(
                 '<li><details class="pca-row%s" id="pca-i-%s"><summary>'
                 '<span class="pca-r1"><span class="pca-nm">%s</span>%s</span>'
                 '<span class="pca-hl">%s</span>'
                 '<span class="pca-r3"><span class="pca-lm">%s</span><span class="pca-pm" aria-hidden="true"></span></span>'
-                '</summary><div class="pca-more"><p>%s</p><p class="pca-links">%s</p></div></details></li>'
+                '</summary><div class="pca-more"><p>%s</p><p class="pca-links">%s</p>%s</div></details></li>'
                 % (' pca-row--own' if it.get('own') else '', ent(it['id']), ent(it['name']), fig_html(it, 'pca-fig'),
-                   ent(it['headline']), ' &#183; '.join(lm), ent(it['how']), ''.join(links)))
+                   ent(it['headline']), ' &#183; '.join(lm), ent(it['how']), ''.join(links), ''.join(also)))
         fams.append(
             '<section class="pca-fam" id="%s" aria-labelledby="%s-h"><div class="pca-fam__h"><span class="pca-fam__n">%02d</span>'
             '<div><h3 id="%s-h">%s</h3><p>%s</p>%s</div><span class="pca-fam__c">%d</span></div><ul class="pca-rows">%s</ul></section>'
