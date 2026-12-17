@@ -5,7 +5,12 @@ Run every 15 minutes by .github/workflows/site-snapshot.yml, in a checkout of ma
 out in OUT (default ./site-data). It asks the deal database for public.site_snapshot() (counts only, never a deal
 line) through the app's publishable key, which is public by design, checks the answer and writes, inside OUT/site/:
 
-    counts.json   league.json   nations.json
+    counts.json   league.json   nations.json   wire.json
+
+wire.json (from 17 December 2026) is the Perfect Nations Wire as the deal database holds it, from public.site_wire():
+every wire entry is a mark on a deal in public.deals, so State of Nations reads the wire from the one database
+(Preeti Sinha, President and CEO, 17 Dec 2026: "I want only one database from which even the state of nations
+pulls"). It is public by design: every entry is on State of Nations. It is refused if it holds fewer than 100 entries.
 
 A file is rewritten only when its numbers change, so the branch gains a commit only when the database does. The
 answer is refused, and the files kept as they are, if it is not whole: fewer than 1,000 deals or 150 nations, no
@@ -23,6 +28,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/rpc/site_snapshot'
+WIRE_URL = 'https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/rpc/site_wire'
 STD8 = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood', 'Enablers']
 ABOUT = {
     'counts': 'The website\u2019s numbers from the one deal database of Perfect Nations: every deal, the deals of each '
@@ -34,6 +40,9 @@ ABOUT = {
               'deals, funders, standards]. Counts, never sums. Written by tools/site_snapshot.py; do not edit.',
     'nations': 'For each nation: [deals in the one deal database, lines of its capital instruments register in the '
                'database]. Written by tools/site_snapshot.py; do not edit by hand.',
+    'wire': 'The Perfect Nations Wire from the one deal database (public.site_wire()): every entry as published, with '
+            'the deal it marks (deal) and its scope (nation, regional or global), newest first. Read by State of '
+            'Nations. Written by tools/site_snapshot.py; do not edit by hand.',
 }
 
 
@@ -45,8 +54,8 @@ def key():
     return m.group(1)
 
 
-def ask():
-    req = urllib.request.Request(URL, data=b'{}', method='POST',
+def ask(url=URL):
+    req = urllib.request.Request(url, data=b'{}', method='POST',
                                  headers={'apikey': key(), 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode('utf-8'))
@@ -68,6 +77,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='site-data')
     ap.add_argument('--from', dest='src', default='')
+    ap.add_argument('--wire-from', dest='wsrc', default='')
     ap.add_argument('--allow-drop', action='store_true')
     a = ap.parse_args()
     snap = read(a.src) if a.src else ask()
@@ -90,6 +100,18 @@ def main():
         'league': dict(lg, v=1, std=STD8),
         'nations': {'v': 1, 'n': nat},
     }
+    try:
+        wsnap = read(a.wsrc) if a.wsrc else (None if a.src else ask(WIRE_URL))
+    except Exception as e:  # noqa: BLE001
+        wsnap = None
+        print('site_snapshot: the wire was not read (%s); wire.json kept as it is' % e)
+    if isinstance(wsnap, list) and wsnap and isinstance(wsnap[0], dict) and 'site_wire' in wsnap[0]:
+        wsnap = wsnap[0]['site_wire']
+    wire = (wsnap or {}).get('wire') if isinstance(wsnap, dict) else None
+    if isinstance(wire, list) and len(wire) >= 100:
+        files['wire'] = {'v': 1, 'page': 'wire', 'count': len(wire), 'wire': wire}
+    elif wsnap is not None:
+        print('site_snapshot: the wire was refused (%s entries); wire.json kept as it is' % (len(wire) if isinstance(wire, list) else 'no'))
     changed = []
     for name, data in files.items():
         path = os.path.join(site, name + '.json')
