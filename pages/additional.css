@@ -1,4 +1,7 @@
-/* Perfect Nations - Additional CSS - v1.14 - 15 December 2026
+/* Perfect Nations - Additional CSS - v1.15 - 17 December 2026
+   v1.15 (17 Dec 2026): section 30, the pages Live Pages answers itself (the Data Rooms at /blueprints/<nation>/data-room/)
+   fill the width of the screen. On a laptop the theme laid them out as a column with an empty side area, so the room
+   sat off to the left, cut at its edge (Preeti Sinha, 17 Dec 2026: "Enter Perfect Peru is now skewed like this").
    v1.14 (15 Dec 2026): section 28, the app's More is compact and grouped (You, The platform, then one row of small
    links), Live Pages 1.20 (Preeti Sinha, Founder and Chief Designer: "Shld it show all these pages ?").
    v1.13 (15 Dec 2026): section 29, My nations and the blueprint's Follow and Save for offline (Live Pages 1.19; Preeti
@@ -1708,3 +1711,19 @@ html.pn-in-app .pn-bp-actions{bottom: calc(80px + env(safe-area-inset-bottom));}
   .pn-bp-actions{flex-direction: row; right: 10px; left: 10px; justify-content: flex-end;}
   .pn-bp-actions button{padding: 0 14px; font-size: 0.84rem;}
 }
+
+/* --------------------------------------------------------------------------------------------------------------
+   30. The pages Live Pages answers itself (v1.15, 17 Dec 2026): the Data Rooms at /blueprints/<nation>/data-room/.
+   They sit between the theme's own header and footer, with no WordPress page and so no Elementor full-width
+   layout. Here the theme's content area and any side area step aside, so each room fills the screen like every
+   other page, on laptops and phones alike.
+   -------------------------------------------------------------------------------------------------------------- */
+body.pn-virtual #secondary,
+body.pn-virtual .widget-area{display: none !important;}
+body.pn-virtual .site-content,
+body.pn-virtual .site-content > .ast-container,
+body.pn-virtual #primary{display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important;
+  padding: 0 !important; float: none !important; border: 0 !important;}
+body.pn-virtual main.pn-virtual{display: block; width: 100% !important; max-width: none !important; margin: 0 !important;
+  padding: 0 !important; float: none !important;}
+body.pn-virtual main.pn-virtual > [id^="pn-dr-"]{width: 100% !important; margin-left: 0 !important; margin-right: 0 !important;}
