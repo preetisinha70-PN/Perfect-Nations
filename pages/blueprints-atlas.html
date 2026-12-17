@@ -1,6 +1,8 @@
 <!-- ===========================================================================
 PERFECT NATIONS - THE BLUEPRINTS PAGE - 01 THE GOLDEN MAP, 02 THE OPEN BLUEPRINTS, 03 EVERY NATION
-part v7.1 - 2026-11-21 - kept by the Blueprints Steward
+part v7.2 - 2026-12-17 - kept by the Blueprints Steward
+v7.2 (Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast"): the
+  live check of the open blueprints runs after the page has loaded, not during it.
 This part is the body of pages/blueprints.html. Edit this file, then run tools/build_blueprints.py,
 which fills the slots (the map, the tabs, the tiles, the region lists, the counts and the settings)
 and joins it with the Nations Menu and the gold line. Never edit pages/blueprints.html by hand.
@@ -868,6 +870,11 @@ sourced money figures. Copy: no contractions, curly apostrophes.
   filter();
   armAtlas();
   window.setTimeout(armAtlas, 1200);
-  refresh();
+  /* v7.2: the page is built with every open blueprint; the live check (data/blueprints.json, then the list of
+     open blueprints, about 250 KB in all) runs after the page has loaded, not during it (17 Dec 2026) */
+  (function(){
+    function idle(){ if (window.requestIdleCallback) { window.requestIdleCallback(refresh, { timeout: 2000 }); } else { window.setTimeout(refresh, 600); } }
+    if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
+  })();
 })();
 </script>
