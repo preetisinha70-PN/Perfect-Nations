@@ -2,7 +2,7 @@
 // of the Day leads. Everyone, or only your connections. New posts arrive live.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, dayText, tint } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
@@ -55,6 +55,15 @@ export default function Community() {
     loadStories();
   }, [session, authors, loadStories, view]);
   useEffect(() => { setLoading(true); load(); }, [load]);
+  // Coming back to the tab (after posting, or from another screen) reads the feed and the Question of the Day again,
+  // quietly. Preeti Sinha, 17 Dec 2026, 5.55 pm: "I posed the question, but I don't see it in the community feed."
+  const focused = useRef(false);
+  const latest = useRef(load);
+  latest.current = load;
+  useFocusEffect(useCallback(() => {
+    if (focused.current) latest.current();
+    focused.current = true;
+  }, []));
 
   useEffect(() => {
     if (!session) return;
@@ -62,6 +71,7 @@ export default function Community() {
       const { data } = await supabase.from('posts').select(POST_SELECT).eq('id', id).eq('is_hidden', false).maybeSingle();
       if (!data) return;
       const p = (await withExtras([data as unknown as Post]))[0];
+      if (p.featured === 'question_of_day') { setQotd(p); return; }
       if (circle.current && view !== 'Everyone' && !circle.current.includes(p.author_id) && p.author_id !== session.user.id) return;
       setPosts((o) => (o.some((x) => x.id === p.id) ? o.map((x) => (x.id === p.id ? p : x)) : [p, ...o]));
     };
