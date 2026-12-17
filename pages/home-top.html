@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.0 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.1 - 2026-12-17
+v1.1 (homepage v16.36, 17 Dec 2026), Preeti Sinha, President and CEO: "its stil jumping on the phone". The jump could
+  not be reproduced on a laptop or in a phone-sized test. A jump watch is added for signed-in visitors only, until
+  24 Dec 2026: when the page moves by more than 300 px with no finger, wheel or key before it, a small box at the
+  bottom left says when (seconds after opening), from where to where, what had the focus and what is now at the
+  top. Visitors who are not signed in never see it; it switches itself off after 24 Dec 2026.
 The first script of the homepage (tools/build_home.py puts it before every part).
 v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect nations.com is slow to load and
   jumps to this section of homepage" (a phone opening the homepage at The BASE standards. A market in each, as on
@@ -63,5 +68,51 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
   window.addEventListener('hashchange', stop);
   window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(stop, 2100); });
   window.setTimeout(stop, 30000);
+})();
+//--></script>
+<script><!--
+/* v1.1: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
+(function(){
+  var T0 = Date.now();
+  if (T0 > Date.UTC(2026, 11, 24)) { return; }
+  var log = [], lastY = 0, lastIntent = -1e9, loadAt = null, box = null;
+  function t(){ return ((Date.now() - T0) / 1000).toFixed(1); }
+  function y(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function intent(){ lastIntent = Date.now(); }
+  ['touchmove', 'wheel', 'keydown'].forEach(function(e){ window.addEventListener(e, intent, { capture: true, passive: true }); });
+  function describe(el){
+    if (!el || !el.tagName) { return '-'; }
+    var s = el.tagName.toLowerCase();
+    if (el.id) { s += '#' + el.id; } else if (typeof el.className === 'string' && el.className) { s += '.' + el.className.split(' ')[0]; }
+    var sec = el.closest ? el.closest('section[id], div[id^="pn-"]') : null;
+    if (sec && sec !== el) { s += ' in #' + sec.id; }
+    return s;
+  }
+  function signedIn(){ return !!(document.body && document.body.classList.contains('logged-in')); }
+  function show(){
+    if (!signedIn()) { return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.setAttribute('style', 'position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:88vw;background:#14110C;color:#F4ECD8;font:12px/1.35 Arial,sans-serif;padding:8px 30px 8px 10px;border:1px solid #E3C258;border-radius:8px;white-space:pre-wrap;text-align:left');
+      var x = document.createElement('button');
+      x.type = 'button'; x.textContent = 'x'; x.setAttribute('aria-label', 'Close the jump watch');
+      x.setAttribute('style', 'position:absolute;right:6px;top:4px;background:none;border:0;color:#E3C258;font:15px Arial,sans-serif;cursor:pointer');
+      x.onclick = function(){ if (box.parentNode) { box.parentNode.removeChild(box); } };
+      box.appendChild(x); box.appendChild(document.createElement('span'));
+      document.body.appendChild(box);
+    }
+    box.lastChild.textContent = 'Jump watch (signed-in only)\nPage loaded at ' + (loadAt === null ? '...' : loadAt + ' s') + '\n' + (log.length ? log.slice(-4).join('\n') : 'No jump so far');
+  }
+  window.addEventListener('scroll', function(){
+    var now = y();
+    if (Math.abs(now - lastY) > 300 && Date.now() - lastIntent > 800) {
+      var at = '-';
+      try { at = describe(document.elementFromPoint(Math.round(window.innerWidth / 2), 140)); } catch (e) {}
+      log.push(t() + ' s: ' + Math.round(lastY) + ' to ' + Math.round(now) + ' px; focus ' + describe(document.activeElement) + '; top now ' + at);
+      show();
+    }
+    lastY = now;
+  }, { passive: true });
+  window.addEventListener('load', function(){ loadAt = t(); show(); });
 })();
 //--></script>
