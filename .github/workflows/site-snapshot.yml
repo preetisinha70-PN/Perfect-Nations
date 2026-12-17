@@ -1,0 +1,47 @@
+# The website's snapshot of the one deal database (Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all
+# your recommendations", "refresh every 15 mins"). Every 15 minutes it asks the deal database of the Perfect Nations
+# app for public.site_snapshot() (counts only, never a deal line), checks the answer and writes site/counts.json,
+# site/league.json and site/nations.json to the branch site-data, never to main, so the deal database's own watch
+# of main (private.sync_if_changed) is not woken by it. A file changes, and the branch gains a commit, only when the
+# numbers change. The pages read these files after they have loaded (tools/site_data.py).
+name: Site snapshot
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: site-snapshot
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          ref: site-data
+          path: site-data
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ask the deal database and write the snapshot
+        run: python3 tools/site_snapshot.py --out site-data
+      - name: Commit it to site-data when a number changed
+        working-directory: site-data
+        run: |
+          set -e
+          git config user.name "Perfect Nations"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          if git diff --cached --quiet; then
+            echo "The snapshot is unchanged"
+            exit 0
+          fi
+          git commit -q -m "Site snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin HEAD:refs/heads/site-data

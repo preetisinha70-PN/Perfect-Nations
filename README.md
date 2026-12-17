@@ -67,6 +67,34 @@ Rules: every figure must have a primary source; no contractions; plain ASCII whe
 - `author: "steward"`: written by the Steward of that nation, audited, and committed straight to main; shown signed Perfect Nations.
 - `author: "preeti"`: signed by Preeti Sinha, Founder. Proposed only as a pull request; it goes live when she merges it. Never committed to main directly.
 
+## The one deal database (from 17 December 2026)
+
+Preeti Sinha, President and CEO, 17 December 2026: "Go ahead with all your recommendations". Every deal lives in the
+deal database of the Perfect Nations app (Supabase): the blueprint registers (synced from `data/<nation>.json`), IFC,
+DFC and INDIGO. The website reads its numbers from there, never from a copy in this repository.
+
+- **The snapshot.** Every 15 minutes `.github/workflows/site-snapshot.yml` asks the database for `public.site_snapshot()`
+  (counts only, never a deal line) and `tools/site_snapshot.py` writes `site/counts.json`, `site/league.json` and
+  `site/nations.json` to the branch **site-data**, never to main. A snapshot is refused if the total falls by more than
+  2 percent; the last one stays.
+- **The pages.** The homepage platform band, the deal tape, the About page, the League Tables, the Funder Profiles, the
+  BASE pages, the Enablers, the Capital Architecture record and each blueprint's Design Studio ("N more deals for ...")
+  are built with the snapshot (`tools/site_data.py`, `load()`) and read it again after they load (`LOADER_JS`). If it
+  cannot be read, the numbers built into the page stay. Visitors never ask the database.
+- **One way of counting.** A deal is counted once: an IFC record of a deal already on a register (the line cites the
+  IFC project) is kept apart and not counted; a regional deal listed under several nations counts once in totals.
+  Amounts are never added or converted. BASE standards follow one rule for every source: the deal's words first, then
+  the sector its source gives; a loan to a bank or fund is Livelihood only when it is for small businesses,
+  microfinance, farmers, women or housing, else an Enabler (trade and business finance).
+- **Standard fields.** Every deal carries `instrument_std`, `capital_std`, `date_std` (year-month) and `source_ref`
+  (IFC 51362, World Bank P512345, GCF FP061 ..., or PN-<key>), filled in the database every 15 minutes.
+- **Verified.** A deal checked against its primary source carries `verified_on`, `verified_by` and `verified_note`
+  (kept in `private.deal_verifications`); the mark lapses by itself when the line changes.
+- **Members only.** The full list of deals is open to members in the app; the website shows counts, rankings and the
+  deals already public on the blueprints.
+- **Retired.** `data/deals.json` (a copy of the registers, last built 29 November 2026) is gone;
+  `tools/deals_index.py` stays as the library that reads the registers.
+
 ## Pages (the code of each page)
 
 `pages/` holds the full code of each page that is served live, and `pages/manifest.json` lists them by the id of their root element (for example `pn-bp-barbados`). The **Perfect Nations Live Pages** WordPress plugin reads the manifest and serves each file in place of the Custom HTML widget pasted in Elementor, so a page changes without copying and pasting. The plugin keeps each file for ten minutes and keeps the last good copy if GitHub cannot be reached; with nothing fetched, the pasted code shows.

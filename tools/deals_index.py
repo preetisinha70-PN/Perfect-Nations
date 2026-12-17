@@ -7,7 +7,7 @@ Shared by the standard pages (tools/build_standards.py), the League Tables and t
 funders (NOT_FUNDER), (3) tags each deal with the standards whose page counts it (data/standards/<slug>.json),
 and (4) reads the most recent dated event in each deal's detail line, up to the record date.
 
-    python3 tools/deals_index.py     # writes data/deals.json
+    python3 tools/deals_index.py     # prints the registers' own count (data/deals.json was retired on 17 Dec 2026)
 """
 import glob
 import json
@@ -286,19 +286,11 @@ def build(asof='2026-11-29'):
 
 
 if __name__ == '__main__':
-    d = build()
-    out = {'page': 'deals', 'updated': '2026-11-29',
-           'about': ('The Perfect Nations deal index: every deal in the 195 capital instruments registers, newest '
-                     'first, with its funders named once, the BASE standards whose page counts it, and, for a '
-                     'deal that serves none directly, its Enabler kind. Built by '
-                     'tools/deals_index.py from data/<nation>.json; do not edit by hand. Humanitarian appeals are '
-                     'left out. Counts, never sums: the amounts are in many currencies.'),
-           'count': len(d), 'deals': d}
-    head = {k: v for k, v in out.items() if k != 'deals'}
-    with open(os.path.join(ROOT, 'data', 'deals.json'), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n "deals": [\n')
-        f.write(',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in d))
-        f.write('\n ]\n}\n')
-    print('data/deals.json: %d deals, %d with a funder, %d tagged to a BASE standard, %d Enablers'
+    # Retired 17 Dec 2026 (One deal database, step 1; Preeti Sinha, President and CEO: "Go ahead with all your
+    # recommendations"): data/deals.json is no longer written. Every count and list on the website comes from the one
+    # deal database (Supabase) through its snapshot (tools/site_data.py); this module stays the library the builders
+    # use to read the capital instruments registers. Run it to see the registers' own count.
+    d = build(__import__('datetime').date.today().isoformat())
+    print('the capital instruments registers: %d deals, %d with a funder, %d tagged to a BASE standard, %d Enablers'
           % (len(d), sum(1 for x in d if x['funders']), sum(1 for x in d if x['standards']),
              sum(1 for x in d if x['enabler'])))

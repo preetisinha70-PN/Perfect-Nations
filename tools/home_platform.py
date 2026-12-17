@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 import live_deals  # noqa: E402  (v1.8: the live deal count)
+import site_data  # noqa: E402  (v2.1: the one deal database)
 from build_standards import esc, ICONS  # noqa: E402
 
 CSS = r"""
@@ -81,6 +82,7 @@ CSS = r"""
 #pn-platform .pp-enb u{ text-decoration:none; margin-left:auto; color:var(--e); font-family:var(--hd); font-weight:600; white-space:nowrap; }
 #pn-platform .pp-lead{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:clamp(22px,3.4vh,34px); }
 #pn-platform .pp-card{ background:#fff; border:1px solid var(--rule); border-radius:14px; overflow:hidden; }
+#pn-platform .pp-lis{ display:contents; }
 #pn-platform .pp-card header{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:12px 16px; background:var(--iv2); border-bottom:1px solid var(--rule); }
 #pn-platform .pp-card header p{ font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); }
 #pn-platform .pp-li{ display:grid; grid-template-columns:30px minmax(0,1fr) 120px 44px; gap:10px; align-items:center; padding:9px 16px; border-bottom:1px solid var(--rule2); color:var(--ink); text-decoration:none; }
@@ -190,6 +192,33 @@ JS = r"""
 })();
 """
 
+LISTS_JS = r"""
+(function () {
+  /* v2.1: the two lists follow the one deal database (site/counts.json, tools/site_data.py) */
+  if (!window.pnSnap) { return; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function n(v) { return Number(v).toLocaleString('en-US'); }
+  function rows(list, href, top) {
+    return list.map(function (r, i) {
+      var w = Math.max(4, Math.round(70 * r.d / top));
+      return '<a class="pp-li" href="' + esc(href(r)) + '"><u>' + (i < 9 ? '0' : '') + (i + 1) + '</u><strong>' + esc(r.name) + '</strong>' +
+        '<s><i style="width:' + w + 'px"></i><b>' + n(r.d) + '</b></s><em>' + n(r.k) + '</em></a>';
+    }).join('');
+  }
+  window.pnSnap('counts', function (c) {
+    var f = document.getElementById('pp-topf'), g = document.getElementById('pp-topn');
+    if (f ? c.top_f : 0) {
+      var fl = c.top_f.map(function (r) { return { name: r[0], slug: r[1], d: r[2], k: r[3] }; });
+      if (fl.length) { f.innerHTML = rows(fl, function (r) { return 'https://perfectnations.com/funders/#' + r.slug; }, fl[0].d); }
+    }
+    if (g ? c.top_n : 0) {
+      var nl = c.top_n.map(function (r) { return { name: r[1], url: r[2], d: r[3], k: r[4] }; });
+      if (nl.length) { g.innerHTML = rows(nl, function (r) { return r.url; }, nl[0].d); }
+    }
+  });
+})();
+"""
+
 SEARCH_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#E3C258" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
                '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>')
 
@@ -224,6 +253,29 @@ def build():
         N[x['nation']]['f'].update(g for g in x['funders'] if g in fset)
     nat = {x['nation']: (x['name_of_nation'], x['url_of_nation']) for x in deals}
     std_deals = Counter(s for x in deals for s in x['standards'])
+    n_enb = sum(1 for x in deals if x['enabler'])
+    total = len(deals)
+    # v2.1: the one deal database. With the website's snapshot (tools/site_data.py) every number here is the
+    # database's: every deal, the deals of each standard, the funders and the nations. Without it, the registers.
+    sc, sl = site_data.load('counts'), site_data.load('league')
+    if sc and sl:
+        total, n_enb = int(sc['deals']), int(sc['enablers'])
+        std_deals = Counter({s: int(v[0]) for s, v in sc['std'].items()})
+        F = defaultdict(lambda: {'d': 0, 'n': set()})
+        Fn = {}
+        for row in sl['f']:
+            F[row[0]]['d'] = int(row[3])
+            Fn[row[0]] = int(row[4])
+        funders = [row[0] for row in sl['f']]
+        N = defaultdict(lambda: {'d': 0, 'f': set()})
+        Nf = {}
+        for row in sl['n']:
+            N[row[0]]['d'] = int(row[3])
+            Nf[row[0]] = int(row[4])
+            nat[row[0]] = (row[1], row[2])
+    else:
+        Fn = {g: len(F[g]['n']) for g in funders}
+        Nf = {s: len(N[s]['f']) for s in N}
     n_sol = sum(len(v['solutions']) for v in stds.values())
 
     # the search index: [label, url, kind, order, extra words]
@@ -232,7 +284,6 @@ def build():
         ix.append([s, 'https://perfectnations.com/%s/' % s.lower(), 'BASE &#183; %d deals' % std_deals[s], 0,
                    v['line'] + ' base ' + v.get('sdg', '').lower()])
     enb = di.load_json('data/enablers.json')
-    n_enb = sum(1 for x in deals if x['enabler'])
     ix.append(['Enablers', 'https://perfectnations.com/enablers/', 'Beyond BASE &#183; {:,} deals'.format(n_enb), 0,
                enb['line'] + ' ' + ' '.join(k['label'] for k in enb['kinds']).lower()])
     for o in sorted(bp, key=lambda o: o['name']):
@@ -260,9 +311,10 @@ def build():
     tiles = []
     for s, v in stds.items():
         tiles.append('<a class="pp-tile" href="https://perfectnations.com/%s/"><i>%s</i><em>BASE</em><strong>%s</strong>'
-                     '<b>%s</b><small>%s</small><span>%d deals &#183; %d Solutions</span></a>'
+                     '<b>%s</b><small>%s</small><span data-pn-n="std.%s.0" data-pn-tpl="{n} deals &#183; %d Solutions">'
+                     '%s deals &#183; %d Solutions</span></a>'
                      % (s.lower(), ICONS.get(s.lower(), ''), s, esc(v['gap']['figure']), esc(v['gap']['label']),
-                        std_deals[s], len(v['solutions'])))
+                        s, len(v['solutions']), '{:,}'.format(std_deals[s]), len(v['solutions'])))
 
     feat = ['zipline', 'digital-green', 'sun-king', 'water-org']
     byslug = {x['slug']: x for x in inv}
@@ -278,18 +330,24 @@ def build():
                       for x in (byslug[k] for k in feat if k in byslug))
     ftop = F[funders[0]]['d']
     flist = ''.join('<a class="pp-li" href="https://perfectnations.com/funders/#%s"><u>%02d</u><strong>%s</strong>'
-                    '<s><i style="width:%dpx"></i><b>%d</b></s><em>%d</em></a>'
-                    % (di.slug(g), i, esc(g), max(4, round(70 * F[g]['d'] / ftop)), F[g]['d'], len(F[g]['n']))
+                    '<s><i style="width:%dpx"></i><b>%s</b></s><em>%d</em></a>'
+                    % (di.slug(g), i, esc(g), max(4, round(70 * F[g]['d'] / ftop)), '{:,}'.format(F[g]['d']), Fn[g])
                     for i, g in enumerate(funders[:8], 1))
-    norder = sorted(N, key=lambda s: (-N[s]['d'], -len(N[s]['f']), nat[s][0]))
+    norder = sorted(N, key=lambda s: (-N[s]['d'], -Nf.get(s, 0), nat[s][0]))
     ntop = N[norder[0]]['d']
-    nlist = ''.join('<a class="pp-li" href="%s"><u>%02d</u><strong>%s</strong><s><i style="width:%dpx"></i><b>%d</b></s><em>%d</em></a>'
-                    % (esc(nat[s][1]), i, esc(nat[s][0]), max(4, round(70 * N[s]['d'] / ntop)), N[s]['d'], len(N[s]['f']))
+    nlist = ''.join('<a class="pp-li" href="%s"><u>%02d</u><strong>%s</strong><s><i style="width:%dpx"></i><b>%s</b></s><em>%d</em></a>'
+                    % (esc(nat[s][1]), i, esc(nat[s][0]), max(4, round(70 * N[s]['d'] / ntop)), '{:,}'.format(N[s]['d']), Nf.get(s, 0))
                     for i, s in enumerate(norder[:8], 1))
 
     html = (
         '<!-- ===========================================================================\n'
-        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v2.0 - 2026-12-17\n'
+        'PERFECT NATIONS - HOMEPAGE - SECTION 03 - THE PLATFORM - v2.1 - 2026-12-17\n'
+        'v2.1 (homepage v16.41, Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all your recommendations"): one\n'
+        '  deal database. Every number in this band is the deal database\'s: every deal (the blueprint registers, IFC, DFC\n'
+        '  and INDIGO), the deals of each BASE standard, the funders active in two nations or more, the Enablers, and the\n'
+        '  most active funders and most financed nations. The page is built with them (tools/site_data.py) and reads them\n'
+        '  again after it has loaded from the website\'s snapshot, refreshed every 15 minutes; a line says how deals are\n'
+        '  counted. The visitor never asks the database itself.\n'
         'v2.0 (homepage v16.37, Preeti Sinha, President and CEO, 17 Dec 2026: "if needed, can you reformat the base standard\n'
         '  so that they don\'t have a grid structure, so that it doesn\'t jump to it?"): on phones the BASE standards are a\n'
         '  compact list, one line per standard (its icon, name, figure, what the figure counts, and its deals), inside one\n'
@@ -326,7 +384,7 @@ def build():
         '<section id="pn-platform" aria-labelledby="pp-h">\n'
         '  <div class="pp-top"><div class="pp-in">\n'
         '    <p class="pp-eb">The development finance platform</p>\n'
-        '    <h2 class="pp-h2" id="pp-h">Search %d nations, %d funders and <span data-pn-deals="{n} deals.">%s deals.</span></h2>\n'
+        '    <h2 class="pp-h2" id="pp-h">Search %d nations, <span data-pn-n="funders">%d</span> funders and <span data-pn-deals="{n} deals.">%s deals.</span></h2>\n'
         '    <div class="pp-search" role="search">%s<input class="pp-q" id="pp-q" type="search" autocomplete="off" '
         'placeholder="Search a nation, a funder or a standard" aria-label="Search nations, funders and standards" '
         'aria-controls="pp-res"><ul class="pp-res" id="pp-res" hidden></ul></div>\n'
@@ -338,18 +396,18 @@ def build():
         '<a class="pp-chip" href="https://perfectnations.com/blueprints/">Blueprints</a></div>\n'
         '    <div class="pp-kpis"><a class="pp-kpi pp-kpi--go" href="https://app.perfectnations.com/register" target="_blank" rel="noopener"><b data-pn-deals="{n}">%s</b><span>deals on record, each with its source</span></a>'
         '<div class="pp-kpi"><b>%d</b><span>nations, each with a blueprint</span></div>'
-        '<div class="pp-kpi"><b>%d</b><span>funders profiled</span></div>'
+        '<div class="pp-kpi"><b data-pn-n="funders">%d</b><span>funders profiled</span></div>'
         '<div class="pp-kpi"><b>%d</b><span>finance solutions and innovations proven across BASE</span></div></div>\n'
         '  </div></div>\n'
         '  <div class="pp-body"><div class="pp-in">\n'
         '    <div class="pp-row"><div><p class="pp-k">BASE &#183; Basic Standards for Everyone</p><h3 class="pp-h3">The BASE standards. A market in each.</h3></div>'
         '<a class="pp-more" href="https://perfectnations.com/food/">Open BASE &#8594;</a></div>\n'
         '    <div class="pp-std">%s</div>\n'
-        '    <a class="pp-enb" href="https://perfectnations.com/enablers/"><em>+ Enablers</em><b>%s</b><span>development deals that build the '
+        '    <a class="pp-enb" href="https://perfectnations.com/enablers/"><em>+ Enablers</em><b data-pn-n="enablers">%s</b><span>development deals that build the '
         'ground BASE stands on: governance, trade, resilience, transport and digital</span><u>Open &#8594;</u></a>\n'
         '    <div class="pp-lead">\n'
-        '      <div class="pp-card"><header><p>Most active funders</p><a class="pp-more" href="https://perfectnations.com/league-tables/">League Tables &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Nations</em></div>%s</div>\n'
-        '      <div class="pp-card"><header><p>Most financed nations</p><a class="pp-more" href="https://perfectnations.com/league-tables/#lt-nations">All 195 &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Funders</em></div>%s</div>\n'
+        '      <div class="pp-card"><header><p>Most active funders</p><a class="pp-more" href="https://perfectnations.com/league-tables/">League Tables &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Nations</em></div><div class="pp-lis" id="pp-topf">%s</div></div>\n'
+        '      <div class="pp-card"><header><p>Most financed nations</p><a class="pp-more" href="https://perfectnations.com/league-tables/#lt-nations">All 195 &#8594;</a></header><div class="pp-li pp-hd" aria-hidden="true"><u></u><strong></strong><s>Deals</s><em>Funders</em></div><div class="pp-lis" id="pp-topn">%s</div></div>\n'
         '    </div>\n'
         '    <p class="pp-note">Deals on record, then funders or nations reached. Counts, never sums: the amounts are in many currencies.</p>\n'
         '    <div class="pp-row pp-invrow"><div><p class="pp-k">Innovator Profiles &#183; Perfect Nations Intelligence</p><h3 class="pp-h3">The technology already closing the gaps.</h3></div>'
@@ -358,15 +416,17 @@ def build():
         '  </div></div>\n'
         '<script><!--%s//--></script>\n'
         '<script><!--%s//--></script>\n'
+        '<script><!--%s//--></script>\n'
         '</section>\n'
-    ) % (CSS, len(bp), len(funders), '{:,}'.format(len(deals)), SEARCH_ICON, '{:,}'.format(len(deals)), len(bp), len(funders),
-         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, '{:,}'.format(inv_total()), ivcards, JS.replace('/*pn:index*/null', index), live_deals.live_js(len(deals)))
+    ) % (CSS, len(bp), len(funders), '{:,}'.format(total), SEARCH_ICON, '{:,}'.format(total), len(bp), len(funders),
+         n_sol, ''.join(tiles), '{:,}'.format(n_enb), flist, nlist, '{:,}'.format(inv_total()), ivcards, JS.replace('/*pn:index*/null', index),
+         live_deals.live_js(total), LISTS_JS)
     bad = [c for c in html if ord(c) > 127]
     if bad:
         sys.exit('home-platform: non-ASCII characters %r' % sorted(set(bad))[:8])
     with open(os.path.join(ROOT, 'pages', 'home-platform.html'), 'w', encoding='utf-8') as f:
         f.write(html)
-    return len(deals), len(bp), len(funders), n_sol
+    return total, len(bp), len(funders), n_sol
 
 
 if __name__ == '__main__':

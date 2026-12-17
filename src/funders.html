@@ -132,6 +132,7 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     </div>
   </section>
 
+<!--pn:live-->
 <script><!--
 (function () {
   var root = document.getElementById('__ROOTID__');
@@ -185,8 +186,8 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
         '</span></td><td><span class="st-dn">' + nm + '</span></td><td class="n"><span class="st-amt' + (d[6] ? '' : ' is-plain') + '">' +
         esc(d[3]) + '</span></td><td><span class="st-stat">' + esc(d[4]) + '</span></td></tr>';
     }).join('');
-    var lock = p.d > p.last.length ? '<tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Co-Designers</b>All ' + p.d +
-      ' deals by ' + esc(p.n) + ', each with its source, and the spreadsheet to download.</p><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a></div></td></tr>' : '';
+    var lock = p.d > p.last.length ? '<tr class="st-lock"><td colspan="4"><div class="st-lockrow"><p><b>Members</b>All ' + Number(p.d).toLocaleString('en-US') +
+      ' deals by ' + esc(p.n) + ', each with its source, in the Perfect Nations app.</p><a class="st-btn is-ink is-gold" href="' + esc(DB.app) + '" target="_blank" rel="noopener">See them in the app</a></div></td></tr>' : '';
     box.innerHTML = '<div class="fp-head"><div><span class="st-pill">' + esc(p.t) + '</span><h3>' + esc(p.n) + '</h3><p>Rank ' + p.r +
       ' of ' + DB.p.length + ' by deals on record &#183; latest deal ' + esc(p.l || 'undated') + '</p></div>' +
       '<a class="st-btn is-line" href="#fn-dir">Back to the directory</a></div>' +
@@ -202,6 +203,38 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
   function fromHash(scroll) { var h = (location.hash || '').replace('#', ''); if (h && h.indexOf('fn-') !== 0 && h.indexOf('st-') !== 0) { show(h, scroll); return true; } return false; }
   window.addEventListener('hashchange', function () { fromHash(true); });
   if (!fromHash(true)) { show(DB && DB.p[0] ? DB.p[0].s : '', false); }
+
+  /* v1.7: the numbers of every profile follow the one deal database after the page loads (site/league.json) */
+  if (window.pnSnap) {
+    window.pnSnap('league', function (L) {
+      if (!L || !L.f || !L.f.length || L.asof === DB.asof) { return; }
+      var old = {}, nix = {}, slugOf = DB.p.map(function (p) { return p.s; });
+      DB.p.forEach(function (p) { old[p.s] = p; });
+      DB.n.forEach(function (n, i) { nix[n[0]] = i; });
+      L.n.forEach(function (r) { if (nix[r[0]] === undefined) { nix[r[0]] = DB.n.length; DB.n.push([r[0], r[1], r[2]]); } });
+      var pos = {};
+      L.f.forEach(function (r, i) { pos[r[1]] = i; });
+      var SH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      function when(ym) { if (!ym) { return ''; } return ym.length >= 7 ? SH[parseInt(ym.slice(5, 7), 10) - 1] + ' ' + ym.slice(0, 4) : ym.slice(0, 4); }
+      DB.p = L.f.map(function (r, i) {
+        var o = old[r[1]] || { co: [], last: [] };
+        return { s: r[1], n: r[0], t: DB.cats[r[2]] || r[2], tk: r[2], r: i + 1, d: r[3], k: r[4], g: r[5], l: when(r[6]), std: r[7],
+          top: r[8].filter(function (x) { return nix[x[0]] !== undefined; }).map(function (x) { return [nix[x[0]], x[1]]; }),
+          co: o.co.map(function (c) { var s = slugOf[c[0]]; return pos[s] === undefined ? null : [pos[s], c[1]]; }).filter(function (c) { return c; }),
+          last: o.last };
+      });
+      DB.asof = L.asof;
+      var grid = document.getElementById('fn-grid');
+      if (grid) {
+        grid.innerHTML = DB.p.map(function (p) {
+          return '<a class="fn-card" href="#' + p.s + '" data-t="' + esc(p.tk) + '" data-s="' + esc(p.n.toLowerCase()) + '"><b>' + esc(p.n) + '</b><span><em>' +
+            Number(p.d).toLocaleString('en-US') + '</em> deals &#183; ' + p.k + ' nations &#183; ' + esc(p.t) + '</span></a>';
+        }).join('');
+      }
+      dir();
+      if (!fromHash(false)) { show(DB.p[0].s, false); }
+    });
+  }
 /*pn:common*/
 })();
 //--></script>

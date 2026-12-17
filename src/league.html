@@ -69,11 +69,11 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
           <p class="st-eb">Development finance, ranked</p>
           <h1 class="st-h1">League Tables</h1>
           <p class="st-line">Who finances the Living Line, and where.</p>
-          <p class="st-lead">Every funder in the capital instruments registers of 195 nations, ranked by the deals on record: overall, across the BASE standards and the Enablers, in each region, and nation by nation. Counts, never sums: the amounts are in many currencies.</p>
+          <p class="st-lead">Every funder in the Perfect Nations deal database (the capital instruments registers of 195 nations, IFC, DFC and INDIGO), ranked by its deals: overall, across the BASE standards and the Enablers, in each region, and nation by nation. A deal with two funders counts for both; a deal is counted once. Counts, never sums: the amounts are in many currencies.</p>
         </div>
       </div>
       <div class="st-kpis"><!--pn:kpis--></div>
-      <p class="st-asof">Record as of __ASOF__. Every deal carries its source on its nation&#8217;s blueprint.</p>
+      <p class="st-asof">Record as of __ASOF__, refreshed every 15 minutes. Every deal carries its source; members open every deal in the Perfect Nations app.</p>
     </div>
   </header>
 
@@ -184,6 +184,7 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
     </div>
   </section>
 
+<!--pn:live-->
 <script><!--
 (function () {
   var root = document.getElementById('__ROOTID__');
@@ -225,6 +226,12 @@ v1.4 (30 Nov 2026): the Pipeline (/pipeline/) joins the Perfect Nations data men
   }
   if (nmore) { nmore.addEventListener('click', function () { open = true; nations(); }); }
   nations();
+  /* v1.7: the tables are drawn again from the one deal database after the page loads (LEAGUE_JS) */
+  window.pnLeagueRefresh = function () {
+    ft = 'all'; funders();
+    var on = regs ? regs.querySelector('[aria-pressed="true"]') : null; if (on) { region(on.getAttribute('data-r')); }
+    nations();
+  };
 /*pn:common*/
 })();
 //--></script>

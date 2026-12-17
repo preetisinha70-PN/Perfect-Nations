@@ -21,7 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index  # noqa: E402  (the shared funder names)
 import concepts as CONCEPTS  # noqa: E402  (the Concepts Perfect Nations proposes, tools/concepts.py)
-VERSION = '1.9'  # 1.9: SI innovations in place of AI innovations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.8: the close reads Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026: "Yes please change those to contact perfect nations")  # 1.7: the eyebrow reads BASE, with no number (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 1.6: 1.6: only finance instruments are Solutions; the rest are AI innovations, robotics, innovations and innovative enterprises, in a band named What works (Preeti Sinha, Founder, 5 Dec 2026)  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
+import site_data  # noqa: E402  (v1.10: the one deal database)
+import live_deals  # noqa: E402
+VERSION = '1.10'  # 1.10: one deal database: the page counts every deal of the standard in the Perfect Nations deal database (the blueprint registers, IFC, DFC and INDIGO), built from its snapshot and read again from it after the page loads, every 15 minutes, and opens them in the app for members; the deals listed on the page stay those of the blueprints (Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all your recommendations").  # 1.9: SI innovations in place of AI innovations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.8: the close reads Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026: "Yes please change those to contact perfect nations")  # 1.7: the eyebrow reads BASE, with no number (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 1.6: 1.6: only finance instruments are Solutions; the rest are AI innovations, robotics, innovations and innovative enterprises, in a band named What works (Preeti Sinha, Founder, 5 Dec 2026)  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -333,10 +335,14 @@ def build(slug):
             chips.append('<span class="st-chip" title="Opening soon"><i>%d</i>%s</span>' % (i, n))
     chips.append('<a class="st-chip" href="https://perfectnations.com/enablers/"><i>+</i>Enablers</a>')
     gap = std['gap']
+    snap = site_data.load('counts')
+    db_n, db_k = (int(snap['std'][name][0]), int(snap['std'][name][1])) if snap and name in snap.get('std', {}) else (len(deals), len(dnat))
     kpis = ''.join([
         '<div class="st-kpi"><b>%s</b><span>%s</span><a href="%s" target="_blank" rel="noopener">%s</a></div>'
         % (esc(gap['figure']), esc(gap['label']), esc(gap['url']), esc(gap['source'])),
-        '<div class="st-kpi"><b>%d</b><span>%s deals on record, in %d nations</span></div>' % (len(deals), lower, len(dnat)),
+        ('<div class="st-kpi"><b data-pn-n="std.%s.0">%s</b><span>%s deals in the Perfect Nations deal database, in '
+         '<span data-pn-n="std.%s.1">%d</span> nations</span><a href="%s" target="_blank" rel="noopener">Members open every one in the app</a></div>'
+         % (name, '{:,}'.format(db_n), lower, name, db_k, site_data.APP)),
         '<div class="st-kpi"><b>%d</b><span>proven: %s</span></div>'
         % (len(sols), ', '.join(count_of(sum(1 for s in sols if s['label'] == k), k) for k in kinds)),
         '<div class="st-kpi"><b>%d</b><span>nations where %s is the standard furthest from reach</span></div>'
@@ -374,6 +380,9 @@ def build(slug):
         'kinds': ''.join(kind_btns), 'solutions': ''.join(sol_rows), 'n-deals': str(len(deals)),
         'n-dnat': str(len(dnat)), 'cats': ''.join(cat_btns), 'deals': ''.join(deal_rows), 'investors': ''.join(inv_rows),
         'apart': apart_html,
+        'dball': (' <a href="%s" target="_blank" rel="noopener">All <span data-pn-n="std.%s.0">%s</span> %s deals in the Perfect Nations '
+                  'deal database, from IFC, DFC and INDIGO too, are open to members in the app.</a>' % (site_data.APP, name, '{:,}'.format(db_n), esc(lower))),
+        'live': '<script><!--%s//--></script>' % live_deals.live_js(0),
         'measures': meas, 'nations': ''.join(nrow_html), 'ncol': esc(std['ncol']), 'nsub': esc(std['nsub']),
     }
     for k, v in slots.items():
