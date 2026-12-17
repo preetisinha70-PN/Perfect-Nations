@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01b - THE PERFECT NATIONS(R) WIRE - v2.3 - 2026-12-03
+PERFECT NATIONS - HOMEPAGE - SECTION 01b - THE PERFECT NATIONS(R) WIRE - v2.4 - 2026-12-17
+v2.4 (homepage v16.30, Preeti Sinha, 17 Dec 2026: "Yes update everywhere"): the tape's count of deals is read live from
+  the deal database of the Perfect Nations app (tools/live_deals.py), so it grows with it; the built count stays
+  if the database cannot be reached.
 v2.3 (Preeti Sinha, Founder, 3 Dec 2026: "Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire"): the tape is the Perfect Nations(R) Wire; on phones its label takes two lines.
 v2.2 (homepage v16.0, 2 Dec 2026), Preeti Sinha, Founder: one count on the homepage, the platform's: "platform
   section says 2,938 deals in 195 nations". tools/build_home.py writes the deal index count into data-count (and the
@@ -181,10 +184,10 @@ earlier Section 01 the button still scrolls up to the planet.
         </ul>
       </div>
     </div>
-    <div class="cw-stat"><b class="cw-cnt">3,308 deals &#183; 195 nations</b><span class="cw-upd">Updated 16 Dec, 7 pm</span></div>
+    <div class="cw-stat"><b class="cw-cnt" data-pn-deals="{n} deals &#183; 195 nations">3,308 deals &#183; 195 nations</b><span class="cw-upd">Updated 16 Dec, 7 pm</span></div>
     <button class="cw-pause" type="button" aria-pressed="false" aria-label="Pause the Perfect Nations&#174; Wire"><span class="i-stop" aria-hidden="true">&#10073;&#10073;</span><span class="i-play" aria-hidden="true">&#9654;</span></button>
   </div>
-  <div class="cw-meta"><b class="cw-cnt">3,308 deals &#183; 195 nations</b><span class="cw-upd">Updated 16 Dec, 7 pm</span></div>
+  <div class="cw-meta"><b class="cw-cnt" data-pn-deals="{n} deals &#183; 195 nations">3,308 deals &#183; 195 nations</b><span class="cw-upd">Updated 16 Dec, 7 pm</span></div>
   <div class="cw-card" id="pnCwCard" role="region" aria-label="The chosen deal" aria-live="polite">
     <div class="cw-in">
       <p class="cw-k"><span class="cw-kn"></span><span class="cw-kf"></span><span class="cw-kd"></span><span class="cw-ks"></span></p>
@@ -269,6 +272,7 @@ earlier Section 01 the button still scrolls up to the planet.
     var c = root.querySelectorAll('.cw-cnt'), u = root.querySelectorAll('.cw-upd'), k;
     for (k = 0; k < c.length; k++) { if (cnt) { c[k].textContent = cnt; } }
     for (k = 0; k < u.length; k++) { if (upd) { u[k].textContent = upd; } }
+    if (window.pnDealsApply) { window.pnDealsApply(); }
   }
 
   function render(data){
@@ -415,3 +419,28 @@ earlier Section 01 the button still scrolls up to the planet.
   if (document.readyState === 'complete') { later(); } else { window.addEventListener('load', later); }
 })();
 </script>
+<!-- GENERATED:LIVE-DEALS -->
+<script><!--
+(function () {
+  if (window.pnDealsApply) { window.pnDealsApply(); return; }
+  var BUILT = 3308, N = 0;
+  function apply() {
+    if (!N) { return; }
+    var els = document.querySelectorAll('[data-pn-deals]'), t = N.toLocaleString('en-US');
+    for (var i = 0; i !== els.length; i++) { els[i].textContent = (els[i].getAttribute('data-pn-deals') || '{n}').replace('{n}', t); }
+  }
+  window.pnDealsApply = apply;
+  if (!window.fetch) { return; }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) { ctl.abort(); } }, 6000);
+  fetch('https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/rpc/register_count', {
+    method: 'POST', cache: 'no-cache', signal: ctl ? ctl.signal : undefined,
+    headers: { 'apikey': 'sb_publishable_mWTJ89WE7UVVx3f-xswk_Q_FvdYnLNQ', 'Content-Type': 'application/json' }, body: '{}'
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
+    clearTimeout(timer);
+    n = parseInt(n, 10);
+    if (n >= BUILT) { N = n; apply(); setTimeout(apply, 2500); }
+  })['catch'](function () { clearTimeout(timer); });
+})();
+//--></script>
+<!-- /GENERATED:LIVE-DEALS -->

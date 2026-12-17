@@ -5,6 +5,8 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.8 (17 Dec 2026, Preeti Sinha: "I need a date here for the top article"): the lead story carries its date in its
+  top line, after the instrument and the nation (16 December 2026), with a Deal Note or without one.
 v13.6 (16 Dec 2026, Preeti Sinha: "Yes", to the State of Nations search opening the Deal Database):
   the search under the dateline opens the Perfect Nations Deal Database in the app (app.perfectnations.com/register?q=),
   every deal of the registers, the impact bonds, IFC and DFC, in a new tab; a short line under it says so. The search of
@@ -809,6 +811,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
    Founder, 30 Nov 2026). The column is set apart in deep Earthrise, the brand's own dark colour, with ivory
    type; gold stays for actions, the cup and sourced money. Every link to another publisher says External article. */
 #pn-son .sn-top__k .sn-dn{ color:#8A3A22; }
+#pn-son .sn-top__k .sn-top__d{ color:#14110C; }
 #pn-son .sn-top__s{ margin:12px 0 0; max-width:64ch; font-family:var(--sf); font-size:clamp(1.02rem,1.2vw,1.16rem); line-height:1.5; color:var(--tm); }
 #pn-son .sn-ts{ display:grid; margin:12px 0 0; border-top:1px solid var(--rule); }
 #pn-son .sn-ts > div{ display:grid; grid-template-columns:9.2em minmax(0,1fr); gap:12px; padding:7px 0 6px; border-bottom:1px solid var(--hair); }
@@ -1617,6 +1620,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     var k = el('p', 'sn-top__k'); if (n) { k.appendChild(el('b', 'sn-dn', noteLabel(n))); }
     if (w.sovereign === true) { k.appendChild(el('b', 'sn-nl', 'Nation-led')); }
     if (w.type) { k.appendChild(el('span', '', w.type)); } if (w.where) { k.appendChild(el('span', '', w.where)); }
+    if (w.date) { k.appendChild(el('span', 'sn-top__d', longDate(w.date))); }
     topEl.appendChild(k);
     var h = el('h2'), acts = el('p', 'sn-top__acts');
     if (n) {
