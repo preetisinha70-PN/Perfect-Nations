@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 PAGE = PAGES / 'about.html'
-VERSION = '14.17'  # 14.17: Meet the President and CEO, The President's Vision; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app").  # 14.16: Innovator Profiles counts every innovation, the uncapped Innovator Directory included (Preeti Sinha, Founder and Chief Designer, 15 Dec 2026: "I want thousands of innovators in the site").  # 14.15: the Vision and the Mission include building the community of Co-Designers (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "Update the mission and vision of pn to include building the pn community").  # 14.14: Innovator Profiles reads super intelligence (SI), robotics and the enterprises; the page may name SI (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 14.13: State of Nations every morning, a daily newswire (Preeti Sinha, Founder and Chief Designer, 8 Dec 2026)  # 14.12: Founder and Chief Designer; tile 09 The Co-Designer, free, by invitation (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026)  # 14.11: the Vision, the Mission and What we mean by development finance, rewritten around capital (Preeti Sinha, Founder, 5 Dec 2026: "Mission - to be the leading development finance platform to enable capital to do good. Vision - transforming capital to enable basic standards of living for everyone. Development finance - making capital serve humanity and planet and not the other way round"); BASE standards, never a count of seven.  # 14.10: 14.10: a new Vision and Mission, and What we mean by development finance (Preeti Sinha, Founder, 5 Dec 2026)  # 14.9: the Perfect Nations(R) Wire (3 Dec 2026)  # 14.8: her title reads Founder, not President and CEO (Preeti Sinha, 2 Dec 2026).  # 14.7: the platform shows the two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year), in place of the Investor and Deal Maker Portals (Preeti Sinha, Founder, 2 Dec 2026). 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
+VERSION = '14.18'  # 14.18: the number of deals on record, in the four numbers and The platform, is read live from the deal database of the Perfect Nations app (tools/live_deals.py; Preeti Sinha, 17 Dec 2026: "Yes update everywhere").  # 14.17: Meet the President and CEO, The President's Vision; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app").  # 14.16: Innovator Profiles counts every innovation, the uncapped Innovator Directory included (Preeti Sinha, Founder and Chief Designer, 15 Dec 2026: "I want thousands of innovators in the site").  # 14.15: the Vision and the Mission include building the community of Co-Designers (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "Update the mission and vision of pn to include building the pn community").  # 14.14: Innovator Profiles reads super intelligence (SI), robotics and the enterprises; the page may name SI (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 14.13: State of Nations every morning, a daily newswire (Preeti Sinha, Founder and Chief Designer, 8 Dec 2026)  # 14.12: Founder and Chief Designer; tile 09 The Co-Designer, free, by invitation (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026)  # 14.11: the Vision, the Mission and What we mean by development finance, rewritten around capital (Preeti Sinha, Founder, 5 Dec 2026: "Mission - to be the leading development finance platform to enable capital to do good. Vision - transforming capital to enable basic standards of living for everyone. Development finance - making capital serve humanity and planet and not the other way round"); BASE standards, never a count of seven.  # 14.10: 14.10: a new Vision and Mission, and What we mean by development finance (Preeti Sinha, Founder, 5 Dec 2026)  # 14.9: the Perfect Nations(R) Wire (3 Dec 2026)  # 14.8: her title reads Founder, not President and CEO (Preeti Sinha, 2 Dec 2026).  # 14.7: the platform shows the two portals, the Observer Portal (free) and the Deal Maker Portal (US$995 a year), in place of the Investor and Deal Maker Portals (Preeti Sinha, Founder, 2 Dec 2026). 14.5: How we research, Perfect Nations Intelligence (30 Nov 2026).  # 14.4: the Deal Maker Portal is the ninth product; nine tiles in three rows of three (30 Nov 2026). 14.3: BASE, the seven standards (29 Nov 2026). 14.2: the Mission for the platform (29 Nov 2026).  # 14.1: Innovator Profiles is the eighth product (29 Nov 2026). 14.0: the platform: hero numbers, The platform in place of What we do, the page's own close in place of the ReDesign Studio (29 Nov 2026)
 RESEARCH_STEWARDS = 6
 # The homepage parts this page shows, by block name (see the docstring).
 PARTS = [
@@ -87,9 +87,16 @@ def platform_counts():
     }
 
 
+def live_js(n):
+    """v14.18: the live deal count of the app's database (tools/live_deals.py; Preeti Sinha, 17 Dec 2026: "Yes update everywhere")."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import live_deals
+    return live_deals.live_js(n)
+
+
 def numbers_block(c):
     return ('        <dl class="ab-nums ab-rise ab-rise--4">'
-            '<div><dt>%s</dt><dd>deals on record, each with its source</dd></div>'
+            '<div><dt data-pn-deals="{n}">%s</dt><dd>deals on record, each with its source</dd></div>'
             '<div><dt>%d</dt><dd>nations, each with a blueprint</dd></div>'
             '<div><dt>%d</dt><dd>funders profiled</dd></div>'
             '<div><dt>%d</dt><dd>finance solutions and innovations proven across BASE</dd></div></dl>'
@@ -114,10 +121,11 @@ def platform_block(c):
             '    <div class="ab-in">\n'
             '      <div class="ab-plat__head"><div><p class="ab-eb">The platform</p>'
             '<h2 class="ab-h2" id="ab-plat-h">Development finance, in one place.</h2></div>'
-            '<p class="ab-lead">Nine products, one record: %s deals in %d nations, each with its source.</p></div>\n'
+            '<p class="ab-lead">Nine products, one record: <span data-pn-deals="{n}">%s</span> deals in %d nations, each with its source.</p></div>\n'
             '      <div class="ab-plat__grid">\n%s\n      </div>\n'
             '    </div>\n'
-            '  </section>' % ('{:,}'.format(c['deals']), c['nations'], cards))
+            '  </section>\n'
+            '  <script><!--%s//--></script>' % ('{:,}'.format(c['deals']), c['nations'], cards, live_js(c['deals'])))
 
 
 def ascii_html(text):
