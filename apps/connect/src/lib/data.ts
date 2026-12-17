@@ -247,7 +247,8 @@ export async function fetchDealText(ids: string[], lang: string): Promise<Record
 }
 
 // Every deal: the capital instruments registers of 195 nations, with the deal database beside them (16 Dec 2026: IFC
-// investments since 2006 and DFC's active transactions, imported from open data by the pn-deal-import Edge Function).
+// investments since 2006, DFC's active transactions and every impact bond in the INDIGO dataset of the Government
+// Outcomes Lab, imported from open data by the pn-deal-import Edge Functions).
 // Signed-in members see every deal; visitors see the preview lines (public.search_register decides). Words answer at
 // once from the database; meaning comes from the pn-search Edge Function. The Capital and Source filters travel in the
 // regions list as 'capital:private' and 'source:ifc' (see regFilters).
@@ -260,7 +261,7 @@ export type RegDeal = {
 };
 export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[] };
 export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null, capital: null, sources: [] };
-export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC']];
+export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['indigo', 'Impact bonds'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC']];
 export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`capital:${p.capital}`] : []), ...(p.sources ?? []).map((x) => `source:${x}`)];
 export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
 export type RegFound = { d: RegDeal; how: string };
