@@ -1,5 +1,8 @@
 <!-- ===========================================================================
-PERFECT NATIONS - THE NATIONS MENU - v3.3 - 2026-12-02
+PERFECT NATIONS - THE NATIONS MENU - v3.4 - 2026-12-17
+v3.4 (Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast"):
+  the list of open blueprints (pages/manifest.json, about 190 KB) is read after the page has loaded, not during it;
+  until then the menu shows the open blueprints built into it.
 v3.3 (Preeti Sinha, Founder, 2 Dec 2026: "The search button is not doing anything when I hit return. It's just giving
   the blueprint choice."): under the nations found, a last line opens every deal and mention of the words typed
   (/search/?q=), and Return opens it. A nation is still one tap or arrow away.
@@ -1443,7 +1446,12 @@ oc Australia and Oceania.
     buildTicker();
     offset();
     setLive(fromCfg);
-    liveSlugs().then(setLive);
+    /* v3.4: the list of open blueprints (pages/manifest.json, about 190 KB) is read after the page has loaded */
+    (function () {
+      function go() { liveSlugs().then(setLive); }
+      function idle() { if (window.requestIdleCallback) { window.requestIdleCallback(go, { timeout: 2000 }); } else { window.setTimeout(go, 600); } }
+      if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
+    })();
   }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }

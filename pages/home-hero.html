@@ -1,5 +1,10 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.4 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.5 - 2026-12-17
+v10.5 (homepage v16.33, 17 Dec 2026), Preeti Sinha, President and CEO: "Absolutely important for me that the site
+  loads very fast". The page first, the planet after: the still picture of the planet shows at once, and the
+  planet's libraries (three.js and globe.gl, about 1 MB) are no longer preloaded with the page. They load once the
+  page has loaded and the phone is idle, and never on a connection that asks to save data or is slow (2G, 3G),
+  where the still picture stays. The list of open blueprints is read after the page has loaded too.
 v10.4 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect nations.com is slow to load and jumps
   to this section of homepage". The v10.2 guard that keeps the homepage at its top leaves this part and becomes
   pages/home-top.html, the first script of the page, holding the top until the page has loaded.
@@ -196,8 +201,6 @@ If the address differs, change it in the two places it appears (search for pn-ho
 =========================================================================== -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/home/pn-home-globe-gold-poster-v6.webp" fetchpriority="high">
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js">
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/globe.gl@2.31.0/dist/globe.gl.min.js">
 <style>
 #pn-hero{
   --g:var(--pn-brand-gold,#E3C258);
@@ -1639,17 +1642,33 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
     });
   }
 
-  var libs = Promise.race([ Promise.all([ load(THREE_SRC), load(GLOBE_SRC) ]), timeout(15000) ]);
-  liveSlugs().then(function(slugs){
-    if (window.pnhgPromote) { window.pnhgPromote(slugs); } else { lightUp(slugs); }
+  /* v10.5: the page first, the planet after. The still picture shows at once; the planet's libraries (about 1 MB)
+     load only once the page has loaded and the phone is idle, and never on a connection that asks to save data
+     or is slow (2G, 3G): there the still picture stays. */
+  function later(fn){
+    function go(){ if (window.requestIdleCallback) { window.requestIdleCallback(fn, { timeout: 2000 }); } else { window.setTimeout(fn, 600); } }
+    if (document.readyState === 'complete') { go(); } else { window.addEventListener('load', go); }
+  }
+  function lite(){
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!c) { return false; }
+    if (c.saveData) { return true; }
+    return /^(slow-2g|2g|3g)$/.test(c.effectiveType || '');
+  }
+  later(function(){
+    liveSlugs().then(function(slugs){
+      if (window.pnhgPromote) { window.pnhgPromote(slugs); } else { lightUp(slugs); }
+    });
   });
   function boot(){
     if (inEditor()) { fail('Elementor editor preview - globe skipped.'); return; }
+    if (lite()) { fail(); return; }
+    var libs = Promise.race([ Promise.all([ load(THREE_SRC), load(GLOBE_SRC) ]), timeout(15000) ]);
     libs.then(function(){
       try { start(); } catch (err) { console.error(err); fail('globe failed to initialise'); }
     }).catch(function(err){ fail('could not load the globe libraries - ' + err.message); });
   }
-  boot();
+  later(boot);
 })();
 </script>
 <script><!--
