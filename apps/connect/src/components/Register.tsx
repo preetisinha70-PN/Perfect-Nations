@@ -1,12 +1,13 @@
-// Every deal: the capital instruments registers of 195 nations in one list, newest first, with search by words and
-// meaning and the BASE standards and regions as buttons. Members see every deal; visitors see the preview and Join.
+// Every deal: the capital instruments registers of 195 nations and the deal database (IFC and DFC, from open data) in
+// one list, newest first, with search by words and meaning, and the BASE standards, regions, private or public capital
+// and the source as buttons. Members see every deal; visitors see the preview and Join.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, STANDARDS } from '../lib/theme';
-import { EMPTY_REG, REG_REGIONS, nations, registerCount, searchRegister } from '../lib/data';
-import type { RegFound, RegParams } from '../lib/data';
+import { EMPTY_REG, REG_REGIONS, REG_SOURCES, nations, registerCount, registerSources, searchRegister } from '../lib/data';
+import type { RegFound, RegParams, RegSources } from '../lib/data';
 import type { NationLanguage } from '../lib/types';
 import { useT } from '../lib/lang';
 import { Btn, Chip, Empty, Loading, StdChip } from './ui';
@@ -29,10 +30,11 @@ export function Register({ header, nation, q0 }: { header?: React.ReactElement; 
   const [busy, setBusy] = useState(false);
   const [count, setCount] = useState<{ deals: number; nations: number; preview: number; full: boolean } | null>(null);
   const [iso, setIso] = useState<Map<string, NationLanguage> | null>(null);
+  const [srcN, setSrcN] = useState<RegSources | null>(null);
   const ticket = useRef(0);
   const more = useRef({ busy: false });
 
-  useEffect(() => { registerCount().then(setCount); nations().then((n) => setIso(n.lang)); }, []);
+  useEffect(() => { registerCount().then(setCount); registerSources().then(setSrcN); nations().then((n) => setIso(n.lang)); }, []);
   useEffect(() => {
     const h = setTimeout(() => setP((o) => (o.q === text ? o : { ...o, q: text })), 250);
     return () => clearTimeout(h);
@@ -64,7 +66,8 @@ export function Register({ header, nation, q0 }: { header?: React.ReactElement; 
     more.current.busy = false;
   }, [rows, total, p, meaning]);
 
-  const active = !!(p.q.trim() || p.standards.length || p.regions.length);
+  const active = !!(p.q.trim() || p.standards.length || p.regions.length || p.capital || p.sources.length);
+  const n = (x?: number) => (x ? ` · ${x.toLocaleString('en-US')}` : '');
   const visitor = count && !count.full;
 
   const top = (
@@ -90,6 +93,18 @@ export function Register({ header, nation, q0 }: { header?: React.ReactElement; 
           ))}
         </ScrollView>
       )}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
+        <Text style={st.lab}>{t('CAPITAL')}</Text>
+        {(['private', 'public'] as const).map((c) => (
+          <Chip key={c} label={t(c === 'private' ? 'Private capital' : 'Public capital') + n(count?.full ? srcN?.[c] : undefined)}
+            tone={p.capital === c ? 'earth' : 'line'} onPress={() => setP({ ...p, capital: p.capital === c ? null : c })} />
+        ))}
+        <Text style={[st.lab, { marginLeft: 8 }]}>{t('SOURCE')}</Text>
+        {REG_SOURCES.map(([slug, label]) => (
+          <Chip key={slug} label={t(label) + n(count?.full ? srcN?.sources?.[slug] : undefined)}
+            tone={p.sources.includes(slug) ? 'earth' : 'line'} onPress={() => setP({ ...p, sources: toggle(p.sources, slug) })} />
+        ))}
+      </ScrollView>
       <View style={st.sumRow}>
         <Text style={[st.sum, { flex: 1 }]}>
           {busy && rows === null ? t('Searching…') : t(total === 1 ? '1 deal' : '{n} deals', { n: total.toLocaleString('en-US') })}

@@ -246,22 +246,27 @@ export async function fetchDealText(ids: string[], lang: string): Promise<Record
   return out;
 }
 
-// Every deal of the capital instruments registers (3,290 in 195 nations on 16 Dec 2026). Signed-in members see every
-// deal; visitors see the preview lines (public.search_register decides). Words answer at once from the database;
-// meaning comes from the pn-search Edge Function.
+// Every deal: the capital instruments registers of 195 nations, with the deal database beside them (16 Dec 2026: IFC
+// investments since 2006 and DFC's active transactions, imported from open data by the pn-deal-import Edge Function).
+// Signed-in members see every deal; visitors see the preview lines (public.search_register decides). Words answer at
+// once from the database; meaning comes from the pn-search Edge Function. The Capital and Source filters travel in the
+// regions list as 'capital:private' and 'source:ifc' (see regFilters).
 export type RegDeal = {
   id: string; nation_slug: string; nation: string | null; region: string | null; deal: string; detail: string | null;
   amount: string | null; status: string | null; funder_type: string | null; date_text: string | null; year: number | null;
   month: number | null; standards: string[] | null; enabler: string | null; funders: string[] | null; named_parties: string[] | null;
   url: string | null; note: string | null; summary: string | null; is_preview: boolean;
+  source?: string | null; capital?: string | null; instrument?: string | null; company?: string | null;
 };
-export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null };
-export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null };
+export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[] };
+export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null, capital: null, sources: [] };
+export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC']];
+export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`capital:${p.capital}`] : []), ...(p.sources ?? []).map((x) => `source:${x}`)];
 export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
 export type RegFound = { d: RegDeal; how: string };
 
 export async function searchRegister(p: RegParams, off: number, meaning: boolean, lim = 30): Promise<{ rows: RegFound[]; total: number; meaning: boolean }> {
-  const args = { q: p.q.trim(), standards: p.standards, regions: p.regions, nation: p.nation };
+  const args = { q: p.q.trim(), standards: p.standards, regions: regFilters(p), nation: p.nation };
   const shape = (data: unknown) => {
     const rs = (data as { deal: RegDeal; how: string; total: number }[] | null) ?? [];
     return { rows: rs.map((r) => ({ d: r.deal, how: r.how })), total: rs.length ? Number(rs[0].total) : 0 };
@@ -277,6 +282,13 @@ export async function searchRegister(p: RegParams, off: number, meaning: boolean
 export async function registerCount(): Promise<{ deals: number; nations: number; preview: number; full: boolean }> {
   const { data } = await supabase.rpc('register_count');
   return (data as { deals: number; nations: number; preview: number; full: boolean }) ?? { deals: 0, nations: 0, preview: 0, full: false };
+}
+
+// How many deals each filter holds: by source (register, ifc, dfc) and by private or public capital.
+export type RegSources = { sources: Record<string, number>; private: number; public: number };
+export async function registerSources(): Promise<RegSources | null> {
+  const { data } = await supabase.rpc('register_sources');
+  return (data as RegSources | null) ?? null;
 }
 
 // People you may know (right-hand column on laptops): mutual connections, shared nations, same field and country.

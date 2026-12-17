@@ -165,7 +165,7 @@ export default function Feed() {
           <Text style={[st.modeT, mode === 'all' && { color: C.gold }]}>{regN ? t('Every deal · {n}', { n: regN.toLocaleString('en-US') }) : t('Every deal')}</Text>
         </Pressable>
       </View>
-          <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006, from the capital instruments registers.')}</Text>
+          <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006: the capital instruments registers, with IFC and DFC investments in private companies.')}</Text>
     </View>
   );
   if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;
@@ -189,7 +189,7 @@ export default function Feed() {
               <Ionicons name="albums-outline" size={22} color={C.depth} />
               <View style={{ flex: 1 }}>
                 <Text style={st.hintH}>{t('No deal in Latest news names “{q}”.', { q: regHint.q })}</Text>
-                <Text style={st.hintL}>{regHint.n ? t('Every deal: {n} found. Open ›', { n: regHint.n }) : session ? t('Search it in Every deal ›') : t('Every deal holds 3,300 deals for members. Open ›')}</Text>
+                <Text style={st.hintL}>{regHint.n ? t('Every deal: {n} found. Open ›', { n: regHint.n }) : session ? t('Search it in Every deal ›') : (regN ? t('Every deal holds {n} deals for members. Open ›', { n: regN.toLocaleString('en-US') }) : t('Every deal is open to members. Open ›'))}</Text>
               </View>
             </Pressable>
           ) : null}

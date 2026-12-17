@@ -3,6 +3,7 @@
 import { Platform } from 'react-native';
 import { supabase } from './supabase';
 import type { RegParams } from './data';
+import { regFilters } from './data';
 
 export const TIERS: [string, string, string][] = [
   ['eye-outline', 'Visitors', 'Visitors read the news, the term sheets and sample deals, with no sign-in.'],
@@ -43,7 +44,7 @@ const cell = (v: unknown) => {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 export async function downloadRegister(p: RegParams): Promise<{ n: number; error?: string }> {
-  const { data, error } = await supabase.rpc('export_register', { q: p.q.trim(), standards: p.standards, regions: p.regions, nation: p.nation });
+  const { data, error } = await supabase.rpc('export_register', { q: p.q.trim(), standards: p.standards, regions: regFilters(p), nation: p.nation });
   if (error) return { n: 0, error: error.message };
   const rows = (data as Record<string, unknown>[]) ?? [];
   const head = ['Nation', 'Deal', 'Amount', 'Status', 'Date', 'Funders', 'BASE standards', 'Detail', 'Source'];
