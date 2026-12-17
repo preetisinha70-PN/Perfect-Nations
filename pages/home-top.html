@@ -1,5 +1,11 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.2 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.3 - 2026-12-17
+v1.3 (homepage v16.38, 17 Dec 2026), Preeti Sinha, President and CEO: "Still jumping to the standard section", with
+  the watch reading "Position (px): start 0, text ready 0, loaded 0, now 0" and the BASE standards at the top. The
+  page itself never moved, so the part that scrolls on her phone is not the page but a box inside it (the body or a
+  container around the homepage), or the parts above the BASE standards have no height. The guard now also holds
+  every box around the homepage at its top, and hears their scrolling too; the watch writes which boxes are scrolled
+  and by how much, how the page and its body are set to scroll, and where each part of the homepage starts.
 v1.2 (homepage v16.37, 17 Dec 2026), Preeti Sinha, President and CEO: "Still jumping to base standards????", with a
   photograph of the watch reading "No jump so far" while the page stood at the BASE tiles. The watch looked only at
   single moves of more than 300 px, so a smooth (animated) scroll, or a page that the browser opened already scrolled,
@@ -33,6 +39,7 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     if (done) { return; }
     done = true;
     window.removeEventListener('scroll', back);
+    document.removeEventListener('scroll', back, true);
     window.removeEventListener('touchstart', down, true);
     window.removeEventListener('touchmove', move, true);
     window.removeEventListener('wheel', stop, true);
@@ -45,11 +52,19 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     if (now - t0 > 30000) { return true; }
     return loaded > 0 && now - loaded > 2000;
   }
+  function boxes(){
+    var out = [], mark = document.getElementById('pn-home'), el = mark ? mark.parentNode : null;
+    while (el && el.nodeType === 1) { out.push(el); el = el.parentNode; }
+    if (document.scrollingElement && out.indexOf(document.scrollingElement) < 0) { out.push(document.scrollingElement); }
+    return out;
+  }
   function back(){
     if (done) { return; }
     if (over()) { stop(); return; }
     if (window.location.hash && window.location.hash.length > 1) { stop(); return; }
     if (y() > 0) { window.scrollTo(0, 0); }
+    var b = boxes();
+    for (var i = 0; i !== b.length; i++) { if (b[i].scrollTop > 0) { b[i].scrollTop = 0; } }
   }
   function down(e){ var t = e.touches ? e.touches[0] : null; if (t) { sx = t.clientX; sy = t.clientY; } }
   function move(e){
@@ -67,24 +82,32 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     }
   }
   window.addEventListener('scroll', back, { passive: true });
+  document.addEventListener('scroll', back, { capture: true, passive: true });
   window.addEventListener('touchstart', down, { capture: true, passive: true });
   window.addEventListener('touchmove', move, { capture: true, passive: true });
   window.addEventListener('wheel', stop, { capture: true, passive: true });
   window.addEventListener('keydown', key, true);
   window.addEventListener('click', click, true);
   window.addEventListener('hashchange', stop);
-  window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(stop, 2100); });
+  document.addEventListener('DOMContentLoaded', back);
+  window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(back, 2000); window.setTimeout(stop, 2100); });
   window.setTimeout(stop, 30000);
 })();
 //--></script>
 <script><!--
-/* v1.2: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
+/* v1.3: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
 (function(){
   var T0 = Date.now();
   if (T0 > Date.UTC(2026, 11, 24)) { return; }
   var lines = [], marks = [], lastIntent = -1e9, box = null, samples = [], loadAt = null, how = '?', touched = 0;
   function t(){ return ((Date.now() - T0) / 1000).toFixed(1); }
-  function y(){ return Math.round(window.pageYOffset || document.documentElement.scrollTop || 0); }
+  function y(){
+    var v = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (document.body && document.body.scrollTop > v) { v = document.body.scrollTop; }
+    var mark = document.getElementById('pn-home'), el = mark ? mark.parentNode : null;
+    while (el && el.nodeType === 1 && el !== document.body) { if (el.scrollTop > v) { v = el.scrollTop; } el = el.parentNode; }
+    return Math.round(v);
+  }
   function intent(e){ lastIntent = Date.now(); if (e && e.type === 'touchmove') { touched++; } }
   ['touchmove', 'wheel', 'keydown'].forEach(function(e){ window.addEventListener(e, intent, { capture: true, passive: true }); });
   try { var nv = performance.getEntriesByType('navigation'); if (nv && nv[0]) { how = nv[0].type; } } catch (e) {}
@@ -98,6 +121,33 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     return s;
   }
   function atTop(){ try { return describe(document.elementFromPoint(Math.round(window.innerWidth / 2), 120)); } catch (e) { return '-'; } }
+  function short(el){
+    if (!el || !el.tagName) { return '-'; }
+    if (el === document.documentElement) { return 'page'; }
+    if (el === document.body) { return 'body'; }
+    var s = el.tagName.toLowerCase();
+    if (el.id) { return s + '#' + el.id; }
+    if (typeof el.className === 'string' && el.className) { return s + '.' + el.className.split(' ')[0]; }
+    return s;
+  }
+  function scrolledBoxes(){
+    var out = [], all = document.querySelectorAll('*');
+    for (var i = 0; i !== all.length && out.length < 6; i++) { if (all[i].scrollTop > 0) { out.push(short(all[i]) + ' ' + Math.round(all[i].scrollTop)); } }
+    return out.length ? out.join(', ') : 'none';
+  }
+  function how2(el){
+    try { var c = window.getComputedStyle(el); return 'overflow ' + c.overflowX + '/' + c.overflowY + ', height ' + Math.round(el.getBoundingClientRect().height) + ' of ' + el.scrollHeight; } catch (e) { return '-'; }
+  }
+  function parts(){
+    var out = [], all = document.querySelectorAll('[id^="pn-"]');
+    for (var i = 0; i !== all.length && out.length < 9; i++) {
+      var el = all[i], up = el.parentNode && el.parentNode.closest ? el.parentNode.closest('[id^="pn-"]') : null;
+      if (up || el.id === 'pn-home') { continue; }
+      var r = el.getBoundingClientRect();
+      out.push(el.id.replace('pn-', '') + ' ' + Math.round(r.top) + '/' + Math.round(r.height));
+    }
+    return out.join(', ');
+  }
   function signedIn(){ return !!(document.body && document.body.classList.contains('logged-in')); }
   function show(){
     if (!signedIn()) { return; }
@@ -114,12 +164,15 @@ v1.0 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect n
     var bar = document.getElementById('wpadminbar'), barPos = '-';
     try { if (bar) { barPos = window.getComputedStyle(bar).position; } } catch (e) {}
     var head = [
-      'Jump watch v1.2 (signed-in only)',
+      'Jump watch v1.3 (signed-in only)',
       'Address: ' + window.location.pathname + (window.location.search || '') + (window.location.hash || ''),
       'Opened as: ' + how + '; loaded at ' + (loadAt === null ? '...' : loadAt + ' s'),
       'Position (px): ' + marks.join(', ') + ', now ' + y(),
       'Screen ' + window.innerWidth + 'x' + window.innerHeight + '; WordPress bar ' + barPos + '; finger moves ' + touched,
-      'At the top: ' + atTop()
+      'At the top: ' + atTop(),
+      'Scrolled boxes: ' + scrolledBoxes(),
+      'Page: ' + how2(document.documentElement) + '; body: ' + how2(document.body),
+      'Parts (top/height): ' + parts()
     ];
     box.lastChild.textContent = head.concat(lines.length ? lines.slice(-6) : ['No jump so far']).join('\n');
   }
