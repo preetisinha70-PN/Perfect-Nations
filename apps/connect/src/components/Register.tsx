@@ -19,10 +19,10 @@ import { downloadRegister } from '../lib/tiers';
 const toggle = (a: string[], x: string) => (a.includes(x) ? a.filter((y) => y !== x) : [...a, x]);
 const PAGE = 30;
 
-export function Register({ header, nation, q0 }: { header?: React.ReactElement; nation?: string | null; q0?: string }) {
+export function Register({ header, nation, q0, sources0, capital0 }: { header?: React.ReactElement; nation?: string | null; q0?: string; sources0?: string[]; capital0?: 'private' | 'public' | null }) {
   const { me } = useAuth();
   const t = useT();
-  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null, q: q0 ?? '' });
+  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null, q: q0 ?? '', sources: sources0 ?? [], capital: capital0 ?? null });
   const [text, setText] = useState(q0 ?? '');
   const [rows, setRows] = useState<RegFound[] | null>(null);
   const [total, setTotal] = useState(0);
