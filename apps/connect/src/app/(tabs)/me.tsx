@@ -63,6 +63,7 @@ export default function Me() {
         <View style={st.stat}><Text style={[st.statN, (standing?.strikes ?? 0) > 0 && { color: C.danger }]}>{standing?.strikes ?? 0}</Text><Text style={st.statL}>Strikes (30 days)</Text></View>
       </View>
       <View style={st.list}>
+        {me?.is_admin ? row('shield-checkmark-outline', 'Deals to check (admin)', () => router.push('/verify')) : null}
         {row('person-outline', 'See my profile as members see it', () => router.push(`/member/${session.user.id}`))}
       </View>
       {pics.length ? (
@@ -83,7 +84,6 @@ export default function Me() {
         {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
-        {me?.is_admin ? row('shield-checkmark-outline', 'Deals to check (admin)', () => router.push('/verify')) : null}
         {me?.is_admin ? row('sunny-outline', 'Question of the Day', () => router.push('/daily-question')) : null}
       </View>
       <View style={st.list}>

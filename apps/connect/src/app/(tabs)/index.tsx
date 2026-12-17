@@ -3,7 +3,7 @@
 // What members share (words and photos) is on the Community tab.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
@@ -58,6 +58,14 @@ export default function Feed() {
   const more = useRef({ busy: false, end: false });
   const [mode, setMode] = useState<'news' | 'all'>('news');
   const [regN, setRegN] = useState<number | null>(null);
+  // the Steward-General's list from the verification machine, at the top of Deals (17 Dec 2026: "I don't see the deals to verify")
+  const [toCheck, setToCheck] = useState<number | null>(null);
+  useFocusEffect(useCallback(() => {
+    if (!me?.is_admin) { setToCheck(null); return; }
+    let alive = true;
+    supabase.rpc('verify_review', { lim: 500 }).then(({ data }) => { if (alive) setToCheck(Array.isArray(data) ? data.length : null); });
+    return () => { alive = false; };
+  }, [me?.is_admin]));
   useEffect(() => { registerCount().then((c) => setRegN(c.deals)); }, [session]);
 
   const enrich = useCallback(async (ws: Wire[]) => {
@@ -163,6 +171,15 @@ export default function Feed() {
         </View>
       ) : null}
       {!session ? <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} /> : null}
+      {me?.is_admin ? (
+        <Pressable onPress={() => router.push('/verify')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Deals to check">
+          <Ionicons name="shield-checkmark-outline" size={22} color={C.depth} />
+          <View style={{ flex: 1 }}>
+            <Text style={st.hintH}>{toCheck ? `Deals to check \u00b7 ${toCheck.toLocaleString('en-US')}${toCheck >= 500 ? '+' : ''}` : 'Deals to check'}</Text>
+            <Text style={st.hintL}>{toCheck === 0 ? 'Nothing waits for you. The machine keeps reading every deal against its source.' : 'Deals the verification machine could not fully confirm against their source. Confirm or ask for a fix ›'}</Text>
+          </View>
+        </Pressable>
+      ) : null}
       <View style={st.langs}>
         <Ionicons name="language" size={18} color={C.earth} />
         {LANGS.map((l) => (
