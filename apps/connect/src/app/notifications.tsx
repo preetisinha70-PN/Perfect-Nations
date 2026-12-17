@@ -1,4 +1,5 @@
-// Notifications: likes, comments, connection requests, and notices from the Community Rules.
+// Notifications: likes, comments, mentions, connection requests, and notices from the Community Rules. The
+// Steward-General is also told when the morning's Question of the Day drafts are ready.
 import React, { useEffect, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -11,7 +12,7 @@ import type { MemberLite } from '../lib/types';
 import { Avatar, Empty, Loading } from '../components/ui';
 
 type Note = { id: number; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; read_at: string | null; actor: MemberLite | null };
-const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer' };
+const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer', mention: 'mentioned you' };
 
 export default function Notifications() {
   const { session } = useAuth();
@@ -39,13 +40,14 @@ export default function Notifications() {
       ListEmptyComponent={<Empty title="Nothing yet" line="Likes, comments, requests to connect and new deals for your topics appear here." />}
       renderItem={({ item: n }) => (
         <Pressable style={[st.row, !n.read_at && { backgroundColor: 'rgba(227,194,88,0.14)' }]}
-          onPress={() => (n.post_id ? router.push(`/post/${n.post_id}`) : n.wire_id ? router.push(`/deal/${n.wire_id}`) : n.kind.startsWith('connect') ? router.push('/connections') : n.kind.startsWith('co_designer') ? router.push('/co-designer') : null)}>
+          onPress={() => (n.post_id ? router.push(`/post/${n.post_id}`) : n.wire_id ? router.push(`/deal/${n.wire_id}`) : n.kind.startsWith('connect') ? router.push('/connections') : n.kind.startsWith('co_designer') ? router.push('/co-designer') : n.kind === 'daily_question' ? router.push('/daily-question') : null)}>
           {n.kind === 'moderation' ? <View style={st.mod}><Ionicons name="shield-checkmark" size={20} color={C.paper} /></View>
             : n.kind === 'topic' ? <View style={[st.mod, { backgroundColor: C.gold }]}><Ionicons name="notifications" size={20} color={C.depth} /></View>
             : n.kind === 'co_designer' ? <View style={[st.mod, { backgroundColor: C.gold }]}><Ionicons name="ribbon" size={20} color={C.depth} /></View>
+            : n.kind === 'daily_question' ? <View style={[st.mod, { backgroundColor: C.gold }]}><Ionicons name="sunny" size={20} color={C.depth} /></View>
             : <Avatar m={n.actor} size={40} />}
           <View style={{ flex: 1 }}>
-            <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' || n.kind === 'co_designer' ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {n.kind === 'co_designer_request' ? (n.body ?? WORDS[n.kind]) : (WORDS[n.kind] ?? '')}</>}</Text>
+            <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' || n.kind === 'co_designer' || n.kind === 'daily_question' ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {n.kind === 'co_designer_request' ? (n.body ?? WORDS[n.kind]) : (WORDS[n.kind] ?? '')}</>}</Text>
             <Text style={st.time}>{ago(n.created_at)}</Text>
           </View>
         </Pressable>

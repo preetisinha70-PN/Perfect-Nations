@@ -6,6 +6,7 @@
 // is there, nothing is sent and nothing is marked, so no notification is lost. Message content never travels by
 // email. Open the Community (and any alert without its own page) opens the Deals page (the Steward-General,
 // 16 Dec 2026). Co-Designer requests reach the Steward-General, and approvals the new Co-Designer, by email too.
+// 17 Dec 2026: @mentions reach the member named, and the morning's Question of the Day drafts the Steward-General.
 // Body {"dry": true} composes without sending or marking and returns only counts (no names or addresses).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
@@ -22,6 +23,7 @@ const WORDS: Record<string, string> = {
   connect_request: "asked to connect with you",
   connect_accept: "accepted your request to connect",
   room_reply: "replied in a deal room",
+  mention: "mentioned you in the Community",
 };
 
 type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; actor_id: string | null };
@@ -31,11 +33,12 @@ const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { sta
 
 function line(n: Note, names: Map<string, string>): { text: string; href: string } {
   const who = (n.actor_id && names.get(n.actor_id)) || "A member";
-  const text = n.kind === "topic" || n.kind === "moderation" || n.kind === "co_designer" ? (n.body ?? "An update from Perfect Nations")
+  const text = n.kind === "topic" || n.kind === "moderation" || n.kind === "co_designer" || n.kind === "daily_question" ? (n.body ?? "An update from Perfect Nations")
     : n.kind === "co_designer_request" ? `${who} ${n.body ?? "asked to become a Co-Designer"}`
     : `${who} ${WORDS[n.kind] ?? "has an update for you"}`;
   const href = n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections`
-    : n.kind.startsWith("co_designer") ? `${APP}/co-designer` : n.kind === "moderation" ? `${APP}/notifications` : `${APP}/`;
+    : n.kind.startsWith("co_designer") ? `${APP}/co-designer` : n.kind === "daily_question" ? `${APP}/daily-question`
+    : n.kind === "moderation" ? `${APP}/notifications` : `${APP}/`;
   return { text, href };
 }
 

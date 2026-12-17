@@ -1,17 +1,21 @@
-// A member's post: words, photos, a post it reposts, reactions, comments, reposts, and the menu to report, block or
-// delete.
+// A member's post: words, photos, a post it reposts, reactions, comments, reposts, and the menu to save, report,
+// block or delete. A question or a poll (17 Dec 2026) shows as one, and every nation it names is a chip with its flag
+// that opens the nation's Nation Portrait card.
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F, ago } from '../lib/theme';
+import { C, F, ago, dayText, tint } from '../lib/theme';
 import type { Nation, Post } from '../lib/types';
 import { Badges } from './Badges';
-import { Avatar, Chip, Sheet, SheetItem } from './ui';
+import { Avatar, Chip, Flag, Sheet, SheetItem } from './ui';
 import { Said } from './Said';
 import { block, needSignIn, notice, report } from '../lib/actions';
 import { supabase } from '../lib/supabase';
-import { setReaction } from '../lib/data';
+import { setReaction, setSaved } from '../lib/data';
+import { nationsIn } from '../lib/rich';
+import { useNationPop } from './NationPop';
+import { Poll } from './Poll';
 import { PostPhotos, visiblePhotos } from './Photos';
 import { ReactButton, ReactionSummary } from './Reactions';
 
@@ -22,7 +26,10 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
   const [share, setShare] = useState(false);
   const [mine, setMine] = useState<string | null>(p.my_reaction ?? null);
   const [counts, setCounts] = useState<Record<string, number>>(p.reactions ?? {});
+  const [saved, setSavedState] = useState(!!p.saved);
   useEffect(() => { setMine(p.my_reaction ?? null); setCounts(p.reactions ?? {}); }, [p.my_reaction, p.reactions]);
+  useEffect(() => { setSavedState(!!p.saved); }, [p.saved]);
+  const pop = useNationPop();
 
   const a = p.author;
   const comments = p.comments?.[0]?.count ?? 0;
@@ -32,6 +39,11 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
   const target = quick && p.original ? p.original : p; // what a repost of this card applies to
 
   const items: SheetItem[] = [];
+  if (meId && !quick) items.push({ label: saved ? 'Remove from saved posts' : 'Save this post', onPress: async () => {
+    setSavedState(!saved);
+    const { error } = await setSaved(p.id, !saved);
+    if (error && !/duplicate/i.test(error.message)) { setSavedState(saved); notice('Not saved', error.message); }
+  } });
   if (isMine) items.push({ label: 'Delete this post', danger: true, onPress: async () => {
     const files = (p.photos ?? []).map((x) => x.path);
     if (files.length) await supabase.storage.from('post-photos').remove(files);
@@ -62,7 +74,11 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
     if (error) return notice('Not reposted', /row-level security/i.test(error.message) ? 'Posting is paused for this account, or the Community Rules have not been accepted yet.' : error.message);
     notice('Reposted', 'It is on your profile and in the Community feed.');
   };
-  const nation = p.nation_slug ? bySlug?.get(p.nation_slug) : undefined;
+  // The nations this post is about or names: the one it was written about first, then the ones in its words.
+  const named = (p.nations?.length ? p.nations : nationsIn(`${p.body}\n${p.body_en ?? ''}`, pop.list));
+  const chips = [...new Set([...(p.nation_slug ? [p.nation_slug] : []), ...named])].slice(0, 6);
+  const kind = p.kind ?? 'post';
+  const qotd = p.featured === 'question_of_day';
 
   return (
     <View style={st.card}>
@@ -94,18 +110,29 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
         p.original ? <Original o={p.original} meId={meId} flat /> : <Text style={st.gone}>This post is no longer available.</Text>
       ) : (
         <>
+          {kind !== 'post' ? (
+            <View style={st.kindRow}>
+              <Ionicons name={kind === 'poll' ? (p.poll_style === 'hotcold' ? 'thermometer' : p.poll_style === 'percent' ? 'pie-chart' : 'stats-chart') : qotd ? 'sunny' : 'help-circle'} size={15} color={qotd ? C.terracotta : C.goldDeep} />
+              <Text style={[st.kindT, qotd && { color: C.terracotta }]}>{qotd ? `Question of the Day · ${dayText(p.featured_on)}` : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'Poll · Hot or cold' : p.poll_style === 'percent' ? 'Poll · Percentage' : 'Poll') : 'Question for the community'}</Text>
+            </View>
+          ) : null}
           <Pressable onPress={() => !full && router.push(`/post/${p.id}`)} disabled={full}>
-            {p.body ? <Said body={p.body} body_en={p.body_en} lang={p.lang} lines={full ? undefined : 8} style={{ paddingHorizontal: 14, paddingTop: 10 }} /> : null}
+            {p.body ? <Said body={p.body} body_en={p.body_en} lang={p.lang} lines={full ? undefined : 8}
+              style={kind === 'post' ? { paddingHorizontal: 14, paddingTop: 10 } : { paddingHorizontal: 14, paddingTop: 6, fontFamily: F.headSemi, fontSize: 22, lineHeight: 26, color: C.earth }} /> : null}
           </Pressable>
+          {kind === 'poll' ? <Poll p={p} meId={meId} /> : null}
           <PostPhotos photos={photos} />
           {p.repost_of ? (p.original ? <Original o={p.original} meId={meId} /> : <Text style={st.gone}>The post shared here is no longer available.</Text>) : null}
         </>
       )}
 
-      {!quick && (nation || p.wire_id || p.deal_id || p.audience === 'co_designers') ? (
+      {!quick && (chips.length || p.wire_id || p.deal_id || p.audience === 'co_designers') ? (
         <View style={st.tags}>
           {p.audience === 'co_designers' ? <Chip label="Co-Designers’ room" tone="gold" /> : null}
-          {nation ? <Chip label={nation.name} onPress={() => router.push(`/nation/${nation.slug}`)} /> : null}
+          {chips.map((slug) => (
+            <Chip key={slug} label={bySlug?.get(slug)?.name ?? pop.name(slug)} tone="gold"
+              left={<Flag iso2={pop.iso(slug)} size={16} />} onPress={() => pop.open(slug)} />
+          ))}
           {p.wire_id ? <Chip label="On a deal" tone="gold" onPress={() => router.push(`/deal/${p.wire_id}`)} /> : null}
           {p.deal_id ? <Chip label={p.deal_title ? `On a deal: ${p.deal_title.length > 40 ? p.deal_title.slice(0, 40) + '…' : p.deal_title}` : 'On a deal'} tone="gold" onPress={() => router.push(`/reg/${p.deal_id}`)} /> : null}
         </View>
@@ -115,7 +142,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
         <View style={st.stats}>
           <ReactionSummary counts={counts} />
           <Text style={st.statsT}>
-            {[comments ? `${comments} ${comments === 1 ? 'comment' : 'comments'}` : '', p.repost_count ? `${p.repost_count} ${p.repost_count === 1 ? 'repost' : 'reposts'}` : ''].filter(Boolean).join(' · ')}
+            {[comments ? `${comments} ${kind === 'question' ? (comments === 1 ? 'answer' : 'answers') : comments === 1 ? 'comment' : 'comments'}` : '', p.repost_count ? `${p.repost_count} ${p.repost_count === 1 ? 'repost' : 'reposts'}` : ''].filter(Boolean).join(' · ')}
           </Text>
         </View>
       ) : null}
@@ -130,8 +157,8 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
           <>
             <ReactButton mine={mine} onChange={react} />
             <Pressable style={st.act} onPress={() => router.push(`/post/${p.id}`)} hitSlop={8}>
-              <Ionicons name="chatbubble-outline" size={19} color={C.earth} />
-              <Text style={st.actT}>Comment</Text>
+              <Ionicons name={kind === 'question' ? 'create-outline' : 'chatbubble-outline'} size={19} color={C.earth} />
+              <Text style={st.actT}>{kind === 'question' ? 'Answer' : 'Comment'}</Text>
             </Pressable>
           </>
         )}
@@ -172,6 +199,8 @@ export function Original({ o, meId, flat }: { o: Post; meId?: string; flat?: boo
 
 const st = StyleSheet.create({
   card: { backgroundColor: C.paper, borderRadius: 18, marginHorizontal: 12, marginTop: 12, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },
+  kindRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginHorizontal: 14, marginTop: 12, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, backgroundColor: tint(C.gold, 0.18) },
+  kindT: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.3, textTransform: 'uppercase', color: C.goldDeep },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 12 },
   who: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontFamily: F.head, fontSize: 18, color: C.earth },

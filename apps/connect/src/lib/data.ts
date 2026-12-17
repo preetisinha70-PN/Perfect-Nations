@@ -1,6 +1,6 @@
 // Reading and writing the Perfect Nations record and the community.
 import { supabase } from './supabase';
-import type { DealNote, Nation, NationLanguage, NoteLite, Photo, Post, Story, Wire, WireActivity } from './types';
+import type { DealNote, Nation, NationLanguage, NoteLite, Photo, PollResult, Post, Story, Wire, WireActivity } from './types';
 
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer, is_founding, is_verified_official';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
@@ -46,11 +46,15 @@ export async function fetchMyPostLikes(memberId: string, ids: string[]): Promise
   return new Set((data ?? []).map((r: { post_id: string }) => r.post_id));
 }
 
-export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; deal?: string; author?: string; authors?: string[]; size?: number; audience?: 'all' | 'co_designers' } = {}): Promise<Post[]> {
+export async function fetchPosts(opts: { before?: string; nation?: string; wire?: string; deal?: string; author?: string; authors?: string[]; size?: number; audience?: 'all' | 'co_designers'; tag?: string; ids?: string[]; kind?: 'question' | 'poll' } = {}): Promise<Post[]> {
   // Everyone's posts by default; the Co-Designers' room (audience co_designers) only when asked for, and only for Co-Designers.
   let q = supabase.from('posts').select(POST_SELECT).eq('is_hidden', false).eq('audience', opts.audience ?? 'all').order('created_at', { ascending: false }).limit(opts.size ?? 20);
   if (opts.before) q = q.lt('created_at', opts.before);
-  if (opts.nation) q = q.eq('nation_slug', opts.nation);
+  // A nation's posts: written about it, or naming it (17 Dec 2026).
+  if (opts.nation) q = /^[a-z0-9-]+$/.test(opts.nation) ? q.or(`nation_slug.eq.${opts.nation},nations.cs.{${opts.nation}}`) : q.eq('nation_slug', opts.nation);
+  if (opts.tag) q = q.contains('hashtags', [opts.tag.toLowerCase()]);
+  if (opts.ids) q = q.in('id', opts.ids.length ? opts.ids : ['00000000-0000-0000-0000-000000000000']);
+  if (opts.kind) q = q.eq('kind', opts.kind);
   if (opts.wire) q = q.eq('wire_id', opts.wire);
   if (opts.deal) q = q.eq('deal_id', opts.deal);
   if (opts.author) q = q.eq('author_id', opts.author);
@@ -181,12 +185,17 @@ export async function withExtras(posts: Post[]): Promise<Post[]> {
   const me = (await supabase.auth.getSession()).data.session?.user.id;
   const ids = posts.map((p) => p.id);
   const origIds = [...new Set(posts.map((p) => p.repost_of).filter((x): x is string => !!x))];
-  const [counts, mine, origs, reps] = await Promise.all([
+  const pollIds = posts.filter((p) => p.kind === 'poll').map((p) => p.id);
+  const [counts, mine, origs, reps, polls, saved] = await Promise.all([
     supabase.from('post_reaction_counts').select('post_id, reaction, n').in('post_id', ids),
     me ? supabase.from('post_likes').select('post_id, reaction').eq('member_id', me).in('post_id', ids) : Promise.resolve({ data: [] as { post_id: string; reaction: string }[] }),
     origIds.length ? supabase.from('posts').select(POST_SELECT).in('id', origIds) : Promise.resolve({ data: [] }),
     supabase.from('posts').select('repost_of').in('repost_of', ids),
+    pollIds.length && me ? supabase.rpc('poll_results', { ids: pollIds }) : Promise.resolve({ data: [] as PollResult[] }),
+    me ? supabase.from('saved_posts').select('post_id').in('post_id', ids) : Promise.resolve({ data: [] as { post_id: string }[] }),
   ]);
+  const pr = new Map(((polls.data as PollResult[] | null) ?? []).map((x) => [x.post_id, x]));
+  const sv = new Set(((saved.data as { post_id: string }[] | null) ?? []).map((x) => x.post_id));
   const rc: Record<string, Record<string, number>> = {};
   ((counts.data as { post_id: string; reaction: string; n: number }[]) ?? []).forEach((r) => { (rc[r.post_id] ??= {})[r.reaction] = r.n; });
   const my: Record<string, string> = {};
@@ -194,7 +203,42 @@ export async function withExtras(posts: Post[]): Promise<Post[]> {
   const og = new Map(((origs.data as unknown as Post[]) ?? []).map((o) => [o.id, o]));
   const rp: Record<string, number> = {};
   ((reps.data as { repost_of: string }[]) ?? []).forEach((r) => { rp[r.repost_of] = (rp[r.repost_of] ?? 0) + 1; });
-  return posts.map((p) => ({ ...p, reactions: rc[p.id] ?? {}, my_reaction: my[p.id] ?? null, original: p.repost_of ? og.get(p.repost_of) ?? null : undefined, repost_count: rp[p.id] ?? 0 }));
+  return posts.map((p) => ({ ...p, reactions: rc[p.id] ?? {}, my_reaction: my[p.id] ?? null, original: p.repost_of ? og.get(p.repost_of) ?? null : undefined, repost_count: rp[p.id] ?? 0,
+    poll: p.kind === 'poll' ? pr.get(p.id) ?? null : undefined, saved: sv.has(p.id) }));
+}
+
+// The Question of the Day: the newest one the Steward-General has chosen, while it is fresh (36 hours).
+export async function fetchQuestionOfDay(): Promise<Post | null> {
+  const { data } = await supabase.from('posts').select(POST_SELECT).eq('featured', 'question_of_day').eq('is_hidden', false)
+    .order('featured_on', { ascending: false }).order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (!data) return null;
+  const p = data as unknown as Post;
+  if (Date.now() - new Date(p.created_at).getTime() > 36 * 3600 * 1000) return null;
+  return (await withExtras([p]))[0];
+}
+
+// Save a post for later, or take it off the list.
+export async function setSaved(postId: string, on: boolean) {
+  if (on) return supabase.from('saved_posts').insert({ post_id: postId });
+  return supabase.from('saved_posts').delete().eq('post_id', postId);
+}
+export async function fetchSaved(before?: string): Promise<Post[]> {
+  let q = supabase.from('saved_posts').select('post_id, created_at').order('created_at', { ascending: false }).limit(30);
+  if (before) q = q.lt('created_at', before);
+  const { data } = await q;
+  const rows = (data as { post_id: string; created_at: string }[] | null) ?? [];
+  if (!rows.length) return [];
+  const ps = await fetchPosts({ ids: rows.map((r) => r.post_id), size: 30 });
+  const order = new Map(rows.map((r, i) => [r.post_id, i]));
+  return ps.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+}
+
+// Members whose name or handle begins with some letters, for @mentions as a member writes.
+export async function findMembers(q: string, lim = 5) {
+  const w = q.replace(/[%_,()]/g, '').trim();
+  if (!w) return [];
+  const { data } = await supabase.from('members').select(MEMBER_LITE).or(`handle.ilike.${w}%,display_name.ilike.${w}%,display_name.ilike.% ${w}%`).limit(lim);
+  return (data as unknown as import('./types').MemberLite[] | null) ?? [];
 }
 
 export async function setReaction(postId: string, now: string | null, before: string | null) {

@@ -64,11 +64,31 @@ export type Post = {
   comments: { count: number }[];
   photos?: Photo[];
   repost_of?: string | null;
+  // 17 Dec 2026: a post, a question or a poll; the nations, #hashtags and @mentions read from its words; the
+  // Question of the Day.
+  kind?: 'post' | 'question' | 'poll';
+  poll_style?: PollStyle | null;
+  nations?: string[];
+  hashtags?: string[];
+  mentions?: string[];
+  featured?: string | null;
+  featured_on?: string | null;
   // Added by withExtras: reaction counts, the reader's own reaction, the post it reposts, and how often it was reposted.
   reactions?: Record<string, number>;
   my_reaction?: string | null;
   original?: Post | null;
   repost_count?: number;
+  // Added by withExtras: the totals of a poll, and whether the reader saved the post.
+  poll?: PollResult | null;
+  saved?: boolean;
+};
+
+// Polls: multiple choice, hot or cold (0 cold to 100 hot), percentage (0 to 100). Only totals are shown.
+export type PollStyle = 'choice' | 'hotcold' | 'percent';
+export type PollOption = { id: string; label: string; position: number; votes: number };
+export type PollResult = {
+  post_id: string; style: PollStyle; total: number; options: PollOption[]; average: number | null; bands: number[] | null;
+  my_option: string | null; my_value: number | null;
 };
 
 export type Story = { id: string; author_id: string; path: string; width: number | null; height: number | null; caption: string; ai_status: string; is_hidden: boolean; created_at: string; expires_at: string; author: MemberLite | null };

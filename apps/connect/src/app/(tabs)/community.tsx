@@ -1,12 +1,13 @@
-// Community: what members share, in words and photos. Everyone, or only your connections. New posts arrive live.
+// Community: what members share, in words and photos, the questions they ask and the polls they start. The Question
+// of the Day leads. Everyone, or only your connections. New posts arrive live.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F } from '../../lib/theme';
+import { C, F, dayText, tint } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchMyPostLikes, fetchPosts, fetchStories, nations, POST_SELECT, withExtras } from '../../lib/data';
+import { fetchMyPostLikes, fetchPosts, fetchQuestionOfDay, fetchStories, nations, POST_SELECT, withExtras } from '../../lib/data';
 import type { StoryGroup } from '../../lib/data';
 import { StoriesRow } from '../../components/Stories';
 import { PeopleStrip } from '../../components/PeopleStrip';
@@ -28,6 +29,7 @@ export default function Community() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [stories, setStories] = useState<StoryGroup[]>([]);
+  const [qotd, setQotd] = useState<Post | null>(null);
   const loadStories = useCallback(async () => { if (session) setStories(await fetchStories(session.user.id)); }, [session]);
   const circle = useRef<string[] | null>(null);
   const more = useRef({ busy: false, end: false });
@@ -43,8 +45,9 @@ export default function Community() {
 
   const load = useCallback(async () => {
     if (!session) { setLoading(false); return; }
-    const [ps, n] = await Promise.all([fetchPosts({ size: 20, authors: await authors(), audience: view === 'Co-Designers' ? 'co_designers' : 'all' }), nations()]);
+    const [ps, n, q] = await Promise.all([fetchPosts({ size: 20, authors: await authors(), audience: view === 'Co-Designers' ? 'co_designers' : 'all' }), nations(), fetchQuestionOfDay()]);
     setBySlug(n.bySlug);
+    setQotd(q);
     setPosts(ps);
     more.current = { busy: false, end: false };
     setLiked(await fetchMyPostLikes(session.user.id, ps.map((p) => p.id)));
@@ -102,7 +105,7 @@ export default function Community() {
     );
   }
   if (loading) return <Loading />;
-  const data = shown(posts);
+  const data = shown(posts).filter((p) => p.id !== qotd?.id || view !== 'Everyone');
   return (
     <FlatList
       data={data}
@@ -123,6 +126,27 @@ export default function Community() {
               <Ionicons name="images" size={22} color={C.depth} />
             </Pressable>
           </View>
+          <View style={st.quick}>
+            <Pressable style={st.qb} onPress={() => router.push('/compose?kind=question')}>
+              <Ionicons name="help-circle" size={19} color={C.goldDeep} />
+              <Text style={st.qbT}>Ask a question</Text>
+            </Pressable>
+            <Pressable style={st.qb} onPress={() => router.push('/compose?kind=poll')}>
+              <Ionicons name="stats-chart" size={17} color={C.goldDeep} />
+              <Text style={st.qbT}>Start a poll</Text>
+            </Pressable>
+            <Pressable style={st.qb} onPress={() => router.push('/saved')}>
+              <Ionicons name="bookmark" size={17} color={C.goldDeep} />
+              <Text style={st.qbT}>Saved</Text>
+            </Pressable>
+          </View>
+          {view === 'Everyone' && qotd ? <QuestionOfDay q={qotd} /> : null}
+          {view === 'Everyone' && !qotd && me?.is_admin ? (
+            <Pressable style={st.choose} onPress={() => router.push('/daily-question')}>
+              <Ionicons name="sunny-outline" size={18} color={C.terracotta} />
+              <Text style={st.chooseT}>Choose today’s Question of the Day ›</Text>
+            </Pressable>
+          ) : null}
           <PeopleStrip />
           <View style={st.seg}>
             {VIEWS.filter((v) => v !== 'Co-Designers' || me?.is_co_designer || me?.is_admin).map((v) => (
@@ -146,7 +170,38 @@ export default function Community() {
   );
 }
 
+// The Question of the Day, chosen by the Steward-General: the day's question, how many have answered, and Answer.
+function QuestionOfDay({ q }: { q: Post }) {
+  const answers = q.comments?.[0]?.count ?? 0;
+  return (
+    <Pressable style={st.q} onPress={() => router.push(`/post/${q.id}`)} accessibilityRole="button">
+      <View style={st.qHead}>
+        <Ionicons name="sunny" size={16} color={C.gold} />
+        <Text style={st.qK}>Question of the Day · {dayText(q.featured_on)}</Text>
+      </View>
+      <Text style={st.qT}>{q.body_en && q.lang && q.lang !== 'en' ? q.body_en : q.body}</Text>
+      <View style={st.qFoot}>
+        <Text style={st.qN}>{answers ? `${answers} ${answers === 1 ? 'answer' : 'answers'} so far` : 'Be the first to answer'}</Text>
+        <View style={st.qBtn}><Text style={st.qBtnT}>Answer</Text></View>
+      </View>
+    </Pressable>
+  );
+}
+
 const st = StyleSheet.create({
+  quick: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 10 },
+  qb: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 38, borderRadius: 19, borderWidth: 1, borderColor: tint(C.gold, 0.8), backgroundColor: C.paper },
+  qbT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  q: { margin: 12, marginBottom: 0, padding: 16, borderRadius: 20, backgroundColor: C.earth, borderWidth: 2, borderColor: C.gold },
+  qHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  qK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.5, textTransform: 'uppercase', color: C.gold },
+  qT: { fontFamily: F.head, fontSize: 25, lineHeight: 28, color: C.ivory, marginTop: 8 },
+  qFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
+  qN: { fontFamily: F.bodyMed, fontSize: 14, color: 'rgba(244,236,216,0.82)' },
+  qBtn: { paddingHorizontal: 18, minHeight: 36, borderRadius: 18, backgroundColor: C.gold, justifyContent: 'center' },
+  qBtnT: { fontFamily: F.head, fontSize: 15, letterSpacing: 0.6, textTransform: 'uppercase', color: C.depth },
+  choose: { flexDirection: 'row', alignItems: 'center', gap: 8, margin: 12, marginBottom: 0, padding: 12, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: C.terracotta, backgroundColor: C.paper },
+  chooseT: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.terracotta },
   hero: { backgroundColor: C.earth, padding: 18, paddingBottom: 22 },
   heroK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
   heroH: { fontFamily: F.head, fontSize: 29, lineHeight: 31, color: C.ivory, marginTop: 6 },

@@ -14,6 +14,7 @@ import { LogoTitle } from '../components/LogoTitle';
 import { LangProvider } from '../lib/lang';
 import { WideShell } from '../components/WideShell';
 import { Opening } from '../components/Opening';
+import { NationPopProvider } from '../components/NationPop';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -61,6 +62,7 @@ export default function Root() {
     <LangProvider>
     <AuthProvider>
       <StatusBar style="light" />
+      <NationPopProvider>
       <WideShell>
       <Stack screenOptions={header}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: C.ivory } }} />
@@ -85,8 +87,12 @@ export default function Root() {
         <Stack.Screen name="co-designer" options={{ title: 'Co-Designers' }} />
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
+        <Stack.Screen name="saved" options={{ title: 'Saved posts' }} />
+        <Stack.Screen name="tag/[tag]" options={{ title: 'Hashtag' }} />
+        <Stack.Screen name="daily-question" options={{ title: 'Question of the Day' }} />
       </Stack>
       </WideShell>
+      </NationPopProvider>
       <Opening />
     </AuthProvider>
     </LangProvider>
