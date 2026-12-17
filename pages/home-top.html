@@ -1,5 +1,7 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.4 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE PAGE OPENS AT ITS TOP - v1.5 - 2026-12-17
+v1.5 (homepage v16.40, 17 Dec 2026), Preeti Sinha, President and CEO: "Ok its working now. Can you pls remove the jump
+  Box. Thanks". The jump watch is gone; the normal-page rule of v1.4 and the guard stay.
 v1.4 (homepage v16.39, 17 Dec 2026), Preeti Sinha, President and CEO: "Still jumping - this is becoming tiresome ...
   can u fix it finally please". The cause, found by the watch of v1.3: nothing scrolls. On her phone the body of the
   page is laid out as a centred box one screen tall (display flex, centred, 100vh, centred text, the style of the
@@ -125,111 +127,5 @@ html body:has(#pn-home){ display:block !important; height:auto !important; min-h
   document.addEventListener('DOMContentLoaded', back);
   window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(back, 2000); window.setTimeout(stop, 2100); });
   window.setTimeout(stop, 30000);
-})();
-//--></script>
-<script><!--
-/* v1.4: the jump watch, for signed-in visitors only, until 24 Dec 2026 */
-(function(){
-  var T0 = Date.now();
-  if (T0 > Date.UTC(2026, 11, 24)) { return; }
-  var lines = [], marks = [], lastIntent = -1e9, box = null, samples = [], loadAt = null, how = '?', touched = 0;
-  function t(){ return ((Date.now() - T0) / 1000).toFixed(1); }
-  function y(){
-    var v = window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (document.body && document.body.scrollTop > v) { v = document.body.scrollTop; }
-    var mark = document.getElementById('pn-home'), el = mark ? mark.parentNode : null;
-    while (el && el.nodeType === 1 && el !== document.body) { if (el.scrollTop > v) { v = el.scrollTop; } el = el.parentNode; }
-    return Math.round(v);
-  }
-  function intent(e){ lastIntent = Date.now(); if (e && e.type === 'touchmove') { touched++; } }
-  ['touchmove', 'wheel', 'keydown'].forEach(function(e){ window.addEventListener(e, intent, { capture: true, passive: true }); });
-  try { var nv = performance.getEntriesByType('navigation'); if (nv && nv[0]) { how = nv[0].type; } } catch (e) {}
-  marks.push('start ' + y());
-  function describe(el){
-    if (!el || !el.tagName) { return '-'; }
-    var s = el.tagName.toLowerCase();
-    if (el.id) { s += '#' + el.id; } else if (typeof el.className === 'string' && el.className) { s += '.' + el.className.split(' ')[0]; }
-    var sec = el.closest ? el.closest('section[id], div[id^="pn-"]') : null;
-    if (sec && sec !== el) { s += ' in #' + sec.id; }
-    return s;
-  }
-  function atTop(){ try { return describe(document.elementFromPoint(Math.round(window.innerWidth / 2), 120)); } catch (e) { return '-'; } }
-  function short(el){
-    if (!el || !el.tagName) { return '-'; }
-    if (el === document.documentElement) { return 'page'; }
-    if (el === document.body) { return 'body'; }
-    var s = el.tagName.toLowerCase();
-    if (el.id) { return s + '#' + el.id; }
-    if (typeof el.className === 'string' && el.className) { return s + '.' + el.className.split(' ')[0]; }
-    return s;
-  }
-  function scrolledBoxes(){
-    var out = [], all = document.querySelectorAll('*');
-    for (var i = 0; i !== all.length && out.length < 6; i++) { if (all[i].scrollTop > 0) { out.push(short(all[i]) + ' ' + Math.round(all[i].scrollTop)); } }
-    return out.length ? out.join(', ') : 'none';
-  }
-  function how2(el){
-    try { var c = window.getComputedStyle(el); return 'overflow ' + c.overflowX + '/' + c.overflowY + ', height ' + Math.round(el.getBoundingClientRect().height) + ' of ' + el.scrollHeight; } catch (e) { return '-'; }
-  }
-  function lay(el){
-    try { var c = window.getComputedStyle(el); return c.display + ', ' + c.flexDirection + ', justify ' + c.justifyContent + ', align ' + c.alignItems + ', text ' + c.textAlign; } catch (e) { return '-'; }
-  }
-  function parts(){
-    var out = [], all = document.querySelectorAll('[id^="pn-"]');
-    for (var i = 0; i !== all.length && out.length < 9; i++) {
-      var el = all[i], up = el.parentNode && el.parentNode.closest ? el.parentNode.closest('[id^="pn-"]') : null;
-      if (up || el.id === 'pn-home') { continue; }
-      var r = el.getBoundingClientRect();
-      out.push(el.id.replace('pn-', '') + ' ' + Math.round(r.top) + '/' + Math.round(r.height));
-    }
-    return out.join(', ');
-  }
-  function signedIn(){ return !!(document.body && document.body.classList.contains('logged-in')); }
-  function show(){
-    if (!signedIn()) { return; }
-    if (!box) {
-      box = document.createElement('div');
-      box.setAttribute('style', 'position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:92vw;max-height:46vh;overflow:auto;background:#14110C;color:#F4ECD8;font:11px/1.35 Arial,sans-serif;padding:8px 30px 8px 10px;border:1px solid #E3C258;border-radius:8px;white-space:pre-wrap;text-align:left');
-      var x = document.createElement('button');
-      x.type = 'button'; x.textContent = 'x'; x.setAttribute('aria-label', 'Close the jump watch');
-      x.setAttribute('style', 'position:absolute;right:6px;top:4px;background:none;border:0;color:#E3C258;font:15px Arial,sans-serif;cursor:pointer');
-      x.onclick = function(){ if (box.parentNode) { box.parentNode.removeChild(box); } };
-      box.appendChild(x); box.appendChild(document.createElement('span'));
-      document.body.appendChild(box);
-    }
-    var bar = document.getElementById('wpadminbar'), barPos = '-';
-    try { if (bar) { barPos = window.getComputedStyle(bar).position; } } catch (e) {}
-    var head = [
-      'Jump watch v1.4 (signed-in only)',
-      'Address: ' + window.location.pathname + (window.location.search || '') + (window.location.hash || ''),
-      'Opened as: ' + how + '; loaded at ' + (loadAt === null ? '...' : loadAt + ' s'),
-      'Position (px): ' + marks.join(', ') + ', now ' + y(),
-      'Screen ' + window.innerWidth + 'x' + window.innerHeight + '; WordPress bar ' + barPos + '; finger moves ' + touched,
-      'At the top: ' + atTop(),
-      'Scrolled boxes: ' + scrolledBoxes(),
-      'Page: ' + how2(document.documentElement) + '; body: ' + how2(document.body),
-      'Body layout: ' + lay(document.body),
-      'Parts (top/height): ' + parts()
-    ];
-    box.lastChild.textContent = head.concat(lines.length ? lines.slice(-6) : ['No jump so far']).join('\n');
-  }
-  function note(s){ lines.push(t() + ' s: ' + s); show(); }
-  document.addEventListener('DOMContentLoaded', function(){ marks.push('text ready ' + y()); });
-  window.addEventListener('load', function(){ loadAt = t(); marks.push('loaded ' + y()); show(); });
-  window.addEventListener('pageshow', function(e){ if (e.persisted) { how = 'back-forward cache'; note('restored from the back-forward cache at ' + y() + ' px'); } });
-  window.addEventListener('hashchange', function(){ note('address changed to ' + window.location.hash); });
-  document.addEventListener('focusin', function(e){ if (Date.now() - T0 < 20000) { note('focus to ' + describe(e.target) + ' at ' + y() + ' px'); } }, true);
-  var timer = window.setInterval(function(){
-    var now = Date.now(), cur = y();
-    samples.push([now, cur]);
-    while (samples.length && now - samples[0][0] > 1000) { samples.shift(); }
-    var first = samples[0][1];
-    if (Math.abs(cur - first) > 300 && now - lastIntent > 1200) {
-      note('moved ' + first + ' to ' + cur + ' px with no finger, wheel or key; focus ' + describe(document.activeElement) + '; top ' + atTop());
-      samples = [[now, cur]];
-    }
-    if (now - T0 > 60000) { window.clearInterval(timer); }
-    if (box) { show(); }
-  }, 250);
 })();
 //--></script>
