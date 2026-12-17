@@ -1,5 +1,5 @@
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.32 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - THE WHOLE PAGE IN ONE FILE - v16.33 - 2026-12-17
 Paste this file ONCE into ONE Elementor Custom HTML widget on the homepage (page 13465), in a Full
 Width container with padding 0, and delete every other widget on the page. From then on the Perfect
 Nations Live Pages plugin serves pages/home.html from GitHub in place of the paste (root id pn-home,
@@ -136,7 +136,10 @@ ends show that section's own ground, never the page or theme background behind i
 </style>
 <!-- ======== part: pages/nations-menu.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - THE NATIONS MENU - v3.3 - 2026-12-02
+PERFECT NATIONS - THE NATIONS MENU - v3.4 - 2026-12-17
+v3.4 (Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast"):
+  the list of open blueprints (pages/manifest.json, about 190 KB) is read after the page has loaded, not during it;
+  until then the menu shows the open blueprints built into it.
 v3.3 (Preeti Sinha, Founder, 2 Dec 2026: "The search button is not doing anything when I hit return. It's just giving
   the blueprint choice."): under the nations found, a last line opens every deal and mention of the words typed
   (/search/?q=), and Return opens it. A nation is still one tap or arrow away.
@@ -1580,7 +1583,12 @@ oc Australia and Oceania.
     buildTicker();
     offset();
     setLive(fromCfg);
-    liveSlugs().then(setLive);
+    /* v3.4: the list of open blueprints (pages/manifest.json, about 190 KB) is read after the page has loaded */
+    (function () {
+      function go() { liveSlugs().then(setLive); }
+      function idle() { if (window.requestIdleCallback) { window.requestIdleCallback(go, { timeout: 2000 }); } else { window.setTimeout(go, 600); } }
+      if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
+    })();
   }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
@@ -1588,7 +1596,12 @@ oc Australia and Oceania.
 </script>
 <!-- ======== part: pages/home-hero.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.4 - 2026-12-17
+PERFECT NATIONS - HOMEPAGE - SECTION 01 - CIVILIZATION RE-DEFINED - v10.5 - 2026-12-17
+v10.5 (homepage v16.33, 17 Dec 2026), Preeti Sinha, President and CEO: "Absolutely important for me that the site
+  loads very fast". The page first, the planet after: the still picture of the planet shows at once, and the
+  planet's libraries (three.js and globe.gl, about 1 MB) are no longer preloaded with the page. They load once the
+  page has loaded and the phone is idle, and never on a connection that asks to save data or is slow (2G, 3G),
+  where the still picture stays. The list of open blueprints is read after the page has loaded too.
 v10.4 (homepage v16.32, 17 Dec 2026), Preeti Sinha, President and CEO: "Perfect nations.com is slow to load and jumps
   to this section of homepage". The v10.2 guard that keeps the homepage at its top leaves this part and becomes
   pages/home-top.html, the first script of the page, holding the top until the page has loaded.
@@ -1785,8 +1798,6 @@ If the address differs, change it in the two places it appears (search for pn-ho
 =========================================================================== -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/home/pn-home-globe-gold-poster-v6.webp" fetchpriority="high">
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js">
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/globe.gl@2.31.0/dist/globe.gl.min.js">
 <style>
 #pn-hero{
   --g:var(--pn-brand-gold,#E3C258);
@@ -3228,17 +3239,33 @@ window.PNHG_CFG={"base":"https://perfectnations.com/blueprints/","paths":{"cote-
     });
   }
 
-  var libs = Promise.race([ Promise.all([ load(THREE_SRC), load(GLOBE_SRC) ]), timeout(15000) ]);
-  liveSlugs().then(function(slugs){
-    if (window.pnhgPromote) { window.pnhgPromote(slugs); } else { lightUp(slugs); }
+  /* v10.5: the page first, the planet after. The still picture shows at once; the planet's libraries (about 1 MB)
+     load only once the page has loaded and the phone is idle, and never on a connection that asks to save data
+     or is slow (2G, 3G): there the still picture stays. */
+  function later(fn){
+    function go(){ if (window.requestIdleCallback) { window.requestIdleCallback(fn, { timeout: 2000 }); } else { window.setTimeout(fn, 600); } }
+    if (document.readyState === 'complete') { go(); } else { window.addEventListener('load', go); }
+  }
+  function lite(){
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!c) { return false; }
+    if (c.saveData) { return true; }
+    return /^(slow-2g|2g|3g)$/.test(c.effectiveType || '');
+  }
+  later(function(){
+    liveSlugs().then(function(slugs){
+      if (window.pnhgPromote) { window.pnhgPromote(slugs); } else { lightUp(slugs); }
+    });
   });
   function boot(){
     if (inEditor()) { fail('Elementor editor preview - globe skipped.'); return; }
+    if (lite()) { fail(); return; }
+    var libs = Promise.race([ Promise.all([ load(THREE_SRC), load(GLOBE_SRC) ]), timeout(15000) ]);
     libs.then(function(){
       try { start(); } catch (err) { console.error(err); fail('globe failed to initialise'); }
     }).catch(function(err){ fail('could not load the globe libraries - ' + err.message); });
   }
-  boot();
+  later(boot);
 })();
 </script>
 <script><!--
@@ -4573,7 +4600,10 @@ v1.0 (homepage v15.0, 29 Nov 2026), Preeti Sinha, Founder: "start to build the h
 </section>
 <!-- ======== part: pages/home-blueprints.html ======== -->
 <!-- ===========================================================================
-PERFECT NATIONS - HOMEPAGE - SECTION 04 - BLUEPRINTS OF NATIONS - v7.6 LIGHT - 2026-12-06
+PERFECT NATIONS - HOMEPAGE - SECTION 04 - BLUEPRINTS OF NATIONS - v7.7 LIGHT - 2026-12-17
+v7.7 (homepage v16.33, Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very
+  fast"): the count of open blueprints no longer reads pages/manifest.json (about 190 KB) during the load; it reads the
+  one shared list after the page has loaded, and the page is built with 195 (every blueprint is open).
 v7.6 (homepage v16.17, Preeti Sinha, Founder, 6 Dec 2026: "Make the Perfect States USA band in old navy blue and make it
   a little bit more interesting"): the slim row becomes an old navy plate, the navy of the flag (#0A3161, the ground of
   perfectstates.com), with a fine dust of stars, a red and ivory stripe along its foot, and 50 stars in two staggered rows
@@ -4990,7 +5020,7 @@ Ground: laterite (red earth). Photographs at full colour, no veil; text sits on 
       <div>
         <p class="pnfb-eb"><span>Nation by nation</span></p>
         <h2 class="pnfb-h2" id="pnfb-h">Blueprints of Nations</h2>
-        <p class="pnfb-count"><b id="pnfbCount">44</b> of 195 nations now have an open blueprint</p>
+        <p class="pnfb-count"><b id="pnfbCount">195</b> of 195 nations now have an open blueprint</p>
       </div>
       <a class="pnfb-btn" href="https://perfectnations.com/blueprints/">View all blueprints</a>
     </div>
@@ -5158,17 +5188,17 @@ Ground: laterite (red earth). Photographs at full colour, no veil; text sits on 
 })();
 
 (function(){
+  /* v7.7: the count reads the one shared list of open blueprints (window.pnLiveSlugs, read once by the Nations Menu
+     or the planet after the page has loaded), never pages/manifest.json a second time during the load */
   var el = document.getElementById('pnfbCount');
-  if (!el || !window.fetch) { return; }
-  fetch('https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/pages/manifest.json', { cache: 'no-cache' })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){
-      if (!d || !d.pages) { return; }
-      var n = 0;
-      Object.keys(d.pages).forEach(function(k){ if (/^pn-bp-[a-z-]+$/.test(k)) { n++; } });
-      if (n > 0) { el.textContent = String(n); }
-    })
-    .catch(function(){});
+  if (!el) { return; }
+  function go(){
+    var p = window.pnLiveSlugs;
+    if (!p || !p.then) { return; }
+    p.then(function(s){ if (s && s.length > 0) { el.textContent = String(s.length); } })['catch'](function(){});
+  }
+  function idle(){ window.setTimeout(go, 3000); }
+  if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
 })();
 (function(){
   var row = document.querySelector('#pn-featured .pnfb-us');
