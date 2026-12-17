@@ -2,7 +2,7 @@
 // country (required), their title and organization (optional), and accept the Community Rules.
 import React, { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../lib/theme';
@@ -13,7 +13,10 @@ import { nations } from '../lib/data';
 import { TierLines } from '../components/TierLines';
 
 export default function SignIn() {
+  const params = useLocalSearchParams<{ as?: string }>();
   const [mode, setMode] = useState<'join' | 'in'>('join');
+  // v17 Dec 2026: join as a member, or as a member who then asks to become a Co-Designer
+  const [asCo, setAsCo] = useState(params.as === 'co');
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
   const [org, setOrg] = useState('');
@@ -37,7 +40,7 @@ export default function SignIn() {
   const go = async () => {
     setBusy(true);
     if (mode === 'join') {
-      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim(), title: title.trim(), organization: org.trim(), city: city.trim(), country: exact ?? country.trim() }, emailRedirectTo: Platform.OS === 'web' ? window.location.origin + window.location.pathname.replace(/sign-in\/?$/, '') : Linking.createURL('/') } });
+      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password: pw, options: { data: { display_name: name.trim(), title: title.trim(), organization: org.trim(), city: city.trim(), country: exact ?? country.trim(), wants_co_designer: asCo }, emailRedirectTo: Platform.OS === 'web' ? window.location.origin + window.location.pathname.replace(/sign-in\/?$/, '') : Linking.createURL('/') } });
       setBusy(false);
       if (error) return notice('Could not join', error.message);
       if (data.session) {
@@ -58,7 +61,7 @@ export default function SignIn() {
     return (
       <View style={{ padding: 24, gap: 12 }}>
         <Text style={st.h}>Check your email</Text>
-        <Text style={st.l}>A link to confirm {email.trim()} is on its way. Open it on this phone, then sign in here.</Text>
+        <Text style={st.l}>A link to confirm {email.trim()} is on its way. Open it on this phone, then sign in here.{asCo ? ' After you sign in, the app opens your request to become a Co-Designer.' : ''}</Text>
         <Btn label="Sign in" onPress={() => { setSent(false); setMode('in'); }} />
       </View>
     );
@@ -76,6 +79,18 @@ export default function SignIn() {
       </View>
       {mode === 'join' ? (
         <>
+          <Text style={st.asK}>Join as</Text>
+          <View style={st.asRow}>
+            <Pressable onPress={() => setAsCo(false)} style={[st.as, !asCo && st.asOn]}>
+              <Text style={[st.asH, !asCo && st.asHOn]}>A member</Text>
+              <Text style={[st.asL, !asCo && st.asLOn]}>Free, at once</Text>
+            </Pressable>
+            <Pressable onPress={() => setAsCo(true)} style={[st.as, asCo && st.asOn]}>
+              <Text style={[st.asH, asCo && st.asHOn]}>A Co-Designer</Text>
+              <Text style={[st.asL, asCo && st.asLOn]}>Join, then ask</Text>
+            </Pressable>
+          </View>
+          {asCo ? <Text style={st.small2}>You join free as a member first. Once you are in, the app asks who you are and why you want to co-design, and Perfect Nations replies in the app and by email.</Text> : null}
           <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} />
           <TextInput value={title} onChangeText={setTitle} placeholder="Title (optional), for example Director of Debt" placeholderTextColor={C.muted} style={st.input} autoComplete="organization-title" maxLength={120} />
           <TextInput value={org} onChangeText={setOrg} placeholder="Organization (optional)" placeholderTextColor={C.muted} style={st.input} autoComplete="organization" maxLength={120} />
@@ -110,6 +125,14 @@ export default function SignIn() {
 }
 
 const st = StyleSheet.create({
+  asK: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  asRow: { flexDirection: 'row', gap: 10 },
+  as: { flex: 1, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper },
+  asOn: { backgroundColor: C.earth, borderColor: C.earth },
+  asH: { fontFamily: F.head, fontSize: 18, color: C.earth },
+  asHOn: { color: C.gold },
+  asL: { fontFamily: F.body, fontSize: 13.5, color: C.muted, marginTop: 2 },
+  asLOn: { color: 'rgba(244,236,216,0.85)' },
   k: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.8, textTransform: 'uppercase', color: C.terracotta },
   h: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.earth },
   lead: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: C.ink, marginTop: -4 },

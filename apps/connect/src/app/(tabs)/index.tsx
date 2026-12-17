@@ -4,6 +4,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
@@ -23,7 +24,18 @@ import { GoldLine } from '../../components/GoldLine';
 type Row = { key: string; w: Wire; how?: string };
 
 export default function Feed() {
-  const { session } = useAuth();
+  const { session, me } = useAuth();
+  // a new member who joined as a Co-Designer is taken once to the request, after the first sign-in (17 Dec 2026)
+  useEffect(() => {
+    const u = session?.user;
+    if (!u || !u.user_metadata?.wants_co_designer || me?.is_co_designer) return;
+    const key = 'pn-co-prompted-' + u.id;
+    AsyncStorage.getItem(key).then((v) => {
+      if (v) return;
+      AsyncStorage.setItem(key, '1').catch(() => {});
+      router.push('/co-designer');
+    }).catch(() => {});
+  }, [session, me?.is_co_designer]);
   const { lang, setLang } = useLang();
   const t = useT();
   const [texts, setTexts] = useState<Record<string, DealText>>({});
@@ -143,7 +155,11 @@ export default function Feed() {
           <Text style={st.heroK}>{t('The deal flow of development finance')}</Text>
           <Text style={st.heroH}>{t('Every new deal for the nations, and the people who make them.')}</Text>
           <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
-          <Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
+          <View style={st.joinRow}>
+            <Btn label={t('Join as a member, free')} onPress={() => router.push('/sign-in')} />
+            <Btn kind="gline" label={t('Become a Co-Designer')} onPress={() => router.push('/co-designer')} />
+          </View>
+          <Text style={st.heroS}>{t('Co-Designers are members approved by Perfect Nations to design deals with each nation. Join free, then ask, saying why you want to co-design.')}</Text>
         </View>
       ) : null}
       {!session ? <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} /> : null}
@@ -220,6 +236,8 @@ const st = StyleSheet.create({
   mode: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 42, borderRadius: 21, borderWidth: 1.5, borderColor: C.earth, backgroundColor: C.paper },
   modeOn: { backgroundColor: C.earth },
   modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth },
+  joinRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
+  heroS: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: 'rgba(244,236,216,0.82)', marginTop: 10, maxWidth: 560 },
   modeLine: { fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
   disclaim: { fontFamily: F.body, fontSize: 12, lineHeight: 16, color: C.muted, paddingHorizontal: 14, paddingTop: 4, opacity: 0.85 },
   seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },

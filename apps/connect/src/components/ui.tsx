@@ -57,11 +57,11 @@ export function StdChip({ s: std, on = true, onPress, small }: { s: string; on?:
   );
 }
 
-export function Btn({ label, onPress, kind = 'gold', disabled, style, small }: { label: string; onPress?: () => void; kind?: 'gold' | 'line' | 'earth' | 'danger'; disabled?: boolean; style?: ViewStyle; small?: boolean }) {
+export function Btn({ label, onPress, kind = 'gold', disabled, style, small }: { label: string; onPress?: () => void; kind?: 'gold' | 'line' | 'earth' | 'danger' | 'gline'; disabled?: boolean; style?: ViewStyle; small?: boolean }) {
   const bg = kind === 'gold' ? C.gold : kind === 'earth' ? C.earth : kind === 'danger' ? C.danger : 'transparent';
-  const fg = kind === 'gold' ? C.depth : kind === 'line' ? C.earth : C.paper;
+  const fg = kind === 'gold' ? C.depth : kind === 'line' ? C.earth : kind === 'gline' ? C.gold : C.paper;
   return (
-    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [s.btn, small && s.btnSmall, { backgroundColor: bg, borderColor: kind === 'line' ? C.earth : bg, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }, style]}>
+    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [s.btn, small && s.btnSmall, { backgroundColor: bg, borderColor: kind === 'line' ? C.earth : kind === 'gline' ? C.gold : bg, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }, style]}>
       <Text style={[s.btnT, small && { fontSize: 14 }, { color: fg }]}>{label}</Text>
     </Pressable>
   );

@@ -11,6 +11,28 @@ export const TIERS: [string, string, string][] = [
   ['ribbon-outline', 'Co-Designers', 'Co-Designers, by invitation or approval, carry the gold badge, meet officials in each nation’s private room and download the data.'],
 ];
 
+// How to become a Co-Designer, in three steps, and the ways members describe themselves when they ask
+// (Preeti Sinha, 17 Dec 2026: "a little explanation how you would join as a co-designer" and "one way for people to
+// explain why they would want to be a co-designer").
+export const CO_STEPS: string[] = [
+  'Join Perfect Nations, free, as a member.',
+  'Ask to become a Co-Designer, and tell Perfect Nations in a few lines why you want to co-design.',
+  'Perfect Nations reads every request and replies in the app and by email. A Co-Designer can also invite you.',
+];
+export const CO_ROLES: string[] = [
+  'Government or public official',
+  'Investor, banker or funder',
+  'Development institution',
+  'Researcher or adviser',
+  'Entrepreneur or innovator',
+  'Other',
+];
+export const CO_PROMPTS: string[] = [
+  'The deal, reform or fund you want to help design',
+  'What you bring: expertise, capital, data or a network',
+  'The nation or BASE standard you care about most',
+];
+
 export type CoRequest = {
   id: number; member_id: string; invited_by: string | null; note: string | null; status: string; created_at: string;
   member?: { id: string; display_name: string; headline: string | null; institution: string | null; avatar_path: string | null; is_co_designer: boolean } | null;
