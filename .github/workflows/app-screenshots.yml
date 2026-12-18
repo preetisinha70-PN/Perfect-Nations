@@ -1,8 +1,12 @@
 # Perfect Nations - store screenshots of the app (18 Dec 2026).
 # Opens app.perfectnations.com as a visitor at the sizes Google Play and the App Store ask for, and commits the raw
-# screens to the branch app-store-screenshots (tools/app_screenshots.mjs). Run from Actions > app-screenshots.
+# screens to the branch app-store-screenshots (tools/app_screenshots.mjs). Run from Actions > app-screenshots, or by
+# changing the script on the app branch.
 name: app-screenshots
 on:
+  push:
+    branches: [app-connect-2026-12-15]
+    paths: ['tools/app_screenshots.mjs', '.github/workflows/app-screenshots.yml']
   workflow_dispatch:
     inputs:
       nation:
@@ -34,7 +38,7 @@ jobs:
       - name: Take the screens
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
-          NATION: ${{ inputs.nation }}
+          NATION: ${{ inputs.nation || 'ghana' }}
           OUT_DIR: ${{ runner.temp }}/shots
         run: |
           cp tools/app_screenshots.mjs "$RUNNER_TEMP/pw/"
