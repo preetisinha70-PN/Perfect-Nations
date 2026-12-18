@@ -56,6 +56,8 @@ jobs:
         working-directory: apps/connect/android
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
 
+      # The release tag points at main: GitHub refuses (HTTP 403) a tag made by this workflow's token on an app-branch
+      # commit that changes workflow files (18 Dec 2026). The notes still name the commit the APK was built from.
       - name: Publish it on the android-test release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,6 +66,6 @@ jobs:
           ls -la perfect-nations-test.apk
           sha256sum perfect-nations-test.apk
           gh release delete android-test --cleanup-tag --yes || true
-          gh release create android-test perfect-nations-test.apk --prerelease --target "${{ github.sha }}" \
+          gh release create android-test perfect-nations-test.apk --prerelease --target main \
             --title "Perfect Nations app for Android, test build ${{ github.run_number }}" \
             --notes "A test build of the Perfect Nations app for Android phones (64-bit), built from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Install: open this page on the phone, tap perfect-nations-test.apk, then Open, and allow Chrome to install apps if Android asks. Each new build installs over the last one."

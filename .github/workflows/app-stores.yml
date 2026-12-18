@@ -114,7 +114,7 @@ jobs:
           ls -la perfect-nations.aab
           v=$(node -e "const b=require('./build.json')[0]; console.log(b.appVersion+' ('+b.appBuildVersion+')')")
           gh release delete play-bundle --cleanup-tag --yes || true
-          gh release create play-bundle perfect-nations.aab --prerelease --target "$(git rev-parse HEAD)" \
+          gh release create play-bundle perfect-nations.aab --prerelease --target main \
             --title "Perfect Nations for Google Play, version $v" \
             --notes "The Android App Bundle for Google Play, signed with the upload key that Expo keeps for Perfect Nations. Upload it in Play Console > Test and release > Testing > Internal testing > Create new release."
 
