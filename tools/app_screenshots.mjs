@@ -42,7 +42,8 @@ async function main() {
   for (const [name, dev] of Object.entries(DEVICES)) {
     const dir = path.join(OUT, name);
     fs.mkdirSync(dir, { recursive: true });
-    const ctx = await browser.newContext({ ...dev, locale: 'en-US', colorScheme: 'light' });
+    const { width, height, ...rest } = dev;
+    const ctx = await browser.newContext({ viewport: { width, height }, ...rest, locale: 'en-US', colorScheme: 'light' });
     const page = await ctx.newPage();
     const shot = async (n, label) => {
       const file = path.join(dir, `${String(n).padStart(2, '0')}-${label}.png`);
