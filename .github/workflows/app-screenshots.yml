@@ -1,0 +1,50 @@
+# Perfect Nations - store screenshots of the app (18 Dec 2026).
+# Opens app.perfectnations.com as a visitor at the sizes Google Play and the App Store ask for, and commits the raw
+# screens to the branch app-store-screenshots (tools/app_screenshots.mjs). Run from Actions > app-screenshots.
+name: app-screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      nation:
+        description: 'Nation page to show (its slug)'
+        required: true
+        default: ghana
+permissions:
+  contents: write
+concurrency:
+  group: app-screenshots
+  cancel-in-progress: true
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm i playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Take the screens
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          NATION: ${{ inputs.nation }}
+          OUT_DIR: ${{ runner.temp }}/shots
+        run: |
+          cp tools/app_screenshots.mjs "$RUNNER_TEMP/pw/"
+          cd "$RUNNER_TEMP/pw" && node app_screenshots.mjs
+      - name: Commit them to app-store-screenshots
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          git init -q -b app-store-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Store screenshots of the app, $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-store-screenshots
