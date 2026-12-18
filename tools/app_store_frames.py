@@ -102,8 +102,9 @@ def frame(raw: pathlib.Path, out: pathlib.Path, caption):
     canvas.paste(border, (sx - 4, y - 4), bmask)
     canvas.paste(small, (sx, y), mask)
     out.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(out)
-    print('framed', out.relative_to(ROOT) if out.is_relative_to(ROOT) else out, canvas.size)
+    out = out.with_suffix('.jpg')
+    canvas.save(out, quality=90, subsampling=0)
+    print('framed', out, canvas.size)
 
 
 def main(src, dst):
