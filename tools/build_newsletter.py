@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.12 (18 Dec 2026): sent by Jetpack, from a WordPress post (post.html, written compact to stay under 65,000 bytes).
+On Jetpack the daily issue leaves the Op-Eds section out ("oped": false): the weekend editions carry the Op-Eds.
+
 v4.11 (17 Dec 2026), Preeti Sinha, President and CEO, of the Educate Girls impact bond (2015-2018) among the day's deals:
 "This is an old deal.. we need to put this in analysis". A Deal Note that carries a Perfect Nations Analysis number
 (its "an") is an Analysis, never one of the day's deals: the builder takes it out of the Wire list and, when the issue
@@ -1115,7 +1118,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.11', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.12', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -1176,8 +1179,23 @@ def build(spec, map_src=None):
              '<body style="margin:0;padding:0;background:%s">'
              '<div style="display:none;max-height:0;overflow:hidden">%s</div><!--APPROVAL-->%s</body></html>'
              % (e(meta['title']), BUTTONDOWN_INLINE, BUTTONDOWN_FIT, PHONE, PAPER, e(spec.get('preheader') or lead['standfirst'][:180]), sheet))
-    post = '<!-- wp:html -->\n%s\n<!-- /wp:html -->' % sheet
+    post = '<!-- wp:html -->\n%s\n<!-- /wp:html -->' % compact(sheet)
     return email, post, meta
+
+
+# v4.12 (18 Dec 2026): the newsletter moved from Buttondown to Jetpack (Preeti Sinha, President and CEO: "Switch
+# newsletter to jetpack thanks"). Jetpack emails the post, and the WordPress connection takes a post body of at most
+# 64 KB, so post.html is written compact: no class attributes (they serve only the phone rules of email.html's style
+# block, which a post does not carry), no border="0" (a table has no border by default), and shorter font stacks.
+POST_LIMIT = 65000
+
+
+def compact(sheet):
+    t = re.sub(r'\s+class="[^"]*"', '', sheet)
+    t = t.replace(' border="0"', '')
+    t = t.replace("font-family:Georgia,'Times New Roman',serif", 'font-family:Georgia,serif')
+    t = t.replace("font-family:'Helvetica Neue',Helvetica,Arial,sans-serif", 'font-family:Helvetica,Arial,sans-serif')
+    return t
 
 
 def approval(email, spec):
@@ -1243,7 +1261,10 @@ def main():
     appr, text = approval(email, spec)
     (out / 'approval.html').write_text(appr, encoding='utf-8')
     (out / 'approval.txt').write_text(text, encoding='utf-8')
-    print('%s: email %d bytes, post %d bytes, %d nations' % (meta['title'], len(email), len(post), len(meta['nations'])))
+    print('%s: email %d bytes, post %d bytes, %d nations' % (meta['title'], len(email), len(post.encode('utf-8')), len(meta['nations'])))
+    if len(post.encode('utf-8')) > POST_LIMIT:
+        print('post: %d bytes, over the %d the WordPress connection takes; leave out the last Wire deal and build again'
+              % (len(post.encode('utf-8')), POST_LIMIT))
 
 
 if __name__ == '__main__':
