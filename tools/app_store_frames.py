@@ -17,12 +17,12 @@ IVORY, GOLD = (244, 236, 216), (227, 194, 88)
 
 # Screen file stem -> (headline, the word to set in gold, a short line under it)
 CAPTIONS = {
-    'deals': ('Every development deal, as it happens', 'deal,', 'New issuances with their term sheets'),
-    'deal': ('The term sheet and the analysis', 'analysis', 'Read any deal in English, French or Spanish'),
-    'every-deal': ('Every deal of 195 nations', '195', 'The capital instruments registers since 2006'),
-    'nations': ('Follow the nations you work on', 'nations', 'Their deals and news first'),
-    'nation': ('Each nation in its own language', 'language', 'Deals, news and the nation\u2019s community'),
-    'join': ('Join the Community, free', 'free', 'Officials, bankers, investors and students'),
+    'deals': ('Every development deal,\nas it happens', 'deal,', 'New issuances with their term sheets'),
+    'deal': ('The term sheet\nand the analysis', 'analysis', 'Read any deal in English, French or Spanish'),
+    'every-deal': ('Every deal of\n195 nations', '195', 'The capital instruments registers since 2006'),
+    'nations': ('Follow the nations\nyou work on', 'nations', 'Their deals and news first'),
+    'nation': ('Each nation in\nits own language', 'language', 'Deals, news and the nation\u2019s community'),
+    'join': ('Join the\nCommunity, free', 'free', 'Officials, bankers, investors and students'),
 }
 
 
@@ -67,8 +67,13 @@ def frame(raw: pathlib.Path, out: pathlib.Path, caption):
     bf = ImageFont.truetype(str(BODY), int(head_size * 0.42))
     title, gold_word, line = caption
     margin = int(W * 0.07)
+    lines = title.split('\n')
+    while max(d.textlength(ln, font=hf) for ln in lines) > W - 2 * margin:
+        head_size -= 4
+        hf = ImageFont.truetype(str(HEAD), head_size)
+    bf = ImageFont.truetype(str(BODY), int(head_size * 0.42))
     y = int(H * 0.045)
-    for ln in wrap(d, title, hf, W - 2 * margin):
+    for ln in lines:
         x = (W - d.textlength(ln, font=hf)) / 2
         for i, word in enumerate(ln.split(' ')):
             col = GOLD if word == gold_word else IVORY

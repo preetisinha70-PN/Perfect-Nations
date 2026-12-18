@@ -64,7 +64,15 @@ async function main() {
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
     await settle(page);
     const every = page.getByText(/^Every deal/).first();
-    if (await every.count()) { await every.click(); await settle(page); await shot(3, 'every-deal'); }
+    if (await every.count()) {
+      await every.click();
+      await settle(page);
+      // Scroll the list so the deals of the registers show, not only the heading.
+      await page.mouse.move(dev.width / 2, dev.height * 0.7);
+      await page.mouse.wheel(0, Math.round(dev.height * 0.62));
+      await page.waitForTimeout(2500);
+      await shot(3, 'every-deal');
+    }
     // 4 Nations
     await page.goto(`${BASE}/nations`, { waitUntil: 'domcontentloaded' });
     await settle(page);
