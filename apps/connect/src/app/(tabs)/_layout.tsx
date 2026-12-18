@@ -1,4 +1,4 @@
-// The bottom bar: Deals, Nations, Post, Messages, You.
+// The bottom bar: Deals, Community, Post, Nations, Courses, Messages (You is reached from the header).
 import React from 'react';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -49,6 +49,7 @@ export default function TabsLayout() {
         listeners={{ tabPress: (e) => { e.preventDefault(); router.push(session ? '/compose' : '/sign-in'); } }}
       />
       <Tabs.Screen name="nations" options={{ title: 'Nations', tabBarIcon: ({ color, size }) => <Ionicons name="earth" size={size} color={color as string} /> }} />
+      <Tabs.Screen name="courses" options={{ title: 'Courses', tabBarIcon: ({ color, size }) => <Ionicons name="school" size={size} color={color as string} /> }} />
       <Tabs.Screen name="messages" options={{ title: 'Messages', tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles" size={size} color={color as string} /> }} />
       <Tabs.Screen name="me" options={{ title: 'You', href: null }} />
     </Tabs>
