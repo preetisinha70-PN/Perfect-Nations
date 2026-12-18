@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -2833,6 +2833,34 @@
       "title": "Perfect Kuwait · Perfect Nations Design Studio (root pn-dr-kuwait): the capital already committed (4 lines), the Living Line (7 standards, priced), the asset ledger (43 lines) and the PN Pipeline (1 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-kuwait.sealed.json, members set dr-kuwait). Built by tools/build_data_room.py from data/kuwait.json and the locked private input (data/vault/private/kuwait.json.enc).",
       "url": "https://perfectnations.com/blueprints/kuwait/data-room/",
       "virtual": true
+    },
+    "pn-dr-kyrgyzstan": {
+      "file": "pages/data-room-kyrgyzstan.html",
+      "version": "1.9",
+      "title": "Perfect Kyrgyzstan · Perfect Nations Design Studio (root pn-dr-kyrgyzstan): the capital already committed (27 lines), the Living Line (7 standards, priced), the asset ledger (47 lines) and the PN Pipeline (24 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-kyrgyzstan.sealed.json, members set dr-kyrgyzstan). Built by tools/build_data_room.py from data/kyrgyzstan.json and the locked private input (data/vault/private/kyrgyzstan.json.enc).",
+      "url": "https://perfectnations.com/blueprints/kyrgyzstan/data-room/",
+      "virtual": true
+    },
+    "pn-dr-laos": {
+      "file": "pages/data-room-laos.html",
+      "version": "1.9",
+      "title": "Perfect Laos · Perfect Nations Design Studio (root pn-dr-laos): the capital already committed (20 lines), the Living Line (7 standards, priced), the asset ledger (55 lines) and the PN Pipeline (15 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-laos.sealed.json, members set dr-laos). Built by tools/build_data_room.py from data/laos.json and the locked private input (data/vault/private/laos.json.enc).",
+      "url": "https://perfectnations.com/blueprints/laos/data-room/",
+      "virtual": true
+    },
+    "pn-dr-latvia": {
+      "file": "pages/data-room-latvia.html",
+      "version": "1.9",
+      "title": "Perfect Latvia · Perfect Nations Design Studio (root pn-dr-latvia): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (55 lines) and the PN Pipeline (17 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-latvia.sealed.json, members set dr-latvia). Built by tools/build_data_room.py from data/latvia.json and the locked private input (data/vault/private/latvia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/latvia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-lebanon": {
+      "file": "pages/data-room-lebanon.html",
+      "version": "1.9",
+      "title": "Perfect Lebanon · Perfect Nations Design Studio (root pn-dr-lebanon): the capital already committed (14 lines), the Living Line (7 standards, priced), the asset ledger (54 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-lebanon.sealed.json, members set dr-lebanon). Built by tools/build_data_room.py from data/lebanon.json and the locked private input (data/vault/private/lebanon.json.enc).",
+      "url": "https://perfectnations.com/blueprints/lebanon/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -4278,6 +4306,66 @@
         6
       ],
       "about": "The whole of Perfect Kuwait. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-kyrgyzstan": {
+      "file": "data/vault/dr-kyrgyzstan.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Kyrgyzstan. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-laos": {
+      "file": "data/vault/dr-laos.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Laos. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-latvia": {
+      "file": "data/vault/dr-latvia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Latvia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-lebanon": {
+      "file": "data/vault/dr-lebanon.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Lebanon. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
