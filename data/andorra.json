@@ -1,7 +1,7 @@
 {
   "nation": "Andorra",
   "page_version": "1.0",
-  "updated": "2026-12-06",
+  "updated": "2026-12-18",
   "steward": {
     "name": "Montserrat Riba",
     "role": "Nation Steward of Andorra"
@@ -62,7 +62,7 @@
         "status": "Issued",
         "tone": "active",
         "name": "Sustainable notes, three-year (2026)",
-        "detail": "Govern d’Andorra · announced 30 September 2026 · three-year term · coupon 3.87% · under the €1.2 billion programme of 23 September 2026",
+        "detail": "Govern d’Andorra · Decret 386/2026 of 30 September 2026 · announced 30 September 2026 · three-year term · coupon 3.87% · under the €1.2 billion programme of 23 September 2026 (Decret 375/2026)",
         "amount": "€500M",
         "money": true,
         "note": "Demand of €1,292 million, 2.58 times the amount issued, from 57 investors in 16 countries",
@@ -280,6 +280,13 @@
         "text": "An Andorran NGO founded in 2011 that runs charity shops in La Massana, Escaldes-Engordany and Sant Julià de Lòria, selling donated goods, giving work to people who find it hard to join the job market through an agreement with Agentas, and supporting organisations that do social work, mainly in Andorra.",
         "source": "MoraBanc, 2026",
         "url": "https://www.morabanc.ad/en/individuals/accounts-and-cards/solidarity-cards/"
+      },
+      {
+        "standard": "Health",
+        "name": "Creu Roja Andorrana",
+        "text": "The Andorran Red Cross runs a telecare service that reached 774 users by the end of 2025, 41.76% more than in 2020: home units for 711 people, geolocated watches for 63 active seniors and a fall-detection add-on used by more than 250.",
+        "source": "Alto, 2026",
+        "url": "https://www.alto.ad/health/2026/03/andorra-red-cross-telecare-774-users-growth"
       }
     ]
   },
@@ -324,10 +331,10 @@
     },
     {
       "name": "Education",
-      "value": 93.4,
-      "display": "93.4",
-      "note": "93.4% of young people complete lower secondary school",
-      "source": "World Bank, 2024",
+      "value": 94.8,
+      "display": "94.8",
+      "note": "94.8% of young people complete lower secondary school",
+      "source": "World Bank, 2025",
       "url": "https://data.worldbank.org/indicator/SE.SEC.CMPT.LO.ZS?locations=AD"
     },
     {
@@ -418,7 +425,7 @@
   ],
   "dispatches": [],
   "checked": "2026-12-17T04:24Z",
-  "reviewed": "2026-12-06T08:34Z",
+  "reviewed": "2026-12-18T09:11Z",
   "symbols": [
     {
       "kicker": "The national flag",
@@ -457,6 +464,43 @@
       "mark": "8"
     }
   ],
+  "ratings": {
+    "about": "Sovereign credit ratings of Andorra, long term, as the Government of Andorra published them (govern.ad: the Government’s releases and the Ministry of Finance’s page “Ràting del país”). Shown at the top of the Andorra Data Room (tools/build_data_room.py). The President and CEO, 3 Dec 2026: “Add the sovereign ratings from all 3 rating agencies on the top of the data room.”",
+    "checked": "2026-12-18",
+    "items": [
+      {
+        "agency": "Fitch Ratings",
+        "rating": "A−",
+        "outlook": "Stable",
+        "scale": "Long-term sovereign credit rating",
+        "action": "Maintained",
+        "date": "2026-09-18",
+        "source": "Govern d’Andorra, release of 18 September 2026",
+        "url": "https://www.govern.ad/ca/w/fitch-mante-la-qualificacio-d-andorra-en-a-amb-perspectiva-estable-i-destaca-el-reforc-de-la-liquiditat-amb-l-eurep"
+      },
+      {
+        "agency": "Moody’s Ratings",
+        "rating": "Baa1",
+        "outlook": "Positive",
+        "scale": "Sovereign rating",
+        "action": "Confirmed",
+        "date": "2026-07-09",
+        "source": "Govern d’Andorra, release of 9 July 2026",
+        "url": "https://www.govern.ad/ca/w/moody-s-referma-la-solidesa-financera-d-andorra-i-mant%C3%A9-la-qualificaci%C3%B3-baa1-amb-perspectiva-positiva"
+      },
+      {
+        "agency": "S&P Global Ratings",
+        "rating": "A",
+        "outlook": "Stable",
+        "scale": "Long-term sovereign credit rating; short-term A-1",
+        "action": "Raised from A−",
+        "date": "2026-11-09",
+        "source": "Govern d’Andorra, release of 9 November 2026",
+        "url": "https://www.govern.ad/ca/w/standard-poor-s-eleva-la-qualificacio-d-andorra-a-a-destacant-la-fortalesa-economica-la-disciplina-fiscal-i-el-reforc-de-l-estabilitat-financera-del-principat"
+      }
+    ],
+    "note": "Dates are those of the Government of Andorra’s releases. The Ministry of Finance’s page “Ràting del país” records Fitch Ratings at A−, short-term F2, stable, maintained in September 2026, and Moody’s at Baa1, positive, confirmed in July 2026. Investment grade begins at BBB− at Fitch and S&P, and at Baa3 at Moody’s."
+  },
   "brief": {
     "about": "The Andorra Blueprint in brief, carried in the Letter as its blueprint panel (v16.13). Preeti Sinha, Founder, 3 Dec 2026: “build up all the other 195 blueprints to the standard of the Barbados blueprint. Start alphabetically.”",
     "eyebrow": "The Andorra Blueprint · In brief",
