@@ -1,0 +1,132 @@
+# Perfect Nations - the app for Google Play and the App Store (18 Dec 2026).
+# Builds apps/connect for the stores in Expo's cloud (EAS Build), which also keeps the signing keys, so no key ever
+# sits in this repository or passes through anyone's hands.
+#
+# Run it from GitHub > Actions > app-stores > Run workflow (it works from the GitHub app on a phone too).
+#   platform  android (the bundle for Google Play) or ios (the build for TestFlight and the App Store)
+#   submit    yes = also send the build to the store (Google Play internal testing, or TestFlight)
+#   ref       the branch of the app (the app is built on app-connect-2026-12-15; this file lives on main so the
+#             Run workflow button appears)
+#
+# Needs these repository secrets (GitHub > Settings > Secrets and variables > Actions), added by the owner only:
+#   EXPO_TOKEN                        always: an access token from expo.dev > Account settings > Access tokens
+#   GOOGLE_PLAY_SERVICE_ACCOUNT_JSON  for submit on Android: the JSON key of a Google Cloud service account
+#                                     invited to the Play Console app as a user with release rights
+#   ASC_API_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID, APPLE_TEAM_ID
+#                                     for iOS: an App Store Connect team API key (Admin) and the Apple team ID
+#
+# The Android bundle (.aab) of each run is also attached to the release "play-bundle", so the very first upload
+# to Google Play (which Google requires to be made by hand in Play Console) is one download away.
+name: app-stores
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'android or ios'
+        required: true
+        default: android
+        type: choice
+        options: [android, ios]
+      submit:
+        description: 'Also send it to the store (Google Play internal testing or TestFlight)'
+        required: true
+        default: 'no'
+        type: choice
+        options: ['no', 'yes']
+      ref:
+        description: 'Branch of the app to build'
+        required: true
+        default: app-connect-2026-12-15
+permissions:
+  contents: write
+concurrency:
+  group: app-stores-${{ inputs.platform }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: apps/connect
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_NO_TELEMETRY: 1
+      CI: 1
+    steps:
+      - name: Check the Expo token
+        working-directory: .
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the repository secret EXPO_TOKEN first (expo.dev > Account settings > Access tokens)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/connect/package-lock.json
+
+      - name: Install the app's packages
+        run: npm ci
+
+      - name: Link the app to its Expo project (creates it on the first run)
+        run: |
+          npx --yes eas-cli@latest whoami
+          npx --yes eas-cli@latest init --non-interactive --force
+          node -e "const c=require('./app.json').expo; console.log('Expo project', c.owner||'', c.slug, c.extra&&c.extra.eas&&c.extra.eas.projectId)"
+
+      - name: Apple keys for iOS
+        if: inputs.platform == 'ios'
+        env:
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          if [ -z "$ASC_API_KEY_P8" ] || [ -z "${{ secrets.ASC_KEY_ID }}" ] || [ -z "${{ secrets.ASC_ISSUER_ID }}" ] || [ -z "${{ secrets.APPLE_TEAM_ID }}" ]; then
+            echo "::error::For iOS, add ASC_API_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID as repository secrets."
+            exit 1
+          fi
+          printf '%s' "$ASC_API_KEY_P8" > "$RUNNER_TEMP/asc-key.p8"
+          {
+            echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc-key.p8"
+            echo "EXPO_ASC_KEY_ID=${{ secrets.ASC_KEY_ID }}"
+            echo "EXPO_ASC_ISSUER_ID=${{ secrets.ASC_ISSUER_ID }}"
+            echo "EXPO_APPLE_TEAM_ID=${{ secrets.APPLE_TEAM_ID }}"
+            echo "EXPO_APPLE_TEAM_TYPE=COMPANY_OR_ORGANIZATION"
+          } >> "$GITHUB_ENV"
+
+      - name: Build in Expo's cloud
+        run: |
+          npx --yes eas-cli@latest build --platform ${{ inputs.platform }} --profile production --non-interactive --wait --json > build.json
+          node -e "const b=require('./build.json')[0]; console.log(b.platform, b.status, 'version', b.appVersion, 'build', b.appBuildVersion); console.log(b.artifacts && b.artifacts.buildUrl)"
+
+      - name: Attach the Android bundle to the release play-bundle
+        if: inputs.platform == 'android'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(node -e "console.log(require('./build.json')[0].artifacts.buildUrl)")
+          curl -fsSL "$url" -o perfect-nations.aab
+          ls -la perfect-nations.aab
+          v=$(node -e "const b=require('./build.json')[0]; console.log(b.appVersion+' ('+b.appBuildVersion+')')")
+          gh release delete play-bundle --cleanup-tag --yes || true
+          gh release create play-bundle perfect-nations.aab --prerelease --target "$(git rev-parse HEAD)" \
+            --title "Perfect Nations for Google Play, version $v" \
+            --notes "The Android App Bundle for Google Play, signed with the upload key that Expo keeps for Perfect Nations. Upload it in Play Console > Test and release > Testing > Internal testing > Create new release."
+
+      - name: Send it to the store
+        if: inputs.submit == 'yes'
+        env:
+          PLAY_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          id=$(node -e "console.log(require('./build.json')[0].id)")
+          if [ "${{ inputs.platform }}" = "android" ]; then
+            if [ -z "$PLAY_JSON" ]; then echo "::error::Add the secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON to send builds to Google Play."; exit 1; fi
+            printf '%s' "$PLAY_JSON" > play-service-account.json
+          fi
+          npx --yes eas-cli@latest submit --platform ${{ inputs.platform }} --profile production --id "$id" --non-interactive --wait
+          rm -f play-service-account.json

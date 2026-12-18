@@ -1,7 +1,39 @@
 // What a member can do to an item: like, report, block, delete.
 import { Platform, Alert } from 'react-native';
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { supabase } from './supabase';
+
+// The legal pages the App Store and Google Play require, kept on the app's own web address.
+export const LEGAL = {
+  privacy: 'https://app.perfectnations.com/privacy/',
+  terms: 'https://app.perfectnations.com/terms/',
+  deleteAccount: 'https://app.perfectnations.com/delete-account/',
+} as const;
+
+export function openLegal(page: keyof typeof LEGAL) {
+  if (Platform.OS === 'web') { (globalThis as { open?: (u: string, t: string) => void }).open?.(LEGAL[page], '_blank'); return; }
+  WebBrowser.openBrowserAsync(LEGAL[page]);
+}
+
+// Before an account is deleted, its photo and story files go too (the database cannot delete storage files itself).
+export async function removeMyFiles(uid: string) {
+  const bucket = supabase.storage.from('post-photos');
+  const paths = new Set<string>();
+  const [ph, sto] = await Promise.all([
+    supabase.from('post_photos').select('path').eq('author_id', uid),
+    supabase.from('stories').select('path').eq('author_id', uid),
+  ]);
+  for (const r of [...(ph.data ?? []), ...(sto.data ?? [])] as { path: string }[]) paths.add(r.path);
+  const { data: top } = await bucket.list(uid, { limit: 1000 });
+  for (const f of top ?? []) {
+    if (f.id) { paths.add(`${uid}/${f.name}`); continue; }
+    const { data: inner } = await bucket.list(`${uid}/${f.name}`, { limit: 1000 });
+    for (const g of inner ?? []) if (g.id) paths.add(`${uid}/${f.name}/${g.name}`);
+  }
+  const all = [...paths];
+  for (let i = 0; i < all.length; i += 100) await bucket.remove(all.slice(i, i + 100));
+}
 
 export function notice(title: string, line?: string) {
   if (Platform.OS === 'web') { (globalThis as { alert?: (m: string) => void }).alert?.(line ? `${title}\n\n${line}` : title); return; }

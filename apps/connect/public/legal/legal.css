@@ -1,0 +1,32 @@
+/* Perfect Nations - the legal pages of the app (privacy, terms, account deletion), 18 Dec 2026.
+   Served at app.perfectnations.com/privacy/, /terms/ and /delete-account/ (the addresses given to Apple and Google). */
+@font-face{font-family:"PN Head";font-weight:700;font-display:swap;src:url(/legal/BarlowCondensed_700Bold.ttf) format("truetype")}
+@font-face{font-family:"PN Body";font-weight:400;font-display:swap;src:url(/legal/BarlowSemiCondensed_400Regular.ttf) format("truetype")}
+@font-face{font-family:"PN Body";font-weight:600;font-display:swap;src:url(/legal/BarlowSemiCondensed_600SemiBold.ttf) format("truetype")}
+:root{--earth:#0B3D45;--depth:#082A30;--ivory:#F4ECD8;--paper:#FFFCF2;--gold:#E3C258;--gold-deep:#7E5A0C;--ink:#10262B;--muted:#53676B;--line:rgba(11,61,69,.14)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.55 "PN Body","Helvetica Neue",Arial,sans-serif}
+a{color:var(--earth);text-decoration-color:var(--gold);text-underline-offset:3px}
+.pnl-top{background:radial-gradient(120% 140% at 50% 0,#15606B 0,var(--earth) 55%,var(--depth) 100%);color:var(--ivory);padding:22px 18px 26px;text-align:center}
+.pnl-top img{width:72px;height:72px;display:block;margin:0 auto 6px}
+.pnl-brand{font:700 15px/1 "PN Head",sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:0}
+.pnl-top h1{font:700 clamp(34px,8vw,48px)/1.05 "PN Head",sans-serif;margin:8px 0 6px;letter-spacing:.5px}
+.pnl-date{margin:0;color:rgba(244,236,216,.85);font-size:15px}
+.pnl-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pnl-nav a{color:var(--ivory);text-decoration:none;border:1px solid rgba(227,194,88,.55);border-radius:999px;padding:5px 12px;font:600 14px/1.2 "PN Body",sans-serif}
+.pnl-nav a[aria-current]{background:var(--gold);color:var(--depth);border-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:18px 18px 8px}
+.pnl-lead{font-size:18.5px;line-height:1.5;margin:6px 0 14px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+h2{font:700 23px/1.15 "PN Head",sans-serif;color:var(--earth);margin:0 0 6px;letter-spacing:.3px}
+h2 span{color:var(--gold-deep);margin-right:8px}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:22px}
+li{margin:0 0 4px}
+strong{font-weight:600}
+.pnl-box{background:var(--earth);color:var(--ivory);border-color:var(--earth)}
+.pnl-box h2{color:var(--gold)}
+.pnl-box a{color:var(--ivory)}
+footer{max-width:760px;margin:0 auto;padding:6px 18px 28px;color:var(--muted);font-size:14.5px;text-align:center}
+@media (max-width:480px){body{font-size:16px}.pnl-lead{font-size:17px}h2{font-size:21px}section{padding:12px 13px}}

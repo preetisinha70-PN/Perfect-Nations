@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { notice } from '../../lib/actions';
+import { notice, openLegal, removeMyFiles } from '../../lib/actions';
 import { Avatar, Btn, Empty, Sheet } from '../../components/ui';
 import { Badges } from '../../components/Badges';
 import { PhotoGrid } from '../../components/Photos';
@@ -38,7 +38,7 @@ export default function Me() {
     })();
   }, [session]));
 
-  if (!session) return <Empty title="Your Perfect Nations" line="Join to follow nations, discuss deals in the Community and connect with the people behind the deals." action={<Btn label="Join or sign in" onPress={() => router.push('/sign-in')} />} />;
+  if (!session) return <Empty title="Your Perfect Nations" line="Join to follow nations, discuss deals in the Community and connect with the people behind the deals." action={<View style={{ alignItems: 'center', gap: 12 }}><Btn label="Join or sign in" onPress={() => router.push('/sign-in')} /><Text style={st.legal}><Text onPress={() => openLegal('privacy')}>Privacy Policy</Text>{'  ·  '}<Text onPress={() => openLegal('terms')}>Terms of Use</Text></Text></View>} />;
   const paused = standing?.posting_blocked_until && new Date(standing.posting_blocked_until) > new Date();
   const row = (icon: keyof typeof Ionicons.glyphMap, label: string, onPress: () => void, badge?: number) => (
     <Pressable style={st.row} onPress={onPress}>
@@ -83,6 +83,8 @@ export default function Me() {
         {row('bookmark-outline', 'Saved posts', () => router.push('/saved'))}
         {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
+        {row('lock-closed-outline', 'Privacy Policy', () => openLegal('privacy'))}
+        {row('document-text-outline', 'Terms of Use', () => openLegal('terms'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
         {me?.is_admin ? row('sunny-outline', 'Question of the Day', () => router.push('/daily-question')) : null}
       </View>
@@ -95,7 +97,7 @@ export default function Me() {
       </View>
       <Sheet open={del} onClose={() => setDel(false)} title="Delete your account?" items={[{
         label: 'Delete my account, posts and messages for good', danger: true,
-        onPress: async () => { const { error } = await supabase.rpc('delete_my_account'); if (error) return notice('Could not delete', error.message); await signOut(); },
+        onPress: async () => { await removeMyFiles(session.user.id).catch(() => undefined); const { error } = await supabase.rpc('delete_my_account'); if (error) return notice('Could not delete', error.message); await signOut(); },
       }]} />
     </ScrollView>
   );
@@ -117,4 +119,5 @@ const st = StyleSheet.create({
   rowT: { flex: 1, fontFamily: F.bodySemi, fontSize: 16, color: C.earth },
   badge: { minWidth: 22, height: 22, borderRadius: 11, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   badgeT: { fontFamily: F.head, fontSize: 12.5, color: C.depth },
+  legal: { fontFamily: F.bodySemi, fontSize: 14, color: C.goldDeep, textDecorationLine: 'underline' },
 });

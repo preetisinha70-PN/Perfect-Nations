@@ -61,3 +61,22 @@ testing only: the Google Play version is signed with its own upload key, made wh
   Hostinger). Supabase's own sender only writes to members of the Supabase team.
 - **Admin**: after Preeti signs up in the app, set `members.is_admin = true` for her account.
 - **Google Play and the App Store**: the organization developer accounts (D-U-N-S Number needed).
+
+## Google Play and the App Store (18 Dec 2026)
+
+- **Identity:** com.perfectnations.app on both stores, version 1.0.0, seller Perfect Nations LLC (D-U-N-S 144788223).
+- **Order decided by Preeti Sinha, 18 Dec 2026:** Google Play first, on the private internal testing track, while the
+  Coming Soon page stays up; Apple after the NY DOL and SEAP approval, because Apple requires the organization's
+  website to be public and working.
+- **Builds:** `.github/workflows/app-stores.yml` (Actions > app-stores > Run workflow) builds in Expo's cloud, which
+  keeps the signing keys. Secrets the owner adds: `EXPO_TOKEN`; later `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`; for iOS
+  `ASC_API_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`. Each Android bundle is attached to the release
+  `play-bundle`. The first Google Play upload is made by hand in Play Console (Google requires it).
+- **Legal pages the stores require**, in `public/` so every web export keeps them: `/privacy/`, `/terms/`,
+  `/delete-account/` on app.perfectnations.com. **Any publish of the web app must keep these three addresses.**
+- **Inside the app:** Privacy Policy and Terms of Use on the profile screen and the sign-up form; Delete my account removes
+  the member's photo files first (`removeMyFiles`), then every row (migration 20261218_17).
+- **Android permissions:** only INTERNET and VIBRATE; camera, microphone, storage and media permissions are blocked
+  (the system photo picker needs none).
+- **Icons:** `tools/app_icons.py` draws the 1024 icon, the adaptive icon, the 512 Play icon and the feature graphic
+  from the logo kit. Store screenshots: `.github/workflows/app-screenshots.yml`. Listing texts: `store/listing.md`.

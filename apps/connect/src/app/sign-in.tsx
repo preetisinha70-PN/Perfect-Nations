@@ -7,7 +7,7 @@ import * as Linking from 'expo-linking';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../lib/theme';
 import { supabase } from '../lib/supabase';
-import { notice } from '../lib/actions';
+import { notice, openLegal } from '../lib/actions';
 import { Btn } from '../components/ui';
 import { nations } from '../lib/data';
 import { TierLines } from '../components/TierLines';
@@ -115,11 +115,11 @@ export default function SignIn() {
       {mode === 'join' ? (
         <Pressable style={st.check} onPress={() => setRules(!rules)}>
           <Ionicons name={rules ? 'checkbox' : 'square-outline'} size={24} color={rules ? C.goldDeep : C.muted} />
-          <Text style={st.checkT}>I accept the <Text style={st.link} onPress={() => router.push('/rules')}>Community Rules</Text>: no gibberish, spam, scams, harassment, hate, threats or sexual content. Breaking them pauses posting.</Text>
+          <Text style={st.checkT}>I accept the <Text style={st.link} onPress={() => router.push('/rules')}>Community Rules</Text>, the <Text style={st.link} onPress={() => openLegal('terms')}>Terms of Use</Text> and the <Text style={st.link} onPress={() => openLegal('privacy')}>Privacy Policy</Text>: no gibberish, spam, scams, harassment, hate, threats or sexual content. Breaking them pauses posting.</Text>
         </Pressable>
       ) : null}
       <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join Perfect Nations' : 'Sign in'} onPress={go} disabled={!ok || busy} />
-      <Text style={st.small}>Membership is free. Your email is never shown to other members.</Text>
+      <Text style={st.small}>Membership is free. Your email is never shown to other members. <Text style={st.link} onPress={() => openLegal('privacy')}>Privacy Policy</Text></Text>
     </ScrollView>
   );
 }
