@@ -302,6 +302,7 @@ export type RegDeal = {
   month: number | null; standards: string[] | null; enabler: string | null; funders: string[] | null; named_parties: string[] | null;
   url: string | null; note: string | null; summary: string | null; is_preview: boolean;
   source?: string | null; capital?: string | null; instrument?: string | null; company?: string | null;
+  verified_by?: string | null; verified_on?: string | null;
 };
 export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[] };
 export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null, capital: null, sources: [] };

@@ -61,6 +61,7 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Co-Designer': { fr: 'Co-Designer', es: 'Co-Designer' },
   'Founding Co-Designer': { fr: 'Co-Designer fondateur', es: 'Co-Designer fundador' },
   'Verified official': { fr: 'Responsable public vérifié', es: 'Funcionario verificado' },
+  'Verified by Perfect Nations Auditor': { fr: 'Vérifié par l’Auditeur de Perfect Nations', es: 'Verificado por el Auditor de Perfect Nations' },
   'The three ways to take part': { fr: 'Trois façons de participer', es: 'Tres maneras de participar' },
   'You are a Co-Designer. Write in the Co-Designers’ room of any nation from its page, download deals from Every deal, and invite members you trust from their profiles.': { fr: 'Vous êtes Co-Designer. Écrivez dans la salle des Co-Designers de chaque nation depuis sa page, téléchargez des opérations depuis Toutes les opérations et invitez depuis leur profil les membres en qui vous avez confiance.', es: 'Usted es Co-Designer. Escriba en la sala de los Co-Designers de cada nación desde su página, descargue operaciones desde Todas las operaciones e invite desde su perfil a los miembros de confianza.' },
   'Your request is with Perfect Nations': { fr: 'Votre demande est entre les mains de Perfect Nations', es: 'Su solicitud está en manos de Perfect Nations' },

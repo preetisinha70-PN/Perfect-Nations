@@ -58,7 +58,7 @@ export default function Feed() {
   const more = useRef({ busy: false, end: false });
   const [mode, setMode] = useState<'news' | 'all'>('news');
   const [regN, setRegN] = useState<number | null>(null);
-  // the Steward-General's list from the verification machine, at the top of Deals (17 Dec 2026: "I don't see the deals to verify")
+  // the Steward-General's list from the Perfect Nations Auditor (the verification machine, named 18 Dec 2026), at the top of Deals (17 Dec 2026: "I don't see the deals to verify")
   const [toCheck, setToCheck] = useState<number | null>(null);
   useFocusEffect(useCallback(() => {
     if (!me?.is_admin) { setToCheck(null); return; }
@@ -176,7 +176,7 @@ export default function Feed() {
           <Ionicons name="shield-checkmark-outline" size={22} color={C.depth} />
           <View style={{ flex: 1 }}>
             <Text style={st.hintH}>{toCheck ? `Deals to check \u00b7 ${toCheck.toLocaleString('en-US')}${toCheck >= 500 ? '+' : ''}` : 'Deals to check'}</Text>
-            <Text style={st.hintL}>{toCheck === 0 ? 'Nothing waits for you. The machine keeps reading every deal against its source.' : 'Deals the verification machine could not fully confirm against their source. Confirm or ask for a fix ›'}</Text>
+            <Text style={st.hintL}>{toCheck === 0 ? 'Nothing waits for you. The Perfect Nations Auditor keeps reading every deal against its source.' : 'Deals the Perfect Nations Auditor could not fully confirm against their source. Confirm or ask for a fix ›'}</Text>
           </View>
         </Pressable>
       ) : null}

@@ -1,4 +1,4 @@
-// The verification machine's exceptions, for the Steward-General (17 Dec 2026). Each deal whose source page did not
+// The Perfect Nations Auditor's exceptions, for the Steward-General (17 Dec 2026; named 18 Dec 2026). Each deal whose source page did not
 // confirm it (mismatch, not found, or only part of the record) appears here with what the source says. Confirm marks
 // the deal Verified by the Steward-General; Needs a fix sends it to the Stewards' list for correction.
 import React, { useCallback, useEffect, useState } from 'react';
@@ -39,12 +39,12 @@ export default function Verify() {
   const c = status?.checks ?? {};
   const head = (
     <View style={st.head}>
-      <Kicker>The verification machine</Kicker>
+      <Kicker>Perfect Nations Auditor</Kicker>
       <Text style={st.h}>Deals to check</Text>
       <Text style={st.line}>
         {(status?.verified_marks ?? 0).toLocaleString('en-US')} Verified {'·'} {(c.official ?? 0).toLocaleString('en-US')} from official records {'·'} {(status?.to_read ?? 0).toLocaleString('en-US')} still to read {'·'} {(c.unreachable ?? 0).toLocaleString('en-US')} sources not reachable
       </Text>
-      <Text style={st.muted}>Each deal below was read against its source by Claude. Confirm it if the record is right, or ask for a fix.</Text>
+      <Text style={st.muted}>The Perfect Nations Auditor read each deal below against its source and could not confirm all of it. Confirm it if the record is right, or ask for a fix.</Text>
     </View>
   );
   return (
@@ -52,7 +52,7 @@ export default function Verify() {
       data={rows}
       keyExtractor={(r) => r.deal.id}
       ListHeaderComponent={head}
-      ListEmptyComponent={<Empty title="Nothing to check" line="Deals the machine cannot confirm appear here." />}
+      ListEmptyComponent={<Empty title="Nothing to check" line="Deals the Perfect Nations Auditor cannot confirm appear here." />}
       renderItem={({ item: r }) => {
         const f = r.found ?? {};
         return (

@@ -1,6 +1,6 @@
 // One deal of a nation's capital instruments register: the nation, when, its status, the deal, the amount in gold,
 // who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source; Write a post
-// to discuss it in the Community.
+// to discuss it in the Community. A deal read against its source carries "Verified by Perfect Nations Auditor" (18 Dec 2026).
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -52,6 +52,12 @@ export function RegisterCard({ d, iso2, tag, startOpen = false, noWrite = false 
           {d.amount ? <Text style={st.amount}>{d.amount}</Text> : null}
           {d.status ? <Text style={st.status}>{d.status}</Text> : null}
         </View>
+        {d.verified_by ? (
+          <View style={st.verified} accessibilityLabel={t('Verified by Perfect Nations Auditor')}>
+            <Ionicons name="shield-checkmark" size={15} color={C.goldDeep} />
+            <Text style={st.verifiedT}>{t('Verified by Perfect Nations Auditor')}</Text>
+          </View>
+        ) : null}
       </View>
       {funders.length ? <Text style={st.by} numberOfLines={open ? undefined : 1}>{funders.join(' · ')}</Text> : null}
       {d.standards?.length || d.enabler ? (
@@ -102,6 +108,8 @@ const st = StyleSheet.create({
   amountRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, flexWrap: 'wrap' },
   amount: { fontFamily: F.head, fontSize: 22, color: C.goldDeep },
   status: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth, borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 1 },
+  verified: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 6 },
+  verifiedT: { fontFamily: F.bodySemi, fontSize: 13.5, color: C.goldDeep, flexShrink: 1 },
   by: { fontFamily: F.bodyMed, fontSize: 14, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 14, paddingTop: 8 },
   sum: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink, paddingHorizontal: 14, paddingTop: 8 },

@@ -15,7 +15,7 @@ import { RegisterCard } from '../../components/RegisterCard';
 import { GoldLine } from '../../components/GoldLine';
 import { Btn, Empty, Loading } from '../../components/ui';
 
-const COLS = 'id, nation_slug, scope, region, deal, detail, amount, status, funder_type, date_text, year, month, standards, enabler, funders, named_parties, url, note, summary, is_preview';
+const COLS = 'id, nation_slug, scope, region, deal, detail, amount, status, funder_type, date_text, year, month, standards, enabler, funders, named_parties, url, note, summary, is_preview, verified_by, verified_on';
 
 export default function RegDealScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
