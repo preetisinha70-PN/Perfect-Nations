@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.13 (18 Dec 2026): links leave perfectnations.com only for trusted sources (see TRUSTED); other sources are named without a link.
+
 v4.12 (18 Dec 2026): sent by Jetpack, from a WordPress post (post.html, written compact to stay under 65,000 bytes).
 On Jetpack the daily issue leaves the Op-Eds section out ("oped": false): the weekend editions carry the Op-Eds.
 
@@ -629,10 +631,30 @@ def day_month(iso):
     return '%d %s %d' % (x.day, x.strftime('%b'), x.year)
 
 
+# v4.13 (18 Dec 2026): Buttondown closed the newsletter's account after it "was reported for linking to malicious sites"
+# (Preeti Sinha, President and CEO: "Wonder what malicious sites?"). The issue now links out only to trusted sources:
+# development banks and finance institutions, governments and central banks, the UN family and major news agencies. A
+# source anywhere else is named, without a link; the Deal Note on perfectnations.com keeps every source and its link.
+TRUSTED = PRIMARY + ('bis.org', 'oecd.org', 'unicef.org', 'undp.org', 'unep.org', 'wfp.org', 'fao.org', 'ifad.org', 'who.int',
+                     'gavi.org', 'iffim.org', 'greenclimate.fund', 'thegef.org', 'idbinvest.org', 'caf.com', 'eib.org', 'bii.co.uk',
+                     'jica.go.jp', 'go.jp', 'kfw.de', 'afd.fr', 'proparco.fr', 'fmo.nl', 'dfc.gov', 'norfund.no', 'finnfund.fi',
+                     'ifu.dk', 'swedfund.se', 'convergence.finance', 'rbi.org.in', 'ecb.europa.eu', 'bankofengland.co.uk',
+                     'reuters.com', 'bloomberg.com', 'ft.com', 'apnews.com', 'economist.com', 'wsj.com', 'climatebonds.net',
+                     'gov.uk', 'gov.in', 'gc.ca', 'gov.au', 'govt.nz', 'gov.za', 'gov.br', 'gob.mx', 'mof.gov.sa', 'treasury.gov')
+
+
+def primary(url):
+    """v4.13: True when a link may leave perfectnations.com (a trusted source), else False."""
+    host = urlparse(str(url or '')).netloc.lower().split(':')[0]
+    parts = host.split('.')
+    return bool(host) and (host.endswith('perfectnations.com') or any(t in parts or host == t or host.endswith('.' + t) for t in TRUSTED))
+
+
 def source_line(d, colour=TD):
     nm, u = source(d)
-    return ('<p style="margin:12px 0 0;font-family:%s;font-size:13px;line-height:1.45;color:%s">Source: <a href="%s" style="color:%s">%s</a>'
-            ' &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>' % (SANS, colour, e(u), colour, e(nm), e(href(d)), colour, int(d['no'])))
+    src = ('<a href="%s" style="color:%s">%s</a>' % (e(u), colour, e(nm))) if primary(u) else e(nm)
+    return ('<p style="margin:12px 0 0;font-family:%s;font-size:13px;line-height:1.45;color:%s">Source: %s'
+            ' &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>' % (SANS, colour, src, e(href(d)), colour, int(d['no'])))
 
 
 def figure_line(d, size=34, cls='pn-big'):
@@ -870,11 +892,11 @@ def body(spec, map_src=None):
                         '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
                         '<span style="font-family:%s;font-size:15px;letter-spacing:0;text-transform:none;color:%s">%s</span> &nbsp;&middot;&nbsp; %s</p>'
                         '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-                        '<p style="margin:4px 0 0;font-family:%s;font-size:12px;line-height:1.45;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; '
+                        '<p style="margin:4px 0 0;font-family:%s;font-size:12px;line-height:1.45;color:%s">Source: %s &middot; '
                         '<a href="%s" style="color:%s;font-weight:700;text-decoration:none">Deal Note &rarr;</a></p>%s</td></tr>'
                         % (line, SERIF, EARTH, place, line, HAIR, CAPS, BLUE, SERIF,
                            MONEY if is_money(d.get('figure')) else EARTH, e(money(d.get('figure', ''))), e(kind_of(d)),
-                           SERIF, INK, e(href(d)), INK, e(d['title']), SANS, TD, e(u), TD, e(nm), e(href(d)), EARTH, banks_line(d, data, spec, 13)))
+                           SERIF, INK, e(href(d)), INK, e(d['title']), SANS, TD, ('<a href="%s" style="color:%s">%s</a>' % (e(u), TD, e(nm))) if primary(u) else e(nm), e(href(d)), EARTH, banks_line(d, data, spec, 13)))
         B.append(card(tbl('', ''.join(rows)), pad='6px 16px'))
 
     # ---- v4.8: the Analysis, in Earthrise, directly after the Wire (as Perfect Nations Analysis on State of Nations) -----
@@ -975,10 +997,10 @@ def body(spec, map_src=None):
                  '<p style="margin:0 0 6px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">%s &middot; The Number</p>'
                  '<p class="pn-num" style="margin:0;font-family:%s;font-size:52px;line-height:1;font-weight:700;letter-spacing:-1px;color:%s">%s</p>'
                  '<p style="margin:12px 0 0;font-family:%s;font-size:17px;line-height:1.55;color:%s">%s</p>'
-                 '<p style="margin:10px 0 0;font-family:%s;font-size:13px;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>'
+                 '<p style="margin:10px 0 0;font-family:%s;font-size:13px;color:%s">Source: %s &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>'
                  '</td></tr></table>'
                  % (bg, MONEY if gold else EARTH_DEEP, CAPS, lab, ROMAN[n - 1], SERIF, fg, e(money(nb['figure'])), SERIF, sub, e(nb['text']),
-                    SANS, sub, e(u), sub, e(nm), e(href(d)), sub, int(d['no'])))
+                    SANS, sub, ('<a href="%s" style="color:%s">%s</a>' % (e(u), sub, e(nm))) if primary(u) else e(nm), e(href(d)), sub, int(d['no'])))
 
     # ---- VI. the Wire in numbers: the Brief's chart, counts of deals by kind, never sums of money ---------------------
     if chart_rows and spec.get('chart', True):
@@ -1030,10 +1052,10 @@ def body(spec, map_src=None):
                         '<td valign="top" style="padding:12px 0 12px 12px;%sborder-left:1px solid %s">'
                         '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
                         '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.45;color:%s">%s</p>'
-                        '<p style="margin:3px 0 0;font-family:%s;font-size:12px;color:%s">Source: <a href="%s" style="color:%s">%s</a></p></td></tr>'
+                        '<p style="margin:3px 0 0;font-family:%s;font-size:12px;color:%s">Source: %s</p></td></tr>'
                         % (line, SERIF, EARTH, dd.day, CAPS, BLUE, dd.strftime('%b %Y') if dd.year != d0.year else dd.strftime('%b'),
                            line, HAIR, CAPS, BLUE, e(c.get('nation', '')) + ((' &middot; <span style="color:%s">%s</span>' % (EARTH, e(c['kind']))) if c.get('kind') else ''),
-                           SERIF, INK, e(c['what']), SANS, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
+                           SERIF, INK, e(c['what']), SANS, TD, ('<a href="%s" style="color:%s">%s</a>' % (e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc)))) if primary(c['url']) else e(c.get('source') or name(urlparse(c['url']).netloc))))
         B.append(double_rule())
         B.append(card(eyebrow(n, 'Coming Up') + h2('On the calendar for development finance') + tbl('', ''.join(rows)), pad='22px 24px 10px'))
 
@@ -1118,7 +1140,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.12', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.13', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
