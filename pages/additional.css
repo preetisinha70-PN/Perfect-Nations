@@ -1,4 +1,8 @@
-/* Perfect Nations - Additional CSS - v1.15 - 17 December 2026
+/* Perfect Nations - Additional CSS - v1.16 - 18 December 2026
+   v1.16 (18 Dec 2026): section 31, every page opens at its top. The homepage's fix of 17 Dec (home-top v1.4) now
+   holds on every page: the body is a normal page, never a centred box one screen tall (the Coming soon page's style),
+   which pushed the top half of each long page above the top of the screen, where no one can scroll (Preeti Sinha,
+   18 Dec 2026: "The state of nations page jumps to this part of the page?").
    v1.15 (17 Dec 2026): section 30, the pages Live Pages answers itself (the Data Rooms at /blueprints/<nation>/data-room/)
    fill the width of the screen. On a laptop the theme laid them out as a column with an empty side area, so the room
    sat off to the left, cut at its edge (Preeti Sinha, 17 Dec 2026: "Enter Perfect Peru is now skewed like this").
@@ -1727,3 +1731,16 @@ body.pn-virtual #primary{display: block !important; width: 100% !important; max-
 body.pn-virtual main.pn-virtual{display: block; width: 100% !important; max-width: none !important; margin: 0 !important;
   padding: 0 !important; float: none !important;}
 body.pn-virtual main.pn-virtual > [id^="pn-dr-"]{width: 100% !important; margin-left: 0 !important; margin-right: 0 !important;}
+
+/* --------------------------------------------------------------------------------------------------------------
+   31. Every page opens at its top (v1.16, 18 Dec 2026). On a signed-in phone the body of the page was laid out in
+   the style of the Coming soon page: display flex, centred, one screen tall, text centred. A page much taller than
+   one screen then sits centred on that box, and its top half (on State of Nations, everything above the Wire) lies
+   above the top of the page, where no one can scroll, so the page seems to open half way down. The body of every
+   page that carries the Perfect Nations header or footer, and every page Live Pages answers itself, is a normal page:
+   block, its own height, text from the left. The Coming soon page itself carries neither, so it keeps its own layout.
+   -------------------------------------------------------------------------------------------------------------- */
+html body:has(#pn-hd),
+html body:has(#pn-ft),
+html body.pn-virtual{display: block !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+  align-items: normal !important; justify-content: normal !important; text-align: left !important;}
