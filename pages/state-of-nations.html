@@ -1,10 +1,17 @@
 <!-- ===========================================================================
-PERFECT NATIONS - STATE OF NATIONS - v13.9 - built 2026-12-17 - ONE FILE, LIVE DATA
+PERFECT NATIONS - STATE OF NATIONS - v13.10 - built 2026-12-18 - ONE FILE, LIVE DATA
 perfectnations.com/state-of-nations/. Root id pn-son (manifest key pn-son): the Perfect Nations Live
 Pages plugin serves this file in place of the code pasted in the page's one Custom HTML widget.
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.10 (18 Dec 2026, Preeti Sinha: "State of nations still jumping to perfect nations wire !! Can you please really fix
+  it .. like thr homepage"): the page opens at its masthead. On a signed-in phone or laptop the body of the page was
+  laid out as a centred box one screen tall (the Coming soon page's style, which reached the site through a stylesheet
+  copy kept by the image service), so everything above the Wire sat above the top of the page, where no one can
+  scroll. The sitewide fix of that morning (Additional CSS v1.16) never went live. The page now carries the homepage's
+  own guard: the body is a normal page (a style rule, and a script for browsers without :has), and the page is held
+  at its top until two seconds after it has loaded, unless the address names a section.
 v13.9 (17 Dec 2026, Preeti Sinha: "I want only one database from which even the state of nations pulls"): the wire
   is read from the one deal database. Every wire entry is a mark on a deal in the database; the snapshot
   (site/wire.json on the branch site-data, written every 15 minutes from public.site_wire()) is read first, and the
@@ -193,6 +200,8 @@ below shows.
 }
 article:has(#pn-son) .entry-header,article:has(#pn-son) .post-thumb-img-content{ display:none !important; }
 html:has(#pn-son),body:has(#pn-son){ overflow-x:clip; }
+/* v13.10: the body is a normal page, never a centred box one screen tall (the Coming soon page's style) */
+html body:has(#pn-son){ display:block !important; height:auto !important; min-height:0 !important; max-height:none !important; align-items:normal !important; justify-content:normal !important; text-align:left !important; }
 html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son h1,#pn-son h2,#pn-son h3,#pn-son h4{ text-shadow:none !important; text-transform:none; }
 #pn-son a{ color:inherit; }
@@ -1110,6 +1119,98 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     <symbol id="pnso-q" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.42 1.41-1.41-4.42-4.43A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" fill="currentColor"/></symbol>
   </defs>
 </svg>
+<script><!--
+/* v13.10: the page opens at its top, as the homepage does (home-top v1.4, 17 Dec 2026). (1) The body is a normal page
+   even where :has is not supported, set as soon as the body exists. (2) Unless the address names a section (#...), the
+   page is held at its top until two seconds after it has loaded (at most 30 seconds), so neither the browser's memory of
+   an earlier visit nor a late part can move it; the hold ends the moment the visitor scrolls, presses a key or opens a
+   link, a button or a field. */
+(function(){
+  function flat(){
+    var b = document.body;
+    if (!b) { return; }
+    if (!document.getElementById('pn-son')) { return; }
+    var c = window.getComputedStyle(b);
+    if (c.display !== 'block' || c.justifyContent !== 'normal' || c.alignItems !== 'normal') {
+      b.style.setProperty('display', 'block', 'important');
+      b.style.setProperty('height', 'auto', 'important');
+      b.style.setProperty('min-height', '0', 'important');
+      b.style.setProperty('max-height', 'none', 'important');
+      b.style.setProperty('justify-content', 'normal', 'important');
+      b.style.setProperty('align-items', 'normal', 'important');
+      b.style.setProperty('text-align', 'left', 'important');
+    }
+  }
+  document.addEventListener('DOMContentLoaded', flat);
+  window.addEventListener('load', flat);
+  if (window.location.hash.length > 1) { return; }
+  try { if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; } } catch (e) {}
+  var t0 = Date.now(), done = false, loaded = 0, sx = 0, sy = 0;
+  var KEYS = { ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, End: 1, Home: 1, ' ': 1, Spacebar: 1, Tab: 1 };
+  function y(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function stop(){
+    if (done) { return; }
+    done = true;
+    window.removeEventListener('scroll', back);
+    document.removeEventListener('scroll', back, true);
+    window.removeEventListener('touchstart', down, true);
+    window.removeEventListener('touchmove', move, true);
+    window.removeEventListener('wheel', stop, true);
+    window.removeEventListener('keydown', key, true);
+    window.removeEventListener('click', click, true);
+    window.removeEventListener('hashchange', stop);
+  }
+  function over(){
+    var now = Date.now();
+    if (now - t0 > 30000) { return true; }
+    if (!loaded) { return false; }
+    return now - loaded > 2000;
+  }
+  function boxes(){
+    var out = [], mark = document.getElementById('pn-son'), el = mark ? mark.parentNode : null;
+    while (el) { if (el.nodeType !== 1) { break; } out.push(el); el = el.parentNode; }
+    if (document.scrollingElement) { if (out.indexOf(document.scrollingElement) === -1) { out.push(document.scrollingElement); } }
+    return out;
+  }
+  function back(){
+    if (done) { return; }
+    if (over()) { stop(); return; }
+    if (window.location.hash.length > 1) { stop(); return; }
+    if (y() > 0) { window.scrollTo(0, 0); }
+    var b = boxes();
+    for (var i = 0; i !== b.length; i++) { if (b[i].scrollTop > 0) { b[i].scrollTop = 0; } }
+  }
+  function down(e){ var t = e.touches ? e.touches[0] : null; if (t) { sx = t.clientX; sy = t.clientY; } }
+  function move(e){
+    var t = e.touches ? e.touches[0] : null;
+    if (!t) { stop(); return; }
+    if (Math.abs(t.clientY - sy) > 8) { stop(); return; }
+    if (Math.abs(t.clientX - sx) > 8) { stop(); }
+  }
+  function key(e){ if (KEYS[e.key]) { stop(); } }
+  function click(e){
+    var el = e.target;
+    while (el) {
+      if (el === document) { return; }
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'a' || tag === 'button' || tag === 'summary' || tag === 'input' || tag === 'select' || tag === 'textarea') { stop(); return; }
+      if (el.getAttribute) { if (el.getAttribute('role') === 'button') { stop(); return; } }
+      el = el.parentNode;
+    }
+  }
+  window.addEventListener('scroll', back, { passive: true });
+  document.addEventListener('scroll', back, { capture: true, passive: true });
+  window.addEventListener('touchstart', down, { capture: true, passive: true });
+  window.addEventListener('touchmove', move, { capture: true, passive: true });
+  window.addEventListener('wheel', stop, { capture: true, passive: true });
+  window.addEventListener('keydown', key, true);
+  window.addEventListener('click', click, true);
+  window.addEventListener('hashchange', stop);
+  document.addEventListener('DOMContentLoaded', back);
+  window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(back, 2000); window.setTimeout(stop, 2100); });
+  window.setTimeout(stop, 30000);
+})();
+//--></script>
 <div id="pn-son" data-cat="dispatches"
   data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json"
   data-wire="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/site-data/site/wire.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@site-data/site/wire.json">
@@ -1119,14 +1220,14 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
       <div class="sn-mh">
         <p class="sn-mh__ear"><svg class="sn-mh__lau" aria-hidden="true" focusable="false"><use href="#pnso-laurel"></use></svg><span>The Perfect<br>Nations&#174; Wire</span><svg class="sn-mh__lau sn-mh__lau--r" aria-hidden="true" focusable="false"><use href="#pnso-laurel"></use></svg></p>
         <p class="sn-mh__seal"><span class="sn-mh__ring"><svg class="sn-mh__cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg></span><span class="sn-mh__est">Est. 2026</span></p>
-        <p class="sn-mh__ear"><svg class="sn-mh__lau" aria-hidden="true" focusable="false"><use href="#pnso-laurel"></use></svg><span>Thursday<br>17 December 2026</span><svg class="sn-mh__lau sn-mh__lau--r" aria-hidden="true" focusable="false"><use href="#pnso-laurel"></use></svg></p>
+        <p class="sn-mh__ear"><svg class="sn-mh__lau" aria-hidden="true" focusable="false"><use href="#pnso-laurel"></use></svg><span>Friday<br>18 December 2026</span><svg class="sn-mh__lau sn-mh__lau--r" aria-hidden="true" focusable="false"><use href="#pnso-laurel"></use></svg></p>
       </div>
       <h1 class="sn-flag" id="sn-h1">State of Nations</h1>
       <p class="sn-mh__tag">The daily briefing on how nations finance their future</p>
       <p class="sn-mh__sub"><a class="sn-mh__go" href="https://perfectnations.com/subscribe/">Subscribe free</a><span>Every morning, by email</span></p>
       <div class="sn-dateline">
         <span>Perfect Nations</span>
-        <span class="sn-ed">Edition of 17 December 2026</span>
+        <span class="sn-ed">Edition of 18 December 2026</span>
         <span><b data-count-w>320</b> deals &middot; <b data-count-wn>119</b> nations</span>
       </div>
       <form class="sn-find" action="https://app.perfectnations.com/register" method="get" target="_blank" rel="noopener" aria-label="Search the Deal Database">
@@ -1155,9 +1256,18 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <div class="sn-pna__mast">
             <svg class="sn-pna__cup" aria-hidden="true" focusable="false"><use href="#pnso-cup"></use></svg>
             <h2 class="sn-pna__h" id="sn-dn-h">Perfect Nations Analysis</h2>
-            <p class="sn-pna__s">The week&#8217;s landmark deal, in depth &middot; <b data-count-d>16</b></p>
+            <p class="sn-pna__s">The week&#8217;s landmark deal, in depth &middot; <b data-count-d>25</b></p>
           </div>
           <ol class="sn-dl" id="snDList">
+<li class="sn-d" data-no="223" data-an="25"><p class="sn-d__k"><b>Analysis No. 25</b><span>South Africa</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-25">The Spekboom bond: 14 years to restore 50,000 hectares and create jobs in the Eastern Cape</a></h3><p class="sn-d__f"><b class="is-money">US$25M</b><span>private capital for 50,000 hectares of restoration</span></p></li>
+<li class="sn-d" data-no="222" data-an="24"><p class="sn-d__k"><b>Analysis No. 24</b><span>Ghana</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-24">Ghana&#8217;s Clean Cooking bond: a Paris Agreement climate trade finances 400,000 stoves</a></h3><p class="sn-d__f"><b class="is-money">US$30.5M</b><span>for over 400,000 cleaner cookstoves</span></p></li>
+<li class="sn-d" data-no="221" data-an="23"><p class="sn-d__k"><b>Analysis No. 23</b><span>Brazil</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-23">The Amazon Reforestation bond: investors earn from the carbon new forest removes</a></h3><p class="sn-d__f"><b class="is-money">US$225M</b><span>nine-year bond, principal protected</span></p></li>
+<li class="sn-d" data-no="220" data-an="22"><p class="sn-d__k"><b>Analysis No. 22</b><span>Ghana and Indonesia</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-22">The Plastic Waste bond: credits for collected plastic finance recyclers in Accra and Surabaya</a></h3><p class="sn-d__f"><b class="is-money">US$14M</b><span>up front for plastic collection and recycling</span></p></li>
+<li class="sn-d" data-no="219" data-an="21"><p class="sn-d__k"><b>Analysis No. 21</b><span>Vietnam</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-21">Vietnam&#8217;s clean-water bond: future carbon credits buy purifiers for schools today</a></h3><p class="sn-d__f"><b class="is-money">US$7.2M</b><span>up front for 300,000 water purifiers</span></p></li>
+<li class="sn-d" data-no="218" data-an="20"><p class="sn-d__k"><b>Analysis No. 20</b><span>Global</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-20">The World Bank&#8211;UNICEF bond: donations for children brought forward in a pandemic</a></h3><p class="sn-d__f"><b class="is-money">US$100M</b><span>five-year bond, half brought forward to UNICEF</span></p></li>
+<li class="sn-d" data-no="217" data-an="19"><p class="sn-d__k"><b>Analysis No. 19</b><span>South Africa</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-19">The Rhino Bond: investors earn a return only if South Africa&#8217;s black rhinos multiply</a></h3><p class="sn-d__f"><b class="is-money">US$150M</b><span>five-year bond, no coupons, principal returned at par</span></p></li>
+<li class="sn-d" data-no="216" data-an="18"><p class="sn-d__k"><b>Analysis No. 18</b><span>Global</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-18">IFFEd: donor guarantees that let a development bank lend four times as much for schools</a></h3><p class="sn-d__f"><b>4x</b><span>leverage of the IFFEd guarantee at ADB</span></p></li>
+<li class="sn-d" data-no="215" data-an="17"><p class="sn-d__k"><b>Analysis No. 17</b><span>Global</span><time datetime="2026-12-17">17 Dec 2026</time></p><h3><a href="#analysis-17">IFFIm: twenty years of turning aid pledges into vaccines today</a></h3><p class="sn-d__f"><b class="is-money">US$11.3bn</b><span>raised on capital markets since 2006</span></p></li>
 <li class="sn-d" data-no="207" data-an="16"><p class="sn-d__k"><b>Analysis No. 16</b><span>India</span><time datetime="2026-12-16">16 Dec 2026</time></p><h3><a href="#analysis-16">Quality Education India impact bond: pupils learned 2.5 times more than in other schools</a></h3><p class="sn-d__f"><b>2.5x</b><span>learning against non-participating schools</span></p></li>
 <li class="sn-d" data-no="206" data-an="15"><p class="sn-d__k"><b>Analysis No. 15</b><span>India</span><time datetime="2026-12-16">16 Dec 2026</time></p><h3><a href="#analysis-15">Educate Girls&#8217; impact bond beat both its targets for schooling in Rajasthan</a></h3><p class="sn-d__f"><b>160%</b><span>of the learning target, final year</span></p></li>
 <li class="sn-d" data-no="75" data-an="14"><p class="sn-d__k"><b>Analysis No. 14</b><span>Argentina</span><time datetime="2026-11-30">30 Nov 2026</time></p><h3><a href="#analysis-14">Argentina clears US$900 million to prove schooling with data, not paper</a></h3><p class="sn-d__f"><b class="is-money">US$900m</b><span>IDB loan of up to US$900 million, model contract approved by Decree 1431/2026</span></p></li>
