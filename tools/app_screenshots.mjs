@@ -22,11 +22,11 @@ const DEVICES = {
 };
 
 async function latestDealId() {
-  const r = await fetch(`${SB}/capital_wire?select=id,headline&order=published_on.desc,position.asc&limit=8`, {
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
-  });
-  const rows = await r.json();
-  console.log('latest deals', rows.map((x) => x.headline).slice(0, 3));
+  // New Supabase publishable keys go in the apikey header only (they are not JWTs).
+  const r = await fetch(`${SB}/capital_wire?select=id&order=published_on.desc,position.asc&limit=3`, { headers: { apikey: KEY } });
+  const rows = await r.json().catch(() => null);
+  if (!Array.isArray(rows)) { console.log('deal lookup failed', r.status, JSON.stringify(rows).slice(0, 300)); return null; }
+  console.log('latest deals', rows.map((x) => x.id));
   return rows[0]?.id;
 }
 
