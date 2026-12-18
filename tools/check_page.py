@@ -131,8 +131,26 @@ class Walk(HTMLParser):
             self.copy.append((self.getpos()[0], data, self.card is not None, self.vision is not None))
 
 
+def check_css(path, src):
+    """The sitewide stylesheet (pages/additional.css), as the Live Pages plugin tests it before serving it (valid_css):
+    it starts with the Perfect Nations banner, holds no angle bracket anywhere (comments included) and stays under
+    400,000 bytes. A file that fails is refused by the site, which then serves its own older copy without a word
+    (18 Dec 2026: two comments with a nation in angle brackets kept v1.15 and v1.16 off the site)."""
+    bad = []
+    if not src.lstrip().startswith('/* Perfect Nations'):
+        bad.append('the file must start with its banner, /* Perfect Nations')
+    for m in re.finditer('<', src):
+        line = src.count('\n', 0, m.start()) + 1
+        bad.append('line %d: an angle bracket, which the site refuses even in a comment: %r' % (line, src[max(0, m.start() - 30):m.start() + 30]))
+    if len(src.encode('utf-8')) >= 400000:
+        bad.append('the file is %d bytes; the site refuses 400,000 or more' % len(src.encode('utf-8')))
+    return bad
+
+
 def check(path):
     src = open(path, encoding='utf-8').read()
+    if path.endswith('.css'):
+        return check_css(path, src)
     bad = []
     non = [(i, c) for i, c in enumerate(src) if ord(c) > 126]
     if non:

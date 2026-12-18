@@ -5,6 +5,13 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.10 (18 Dec 2026, Preeti Sinha: "State of nations still jumping to perfect nations wire !! Can you please really fix
+  it .. like thr homepage"): the page opens at its masthead. On a signed-in phone or laptop the body of the page was
+  laid out as a centred box one screen tall (the Coming soon page's style, which reached the site through a stylesheet
+  copy kept by the image service), so everything above the Wire sat above the top of the page, where no one can
+  scroll. The sitewide fix of that morning (Additional CSS v1.16) never went live. The page now carries the homepage's
+  own guard: the body is a normal page (a style rule, and a script for browsers without :has), and the page is held
+  at its top until two seconds after it has loaded, unless the address names a section.
 v13.9 (17 Dec 2026, Preeti Sinha: "I want only one database from which even the state of nations pulls"): the wire
   is read from the one deal database. Every wire entry is a mark on a deal in the database; the snapshot
   (site/wire.json on the branch site-data, written every 15 minutes from public.site_wire()) is read first, and the
@@ -193,6 +200,8 @@ below shows.
 }
 article:has(#pn-son) .entry-header,article:has(#pn-son) .post-thumb-img-content{ display:none !important; }
 html:has(#pn-son),body:has(#pn-son){ overflow-x:clip; }
+/* v13.10: the body is a normal page, never a centred box one screen tall (the Coming soon page's style) */
+html body:has(#pn-son){ display:block !important; height:auto !important; min-height:0 !important; max-height:none !important; align-items:normal !important; justify-content:normal !important; text-align:left !important; }
 html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son h1,#pn-son h2,#pn-son h3,#pn-son h4{ text-shadow:none !important; text-transform:none; }
 #pn-son a{ color:inherit; }
@@ -1087,6 +1096,98 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     <symbol id="pnso-q" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.42 1.41-1.41-4.42-4.43A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" fill="currentColor"/></symbol>
   </defs>
 </svg>
+<script><!--
+/* v13.10: the page opens at its top, as the homepage does (home-top v1.4, 17 Dec 2026). (1) The body is a normal page
+   even where :has is not supported, set as soon as the body exists. (2) Unless the address names a section (#...), the
+   page is held at its top until two seconds after it has loaded (at most 30 seconds), so neither the browser's memory of
+   an earlier visit nor a late part can move it; the hold ends the moment the visitor scrolls, presses a key or opens a
+   link, a button or a field. */
+(function(){
+  function flat(){
+    var b = document.body;
+    if (!b) { return; }
+    if (!document.getElementById('pn-son')) { return; }
+    var c = window.getComputedStyle(b);
+    if (c.display !== 'block' || c.justifyContent !== 'normal' || c.alignItems !== 'normal') {
+      b.style.setProperty('display', 'block', 'important');
+      b.style.setProperty('height', 'auto', 'important');
+      b.style.setProperty('min-height', '0', 'important');
+      b.style.setProperty('max-height', 'none', 'important');
+      b.style.setProperty('justify-content', 'normal', 'important');
+      b.style.setProperty('align-items', 'normal', 'important');
+      b.style.setProperty('text-align', 'left', 'important');
+    }
+  }
+  document.addEventListener('DOMContentLoaded', flat);
+  window.addEventListener('load', flat);
+  if (window.location.hash.length > 1) { return; }
+  try { if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; } } catch (e) {}
+  var t0 = Date.now(), done = false, loaded = 0, sx = 0, sy = 0;
+  var KEYS = { ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, End: 1, Home: 1, ' ': 1, Spacebar: 1, Tab: 1 };
+  function y(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function stop(){
+    if (done) { return; }
+    done = true;
+    window.removeEventListener('scroll', back);
+    document.removeEventListener('scroll', back, true);
+    window.removeEventListener('touchstart', down, true);
+    window.removeEventListener('touchmove', move, true);
+    window.removeEventListener('wheel', stop, true);
+    window.removeEventListener('keydown', key, true);
+    window.removeEventListener('click', click, true);
+    window.removeEventListener('hashchange', stop);
+  }
+  function over(){
+    var now = Date.now();
+    if (now - t0 > 30000) { return true; }
+    if (!loaded) { return false; }
+    return now - loaded > 2000;
+  }
+  function boxes(){
+    var out = [], mark = document.getElementById('pn-son'), el = mark ? mark.parentNode : null;
+    while (el) { if (el.nodeType !== 1) { break; } out.push(el); el = el.parentNode; }
+    if (document.scrollingElement) { if (out.indexOf(document.scrollingElement) === -1) { out.push(document.scrollingElement); } }
+    return out;
+  }
+  function back(){
+    if (done) { return; }
+    if (over()) { stop(); return; }
+    if (window.location.hash.length > 1) { stop(); return; }
+    if (y() > 0) { window.scrollTo(0, 0); }
+    var b = boxes();
+    for (var i = 0; i !== b.length; i++) { if (b[i].scrollTop > 0) { b[i].scrollTop = 0; } }
+  }
+  function down(e){ var t = e.touches ? e.touches[0] : null; if (t) { sx = t.clientX; sy = t.clientY; } }
+  function move(e){
+    var t = e.touches ? e.touches[0] : null;
+    if (!t) { stop(); return; }
+    if (Math.abs(t.clientY - sy) > 8) { stop(); return; }
+    if (Math.abs(t.clientX - sx) > 8) { stop(); }
+  }
+  function key(e){ if (KEYS[e.key]) { stop(); } }
+  function click(e){
+    var el = e.target;
+    while (el) {
+      if (el === document) { return; }
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'a' || tag === 'button' || tag === 'summary' || tag === 'input' || tag === 'select' || tag === 'textarea') { stop(); return; }
+      if (el.getAttribute) { if (el.getAttribute('role') === 'button') { stop(); return; } }
+      el = el.parentNode;
+    }
+  }
+  window.addEventListener('scroll', back, { passive: true });
+  document.addEventListener('scroll', back, { capture: true, passive: true });
+  window.addEventListener('touchstart', down, { capture: true, passive: true });
+  window.addEventListener('touchmove', move, { capture: true, passive: true });
+  window.addEventListener('wheel', stop, { capture: true, passive: true });
+  window.addEventListener('keydown', key, true);
+  window.addEventListener('click', click, true);
+  window.addEventListener('hashchange', stop);
+  document.addEventListener('DOMContentLoaded', back);
+  window.addEventListener('load', function(){ loaded = Date.now(); back(); window.setTimeout(back, 300); window.setTimeout(back, 1000); window.setTimeout(back, 2000); window.setTimeout(stop, 2100); });
+  window.setTimeout(stop, 30000);
+})();
+//--></script>
 <div id="pn-son" data-cat="dispatches"
   data-feed="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main/data/state-of-nations.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/data/state-of-nations.json"
   data-wire="https://raw.githubusercontent.com/preetisinha70-PN/perfect-nations/site-data/site/wire.json https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@site-data/site/wire.json">
