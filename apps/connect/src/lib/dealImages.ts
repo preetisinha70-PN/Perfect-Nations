@@ -14,7 +14,7 @@ const REGION: Record<string, string> = {
   'Middle East': 'middle-east',
 };
 
-// What each image shows, for the caption under the photo
+// What each image shows, read to screen readers only (the caption under the photo was removed at her request, 19 Dec 2026)
 const PICTURED: Record<string, string> = {
   'food-africa': 'Women farmers harvest maize beside a new irrigation channel.',
   'water-africa': 'Women fill water containers at a new solar-powered water point.',
