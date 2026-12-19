@@ -220,17 +220,29 @@ function fromNote(n: DealNote): Landmark {
   };
 }
 
+// One Deal Note at a time: the deal_notes_cards view takes about 0.7 seconds a note for visitors, so asking for all eleven
+// at once ran past the database's time limit for visitors (found live, 19 Dec 2026). Only the columns the story uses.
+const COLS = 'no, wire_id, kicker, title, nation, standards, unstated, standfirst, figure, caption, terms, challenge, body, figures, kick, sources';
 let cache: Promise<Landmark[]> | null = null;
-// All the landmark deals, in their order; kept while the app is open.
+// All the landmark deals, in their order; kept while the app is open (asked again next time if a note did not come).
 export function fetchLandmarks(): Promise<Landmark[]> {
   if (!cache) {
+    let complete = true;
     cache = (async () => {
-      const { data } = await supabase.from('deal_notes_cards').select('*').in('no', NOTES);
+      const rows = await Promise.all(NOTES.map(async (no) => {
+        const { data, error } = await supabase.from('deal_notes_cards').select(COLS).eq('no', no).maybeSingle();
+        if (error || !data) complete = false;
+        return (data as DealNote | null) ?? null;
+      }));
       const byKey = new Map<string, Landmark>();
-      for (const n of (data ?? []) as DealNote[]) byKey.set(`n${n.no}`, fromNote(n));
+      for (const n of rows) {
+        if (!n) continue;
+        try { byKey.set(`n${n.no}`, fromNote(n)); } catch { complete = false; }
+      }
       for (const w of WRITTEN) byKey.set(w.key, { ...w, image: IMAGES[w.key]?.[0], imageAlt: IMAGES[w.key]?.[1] });
       return LANDMARK_ORDER.map((k) => byKey.get(k)).filter((x): x is Landmark => !!x);
-    })().catch(() => { cache = null; return []; });
+    })().catch(() => { complete = false; return WRITTEN.map((w) => ({ ...w, image: IMAGES[w.key]?.[0], imageAlt: IMAGES[w.key]?.[1] })); });
+    cache.then(() => { if (!complete) cache = null; });
   }
   return cache;
 }
