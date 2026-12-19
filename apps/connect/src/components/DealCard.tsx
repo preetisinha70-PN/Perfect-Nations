@@ -16,6 +16,7 @@ import type { DealText } from '../lib/data';
 import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Image } from 'expo-image';
 import { Chip, Flag, MoneyText, StdChip } from './ui';
+import { dealPhoto } from '../lib/dealImages';
 
 // The laurels and seven stars of the Perfect Nations logo, without the cup: the seal around the
 // Auditor's shield on the source slide (her request, 19 Dec 2026).
@@ -54,7 +55,20 @@ type Props = {
   open?: boolean;
   tag?: string;
   text?: DealText;
+  photo?: boolean; // open with a photo from the deal image library (19 Dec 2026)
 };
+
+// A photo card: an illustrative image from the library, the deal's figure on a small tag, and the word Illustrative,
+// so no one takes it for a photo of the deal itself. The caption under the card says what it shows.
+function PhotoSlide({ uri, size, fig, label }: { uri: string; size: number; fig: string | null; label: string }) {
+  return (
+    <View style={[st.slide, { width: size, height: size, backgroundColor: C.earth }]}>
+      <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" transition={200} accessibilityLabel={label} />
+      {fig ? <View style={st.pFig}><Text style={st.pFigT} numberOfLines={1}>{fig}</Text></View> : null}
+      <View style={st.pIll}><Text style={st.pIllT}>{label}</Text></View>
+    </View>
+  );
+}
 
 const NATIVE = Platform.OS !== 'web';
 const APP = 'https://app.perfectnations.com';
@@ -293,7 +307,7 @@ function SourceSlide({ w, size, note }: { w: Wire; size: number; note?: NoteLite
   );
 }
 
-export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text }: Props) {
+export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text, photo }: Props) {
   const t = useT();
   const { lang: ui } = useLang();
   const dt = useDealType();
@@ -330,6 +344,8 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       await Share.share({ message: `${head} ${url}`, url });
     } catch { /* the member closed the share sheet */ }
   };
+  const pic = photo && !open ? dealPhoto(w) : null;
+  const slides = pic ? 5 : 4;
   const where = nations.length ? nations.map((n) => nn(n, byName?.get(n) ? lang?.get(byName.get(n)!.slug)?.iso2 : undefined)).join(', ') + (more > 0 ? ` +${more}` : '') : w.region ? t(w.region) : t('Perfect Nations Wire');
   const v = w.verified && w.verified.on ? w.verified : null;
 
@@ -349,6 +365,11 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         {width ? (
           <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={32}
             decelerationRate="fast" snapToInterval={width} snapToAlignment="start">
+            {pic ? (
+              <Pressable onPress={open ? undefined : go} disabled={open}>
+                <PhotoSlide uri={pic.uri} size={width} fig={note?.figure ?? w.figure ?? null} label={t('Illustrative image')} />
+              </Pressable>
+            ) : null}
             <Pressable onPress={open ? undefined : go} disabled={open}>
               <MotionSlide w={w} size={width} col={w.standard ? col : C.lagoon} iso2={iso2} title={noteTitle ?? head} fig={note?.figure ?? w.figure ?? null} run type={type} />
             </Pressable>
@@ -357,7 +378,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
             <SourceSlide w={w} size={width} note={note} />
           </ScrollView>
         ) : <View style={{ aspectRatio: 1 }} />}
-        <View style={st.count}><Text style={st.countT}>{page + 1}/4</Text></View>
+        <View style={st.count}><Text style={st.countT}>{page + 1}/{slides}</Text></View>
       </View>
 
       <View style={st.bar}>
@@ -371,7 +392,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
           <Ionicons name="paper-plane-outline" size={24} color={C.earth} />
         </Pressable>
         <View style={st.dots}>
-          {[0, 1, 2, 3].map((i) => <View key={i} style={[st.dot, i === page && { backgroundColor: col, width: 7, height: 7 }]} />)}
+          {Array.from({ length: slides }, (_, i) => i).map((i) => <View key={i} style={[st.dot, i === page && { backgroundColor: col, width: 7, height: 7 }]} />)}
         </View>
         {open ? <View style={{ width: 60 }} /> : (
           <Pressable style={[st.act, st.full]} onPress={go} hitSlop={8}>
@@ -388,6 +409,11 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         <Text style={st.capB}>{note ? `${t('Deal Note No. {n}', { n: note.no })} ` : `${t('Perfect Nations Wire')} `}</Text>
         {noteTitle ?? head}
       </Text>
+      {pic ? (
+        <Text style={st.pCap}>
+          <Text style={st.capB}>{t('Pictured')}</Text> {pic.pictured} <Text style={st.pCapI}>{t('Illustrative image, made for Perfect Nations.')}</Text>
+        </Text>
+      ) : null}
       <View style={st.chips}>
         {stds.map((k) => <StdChip key={k} s={k} small />)}
         {nations.slice(0, 3).map((n) => {
@@ -485,6 +511,12 @@ const st = StyleSheet.create({
   badgeOk: { backgroundColor: C.earth, borderColor: C.earth },
   badgeT: { fontFamily: F.head, fontSize: 13.5, letterSpacing: 1.1, textTransform: 'uppercase', color: C.lagoon },
 
+  pFig: { position: 'absolute', left: 12, bottom: 12, backgroundColor: 'rgba(8,42,48,0.78)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
+  pFigT: { fontFamily: F.head, fontSize: 22, color: C.gold },
+  pIll: { position: 'absolute', right: 10, bottom: 12, backgroundColor: 'rgba(8,42,48,0.55)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
+  pIllT: { fontFamily: F.bodyMed, fontSize: 11.5, color: 'rgba(244,236,216,0.92)' },
+  pCap: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.ink, paddingHorizontal: 12, paddingTop: 4 },
+  pCapI: { fontFamily: F.body, fontStyle: 'italic', color: C.muted },
   count: { position: 'absolute', top: 10, right: 10, backgroundColor: tint(C.depth, 0.6), paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
   countT: { fontFamily: F.bodySemi, fontSize: 12, color: C.ivory },
 

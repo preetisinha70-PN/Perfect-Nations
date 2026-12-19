@@ -24,7 +24,7 @@ import { pendingRequests } from '../../lib/tiers';
 import { ExtraCard, buildExtras } from '../../components/FeedExtras';
 import type { Extra } from '../../components/FeedExtras';
 
-type Row = { key: string; w: Wire; how?: string; x?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined };
+type Row = { key: string; w: Wire; how?: string; photo?: boolean; x?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined };
 
 export default function Feed() {
   const { session, me } = useAuth();
@@ -162,7 +162,8 @@ export default function Feed() {
     const xs = buildExtras(wires, maps);
     const out: Row[] = [];
     wires.forEach((w, i) => {
-      out.push({ key: 'w' + w.id, w });
+      // every second deal opens on a photo from the deal image library (19 Dec 2026)
+      out.push({ key: 'w' + w.id, w, photo: i % 2 === 1 });
       if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
     });
     return out;
@@ -273,7 +274,7 @@ export default function Feed() {
         found ? <Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives.')} /> : <Empty title={t('No deals yet')} />
       }
       renderItem={({ item }) => item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : (
-        <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
+        <DealCard w={item.w} photo={item.photo} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
       )}
     />
   );
