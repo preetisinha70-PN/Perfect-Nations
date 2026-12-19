@@ -8,6 +8,10 @@ the courses, and just different materials than the deals and the wires. Maybe a 
 looking ahead for the week coming on Sunday." She approved the plan below and 8 am New York for both ("Yes, start this
 Saturday").
 
+v1.1 (19 Dec 2026): trusted sources only (builder v4.14). A Saturday deal must have a trusted source (a primary source
+can be added under "sources" in the spec); the Op-Ed and the calendar name only trusted sources; blocked domains
+(data/blocked-sources.json) are never named or linked; the post body is written in plain ASCII so that Jetpack sends it.
+
   python3 tools/build_weekend.py SPEC.json OUTDIR
 
 SATURDAY, The Week in Review (spec "edition": "saturday"):
@@ -47,7 +51,7 @@ from build_newsletter import (e, SITE, SON, LOGO, LAUREL_L, LAUREL_R, PAPER, INK
                               FILLET, HAIR, SERIF, SANS, CAPS, GOLD, IVORY, CARD, SIDE, BAND_CLOSE, ROMAN, NUMBER, POSTAL)
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.0'
+VERSION = '1.1'
 LIMIT = 65000
 COURSES = 'https://perfectnations.com/contact/'
 
@@ -181,7 +185,7 @@ def op_ed(n, no):
         c.append('<p style="%s;font-weight:700">%s</p>' % (para, x['close']))
     if x.get('sources'):
         c.append('<p style="margin:12px 0 0;font-family:%s;font-size:12px;line-height:1.5;color:%s">Sources: %s.</p>'
-                 % (SANS, TD, '; '.join('<a href="%s" style="color:%s">%s</a>' % (e(s[1]), TD, s[0]) if b.primary(s[1]) else s[0] for s in x['sources'])))
+                 % (SANS, TD, '; '.join('<a href="%s" style="color:%s">%s</a>' % (e(s[1]), TD, s[0]) for s in x['sources'] if b.primary(s[1])) or 'Perfect Nations research'))
     c.append(b.button('Read it on perfectnations.com', url, 'earth'))
     mast = ('<tr><td align="center" style="background:%s;padding:9px 14px 10px">'
             '<p style="%s"><span style="color:%s">%s</span> &middot; The opinion page</p>'
@@ -222,8 +226,11 @@ def build(spec):
     check(spec)
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
+    b.add_sources(spec, by)
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
     sat = spec['edition'] == 'saturday'
+    if sat:
+        b.check_sources([t['deal'] for t in spec.get('top', [])], by, 'The Saturday edition')
     issue = int(spec.get('issue', 1))
     n = 0
     meta = {'version': VERSION, 'edition': spec['edition'], 'date': spec['date'], 'issue': issue}
@@ -310,7 +317,7 @@ def build(spec):
             for i, c in enumerate(cal):
                 dd = date.fromisoformat(c['date'])
                 line = '' if i == len(cal) - 1 else 'border-bottom:1px solid %s;' % HAIR
-                src = ('<a href="%s" style="color:%s">%s</a>' % (e(c['url']), TD, e(c.get('source') or 'Source'))) if b.primary(c['url']) else e(c.get('source') or '')
+                src = ('<a href="%s" style="color:%s">%s</a>' % (e(c['url']), TD, e(c.get('source') or 'Source'))) if b.primary(c['url']) else 'Perfect Nations'
                 rows.append('<tr><td width="58" valign="top" style="width:58px;padding:12px 10px 12px 0;%stext-align:center">'
                             '<p style="margin:0;font-family:%s;font-size:26px;line-height:1;font-weight:700;color:%s">%d</p>'
                             '<p style="margin:3px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%s</p></td>'
@@ -399,7 +406,7 @@ def build(spec):
     sheet = ''.join(B)
     mins = max(1, int(round(words(sheet) / 230.0)))
     sheet = sheet.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins)))
-    meta.update({'minutes': mins, 'subject': spec['subject'], 'excerpt': spec.get('preheader') or spec['intro']})
+    meta.update({'minutes': mins, 'subject': spec['subject'], 'excerpt': b.ascii_only(spec.get('preheader') or spec['intro'])})
     return sheet, meta
 
 
