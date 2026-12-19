@@ -66,9 +66,9 @@ create trigger events_times before insert or update on public.events for each ro
 -- 2. What only members with a place see: the video link and its note (passcode, dial-in), and the recording.
 create table if not exists public.event_access (
   event_id uuid primary key references public.events (id) on delete cascade,
-  join_url text check (join_url is null or join_url ~ '^https://[^\s]{4,500}$'),
+  join_url text check (join_url is null or (join_url ~ '^https://\S{4,}$' and char_length(join_url) <= 500)),
   join_note text check (char_length(join_note) <= 500),
-  recording_url text check (recording_url is null or recording_url ~ '^https://[^\s]{4,500}$'),
+  recording_url text check (recording_url is null or (recording_url ~ '^https://\S{4,}$' and char_length(recording_url) <= 500)),
   updated_at timestamptz not null default now()
 );
 
