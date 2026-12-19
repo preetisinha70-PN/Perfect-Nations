@@ -51,7 +51,7 @@ from build_newsletter import (e, SITE, SON, LOGO, LAUREL_L, LAUREL_R, PAPER, INK
                               FILLET, HAIR, SERIF, SANS, CAPS, GOLD, IVORY, CARD, SIDE, BAND_CLOSE, ROMAN, NUMBER, POSTAL)
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.1'
+VERSION = '1.2'
 LIMIT = 65000
 COURSES = 'https://perfectnations.com/contact/'
 
@@ -227,7 +227,8 @@ def build(spec):
     data = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     b.add_sources(spec, by)
-    an = {int(x['an']): x for x in data['deals'] if x.get('an')}
+    by = {k: b.TS.scrub_note(v) for k, v in by.items()}  # v1.2: held sources' names out of the Deal Notes' text
+    an = {int(x['an']): b.TS.scrub_note(x) for x in data['deals'] if x.get('an')}
     sat = spec['edition'] == 'saturday'
     if sat:
         b.check_sources([t['deal'] for t in spec.get('top', [])], by, 'The Saturday edition')

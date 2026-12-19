@@ -1,11 +1,16 @@
-// A new development finance deal from the Capital Wire, as a card in the feed.
-// Coloured by the standard it moves; its money figures in gold; the term sheet's headline figure when there is one.
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+// A deal on the Perfect Nations Wire, as a post in the feed.
+// 19 Dec 2026, Preeti Sinha, President and CEO: "Can we make the deals more like Instagram with videos and images in
+// addition to the facts and termsheet" (in the app's deal feed, with motion cards Perfect Nations designs; the
+// newsletter stays text only). Each deal is a post of four slides to swipe: the motion card (the deal in its BASE
+// standard's colour, its figure counting up, its nation's flag in moving rings), the term sheet, why it matters, and
+// where it comes from. A news report is never named or linked: the source shows only when it is trusted, else the
+// Perfect Nations Auditor's check. Then the actions: like, discuss in the Community, share, the full deal.
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
-import { C, F, ago, stdColor, tint } from '../lib/theme';
+import { C, F, STD_ICON, ago, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import { Chip, Flag, MoneyText, StdChip } from './ui';
 
@@ -23,79 +28,388 @@ type Props = {
   tag?: string;
 };
 
+const NATIVE = Platform.OS !== 'web';
+const APP = 'https://app.perfectnations.com';
+
+// What each BASE standard means for the people of a nation, in a line.
+const WHY: Record<string, string> = {
+  Food: 'Food a nation can grow, store and afford, for every family.',
+  Water: 'Clean, safe water within reach of every home.',
+  Shelter: 'Safe, decent homes, and the streets and services around them.',
+  Energy: 'Power for homes, clinics, schools and work.',
+  Education: 'Schooling and skills for every child and every worker.',
+  Health: 'Care within reach, and the clinics and medicines to give it.',
+  Livelihood: 'Work, enterprise and income that lift families for good.',
+};
+
+const longDate = (iso?: string | null) =>
+  iso ? new Date(iso.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+// "US$1.25bn" -> { pre: 'US$', n: 1.25, dp: 2, post: 'bn' }, so the figure can count up.
+function figParts(f?: string | null) {
+  const m = /^(\D*?)(\d+(?:\.\d+)?)(\D*)$/.exec(String(f ?? '').replace(/,/g, ''));
+  if (!m) return null;
+  return { pre: m[1], n: parseFloat(m[2]), dp: (m[2].split('.')[1] ?? '').length, post: m[3] };
+}
+
+function CountUp({ text, style, run }: { text: string; style: any; run: boolean }) {
+  const p = useMemo(() => figParts(text), [text]);
+  const v = useRef(new Animated.Value(0)).current;
+  const fmt = (x: number) => (p ? `${p.pre}${x.toLocaleString('en-US', { minimumFractionDigits: p.dp, maximumFractionDigits: p.dp })}${p.post}` : text);
+  const [shown, setShown] = useState(fmt(0));
+  useEffect(() => {
+    if (!p) { setShown(text); return; }
+    const id = v.addListener(({ value }) => setShown(fmt(p.n * value)));
+    v.setValue(0);
+    const a = Animated.timing(v, { toValue: 1, duration: run ? 1300 : 0, delay: run ? 250 : 0, easing: Easing.out(Easing.cubic), useNativeDriver: false });
+    a.start();
+    return () => { a.stop(); v.removeListener(id); };
+  }, [text, run]);
+  return <Text style={style} numberOfLines={1} adjustsFontSizeToFit>{shown}</Text>;
+}
+
+// Rings that widen and fade behind the flag, without end: the motion of the card.
+function Rings({ col }: { col: string }) {
+  const vals = useRef([0, 1, 2].map(() => new Animated.Value(0))).current;
+  useEffect(() => {
+    const loops = vals.map((v, i) =>
+      Animated.loop(Animated.sequence([
+        Animated.delay(i * 900),
+        Animated.timing(v, { toValue: 1, duration: 2700, easing: Easing.out(Easing.quad), useNativeDriver: NATIVE }),
+        Animated.timing(v, { toValue: 0, duration: 0, useNativeDriver: NATIVE }),
+      ])),
+    );
+    loops.forEach((l) => l.start());
+    return () => loops.forEach((l) => l.stop());
+  }, []);
+  return (
+    <>
+      {vals.map((v, i) => (
+        <Animated.View key={i} pointerEvents="none"
+          style={[st.ring, { borderColor: tint(col === C.gold ? C.ivory : C.gold, 0.7),
+            opacity: v.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 0.75, 0] }),
+            transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.55, 2.1] }) }] }]} />
+      ))}
+    </>
+  );
+}
+
+function Rise({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: any }) {
+  const v = useRef(new Animated.Value(0)).current;
+  useEffect(() => { Animated.timing(v, { toValue: 1, duration: 650, delay, easing: Easing.out(Easing.cubic), useNativeDriver: NATIVE }).start(); }, []);
+  return <Animated.View style={[style, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }]}>{children}</Animated.View>;
+}
+
+function MotionSlide({ w, size, col, iso2, title, fig, run }: { w: Wire; size: number; col: string; iso2?: string; title: string; fig: string | null; run: boolean }) {
+  const icon = STD_ICON[stdKey(w.standard)];
+  return (
+    <View style={[st.slide, { width: size, height: size, backgroundColor: col }]}>
+      <View style={[st.band, { backgroundColor: tint('#FFFFFF', 0.07) }]} />
+      <View style={[st.shade, { backgroundColor: tint(C.depth, 0.55) }]} />
+      {icon ? <Ionicons name={icon as any} size={size * 0.55} color={tint('#FFFFFF', 0.06)} style={{ position: 'absolute', right: -size * 0.08, top: size * 0.06 }} /> : null}
+      <View style={st.mTop}>
+        <Text style={st.mKick} numberOfLines={1}>{w.deal_type}</Text>
+        {w.sovereign ? <Text style={st.mNl}>Nation-led</Text> : null}
+      </View>
+      <View style={[st.mMid, { height: size * 0.36 }]}>
+        <Rings col={col} />
+        <View style={st.mFlag}><Flag iso2={iso2} size={Math.round(size * 0.17)} /></View>
+      </View>
+      <Rise delay={120} style={st.mFigBox}>
+        {fig ? <CountUp text={fig} run={run} style={[st.mFig, { fontSize: Math.round(size * 0.15), lineHeight: Math.round(size * 0.16) }]} />
+          : <Text style={[st.mFig, { fontSize: Math.round(size * 0.1), lineHeight: Math.round(size * 0.11) }]} numberOfLines={1} adjustsFontSizeToFit>{w.standard ?? w.region ?? 'New deal'}</Text>}
+      </Rise>
+      <Rise delay={260} style={st.mFoot}>
+        <Text style={[st.mTitle, { fontSize: size > 380 ? 21 : 19, lineHeight: size > 380 ? 24 : 22 }]} numberOfLines={3}>
+          {moneyParts(title).map((x, i) => (x.money ? <Text key={i} style={{ color: C.gold }}>{x.t}</Text> : x.t))}
+        </Text>
+        <Text style={st.mBrand}>PERFECT NATIONS WIRE{'  ·  '}{longDate(w.published_on).toUpperCase()}</Text>
+      </Rise>
+    </View>
+  );
+}
+
+function TermSlide({ w, size, col, note }: { w: Wire; size: number; col: string; note?: NoteLite }) {
+  // the Deal Note's own term sheet when there is one, else the one written from the facts of the deal
+  const terms = ((note?.terms?.length ? note.terms : w.terms) ?? []).filter((t) => t && t[0] && t[1] && t[0] !== 'Announced').slice(0, 7);
+  const un = ((note?.terms?.length ? note.unstated : w.unstated) ?? []).filter(Boolean);
+  return (
+    <View style={[st.slide, st.paperSlide, { width: size, height: size }]}>
+      <Ionicons name="document-text" size={size * 0.42} color={tint(col, 0.07)} style={st.ghost} />
+      <View style={[st.sBand, { backgroundColor: col }]} />
+      <Text style={[st.sKick, { color: col === C.gold ? C.goldDeep : col }]}>The term sheet</Text>
+      <View style={{ marginTop: 6 }}>
+        {terms.map(([k, v], i) => (
+          <View key={i} style={[st.tRow, i % 2 === 1 && { backgroundColor: tint(col, 0.06) }]}>
+            <Text style={[st.tK, { color: col === C.gold ? C.goldDeep : col }]} numberOfLines={1}>{k}</Text>
+            <Text style={st.tV} numberOfLines={2}>{v}</Text>
+          </View>
+        ))}
+      </View>
+      {un.length ? <Text style={st.tUn}>Not yet stated: {un.join(', ')}.</Text> : null}
+      <Text style={st.tNote}>{note ? `Deal Note No. ${note.no} sets out the full terms.` : 'Set out by Perfect Nations from the facts of the deal. Not an offer or investment advice.'}</Text>
+    </View>
+  );
+}
+
+function WhySlide({ w, size, col, home }: { w: Wire; size: number; col: string; home: Nation | null }) {
+  const std = stdKey(w.standard);
+  const where = (w.nations ?? []).length === 1 ? w.nations![0] : w.region ?? 'the nations';
+  return (
+    <View style={[st.slide, { width: size, height: size, backgroundColor: C.earth, padding: 18 }]}>
+      <Text style={[st.sKick, { color: C.gold }]}>Why it matters</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14 }}>
+        <View style={[st.whyIcon, { backgroundColor: col }]}>
+          <Ionicons name={(STD_ICON[std] ?? 'globe') as any} size={30} color={C.paper} />
+        </View>
+        <Text style={st.whyStd}>{std || 'Development'}</Text>
+      </View>
+      <Text style={st.whyLine}>{WHY[std] ?? 'Capital for the basic standards of living, for everyone.'}</Text>
+      <Text style={st.whyP}>
+        This deal moves the BASE standard of {std ? std.toLowerCase() : 'living'} in {where}
+        {w.capital === 'private' ? ', with private capital' : w.capital === 'public' ? ', with public capital' : ''}.
+        {w.sovereign ? ' The nation raised or committed this money itself.' : ''}
+      </Text>
+      {home?.gap_text ? (
+        <View style={st.whyGap}>
+          <Text style={st.whyGapK}>Where {home.name} stands</Text>
+          <Text style={st.whyGapT} numberOfLines={3}>{home.gap ? `${home.gap} ${home.gap_text.charAt(0).toLowerCase()}${home.gap_text.slice(1)}` : home.gap_text}</Text>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+function SourceSlide({ w, size, note }: { w: Wire; size: number; note?: NoteLite }) {
+  const v = w.verified && w.verified.on ? w.verified : null;
+  return (
+    <View style={[st.slide, st.paperSlide, { width: size, height: size }]}>
+      <Ionicons name={v || w.url ? 'shield-checkmark' : 'shield-outline'} size={size * 0.42} color={tint(C.lagoon, 0.07)} style={st.ghost} />
+      <View style={[st.sBand, { backgroundColor: C.lagoon }]} />
+      <Text style={[st.sKick, { color: C.lagoon }]}>Where it comes from</Text>
+      {w.url ? (
+        <>
+          <Text style={st.srcName}>{w.source ?? 'The source'}</Text>
+          <Text style={st.srcP}>A trusted source: a development bank, a government, the UN family or a major news agency.</Text>
+          <Pressable onPress={() => WebBrowser.openBrowserAsync(w.url!)} style={st.srcBtn} hitSlop={6}>
+            <Ionicons name="open-outline" size={17} color={C.depth} />
+            <Text style={st.srcBtnT}>Open the source</Text>
+          </Pressable>
+        </>
+      ) : (
+        <>
+          <View style={[st.badge, v ? st.badgeOk : null]}>
+            <Ionicons name={v ? 'shield-checkmark' : 'time-outline'} size={16} color={v ? C.ivory : C.lagoon} />
+            <Text style={[st.badgeT, v ? { color: C.ivory } : null]}>{v ? `Verified by ${v.by || 'Perfect Nations Auditor'}` : 'Perfect Nations Wire'}</Text>
+          </View>
+          <Text style={st.srcP}>
+            {v ? `Checked on ${longDate(v.on)} against the report of the deal, which Perfect Nations holds on file.`
+              : 'Reported in the news. Perfect Nations holds the report on file, and the Perfect Nations Auditor checks the deal against it.'}
+          </Text>
+        </>
+      )}
+      {note ? <Text style={st.srcP}>Deal Note No. {note.no} sets out the deal from its sources.</Text> : null}
+      <Text style={[st.srcP, { marginTop: 'auto' }]}>Announced {longDate(w.published_on)}.</Text>
+    </View>
+  );
+}
+
 export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag }: Props) {
   const nations = (w.nations ?? []).slice(0, compact ? 3 : 6);
   const more = (w.nations?.length ?? 0) - nations.length;
   const col = stdColor(w.standard);
-  const kick = w.standard ? stdColor(w.standard) : C.terracotta;
+  const first = (w.nations ?? []).map((n) => byName?.get(n)).find(Boolean) ?? null;
+  const iso2 = first ? lang?.get(first.slug)?.iso2 : undefined;
+  const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text) ?? null;
+  const [width, setWidth] = useState(0);
+  const [page, setPage] = useState(0);
+  const go = () => router.push(`/deal/${w.id}`);
+
+  if (compact) return <CompactCard {...{ w, col, title, note, tag, nations, more, byName, lang }} />;
+
+  const onLayout = (e: LayoutChangeEvent) => setWidth(Math.round(e.nativeEvent.layout.width));
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!width) return;
+    const p = Math.round(e.nativeEvent.contentOffset.x / width);
+    if (p !== page) setPage(p);
+  };
+  const share = async () => {
+    const url = `${APP}/deal/${w.id}`;
+    try {
+      if (Platform.OS === 'web' && typeof navigator !== 'undefined' && !(navigator as any).share) {
+        await (navigator as any).clipboard?.writeText(url);
+        return;
+      }
+      await Share.share({ message: `${title ?? w.title} ${url}`, url });
+    } catch { /* the member closed the share sheet */ }
+  };
+  const where = nations.length ? nations.join(', ') + (more > 0 ? ` +${more}` : '') : w.region ?? 'Perfect Nations Wire';
+  const v = w.verified && w.verified.on ? w.verified : null;
+
   return (
-    <Pressable onPress={open ? undefined : () => router.push(`/deal/${w.id}`)} disabled={open} style={({ pressed }) => [st.card, pressed && { opacity: 0.92 }]}>
-      <View style={[st.band, { backgroundColor: col }]} />
-      <View style={[st.head, { backgroundColor: tint(col, 0.07) }]}>
-        <View style={st.top}>
-          <Text style={[st.type, { color: kick }]} numberOfLines={1}>{w.deal_type}</Text>
-          {w.sovereign ? <Chip label="Nation-led" tone="gold" /> : null}
-          {tag ? <Text style={st.tag}>{tag}</Text> : null}
-          <Text style={st.date}>{ago(w.published_on)}</Text>
+    <View style={[st.card, open && { marginTop: 0, borderRadius: 0, marginHorizontal: 0, borderWidth: 0 }]}>
+      <View style={st.head}>
+        <View style={[st.avRing, { borderColor: col }]}><Flag iso2={iso2} size={32} /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={st.headName} numberOfLines={1}>{where}</Text>
+          <Text style={st.headSub} numberOfLines={1}>{w.deal_type}{' · '}{ago(w.published_on)}</Text>
         </View>
-        <MoneyText text={title ?? w.title} style={[st.title, compact ? { fontSize: 19, lineHeight: 22 } : {}]} numberOfLines={compact ? 3 : open ? undefined : 5} />
-        {note?.figure ? (
-          <View style={[st.fig, { borderColor: C.gold }]}>
-            <Text style={st.figV}>{note.figure}</Text>
-            {note.caption ? <Text style={st.figC} numberOfLines={2}>{note.caption}</Text> : null}
-          </View>
-        ) : null}
+        {tag ? <Text style={st.tag}>{tag}</Text> : null}
+        {v ? <Ionicons name="shield-checkmark" size={19} color={C.lagoon} accessibilityLabel={`Verified by ${v.by}`} /> : null}
       </View>
-      <Text style={st.src} numberOfLines={1}>
-        {w.source}{w.region ? ` · ${w.region}` : ''}
-        {w.capital ? <Text style={{ color: w.capital === 'private' ? C.lagoon : C.terracotta }}>{` · ${w.capital === 'private' ? 'Private capital' : 'Public capital'}`}</Text> : null}
+
+      <View onLayout={onLayout}>
+        {width ? (
+          <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={32}
+            decelerationRate="fast" snapToInterval={width} snapToAlignment="start">
+            <Pressable onPress={open ? undefined : go} disabled={open}>
+              <MotionSlide w={w} size={width} col={w.standard ? col : C.lagoon} iso2={iso2} title={note?.title ?? title ?? w.title} fig={note?.figure ?? w.figure ?? null} run />
+            </Pressable>
+            <TermSlide w={w} size={width} col={col} note={note} />
+            <WhySlide w={w} size={width} col={col} home={home} />
+            <SourceSlide w={w} size={width} note={note} />
+          </ScrollView>
+        ) : <View style={{ aspectRatio: 1 }} />}
+        <View style={st.count}><Text style={st.countT}>{page + 1}/4</Text></View>
+      </View>
+
+      <View style={st.bar}>
+        <Pressable style={st.act} onPress={onLike} hitSlop={8} accessibilityLabel={liked ? 'Unlike' : 'Like'}>
+          <Ionicons name={liked ? 'heart' : 'heart-outline'} size={27} color={liked ? C.terracotta : C.earth} />
+        </Pressable>
+        <Pressable style={st.act} onPress={() => router.push(`/compose?wire=${w.id}`)} hitSlop={8} accessibilityLabel="Discuss in the Community">
+          <Ionicons name="chatbubble-outline" size={24} color={C.earth} />
+        </Pressable>
+        <Pressable style={st.act} onPress={share} hitSlop={8} accessibilityLabel="Share">
+          <Ionicons name="paper-plane-outline" size={24} color={C.earth} />
+        </Pressable>
+        <View style={st.dots}>
+          {[0, 1, 2, 3].map((i) => <View key={i} style={[st.dot, i === page && { backgroundColor: col, width: 7, height: 7 }]} />)}
+        </View>
+        {open ? <View style={{ width: 60 }} /> : (
+          <Pressable style={[st.act, st.full]} onPress={go} hitSlop={8}>
+            <Ionicons name="document-text-outline" size={18} color={C.earth} />
+            <Text style={st.fullT}>Full deal</Text>
+          </Pressable>
+        )}
+      </View>
+      <Text style={st.likes}>
+        {act?.likes ? `${act.likes} ${act.likes === 1 ? 'like' : 'likes'}` : 'Be the first to like this'}
+        {act?.posts ? ` · ${act.posts} in the Community` : ''}
+      </Text>
+      <Text style={st.caption} numberOfLines={open ? undefined : 2}>
+        <Text style={st.capB}>{note ? `Deal Note No. ${note.no} ` : 'Perfect Nations Wire '}</Text>
+        {note ? note.title : title ?? w.title}
       </Text>
       <View style={st.chips}>
-        {w.standard ? <StdChip s={w.standard} /> : null}
-        {nations.map((n) => {
+        {w.standard ? <StdChip s={w.standard} small /> : null}
+        {nations.slice(0, 3).map((n) => {
           const nat = byName?.get(n);
-          return (
-            <Chip key={n} label={n} left={<Flag iso2={nat ? lang?.get(nat.slug)?.iso2 : undefined} size={16} />}
-              onPress={nat ? () => router.push(`/nation/${nat.slug}`) : undefined} />
-          );
+          return <Chip key={n} label={n} left={<Flag iso2={nat ? lang?.get(nat.slug)?.iso2 : undefined} size={16} />} onPress={nat ? () => router.push(`/nation/${nat.slug}`) : undefined} />;
+        })}
+      </View>
+    </View>
+  );
+}
+
+// The small card in nation pages and under a deal: the headline, the term sheet's figure, the standard.
+function CompactCard({ w, col, title, note, tag, nations, more, byName, lang }: any) {
+  const fig = note?.figure ?? w.figure;
+  return (
+    <Pressable onPress={() => router.push(`/deal/${w.id}`)} style={({ pressed }) => [st.cCard, pressed && { opacity: 0.92 }]}>
+      <View style={[st.cBand, { backgroundColor: col }]} />
+      <View style={[st.cHead, { backgroundColor: tint(col, 0.07) }]}>
+        <View style={st.cTop}>
+          <Text style={[st.cType, { color: w.standard ? col : C.terracotta }]} numberOfLines={1}>{w.deal_type}</Text>
+          {w.sovereign ? <Chip label="Nation-led" tone="gold" /> : null}
+          {tag ? <Text style={st.tag}>{tag}</Text> : null}
+          <Text style={st.cDate}>{ago(w.published_on)}</Text>
+        </View>
+        <MoneyText text={note?.title ?? title ?? w.title} style={st.cTitle} numberOfLines={3} />
+        {fig ? <Text style={st.cFig}>{fig}</Text> : null}
+      </View>
+      <View style={st.chips}>
+        {w.standard ? <StdChip s={w.standard} small /> : null}
+        {nations.map((n: string) => {
+          const nat = byName?.get(n);
+          return <Chip key={n} label={n} left={<Flag iso2={nat ? lang?.get(nat.slug)?.iso2 : undefined} size={16} />} />;
         })}
         {more > 0 ? <Chip label={`+${more}`} /> : null}
       </View>
-      <View style={st.bar}>
-        <Pressable style={st.act} onPress={onLike} hitSlop={8}>
-          <Ionicons name={liked ? 'heart' : 'heart-outline'} size={21} color={liked ? C.terracotta : C.earth} />
-          <Text style={st.actT}>{act?.likes ? act.likes : 'Like'}</Text>
-        </Pressable>
-        {open ? null : (
-          <Pressable style={st.act} onPress={() => router.push(`/deal/${w.id}`)} hitSlop={8}>
-            <Ionicons name="document-text-outline" size={20} color={C.earth} />
-            <Text style={st.actT}>{act?.room_messages ? `Deal · ${act.room_messages} talking` : 'Full deal'}</Text>
-          </Pressable>
-        )}
-        <Pressable style={[st.act, { marginLeft: 'auto' }]} onPress={() => WebBrowser.openBrowserAsync(w.url)} hitSlop={8}>
-          <Ionicons name="open-outline" size={19} color={C.earth} />
-          <Text style={st.actT}>Source</Text>
-        </Pressable>
-      </View>
+      <View style={{ height: 12 }} />
     </Pressable>
   );
 }
 
 const st = StyleSheet.create({
   card: { backgroundColor: C.paper, borderRadius: 18, marginHorizontal: 12, marginTop: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
-  band: { height: 6 },
-  head: { paddingBottom: 4 },
-  top: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 12 },
-  type: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', flexShrink: 1 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10 },
+  avRing: { width: 40, height: 40, borderRadius: 20, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center' },
+  headName: { fontFamily: F.bodySemi, fontSize: 15.5, color: C.ink },
+  headSub: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: 1 },
   tag: { fontFamily: F.bodySemi, fontSize: 11.5, color: C.lagoon, backgroundColor: 'rgba(15,76,92,0.10)', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
-  date: { marginLeft: 'auto', fontFamily: F.bodyMed, fontSize: 13, color: C.muted },
-  title: { fontFamily: F.head, fontSize: 23, lineHeight: 26, color: C.earth, paddingHorizontal: 14, paddingTop: 6 },
-  fig: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 14, marginTop: 10, marginBottom: 6, paddingLeft: 10, borderLeftWidth: 3 },
-  figV: { fontFamily: F.head, fontSize: 26, color: C.goldDeep },
-  figC: { flex: 1, fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 17, color: C.ink },
-  src: { fontFamily: F.bodyMed, fontSize: 13.5, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 14, paddingTop: 10 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 14, paddingVertical: 12, marginTop: 10, borderTopWidth: 1, borderColor: C.line },
+
+  slide: { overflow: 'hidden' },
+  band: { position: 'absolute', width: '160%', height: '38%', top: '-8%', left: '-30%', transform: [{ rotate: '-14deg' }] },
+  shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '48%' },
+  mTop: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 14 },
+  mKick: { flexShrink: 1, fontFamily: F.head, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
+  mNl: { fontFamily: F.head, fontSize: 11.5, letterSpacing: 1.2, textTransform: 'uppercase', color: C.depth, backgroundColor: C.gold, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
+  mMid: { alignItems: 'center', justifyContent: 'center' },
+  ring: { position: 'absolute', width: 120, height: 120, borderRadius: 60, borderWidth: 2 },
+  mFlag: { padding: 4, borderRadius: 999, backgroundColor: tint('#FFFFFF', 0.85) },
+  mFigBox: { paddingHorizontal: 16 },
+  mFig: { fontFamily: F.head, color: C.gold, textAlign: 'center' },
+  mFoot: { position: 'absolute', left: 16, right: 16, bottom: 14 },
+  mTitle: { fontFamily: F.head, color: C.ivory },
+  mBrand: { fontFamily: F.head, fontSize: 11, letterSpacing: 1.6, color: tint(C.ivory, 0.75), marginTop: 8 },
+
+  paperSlide: { backgroundColor: C.ivory, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 14 },
+  sBand: { position: 'absolute', top: 0, left: 0, right: 0, height: 6 },
+  sKick: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase' },
+  tRow: { flexDirection: 'row', gap: 10, paddingVertical: 6, paddingHorizontal: 6, borderBottomWidth: 1, borderColor: C.line },
+  tK: { width: 112, fontFamily: F.head, fontSize: 12.5, letterSpacing: 1, textTransform: 'uppercase', paddingTop: 2 },
+  tV: { flex: 1, fontFamily: F.bodyMed, fontSize: 15, lineHeight: 19, color: C.ink },
+  tUn: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, color: C.muted, marginTop: 8 },
+  tNote: { fontFamily: F.body, fontSize: 13, lineHeight: 17, color: C.muted, marginTop: 10 },
+  ghost: { position: 'absolute', right: -10, bottom: -10 },
+
+  whyIcon: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
+  whyStd: { fontFamily: F.head, fontSize: 34, color: C.ivory },
+  whyLine: { fontFamily: F.headSemi, fontSize: 23, lineHeight: 26, color: C.gold, marginTop: 14 },
+  whyP: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: tint(C.ivory, 0.9), marginTop: 10 },
+  whyGap: { marginTop: 'auto', padding: 10, borderRadius: 12, backgroundColor: tint('#FFFFFF', 0.08) },
+  whyGapK: { fontFamily: F.head, fontSize: 12, letterSpacing: 1.3, textTransform: 'uppercase', color: C.gold },
+  whyGapT: { fontFamily: F.body, fontSize: 14, lineHeight: 18, color: C.ivory, marginTop: 3 },
+
+  srcName: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.earth, marginTop: 14 },
+  srcP: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink, marginTop: 10 },
+  srcBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', marginTop: 14, backgroundColor: C.gold, paddingHorizontal: 16, minHeight: 42, borderRadius: 21 },
+  srcBtnT: { fontFamily: F.head, fontSize: 15, letterSpacing: 1.2, textTransform: 'uppercase', color: C.depth },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', marginTop: 16, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: tint(C.lagoon, 0.4) },
+  badgeOk: { backgroundColor: C.earth, borderColor: C.earth },
+  badgeT: { fontFamily: F.head, fontSize: 13.5, letterSpacing: 1.1, textTransform: 'uppercase', color: C.lagoon },
+
+  count: { position: 'absolute', top: 10, right: 10, backgroundColor: tint(C.depth, 0.6), paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
+  countT: { fontFamily: F.bodySemi, fontSize: 12, color: C.ivory },
+
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 12, paddingTop: 10 },
   act: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  actT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  dots: { position: 'absolute', left: 0, right: 0, top: 18, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 5, pointerEvents: 'none' },
+  dot: { width: 6, height: 6, borderRadius: 4, backgroundColor: tint(C.earth, 0.22) },
+  full: { marginLeft: 'auto' },
+  fullT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  likes: { fontFamily: F.bodySemi, fontSize: 14, color: C.ink, paddingHorizontal: 12, paddingTop: 8 },
+  caption: { fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.ink, paddingHorizontal: 12, paddingTop: 4 },
+  capB: { fontFamily: F.bodySemi, color: C.earth },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12 },
+
+  cCard: { backgroundColor: C.paper, borderRadius: 18, marginHorizontal: 12, marginTop: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
+  cBand: { height: 6 },
+  cHead: { paddingBottom: 6 },
+  cTop: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 12 },
+  cType: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', flexShrink: 1 },
+  cDate: { marginLeft: 'auto', fontFamily: F.bodyMed, fontSize: 13, color: C.muted },
+  cTitle: { fontFamily: F.head, fontSize: 19, lineHeight: 22, color: C.earth, paddingHorizontal: 14, paddingTop: 6 },
+  cFig: { fontFamily: F.head, fontSize: 22, color: C.goldDeep, paddingHorizontal: 14, paddingTop: 6 },
 });

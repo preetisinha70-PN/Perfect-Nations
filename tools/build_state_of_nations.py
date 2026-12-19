@@ -62,8 +62,10 @@ OUT = PAGES / 'state-of-nations.html'
 NATION_DATA = DATA / 'solutions-by-nation.json'
 sys.path.insert(0, str(ROOT / 'tools'))
 import concepts as CONCEPTS  # noqa: E402  (tools/concepts.py: which Solutions are published as Concepts)
+import trusted_sources as TS  # noqa: E402  (tools/trusted_sources.py: v13.11, the trusted sources)
+from urllib.parse import quote  # noqa: E402
 
-VERSION = '13.10'  # v13.10: the page opens at its masthead, with the homepage's guard: the body a normal page, held at its top until it has loaded (Preeti Sinha, 18 Dec 2026: "State of nations still jumping to perfect nations wire !! Can you please really fix it .. like thr homepage").  # v13.9: the wire is read from the one deal database (site/wire.json, from public.site_wire()), the file's wire only if it cannot be read (Preeti Sinha, President and CEO, 17 Dec 2026: "I want only one database from which even the state of nations pulls").  # v13.8: the lead story carries its date in its top line (Preeti Sinha, 17 Dec 2026: "I need a date here for the top article").  # v13.7: the Op-Eds signed President and CEO; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app").  # v13.6: the search under the dateline opens the Perfect Nations Deal Database in the app, with the words typed (Preeti Sinha, 16 Dec 2026: "Yes").  # v13.5: Perfect Nations Op-Eds as cards only, each opening its own post; no Op-Ed in full on this page (Preeti Sinha, Founder and Chief Designer, 14 Dec 2026: "The short cards are fine.").  # v13.4: Perfect Nations Op-Eds (so named at her word the same day): the latest six as cards, then every Op-Ed in full, the newest first and any other at #op-ed-N, built from data/op-eds.json by tools/build_op_eds.py (Preeti Sinha, Founder and Chief Designer, 14 Dec 2026: "display at least 6 opeds ... with links to all opeds").  # v13.3: Solutions in Design in quieter, professional type: an upright title, a smaller lead, card names and lines in their own case at about 16 and 13 px (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "Make them more professional").  # v13.2: The Founder's Op-Ed in the same format as on the homepage, its style, page and script read from pages/home-founders-note.html (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "use same format as on homepage").  # v13.1: The Founder's Op-Ed directly after Perfect Nations Analysis, before the Wire (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "It should come after analysis").  # v13.0: the newsletter's masthead (laurels, the logo in its gold ring, Georgia); The Founder's Op-Ed after the Wire; Solutions in Design (every designed Solution from No. 1, in Earthrise green) in place of the Concepts (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026).  # v12.3.2: the other routine government borrowing (treasury bills, bond auctions and tenders, regular domestic and regional-market issues) leaves the wire (Preeti Sinha, Founder, 10 Dec 2026: "Yes remove routine ones")  # v12.3.1: the routine treasury securities and government bond tenders leave the wire (Gabon, New Zealand; Preeti Sinha, Founder, 10 Dec 2026: "Yes remove them")  # v12.3: a Deal Note ends with Contact Perfect Nations, which opens the Contact page on Discuss a deal (Preeti Sinha, Founder, 9 Dec 2026)  # v12.2: State of Nations is a daily newsletter: Get it every morning, and the morning edition holds the Deal of the Day, the Perfect Nations(R) Wire, the Analysis and the Nation Portrait (Preeti Sinha, Founder, 6 Dec 2026: 'We are going to do daily State of Nations Newsletter')  # v12.1: the wire is the Perfect Nations(R) Wire, everywhere on the page (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # v12.0: the long Deal Notes become Perfect Nations Analysis No. 1, 2, 3 in their own series; no Latest on the wire box; the Analysis column holds the weekly Analyses alone (Preeti Sinha, Founder, 3 Dec 2026: "Yes make the 3 changes")  # v11.5: a search bar under the dateline: the words typed open /search/?q=, every deal, Pipeline line, Deal Note and Newswire item (Preeti Sinha, Founder, 2 Dec 2026: "The State of Nations page needs a search button too")  # v11.4: the Concepts become their own tight page inside the paper; vintage ears; the close becomes a subscription coupon (Preeti Sinha, 1 Dec 2026)  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
+VERSION = '13.11'  # v13.11: trusted sources only, and a term sheet for every deal: a deal reported only in the news names no article and links none (Perfect Nations holds it on file for checking), opens its own term sheet written from the facts of the deal (public.auto_terms), and shows the Auditor's check; a link leaves the page only for a trusted source, data/trusted-sources.json (Preeti Sinha, President and CEO, 19 Dec 2026: "Yes do 1 and 2"; "Automatic term sheet").  # v13.10: the page opens at its masthead, with the homepage's guard: the body a normal page, held at its top until it has loaded (Preeti Sinha, 18 Dec 2026: "State of nations still jumping to perfect nations wire !! Can you please really fix it .. like thr homepage").  # v13.9: the wire is read from the one deal database (site/wire.json, from public.site_wire()), the file's wire only if it cannot be read (Preeti Sinha, President and CEO, 17 Dec 2026: "I want only one database from which even the state of nations pulls").  # v13.8: the lead story carries its date in its top line (Preeti Sinha, 17 Dec 2026: "I need a date here for the top article").  # v13.7: the Op-Eds signed President and CEO; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app").  # v13.6: the search under the dateline opens the Perfect Nations Deal Database in the app, with the words typed (Preeti Sinha, 16 Dec 2026: "Yes").  # v13.5: Perfect Nations Op-Eds as cards only, each opening its own post; no Op-Ed in full on this page (Preeti Sinha, Founder and Chief Designer, 14 Dec 2026: "The short cards are fine.").  # v13.4: Perfect Nations Op-Eds (so named at her word the same day): the latest six as cards, then every Op-Ed in full, the newest first and any other at #op-ed-N, built from data/op-eds.json by tools/build_op_eds.py (Preeti Sinha, Founder and Chief Designer, 14 Dec 2026: "display at least 6 opeds ... with links to all opeds").  # v13.3: Solutions in Design in quieter, professional type: an upright title, a smaller lead, card names and lines in their own case at about 16 and 13 px (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "Make them more professional").  # v13.2: The Founder's Op-Ed in the same format as on the homepage, its style, page and script read from pages/home-founders-note.html (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "use same format as on homepage").  # v13.1: The Founder's Op-Ed directly after Perfect Nations Analysis, before the Wire (Preeti Sinha, Founder and Chief Designer, 12 Dec 2026: "It should come after analysis").  # v13.0: the newsletter's masthead (laurels, the logo in its gold ring, Georgia); The Founder's Op-Ed after the Wire; Solutions in Design (every designed Solution from No. 1, in Earthrise green) in place of the Concepts (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026).  # v12.3.2: the other routine government borrowing (treasury bills, bond auctions and tenders, regular domestic and regional-market issues) leaves the wire (Preeti Sinha, Founder, 10 Dec 2026: "Yes remove routine ones")  # v12.3.1: the routine treasury securities and government bond tenders leave the wire (Gabon, New Zealand; Preeti Sinha, Founder, 10 Dec 2026: "Yes remove them")  # v12.3: a Deal Note ends with Contact Perfect Nations, which opens the Contact page on Discuss a deal (Preeti Sinha, Founder, 9 Dec 2026)  # v12.2: State of Nations is a daily newsletter: Get it every morning, and the morning edition holds the Deal of the Day, the Perfect Nations(R) Wire, the Analysis and the Nation Portrait (Preeti Sinha, Founder, 6 Dec 2026: 'We are going to do daily State of Nations Newsletter')  # v12.1: the wire is the Perfect Nations(R) Wire, everywhere on the page (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # v12.0: the long Deal Notes become Perfect Nations Analysis No. 1, 2, 3 in their own series; no Latest on the wire box; the Analysis column holds the weekly Analyses alone (Preeti Sinha, Founder, 3 Dec 2026: "Yes make the 3 changes")  # v11.5: a search bar under the dateline: the words typed open /search/?q=, every deal, Pipeline line, Deal Note and Newswire item (Preeti Sinha, Founder, 2 Dec 2026: "The State of Nations page needs a search button too")  # v11.4: the Concepts become their own tight page inside the paper; vintage ears; the close becomes a subscription coupon (Preeti Sinha, 1 Dec 2026)  # v11.3: a Deal Note with a term sheet for every deal; External article on every outside link; the Perfect Nations Analysis column (Preeti Sinha, 30 Nov 2026)  # v11.2: the lead story is the latest deal on the wire, of any kind (Preeti Sinha, 30 Nov 2026)  # v11.1: the Solutions leave the Data Room and the approved ones are published, free, as Perfect Nations Concepts: the Concepts column, the opinion page of the newspaper (Preeti Sinha, 30 Nov 2026)  # v11.0: State of Nations looks like a newspaper; the lead story is the latest Nation-led deal (Preeti Sinha, 30 Nov 2026)  # v10.4: the wire leads with the deals nations do themselves (Preeti Sinha, 30 Nov 2026)  # v10.3: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)  # v10.2: the Data Room is in the Investor Portal (Observer, Investor and Deal Maker Portals; Preeti Sinha, 29 Nov 2026)
 # v10.0: v10.0: the newswire for development finance first; the Solutions move to the Data Room: the page shows The challenge, and a locked line opens /membership/ (Preeti Sinha, Founder, 28 Nov 2026)
 # v9.4: our AI is called Perfect Nations Intelligence (24 Nov 2026)
 # 9.2: the nation list sorts by letters alone, accents set aside; Palestine links to its page (Preeti Sinha, Founder, 21 Nov 2026)
@@ -576,17 +578,77 @@ def name_line(w):
     return out
 
 
+def w_trusted(w):
+    """v13.11: a wire item's source may be named and linked only when it is trusted (the database says so in "trusted")."""
+    return w.get('trusted') is not False and TS.trusted(w.get('url'))
+
+
+def w_key(w):
+    """v13.11: the key of a wire item, as the page script's wKey(): its database id, else its date and headline."""
+    return str(w.get('id') or (str(w.get('date', '')) + '-' + nrm(w.get('title', '')).replace(' ', '-')[:48]))
+
+
+def w_href(w):
+    return '#wire-' + quote(w_key(w), safe='')
+
+
+def check_line(w):
+    v = w.get('verified') if isinstance(w.get('verified'), dict) else None
+    if v and re.match(r'^\d{4}-\d{2}-\d{2}$', str(v.get('on', ''))):
+        return '<span class="sn-chk is-ok">Verified by %s</span>' % a(v.get('by') or 'Perfect Nations Auditor')
+    return '<span class="sn-chk">Perfect Nations Wire</span>'
+
+
+def sheet_of(w):
+    """v13.11: the term sheet the database wrote for the deal (public.auto_terms), else one from its facts."""
+    sh = w.get('sheet') if isinstance(w.get('sheet'), dict) else None
+    if sh and sh.get('terms'):
+        return sh
+    t, f, n = [], figure_of(w.get('title')), w.get('nations') or []
+    if w.get('type'):
+        t.append(['Instrument', w['type']])
+    if f:
+        t.append(['Amount', f])
+    if n:
+        t.append(['Nations' if len(n) > 1 else 'Nation', ', '.join(n[:8])])
+    elif w.get('where') and w.get('where') != w.get('region'):
+        t.append(['Where', w['where']])
+    for k, lab in (('region', 'Region'), ('standard', 'BASE standard')):
+        if w.get(k):
+            t.append([lab, w[k]])
+    if w.get('capital') in ('public', 'private'):
+        t.append(['Capital', w['capital'].capitalize() + ' capital'])
+    if w.get('sovereign') is True:
+        t.append(['Nation-led', 'The nation raised or committed this money itself'])
+    if re.match(r'^\d{4}-\d{2}-\d{2}$', str(w.get('date', ''))):
+        t.append(['Announced', long_date(w['date'])])
+    return {'figure': f or None, 'terms': t, 'unstated': ([] if f else ['amount']) + ['tenor', 'pricing']}
+
+
+def note_of(w, son_notes, by_no):
+    if w.get('note') and int(w['note']) in by_no:
+        return by_no[int(w['note'])]
+    return son_notes.get(w.get('url')) if w.get('url') else None
+
+
 def notes_by_url(son):
     """v11.3: the Deal Note of each wire item, by the url of the article it reads ("wire")."""
     urls = {w.get('url') for w in son.get('wire', [])}
     return {d['wire']: d for d in son.get('deals', []) if d.get('no') and d.get('title') and d.get('wire') in urls}
 
 
+def notes_by_no(son):
+    """v13.11: the Deal Notes by number (the database names a wire item's Deal Note in "note")."""
+    return {int(d['no']): d for d in son.get('deals', []) if d.get('no') and d.get('title')}
+
+
 def ext_link(w, cls=''):
-    """v11.3: every link to another publisher says External article."""
-    src = w.get('source') or 'the publisher'
-    return ('<a class="sn-ext%s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="External article at %s, opens in a new tab">'
-            '<b>External article</b> %s</a>') % ((' ' + cls) if cls else '', a(w['url']), a(src), a(src))
+    """v11.3: every link to another publisher is marked. v13.11: only a trusted source is linked, marked Source."""
+    if not w_trusted(w):
+        return ''
+    src = w.get('source') or 'the source'
+    return ('<a class="sn-ext%s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Source: %s, opens in a new tab">'
+            '<b>Source</b> %s</a>') % ((' ' + cls) if cls else '', a(w['url']), a(src), a(src))
 
 
 def term_sheet(d, n=0):
@@ -599,17 +661,19 @@ def term_sheet(d, n=0):
 
 def wire_item(w, note=None):
     """v11.0: a newspaper brief: Nation-led, the instrument and the place; the headline; the date, writer and paper.
-    v11.3: a deal with a Deal Note opens it, under the Perfect Nations headline, and links the article as External."""
+    v11.3: a deal with a Deal Note opens it, under the Perfect Nations headline. v13.11: a deal without one opens its own
+    term sheet; a source is named and linked only when trusted, else the Auditor's check is shown."""
     nl = w.get('sovereign') is True
     k = ('<b class="sn-nl">Nation-led</b>' if nl else '')
     if w.get('type'):
         k += '<span>%s</span>' % a(w['type'])
     if w.get('where'):
         k += '<span>%s</span>' % a(w['where'])
-    head = '<li class="sn-w%s%s" data-type="%s" data-region="%s" data-nation="%s" data-url="%s" data-q="%s"%s>' % (
+    head = '<li class="sn-w%s%s" data-type="%s" data-region="%s" data-nation="%s" data-key="%s" data-q="%s"%s>' % (
         ' is-nl' if nl else '', ' has-dn' if note else '', a(w.get('type', '')), a(w.get('region', '')),
-        a(';'.join(w.get('nations') or [])), a(w['url']), a(w.get('title', '')), ' data-sov="1"' if nl else '')
+        a(';'.join(w.get('nations') or [])), a(w_key(w)), a(w.get('title', '')), ' data-sov="1"' if nl else '')
     tm = '<time datetime="%s">%s</time>' % (a(w['date']), a(short_date(w['date'])))
+    xl = ext_link(w)
     if note:
         fig = ''
         if note.get('figure'):
@@ -617,15 +681,18 @@ def wire_item(w, note=None):
         return ''.join([head, '<p class="sn-w__k">%s</p>' % k,
                         '<h3><a href="%s">%s</a></h3>' % (note_href(note), a(note['title'])),
                         '<p class="sn-w__by">%s<span class="sn-w__dn">%s</span>%s</p>' % (tm, note_label(note), fig),
-                        '<p class="sn-w__x">%s</p></li>' % ext_link(w)])
+                        ('<p class="sn-w__x">%s</p>' % xl) if xl else '', '</li>'])
+    sh = sheet_of(w)
+    who = ('<span class="sn-xl">Source</span>' + name_line(w)) if xl else (check_line(w) + '<span class="sn-w__dn">Term sheet</span>')
+    fig = '<b class="sn-w__fig is-money">%s</b>' % a(sh['figure']) if sh.get('figure') else ''
     return ''.join([head, '<p class="sn-w__k">%s</p>' % k,
-                    '<h3><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h3>' % (a(w['url']), a(w['title'])),
-                    '<p class="sn-w__by">%s<span class="sn-xl">External</span>%s</p></li>' % (tm, name_line(w))])
+                    '<h3><a href="%s">%s</a></h3>' % (w_href(w), a(w['title'])),
+                    '<p class="sn-w__by">%s%s%s</p></li>' % (tm, who, fig)])
 
 
 def wire_sorted(son):
     """The wire, latest first; deals of the same day keep the order of the file."""
-    ws = [w for w in son.get('wire', []) if re.match(r'^\d{4}-\d{2}-\d{2}$', str(w.get('date', ''))) and str(w.get('url', '')).startswith('https://')]
+    ws = [w for w in son.get('wire', []) if re.match(r'^\d{4}-\d{2}-\d{2}$', str(w.get('date', ''))) and w.get('title')]
     return sorted(ws, key=lambda w: w['date'], reverse=True)
 
 
@@ -637,7 +704,7 @@ def top_story(son):
         return '', ''
     same = [x for x in ws if x['date'] == ws[0]['date']]
     w = next((x for x in same if x.get('sovereign') is True), same[0])
-    n = notes_by_url(son).get(w['url'])
+    n = note_of(w, notes_by_url(son), notes_by_no(son))
     k = ('<b class="sn-dn">%s</b>' % note_label(n)) if n else ''
     k += '<b class="sn-nl">Nation-led</b>' if w.get('sovereign') is True else ''
     if w.get('type'):
@@ -647,6 +714,7 @@ def top_story(son):
     if w.get('date'):
         k += '<span class="sn-top__d">%s</span>' % long_date(w['date'])  # v13.8: the lead story's date
     out = ['<p class="sn-top__k">%s</p>' % k]
+    xl = ext_link(w)
     if n:
         href = note_href(n)
         out.append('<h2><a href="%s">%s</a></h2>' % (href, a(n['title'])))
@@ -655,53 +723,55 @@ def top_story(son):
         if n.get('figure'):
             out.append('<p class="sn-top__fig"><b>%s</b>%s</p>' % (a(n['figure']), '<span>%s</span>' % a(n['caption']) if n.get('caption') else ''))
         out.append(term_sheet(n, 4))
-        out.append('<p class="sn-top__acts"><a class="sn-btn" href="%s">%s</a>%s</p>' % (href, 'Read the Analysis' if an_of(n) else 'Read the Deal Note and term sheet', ext_link(w)))
-        return '\n'.join(x for x in out if x), w['url']
-    out.append('<h2><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h2>' % (a(w['url']), a(w['title'])))
-    f = figure_of(w['title'])
+        out.append('<p class="sn-top__acts"><a class="sn-btn" href="%s">%s</a>%s</p>' % (href, 'Read the Analysis' if an_of(n) else 'Read the Deal Note and term sheet', xl))
+        return '\n'.join(x for x in out if x), w_key(w)
+    out.append('<h2><a href="%s">%s</a></h2>' % (w_href(w), a(w['title'])))
+    sh = sheet_of(w)
+    f = sh.get('figure') or figure_of(w['title'])
     if f:
         out.append('<p class="sn-top__fig"><b>%s</b><span>%s</span></p>' % (a(f), a((w.get('type') or 'The deal') + (', ' + w['where'] if w.get('where') else ''))))
-    out.append('<p class="sn-top__by">%s &middot; %s</p>' % (name_line(w), a(long_date(w['date']))))
+    out.append(term_sheet({'terms': [x for x in sh.get('terms') or [] if x[0] not in ('Amount', 'Announced')]}, 4))
+    out.append('<p class="sn-top__by">%s &middot; %s</p>' % (name_line(w) if xl else check_line(w), a(long_date(w['date']))))
     ar = [x for x in (w.get('arrangers') or []) if x and 'not published' not in x.lower()]
     if ar:
         out.append('<p class="sn-top__by">Arranged by %s.</p>' % a(', '.join(ar)))
-    out.append('<p class="sn-top__acts">%s</p>' % ext_link(w))
-    return '\n'.join(out), w['url']
+    out.append('<p class="sn-top__acts"><a class="sn-btn" href="%s">Read the term sheet</a>%s</p>' % (w_href(w), xl))
+    return '\n'.join(x for x in out if x), w_key(w)
 
 
 BRIEF_N = 0          # v12.0: no Latest on the wire box under the lead story; the wire starts after it
 
 
-def wire(son, top_url=''):
+def wire(son, top_key=''):
     """The wire, latest first, and the latest briefs under the lead story (the wire hides both until a filter is on)."""
     ws = wire_sorted(son)
     nats = set()
     for w in ws:
         for n in w.get('nations') or []:
             nats.add(n.strip().lower())
-    notes = notes_by_url(son)
-    brief = [w for w in ws if w['url'] != top_url][:BRIEF_N]
-    skip = {w['url'] for w in brief}
-    if top_url:
-        skip.add(top_url)
+    notes, by_no = notes_by_url(son), notes_by_no(son)
+    brief = [w for w in ws if w_key(w) != top_key][:BRIEF_N]
+    skip = {w_key(w) for w in brief}
+    if top_key:
+        skip.add(top_key)
     items = []
     for w in ws[:WIRE_STATIC + 1 + BRIEF_N]:
-        li = wire_item(w, notes.get(w['url']))
-        if w['url'] in skip:
+        li = wire_item(w, note_of(w, notes, by_no))
+        if w_key(w) in skip:
             li = li.replace('<li class="sn-w', '<li hidden class="sn-w', 1)
         items.append(li)
-    return '\n'.join(items), '\n'.join(wire_item(w, notes.get(w['url'])) for w in brief), len(ws), len(nats)
+    return '\n'.join(items), '\n'.join(wire_item(w, note_of(w, notes, by_no)) for w in brief), len(ws), len(nats)
 
 
 def ticker(son):
-    """The tape: the five latest deals, then the three newest Concepts (v11.1)."""
-    items, notes = [], notes_by_url(son)
+    """The tape: the five latest deals, then the three newest Concepts (v11.1). v13.11: each opens on the page."""
+    items, notes, by_no = [], notes_by_url(son), notes_by_no(son)
     for w in wire_sorted(son)[:TICK_WIRE]:
-        n = notes.get(w['url'])
+        n = note_of(w, notes, by_no)
         if n:
             items.append('<a href="%s">%s<span>%s</span></a>' % (note_href(n), a(n['title']), note_label(n)))
         else:
-            items.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (a(w['url']), a(w['title']), a(w.get('source', ''))))
+            items.append('<a href="%s">%s<span>%s</span></a>' % (w_href(w), a(w['title']), a(w.get('source', '') if w_trusted(w) else 'Perfect Nations Wire')))
     dup = ''.join(re.sub(r'^<a ', '<a tabindex="-1" ', x) for x in items)
     return ''.join(items) + '<span class="sn-tick__dup" aria-hidden="true">%s</span>' % dup
 
@@ -723,8 +793,8 @@ def build_page(nat, son):
     cards, n_con = concept_cards(son)
     n_sol = len(designs(son))
     dl, n_deal = deals(son)
-    top, top_url = top_story(son)
-    wl, briefs, n_wire, n_wnat = wire(son, top_url)
+    top, top_key = top_story(son)
+    wl, briefs, n_wire, n_wnat = wire(son, top_key)
     today = date.today().isoformat()
     page = page.replace('/*pn:version*/', VERSION).replace('/*pn:built*/', today)
     page = put(page, 'rule', rule_block())
@@ -740,7 +810,8 @@ def build_page(nat, son):
     page = put(page, 'deals', dl)
     page = put(page, 'wire', wl)
     page = put(page, 'top', top)
-    page = put(page, 'top-url', a(top_url))
+    page = put(page, 'top-key', a(top_key))
+    page = page.replace('/*pn:trusted*/null', TS.js_list())
     page = put(page, 'tick', ticker(son))
     page = page.replace('<!--pn:n-sol-->', str(n_sol))
     page = put(page, 'n-deal', str(n_deal))
@@ -786,6 +857,7 @@ def db_wire(son):
 def main():
     nat, son = build_data()
     son = db_wire(son)
+    son = dict(son, deals=[TS.scrub_note(d) for d in son.get('deals', [])])  # v13.11: held sources' names out of the text
     counts = std_counts(nat)
     print('data/solutions-by-nation.json: %d nations (%s)' % (
         len(nat['nations']), ', '.join('%s %d' % (s, counts[s]) for s in ORDER)))
