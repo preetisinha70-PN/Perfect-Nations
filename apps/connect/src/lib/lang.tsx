@@ -422,8 +422,6 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Open the nation portrait': { fr: 'Ouvrir le portrait de la nation', es: 'Abrir el retrato de la nación' },
   'means the Basic Standards for Everyone: food, water, shelter, energy, education, health and a livelihood.': { fr: 'désigne les standards de base pour tous : l’alimentation, l’eau, le logement, l’énergie, l’éducation, la santé et un moyen de subsistance.', es: 'significa los estándares básicos para todos: alimentación, agua, vivienda, energía, educación, salud y un medio de vida.' },
   'Image: Perfect Nations': { fr: 'Image : Perfect Nations', es: 'Imagen: Perfect Nations' },
-  'Pictured': { fr: 'Sur la photo', es: 'En la imagen' },
-  'Image created by Perfect Nations.': { fr: 'Image créée par Perfect Nations.', es: 'Imagen creada por Perfect Nations.' },
   'Civilization Redefined': { fr: 'La civilisation redéfinie', es: 'La civilización redefinida' },
   'Designing the Prosperity of Nations': { fr: 'Concevoir la prospérité des nations', es: 'Diseñar la prosperidad de las naciones' },
   'The deal flow of development finance': { fr: 'Le flux des financements du développement', es: 'El flujo de la financiación del desarrollo' },

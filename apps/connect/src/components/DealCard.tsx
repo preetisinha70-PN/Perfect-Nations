@@ -74,11 +74,13 @@ type Props = {
 
 // A photo card: an image from the library (made with an image generator, not a photograph), the deal's figure on a small
 // tag, and the credit "Image: Perfect Nations" (her choice, 19 Dec 2026, replacing "Illustrative image"),
-// so no one takes it for a photo of the deal itself. The caption under the card says what it shows.
-function PhotoSlide({ uri, size, fig, label }: { uri: string; size: number; fig: string | null; label: string }) {
+// so no one takes it for a photo of the deal itself.
+// No caption under the card (her request, 19 Dec 2026, 5.18 pm: "take out that whole line, pictured"); what the image
+// shows is kept only for screen readers.
+function PhotoSlide({ uri, size, fig, label, alt }: { uri: string; size: number; fig: string | null; label: string; alt?: string }) {
   return (
     <View style={[st.slide, { width: size, height: size, backgroundColor: C.earth }]}>
-      <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" transition={200} accessibilityLabel={label} />
+      <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" transition={200} accessibilityLabel={alt ? `${alt} ${label}` : label} />
       {fig ? <View style={st.pFig}><Text style={st.pFigT} numberOfLines={1}>{fig}</Text></View> : null}
       <View style={st.pIll}><Text style={st.pIllT}>{label}</Text></View>
     </View>
@@ -347,7 +349,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
             decelerationRate="fast" snapToInterval={width} snapToAlignment="start">
             {pic ? (
               <Pressable onPress={open ? undefined : go} disabled={open}>
-                <PhotoSlide uri={pic.uri} size={width} fig={note?.figure ?? w.figure ?? null} label={t('Image: Perfect Nations')} />
+                <PhotoSlide uri={pic.uri} size={width} fig={note?.figure ?? w.figure ?? null} label={t('Image: Perfect Nations')} alt={pic.pictured} />
               </Pressable>
             ) : null}
             <Pressable onPress={open ? undefined : go} disabled={open}>
@@ -390,11 +392,6 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         <Text style={st.capB}>{note ? `${t('Deal Note No. {n}', { n: note.no })} ` : `${t('Perfect Nations Wire')} `}</Text>
         {noteTitle ?? head}
       </Text>
-      {pic ? (
-        <Text style={st.pCap}>
-          <Text style={st.capB}>{t('Pictured')}</Text> {pic.pictured} <Text style={st.pCapI}>{t('Image created by Perfect Nations.')}</Text>
-        </Text>
-      ) : null}
       <View style={st.chips}>
         {stds.map((k) => <StdChip key={k} s={k} small />)}
         {nations.slice(0, 3).map((n) => {
@@ -496,8 +493,6 @@ const st = StyleSheet.create({
   pFigT: { fontFamily: F.head, fontSize: 22, color: C.gold },
   pIll: { position: 'absolute', right: 10, bottom: 12, backgroundColor: 'rgba(8,42,48,0.55)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
   pIllT: { fontFamily: F.bodyMed, fontSize: 11.5, color: 'rgba(244,236,216,0.92)' },
-  pCap: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.ink, paddingHorizontal: 12, paddingTop: 4 },
-  pCapI: { fontFamily: F.body, fontStyle: 'italic', color: C.muted },
   count: { position: 'absolute', top: 10, right: 10, backgroundColor: tint(C.depth, 0.6), paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
   countT: { fontFamily: F.bodySemi, fontSize: 12, color: C.ivory },
 
