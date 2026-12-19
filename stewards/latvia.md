@@ -44,7 +44,9 @@ Not re-read at source on 19 November 2026.
 - **€381M:** EIB Group financing for Latvia in 2025, “a record €381 million”: the EIB “more than €305 million” and the EIF “over €76 million”; annual financing averaged €195 million over the past five years. EIB, 30 January 2026, https://www.eib.org/en/press/all/2026-035-latvia-receives-record-high-eib-group-financing-of-eur381-million-in-2025 (opened 19 November 2026).
 - **2.3%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/LVA (accessed 10 November 2026).
 
-## The register (22 lines)
+## The register (19 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Inaugural seven-year Swiss franc bond; Savings bonds for citizens, 2025; Eurobonds, 2025.
 
 Sources opened on 18 and 19 November 2026.
 

@@ -45,7 +45,9 @@ Read at source (World Bank API) on 18 December 2026 (last updated 16 December 20
 - **30.3%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/AND (accessed 10 November 2026); the same value in the Government’s release of 18 September 2026 (see the hero).
 - **1.9%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/AND (accessed 10 November 2026).
 
-## The register (5 lines)
+## The register (4 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Notes of October 2021.
 
 Sources opened on 17 November 2026; the European Investment Bank project page re-opened on 6 December 2026; the Government’s release of 30 September 2026 and the Ministry of Finance’s page Emissions de deute públic re-opened on 18 December 2026. No new instrument approved, signed, priced, issued or disbursed since 17 November 2026 was found: the Ministry of Finance’s page lists no issue after 30 September 2026.
 

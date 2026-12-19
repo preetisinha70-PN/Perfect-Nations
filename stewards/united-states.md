@@ -48,7 +48,9 @@ Not re-read at source on 22 November 2026 (the World Bank data API did not open)
 
 Also read on 22 November 2026: GAO, Financial Audit: Bureau of the Fiscal Service’s FY 2026 and FY 2025 Schedules of Federal Debt (GAO-27-108795, letter of 9 November 2026): “federal debt managed by Fiscal Service totaled $40.2 trillion and $37.6 trillion, respectively” at 30 September 2026 and 2025, https://www.gao.gov/assets/gao-27-108795.pdf . Treasury, presentation to the Treasury Borrowing Advisory Committee, November 2026 refunding: privately-held net marketable borrowing of $618 billion estimated for October to December 2026, https://home.treasury.gov/system/files/221/TreasuryPresentationToTBACQ42026.pdf
 
-## The register (10 lines)
+## The register (9 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Treasury securities outstanding.
 
 Sources opened on 22 November 2026 unless marked.
 

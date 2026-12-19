@@ -43,7 +43,9 @@ Not re-read at source on 18 November 2026.
 - **204.8%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/JPN (accessed 10 November 2026).
 - **0.7%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/JPN (accessed 10 November 2026).
 
-## The register (4 lines)
+## The register (3 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: FY2026 JGB Issuance Plan.
 
 Sources opened on 18 November 2026.
 

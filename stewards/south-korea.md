@@ -46,7 +46,9 @@ Re-read at the World Bank data API on 9 December 2026 (data last updated 11 Nove
 
 Also read on 20 November 2026: IMF, “IMF Executive Board Concludes 2025 Article IV Consultation with Republic of Korea” (IMF News, 24 November 2025): “Growth is projected at 0.9 percent in 2025.”; “Growth is expected to rebound to 1.8 percent in 2026”; “Inflation is expected to remain close to the Bank of Korea's target of 2 percent.”; its table gives central government debt of 48.2% of GDP in 2025 and 51.5% in 2026 (projected), https://www.imf.org/en/news/articles/2025/11/21/pr-25385-republic-of-korea-imf-executive-board-concludes-2025-article-iv-consultation . These are earlier projections than the October 2026 World Economic Outlook and are not on the page.
 
-## The register (3 lines)
+## The register (2 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Korea Treasury Bonds, 2026 auctions.
 
 Sources opened on 20 November 2026.
 

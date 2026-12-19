@@ -45,7 +45,9 @@ Not re-read at source on 19 November 2026.
 - **1.5%:** Real GDP growth projected for 2026. IMF, WEO Oct 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/NOR
 - **NOK 34bn:** Loan framework of the Norwegian State Housing Bank in 2025. Husbanken, annual report 2025, dated Drammen, 13 March 2026: “Husbanken disponerte en samlet låneramme på 34 milliarder kroner i 2025”; “Kommunene lånte ut over 16 milliarder kroner i startlån til 7428 husstander i 2025”, https://www.husbanken.no/-/media/om-husbanken/arsrapporter/husbankens-arsrapport-2025.pdf
 
-## The register (6 lines)
+## The register (3 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Twenty-year government bond (NGB 09/2046, 4.500%); Ten-year government bond (NGB 06/2036, 4.125%); Government borrowing programme, 2026.
 
 Sources opened on 19 November 2026.
 
