@@ -7,7 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { AI_NOTE, PROGRAMME, TRACKS, fetchCatalogue, type CourseCard } from '../../lib/courses';
-import { CourseCardView, TeacherCard } from '../../components/CourseBits';
+import { CourseCardView } from '../../components/CourseBits';
 import { GoldLine } from '../../components/GoldLine';
 import { Btn, Loading } from '../../components/ui';
 
@@ -46,8 +46,7 @@ export default function Courses() {
         <View style={st.rule} />
         <Text style={st.lede}>Impact investing and innovative development finance, taught from real term sheets: vaccine bonds, education guarantees, impact bonds and outcome bonds.</Text>
         <Text style={st.for}>For universities · foundations moving into impact investing · banks launching new instruments</Text>
-        <TeacherCard dark />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingTop: 14 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
           {FIGURES.map((f) => (
             <View key={f.v} style={st.fig}>
               <Text style={st.figV}>{f.v}</Text>
