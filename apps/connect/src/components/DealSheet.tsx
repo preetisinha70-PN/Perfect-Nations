@@ -28,7 +28,7 @@ function scrub(text: unknown, names: string[]): any {
     return keep.length && keep.join('').trim() ? ` (${keep.join(';').trim()})` : '';
   });
 }
-function scrubNote(n: Partial<DealNote> | null, names: string[] | null): Partial<DealNote> | null {
+export function scrubNote(n: Partial<DealNote> | null, names: string[] | null): Partial<DealNote> | null {
   if (!n || !names?.length) return n;
   const o: any = { ...n };
   for (const k of ['standfirst', 'caption', 'figure', 'view', 'advises', 'challenge', 'kick', 'title']) o[k] = scrub(o[k], names);
@@ -37,7 +37,7 @@ function scrubNote(n: Partial<DealNote> | null, names: string[] | null): Partial
   return o;
 }
 
-function thisDealOnly(text: string | null | undefined, own: string[], all: string[]): string | null {
+export function thisDealOnly(text: string | null | undefined, own: string[], all: string[]): string | null {
   if (!text) return null;
   const others = all.filter((n) => !own.includes(n)).sort((a, b) => b.length - a.length);
   const kept = text.split(/(?<=[.!?])\s+/).filter((sentence) => {

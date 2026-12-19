@@ -53,6 +53,38 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  // 19 Dec 2026: Deal Stories, each deal in six slides and the five questions behind it.
+  'Deal Stories': { fr: 'Récits d’opérations', es: 'Historias de operaciones' },
+  'Deal Story': { fr: 'Récit d’opération', es: 'Historia de la operación' },
+  'The story behind the capital': { fr: 'L’histoire derrière les capitaux', es: 'La historia detrás del capital' },
+  'Watch the Deal Story': { fr: 'Voir le récit de l’opération', es: 'Ver la historia de la operación' },
+  'Six slides: the deal and the five questions behind it.': { fr: 'Six volets : l’opération et les cinq questions qui la fondent.', es: 'Seis láminas: la operación y las cinco preguntas que la explican.' },
+  'Question {n} of 5': { fr: 'Question {n} sur 5', es: 'Pregunta {n} de 5' },
+  'What is being financed?': { fr: 'Que finance-t-on ?', es: '¿Qué se financia?' },
+  'How is it being financed?': { fr: 'Comment est-ce financé ?', es: '¿Cómo se financia?' },
+  'Whose lives could it change?': { fr: 'Quelles vies cela pourrait-il changer ?', es: '¿Qué vidas podría cambiar?' },
+  'Is this the best way to finance it?': { fr: 'Est-ce la meilleure façon de le financer ?', es: '¿Es la mejor manera de financiarlo?' },
+  'What would you do differently?': { fr: 'Que feriez-vous autrement ?', es: '¿Qué haría usted de otra manera?' },
+  'Tap to begin': { fr: 'Touchez pour commencer', es: 'Toque para empezar' },
+  'Global': { fr: 'Mondial', es: 'Mundial' },
+  'Close': { fr: 'Fermer', es: 'Cerrar' },
+  'Paused': { fr: 'En pause', es: 'En pausa' },
+  'Amount not yet stated': { fr: 'Montant non encore indiqué', es: 'Importe aún no indicado' },
+  'Who it reaches': { fr: 'Qui en bénéficie', es: 'A quién llega' },
+  'And the {x} they stand on.': { fr: 'Et le {x} sur lequel ils reposent.', es: 'Y el {x} en el que se apoyan.' },
+  'A nation of {n} million people.': { fr: 'Une nation de {n} millions d’habitants.', es: 'Una nación de {n} millones de habitantes.' },
+  'A nation of {n} people.': { fr: 'Une nation de {n} habitants.', es: 'Una nación de {n} habitantes.' },
+  'What a deal could change is a projection until its results are reported.': { fr: 'Ce qu’une opération pourrait changer reste une projection tant que ses résultats ne sont pas publiés.', es: 'Lo que una operación podría cambiar es una proyección hasta que se informen sus resultados.' },
+  'Read on in the full deal': { fr: 'La suite dans l’opération complète', es: 'Siga leyendo en la operación completa' },
+  'Perfect Nations has not yet weighed this deal in a Deal Note.': { fr: 'Perfect Nations n’a pas encore évalué cette opération dans une Note d’opération.', es: 'Perfect Nations aún no ha evaluado esta operación en una Nota de operación.' },
+  'Members weigh it in the Community: the price, the terms, and whether the money reaches the people it is meant for.': { fr: 'Les membres l’évaluent dans la Communauté : le prix, les termes, et si l’argent atteint ceux à qui il est destiné.', es: 'Los miembros la evalúan en la Comunidad: el precio, los términos y si el dinero llega a las personas a las que está destinado.' },
+  'Your turn. Would you structure this deal another way? Bankers, officials and students weigh every deal in the Community.': { fr: 'À vous. Structureriez-vous cette opération autrement ? Banquiers, responsables publics et étudiants évaluent chaque opération dans la Communauté.', es: 'Su turno. ¿Estructuraría esta operación de otra manera? Banqueros, funcionarios y estudiantes evalúan cada operación en la Comunidad.' },
+  'Open the full deal': { fr: 'Ouvrir l’opération complète', es: 'Abrir la operación completa' },
+  'Share this Deal Story': { fr: 'Partager ce récit', es: 'Compartir esta historia' },
+  'The Perfect Nations Auditor checks every deal against its source.': { fr: 'L’Auditeur de Perfect Nations vérifie chaque opération par rapport à sa source.', es: 'El Auditor de Perfect Nations verifica cada operación con su fuente.' },
+  'Next Deal Story': { fr: 'Récit suivant', es: 'Siguiente historia' },
+  'How it works: {x}': { fr: 'Comment ça marche : {x}', es: 'Cómo funciona: {x}' },
+  'This deal is no longer on the wire.': { fr: 'Cette opération ne figure plus sur le fil.', es: 'Esta operación ya no figura en el cable.' },
   // 19 Dec 2026: the deal as a post (four slides), term sheets for every deal, trusted sources only.
   // 19 Dec 2026: the circles of the community; the Co-Designer space.
   "The three circles of the Perfect Nations community": { fr: "Les trois cercles de la communauté Perfect Nations", es: "Los tres círculos de la comunidad Perfect Nations" },

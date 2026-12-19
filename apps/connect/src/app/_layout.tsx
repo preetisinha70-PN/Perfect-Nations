@@ -67,6 +67,8 @@ export default function Root() {
       <Stack screenOptions={header}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: C.ivory } }} />
         <Stack.Screen name="deal/[id]" options={{ title: 'The deal' }} />
+        {/* Deal Stories (19 Dec 2026): full screen, on dark, no header */}
+        <Stack.Screen name="deal-story/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade', contentStyle: { backgroundColor: C.depth } }} />
         <Stack.Screen name="register" options={{ title: 'Every deal' }} />
         <Stack.Screen name="dataroom/[slug]" options={{ title: 'Data Room' }} />
         <Stack.Screen name="reg/[id]" options={{ title: 'The deal' }} />
