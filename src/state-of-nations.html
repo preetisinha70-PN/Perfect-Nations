@@ -5,6 +5,11 @@ Pages plugin serves this file in place of the code pasted in the page's one Cust
 BUILT, never edited by hand: edit src/state-of-nations.html, then run
 python3 tools/build_state_of_nations.py. Kept by the State of Nations Steward (the page) and the
 Correspondent (the data: data/state-of-nations.json, data/solutions-by-nation.json).
+v13.12 (19 Dec 2026, Preeti Sinha: "State of nations page did not update ? Different deals on wire in app versus
+  website?"): the right ear of the masthead now carries the date of the latest edition, read on every visit (it
+  showed the day the page was last built, Friday 18 December). The wire itself comes from the snapshot of the deal
+  database, which now refreshes after every new edition (site-snapshot.yml, on push), not only on the schedule that
+  GitHub runs every few hours. The build no longer stops on a wire entry without an address (trusted sources only).
 v13.10 (18 Dec 2026, Preeti Sinha: "State of nations still jumping to perfect nations wire !! Can you please really fix
   it .. like thr homepage"): the page opens at its masthead. On a signed-in phone or laptop the body of the page was
   laid out as a centred box one screen tall (the Coming soon page's style, which reached the site through a stylesheet
@@ -1702,7 +1707,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     q('#snRdH').textContent = d.title; q('.rd-s').textContent = d.standfirst || '';
     var brief = q('.rd-brief'), dl = q('.rd-brief dl'); dl.textContent = '';
     brief.querySelector('p').textContent = 'The deal';
-    /* v13.12: the full Perfect Nations view and advice are for Co-Designers, in the app; the page gives the first lines
+    /* v13.13: the full Perfect Nations view and advice are for Co-Designers, in the app; the page gives the first lines
        (Preeti Sinha, President and CEO, 19 Dec 2026: "Yes please") */
     var pv = d.advises || d.view;
     [['The challenge', d.challenge], ['The Perfect Nations view', pv ? teaser(pv) : '']].forEach(function (x) {
@@ -2015,8 +2020,21 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     return fetch(list[i], { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error('feed ' + r.status); } return r.json(); })
       .then(noSI).catch(function () { return getJSON(list, i + 1); });
   }
+  /* v13.12: the right ear of the masthead carries the date of the latest edition (data/state-of-nations.json, updated),
+     read on every visit, not the day the page was built */
+  function edition(day) {
+    if (!isDate(day)) { return; }
+    var ears = root.querySelectorAll('.sn-mh__ear span'), sp = ears.length ? ears[ears.length - 1] : null;
+    if (!sp) { return; }
+    var t = new Date(day + 'T12:00:00');
+    sp.textContent = '';
+    sp.appendChild(document.createTextNode(DAYS[t.getDay()]));
+    sp.appendChild(document.createElement('br'));
+    sp.appendChild(document.createTextNode(t.getDate() + ' ' + MONTHS[t.getMonth()] + ' ' + t.getFullYear()));
+  }
   function useFeed(d) {
     if (!d || d.page !== 'state-of-nations') { return; }
+    edition(d.updated);
     var ws = (d.wire || []).filter(function (w) { return w && isDate(w.date) && w.title; });
     NOTES = {}; NOTE_URL = {}; W_URL = {}; W_KEY = {};
     ws.forEach(function (w) { if (safe(w.url)) { W_URL[w.url] = w; } W_KEY[wKey(w)] = w; });
