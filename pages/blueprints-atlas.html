@@ -1,6 +1,9 @@
 <!-- ===========================================================================
 PERFECT NATIONS - THE BLUEPRINTS PAGE - 01 THE GOLDEN MAP, 02 THE OPEN BLUEPRINTS, 03 EVERY NATION
-part v7.2 - 2026-12-17 - kept by the Blueprints Steward
+part v7.2.1 - 2026-12-19 - kept by the Blueprints Steward
+v7.2.1 (Preeti Sinha, President and CEO, 19 Dec 2026: "The lettering on the green is not visible"): the question
+  "Is your nation in preparation?" on the Earthrise card now sets its own ivory colour, so the theme's dark text
+  colour for paragraphs can no longer hide it on phones.
 v7.2 (Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast"): the
   live check of the open blueprints runs after the page has loaded, not during it.
 This part is the body of pages/blueprints.html. Edit this file, then run tools/build_blueprints.py,
@@ -264,7 +267,8 @@ sourced money figures. Copy: no contractions, curly apostrophes.
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; margin:20px 0 0; padding:14px 16px 14px 20px;
   border-radius:16px; background:var(--er); color:var(--iv2);
 }
-#pn-bpa .pnbpa-ask p{ font-family:var(--hd); font-size:clamp(1.15rem,2vw,1.5rem); font-weight:600; line-height:1.15; }
+#pn-bpa .pnbpa-ask p{ font-family:var(--hd); font-size:clamp(1.15rem,2vw,1.5rem); font-weight:600; line-height:1.15;
+  color:var(--iv2) !important; -webkit-text-fill-color:var(--iv2); }
 
 /* ---------- laptops: compact ---------- */
 @media (min-width:1100px){
