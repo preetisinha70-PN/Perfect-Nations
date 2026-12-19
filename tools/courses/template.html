@@ -1,0 +1,150 @@
+<!-- ===========================================================================
+PERFECT NATIONS - COURSES (/courses/) - v{{VERSION}} - {{DATE}}
+v1.0 (Preeti Sinha, President and CEO, 19 Dec 2026: "Courses should also be available on the website"): Making Capital
+  Do Good, the courses in impact investing and innovative development finance that she teaches in the Perfect Nations
+  app (Courses tab, since 18 Dec 2026), now on perfectnations.com. The page shows every course, its outline, its price
+  and its status; places are requested, reserved and paid for in the app (app.perfectnations.com/course/<id>), where
+  discount codes and places for institutions already work.
+Bands: 01 the opening (Earthrise) with the flagship course and the flow of capital into the BASE standards; 02 the
+  courses, by track (ivory); 03 how a place works (paper); 04 for institutions (Earthrise); 05 the teacher, the AI
+  notice and the terms (ivory). Her teacher card sits at the foot, not the top ("In the courses take out my profile on
+  the top as the teacher", 19 Dec 2026). The terms are hers (19 Dec 2026): educational and professional development
+  courses, no job, certificate or qualification, for education only and not investment advice.
+Data: built from data/courses.json (the public outline: no transcript, quiz or material) by tools/build_courses.py, so
+  the whole catalogue is in the page without scripts. On every visit the page then reads public.courses and
+  public.course_lessons live from the Perfect Nations database through the publishable key (public by design; visitors
+  may read only the catalogue and the outlines), so a price, a status or a lesson changed in the app shows here by itself.
+Served live from GitHub (pages/courses.html) by the Perfect Nations Live Pages plugin on /courses/, in place of the
+  Custom HTML block whose root id is pn-courses. Never edit this file by hand: edit tools/courses/ and rebuild.
+=========================================================================== -->
+<style>
+{{STYLE}}
+</style>
+
+<div id="pn-courses" data-db="https://jaehxbsqmodbbanaulbl.supabase.co/rest/v1/" data-key="sb_publishable_mWTJ89WE7UVVx3f-xswk_Q_FvdYnLNQ" data-app="https://app.perfectnations.com/" data-flagship="{{FLAGSHIP_ID}}">
+
+  <section class="pnco-top" aria-labelledby="pnco-h">
+    <div class="pnco-in">
+      <div class="pnco-grid">
+        <div>
+          <p class="pnco-eb">Perfect Nations&reg; Courses <span class="pnco-pill">Taught by Preeti Sinha</span></p>
+          <h1 class="pnco-h" id="pnco-h">Making Capital <em>Do Good.</em></h1>
+          <p class="pnco-line">Courses in impact investing and innovative development finance, built on the real terms of real deals. For universities, foundations, banks and governments.</p>
+          <div class="pnco-acts">
+            <a class="pnco-btn" href="#pnco-all">See the courses</a>
+            <a class="pnco-btn pnco-btn--line" href="#pnco-inst">Places for institutions</a>
+          </div>
+          <ul class="pnco-stats" id="pncoStats">
+            <li><b data-k="courses">{{N_COURSES}}</b><span>Courses</span></li>
+            <li><b data-k="lessons">{{N_LESSONS}}</b><span>Lessons</span></li>
+            <li><b data-k="tracks">{{N_TRACKS}}</b><span>Tracks</span></li>
+            <li><b class="pnco-gold" data-k="from">{{FROM_PRICE}}</b><span>From</span></li>
+          </ul>
+        </div>
+{{FLAG}}
+      </div>
+
+      <div class="pnco-flow" aria-label="Every course reads capital through the seven BASE standards">
+        <span class="pnco-cap">Capital</span>
+        <span class="pnco-run" aria-hidden="true"></span>
+        <ul class="pnco-base">
+{{BASE}}
+        </ul>
+        <p class="pnco-flow__c">Every course reads capital through the BASE standards: the Basic Standards for Everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pnco-band" id="pnco-all" aria-labelledby="pnco-h2a">
+    <div class="pnco-in">
+      <div class="pnco-head">
+        <div>
+          <p class="pnco-eb">02 &middot; The courses</p>
+          <h2 class="pnco-h2" id="pnco-h2a">Every outline, open to all.</h2>
+          <p class="pnco-lead" id="pncoOpen">{{OPEN_LINE}}</p>
+        </div>
+        <div class="pnco-tabs" id="pncoTabs" role="group" aria-label="Show the courses of one track">
+{{TABS}}
+        </div>
+      </div>
+      <div class="pnco-list" id="pncoList">
+{{CARDS}}
+      </div>
+      <p class="pnco-terms">{{TERMS}}</p>
+    </div>
+  </section>
+
+  <section class="pnco-band pnco-band--paper" aria-labelledby="pnco-h2b">
+    <div class="pnco-in">
+      <p class="pnco-eb">03 &middot; How a place works</p>
+      <h2 class="pnco-h2" id="pnco-h2b">Read here. Learn in the app.</h2>
+      <ol class="pnco-steps">
+        <li><b>Read the outline</b><p>Every course and every lesson is on this page, with its price.</p></li>
+        <li><b>Start the first lesson free</b><p>Join Perfect Nations, free, and open the first lesson of any course that is open.</p></li>
+        <li><b>Request a place</b><p>On the course page in the Perfect Nations app. Perfect Nations sends you the payment details. Have a discount code? Type it when you request your place on the web.</p></li>
+        <li><b>Learn at your own pace</b><p>Every lesson opens once your place is confirmed, on your phone or on the web.</p></li>
+      </ol>
+      <ul class="pnco-each" aria-label="What each lesson holds">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M6.5 6v4l3.5-2z" fill="currentColor"/></svg>A video lesson</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h7l3 3v9H3z"/><path d="M5.5 7h5M5.5 9.5h5M5.5 12h3"/></svg>The full transcript</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V8M6 14V4M10 14V7M14 14V2"/></svg>Figures with their sources</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5c2-1 4-1 6 .5 2-1.5 4-1.5 6-.5V13c-2-1-4-1-6 .5-2-1.5-4-1.5-6-.5z"/><path d="M8 4v9.5"/></svg>Readings</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M5.2 8.2 7.2 10.2 11 6"/></svg>A short quiz</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pnco-inst" id="pnco-inst" aria-labelledby="pnco-h2c">
+    <div class="pnco-in">
+      <p class="pnco-eb">04 &middot; For institutions</p>
+      <h2 class="pnco-h2" id="pnco-h2c">A class, a board, a whole team.</h2>
+      <p class="pnco-lead">Universities, foundations moving into impact investing, and banks launching new instruments can take places for their people, or have any course taught live.</p>
+      <div class="pnco-ways">
+        <div class="pnco-way">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3.2"/><path d="M3.5 26c.8-4.4 3.7-7 7.5-7s6.7 2.6 7.5 7M17.5 20.5c1.2-1.4 2.7-2.1 4.5-2.1 3 0 5.2 2.1 6 5.6"/></svg>
+          <b>Places for your team</b>
+          <p>One order for any number of places. Your people are invited by email, and the lead receives a report of each person&#8217;s lessons and quiz results.</p>
+        </div>
+        <div class="pnco-way">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="2.5"/><path d="M11 27h10M16 22v5"/><circle cx="16" cy="12" r="3"/><path d="M10.5 19c1-2.4 3-3.6 5.5-3.6s4.5 1.2 5.5 3.6"/></svg>
+          <b>Taught live</b>
+          <p>Any course, taught live by Preeti Sinha for your institution, online or on site. The price is quoted for each institution.</p>
+        </div>
+        <div class="pnco-way">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h14l6 6v18H6z"/><path d="M20 4v6h6"/><path d="M10.5 16h11M10.5 20h11M10.5 24h6"/></svg>
+          <b>A course of your own</b>
+          <p>A course built around your instruments, your nations or your portfolio, for your board, your investment team or your students.</p>
+        </div>
+      </div>
+      <ul class="pnco-who" aria-label="Who takes places">
+        <li>Universities</li><li>Foundations</li><li>Banks and issuers</li><li>Development institutions</li><li>Government officials</li>
+      </ul>
+      <div class="pnco-acts">
+        <a class="pnco-btn" href="mailto:contact@perfectnations.com?subject=Making%20Capital%20Do%20Good%3A%20places%20or%20a%20live%20course">Ask for places or a live course</a>
+        <a class="pnco-btn pnco-btn--line" href="https://app.perfectnations.com/courses-live" target="_blank" rel="noopener">Ask in the app</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pnco-band" aria-labelledby="pnco-h2d">
+    <div class="pnco-in">
+      <div class="pnco-me">
+        <div class="pnco-me__ph"><img id="pncoPhoto" src="{{PHOTO}}" alt="Preeti Sinha" width="170" height="170" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="pnco-eb">05 &middot; The teacher</p>
+          <h2 class="pnco-me__n" id="pnco-h2d">{{TEACHER}}</h2>
+          <p class="pnco-me__r">{{TEACHER_TITLE}}</p>
+          <p class="pnco-me__b">{{BIO}}</p>
+        </div>
+      </div>
+      <div class="pnco-fine">
+        <p>{{AI_NOTE}}</p>
+        <p>{{TERMS}}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script><!--
+{{SCRIPT}}
+//--></script>
