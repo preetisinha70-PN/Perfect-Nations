@@ -876,6 +876,11 @@ def public_note(d):
 def main():
     nat, son = build_data()
     son = db_wire(son)
+    full = [d.get('no') for d in son.get('deals', []) if public_note(d) != d]
+    if full:  # 19 Dec 2026: the full view lives in the database only (private.set_deal_view), never in the public file
+        print('WARNING: Deal Notes %s hold a full Perfect Nations view in data/state-of-nations.json, which is public. '
+              'Put the full view in the database with private.set_deal_view and keep only its first sentence in the file.'
+              % ', '.join(str(n) for n in full))
     son = dict(son, deals=[public_note(TS.scrub_note(d)) for d in son.get('deals', [])])  # v13.11: held sources' names out of the text; v13.13: the first lines of the view only
     counts = std_counts(nat)
     print('data/solutions-by-nation.json: %d nations (%s)' % (
