@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F } from '../lib/theme';
+import { C, F, NO_OUTLINE } from '../lib/theme';
 import { useAuth } from '../lib/auth';
 import { useT } from '../lib/lang';
 import { supabase } from '../lib/supabase';
@@ -78,7 +78,7 @@ export default function People() {
           <View style={st.search}>
             <Ionicons name="search" size={18} color={C.muted} />
             <TextInput value={q} onChangeText={setQ} placeholder={t('Search members: a name, an institution, a city, a country')} placeholderTextColor={C.muted}
-              style={st.input} autoCorrect={false} returnKeyType="search" />
+              style={[st.input, NO_OUTLINE]} autoCorrect={false} returnKeyType="search" />
             {q ? <Pressable onPress={() => setQ('')} hitSlop={8}><Ionicons name="close-circle" size={18} color={C.muted} /></Pressable> : null}
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips} keyboardShouldPersistTaps="handled">

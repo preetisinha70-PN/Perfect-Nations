@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
-import { C, F } from '../../lib/theme';
+import { C, F, NO_OUTLINE } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import { nations } from '../../lib/data';
@@ -68,7 +68,7 @@ export default function Nations() {
         </View>
         <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} />
         <View style={{ padding: 12, paddingTop: 16, gap: 8 }}>
-          <TextInput value={q} onChangeText={setQ} placeholder="Find a nation or a region" placeholderTextColor={C.muted} style={st.search} />
+          <TextInput value={q} onChangeText={setQ} placeholder="Find a nation or a region" placeholderTextColor={C.muted} style={[st.search, NO_OUTLINE]} />
           {follows.size ? <Text style={st.note}>Following {follows.size}. Their deals and posts come first.</Text> : null}
         </View>
         </View>

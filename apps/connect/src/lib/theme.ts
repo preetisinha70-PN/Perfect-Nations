@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 // Perfect Nations app: the design system. Earthrise grounds, ivory paper, gold only for what a member can act on.
 export const C = {
   earth: '#0B3D45',
@@ -93,3 +95,7 @@ export function ago(iso: string | null | undefined): string {
   if (s < 86400 * 7) return Math.floor(s / 86400) + ' d';
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: s > 86400 * 300 ? 'numeric' : undefined });
 }
+
+// No browser focus rectangle inside the rounded search bars on the web (her request, 19 Dec 2026, 5.25 pm: "remove the
+// ugly rectangle that shows up in the search bar"); the blinking caret already shows where you type.
+export const NO_OUTLINE = (Platform.OS === 'web' ? { outlineStyle: 'none', outlineWidth: 0 } : {}) as object;

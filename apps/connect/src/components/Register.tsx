@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F, STANDARDS } from '../lib/theme';
+import { C, F, NO_OUTLINE, STANDARDS } from '../lib/theme';
 import { EMPTY_REG, REG_REGIONS, REG_SCOPES, REG_SOURCES, nations, registerCount, registerSources, searchRegister } from '../lib/data';
 import type { RegFound, RegParams, RegSources } from '../lib/data';
 import type { NationLanguage } from '../lib/types';
@@ -76,7 +76,7 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       <View style={st.bar}>
         <Ionicons name="search" size={19} color={C.muted} />
         <TextInput value={text} onChangeText={setText} placeholder={t('Search every deal: a nation, a funder, an idea')} placeholderTextColor={C.muted}
-          style={st.input} returnKeyType="search" autoCorrect={false} />
+          style={[st.input, NO_OUTLINE]} returnKeyType="search" autoCorrect={false} />
         {text ? <Pressable onPress={() => setText('')} hitSlop={10}><Ionicons name="close-circle" size={19} color={C.muted} /></Pressable> : null}
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>

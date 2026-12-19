@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F, STANDARDS } from '../lib/theme';
+import { C, F, NO_OUTLINE, STANDARDS } from '../lib/theme';
 import { REGIONS, dealTypes, deleteTopic, saveTopic, searchActive, setTopicAlerts, topicName } from '../lib/data';
 import type { SearchParams, Topic } from '../lib/data';
 import { notice } from '../lib/actions';
@@ -52,7 +52,7 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
           onChangeText={setText}
           placeholder={tt('Search deals: a nation, an instrument, an idea')}
           placeholderTextColor={C.muted}
-          style={st.input}
+          style={[st.input, NO_OUTLINE]}
           returnKeyType="search"
           autoCorrect={false}
         />
