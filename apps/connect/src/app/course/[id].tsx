@@ -5,7 +5,10 @@ import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
-import { AI_NOTE, PROGRAMME, cancelPlaceRequest, fetchCourse, requestPlace, usd, type Course, type Lesson, type Place } from '../../lib/courses';
+import {
+  AI_NOTE, PROGRAMME, cancelPlaceRequest, checkCode, claimInvites, fetchCourse, myInstitution, offLabel, requestPlace, usd,
+  type CodeCheck, type Course, type Lesson, type Place,
+} from '../../lib/courses';
 import { ProgressBar, TeacherCard } from '../../components/CourseBits';
 import { STORE_APP, buyCourse, storePrices } from '../../lib/store';
 import { Btn, Empty, Loading } from '../../components/ui';
@@ -25,7 +28,18 @@ export default function CoursePage() {
   // In the store apps: the course's price in the store, once its product exists in Play Console (else no sale here).
   const [storePrice, setStorePrice] = useState<string | null>(null);
   const [buying, setBuying] = useState(false);
-  const load = useCallback(async () => { setData(await fetchCourse(String(id), session?.user.id)); }, [id, session]);
+  // A discount code, typed under Request a place (web app only), and the institution that gave the member a place.
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [code, setCode] = useState('');
+  const [codeCheck, setCodeCheck] = useState<CodeCheck | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [inst, setInst] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    if (session) await claimInvites();
+    const d = await fetchCourse(String(id), session?.user.id);
+    setData(d);
+    setInst(d.place?.status === 'active' && d.place.institution_id ? await myInstitution(String(id)) : null);
+  }, [id, session]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
   const productId = data?.course?.store_product_id ?? null;
   useEffect(() => {
@@ -44,16 +58,35 @@ export default function CoursePage() {
   const next = lessons.find((l) => !done.has(l.id)) ?? lessons[0];
   const minutes = lessons.reduce((a, l) => a + (l.minutes ?? 0), 0);
 
+  const applied = codeCheck?.ok ? codeCheck : null;
+  const free = applied?.price === 0;
+  const closeAsk = () => { setAsking(false); setCodeOpen(false); setCode(''); setCodeCheck(null); };
+
+  const tryCode = async () => {
+    if (!code.trim()) return;
+    setChecking(true);
+    try { setCodeCheck(await checkCode(c.id, code)); } finally { setChecking(false); }
+  };
+
   const send = async () => {
     setBusy(true);
     try {
-      await requestPlace(c.id, note);
-      setAsking(false);
+      const r = await requestPlace(c.id, note, applied?.code);
+      if (r === 'invalid_code') {
+        setCodeCheck({ ok: false, message: 'This code no longer works. Please check it, or send your request without it.' });
+        return;
+      }
+      const price = applied ? usd(applied.price) : usd(c.price_usd);
+      closeAsk();
       setNote('');
       await load();
-      say('Place requested', open
-        ? 'Thank you. Perfect Nations will confirm your place and send you the payment details. Every lesson opens as soon as your place is confirmed.'
-        : 'Thank you. Your place is reserved. Perfect Nations will send you the payment details, and you will be told as soon as the lessons open.');
+      if (r === 'active') {
+        say('Welcome to the course', open ? 'Your place is confirmed. Every lesson is now open to you.' : 'Your place is confirmed. You will be told as soon as the lessons open.');
+      } else {
+        say('Place requested', open
+          ? `Thank you. Perfect Nations will confirm your place and send you the payment details for ${price}. Every lesson opens as soon as your place is confirmed.`
+          : `Thank you. Your place is reserved. Perfect Nations will send you the payment details for ${price}, and you will be told as soon as the lessons open.`);
+      }
     } catch (e) {
       say('Something went wrong', (e as Error).message);
     } finally { setBusy(false); }
@@ -104,6 +137,8 @@ export default function CoursePage() {
           </View>
           {mine && open ? <View style={{ marginBottom: 10 }}><ProgressBar done={done.size} total={lessons.length} dark /></View> : null}
           {showCta ? <Btn label={ctaLabel} onPress={cta} disabled={buying || waiting || (mine && !open)} /> : null}
+          {mine && inst ? <Text style={st.inst}>Your place is from {inst}. {inst} sees your progress in this course.</Text> : null}
+          {waiting && place?.code && place.amount_usd != null ? <Text style={st.inst}>Code {place.code} · {usd(place.amount_usd)} in place of {usd(place.list_price_usd ?? c.price_usd)}</Text> : null}
           {waiting ? (
             <Pressable onPress={async () => { await cancelPlaceRequest(c.id); load(); }} hitSlop={8} style={{ marginTop: 10, alignSelf: 'center' }}>
               <Text style={st.cancel}>Cancel my request</Text>
@@ -172,21 +207,51 @@ export default function CoursePage() {
         </View>
       </ScrollView>
 
-      <Modal visible={asking} transparent animationType="fade" onRequestClose={() => setAsking(false)}>
-        <Pressable style={st.scrim} onPress={() => setAsking(false)}>
+      <Modal visible={asking} transparent animationType="fade" onRequestClose={closeAsk}>
+        <Pressable style={st.scrim} onPress={closeAsk}>
           <Pressable style={st.sheet} onPress={() => {}}>
             <Text style={st.sheetK}>{open ? 'Request a place' : 'Reserve a place'}</Text>
             <Text style={st.sheetH}>{c.title}</Text>
-            <Text style={st.sheetP}>{usd(c.price_usd)}</Text>
+            {applied ? (
+              <View style={st.codeRow}>
+                <Text style={st.was}>{usd(applied.list)}</Text>
+                <Text style={st.sheetP}>{free ? 'Free' : usd(applied.price)}</Text>
+              </View>
+            ) : <Text style={st.sheetP}>{usd(c.price_usd)}</Text>}
+            {!STORE_APP ? (
+              applied ? (
+                <View style={st.codeOk}>
+                  <Ionicons name="pricetag" size={16} color={C.goldDeep} />
+                  <Text style={st.codeOkT}>Code {applied.code} · {offLabel(applied)}</Text>
+                  <Pressable onPress={() => { setCodeCheck(null); setCode(''); }} hitSlop={8}><Text style={st.codeLink}>Remove</Text></Pressable>
+                </View>
+              ) : codeOpen ? (
+                <View style={{ gap: 4, marginBottom: 4 }}>
+                  <View style={st.codeRow}>
+                    <TextInput value={code} onChangeText={(t) => { setCode(t.toUpperCase()); if (codeCheck) setCodeCheck(null); }} placeholder="Your code"
+                      placeholderTextColor={C.muted} autoCapitalize="characters" autoCorrect={false} maxLength={30} onSubmitEditing={tryCode}
+                      style={[st.input, st.codeIn]} />
+                    <Btn small label={checking ? 'Checking…' : 'Apply'} onPress={tryCode} disabled={checking || !code.trim()} />
+                  </View>
+                  {codeCheck && !codeCheck.ok ? <Text style={st.codeBad}>{codeCheck.message}</Text> : null}
+                </View>
+              ) : (
+                <Pressable onPress={() => setCodeOpen(true)} hitSlop={8} style={{ alignSelf: 'flex-start', marginBottom: 4 }}>
+                  <Text style={st.codeLink}>Have a code?</Text>
+                </Pressable>
+              )
+            ) : null}
             <Text style={st.sheetL}>
-              {open
+              {free
+                ? (open ? 'Your code gives you a free place. Every lesson opens as soon as you take it.' : 'Your code gives you a free place. You will be told as soon as the course opens.')
+                : open
                 ? 'Perfect Nations will confirm your place and send you the payment details. Every lesson opens as soon as your place is confirmed.'
                 : 'The lessons are being recorded. Perfect Nations will send you the payment details, and tell you as soon as the course opens.'}
             </Text>
             <TextInput value={note} onChangeText={setNote} placeholder="Your institution or a note (optional)" placeholderTextColor={C.muted}
               style={st.input} multiline maxLength={1000} />
-            <Btn label={busy ? 'Sending…' : 'Send my request'} onPress={send} disabled={busy} />
-            <Btn label="Not now" kind="line" onPress={() => setAsking(false)} style={{ marginTop: 8 }} />
+            <Btn label={busy ? 'Sending…' : free ? 'Take my free place' : 'Send my request'} onPress={send} disabled={busy} />
+            <Btn label="Not now" kind="line" onPress={closeAsk} style={{ marginTop: 8 }} />
           </Pressable>
         </Pressable>
       </Modal>
@@ -237,5 +302,13 @@ const st = StyleSheet.create({
   sheetH: { fontFamily: F.head, fontSize: 24, color: C.earth },
   sheetP: { fontFamily: F.head, fontSize: 24, color: C.goldDeep },
   sheetL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: C.ink, marginBottom: 4 },
+  inst: { fontFamily: F.bodySemi, fontSize: 14, lineHeight: 19, color: 'rgba(244,236,216,0.88)', marginTop: 10, textAlign: 'center' },
+  codeRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  was: { fontFamily: F.head, fontSize: 20, color: C.muted, textDecorationLine: 'line-through' },
+  codeIn: { flex: 1, minHeight: 0, marginBottom: 0, paddingVertical: 8, letterSpacing: 1 },
+  codeOk: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 10, backgroundColor: 'rgba(227,194,88,0.18)' },
+  codeOkT: { flex: 1, fontFamily: F.bodySemi, fontSize: 15, color: C.goldDeep },
+  codeLink: { fontFamily: F.bodySemi, fontSize: 15, color: C.goldDeep, textDecorationLine: 'underline' },
+  codeBad: { fontFamily: F.body, fontSize: 14, color: C.danger },
   input: { minHeight: 70, borderWidth: 1, borderColor: C.line, borderRadius: 12, backgroundColor: C.paper, padding: 10, fontFamily: F.body, fontSize: 16, color: C.ink, textAlignVertical: 'top', marginBottom: 8 },
 });

@@ -6,7 +6,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
-import { AI_NOTE, PROGRAMME, TRACKS, fetchCatalogue, type CourseCard } from '../../lib/courses';
+import { AI_NOTE, PROGRAMME, TRACKS, claimInvites, fetchCatalogue, type CourseCard } from '../../lib/courses';
 import { CourseCardView } from '../../components/CourseBits';
 import { STORE_APP, recoverPurchases } from '../../lib/store';
 import { GoldLine } from '../../components/GoldLine';
@@ -28,6 +28,8 @@ export default function Courses() {
   const load = useCallback(async () => {
     const n = ++latest.current;
     try {
+      // A place an institution gave to this member's address opens first (19 Dec 2026).
+      if (session) await claimInvites();
       const r = await fetchCatalogue(session?.user.id);
       if (n === latest.current) { setRows(r); setFailed(false); }
     } catch {

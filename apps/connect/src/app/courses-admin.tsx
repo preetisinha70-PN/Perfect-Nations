@@ -1,5 +1,6 @@
 // Courses, for admins: confirm or decline places, answer requests to teach live, and put each lesson's video in place
 // (an MP4 made with HeyGen or Higgsfield, uploaded to the private bucket, or a link to a video hosted elsewhere).
+// 19 Dec 2026: Codes (discount codes) and Institutions (places an institution buys for its people).
 import React, { useCallback, useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
@@ -9,13 +10,15 @@ import { C, F, ago } from '../lib/theme';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
 import {
-  decidePlace, fetchLiveRequests, fetchPlaces, setLessonVideoLink, setLiveRequestStatus, uploadLessonVideo, usd,
-  type Lesson, type LiveRequest, type PlaceRow,
+  decidePlace, fetchCodes, fetchInstitutions, fetchLiveRequests, fetchPlaces, setLessonVideoLink, setLiveRequestStatus, uploadLessonVideo, usd,
+  type Course, type DiscountCode, type Institution, type Lesson, type LiveRequest, type PlaceRow,
 } from '../lib/courses';
 import { Btn, Empty, Loading } from '../components/ui';
+import { CodesPanel } from '../components/CoursesAdminCodes';
+import { InstitutionsPanel } from '../components/CoursesAdminInstitutions';
 
 type VideoRow = Lesson & { course: { title: string; status: string } | null; content: { video_path: string | null; video_url: string | null } | null };
-const PARTS = ['Places', 'Live requests', 'Videos'] as const;
+const PARTS = ['Places', 'Institutions', 'Codes', 'Live requests', 'Videos'] as const;
 
 function say(t: string, l = '') { if (Platform.OS === 'web') window.alert(l ? `${t}\n\n${l}` : t); else Alert.alert(t, l); }
 
@@ -25,18 +28,24 @@ export default function CoursesAdmin() {
   const [places, setPlaces] = useState<PlaceRow[] | null>(null);
   const [live, setLive] = useState<LiveRequest[]>([]);
   const [videos, setVideos] = useState<VideoRow[]>([]);
+  const [codes, setCodes] = useState<DiscountCode[]>([]);
+  const [insts, setInsts] = useState<Institution[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [link, setLink] = useState<{ id: string; url: string } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
     if (!me?.is_admin) return;
-    const [p, l, v] = await Promise.all([
+    const [p, l, v, k, i, c] = await Promise.all([
       fetchPlaces().catch(() => []),
       fetchLiveRequests().catch(() => []),
       supabase.from('course_lessons').select('*, course:courses(title, status), content:course_lesson_content(video_path, video_url)').order('course_id').order('position'),
+      fetchCodes().catch(() => []),
+      fetchInstitutions().catch(() => []),
+      supabase.from('courses').select('*').neq('status', 'hidden').order('position'),
     ]);
-    setPlaces(p); setLive(l);
+    setPlaces(p); setLive(l); setCodes(k); setInsts(i); setCourses((c.data ?? []) as Course[]);
     setVideos(((v.data ?? []) as unknown as VideoRow[]).filter((r) => r.course?.status === 'open'));
   }, [me]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
@@ -49,7 +58,7 @@ export default function CoursesAdmin() {
 
   const decide = async (p: PlaceRow, ok: boolean) => {
     setBusy(p.course_id + p.member_id);
-    try { await decidePlace(p.course_id, p.member_id, ok, ok ? p.course?.price_usd : undefined); await load(); }
+    try { await decidePlace(p.course_id, p.member_id, ok, ok ? p.amount_usd ?? p.course?.price_usd : undefined); await load(); }
     catch (e) { say('Could not save', (e as Error).message); } finally { setBusy(null); }
   };
 
@@ -71,7 +80,7 @@ export default function CoursesAdmin() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: C.ivory }} contentContainerStyle={{ padding: 14, paddingBottom: 40 }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.earth} />}>
-      <View style={st.tabs}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, marginHorizontal: -14 }} contentContainerStyle={st.tabs}>
         {PARTS.map((p) => {
           const n = p === 'Places' ? waiting.length : p === 'Live requests' ? newLive : 0;
           return (
@@ -80,7 +89,7 @@ export default function CoursesAdmin() {
             </Pressable>
           );
         })}
-      </View>
+      </ScrollView>
 
       {part === 'Places' ? (
         <>
@@ -91,7 +100,7 @@ export default function CoursesAdmin() {
             <View key={p.course_id + p.member_id} style={st.card}>
               <Pressable onPress={() => router.push(`/member/${p.member_id}`)}><Text style={st.who}>{p.member?.display_name ?? 'A member'}</Text></Pressable>
               {p.member?.headline || p.member?.institution ? <Text style={st.meta}>{[p.member?.headline, p.member?.institution].filter(Boolean).join(' · ')}</Text> : null}
-              <Text style={st.what}>{p.course?.title}  ·  {p.course ? usd(p.course.price_usd) : ''}</Text>
+              <Text style={st.what}>{p.course?.title}  ·  {p.code && p.amount_usd != null ? `${usd(p.amount_usd)} with code ${p.code} (in place of ${usd(p.list_price_usd ?? p.course?.price_usd ?? 0)})` : p.course ? usd(p.course.price_usd) : ''}</Text>
               {p.note ? <Text style={st.note}>“{p.note}”</Text> : null}
               <Text style={st.meta}>Asked {ago(p.requested_at)}</Text>
               <View style={st.row}>
@@ -103,11 +112,14 @@ export default function CoursesAdmin() {
           <Text style={[st.h2, { marginTop: 18 }]}>Members with a place ({active.length})</Text>
           {active.map((p) => (
             <View key={'a' + p.course_id + p.member_id} style={st.line}>
-              <Text style={st.lineT}><Text style={{ fontFamily: F.bodySemi }}>{p.member?.display_name ?? 'A member'}</Text>  ·  {p.course?.title}</Text>
+              <Text style={st.lineT}><Text style={{ fontFamily: F.bodySemi }}>{p.member?.display_name ?? 'A member'}</Text>  ·  {p.course?.title}{p.institution ? `  ·  from ${p.institution.name}` : p.code ? `  ·  code ${p.code}${p.amount_usd === 0 ? ', free' : ''}` : p.source === 'play' ? '  ·  Google Play' : ''}</Text>
             </View>
           ))}
         </>
       ) : null}
+
+      {part === 'Codes' ? <CodesPanel codes={codes} courses={courses} reload={load} /> : null}
+      {part === 'Institutions' ? <InstitutionsPanel rows={insts} courses={courses} codes={codes} reload={load} /> : null}
 
       {part === 'Live requests' ? (
         <>
@@ -170,8 +182,8 @@ export default function CoursesAdmin() {
 }
 
 const st = StyleSheet.create({
-  tabs: { flexDirection: 'row', gap: 6, marginBottom: 12 },
-  tab: { flex: 1, paddingVertical: 8, borderRadius: 18, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, alignItems: 'center' },
+  tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 14, marginBottom: 12 },
+  tab: { paddingVertical: 8, paddingHorizontal: 13, borderRadius: 18, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, alignItems: 'center' },
   tabOn: { backgroundColor: C.gold, borderColor: C.gold },
   tabT: { fontFamily: F.head, fontSize: 13.5, letterSpacing: 0.5, textTransform: 'uppercase', color: C.earth },
   h2: { fontFamily: F.head, fontSize: 22, color: C.earth, marginBottom: 4 },
