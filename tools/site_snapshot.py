@@ -17,13 +17,21 @@ answer is refused, and the files kept as they are, if it is not whole: fewer tha
 funders, or a total more than 2 percent below the last snapshot (a large removal is a decision, not a refresh;
 run with --allow-drop once it is confirmed).
 
-    python3 tools/site_snapshot.py [--out site-data] [--from answer.json] [--allow-drop]
+    python3 tools/site_snapshot.py [--out site-data] [--from answer.json] [--allow-drop] [--wait MINUTES]
+
+--wait (19 Dec 2026): when the Correspondent pushes a new edition of data/state-of-nations.json, the deal database
+takes it in at its next hourly sync (private.sync_if_changed, at 23 minutes past the hour). With --wait the tool asks
+public.site_wire() every 3 minutes, for at most MINUTES, until the wire differs from site/wire.json, then writes the
+snapshot as usual. GitHub runs the 15-minute schedule only every few hours, so on 19 Dec the website showed six deals
+fewer than the app (Preeti Sinha: "State of nations page did not update ? Different deals on wire in app versus
+website?"); the push now starts the refresh itself.
 """
 import argparse
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,13 +81,37 @@ def body(d):
     return {k: v for k, v in (d or {}).items() if k not in ('asof', 'about')}
 
 
+def wait_for_wire(path, minutes):
+    """Ask public.site_wire() every 3 minutes until its wire differs from the snapshot in path, for at most minutes."""
+    old = (read(path) or {}).get('wire')
+    end = time.time() + 60 * minutes
+    while True:
+        try:
+            w = ask(WIRE_URL)
+            if isinstance(w, list) and w and isinstance(w[0], dict) and 'site_wire' in w[0]:
+                w = w[0]['site_wire']
+            new = (w or {}).get('wire') if isinstance(w, dict) else None
+            if isinstance(new, list) and new != old:
+                print('site_snapshot: the deal database holds a new wire (%d entries)' % len(new))
+                return
+        except Exception as e:  # noqa: BLE001
+            print('site_snapshot: the wire was not read while waiting (%s)' % e)
+        if time.time() + 180 > end:
+            print('site_snapshot: no new wire after %d minutes; writing the snapshot as it is' % minutes)
+            return
+        time.sleep(180)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='site-data')
     ap.add_argument('--from', dest='src', default='')
     ap.add_argument('--wire-from', dest='wsrc', default='')
     ap.add_argument('--allow-drop', action='store_true')
+    ap.add_argument('--wait', type=int, default=0)
     a = ap.parse_args()
+    if a.wait > 0 and not a.src:
+        wait_for_wire(os.path.join(a.out, 'site', 'wire.json'), a.wait)
     snap = read(a.src) if a.src else ask()
     if isinstance(snap, list) and snap and isinstance(snap[0], dict) and 'site_snapshot' in snap[0]:
         snap = snap[0]['site_snapshot']
