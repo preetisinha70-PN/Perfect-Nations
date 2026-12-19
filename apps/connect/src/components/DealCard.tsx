@@ -24,7 +24,7 @@ const WREATH = require('../../assets/seal-wreath.png');
 
 // The seal: laurels and stars, the shield in the middle, with the check mark once the Perfect Nations
 // Auditor has verified the deal. It sizes itself to the free space of the slide and hides if there is none.
-function Seal({ verified }: { verified: boolean }) {
+export function Seal({ verified, color = C.lagoon }: { verified: boolean; color?: string }) {
   const t = useT();
   const [h, setH] = useState(0);
   const d = Math.min(132, h - 6);
@@ -34,7 +34,7 @@ function Seal({ verified }: { verified: boolean }) {
         <View style={{ width: d, height: d * 0.98 }} accessibilityLabel={verified ? t('Verified by Perfect Nations Auditor') : t('Not yet verified by the Perfect Nations Auditor')}>
           <Image source={WREATH} style={{ width: d, height: d * 0.98 }} contentFit="contain" />
           <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', paddingTop: d * 0.1 }]}>
-            <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={d * 0.44} color={C.lagoon} />
+            <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={d * 0.44} color={color} />
           </View>
         </View>
       ) : null}
@@ -74,7 +74,7 @@ const NATIVE = Platform.OS !== 'web';
 const APP = 'https://app.perfectnations.com';
 
 // What each BASE standard means for the people of a nation, in a line.
-const WHY: Record<string, string> = {
+export const WHY: Record<string, string> = {
   Food: 'Food a nation can grow, store and afford, for every family.',
   Water: 'Clean, safe water within reach of every home.',
   Shelter: 'Safe, decent homes, and the streets and services around them.',
@@ -117,7 +117,7 @@ function figParts(f?: string | null) {
   return { pre: m[1], n: parseFloat(m[2]), dp: (m[2].split('.')[1] ?? '').length, post: m[3] };
 }
 
-function CountUp({ text, style, run }: { text: string; style: any; run: boolean }) {
+export function CountUp({ text, style, run }: { text: string; style: any; run: boolean }) {
   const p = useMemo(() => figParts(text), [text]);
   const v = useRef(new Animated.Value(0)).current;
   const fmt = (x: number) => (p ? `${p.pre}${x.toLocaleString('en-US', { minimumFractionDigits: p.dp, maximumFractionDigits: p.dp })}${p.post}` : text);
@@ -134,7 +134,7 @@ function CountUp({ text, style, run }: { text: string; style: any; run: boolean 
 }
 
 // Rings that widen and fade behind the flag, without end: the motion of the card.
-function Rings({ col }: { col: string }) {
+export function Rings({ col }: { col: string }) {
   const vals = useRef([0, 1, 2].map(() => new Animated.Value(0))).current;
   useEffect(() => {
     const loops = vals.map((v, i) =>
@@ -159,7 +159,7 @@ function Rings({ col }: { col: string }) {
   );
 }
 
-function Rise({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: any }) {
+export function Rise({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: any }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => { Animated.timing(v, { toValue: 1, duration: 650, delay, easing: Easing.out(Easing.cubic), useNativeDriver: NATIVE }).start(); }, []);
   return <Animated.View style={[style, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }]}>{children}</Animated.View>;
@@ -394,12 +394,18 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         <View style={st.dots}>
           {Array.from({ length: slides }, (_, i) => i).map((i) => <View key={i} style={[st.dot, i === page && { backgroundColor: col, width: 7, height: 7 }]} />)}
         </View>
-        {open ? <View style={{ width: 60 }} /> : (
-          <Pressable style={[st.act, st.full]} onPress={go} hitSlop={8}>
-            <Ionicons name="document-text-outline" size={18} color={C.earth} />
-            <Text style={st.fullT}>{t('Full deal')}</Text>
+        <View style={[st.act, st.full, { gap: 14 }]}>
+          {/* Deal Stories (19 Dec 2026): the deal as a story of six slides */}
+          <Pressable onPress={() => router.push(`/deal-story/${w.id}`)} hitSlop={8} accessibilityLabel={t('Watch the Deal Story')}>
+            <Ionicons name="play-circle-outline" size={27} color={C.earth} />
           </Pressable>
-        )}
+          {open ? null : (
+            <Pressable style={st.act} onPress={go} hitSlop={8}>
+              <Ionicons name="document-text-outline" size={18} color={C.earth} />
+              <Text style={st.fullT}>{t('Full deal')}</Text>
+            </Pressable>
+          )}
+        </View>
       </View>
       <Text style={st.likes}>
         {act?.likes ? t(act.likes === 1 ? '1 like' : '{n} likes', { n: act.likes }) : t('Be the first to like this')}

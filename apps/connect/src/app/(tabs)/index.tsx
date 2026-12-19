@@ -22,6 +22,7 @@ import { Register } from '../../components/Register';
 import { GoldLine } from '../../components/GoldLine';
 import { pendingRequests } from '../../lib/tiers';
 import { ExtraCard, buildExtras } from '../../components/FeedExtras';
+import { DealStoriesRow } from '../../components/DealStory';
 import type { Extra } from '../../components/FeedExtras';
 
 type Row = { key: string; w: Wire; how?: string; photo?: boolean; x?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined };
@@ -257,6 +258,8 @@ export default function Feed() {
       ListHeaderComponent={
         <View>
           {top}
+          {/* Deal Stories (19 Dec 2026): the newest deals as stories, above the search */}
+          {!searchActive(sp) ? <DealStoriesRow wires={wires} maps={maps} /> : null}
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
             count={found ? found.length : null} meaning={meaning} busy={busy} />
           {regHint ? (
