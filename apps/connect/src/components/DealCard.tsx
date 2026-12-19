@@ -72,7 +72,8 @@ type Props = {
   photo?: boolean; // open with a photo from the deal image library (19 Dec 2026)
 };
 
-// A photo card: an illustrative image from the library, the deal's figure on a small tag, and the word Illustrative,
+// A photo card: an image from the library (made with an image generator, not a photograph), the deal's figure on a small
+// tag, and the credit "Image: Perfect Nations" (her choice, 19 Dec 2026, replacing "Illustrative image"),
 // so no one takes it for a photo of the deal itself. The caption under the card says what it shows.
 function PhotoSlide({ uri, size, fig, label }: { uri: string; size: number; fig: string | null; label: string }) {
   return (
@@ -346,7 +347,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
             decelerationRate="fast" snapToInterval={width} snapToAlignment="start">
             {pic ? (
               <Pressable onPress={open ? undefined : go} disabled={open}>
-                <PhotoSlide uri={pic.uri} size={width} fig={note?.figure ?? w.figure ?? null} label={t('Illustrative image')} />
+                <PhotoSlide uri={pic.uri} size={width} fig={note?.figure ?? w.figure ?? null} label={t('Image: Perfect Nations')} />
               </Pressable>
             ) : null}
             <Pressable onPress={open ? undefined : go} disabled={open}>
@@ -391,7 +392,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       </Text>
       {pic ? (
         <Text style={st.pCap}>
-          <Text style={st.capB}>{t('Pictured')}</Text> {pic.pictured} <Text style={st.pCapI}>{t('Illustrative image, made for Perfect Nations.')}</Text>
+          <Text style={st.capB}>{t('Pictured')}</Text> {pic.pictured} <Text style={st.pCapI}>{t('Image created by Perfect Nations.')}</Text>
         </Text>
       ) : null}
       <View style={st.chips}>
