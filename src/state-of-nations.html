@@ -844,6 +844,9 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
 #pn-son-rd .sn-chk{ display:inline-block; margin-right:8px; padding:2px 7px 1px; border:1px solid rgba(11,61,69,.4); font-family:var(--pn-font-heading,"Barlow Condensed","Arial Narrow",Arial,sans-serif); font-style:normal; font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#0B3D45; vertical-align:1px; }
 #pn-son-rd .sn-chk.is-ok{ background:#0B3D45; border-color:#0B3D45; color:#F6F0E2; }
 #pn-son-rd .rd-brief[hidden]{ display:none; }
+#pn-son-rd .rd-brief .rd-lock{ padding-top:8px; border-top:1px dashed rgba(244,236,216,.25); }
+#pn-son-rd .rd-brief .rd-lock dt{ color:#E3C258; }
+#pn-son-rd .rd-brief .rd-lock a{ color:#E3C258; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 #pn-son .sn-xl{ display:inline-block; margin-right:7px; padding:1px 5px 0; border:1px solid rgba(20,17,12,.3); font-family:var(--hd); font-style:normal; font-size:.54rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--tm); vertical-align:1px; }
 #pn-son .sn-paper .sn-w__dn{ margin-right:8px; font-family:var(--hd); font-style:normal; font-size:.6rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8A3A22; }
 #pn-son .sn-paper .sn-w__fig{ font-family:var(--sf); font-style:normal; font-weight:700; color:#14110C; }
@@ -1250,7 +1253,7 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
           <p class="sn-lead">Every development loan, bond, grant and guarantee, latest first. Each deal opens its Deal Note by Perfect Nations, with a term sheet. <b class="sn-nl">Nation-led</b> marks a deal a nation did itself for development.</p>
           <details class="sn-rm">
             <summary>Read more<span class="sn-sr"> about the Perfect Nations&#174; Wire</span></summary>
-            <div class="sn-rm__b"><p>A Deal Note is written by Perfect Nations from the published sources: the deal in brief, its term sheet and the Perfect Nations view. Each week, a Perfect Nations Analysis reads the week&#8217;s landmark deal in depth. Terms are only those the sources report; none is estimated. Deal Notes are not offers or investment advice, and Perfect Nations is not a party to the deals. Links marked <b>External article</b> open articles by other publishers, who write and own them; Perfect Nations does not endorse them. Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose. The lead story is the latest deal on the wire, so the front page changes with every new deal, and the Perfect Nations&#174; Wire follows it. The Perfect Nations&#174; Wire covers all 195 nations.</p></div>
+            <div class="sn-rm__b"><p>A Deal Note is written by Perfect Nations from the published sources: the deal in brief, its term sheet and the first lines of the Perfect Nations view; the full view is for Co-Designers, in the Perfect Nations app. Each week, a Perfect Nations Analysis reads the week&#8217;s landmark deal in depth. Terms are only those the sources report; none is estimated. Deal Notes are not offers or investment advice, and Perfect Nations is not a party to the deals. Links marked <b>Source</b> open trusted sources only: development banks and finance institutions, governments, the UN family and major news agencies. News reports are held on file by Perfect Nations for checking, and are not linked. Nation-led: a government, its treasury or its debt office raised or committed the money itself, for a development purpose. The lead story is the latest deal on the wire, so the front page changes with every new deal, and the Perfect Nations&#174; Wire follows it. The Perfect Nations&#174; Wire covers all 195 nations.</p></div>
           </details>
         </div>
         <div class="sn-search">
@@ -1687,6 +1690,10 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     } else if (held) { src.appendChild(document.createTextNode('Sources: news reports, held on file by Perfect Nations for checking.')); }
     src.hidden = !all.length;
   }
+  function teaser(t) {
+    t = String(t || ''); if (t.length <= 220) { return t; }
+    var m = /^([\s\S]{60,250}?[.!?])(\s|$)/.exec(t); return m ? m[1] : t.slice(0, 200) + String.fromCharCode(8230);
+  }
   function openDeal(d, from) {
     var r = reader(), q = function (s) { return r.querySelector(s); };
     var k = q('.rd-k'); k.textContent = '';
@@ -1695,9 +1702,17 @@ html.pn-son-lock,html.pn-son-lock body{ overflow:hidden; }
     q('#snRdH').textContent = d.title; q('.rd-s').textContent = d.standfirst || '';
     var brief = q('.rd-brief'), dl = q('.rd-brief dl'); dl.textContent = '';
     brief.querySelector('p').textContent = 'The deal';
-    [['The challenge', d.challenge], ['The Perfect Nations view', d.advises || d.view]].forEach(function (x) {
+    /* v13.12: the full Perfect Nations view and advice are for Co-Designers, in the app; the page gives the first lines
+       (Preeti Sinha, President and CEO, 19 Dec 2026: "Yes please") */
+    var pv = d.advises || d.view;
+    [['The challenge', d.challenge], ['The Perfect Nations view', pv ? teaser(pv) : '']].forEach(function (x) {
       if (!x[1]) { return; } var w = el('div'); w.appendChild(el('dt', '', x[0])); w.appendChild(el('dd', '', x[1])); dl.appendChild(w);
     });
+    if (pv) {
+      var lk = el('div', 'rd-lock'), la = ext(el('a', '', 'Ask to become a Co-Designer')); la.href = 'https://app.perfectnations.com/sign-in?as=co';
+      lk.appendChild(el('dt', '', 'For Co-Designers'));
+      var dd = el('dd', '', 'The full Perfect Nations view is for Co-Designers, in the Perfect Nations app. '); dd.appendChild(la); lk.appendChild(dd); dl.appendChild(lk);
+    }
     brief.hidden = !dl.children.length;
     var more = q('.rd-more'); more.textContent = '';
     var w = W_URL[d.wire] || null, xw = w ? extLink(w) : null;
