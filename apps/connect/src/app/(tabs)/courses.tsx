@@ -1,6 +1,6 @@
 // Courses: "Making Capital Do Good", Preeti Sinha's courses in impact investing and innovative development finance,
 // for universities, foundations moving into impact investing, and banks launching new instruments.
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,6 +8,7 @@ import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { AI_NOTE, PROGRAMME, TRACKS, fetchCatalogue, type CourseCard } from '../../lib/courses';
 import { CourseCardView } from '../../components/CourseBits';
+import { STORE_APP, recoverPurchases } from '../../lib/store';
 import { GoldLine } from '../../components/GoldLine';
 import { Btn, Loading } from '../../components/ui';
 
@@ -34,6 +35,12 @@ export default function Courses() {
     }
   }, [session]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
+  // Store apps: a purchase interrupted before the server recorded it (app closed, no signal) is recorded now.
+  const uid = session?.user.id;
+  useEffect(() => {
+    if (!STORE_APP || !uid) return;
+    recoverPurchases(uid).then((n) => { if (n) load(); });
+  }, [uid, load]);
 
   const flagship = rows?.find((c) => c.id === 'innovative-instruments');
   const mine = (rows ?? []).filter((c) => c.place === 'active' || c.place === 'requested');
@@ -96,12 +103,15 @@ export default function Courses() {
             );
           })}
 
-          <View style={st.live}>
-            <Ionicons name="business" size={26} color={C.gold} />
-            <Text style={st.liveH}>Teach it live, for your institution</Text>
-            <Text style={st.liveL}>Every course can be taught live by Preeti Sinha for your university, foundation or bank, online or on site, or shaped around an instrument you plan to launch.</Text>
-            <Btn label="Ask for a live course" onPress={() => router.push(session ? '/courses-live' : '/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
-          </View>
+          {/* Live teaching is arranged on the web app (store payment rules). */}
+          {!STORE_APP ? (
+            <View style={st.live}>
+              <Ionicons name="business" size={26} color={C.gold} />
+              <Text style={st.liveH}>Teach it live, for your institution</Text>
+              <Text style={st.liveL}>Every course can be taught live by Preeti Sinha for your university, foundation or bank, online or on site, or shaped around an instrument you plan to launch.</Text>
+              <Btn label="Ask for a live course" onPress={() => router.push(session ? '/courses-live' : '/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+            </View>
+          ) : null}
           <Text style={st.ai}>{AI_NOTE}</Text>
         </View>
       ) : null}

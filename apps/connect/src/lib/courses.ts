@@ -23,6 +23,7 @@ export type Track = 'foundations' | 'instruments' | 'institutions';
 export type Course = {
   id: string; position: number; track: Track; title: string; subtitle: string | null; level: string | null;
   price_usd: number; status: 'open' | 'preparing' | 'hidden'; summary: string | null; audience: string[]; outcomes: string[];
+  store_product_id?: string | null;
 };
 export type Lesson = { id: string; course_id: string; position: number; title: string; summary: string | null; minutes: number | null; is_preview: boolean };
 export type QuizItem = { q: string; options: string[]; answer: number; why?: string };

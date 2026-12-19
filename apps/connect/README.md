@@ -78,5 +78,14 @@ testing only: the Google Play version is signed with its own upload key, made wh
   the member's photo files first (`removeMyFiles`), then every row (migration 20261218_17).
 - **Android permissions:** only INTERNET and VIBRATE; camera, microphone, storage and media permissions are blocked
   (the system photo picker needs none).
+- **Courses in the store apps (19 Dec 2026, Preeti Sinha: "I would like options 1 2 and 3"):** the store apps never
+  show web prices, Request a place or Ask for a live course (`STORE_APP` in `src/lib/store.ts` / `store.native.ts`).
+  1. One email after a member finishes a course's free lesson (`course_offer`, emailed only, never shown in the app;
+     trigger `private.offer_course_place`, migration 20261219_21). 2. Places for institutions, as before. 3. Buying in
+     the app with Google Play Billing (expo-iap, pinned to Play): each course's product is `courses.store_product_id`
+     (`course_` + id with underscores); the course page shows "Unlock this course" with the store price only once that
+     product exists in Play Console; `pn-store-purchase` checks the purchase with Google (secret
+     `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`), records it in `store_purchases` and opens the course; the phone finishes the
+     purchase only after that. Apple in-app purchase: set `STORE_SALES_IOS` and add the App Store check later.
 - **Icons:** `tools/app_icons.py` draws the 1024 icon, the adaptive icon, the 512 Play icon and the feature graphic
   from the logo kit. Store screenshots: `.github/workflows/app-screenshots.yml`. Listing texts: `store/listing.md`.

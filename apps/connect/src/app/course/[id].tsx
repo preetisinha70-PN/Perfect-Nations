@@ -1,5 +1,5 @@
 // A course: what it teaches, for whom, its lessons, its price, and the member's place in it.
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +7,7 @@ import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { AI_NOTE, PROGRAMME, cancelPlaceRequest, fetchCourse, requestPlace, usd, type Course, type Lesson, type Place } from '../../lib/courses';
 import { ProgressBar, TeacherCard } from '../../components/CourseBits';
+import { STORE_APP, buyCourse, storePrices } from '../../lib/store';
 import { Btn, Empty, Loading } from '../../components/ui';
 
 function say(title: string, line: string) {
@@ -21,8 +22,18 @@ export default function CoursePage() {
   const [asking, setAsking] = useState(false);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  // In the store apps: the course's price in the store, once its product exists in Play Console (else no sale here).
+  const [storePrice, setStorePrice] = useState<string | null>(null);
+  const [buying, setBuying] = useState(false);
   const load = useCallback(async () => { setData(await fetchCourse(String(id), session?.user.id)); }, [id, session]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
+  const productId = data?.course?.store_product_id ?? null;
+  useEffect(() => {
+    if (!STORE_APP || !productId) return;
+    let live = true;
+    storePrices([productId]).then((m) => { if (live) setStorePrice(m.get(productId) ?? null); });
+    return () => { live = false; };
+  }, [productId]);
 
   if (!data) return <Loading />;
   const { course: c, lessons, place, done } = data;
@@ -48,12 +59,29 @@ export default function CoursePage() {
     } finally { setBusy(false); }
   };
 
+  const buy = async () => {
+    if (!session || !productId) return;
+    setBuying(true);
+    try {
+      const r = await buyCourse(productId, session.user.id);
+      if (r.result === 'ok') { await load(); say('Welcome to the course', 'Your place is confirmed. Every lesson is now open.'); }
+      else if (r.result !== 'cancelled') say(r.result === 'pending' ? 'Payment pending' : 'Not completed', r.message ?? '');
+    } finally { setBuying(false); }
+  };
+
+  // The store apps sell only through the store (Google Play Billing, and the App Store later): no web price, no request
+  // form there. Without a store product the course page teaches only (Google Play and Apple payment rules).
+  const storeSale = STORE_APP && open && !!storePrice && !mine && !waiting;
+  const showCta = !STORE_APP || !session || mine || waiting || storeSale;
+
   const cta = () => {
     if (!session) return router.push('/sign-in');
+    if (storeSale) return buy();
     if (mine && open && next) return router.push(`/lesson/${next.id}`);
     if (!place || place.status === 'declined' || place.status === 'cancelled') setAsking(true);
   };
-  const ctaLabel = !session ? 'Join free to request a place'
+  const ctaLabel = buying ? 'Opening the store…' : storeSale ? `Unlock this course · ${storePrice}`
+    : !session ? (STORE_APP ? 'Join Perfect Nations, free' : 'Join free to request a place')
     : mine ? (open ? (done.size ? 'Continue the course' : 'Start the course') : 'Place confirmed')
     : waiting ? 'Place requested' : open ? `Request a place · ${usd(c.price_usd)}` : `Reserve a place · ${usd(c.price_usd)}`;
 
@@ -71,11 +99,11 @@ export default function CoursePage() {
             <Meta icon="videocam" text="Video, transcript, materials, quiz" />
           </View>
           <View style={st.priceRow}>
-            <Text style={st.price}>{usd(c.price_usd)}</Text>
+            {!STORE_APP ? <Text style={st.price}>{usd(c.price_usd)}</Text> : storeSale ? <Text style={st.price}>{storePrice}</Text> : null}
             {!open ? <Text style={st.soon}>Lessons being recorded</Text> : null}
           </View>
           {mine && open ? <View style={{ marginBottom: 10 }}><ProgressBar done={done.size} total={lessons.length} dark /></View> : null}
-          <Btn label={ctaLabel} onPress={cta} disabled={waiting || (mine && !open)} />
+          {showCta ? <Btn label={ctaLabel} onPress={cta} disabled={buying || waiting || (mine && !open)} /> : null}
           {waiting ? (
             <Pressable onPress={async () => { await cancelPlaceRequest(c.id); load(); }} hitSlop={8} style={{ marginTop: 10, alignSelf: 'center' }}>
               <Text style={st.cancel}>Cancel my request</Text>
@@ -133,11 +161,13 @@ export default function CoursePage() {
 
           <View style={{ marginTop: 18 }}><TeacherCard full /></View>
 
-          <View style={st.live}>
-            <Text style={st.liveH}>Teach this course live for your institution</Text>
-            <Text style={st.liveL}>For a university class, a foundation’s board and team, or a bank preparing an issue: online or on site, with a price quoted for your institution.</Text>
-            <Btn small kind="gline" label="Ask for a live course" onPress={() => router.push(session ? `/courses-live?course=${c.id}` : '/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
-          </View>
+          {!STORE_APP ? (
+            <View style={st.live}>
+              <Text style={st.liveH}>Teach this course live for your institution</Text>
+              <Text style={st.liveL}>For a university class, a foundation’s board and team, or a bank preparing an issue: online or on site, with a price quoted for your institution.</Text>
+              <Btn small kind="gline" label="Ask for a live course" onPress={() => router.push(session ? `/courses-live?course=${c.id}` : '/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
+            </View>
+          ) : null}
           <Text style={st.ai}>{AI_NOTE}</Text>
         </View>
       </ScrollView>

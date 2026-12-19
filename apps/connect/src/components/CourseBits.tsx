@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { C, F } from '../lib/theme';
 import { TEACHER, usd, type CourseCard, type PlaceStatus } from '../lib/courses';
+import { STORE_APP } from '../lib/store';
 
 export function TeacherCard({ dark, full }: { dark?: boolean; full?: boolean }) {
   const [broken, setBroken] = useState(false);
@@ -32,7 +33,7 @@ export function TeacherCard({ dark, full }: { dark?: boolean; full?: boolean }) 
 export function placeLabel(p: PlaceStatus | null, open: boolean) {
   if (p === 'active') return open ? 'Your course' : 'Place confirmed';
   if (p === 'requested') return 'Place requested';
-  return open ? 'Open now' : 'Reserve a place';
+  return open ? 'Open now' : STORE_APP ? 'Being recorded' : 'Reserve a place';
 }
 
 export function ProgressBar({ done, total, dark }: { done: number; total: number; dark?: boolean }) {
@@ -50,7 +51,7 @@ export function CourseCardView({ c, flagship }: { c: CourseCard; flagship?: bool
   const label = placeLabel(c.place, open);
   return (
     <Pressable onPress={() => router.push(`/course/${c.id}`)} style={({ pressed }) => [st.card, flagship && st.flag, pressed && { opacity: 0.88 }]}
-      accessibilityRole="button" accessibilityLabel={`${c.title}, ${usd(c.price_usd)}`}>
+      accessibilityRole="button" accessibilityLabel={STORE_APP ? c.title : `${c.title}, ${usd(c.price_usd)}`}>
       {flagship ? (
         <View style={st.flagTop}>
           <Ionicons name="star" size={12} color={C.depth} />
@@ -68,7 +69,8 @@ export function CourseCardView({ c, flagship }: { c: CourseCard; flagship?: bool
       {flagship && c.summary ? <Text style={st.sum}>{c.summary}</Text> : null}
       {c.place === 'active' && c.lessons ? <View style={{ marginTop: 8 }}><ProgressBar done={c.done} total={c.lessons} dark={flagship} /></View> : null}
       <View style={[st.row, { marginTop: 10 }]}>
-        <Text style={[st.price, flagship && { color: C.gold }]}>{usd(c.price_usd)}</Text>
+        {/* No web prices in the store apps (store payment rules); the course page shows the store price. */}
+        <Text style={[st.price, flagship && { color: C.gold }]}>{STORE_APP ? '' : usd(c.price_usd)}</Text>
         <View style={st.go}><Text style={[st.goT, flagship && { color: C.gold }]}>{open ? 'See the lessons' : 'See the outline'}</Text><Ionicons name="arrow-forward" size={15} color={flagship ? C.gold : C.earth} /></View>
       </View>
     </Pressable>

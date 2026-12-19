@@ -67,7 +67,7 @@ Perfect Nations provides information for research, strategy and education. It is
 | Content rating | Category: Social / communication app. Violence, sexuality, language, drugs, gambling: No. Users can interact or exchange content: **Yes** (posts, comments, messages, moderated). Shares the user's current location: No. Digital purchases: No. |
 | Target audience | 18 and over |
 | News app | No (a business and community app; news headlines link to their publishers) |
-| Financial features | "My app doesn't provide any financial features" |
+| Financial features | "My app doesn't provide any financial features" (selling courses through Google Play Billing is not a financial feature) |
 | Health apps | No health features |
 | Government apps | No |
 | Data safety | See below |
@@ -83,7 +83,8 @@ Perfect Nations provides information for research, strategy and education. It is
   - Photos and videos: **Photos** (optional; only the photos a member adds to posts or stories)
   - Messages: **Other in-app messages** (posts, comments and direct messages)
   - App activity: **App interactions** (follows, likes, connections); **In-app search history** (saved search topics); **Other user-generated content** (posts, questions, polls, stories)
-- Not collected: location, financial info, health, contacts, calendar, audio, files, web browsing, device or advertising IDs, crash logs, diagnostics.
+  - Financial info: **Purchase history** (courses bought in the app; Google Play takes the payment, so no card details reach Perfect Nations)
+- Not collected: location, other financial info, health, contacts, calendar, audio, files, web browsing, device or advertising IDs, crash logs, diagnostics.
 - Processed ephemerally? **No.**
 
 ### Release plan
@@ -116,7 +117,7 @@ development finance,impact,green bonds,sovereign,emerging markets,ESG,loans,gran
 **Age rating answers:** no violence, sexual content, profanity, drugs, gambling or horror; **User-generated content: Yes; Messaging and chat: Yes** (both moderated, with report and block); no unrestricted web access; no advertising.
 
 **App Privacy ("nutrition label"):** Data is **linked to the user**, used for **App Functionality** only, and **not used for tracking**:
-Contact Info (Name, Email Address); User Content (Photos; Other User Content, which covers posts, comments and in-app messages); Identifiers (User ID); Search History; Usage Data (Product Interaction).
+Contact Info (Name, Email Address); Purchases (Purchase History); User Content (Photos; Other User Content, which covers posts, comments and in-app messages); Identifiers (User ID); Search History; Usage Data (Product Interaction).
 
 **Export compliance:** standard encryption only (already set in the app: ITSAppUsesNonExemptEncryption = NO).
 
