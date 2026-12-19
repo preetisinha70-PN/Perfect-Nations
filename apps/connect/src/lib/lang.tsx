@@ -53,6 +53,8 @@ export function useNationName() {
 export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-GB');
 
 const DICT: Record<string, { fr: string; es: string }> = {
+  // 19 Dec 2026: comparable deals from before 2017, kept with their year in the PN Pipeline.
+  'Earlier deals': { fr: 'Opérations antérieures', es: 'Operaciones anteriores' },
   // 19 Dec 2026: Landmark deals, the instruments that changed development finance, as stories between the deals.
   'Landmark deal': { fr: 'Opération phare', es: 'Operación emblemática' },
   'Watch the story': { fr: 'Voir le récit', es: 'Ver la historia' },

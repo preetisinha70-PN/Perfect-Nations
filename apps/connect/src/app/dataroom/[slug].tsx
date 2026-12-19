@@ -18,7 +18,7 @@ import { goCoDesigner } from '../../components/TierRings';
 
 type Std = { standard: string; value: number | null; display: string | null; note: string | null; source: string | null; url: string | null };
 type Cap = { id: string; deal: string; amount: string | null; status: string | null; date_text: string | null; funders: string[] | null; url: string | null };
-type Pl = { list: string; product_label: string | null; when_label: string | null; deal: string; amount: string | null; status: string | null; url: string | null };
+type Pl = { list: string; product_label: string | null; when_label: string | null; deal: string; amount: string | null; status: string | null; url: string | null; earlier?: boolean };
 type LL = { rows: [string, number | null, number | null, string, string, string][]; perfect_capita?: string; price?: string; gap?: string;
   gap_share?: string; population?: string; currency?: string; notes?: string[] };
 type Room = {
@@ -159,11 +159,15 @@ export default function DataRoom() {
 
       <Section no="04" title={t('The PN Pipeline')} line={t('What is coming to market for {x}, what has closed, and comparable deals.', { x: r.nation })}>
         {r.pipeline.map((p, i) => (
-          <Pressable key={i} style={st.item} onPress={() => open(p.url)}>
-            <Text style={st.cls}>{[p.product_label, p.when_label].filter(Boolean).join(' · ')}</Text>
-            <Text style={st.itemT}>{p.deal}</Text>
-            <Text style={st.itemM}>{[p.amount, p.status].filter(Boolean).join(' · ')}</Text>
-          </Pressable>
+          <React.Fragment key={i}>
+            {/* Preeti Sinha, 19 Dec 2026: comparable deals from before 2017 stay, with their year, under Earlier deals. */}
+            {p.earlier && !r.pipeline[i - 1]?.earlier ? <Text style={st.grpH}>{t('Earlier deals')}</Text> : null}
+            <Pressable style={st.item} onPress={() => open(p.url)}>
+              <Text style={st.cls}>{[p.product_label, p.when_label].filter(Boolean).join(' · ')}</Text>
+              <Text style={st.itemT}>{p.deal}</Text>
+              <Text style={st.itemM}>{[p.amount, p.status].filter(Boolean).join(' · ')}</Text>
+            </Pressable>
+          </React.Fragment>
         ))}
         {r.pipeline_locked ? (
           <View style={st.box}>
@@ -226,6 +230,7 @@ const st = StyleSheet.create({
   secH: { fontFamily: F.head, fontSize: 22, color: C.ink, marginTop: 2 },
   secL: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.muted, marginTop: 2, marginBottom: 6 },
   item: { paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.line },
+  grpH: { fontFamily: F.head, fontSize: 17, color: C.earth, marginTop: 14, marginBottom: 4 },
   itemT: { fontFamily: F.bodySemi, fontSize: 15.5, lineHeight: 20, color: C.ink },
   itemM: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.muted, marginTop: 2 },
   cls: { fontFamily: F.head, fontSize: 12, letterSpacing: 1.1, color: C.terracotta, textTransform: 'uppercase' },
