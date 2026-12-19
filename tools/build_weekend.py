@@ -18,6 +18,10 @@ All Op-Eds. The full text is no longer in the edition. (2) The foot under the cl
 investment advice" are one small line at the foot of the closing panel (weekday builder v4.16, legal_line). (3) Wider on a
 phone: the bands' side margin is 8 px and every card's padding 16 px 14 px 18 px in post.html (v4.16, tighten).
 
+v1.4 (19 Dec 2026), the President and CEO: "I would like to leave in 'Forwarded to you? Subscribe free · © 2026' block.
+Can you reduce the white spacing on top and bottom." The colophon strip is back under the closing panel (weekday v4.17,
+colophon); the masthead starts 10 px from the top and the closing panel is 24 px deep above and below.
+
 v1.1 (19 Dec 2026): trusted sources only (builder v4.14). A Saturday deal must have a trusted source (a primary source
 can be added under "sources" in the spec); the Op-Ed and the calendar name only trusted sources; blocked domains
 (data/blocked-sources.json) are never named or linked; the post body is written in plain ASCII so that Jetpack sends it.
@@ -61,7 +65,7 @@ from build_newsletter import (e, SITE, SON, LOGO, LAUREL_L, LAUREL_R, PAPER, INK
                               FILLET, HAIR, SERIF, SANS, CAPS, GOLD, IVORY, CARD, SIDE, BAND_CLOSE, ROMAN, NUMBER, POSTAL)
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.3'
+VERSION = '1.4'
 LIMIT = 65000
 COURSES = 'https://perfectnations.com/contact/'
 
@@ -131,7 +135,7 @@ def masthead(spec, label, motto, issue, edition):
                 '<td width="24" style="width:24px;padding:0;line-height:0;font-size:0"><img src="%s" width="24" height="58" alt="" style="display:block;width:24px;height:58px;border:0"></td>'
                 '</tr></table></td>' % (LAUREL_L, CAPS, EARTH, txt, LAUREL_R))
 
-    B = [b.band_open(PAPER, '18px %dpx 0' % SIDE),
+    B = [b.band_open(PAPER, '10px %dpx 0' % SIDE),
          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>',
          laurel(['The Weekend', 'Edition']),
          '<td width="24%%" align="center" valign="middle" style="width:24%%;padding:0 6px">'
@@ -395,15 +399,16 @@ def build(spec):
 
     # the closing panel, with the legal line at its foot (v1.3)
     B.append(BAND_CLOSE + b.band_open(EARTH, '0', 'pn-x')
-             + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px %dpx 34px;text-align:center">'
+             + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px %dpx 24px;text-align:center">'
              '<p style="margin:0 0 8px;font-family:%s;font-size:23px;line-height:1.2;font-weight:700;color:%s">%s</p>'
              '<p style="margin:0 auto;max-width:460px;font-family:%s;font-size:16px;line-height:1.55;color:#DCE7E4">State of Nations returns on Monday at 7 am with the Deal of the Day and the Perfect Nations&#174; Wire.</p>'
              '<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
              '<p style="margin:16px 0 0;font-family:%s;font-size:15px;line-height:1.5;color:#DCE7E4">Write an Op-Ed, or ask about a course: <a href="%s/contact/" style="color:%s;font-weight:700">write to us</a>.</p>'
              '%s</td></tr></table>%s'
              % (SIDE, SERIF, IVORY, 'Enjoy your Sunday' if sat else 'Have a good week', SERIF, b.button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD,
-                b.legal_line(), BAND_CLOSE))
-    # v1.3: no foot under the panel; Jetpack's own footer carries the copyright and the unsubscribe link
+                '', BAND_CLOSE))
+    # v1.4: the colophon strip under the panel, tight above and below
+    B.append(b.band_open(PAPER, '12px %dpx 14px' % SIDE) + b.colophon(spec['date'][:4]) + BAND_CLOSE)
 
     sheet = ''.join(B)
     mins = max(1, int(round(words(sheet) / 230.0)))

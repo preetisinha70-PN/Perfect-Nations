@@ -9,6 +9,10 @@ newsletter, and "Research, not investment advice" move into one small line at th
 (2) Wider on a phone: the bands' side margin is 8 px (was 12) and, in post.html, every card's padding is 16 px 14 px 18 px
 (tighten), as the phone rules gave it in email.html; Jetpack's email carries no style block, so those rules never reached it.
 Jetpack's own frame (its header, "Read on blog or Reader", the title, and its footer) cannot be changed from a post.
+v4.17 (19 Dec 2026), the President and CEO: "I would like to leave in 'Forwarded to you? Subscribe free · © 2026' block.
+Can you reduce the white spacing on top and bottom." The line is back, in a slim ivory strip under the closing panel with
+the postal line and the research note under it (colophon); the masthead starts 10 px from the top (was 18) and the
+closing panel is 24 px deep above and below (was 34 and 36).
 
 v4.13 (18 Dec 2026): links leave perfectnations.com only for trusted sources (see TRUSTED); other sources are named without a link.
 v4.15 (19 Dec 2026): the trusted sources are one list, data/trusted-sources.json (tools/trusted_sources.py), shared with the
@@ -628,11 +632,18 @@ def band_open(bg, pad='0', cls='pn-in'):
             '<tr><td class="%s" style="padding:%s">' % (bg, COL, cls, pad))
 
 
-def legal_line(postal=None, colour='#9FBDB8'):
+def colophon(year, postal=None):
+    """v4.17: the slim strip under the closing panel: Forwarded to you? Subscribe free, the copyright, then the legal line."""
+    return ('<p style="margin:0;text-align:center;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
+            'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %s Perfect Nations</p>'
+            % (CAPS, INK, SITE, EARTH, year)) + legal_line(postal, TD, '6px 0 0', True)
+
+
+def legal_line(postal=None, colour='#9FBDB8', margin='18px 0 0', centre=False):
     """v4.16: the one line the law asks of a newsletter (the postal address), with the research note, at the foot of the
     closing panel; it replaces the colophon that sat under the panel."""
-    return ('<p style="margin:18px 0 0;font-family:%s;font-size:11px;line-height:1.5;color:%s">%s &middot; Research, not investment advice</p>'
-            % (SANS, colour, ' &middot; '.join(e(x) for x in (postal or POSTAL))))
+    return ('<p style="margin:%s;%sfont-family:%s;font-size:11px;line-height:1.5;color:%s">%s &middot; Research, not investment advice</p>'
+            % (margin, 'text-align:center;' if centre else '', SANS, colour, ' &middot; '.join(e(x) for x in (postal or POSTAL))))
 
 
 def double_rule(margin='26px 0 22px'):
@@ -852,7 +863,7 @@ def body(spec, map_src=None):
                 '<td width="24" style="width:24px;padding:0;line-height:0;font-size:0"><img src="%s" width="24" height="58" alt="" style="display:block;width:24px;height:58px;border:0"></td>'
                 '</tr></table></td>' % (LAUREL_L, CAPS, colour, txt, LAUREL_R))
 
-    B.append(band_open(PAPER, '18px %dpx 0' % SIDE))
+    B.append(band_open(PAPER, '10px %dpx 0' % SIDE))  # v4.17: 10 px from the top (was 18)
     B.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>')
     B.append(laurel(['The Perfect', 'Nations&#174; Wire'], EARTH))
     B.append('<td width="24%%" align="center" valign="middle" style="width:24%%;padding:0 6px">'
@@ -1175,7 +1186,7 @@ def body(spec, map_src=None):
 
     # ---- the closing panel: Earthrise, as the Brief closes -------------------------------------------------------------
     B.append(BAND_CLOSE + band_open(EARTH, '0', 'pn-x')
-             + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="pn-in" style="padding:34px %dpx 36px;text-align:center">'
+             + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="pn-in" style="padding:24px %dpx 24px;text-align:center">'
              '<p class="pn-h2" style="margin:0 0 8px;font-family:%s;font-size:24px;line-height:1.2;font-weight:700;color:%s">Explore all %d deals on the Wire</p>'
              '<p style="margin:0 auto;max-width:460px;font-family:%s;font-size:16px;line-height:1.55;color:#DCE7E4">Search by nation, region and instrument. Every figure is linked to its source and date.</p>'
              '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
@@ -1183,18 +1194,19 @@ def body(spec, map_src=None):
              '<p style="margin:6px 0 0;font-family:%s;font-size:15px;font-style:italic;color:#CFE0DC">State of Nations, Perfect Nations</p>'
              '%s</td></tr></table>%s'
              % (SIDE, SERIF, IVORY, len(data.get('wire') or []), SERIF, button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, SERIF,
-                legal_line(spec.get('postal')), BAND_CLOSE))
+                '', BAND_CLOSE))
 
-    # the foot (v4.16): only the quiz answer, on the ivory band; the forward line and the colophon are gone, as Jetpack's
-    # own footer carries the copyright and the unsubscribe link
+    # the foot (v4.17): the quiz answer, then the colophon strip (Forwarded to you? Subscribe free, the copyright, the
+    # postal line), on the ivory band, tight above and below
+    B.append(band_open(PAPER, '12px %dpx 14px' % SIDE))
     if q:
         qi = q['options'].index(q['answer'])
-        B.append(band_open(PAPER, '0 %dpx 22px' % SIDE))
-        B.append('<p style="margin:20px 0 0;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">'
+        B.append('<p style="margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid %s;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">'
                  '<span style="font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Today&#8217;s answer</span> &nbsp;'
                  '<strong>%s, %s.</strong> %s <a href="%s" style="color:%s;font-weight:700">Deal Note &rarr;</a></p>'
-                 % (SERIF, INK, CAPS, BLUE, 'ABCD'[qi], e(q['answer']), e(q.get('say', '')), e(href(by[int(q['deal'])])), EARTH))
-        B.append(BAND_CLOSE)
+                 % (HAIR, SERIF, INK, CAPS, BLUE, 'ABCD'[qi], e(q['answer']), e(q.get('say', '')), e(href(by[int(q['deal'])])), EARTH))
+    B.append(colophon(d0.year, spec.get('postal')))
+    B.append(BAND_CLOSE)
 
     # the reading time, from the words of the sheet at 230 words a minute
     text = html.unescape(re.sub(r'<[^>]+>', ' ', ''.join(B)))
@@ -1202,7 +1214,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': ascii_only(spec.get('preheader') or spec['intro']), 'date': spec['date'], 'issue': issue,
-            'version': '4.16', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.17', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
