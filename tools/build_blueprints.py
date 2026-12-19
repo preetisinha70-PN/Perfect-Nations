@@ -41,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
-VERSION = '7.2'  # 7.2: the live check of the open blueprints and the Nations Menu's list run after the page has loaded (atlas part v7.2, Nations Menu v3.4; Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast").  # 7.1: one alphabetical order, accents set aside; Palestine links to /blueprints/state-of-palestine/ (Preeti Sinha, Founder, 21 Nov 2026)
+VERSION = '7.2.1'  # 7.2.1: the ask card's question sets its own ivory colour, so the theme cannot hide it; with every blueprint open the card asks to discuss a nation's blueprint, and the atlas line drops "0 in preparation" (Preeti Sinha, President and CEO, 19 Dec 2026: "The lettering on the green is not visible").  # 7.2: the live check of the open blueprints and the Nations Menu's list run after the page has loaded (atlas part v7.2, Nations Menu v3.4; Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast").  # 7.1: one alphabetical order, accents set aside; Palestine links to /blueprints/state-of-palestine/ (Preeti Sinha, Founder, 21 Nov 2026)
 # 7.0.1: money figures in ISO codes (BHD, CNY, SDR) count as money (Blueprints Steward, 18 Nov 2026)
 
 ORDER = [

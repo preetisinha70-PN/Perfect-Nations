@@ -1,6 +1,11 @@
 <!-- ===========================================================================
 PERFECT NATIONS - THE BLUEPRINTS PAGE - 01 THE GOLDEN MAP, 02 THE OPEN BLUEPRINTS, 03 EVERY NATION
-part v7.2 - 2026-12-17 - kept by the Blueprints Steward
+part v7.2.1 - 2026-12-19 - kept by the Blueprints Steward
+v7.2.1 (Preeti Sinha, President and CEO, 19 Dec 2026: "The lettering on the green is not visible"): the question
+  "Is your nation in preparation?" on the Earthrise card now sets its own ivory colour, so the theme's dark text
+  colour for paragraphs can no longer hide it on phones. With every blueprint open, the card now asks "Want to
+  discuss your nation&#8217;s blueprint?" beside "Speak to Perfect Nations" (was "Is your nation in preparation?" and
+  "Ask for a blueprint"), and the atlas line drops "0 in preparation" whenever no nation is waiting.
 v7.2 (Preeti Sinha, President and CEO, 17 Dec 2026: "Absolutely important for me that the site loads very fast"): the
   live check of the open blueprints runs after the page has loaded, not during it.
 This part is the body of pages/blueprints.html. Edit this file, then run tools/build_blueprints.py,
@@ -264,7 +269,9 @@ sourced money figures. Copy: no contractions, curly apostrophes.
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; margin:20px 0 0; padding:14px 16px 14px 20px;
   border-radius:16px; background:var(--er); color:var(--iv2);
 }
-#pn-bpa .pnbpa-ask p{ font-family:var(--hd); font-size:clamp(1.15rem,2vw,1.5rem); font-weight:600; line-height:1.15; }
+#pn-bpa .pnbpa-ask p{ font-family:var(--hd); font-size:clamp(1.15rem,2vw,1.5rem); font-weight:600; line-height:1.15;
+  color:var(--iv2) !important; -webkit-text-fill-color:var(--iv2); }
+#pn-bpa .pnbpa-soonp[data-n="0"]{ display:none; }
 
 /* ---------- laptops: compact ---------- */
 @media (min-width:1100px){
@@ -459,11 +466,11 @@ sourced money figures. Copy: no contractions, curly apostrophes.
     <div class="pnbpa-in">
       <p class="pnbpa-eyebrow">The atlas</p>
       <h2 class="pnbpa-h2" id="pnbpaEveryH">Every nation on Earth</h2>
-      <p class="pnbpa-lead"><span data-k="total"><!--pn:n-total--></span> nations in six regions: <span data-k="live"><!--pn:n-live--></span> blueprints open, <span data-k="soon"><!--pn:n-soon--></span> in preparation.</p>
+      <p class="pnbpa-lead"><span data-k="total"><!--pn:n-total--></span> nations in six regions: <span data-k="live"><!--pn:n-live--></span> blueprints open<span class="pnbpa-soonp" data-n="<!--pn:n-soon-->">, <span data-k="soon"><!--pn:n-soon--></span> in preparation</span>.</p>
       <div class="pnbpa-regs" id="pnbpaRegs"><!--pn:regions--></div>
       <div class="pnbpa-ask">
-        <p>Is your nation in preparation?</p>
-        <a class="pnbpa-btn" href="https://perfectnations.com/contact/" target="_blank" rel="noopener noreferrer">Ask for a blueprint</a>
+        <p>Want to discuss your nation&#8217;s blueprint?</p>
+        <a class="pnbpa-btn" href="https://perfectnations.com/contact/" target="_blank" rel="noopener noreferrer">Speak to Perfect Nations</a>
       </div>
     </div>
   </section>
@@ -830,6 +837,7 @@ sourced money figures. Copy: no contractions, curly apostrophes.
     var regions = Object.keys(per).length;
     function put(key, v){ qa('[data-k="' + key + '"]').forEach(function(e){ e.textContent = String(v); }); }
     put('live', live); put('regions', regions); put('total', total); put('soon', total - live);
+    qa('.pnbpa-soonp').forEach(function(e){ e.setAttribute('data-n', String(total - live)); });
     tabs.forEach(function(b){
       var r = b.getAttribute('data-r'), c = q1('b', b);
       if (c) { c.textContent = String(r === 'world' ? live : (per[r] || 0)); }
