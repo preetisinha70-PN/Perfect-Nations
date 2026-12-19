@@ -45,6 +45,8 @@ Not re-read at source on 19 November 2026.
 
 ## The register (12 lines)
 
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Eurobond issues, 2026.
+
 Sources opened on 19 November 2026.
 
 - **Republic of Lithuania, Eurobond issues, 2026 (€3bn, issued):** the three new lines above, from the Ministry of Finance Eurobonds table. New lines of 2025: XS2979761769, €1,000 million, issued 28 January 2025, due 2030, coupon 2.875%; XS2979761926, €1,000 million, issued 28 January 2025, due 2040, coupon 3.625%; XS3175946071, €1,000 million, issued 10 September 2025, due 2036, coupon 3.625%; XS3175947046, €750 million, issued 10 September 2025, due 2045, coupon 4.250% (€3,750 million in all, a sum). Lines are reopened in amounts of €25 million to €135 million through the year (for example XS3276320358 on 23 March, 14 April, 5 May, 18 May and 3 August 2026). The securities “are listed on the Luxembourg Stock Exchange”. https://finmin.lrv.lt/en/competence-areas/state-debt-management/government-securities/eurobonds/

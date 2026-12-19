@@ -44,7 +44,9 @@ Not re-read at source on 17 November 2026.
 - **51.9%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/AUS (accessed 10 November 2026).
 - **1.9%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/AUS (accessed 10 November 2026).
 
-## The register (9 lines)
+## The register (8 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Treasury Bond issuance, 2026-27.
 
 Sources opened on 17 November 2026.
 

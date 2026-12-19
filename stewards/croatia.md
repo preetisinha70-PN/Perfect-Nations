@@ -44,7 +44,9 @@ Not re-read at source on 17 November 2026.
 - **€250M:** Council of Europe Development Bank loan to HBOR for municipal infrastructure, affordable and social housing and small firms, June 2025. CEB, 10 June 2025, https://coebank.org/en/news-and-publications/news/ceb-and-hbor-strengthen-partnership-with-landmark-250-million-euros-loan-agreement/ (opened 17 November 2026).
 - **€100M:** World Bank contingent loan for disaster preparedness and resilience, approved 22 December 2025. World Bank, https://www.worldbank.org/en/news/press-release/2025/12/22/world-bank-supports-croatia-in-strengthening-disaster-preparedness-and-resilience (opened 17 November 2026).
 
-## The register (8 lines)
+## The register (6 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Domestic bond due 2031; Treasury bills for citizens, one year.
 
 Sources opened on 17 November 2026, unless marked.
 

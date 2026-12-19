@@ -47,7 +47,9 @@ Re-read at the World Bank data API on 8 December 2026.
 - **89.7%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/PRT (accessed 10 November 2026); the same value in the IMF Article IV press release of 24 June 2026 (above).
 - **2.1%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/PRT (accessed 10 November 2026).
 
-## The register (8 lines)
+## The register (6 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: New 20-year Treasury bond, OT 3.875% June 2046; New 10-year Treasury bond, OT 3.25% June 2036.
 
 Sources opened on 20 November 2026 unless stated.
 

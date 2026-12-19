@@ -46,6 +46,8 @@ Not re-read at source on 22 November 2026 (the World Bank data API did not open)
 
 ## The register (11 lines)
 
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Gilt financing remit, 2026-27.
+
 Sources opened on 22 November 2026.
 
 - **Gilt financing remit, 2026-27 (£250.6bn, plan; refreshed):** see the record. Budget-wide.

@@ -46,7 +46,9 @@ Not re-read at source on 21 November 2026 (the World Bank data API did not open)
 
 Also read on 21 November 2026: Swedish National Debt Office, “Sweden increases borrowing to cover budget deficits”, 28 May 2026: central government debt forecast at SEK 1,430 billion, 21% of GDP, at the end of 2026 and SEK 1,633 billion, 23% of GDP, at the end of 2027, https://www.riksgalden.se/en/press-and-publications/press-releases-and-news/press-releases/2026/sweden-increases-borrowing-to-cover-budget-deficits/ . Central government debt is a different measure from the IMF’s general government gross debt on the page.
 
-## The register (15 lines)
+## The register (13 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Three-year bond in euros (2.75%, June 2029); Government bond SGB 1068 (2.75%, February 2037).
 
 Sources opened on 21 November 2026.
 
