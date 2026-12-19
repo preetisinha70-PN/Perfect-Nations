@@ -17,7 +17,7 @@ import { inviteCoDesigner, setVerifiedOfficial } from '../../lib/tiers';
 export default function MemberPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const nav = useNavigation();
-  const { session, me } = useAuth();
+  const { session, me, ready } = useAuth();
   const [m, setM] = useState<Member | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
   const [pics, setPics] = useState<Photo[]>([]);
@@ -27,6 +27,7 @@ export default function MemberPage() {
   const [menu, setMenu] = useState(false);
 
   const load = useCallback(async () => {
+    if (!ready) return; // sign-in still being read
     if (!session) { router.replace('/sign-in'); return; }
     const [{ data }, ps, { data: f }, { data: c }, n] = await Promise.all([
       supabase.from('members').select('*').eq('id', id).maybeSingle(),
@@ -42,7 +43,7 @@ export default function MemberPage() {
     setFollows((f ?? []).map((r: { nation_slug: string }) => r.nation_slug));
     setConn(c as { status: string; requester: string } | null);
     setMaps(n);
-  }, [id, session, nav]);
+  }, [id, session, nav, ready]);
   useEffect(() => { load(); }, [load]);
 
   if (!m) return <Loading />;

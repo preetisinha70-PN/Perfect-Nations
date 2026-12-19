@@ -6,7 +6,7 @@
 // Watched like Instagram stories: tap the right side for the next slide, the left side to go back, hold to pause, swipe
 // sideways for the next landmark, swipe down to close; on a laptop the arrow keys, the space bar and Escape.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Easing, LayoutChangeEvent, PanResponder, Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, LayoutChangeEvent, PanResponder, Platform, Pressable, Share, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
@@ -46,15 +46,17 @@ export function LandmarkCard({ l, all, maps }: { l: Landmark; all: Landmark[]; m
   const t = useT();
   const col = colOf(l);
   const iso2 = iso2Of(l, maps);
+  // shorter pictures on a laptop (19 Dec 2026: "on the laptop, these cards are too big")
+  const ratio = useWindowDimensions().width > 900 ? 2.4 : 16 / 9;
   return (
     <Pressable onPress={() => openLandmark(all, l.key)} style={({ pressed }) => [lc.card, pressed && { opacity: 0.92 }]} accessibilityLabel={`${t('Landmark deal')}: ${l.title}`}>
       {l.image ? (
         <View>
-          <Image source={{ uri: l.image }} style={lc.img} contentFit="cover" accessibilityLabel={l.imageAlt} />
+          <Image source={{ uri: l.image }} style={[lc.img, { aspectRatio: ratio }]} contentFit="cover" accessibilityLabel={l.imageAlt} />
           <View style={lc.imgTag}><Ionicons name="play-circle" size={16} color={C.depth} /><Text style={lc.imgTagT}>{t('Landmark deal')}</Text></View>
         </View>
       ) : (
-        <View style={[lc.art, { backgroundColor: col }]}>
+        <View style={[lc.art, { backgroundColor: col, aspectRatio: ratio }]}>
           <View style={[lc.artBand, { backgroundColor: tint('#FFFFFF', 0.08) }]} />
           {STD_ICON[stdKey(l.standards[0])] ? <Ionicons name={STD_ICON[stdKey(l.standards[0])] as any} size={170} color={tint('#FFFFFF', 0.1)} style={lc.artIcon} /> : null}
           <View style={lc.imgTag}><Ionicons name="play-circle" size={16} color={C.depth} /><Text style={lc.imgTagT}>{t('Landmark deal')}</Text></View>

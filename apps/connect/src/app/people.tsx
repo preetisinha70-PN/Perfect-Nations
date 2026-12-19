@@ -17,12 +17,12 @@ const PAGE = 30;
 
 export default function People() {
   const t = useT();
-  const { session, me } = useAuth();
+  const { session, me, ready } = useAuth();
   const [q, setQ] = useState('');
   const [field, setField] = useState(0);
   const [rows, setRows] = useState<MemberRow[] | null>(null);
   const [total, setTotal] = useState(0);
-  const [states, setStates] = useState<Map<string, ConnState>>(new Map());
+  const [states, setStates] = useState<Map<string, ConnState> | null>(null);
   const more = useRef({ busy: false, end: false });
   const seq = useRef(0);
 
@@ -35,7 +35,9 @@ export default function People() {
     setRows(r.rows); setTotal(r.total);
   }, [session, q, field]);
   useEffect(() => { const h = setTimeout(load, q ? 300 : 0); return () => clearTimeout(h); }, [load, q]);
-  useFocusEffect(useCallback(() => { if (session) connStates(session.user.id).then(setStates); }, [session]));
+  // The buttons wait for your connections, so a member you are connected to never flashes Connect before Message
+  // (19 Dec 2026, her words: "for a moment flashes ... and then becomes okay").
+  useFocusEffect(useCallback(() => { if (session) connStates(session.user.id).then(setStates).catch(() => setStates(new Map())); }, [session]));
 
   const loadMore = async () => {
     if (!session || !rows || more.current.busy || more.current.end) return;
@@ -45,17 +47,19 @@ export default function People() {
     setRows((o) => [...(o ?? []), ...r.rows]);
   };
 
+  if (!ready) return <Loading />; // sign-in still being read: no Join screen flash for members
   if (!session) {
     return <Empty title={t('Meet the members')} line={t('Join Perfect Nations, free, to connect with officials, bankers and students in 195 nations.')}
       action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   }
-  const set = (id: string, s: ConnState) => setStates((o) => new Map(o).set(id, s));
+  const set = (id: string, s: ConnState) => setStates((o) => new Map(o ?? []).set(id, s));
   const message = async (id: string) => {
     const { data, error } = await supabase.rpc('start_conversation', { member_ids: [id] });
     if (error) return notice('Could not open a conversation', error.message);
     router.push(`/chat/${data}`);
   };
   const action = (m: MemberRow) => {
+    if (!states) return null;
     const s = states.get(m.id);
     if (s === 'accepted') return <Btn small kind="line" label={t('Message')} onPress={() => message(m.id)} />;
     if (s === 'sent') return <Text style={st.asked}>{t('Asked')}</Text>;

@@ -77,10 +77,10 @@ type Props = {
 // so no one takes it for a photo of the deal itself.
 // No caption under the card (her request, 19 Dec 2026, 5.18 pm: "take out that whole line, pictured"); what the image
 // shows is kept only for screen readers.
-function PhotoSlide({ uri, size, fig, label, alt }: { uri: string; size: number; fig: string | null; label: string; alt?: string }) {
+function PhotoSlide({ uri, size, h, fig, label, alt }: { uri: string; size: number; h: number; fig: string | null; label: string; alt?: string }) {
   return (
-    <View style={[st.slide, { width: size, height: size, backgroundColor: C.earth }]}>
-      <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" transition={200} accessibilityLabel={alt ? `${alt} ${label}` : label} />
+    <View style={[st.slide, { width: size, height: h, backgroundColor: C.earth }]}>
+      <Image source={{ uri }} style={{ width: size, height: h }} contentFit="cover" transition={200} accessibilityLabel={alt ? `${alt} ${label}` : label} />
       {fig ? <View style={st.pFig}><Text style={st.pFigT} numberOfLines={1}>{fig}</Text></View> : null}
       <View style={st.pIll}><Text style={st.pIllT}>{label}</Text></View>
     </View>
@@ -151,7 +151,7 @@ export function CountUp({ text, style, run }: { text: string; style: any; run: b
 }
 
 // Rings that widen and fade behind the flag, without end: the motion of the card.
-export function Rings({ col }: { col: string }) {
+export function Rings({ col, d = 120, to = 2.1 }: { col: string; d?: number; to?: number }) {
   const vals = useRef([0, 1, 2].map(() => new Animated.Value(0))).current;
   useEffect(() => {
     const loops = vals.map((v, i) =>
@@ -168,9 +168,9 @@ export function Rings({ col }: { col: string }) {
     <>
       {vals.map((v, i) => (
         <Animated.View key={i} pointerEvents="none"
-          style={[st.ring, { borderColor: tint(col === C.gold ? C.ivory : C.gold, 0.7),
+          style={[st.ring, { width: d, height: d, borderRadius: d / 2, borderColor: tint(col === C.gold ? C.ivory : C.gold, 0.7),
             opacity: v.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 0.75, 0] }),
-            transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.55, 2.1] }) }] }]} />
+            transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.55, to] }) }] }]} />
       ))}
     </>
   );
@@ -182,45 +182,54 @@ export function Rise({ children, delay = 0, style }: { children: React.ReactNode
   return <Animated.View style={[style, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }]}>{children}</Animated.View>;
 }
 
-function MotionSlide({ w, size, col, iso2, title, fig, run, type }: { w: Wire; size: number; col: string; iso2?: string; title: string; fig: string | null; run: boolean; type: string }) {
+// The motion card (19 Dec 2026, 6.05 pm, her words: "I would rather have the headline in the middle in the bigger
+// font and maybe 100 million below it ... for all the cards"): the kind of deal at the top, the flag small in its
+// rings, the headline large in the middle, the figure counting up below it, the wire and date at the foot.
+function MotionSlide({ w, size, h, col, iso2, title, fig, run, type }: { w: Wire; size: number; h: number; col: string; iso2?: string; title: string; fig: string | null; run: boolean; type: string }) {
   const t = useT();
   const { lang } = useLang();
   const icon = STD_ICON[stdKey(w.standard)];
+  const wide = size > 520;
+  const head = Math.round(Math.min(wide ? 33 : 30, Math.max(22, size * 0.07)));
+  const big = Math.round(Math.min(wide ? 58 : 60, Math.max(38, size * 0.125)));
+  const flag = wide ? 40 : Math.round(Math.min(48, size * 0.11));
   return (
-    <View style={[st.slide, { width: size, height: size, backgroundColor: col }]}>
+    <View style={[st.slide, { width: size, height: h, backgroundColor: col }]}>
       <View style={[st.band, { backgroundColor: tint('#FFFFFF', 0.07) }]} />
-      <View style={[st.shade, { backgroundColor: tint(C.depth, 0.55) }]} />
-      {icon ? <Ionicons name={icon as any} size={size * 0.55} color={tint('#FFFFFF', 0.06)} style={{ position: 'absolute', right: -size * 0.08, top: size * 0.06 }} /> : null}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: tint(C.depth, 0.42) }]} />
+      {icon ? <Ionicons name={icon as any} size={h * 0.6} color={tint('#FFFFFF', 0.05)} style={{ position: 'absolute', right: -size * 0.06, top: h * 0.04 }} /> : null}
       <View style={st.mTop}>
         <Text style={st.mKick} numberOfLines={1}>{type}</Text>
         {w.sovereign ? <Text style={st.mNl}>{t('Nation-led')}</Text> : null}
       </View>
-      <View style={[st.mMid, { height: size * 0.36 }]}>
-        <Rings col={col} />
-        <View style={st.mFlag}><Flag iso2={iso2} size={Math.round(size * 0.17)} /></View>
+      <View style={st.mCenter}>
+        <View style={[st.mMid, { height: flag + 26 }]}>
+          <Rings col={col} d={flag + 18} to={1.8} />
+          <View style={st.mFlag}><Flag iso2={iso2} size={flag} /></View>
+        </View>
+        <Rise delay={80}>
+          <Text style={[st.mTitle, { fontSize: head, lineHeight: Math.round(head * 1.14) }]} numberOfLines={wide ? 3 : 4}>
+            {moneyParts(title).map((x, i) => (x.money ? <Text key={i} style={{ color: C.gold }}>{x.t}</Text> : x.t))}
+          </Text>
+        </Rise>
+        <Rise delay={220} style={{ marginTop: 6 }}>
+          {fig ? <CountUp text={fig} run={run} style={[st.mFig, { fontSize: big, lineHeight: Math.round(big * 1.08) }]} />
+            : <Text style={[st.mFig, { fontSize: Math.round(big * 0.6), lineHeight: Math.round(big * 0.68) }]} numberOfLines={1} adjustsFontSizeToFit>{w.standard ? t(w.standard) : w.region ? t(w.region) : t('New deal')}</Text>}
+        </Rise>
       </View>
-      <Rise delay={120} style={st.mFigBox}>
-        {fig ? <CountUp text={fig} run={run} style={[st.mFig, { fontSize: Math.round(size * 0.15), lineHeight: Math.round(size * 0.16) }]} />
-          : <Text style={[st.mFig, { fontSize: Math.round(size * 0.1), lineHeight: Math.round(size * 0.11) }]} numberOfLines={1} adjustsFontSizeToFit>{w.standard ? t(w.standard) : w.region ? t(w.region) : t('New deal')}</Text>}
-      </Rise>
-      <Rise delay={260} style={st.mFoot}>
-        <Text style={[st.mTitle, { fontSize: size > 380 ? 21 : 19, lineHeight: size > 380 ? 24 : 22 }]} numberOfLines={3}>
-          {moneyParts(title).map((x, i) => (x.money ? <Text key={i} style={{ color: C.gold }}>{x.t}</Text> : x.t))}
-        </Text>
-        <Text style={st.mBrand}>{t('Perfect Nations Wire').toUpperCase()}{'  ·  '}{longDate(w.published_on, locale(lang)).toUpperCase()}</Text>
-      </Rise>
+      <Text style={st.mBrand} numberOfLines={1}>{t('Perfect Nations Wire').toUpperCase()}{'  ·  '}{longDate(w.published_on, locale(lang)).toUpperCase()}</Text>
     </View>
   );
 }
 
-function TermSlide({ w, size, col, note }: { w: Wire; size: number; col: string; note?: NoteLite }) {
+function TermSlide({ w, size, h, col, note }: { w: Wire; size: number; h: number; col: string; note?: NoteLite }) {
   const t = useT();
   // the Deal Note's own term sheet when there is one, else the one written from the facts of the deal
   const terms = ((note?.terms?.length ? note.terms : w.terms) ?? []).filter((t) => t && t[0] && t[1] && t[0] !== 'Announced').slice(0, 7);
   const un = ((note?.terms?.length ? note.unstated : w.unstated) ?? []).filter(Boolean);
   return (
-    <View style={[st.slide, st.paperSlide, { width: size, height: size }]}>
-      <Ionicons name="document-text" size={size * 0.42} color={tint(col, 0.07)} style={st.ghost} />
+    <View style={[st.slide, st.paperSlide, { width: size, height: h }]}>
+      <Ionicons name="document-text" size={h * 0.42} color={tint(col, 0.07)} style={st.ghost} />
       <View style={[st.sBand, { backgroundColor: col }]} />
       <Text style={[st.sKick, { color: col === C.gold ? C.goldDeep : col }]}>{t('The term sheet')}</Text>
       <View style={{ marginTop: 6 }}>
@@ -237,14 +246,14 @@ function TermSlide({ w, size, col, note }: { w: Wire; size: number; col: string;
   );
 }
 
-function WhySlide({ w, size, col, home, stds }: { w: Wire; size: number; col: string; home: Nation | null; stds: string[] }) {
+function WhySlide({ w, size, h, col, home, stds }: { w: Wire; size: number; h: number; col: string; home: Nation | null; stds: string[] }) {
   const t = useT();
   const { lang } = useLang();
   const std = stds[0] ?? stdKey(w.standard);
   const many = stds.length > 1;
   const where = (w.nations ?? []).length === 1 ? w.nations![0] : w.region ?? 'the nations';
   return (
-    <View style={[st.slide, { width: size, height: size, backgroundColor: C.earth, padding: 18 }]}>
+    <View style={[st.slide, { width: size, height: h, backgroundColor: C.earth, padding: 18 }]}>
       <Text style={[st.sKick, { color: C.gold }]}>{t('Why it matters')}</Text>
       {many ? (
         <View style={{ marginTop: 14, gap: 8 }}>
@@ -326,6 +335,9 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       await Share.share({ message: `${head} ${url}`, url });
     } catch { /* the member closed the share sheet */ }
   };
+  // On a laptop the slides are wider than tall (her request, 19 Dec 2026, 6.05 pm: "on the laptop, these cards are too
+  // big and needs to be a bit more compact"); on a phone they stay square.
+  const H = width > 520 ? Math.round(width * 0.58) : width;
   const pic = photo && !open ? dealPhoto(w) : null;
   const slides = pic ? 4 : 3;
   const where = nations.length ? nations.map((n) => nn(n, byName?.get(n) ? lang?.get(byName.get(n)!.slug)?.iso2 : undefined)).join(', ') + (more > 0 ? ` +${more}` : '') : w.region ? t(w.region) : t('Perfect Nations Wire');
@@ -349,14 +361,14 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
             decelerationRate="fast" snapToInterval={width} snapToAlignment="start">
             {pic ? (
               <Pressable onPress={open ? undefined : go} disabled={open}>
-                <PhotoSlide uri={pic.uri} size={width} fig={note?.figure ?? w.figure ?? null} label={t('Image: Perfect Nations')} alt={pic.pictured} />
+                <PhotoSlide uri={pic.uri} size={width} h={H} fig={note?.figure ?? w.figure ?? null} label={t('Image: Perfect Nations')} alt={pic.pictured} />
               </Pressable>
             ) : null}
             <Pressable onPress={open ? undefined : go} disabled={open}>
-              <MotionSlide w={w} size={width} col={w.standard ? col : C.lagoon} iso2={iso2} title={noteTitle ?? head} fig={note?.figure ?? w.figure ?? null} run type={type} />
+              <MotionSlide w={w} size={width} h={H} col={w.standard ? col : C.lagoon} iso2={iso2} title={noteTitle ?? head} fig={note?.figure ?? w.figure ?? null} run type={type} />
             </Pressable>
-            <TermSlide w={w} size={width} col={col} note={note} />
-            <WhySlide w={w} size={width} col={col} home={home} stds={stds} />
+            <TermSlide w={w} size={width} h={H} col={col} note={note} />
+            <WhySlide w={w} size={width} h={H} col={col} home={home} stds={stds} />
           </ScrollView>
         ) : <View style={{ aspectRatio: 1 }} />}
         <View style={st.count}><Text style={st.countT}>{page + 1}/{slides}</Text></View>
@@ -451,14 +463,13 @@ const st = StyleSheet.create({
   mTop: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 14 },
   mKick: { flexShrink: 1, fontFamily: F.head, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
   mNl: { fontFamily: F.head, fontSize: 11.5, letterSpacing: 1.2, textTransform: 'uppercase', color: C.depth, backgroundColor: C.gold, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
-  mMid: { alignItems: 'center', justifyContent: 'center' },
+  mCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, gap: 6 },
+  mMid: { alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   ring: { position: 'absolute', width: 120, height: 120, borderRadius: 60, borderWidth: 2 },
-  mFlag: { padding: 4, borderRadius: 999, backgroundColor: tint('#FFFFFF', 0.85) },
-  mFigBox: { paddingHorizontal: 16 },
+  mFlag: { padding: 3, borderRadius: 999, backgroundColor: tint('#FFFFFF', 0.85) },
   mFig: { fontFamily: F.head, color: C.gold, textAlign: 'center' },
-  mFoot: { position: 'absolute', left: 16, right: 16, bottom: 14 },
-  mTitle: { fontFamily: F.head, color: C.ivory },
-  mBrand: { fontFamily: F.head, fontSize: 11, letterSpacing: 1.6, color: tint(C.ivory, 0.75), marginTop: 8 },
+  mTitle: { fontFamily: F.head, color: C.ivory, textAlign: 'center' },
+  mBrand: { fontFamily: F.head, fontSize: 11, letterSpacing: 1.6, color: tint(C.ivory, 0.78), textAlign: 'center', paddingHorizontal: 16, paddingBottom: 14 },
 
   paperSlide: { backgroundColor: C.ivory, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 14 },
   sBand: { position: 'absolute', top: 0, left: 0, right: 0, height: 6 },
