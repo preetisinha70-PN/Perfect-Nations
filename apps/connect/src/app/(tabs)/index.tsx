@@ -251,7 +251,7 @@ export default function Feed() {
           <Text style={[st.modeT, mode === 'all' && { color: C.gold }]}>{regN ? t('Every deal · {n}', { n: regN.toLocaleString('en-US') }) : t('Every deal')}</Text>
         </Pressable>
       </View>
-          <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
+          <Text style={st.modeLine}>{mode === 'news' ? t('Deals in detail since March 2026.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
     </View>
   );
   if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;

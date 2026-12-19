@@ -12,6 +12,8 @@ export const C = {
   muted: '#53676B',
   line: 'rgba(11,61,69,0.14)',
   danger: '#9B2C2C',
+  // Green for the Auditor's verified shield only (her request, 19 Dec 2026: "the shield should be green with a check mark").
+  verified: '#1E8E3E',
 };
 
 export const F = {

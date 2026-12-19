@@ -33,7 +33,7 @@ export function Seal({ verified, color = C.lagoon }: { verified: boolean; color?
         <View style={{ width: d, height: d * 0.98 }} accessibilityLabel={verified ? t('Verified by Perfect Nations Auditor') : t('Not yet verified by the Perfect Nations Auditor')}>
           <Image source={WREATH} style={{ width: d, height: d * 0.98 }} contentFit="contain" />
           <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', paddingTop: d * 0.1 }]}>
-            <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={d * 0.44} color={color} />
+            <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={d * 0.44} color={verified ? C.verified : color} />
           </View>
         </View>
       ) : null}
@@ -43,13 +43,14 @@ export function Seal({ verified, color = C.lagoon }: { verified: boolean; color?
 
 // The Auditor's seal, small, for the row of like and share (19 Dec 2026, her words: "We can just have the badge with
 // laurels and stars small on the right of the line with share and like and just have the shield ticked or not").
+// Verified: a green shield with its check mark; not yet verified: the plain outline (her request, 19 Dec 2026, about 5 pm).
 function SealBadge({ verified, size = 32 }: { verified: boolean; size?: number }) {
   const t = useT();
   return (
     <View style={{ width: size, height: size * 0.98 }} accessibilityLabel={verified ? t('Verified by Perfect Nations Auditor') : t('Not yet verified by the Perfect Nations Auditor')}>
       <Image source={WREATH} style={{ width: size, height: size * 0.98 }} contentFit="contain" />
       <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', paddingTop: size * 0.1 }]}>
-        <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={size * 0.46} color={C.lagoon} />
+        <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={size * 0.46} color={verified ? C.verified : C.lagoon} />
       </View>
     </View>
   );
