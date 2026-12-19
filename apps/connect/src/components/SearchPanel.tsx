@@ -85,9 +85,9 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
           <Text style={[st.allT, extra ? { color: C.gold } : null]}>{extra ? tt('More topics · {n}', { n: extra }) : tt('More topics')}</Text>
         </Pressable>
       </ScrollView>
-      {/* BASE defined in one line, just above the first deal (her request, 19 Dec 2026) */}
+      {/* BASE defined in one line, just above the first deal (her request, 19 Dec 2026; shortened at her request the same day) */}
       <Text style={st.baseLine}>
-        <Text style={st.baseB}>BASE</Text> {tt('means the Basic Standards for Everyone: the seven standards of living every citizen needs, food, water, shelter, energy, education, health and a livelihood. Each deal shows, in colour, the standards it moves.')}
+        <Text style={st.baseB}>BASE</Text> {tt('means the Basic Standards for Everyone: food, water, shelter, energy, education, health and a livelihood.')}
       </Text>
 
       {extra ? (
