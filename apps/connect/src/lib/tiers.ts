@@ -83,3 +83,9 @@ export async function downloadRegister(p: RegParams): Promise<{ n: number; error
   }
   return { n: rows.length, error: 'web' };
 }
+
+// The Co-Designers' Circle (19 Dec 2026): the database gives its id to a Co-Designer or admin, and null to anyone else.
+export async function circleId(): Promise<string | null> {
+  const { data, error } = await supabase.rpc('co_designer_circle');
+  return error ? null : ((data as string | null) ?? null);
+}
