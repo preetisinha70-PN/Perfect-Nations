@@ -1,11 +1,8 @@
-// A Deal Story, full screen: the deal opened, then the deals queued after it (?q=id,id,...), as in the row of Deal Stories
-// on Deals. Its address can be shared: app.perfectnations.com/deal-story/<deal>.
+// Deal Stories were replaced by the landmark deals on 19 Dec 2026. Links shared to a Deal Story open the deal itself.
 import React from 'react';
-import { useLocalSearchParams } from 'expo-router';
-import { DealStoryPlayer } from '../../components/DealStory';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 
 export default function DealStoryScreen() {
-  const { id, q } = useLocalSearchParams<{ id: string; q?: string }>();
-  const queue = typeof q === 'string' && q ? q.split(',').filter((x) => /^[0-9a-f]{8,64}$/i.test(x)).slice(0, 30) : [];
-  return <DealStoryPlayer start={String(id)} queue={queue} />;
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <Redirect href={`/deal/${String(id)}`} />;
 }

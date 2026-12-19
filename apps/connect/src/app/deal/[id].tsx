@@ -87,15 +87,6 @@ export default function DealRoom() {
           setAct((a) => ({ ...(a ?? { wire_id: id, likes: 0, room_messages: 0, posts: 0 }), likes: Math.max(0, (a?.likes ?? 0) + (liked ? -1 : 1)) }));
           await toggleWireLike(session!.user.id, id, liked);
         }} />
-      {/* Deal Stories (19 Dec 2026) */}
-      <Pressable onPress={() => router.push(`/deal-story/${id}`)} style={({ pressed }) => [st.story, pressed && { opacity: 0.88 }]} accessibilityLabel={t('Watch the Deal Story')}>
-        <Ionicons name="play-circle" size={30} color={C.gold} />
-        <View style={{ flex: 1 }}>
-          <Text style={st.storyT}>{t('Watch the Deal Story')}</Text>
-          <Text style={st.storyL}>{t('Five slides: the deal and the four questions behind it.')}</Text>
-        </View>
-        <Ionicons name="chevron-forward" size={20} color={C.gold} />
-      </Pressable>
       <DealSheet w={w} note={note} text={text} noteChecked={noteChecked} byName={maps?.byName} lang={maps?.lang}
         post={
           <Pressable onPress={write} style={({ pressed }) => [st.post, pressed && { opacity: 0.85 }]}>
@@ -123,9 +114,6 @@ export default function DealRoom() {
 }
 
 const st = StyleSheet.create({
-  story: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 12, marginTop: 12, backgroundColor: C.earth, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 14 },
-  storyT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.ivory },
-  storyL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: 'rgba(244,236,216,0.82)', marginTop: 1 },
   disclaim: { fontFamily: F.body, fontSize: 12, lineHeight: 16, color: C.muted, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24 },
   post: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch', backgroundColor: C.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16 },
   postT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.depth },

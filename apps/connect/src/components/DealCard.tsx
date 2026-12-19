@@ -372,10 +372,6 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
           {Array.from({ length: slides }, (_, i) => i).map((i) => <View key={i} style={[st.dot, i === page && { backgroundColor: col, width: 7, height: 7 }]} />)}
         </View>
         <View style={[st.act, st.full, { gap: 12 }]}>
-          {/* Deal Stories (19 Dec 2026): the deal as a story */}
-          <Pressable onPress={() => router.push(`/deal-story/${w.id}`)} hitSlop={8} accessibilityLabel={t('Watch the Deal Story')}>
-            <Ionicons name="play-circle-outline" size={27} color={C.earth} />
-          </Pressable>
           {open ? null : (
             <Pressable onPress={go} hitSlop={8}>
               <Text style={st.fullT}>{t('Full deal')}</Text>
