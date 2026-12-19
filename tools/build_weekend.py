@@ -18,6 +18,11 @@ All Op-Eds. The full text is no longer in the edition. (2) The foot under the cl
 investment advice" are one small line at the foot of the closing panel (weekday builder v4.16, legal_line). (3) Wider on a
 phone: the bands' side margin is 8 px and every card's padding 16 px 14 px 18 px in post.html (v4.16, tighten).
 
+v2.0 (19 Dec 2026), the President and CEO approved the new design ("Yes I like it"): the hero on deep Earthrise with
+the turning globe of the week's deal nations (OUTDIR/globe.gif; shown once its Media Library address is given as
+"globe_url"), the strip of three big counts, sections numbered 01, 02 ..., the deals that mattered as cards with the
+amount beside the kind, and the closing panel on NIGHT (weekday builder v5.0).
+
 v1.4 (19 Dec 2026), the President and CEO: "I would like to leave in 'Forwarded to you? Subscribe free · © 2026' block.
 Can you reduce the white spacing on top and bottom." The colophon strip is back under the closing panel (weekday v4.17,
 colophon); the masthead starts 10 px from the top and the closing panel is 24 px deep above and below.
@@ -61,11 +66,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_newsletter as b  # noqa: E402
-from build_newsletter import (e, SITE, SON, LOGO, LAUREL_L, LAUREL_R, PAPER, INK, TM, TD, EARTH, EARTH_DEEP, BLUE, MONEY,  # noqa: E402
-                              FILLET, HAIR, SERIF, SANS, CAPS, GOLD, IVORY, CARD, SIDE, BAND_CLOSE, ROMAN, NUMBER, POSTAL)
+from build_newsletter import (e, SITE, SON, PAPER, INK, TM, TD, EARTH, EARTH_DEEP, BLUE, MONEY,  # noqa: E402
+                              FILLET, HAIR, SERIF, SANS, CAPS, GOLD, IVORY, CARD, SIDE, BAND_CLOSE, NUMBER, NIGHT, CORAL)
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.4'
+VERSION = '2.0'
 LIMIT = 65000
 COURSES = 'https://perfectnations.com/contact/'
 
@@ -121,53 +126,12 @@ def week_deals(data, spec):
     return out, a, z
 
 
-def masthead(spec, label, motto, issue, edition):
-    day = b.long_date(spec['date'])
-    wd, wdate = day.split(' ', 1) if ' ' in day else (day, '')
-
-    def laurel(lines):
-        txt = '<br>'.join('<span style="color:%s">%s</span>' % (EARTH, x) for x in lines)
-        return ('<td width="38%%" valign="middle" style="width:38%%;padding:0">'
-                '<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr>'
-                '<td width="24" style="width:24px;padding:0;line-height:0;font-size:0"><img src="%s" width="24" height="58" alt="" style="display:block;width:24px;height:58px;border:0"></td>'
-                '<td align="center" valign="middle" style="padding:0 4px;text-align:center">'
-                '<p style="margin:0;font-family:%s;font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.35;text-transform:uppercase;color:%s">%s</p></td>'
-                '<td width="24" style="width:24px;padding:0;line-height:0;font-size:0"><img src="%s" width="24" height="58" alt="" style="display:block;width:24px;height:58px;border:0"></td>'
-                '</tr></table></td>' % (LAUREL_L, CAPS, EARTH, txt, LAUREL_R))
-
-    B = [b.band_open(PAPER, '10px %dpx 0' % SIDE),
-         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>',
-         laurel(['The Weekend', 'Edition']),
-         '<td width="24%%" align="center" valign="middle" style="width:24%%;padding:0 6px">'
-         '<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr>'
-         '<td style="background:%s;border:2px solid %s;border-radius:50%%;padding:8px;line-height:0"><img src="%s" width="44" height="44" alt="Perfect Nations" style="display:block;width:44px;height:44px;border:0"></td>'
-         '</tr></table><p style="margin:5px 0 0;text-align:center;font-family:%s;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">Est. 2026</p></td>'
-         % (EARTH, FILLET, LOGO, CAPS, EARTH),
-         laurel([wd, wdate]),
-         '</tr></table>',
-         '<p style="margin:12px 0 0;text-align:center;font-family:%s;font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-1px;color:%s">State of Nations</p>'
-         '<p style="margin:4px 0 0;text-align:center;font-family:%s;font-size:15px;font-style:italic;color:%s">%s</p>' % (SERIF, INK, SERIF, TM, e(motto)),
-         '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr>'
-         '<td style="border-top:1px solid %s;border-bottom:3px double %s;padding:7px 0 6px;text-align:center">'
-         '<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s &nbsp;&middot;&nbsp; Weekend No. %d</p>'
-         '<p style="margin:2px 0 0;font-family:%s;font-size:14px;font-style:italic;color:%s">%s &nbsp;&middot;&nbsp; <!--READ--></p></td></tr></table>'
-         % (INK, INK, SERIF, INK, e(label), issue, SERIF, TM, e(edition)),
-         '<p style="margin:18px 0 8px;font-family:%s;font-size:28px;line-height:1.12;font-weight:700;color:%s">%s</p>'
-         '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;color:%s">%s</p>'
-         '<p style="margin:10px 0 0;font-family:%s;font-size:14px;font-style:italic;color:%s">Preeti Sinha, President and CEO, Perfect Nations</p>'
-         % (SERIF, INK, e(spec['headline']), SERIF, TM, e(spec['intro']), SERIF, TD)]
-    return B
-
-
-def tiles(items):
-    cells = []
-    for i, (num, lab) in enumerate(items):
-        cells.append('<td width="33%%" valign="top" style="width:33%%;padding:%s">'
-                     '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s;border-top:3px solid %s"><tr>'
-                     '<td align="center" style="padding:12px 6px 10px"><p style="margin:0;font-family:%s;font-size:30px;line-height:1;font-weight:700;color:%s">%s</p>'
-                     '<p style="margin:6px 0 0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:%s">%s</p></td></tr></table></td>'
-                     % ('0 4px 0 0' if i == 0 else ('0 0 0 4px' if i == len(items) - 1 else '0 2px'), CARD, HAIR, EARTH, SERIF, EARTH, num, CAPS, TM, e(lab)))
-    return '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:16px 0 0"><tr>%s</tr></table>' % ''.join(cells)
+def masthead(spec, label, edition, picture=None, nations=0):
+    """v2.0: the hero on deep Earthrise (weekday builder v5.0): the top bar, the turning globe, the edition, the headline,
+    the editor's letter and the byline."""
+    alt = 'The globe, turning, with the %s nations of the week&#8217;s deals lit' % NUMBER.get(nations, str(nations))
+    return [b.hero(date.fromisoformat(spec['date']), '%s &nbsp;&middot;&nbsp; Weekend No. %d' % (e(label), int(spec.get('issue', 1))),
+                   e(edition), spec['headline'], spec['intro'], picture, alt, 'Preeti Sinha, President and CEO, Perfect Nations')]
 
 
 def op_ed(n, no):
@@ -183,7 +147,7 @@ def op_ed(n, no):
     mast = ('<tr><td align="center" style="background:%s;padding:9px 12px 10px">'
             '<p style="%s"><span style="color:%s">%s</span> &middot; The opinion page</p>'
             '<p style="margin:3px 0;font-family:%s;font-size:20px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; Perfect Nations Op-Eds &nbsp;&#9671;</p>'
-            '<p style="%s">Every week &middot; free to read</p></td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
+            '<p style="%s">Every week &middot; free to read</p></td></tr>' % (INK, cap, GOLD, b.numeral(n), SERIF, IVORY, cap))
     tag = ('<span style="background:%s;color:%s;padding:1px 5px">Latest</span>&nbsp; ' % (TC, NP)) if int(newest['no']) == int(x['no']) else ''
     c = ['<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%sNo. %d <span style="color:%s">&middot; %s</span></p>'
          % (CAPS, TC, tag, int(x['no']), INK3, x['label']),
@@ -258,11 +222,9 @@ def build(spec):
                 if x not in nat:
                     nat.append(x)
         span = '%s to %s' % (b.day_month(a), b.day_month(z))
-        B = masthead(spec, 'The Week in Review', 'The weekend briefing on how nations finance their future', issue,
-                     'The week of %s' % span)
+        B = masthead(spec, 'The Week in Review', 'The week of %s' % span, spec.get('globe_url'), len(nat))
         pub = [x for x in data['deals'] if x.get('an') and a <= (x.get('date') or '') <= z]
-        B.append(tiles([(str(len(week)), 'deals this week'), (str(len(nat)), 'nations'), (str(len(pub)), 'new analyses')]))
-        B.append(BAND_CLOSE)
+        B.append(b.stat_strip([(len(week), 'deals this week'), (len(nat), 'nations'), (len(pub), 'new analyses')]))
         B.append(b.band_open(PAPER, '0 %dpx 30px' % SIDE))
         # I. the week in numbers
         n += 1
@@ -277,7 +239,7 @@ def build(spec):
                         '<td style="padding:0 0 0 8px;font-family:%s;font-size:14px;font-weight:700;color:%s">%d</td></tr></table></td></tr>'
                         % (SANS, INK, e(k), max(4, int(80.0 * v / top)), max(4, int(80.0 * v / top)), (EARTH, BLUE)[i % 2], SANS, EARTH, v)
                         for i, (k, v) in enumerate(rows))
-        B.append(b.double_rule('24px 0 20px'))
+        B.append(b.SPACER)
         B.append(b.card(b.eyebrow(n, 'The Week in Numbers')
                         + b.h2('%d deals for %d nations, %s' % (len(week), len(nat), span))
                         + b.tbl('', lines)
@@ -290,15 +252,18 @@ def build(spec):
             B.append(b.eyebrow(n, 'The Deals That Mattered'))
             for i, t in enumerate(spec['top'][:5]):
                 d = by[int(t['deal'])]
-                body = ['<p style="margin:0 0 8px">%s&nbsp;&nbsp;<span style="font-family:%s;font-size:13px;color:%s">%s &middot; %s</span></p>'
-                        % (b.pill(b.kind_of(d)), SANS, TD, e(d.get('nation', '')), e(b.day_month(d.get('date')))),
-                        '<p style="margin:0;font-family:%s;font-size:20px;line-height:1.2;font-weight:700"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+                fig = b.money(d.get('figure', ''))
+                body = ['<table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td valign="top">%s'
+                        '<p style="margin:8px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">%s &middot; %s</p></td>'
+                        '<td align="right" valign="top" style="padding:0 0 0 8px;font-family:%s;font-size:28px;line-height:1;font-weight:700;white-space:nowrap;color:%s">%s</td></tr></table>'
+                        % (b.pill(b.kind_of(d)), CAPS, TD, e(d.get('nation', '')), e(b.day_month(d.get('date'))),
+                           SERIF, MONEY if b.is_money(fig) else EARTH, e(fig)),
+                        '<p style="margin:10px 0 8px;font-family:%s;font-size:19px;line-height:1.22;font-weight:700"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
                         % (SERIF, e(b.href(d)), INK, e(d['title'])),
-                        b.figure_line(d, 30),
                         '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.55;color:%s"><b style="color:%s">Why it mattered.</b> %s</p>'
                         % (SERIF, INK, EARTH, e(t['why'])),
                         b.source_line(d)]
-                B.append(b.card(''.join(body), (EARTH, BLUE)[i % 2], pad='16px 18px'))
+                B.append(b.card(''.join(body), None, pad='16px 18px').replace('border:1px solid %s;' % HAIR, 'border:1px solid %s;border-top:3px solid %s;' % (HAIR, (CORAL, EARTH)[i % 2]), 1))
         # III. the analyses
         if spec.get('analyses'):
             n += 1
@@ -320,9 +285,17 @@ def build(spec):
                      'week': [a, z], 'deals': len(week), 'nations': len(nat)})
     else:
         cal = sorted(spec.get('calendar') or [], key=lambda c: c['date'])[:10]
-        B = masthead(spec, 'The Week Ahead', 'The weekend briefing on how nations finance their future', issue,
-                     '%s dated event%s in the week ahead' % (NUMBER.get(len(cal), str(len(cal))).capitalize(), '' if len(cal) == 1 else 's'))
-        B.append(BAND_CLOSE)
+        week, a, z = week_deals(data, spec)
+        nat = []
+        for d in week:
+            for x in nations_of(d):
+                if x not in nat:
+                    nat.append(x)
+        B = masthead(spec, 'The Week Ahead', '%s dated event%s in the week ahead' % (NUMBER.get(len(cal), str(len(cal))).capitalize(), '' if len(cal) == 1 else 's'),
+                     spec.get('globe_url'), len(nat))
+        # Sunday's counts look ahead (Saturday counted the week's deals; a recount on Sunday could differ from it)
+        B.append(b.stat_strip([(len(cal), 'events ahead' if len(cal) != 1 else 'event ahead'), (len(spec.get('watch') or []), 'things to watch'),
+                               (1 if spec.get('portrait') else 0, 'nation in focus')]))
         B.append(b.band_open(PAPER, '0 %dpx 30px' % SIDE))
         # I. the week ahead
         if cal:
@@ -343,7 +316,7 @@ def build(spec):
                             % (line, SERIF, EARTH, dd.day, CAPS, BLUE, dd.strftime('%a %b') if dd.year == d0.year else dd.strftime('%b %Y'),
                                line, HAIR, CAPS, BLUE, e(c.get('nation', '')) + ((' &middot; <span style="color:%s">%s</span>' % (EARTH, e(c['kind']))) if c.get('kind') else ''),
                                SERIF, INK, e(c['what']), SANS, TD, src))
-            B.append(b.double_rule('24px 0 20px'))
+            B.append(b.SPACER)
             B.append(b.card(b.eyebrow(n, 'The Week Ahead') + b.h2('On the calendar for development finance') + b.tbl('', ''.join(rows)), pad='22px 24px 10px'))
         # II. what to watch
         if spec.get('watch'):
@@ -359,7 +332,9 @@ def build(spec):
             B.append(b.double_rule())
             B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s;border-top:4px solid %s">'
                      '<tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
-        meta.update({'calendar': cal, 'watch': [w['head'] for w in spec.get('watch', [])]})
+        meta.update({'calendar': cal, 'watch': [w['head'] for w in spec.get('watch', [])], 'week': [a, z], 'deals': len(week), 'nations': len(nat)})
+    meta['globe_nations'] = nat
+    meta['globe'] = spec.get('globe_url')
 
     # the op-ed, as a card that opens its own post (v1.3)
     if spec.get('oped'):
@@ -398,7 +373,7 @@ def build(spec):
         meta['portrait'] = slug
 
     # the closing panel, with the legal line at its foot (v1.3)
-    B.append(BAND_CLOSE + b.band_open(EARTH, '0', 'pn-x')
+    B.append(BAND_CLOSE + b.band_open(NIGHT, '0', 'pn-x')
              + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px %dpx 24px;text-align:center">'
              '<p style="margin:0 0 8px;font-family:%s;font-size:23px;line-height:1.2;font-weight:700;color:%s">%s</p>'
              '<p style="margin:0 auto;max-width:460px;font-family:%s;font-size:16px;line-height:1.55;color:#DCE7E4">State of Nations returns on Monday at 7 am with the Deal of the Day and the Perfect Nations&#174; Wire.</p>'
@@ -424,6 +399,13 @@ def main():
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     sheet, meta = build(spec)
+    # v2.0: the turning globe of the week's deal nations; shown once its Media Library address is given as "globe_url"
+    try:
+        import build_newsletter_globe
+        drawn, missing = build_newsletter_globe.draw(meta.get('globe_nations') or [], out / 'globe.gif')
+        print('globe: %d nations drawn to %s%s' % (len(drawn), out / 'globe.gif', '' if spec.get('globe_url') else '; upload it and add its address as "globe_url"'))
+    except Exception as ex:
+        print('globe: not drawn (%s)' % ex)
     post = '<!-- wp:html -->\n%s\n<!-- /wp:html -->' % b.compact(sheet)
     size = len(post.encode('utf-8'))
     (out / 'post.html').write_text(post, encoding='utf-8')
