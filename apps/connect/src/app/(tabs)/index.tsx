@@ -21,8 +21,10 @@ import { SearchPanel } from '../../components/SearchPanel';
 import { Register } from '../../components/Register';
 import { GoldLine } from '../../components/GoldLine';
 import { pendingRequests } from '../../lib/tiers';
+import { ExtraCard, buildExtras } from '../../components/FeedExtras';
+import type { Extra } from '../../components/FeedExtras';
 
-type Row = { key: string; w: Wire; how?: string };
+type Row = { key: string; w: Wire; how?: string; x?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined };
 
 export default function Feed() {
   const { session, me } = useAuth();
@@ -153,10 +155,19 @@ export default function Feed() {
     return () => { alive = false; };
   }, [wires, found, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const rows: Row[] = useMemo(
-    () => (found ? found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how })) : wires.map((w) => ({ key: 'w' + w.id, w }))),
-    [wires, found],
-  );
+  // Latest news mixes a different post in after every fourth deal (19 Dec 2026): Number of the day, weekly round-ups
+  // by BASE standard and nation spotlights. Search results stay deals only.
+  const rows: Row[] = useMemo(() => {
+    if (found) return found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how }));
+    const xs = buildExtras(wires, maps);
+    const out: Row[] = [];
+    wires.forEach((w, i) => {
+      out.push({ key: 'w' + w.id, w });
+      if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
+    });
+    return out;
+  }, [wires, found, maps]);
+  const titleOf = (w: Wire) => texts[w.id + ':' + lang]?.title ?? w.title;
 
   const likeWire = async (w: Wire) => {
     if (needSignIn(!!session)) return;
@@ -169,8 +180,17 @@ export default function Feed() {
     <View>
       {/* The Deals page opens on her headline for everyone (19 Dec 2026); visitors also get the Join buttons. */}
       <View style={[st.hero, !!session && st.heroMember]}>
-        <Text style={st.heroH}>{t('Civilization Redefined.')}</Text>
-        <Text style={st.heroH2}>{t('Designing the Prosperity of Nations.')}</Text>
+        <View style={st.heroTop}>
+          {/* the seven stars of the Perfect Nations logo, in their arc */}
+          <View style={st.stars} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {[9, 11, 13, 16, 13, 11, 9].map((z, i) => (
+              <Ionicons key={i} name="star" size={z} color={C.gold} style={{ marginTop: [8, 4, 1, 0, 1, 4, 8][i] }} />
+            ))}
+          </View>
+          <Text style={st.heroH}>{t('Civilization Redefined')}</Text>
+          <View style={st.heroRule} />
+          <Text style={st.heroH2}>{t('Designing the Prosperity of Nations')}</Text>
+        </View>
         {!session ? (
           <>
             <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
@@ -252,7 +272,7 @@ export default function Feed() {
       ListEmptyComponent={
         found ? <Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives.')} /> : <Empty title={t('No deals yet')} />
       }
-      renderItem={({ item }) => (
+      renderItem={({ item }) => item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : (
         <DealCard w={item.w} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
       )}
     />
@@ -264,9 +284,12 @@ const st = StyleSheet.create({
   hintH: { fontFamily: F.head, fontSize: 17, color: C.depth },
   hintL: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.depth, marginTop: 2 },
   hero: { backgroundColor: C.earth, padding: 18, paddingBottom: 20 },
-  heroMember: { paddingTop: 16, paddingBottom: 20 },
-  heroH: { fontFamily: F.head, fontSize: 34, lineHeight: 36, color: C.ivory },
-  heroH2: { fontFamily: F.head, fontSize: 22, lineHeight: 26, color: 'rgba(244,236,216,0.86)', marginTop: 4 },
+  heroMember: { paddingTop: 12, paddingBottom: 18 },
+  heroTop: { alignItems: 'center' },
+  stars: { flexDirection: 'row', alignItems: 'flex-start', gap: 7, height: 20, marginBottom: 4 },
+  heroH: { fontFamily: F.head, fontSize: 32, lineHeight: 35, color: C.ivory, textAlign: 'center', letterSpacing: 0.4 },
+  heroRule: { width: 56, height: 1.5, backgroundColor: 'rgba(227,194,88,0.7)', marginVertical: 7 },
+  heroH2: { fontFamily: F.head, fontSize: 14, lineHeight: 18, color: 'rgba(244,236,216,0.88)', textAlign: 'center', letterSpacing: 2.2, textTransform: 'uppercase' },
   heroL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: 'rgba(244,236,216,0.86)', marginTop: 8 },
   compose: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', margin: 12, marginBottom: 0, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold },
   composeT: { fontFamily: F.bodyMed, fontSize: 15.5, color: C.muted, flex: 1 },
