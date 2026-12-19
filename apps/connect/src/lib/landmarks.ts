@@ -1,0 +1,236 @@
+// Landmark deals: the stories of the instruments that changed how nations pay for what their people need, told in the
+// full-screen story format and placed between the deals of Latest news (19 Dec 2026). Preeti Sinha, President and CEO:
+// "Deal story is not particularly working for me ... some examples of the leading innovative financing instruments like
+// the Rhino Bond, IFFIm, education, educate girls", then "take other examples from the capital architecture page as well,
+// especially the 5 or 6 key deals we have, including the Kenyan token", and to place them between the deals.
+// Eleven come from the audited Perfect Nations Analyses (Deal Notes, read from public.deal_notes_cards); three from the
+// five the Capital Architecture page leads with, written here from their sources (Ecuador, Chile, Kenya). English only
+// for now: the Analyses have no French or Spanish text yet.
+import { supabase } from './supabase';
+import type { DealNote } from './types';
+
+export type Role = { k: string; v: string };
+export type Landmark = {
+  key: string; // n217, ecuador-social-bond ...
+  note?: number;
+  wire?: string | null;
+  kicker: string; // the instrument, the years and the place
+  instrument: string;
+  title: string;
+  nation: string; // as written ("Global", "Ghana and Indonesia")
+  nations: string[]; // nation names for flags
+  figure: string;
+  figureLabel: string;
+  image?: string; // the Capital Architecture page's photograph, where it has one
+  imageAlt?: string;
+  standards: string[];
+  problem: string;
+  idea: string;
+  roles: Role[];
+  how: string | null;
+  results: [string, string][];
+  status: string | null;
+  notYet: string[];
+  elsewhere: string | null;
+  kick: string | null;
+  source: { label: string; url?: string } | null;
+  own?: boolean; // designed by Perfect Nations
+};
+
+// The order they appear in: a mix of standards, places and instruments.
+export const LANDMARK_ORDER = ['n217', 'kenya-m-akiba', 'n206', 'ecuador-social-bond', 'n215', 'chile-slb', 'n222', 'n216', 'n221', 'n218', 'n207', 'n219', 'n220', 'n223'];
+const NOTES = LANDMARK_ORDER.filter((k) => k.startsWith('n')).map((k) => Number(k.slice(1)));
+
+// The Capital Architecture page's images for the deals it leads with
+const CA_IMG = 'https://perfectnations.com/wp-content/uploads/2026/12/pn-ca-';
+const IMAGES: Record<string, [string, string]> = {
+  n221: [`${CA_IMG}outcome-bond-reforestation-768x432.jpg`, 'Forestry workers planting native seedlings at the edge of a rainforest'],
+  n206: [`${CA_IMG}development-impact-bond-classroom-768x432.jpg`, 'Girls in school uniforms listening to their teacher in a village classroom'],
+  'ecuador-social-bond': [`${CA_IMG}social-bond-family-homes-768x432.jpg`, 'A mother and child walking past new family homes'],
+  'chile-slb': [`${CA_IMG}sustainability-linked-solar-768x432.jpg`, 'Rows of solar panels in a high desert below the Andes'],
+  'kenya-m-akiba': [`${CA_IMG}standard-tokens-phone-768x432.jpg`, 'A shopkeeper checking her phone at her counter'],
+};
+
+// The three written from their sources (checked 19 Dec 2026).
+const WRITTEN: Landmark[] = [
+  {
+    key: 'kenya-m-akiba',
+    kicker: 'Retail government bond by mobile phone, 2017 · Nairobi',
+    instrument: 'Retail government bond',
+    title: 'M-Akiba: a Kenyan government bond for KES 3,000, bought by phone',
+    nation: 'Kenya', nations: ['Kenya'],
+    figure: 'KES 3,000', figureLabel: 'to own a Kenyan government bond, by phone',
+    standards: ['Livelihood'],
+    problem: 'Owning a government bond was something few Kenyans had ever done: 85% of the people who bought M-Akiba had never bought a bond before.',
+    idea: 'Kenya’s National Treasury sold a three-year, tax-free bond paying 10% a year in units of KES 3,000, about US$30, that anyone could buy and be paid on a mobile phone.',
+    roles: [
+      { k: 'Who puts the money in', v: 'Kenyan citizens, from KES 3,000, through M-Pesa and Airtel Money' },
+      { k: 'Who issues it', v: 'The National Treasury, through the Central Bank of Kenya' },
+      { k: 'Who keeps the register', v: 'CDSC holds the register of bondholders and makes the payments' },
+    ],
+    how: 'A retail bond sells government debt in small units straight to citizens. M-Akiba ran on mobile money, so anyone with a phone could buy it, hold it and be paid.',
+    results: [['300,000+', 'registered at the launch'], ['5,988', 'bought at the launch, June 2017'], ['KES 247.75M', 'raised, of KES 1bn offered'], ['85%', 'first-time bond buyers']],
+    status: 'Launched 30 June 2017, after a pilot in March 2017.',
+    notYet: [],
+    elsewhere: 'Uptake was low: the timing was poor, the purchase was confusing and some found the minimum too high. Perfect Nations’ Standard Tokens build on this precedent: small units of finance, priced by region, each tied to one of the BASE standards. Designed by Perfect Nations, pending compliance review.',
+    kick: 'A government bond that fits in a phone, and in a citizen’s budget.',
+    source: { label: 'FSD Kenya, “The story of M-Akiba”', url: 'https://www.fsdkenya.org/blogs-publications/blog/the-story-of-m-akiba-selling-kenyan-treasury-bonds-via-mobile/' },
+    own: true,
+  },
+  {
+    key: 'ecuador-social-bond',
+    kicker: 'Sovereign social bond with an IDB guarantee, 2020 · Ecuador',
+    instrument: 'Social bond',
+    title: 'Ecuador’s social bond: US$400 million for first homes, backed by a development bank',
+    nation: 'Ecuador', nations: ['Ecuador'],
+    figure: '$400M', figureLabel: 'for affordable homes for 24,000+ families',
+    standards: ['Shelter'],
+    problem: 'Families on low and middle incomes in Ecuador needed mortgages they could afford to buy a first home.',
+    idea: 'Ecuador sold US$400 million of social bonds to international investors, the first sovereign social bond, with a US$300 million guarantee from the Inter-American Development Bank. The money funds mortgages at a preferential 4.99% under the Casa para Todos programme.',
+    roles: [
+      { k: 'Who puts the money in', v: 'International investors' },
+      { k: 'Who backs it', v: 'The Inter-American Development Bank, with a US$300 million guarantee' },
+      { k: 'Where the money goes', v: 'First-home buyers on low and middle incomes, through banks and a securitisation scheme' },
+    ],
+    how: 'A social bond keeps its money for social projects. Here a development bank guaranteed part of the risk, which the IDB says made the bond attractive to investors and cut Ecuador’s cost of borrowing.',
+    results: [['$400M', 'the first sovereign social bond'], ['$300M', 'guarantee from the IDB'], ['24,000+', 'families to buy a first home'], ['4.99%', 'mortgage rate for buyers']],
+    status: 'Issued in 2020. About US$1.35 billion was mobilised for housing.',
+    notYet: ['The bond’s tenor and yield', 'Homes financed so far'],
+    elsewhere: 'The pattern travels: a nation names a social programme, a development bank guarantees part of the risk, and investors lend at a lower cost than the nation could alone. Ecuador also kept 15% of the loans, US$150 million, for homes worth up to US$40,000.',
+    kick: 'A guarantee turned a nation’s promise of a home into a bond investors wanted.',
+    source: { label: 'Inter-American Development Bank', url: 'https://www.iadb.org/en/news/ecuador-issues-worlds-first-sovereign-social-bond-support-idb-guarantee' },
+  },
+  {
+    key: 'chile-slb',
+    kicker: 'Sustainability-linked bond, 2022–2042 · Santiago',
+    instrument: 'Sustainability-linked bond',
+    title: 'Chile’s sustainability-linked bond: miss the climate targets and the coupon rises',
+    nation: 'Chile', nations: ['Chile'],
+    figure: '$2B', figureLabel: 'the first sovereign bond of its kind',
+    standards: ['Energy'],
+    problem: 'Chile had set itself two climate targets: greenhouse gas emissions of no more than 95 MtCO2e in 2030, and 60% of its electricity from non-conventional renewables by 2032.',
+    idea: 'On 2 March 2022 Chile priced US$2 billion of 20-year bonds at a 4.340% coupon. If it misses either target, the coupon rises by 12.5 basis points from March 2034.',
+    roles: [
+      { k: 'Who puts the money in', v: 'International bond investors' },
+      { k: 'Who borrows', v: 'The Republic of Chile, through its Ministry of Finance' },
+      { k: 'What raises the cost', v: 'Emissions above 95 MtCO2e in 2030, or renewables below 60% of power in 2032: 12.5 basis points each' },
+    ],
+    how: 'A sustainability-linked bond does not keep its money for set projects. Its cost depends instead on targets the issuer sets in advance: miss them, and it pays more interest.',
+    results: [['US$2bn', 'raised, March 2022'], ['4.340%', 'coupon, 20 years to 2042'], ['+25 bps', 'the most the coupon can rise'], ['60%', 'renewables target for 2032']],
+    status: 'Under way: the targets are tested in 2030 and 2032.',
+    notYet: ['Emissions measured against the 2030 target'],
+    elsewhere: 'Chile was the first nation to issue one, after its green bonds of 2019 and its social and sustainable bonds of 2021. Any nation with targets it can measure can tie its borrowing cost to them, and investors then watch the targets as closely as the budget.',
+    kick: 'A nation put its climate promise into the price of its debt.',
+    source: { label: 'Ministry of Finance of Chile', url: 'https://biblio.hacienda.cl/chile-s-sustainability-linked-bond-report/2-2022-slb-bond-issuance-and-slb-framework' },
+  },
+];
+
+// Who does what, read from the English names of a Deal Note's term sheet.
+const ROLE_KEYS: [RegExp, string][] = [
+  [/^(investors?|lead investor|investors (named|quoted))$/i, 'Who puts the money in'],
+  [/^(issuer|borrower)$/i, 'Who issues it'],
+  [/^(service providers?|to the projects?|what the forgone coupons finance|use of proceeds|recipient|beneficiar(y|ies))$/i, 'Where the money goes'],
+  [/^(evaluator|measurement|verification|verifier)$/i, 'Who checks the results'],
+  [/^(outcome funders?|who funds the success payment|buyer of the credits|outcome payers?)$/i, 'Who pays for results'],
+  [/^(donors|backing)$/i, 'Who pays it back'],
+];
+
+// Where a Deal Note's term sheet does not name the parties in those words, or its years do not say where it stands
+// (written from the same Deal Notes, 19 Dec 2026).
+const ROLES: Record<number, Role[]> = {
+  216: [
+    { k: 'Who backs it', v: 'Canada, Sweden and the UK: US$342 million in guarantees and capital, and US$100 million in grants' },
+    { k: 'Who lends', v: 'The Asian Development Bank: at least US$500 million more for education' },
+    { k: 'Where the money goes', v: 'Schools in lower middle-income nations, first in Karnataka, India' },
+  ],
+  218: [
+    { k: 'Who issues it', v: 'The World Bank (IBRD): US$100 million over five years' },
+    { k: 'Where the money goes', v: 'UNICEF: US$50 million at once' },
+    { k: 'What decides the repayment', v: 'Donations from private individuals in 18 target countries' },
+  ],
+};
+const STATUS: Record<number, string> = {
+  215: 'Raising since 2006: its latest bond, priced in April 2026, runs to 2031.',
+  216: 'Active: in July 2026 it joined a US$182.89 million ADB programme for public schools in Karnataka, India.',
+  218: 'Repaid early: private donations passed US$50 million, and UNICEF repaid the World Bank before the bond matured in March 2026.',
+};
+
+// The first sentences of a paragraph, as many as fit in max characters (at least one), so a slide ends on a full stop.
+function lead(p: string | null | undefined, max: number): string | null {
+  if (!p) return null;
+  const xs = p.replace(/\s*\(Perfect Nations Analys[^)]*\)/g, '').split(/(?<=[.!?])\s+(?=[A-Z“"‘(])/);
+  let out = xs[0];
+  for (const x of xs.slice(1)) { if ((out + ' ' + x).length > max) break; out += ' ' + x; }
+  return out;
+}
+// A term-sheet value without its source in brackets at the end: "Nuveen (World Bank)" → "Nuveen"
+const bare = (v: string) => v.replace(/\s*\([^()]*\)\s*$/, '').trim();
+
+function sections(body: DealNote['body']): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  const parts = Array.isArray(body) ? body : typeof body === 'string' ? body.split(/\n+/) : [];
+  let h = '';
+  for (const p of parts) {
+    const m = /^##\s+(.*)$/.exec(String(p).trim());
+    if (m) { h = m[1].toLowerCase(); out[h] = []; } else if (h && String(p).trim()) out[h].push(String(p).trim());
+  }
+  return out;
+}
+
+function fromNote(n: DealNote): Landmark {
+  const key = `n${n.no}`;
+  const s = sections(n.body);
+  const roles: Role[] = [];
+  for (const [re, label] of ROLE_KEYS) {
+    const t = (n.terms ?? []).find((x) => x && re.test(x[0] ?? ''));
+    if (t && !roles.some((r) => r.k === label)) roles.push({ k: label, v: bare(t[1]) });
+  }
+  // four roles at most: the issuer gives way first
+  if (roles.length > 4) { const i = roles.findIndex((r) => r.k === 'Who issues it'); roles.splice(i >= 0 ? i : 4, 1); }
+  roles.splice(4);
+  const years = /(\d{4})\s*[–-]\s*(\d{4})/.exec(n.kicker ?? '');
+  const end = years ? Number(years[2]) : null;
+  const now = new Date().getFullYear();
+  const status = STATUS[n.no] ?? (end == null ? null : end < now ? `Completed in ${end}.` : end === now ? `Runs to ${end}.` : `Under way: it runs to ${end}.`);
+  const instrument = (n.kicker ?? '').split('·')[0].replace(/,\s*\d{4}.*$/, '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+  const nations = (n.nation ?? '').split(/\s+and\s+|,\s*/).map((x) => x.trim()).filter((x) => x && !/^(global|emerging markets|developing nations|five nations)$/i.test(x));
+  const firstPara = (h: string[]) => (h.length ? h[0] : null);
+  const src = (n.sources ?? []).find((x) => x.url);
+  return {
+    key, note: n.no, wire: n.wire_id,
+    kicker: n.kicker ?? '',
+    instrument,
+    title: n.title,
+    nation: n.nation ?? '',
+    nations,
+    figure: n.figure ?? (n.figures?.[0]?.[0] ?? ''),
+    figureLabel: n.caption ?? (n.figures?.[0]?.[1] ?? ''),
+    image: IMAGES[key]?.[0], imageAlt: IMAGES[key]?.[1],
+    standards: n.standards ?? [],
+    problem: n.challenge ?? n.standfirst ?? n.title,
+    idea: n.standfirst ?? '',
+    roles: ROLES[n.no] ?? roles,
+    how: lead(firstPara(s['what it is'] ?? []), 260),
+    results: (n.figures ?? []).slice(0, 4),
+    status,
+    notYet: (n.unstated ?? []).slice(0, 2),
+    elsewhere: lead(firstPara(s['could it work elsewhere'] ?? s['what it means for the nation'] ?? s['what it means for the nations'] ?? []), 430),
+    kick: n.kick,
+    source: src ? { label: src.label ?? src.text ?? 'Source', url: src.url } : null,
+  };
+}
+
+let cache: Promise<Landmark[]> | null = null;
+// All the landmark deals, in their order; kept while the app is open.
+export function fetchLandmarks(): Promise<Landmark[]> {
+  if (!cache) {
+    cache = (async () => {
+      const { data } = await supabase.from('deal_notes_cards').select('*').in('no', NOTES);
+      const byKey = new Map<string, Landmark>();
+      for (const n of (data ?? []) as DealNote[]) byKey.set(`n${n.no}`, fromNote(n));
+      for (const w of WRITTEN) byKey.set(w.key, { ...w, image: IMAGES[w.key]?.[0], imageAlt: IMAGES[w.key]?.[1] });
+      return LANDMARK_ORDER.map((k) => byKey.get(k)).filter((x): x is Landmark => !!x);
+    })().catch(() => { cache = null; return []; });
+  }
+  return cache;
+}

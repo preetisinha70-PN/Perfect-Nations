@@ -22,10 +22,12 @@ import { Register } from '../../components/Register';
 import { GoldLine } from '../../components/GoldLine';
 import { pendingRequests } from '../../lib/tiers';
 import { ExtraCard, buildExtras } from '../../components/FeedExtras';
-import { DealStoriesRow } from '../../components/DealStory';
+import { LandmarkCard } from '../../components/Landmarks';
+import { fetchLandmarks } from '../../lib/landmarks';
+import type { Landmark } from '../../lib/landmarks';
 import type { Extra } from '../../components/FeedExtras';
 
-type Row = { key: string; w: Wire; how?: string; photo?: boolean; x?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined };
+type Row = { key: string; w: Wire; how?: string; photo?: boolean; x?: undefined; l?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined; l?: undefined } | { key: string; l: Landmark; w?: undefined; x?: undefined; how?: undefined };
 
 export default function Feed() {
   const { session, me } = useAuth();
@@ -56,6 +58,8 @@ export default function Feed() {
   const [topics, setTopics] = useState<Topic[]>([]);
   const ticket = useRef(0);
   const [wl, setWl] = useState<Set<string>>(new Set());
+  const [lms, setLms] = useState<Landmark[]>([]);
+  useEffect(() => { fetchLandmarks().then(setLms).catch(() => {}); }, []);
   const [maps, setMaps] = useState<{ byName: Map<string, Nation>; bySlug: Map<string, Nation>; lang: Map<string, NationLanguage> } | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -161,14 +165,20 @@ export default function Feed() {
   const rows: Row[] = useMemo(() => {
     if (found) return found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how }));
     const xs = buildExtras(wires, maps);
+    // Landmark deals (19 Dec 2026): the instruments that changed development finance (Rhino Bond, M-Akiba, Educate
+    // Girls, Ecuador's social bond, Chile's sustainability-linked bond and the rest), one after every sixth deal,
+    // starting at a different landmark each day.
+    const day = Math.floor(Date.now() / 86400000);
+    const ls = lms.length ? [...lms.slice(day % lms.length), ...lms.slice(0, day % lms.length)] : [];
     const out: Row[] = [];
     wires.forEach((w, i) => {
       // every second deal opens on a photo from the deal image library (19 Dec 2026)
       out.push({ key: 'w' + w.id, w, photo: i % 2 === 1 });
+      if (i % 6 === 2 && ls.length) { const l = ls.shift()!; out.push({ key: 'l' + l.key, l }); }
       if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
     });
     return out;
-  }, [wires, found, maps]);
+  }, [wires, found, maps, lms]);
   const titleOf = (w: Wire) => texts[w.id + ':' + lang]?.title ?? w.title;
 
   const likeWire = async (w: Wire) => {
@@ -258,8 +268,6 @@ export default function Feed() {
       ListHeaderComponent={
         <View>
           {top}
-          {/* Deal Stories (19 Dec 2026): the newest deals as stories, above the search */}
-          {!searchActive(sp) ? <DealStoriesRow wires={wires} maps={maps} /> : null}
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
             count={found ? found.length : null} meaning={meaning} busy={busy} />
           {regHint ? (
@@ -276,7 +284,7 @@ export default function Feed() {
       ListEmptyComponent={
         found ? <Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives.')} /> : <Empty title={t('No deals yet')} />
       }
-      renderItem={({ item }) => item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : (
+      renderItem={({ item }) => item.l ? <LandmarkCard l={item.l} all={lms} maps={maps} /> : item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : (
         <DealCard w={item.w} photo={item.photo} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
       )}
     />
