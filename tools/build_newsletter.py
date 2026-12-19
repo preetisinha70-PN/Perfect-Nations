@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.16 (19 Dec 2026), Preeti Sinha, President and CEO, of the Jetpack email on her phone: "can we remove the text on the top
+and bottom of newsletter and can the newsletter take up the whole screen on mobile". (1) The foot under the closing panel
+(the forward line, the colophon, "Forwarded to you? Subscribe free", the copyright) is gone: Jetpack's own footer already
+gives the copyright and the unsubscribe link. Only the quiz answer stays there. The postal address, which the law asks of a
+newsletter, and "Research, not investment advice" move into one small line at the foot of the closing panel (legal_line).
+(2) Wider on a phone: the bands' side margin is 8 px (was 12) and, in post.html, every card's padding is 16 px 14 px 18 px
+(tighten), as the phone rules gave it in email.html; Jetpack's email carries no style block, so those rules never reached it.
+Jetpack's own frame (its header, "Read on blog or Reader", the title, and its footer) cannot be changed from a post.
+
 v4.13 (18 Dec 2026): links leave perfectnations.com only for trusted sources (see TRUSTED); other sources are named without a link.
 v4.15 (19 Dec 2026): the trusted sources are one list, data/trusted-sources.json (tools/trusted_sources.py), shared with the
 website, the app and the database (public.is_trusted_url).
@@ -608,7 +617,7 @@ def card(inner, accent=None, bg=CARD, pad='18px 16px', margin='0 0 16px', border
 
 
 COL = 880  # v4.5: wider on a laptop (was 760)
-SIDE = 12  # v4.5: the side margin of every band, narrower so the issue is wider on a phone (was 20)
+SIDE = 8  # v4.16: the side margin of every band (v4.5: 12, was 20), so the issue fills Jetpack's frame on a phone
 BAND_CLOSE = '</td></tr></table></td></tr></table>'
 
 
@@ -617,6 +626,13 @@ def band_open(bg, pad='0', cls='pn-in'):
     return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="width:100%%;background:%s"><tr><td align="center" style="padding:0">'
             '<table class="pn-wrap" role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="width:100%%;max-width:%dpx;margin:0 auto">'
             '<tr><td class="%s" style="padding:%s">' % (bg, COL, cls, pad))
+
+
+def legal_line(postal=None, colour='#9FBDB8'):
+    """v4.16: the one line the law asks of a newsletter (the postal address), with the research note, at the foot of the
+    closing panel; it replaces the colophon that sat under the panel."""
+    return ('<p style="margin:18px 0 0;font-family:%s;font-size:11px;line-height:1.5;color:%s">%s &middot; Research, not investment advice</p>'
+            % (SANS, colour, ' &middot; '.join(e(x) for x in (postal or POSTAL))))
 
 
 def double_rule(margin='26px 0 22px'):
@@ -1165,33 +1181,20 @@ def body(spec, map_src=None):
              '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
              '<p style="margin:18px 0 0;font-family:%s;font-size:15px;line-height:1.5;color:#DCE7E4">Know a deal we have missed? <a href="%s/contact/" style="color:%s;font-weight:700">Write to us</a>.</p>'
              '<p style="margin:6px 0 0;font-family:%s;font-size:15px;font-style:italic;color:#CFE0DC">State of Nations, Perfect Nations</p>'
-             '</td></tr></table>%s'
-             % (SIDE, SERIF, IVORY, len(data.get('wire') or []), SERIF, button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, SERIF, BAND_CLOSE))
-    # the foot, on the ivory band
-    B.append(band_open(PAPER, '0 %dpx 26px' % SIDE))
+             '%s</td></tr></table>%s'
+             % (SIDE, SERIF, IVORY, len(data.get('wire') or []), SERIF, button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, SERIF,
+                legal_line(spec.get('postal')), BAND_CLOSE))
 
-    # the foot: the quiz answer, the forward line, the colophon
+    # the foot (v4.16): only the quiz answer, on the ivory band; the forward line and the colophon are gone, as Jetpack's
+    # own footer carries the copyright and the unsubscribe link
     if q:
         qi = q['options'].index(q['answer'])
-        B.append('<p style="margin:22px 0 0;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">'
+        B.append(band_open(PAPER, '0 %dpx 22px' % SIDE))
+        B.append('<p style="margin:20px 0 0;text-align:center;font-family:%s;font-size:15px;line-height:1.5;color:%s">'
                  '<span style="font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Today&#8217;s answer</span> &nbsp;'
                  '<strong>%s, %s.</strong> %s <a href="%s" style="color:%s;font-weight:700">Deal Note &rarr;</a></p>'
                  % (SERIF, INK, CAPS, BLUE, 'ABCD'[qi], e(q['answer']), e(q.get('say', '')), e(href(by[int(q['deal'])])), EARTH))
-    B.append('<p style="margin:16px 0 0;text-align:center;font-family:%s;font-size:16px;font-style:italic;color:%s">Know someone who finances nations? Forward them this edition.</p>' % (SERIF, INK))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0"><tr><td style="border-top:3px double %s;padding:12px 0 0;text-align:center">'
-             '<p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;color:%s">'
-             'State of Nations is the daily newsletter of Perfect Nations. Every figure links to a Deal Note on '
-             '<a href="%s" style="color:%s">perfectnations.com/state-of-nations</a>, with its sources and dates. '
-             'Institutions are named for reference only; none is a partner of Perfect Nations. This is research, not investment advice.</p>'
-             '<p style="margin:6px 0 0;font-family:%s;font-size:12px;line-height:1.6;color:%s">%s</p>'
-             '<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
-             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %d Perfect Nations%s</p>'
-             '</td></tr></table>'
-             % (INK, SANS, TD, SON, TD, SANS, TD, ' &middot; '.join(e(x) for x in (spec.get('postal') or POSTAL)),
-                CAPS, INK, SITE, EARTH, d0.year,
-                # v4.0: on Buttondown's naked template the issue carries its own unsubscribe link ("{{ unsubscribe_url }}")
-                (' &nbsp;&middot;&nbsp; <a href="%s" style="color:%s">Unsubscribe</a>' % (spec['unsubscribe_url'], INK)) if spec.get('unsubscribe_url') else ''))
-    B.append(BAND_CLOSE)
+        B.append(BAND_CLOSE)
 
     # the reading time, from the words of the sheet at 230 words a minute
     text = html.unescape(re.sub(r'<[^>]+>', ' ', ''.join(B)))
@@ -1199,7 +1202,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': ascii_only(spec.get('preheader') or spec['intro']), 'date': spec['date'], 'issue': issue,
-            'version': '4.15', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.16', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -1271,8 +1274,17 @@ def build(spec, map_src=None):
 POST_LIMIT = 65000
 
 
+CARD_PAD = '16px 14px 18px'  # v4.16: a card's padding in post.html, the phone rule of email.html (.pn-card) written in
+
+
+def tighten(sheet):
+    """v4.16: Jetpack's email carries no style block, so the phone rule for cards is written into each card (class pn-card):
+    narrower padding, so the text runs wider in Jetpack's frame on a phone."""
+    return re.sub(r'(<td[^>]*\bclass="pn-card"[^>]*\bstyle="[^"]*?)\bpadding:[^;"]*', r'\g<1>padding:' + CARD_PAD, sheet)
+
+
 def compact(sheet):
-    t = re.sub(r'\s+class="[^"]*"', '', sheet)
+    t = re.sub(r'\s+class="[^"]*"', '', tighten(sheet))
     t = t.replace(' border="0"', '')
     t = t.replace("font-family:Georgia,'Times New Roman',serif", 'font-family:Georgia,serif')
     t = t.replace("font-family:'Helvetica Neue',Helvetica,Arial,sans-serif", 'font-family:Helvetica,Arial,sans-serif')
