@@ -8,6 +8,16 @@ the courses, and just different materials than the deals and the wires. Maybe a 
 looking ahead for the week coming on Sunday." She approved the plan below and 8 am New York for both ("Yes, start this
 Saturday").
 
+v1.3 (19 Dec 2026), Preeti Sinha, President and CEO, on the first Saturday edition as Jetpack emailed it: "can we remove the
+text on the top and bottom of newsletter and can the newsletter take up the whole screen on mobile. And the op-ed should be
+a box like on state of nations and should open into full read which is a separate post". (1) The Op-Ed is a card, as on
+State of Nations: the ink nameplate Perfect Nations Op-Eds, the number and date, the title, the standfirst, the byline and
+the opening paragraph, then Read the full Op-Ed, which opens the Op-Ed's own post (https://perfectnations.com/<slug>/), and
+All Op-Eds. The full text is no longer in the edition. (2) The foot under the closing panel (the forward line, the colophon,
+"Forwarded to you? Subscribe free", the copyright) is gone; the postal address the law asks for and "Research, not
+investment advice" are one small line at the foot of the closing panel (weekday builder v4.16, legal_line). (3) Wider on a
+phone: the bands' side margin is 8 px and every card's padding 16 px 14 px 18 px in post.html (v4.16, tighten).
+
 v1.1 (19 Dec 2026): trusted sources only (builder v4.14). A Saturday deal must have a trusted source (a primary source
 can be added under "sources" in the spec); the Op-Ed and the calendar name only trusted sources; blocked domains
 (data/blocked-sources.json) are never named or linked; the post body is written in plain ASCII so that Jetpack sends it.
@@ -19,13 +29,13 @@ SATURDAY, The Week in Review (spec "edition": "saturday"):
        routine government borrowing and Analyses left out, counted by deals, nations and kind. Counts, never sums of money.
   II   The Deals That Mattered: three to five Deal Notes of the week ("top": [{"deal": n, "why": "45 words or fewer"}]).
   III  Perfect Nations Analysis: one to three Analyses ("analyses": [Analysis numbers]).
-  IV   The Perfect Nations Op-Ed, in full ("oped": its number in data/op-eds.json).
+  IV   The Perfect Nations Op-Ed, as a card that opens its own post ("oped": its number in data/op-eds.json).
   V    Making Capital Do Good: a lesson from the courses ("course", below).
 SUNDAY, The Week Ahead (spec "edition": "sunday"):
   I    The Week Ahead: dated development and ESG events of the coming seven days ("calendar": up to 10 items, the keys of
        the weekday issue's "coming": date, nation, kind, what, source, url).
   II   What to Watch: three themes ("watch": [{"head": "a few words", "text": "60 words or fewer"}]), the Perfect Nations view.
-  III  The Perfect Nations Op-Ed, in full ("oped").
+  III  The Perfect Nations Op-Ed, as a card ("oped").
   IV   Making Capital Do Good: the course of the week ("course").
   V    Nation in Focus ("portrait": a nation slug with tools/nation/<slug>.json portrait.image; "portrait_note").
 Both: "date", "issue" (the weekend number), "subject", "preheader", "headline" (70 characters or fewer) and "intro"
@@ -51,7 +61,7 @@ from build_newsletter import (e, SITE, SON, LOGO, LAUREL_L, LAUREL_R, PAPER, INK
                               FILLET, HAIR, SERIF, SANS, CAPS, GOLD, IVORY, CARD, SIDE, BAND_CLOSE, ROMAN, NUMBER, POSTAL)
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.2'
+VERSION = '1.3'
 LIMIT = 65000
 COURSES = 'https://perfectnations.com/contact/'
 
@@ -157,42 +167,42 @@ def tiles(items):
 
 
 def op_ed(n, no):
+    """v1.3: the Op-Ed as a card, as on State of Nations, opening the Op-Ed's own post, where it is read in full."""
     d = json.loads((ROOT / 'data/op-eds.json').read_text(encoding='utf-8'))
     x = next((y for y in d['eds'] if int(y['no']) == int(no)), None)
     if not x:
         sys.exit('Refused: no Op-Ed No. %s in data/op-eds.json.' % no)
+    newest = max(d['eds'], key=lambda y: (y['date'], int(y['no'])))
     url = SITE + '/%s/' % x['slug']
-    NP, INK2, TC = '#F3EBD8', '#2E2A22', '#8A3A22'
+    NP, INK2, INK3, TC = '#F3EBD8', '#2E2A22', '#6B6250', '#8A3A22'
     cap = 'margin:0;font-family:%s;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6CDB8' % CAPS
-    para = 'margin:0 0 12px;font-family:%s;font-size:16px;line-height:1.62;color:%s' % (SERIF, INK)
-    c = ['<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">Op-Ed No. %d &middot; %s</p>'
-         % (CAPS, TC, int(x['no']), x['label']),
-         '<p style="margin:6px 0 0;font-family:%s;font-size:27px;line-height:1.08;font-weight:700"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
+    mast = ('<tr><td align="center" style="background:%s;padding:9px 12px 10px">'
+            '<p style="%s"><span style="color:%s">%s</span> &middot; The opinion page</p>'
+            '<p style="margin:3px 0;font-family:%s;font-size:20px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; Perfect Nations Op-Eds &nbsp;&#9671;</p>'
+            '<p style="%s">Every week &middot; free to read</p></td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
+    tag = ('<span style="background:%s;color:%s;padding:1px 5px">Latest</span>&nbsp; ' % (TC, NP)) if int(newest['no']) == int(x['no']) else ''
+    c = ['<p style="margin:0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:%s">%sNo. %d <span style="color:%s">&middot; %s</span></p>'
+         % (CAPS, TC, tag, int(x['no']), INK3, x['label']),
+         '<p style="margin:6px 0 0;font-family:%s;font-size:26px;line-height:1.08;font-weight:700"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
          % (SERIF, e(url), INK, x['title']),
-         '<p style="margin:8px 0 0;font-family:%s;font-size:17px;line-height:1.42;font-style:italic;color:%s">%s</p>' % (SERIF, INK2, x['stand']),
-         '<p style="margin:10px 0 14px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s &nbsp;<span style="font-size:11px;letter-spacing:.08em;color:%s">%s</span></p>'
-         % (CAPS, INK, x['author'], TD, x['role'])]
-    if x.get('pull'):
-        c.append('<p style="margin:0 0 14px;padding:10px 0;border-top:3px double %s;border-bottom:1px solid %s;text-align:center;font-family:%s;font-size:21px;line-height:1.3;font-style:italic;color:%s">&ldquo;%s&rdquo;</p>'
-                 % (INK, INK, SERIF, TC, x['pull'].rstrip('.') + '.'))
+         '<p style="margin:8px 0 0;font-family:%s;font-size:16px;line-height:1.42;font-style:italic;color:%s">%s</p>' % (SERIF, INK2, x['stand']),
+         '<p style="margin:10px 0 0;padding:8px 0 0;border-top:1px solid #C9BFA9;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
+         '<span style="color:%s">&#9670;</span>&nbsp; %s &nbsp;<span style="font-size:11px;letter-spacing:.08em;color:%s">%s</span></p>'
+         % (CAPS, INK, TC, x['author'], INK3, x['role'])]
     first = x.get('first') or ''
     if first:
-        c.append('<p style="%s"><span style="float:left;font-family:%s;font-size:46px;line-height:.9;font-weight:700;padding:4px 6px 0 0;color:%s">%s</span>%s</p>'
-                 % (para, SERIF, TC, first[0], first[1:]))
-    for p in x.get('body') or []:
-        c.append('<p style="%s">%s</p>' % (para, p))
-    if x.get('close'):
-        c.append('<p style="%s;font-weight:700">%s</p>' % (para, x['close']))
-    if x.get('sources'):
-        c.append('<p style="margin:12px 0 0;font-family:%s;font-size:12px;line-height:1.5;color:%s">Sources: %s.</p>'
-                 % (SANS, TD, '; '.join('<a href="%s" style="color:%s">%s</a>' % (e(s[1]), TD, s[0]) for s in x['sources'] if b.primary(s[1])) or 'Perfect Nations research'))
-    c.append(b.button('Read it on perfectnations.com', url, 'earth'))
-    mast = ('<tr><td align="center" style="background:%s;padding:9px 14px 10px">'
-            '<p style="%s"><span style="color:%s">%s</span> &middot; The opinion page</p>'
-            '<p style="margin:3px 0;font-family:%s;font-size:24px;line-height:1.1;font-weight:700;color:%s">&#9671;&nbsp; The Perfect Nations Op-Ed &nbsp;&#9671;</p>'
-            '<p style="%s">In full, for the weekend</p></td></tr>' % (INK, cap, GOLD, ROMAN[n - 1], SERIF, IVORY, cap))
+        c.append('<p style="margin:10px 0 0;font-family:%s;font-size:15px;line-height:1.55;color:%s">'
+                 '<span style="float:left;font-family:%s;font-size:40px;line-height:.85;font-weight:700;padding:4px 6px 0 0;color:%s">%s</span>%s</p>'
+                 % (SERIF, INK2, SERIF, TC, first[0], first[1:]))
+    act = ('display:inline-block;margin:0 8px 8px 0;padding:11px 16px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.14em;'
+           'text-transform:uppercase;text-decoration:none;color:%s;' % (CAPS, INK))
+    c.append('<div style="clear:both;margin:14px 0 0;border-top:1px solid %s;font-size:0;line-height:0">&nbsp;</div>' % INK)
+    c.append('<p style="margin:14px 0 0;line-height:1">'
+             '<a href="%s" style="%sbackground:%s;border:1px solid %s">Read the full Op-Ed &rarr;</a>'
+             '<a href="%s" style="%sborder:1px solid %s">All Op-Eds</a></p>'
+             % (e(url), act, GOLD, GOLD, e(SITE + '/op-eds/'), act, INK))
     return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s">%s'
-            '<tr><td style="padding:20px 22px">%s</td></tr></table>' % (NP, INK, mast, ''.join(c)), int(x['no']))
+            '<tr><td class="pn-card" style="padding:16px 18px 10px">%s</td></tr></table>' % (NP, INK, mast, ''.join(c)), int(x['no']))
 
 
 def course(n, spec):
@@ -301,7 +311,7 @@ def build(spec):
             c.append(b.button('Read every Analysis', SON + '#analysis', 'gold'))
             B.append(b.double_rule())
             B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s;border-top:4px solid %s">'
-                     '<tr><td style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
+                     '<tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
         meta.update({'top': [int(t['deal']) for t in spec.get('top', [])], 'analyses': spec.get('analyses') or [],
                      'week': [a, z], 'deals': len(week), 'nations': len(nat)})
     else:
@@ -344,10 +354,10 @@ def build(spec):
                          % (SERIF, GOLD, i + 1, SERIF, IVORY, e(w['head']), SERIF, e(w['text'])))
             B.append(b.double_rule())
             B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s;border-top:4px solid %s">'
-                     '<tr><td style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
+                     '<tr><td class="pn-card" style="padding:22px 24px">%s</td></tr></table>' % (EARTH, EARTH_DEEP, GOLD, ''.join(c)))
         meta.update({'calendar': cal, 'watch': [w['head'] for w in spec.get('watch', [])]})
 
-    # the op-ed, in full
+    # the op-ed, as a card that opens its own post (v1.3)
     if spec.get('oped'):
         n += 1
         B.append(b.double_rule())
@@ -383,26 +393,17 @@ def build(spec):
                  % b.button('See the %s blueprint' % p.get('name', slug.title()), burl, 'earth'))
         meta['portrait'] = slug
 
-    # the closing panel and the colophon
+    # the closing panel, with the legal line at its foot (v1.3)
     B.append(BAND_CLOSE + b.band_open(EARTH, '0', 'pn-x')
              + '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px %dpx 34px;text-align:center">'
              '<p style="margin:0 0 8px;font-family:%s;font-size:23px;line-height:1.2;font-weight:700;color:%s">%s</p>'
              '<p style="margin:0 auto;max-width:460px;font-family:%s;font-size:16px;line-height:1.55;color:#DCE7E4">State of Nations returns on Monday at 7 am with the Deal of the Day and the Perfect Nations&#174; Wire.</p>'
              '<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td>%s</td></tr></table>'
              '<p style="margin:16px 0 0;font-family:%s;font-size:15px;line-height:1.5;color:#DCE7E4">Write an Op-Ed, or ask about a course: <a href="%s/contact/" style="color:%s;font-weight:700">write to us</a>.</p>'
-             '</td></tr></table>%s'
-             % (SIDE, SERIF, IVORY, 'Enjoy your Sunday' if sat else 'Have a good week', SERIF, b.button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD, BAND_CLOSE))
-    B.append(b.band_open(PAPER, '0 %dpx 26px' % SIDE))
-    B.append('<p style="margin:16px 0 0;text-align:center;font-family:%s;font-size:16px;font-style:italic;color:%s">Know someone who finances nations? Forward them this edition.</p>' % (SERIF, INK))
-    B.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:16px 0 0"><tr><td style="border-top:3px double %s;padding:12px 0 0;text-align:center">'
-             '<p style="margin:0;font-family:%s;font-size:12px;line-height:1.6;color:%s">The weekend editions of State of Nations, the newsletter of Perfect Nations: '
-             'The Week in Review on Saturday, The Week Ahead on Sunday. Institutions are named for reference only; none is a partner of Perfect Nations. '
-             'This is research, not investment advice.</p>'
-             '<p style="margin:6px 0 0;font-family:%s;font-size:12px;line-height:1.6;color:%s">%s</p>'
-             '<p style="margin:6px 0 0;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:%s">'
-             'Forwarded to you? <a href="%s/subscribe/" style="color:%s">Subscribe free</a> &nbsp;&middot;&nbsp; &copy; %s Perfect Nations</p></td></tr></table>'
-             % (INK, SANS, TD, SANS, TD, ' &middot; '.join(e(x) for x in POSTAL), CAPS, INK, SITE, EARTH, spec['date'][:4]))
-    B.append(BAND_CLOSE)
+             '%s</td></tr></table>%s'
+             % (SIDE, SERIF, IVORY, 'Enjoy your Sunday' if sat else 'Have a good week', SERIF, b.button('Open State of Nations', SON, 'gold'), SERIF, SITE, GOLD,
+                b.legal_line(), BAND_CLOSE))
+    # v1.3: no foot under the panel; Jetpack's own footer carries the copyright and the unsubscribe link
 
     sheet = ''.join(B)
     mins = max(1, int(round(words(sheet) / 230.0)))
@@ -423,7 +424,7 @@ def main():
     (out / 'post.html').write_text(post, encoding='utf-8')
     (out / 'preview.html').write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                                       '<title>%s</title></head><body style="margin:0;padding:0;background:%s">%s</body></html>'
-                                      % (e(meta['subject']), PAPER, sheet), encoding='utf-8')
+                                      % (e(meta['subject']), PAPER, b.tighten(sheet)), encoding='utf-8')
     (out / 'issue.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
     print('%s (%s): post %d bytes, a %d-minute read' % (meta['subject'], meta['edition'], size, meta['minutes']))
     if size > LIMIT:
