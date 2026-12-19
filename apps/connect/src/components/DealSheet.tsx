@@ -18,6 +18,23 @@ import { NATION_NAMES } from '../lib/nationNames';
 const CUE = /\b(could|would|might|may)\s+(also\s+)?(serve|work|suit|help|apply|be (used|repeated|copied|replicated))|\bsame (way|pairing|model|structure|approach|design)\b|\bnext\b|\bas well\b|pourrai(en)?t (servir|s.appliquer|convenir|aider)|m[eê]me (montage|mod[eè]le|fa[cç]on|mani[eè]re|sch[eé]ma)|podr[ií]a(n)? (servir|aplicarse|ayudar)|mism[oa] (modelo|esquema|forma|manera)/i;
 const ELSEWHERE = /elsewhere|ailleurs|otros? lugar|otra parte/i;
 const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Takes the citations of held sources out of a text: inside brackets, a part naming one goes; an empty bracket goes.
+function scrub(text: unknown, names: string[]): any {
+  if (typeof text !== 'string' || !names.length || text.indexOf('(') < 0) return text;
+  return text.replace(/\s*\(([^()]*)\)/g, (_m, inner: string) => {
+    const keep = inner.split(';').filter((x) => !names.some((n) => x.includes(n) && x.trim().length <= n.length + 24));
+    return keep.length && keep.join('').trim() ? ` (${keep.join(';').trim()})` : '';
+  });
+}
+function scrubNote(n: Partial<DealNote> | null, names: string[] | null): Partial<DealNote> | null {
+  if (!n || !names?.length) return n;
+  const o: any = { ...n };
+  for (const k of ['standfirst', 'caption', 'figure', 'view', 'advises', 'challenge', 'kick', 'title']) o[k] = scrub(o[k], names);
+  for (const k of ['terms', 'figures']) if (Array.isArray(o[k])) o[k] = o[k].map((x: any) => (Array.isArray(x) && x.length > 1 ? [x[0], scrub(x[1], names), ...x.slice(2)] : x));
+  if (Array.isArray(o.body)) o.body = o.body.map((x: any) => scrub(x, names));
+  return o;
+}
+
 function thisDealOnly(text: string | null | undefined, own: string[], all: string[]): string | null {
   if (!text) return null;
   const others = all.filter((n) => !own.includes(n)).sort((a, b) => b.length - a.length);
@@ -68,7 +85,8 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
   const nn = useNationName();
   const { lang: L } = useLang();
   // In French or Spanish, the term sheet's words come translated; figures and sources stay as published.
-  const tn = (text?.note ?? null) as Partial<DealNote> | null;
+  // 19 Dec 2026: the names of held (untrusted) sources stay out of the translated words too.
+  const tn = scrubNote((text?.note ?? null) as Partial<DealNote> | null, base?.held ?? null);
   const note: DealNote | null = base && tn ? { ...base, ...Object.fromEntries(Object.entries(tn).filter(([, v]) => v !== null && v !== undefined)) } as DealNote : base;
   const col = stdColor(w.standard ?? note?.standards?.[0], C.gold);
   // The nation this deal belongs to: the first with an open blueprint, or else the first listed.
@@ -149,17 +167,32 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
             </View>
           ) : null}
 
-          {note.sources?.length ? (
+          {note.sources?.length || note.sources_held ? (
             <View style={st.pad}>
               <Kicker>{t('Sources')}</Kicker>
-              {note.sources.map((s, i) => <SourceLink key={i} label={s.label ?? s.text ?? s.url ?? ''} url={s.url} />)}
+              {(note.sources ?? []).map((s, i) => <SourceLink key={i} label={s.label ?? s.text ?? s.url ?? ''} url={s.url} />)}
+              {note.sources_held ? <Text style={st.held}>{t(note.sources?.length ? 'And news reports held on file by Perfect Nations.' : 'News reports, held on file by Perfect Nations for checking.')}</Text> : null}
             </View>
           ) : null}
         </View>
-      ) : noteChecked ? (
-        <View style={[st.box, st.pad]}>
-          <Kicker>{t('About this deal')}</Kicker>
-          <Text style={st.p}>{t('Perfect Nations has not published a term sheet for this deal. The facts below come from the wire, and the full report is at the source.')}</Text>
+      ) : noteChecked && w.terms?.length ? (
+        <View style={[st.box, { borderColor: tint(col, 0.45) }]}>
+          <View style={[st.boxBand, { backgroundColor: col }]} />
+          <View style={st.pad}>
+            <Kicker style={{ color: col === C.gold ? C.goldDeep : col }}>{t('The term sheet')}</Kicker>
+          </View>
+          <View style={st.terms}>
+            {w.terms.map(([k, v], i) => (
+              <View key={i} style={[st.term, i % 2 === 1 && { backgroundColor: tint(col, 0.05) }]}>
+                <Text style={[st.termK, { color: col === C.gold ? C.goldDeep : col }]}>{t(k)}</Text>
+                <Text style={st.termV}>{k === 'Instrument' ? dt(v, text?.deal_type) : k === 'BASE standard' || k === 'Region' ? t(v) : v}</Text>
+              </View>
+            ))}
+          </View>
+          <View style={st.pad}>
+            {w.unstated?.length ? <Text style={st.held}>{t('Not yet stated: {x}.', { x: w.unstated.map((u) => t(u)).join(', ') })}</Text> : null}
+            <Text style={st.held}>{t('Set out by Perfect Nations from the facts of the deal. Not an offer or investment advice. Perfect Nations is not a party to this deal.')}</Text>
+          </View>
         </View>
       ) : null}
 
@@ -189,8 +222,18 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
             {w.arrangers_source ? <SourceLink label={t('Where the arrangers are named')} url={w.arrangers_source} /> : null}
           </Row>
         ) : null}
-        <Row k={t('Reported')}>{`${w.source}${w.parties?.length ? `, ${t('by {x}', { x: w.parties.join(', ') })}` : ''}, ${longDate(w.published_on, locale(L))}`}</Row>
-        <Btn small kind="line" label={t('Read the report at {x}', { x: w.source })} onPress={() => WebBrowser.openBrowserAsync(w.url)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+        {w.url ? (
+          <>
+            <Row k={t('Source')}>{`${w.source ?? t('A trusted source')}${w.parties?.length ? `, ${t('by {x}', { x: w.parties.join(', ') })}` : ''}, ${longDate(w.published_on, locale(L))}`}</Row>
+            <Btn small kind="line" label={t('Open the source: {x}', { x: w.source ?? t('the source') })} onPress={() => WebBrowser.openBrowserAsync(w.url!)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+          </>
+        ) : (
+          <Row k={t('Checked')}>
+            {w.verified?.on
+              ? t('Verified by Perfect Nations Auditor on {d}, against the report of the deal, which Perfect Nations holds on file.', { d: longDate(w.verified.on, locale(L)) })
+              : t('Announced {d}. Reported in the news: Perfect Nations holds the report on file, and the Perfect Nations Auditor checks the deal against it.', { d: longDate(w.published_on, locale(L)) })}
+          </Row>
+        )}
       </View>
 
       {post ? <View style={st.postRow}>{post}</View> : null}
@@ -233,5 +276,6 @@ const st = StyleSheet.create({
   rowK: { width: 104, fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.1, textTransform: 'uppercase', color: C.terracotta, paddingTop: 3 },
   rowV: { fontFamily: F.bodyMed, fontSize: 15, lineHeight: 20, color: C.ink },
   srcRow: { flexDirection: 'row', gap: 6, marginTop: 6 },
+  held: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, lineHeight: 18, color: C.muted, marginTop: 6 },
   srcT: { flex: 1, fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.lagoon },
 });

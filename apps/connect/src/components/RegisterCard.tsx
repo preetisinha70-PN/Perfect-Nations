@@ -1,6 +1,8 @@
 // One deal of a nation's capital instruments register: the nation, when, its status, the deal, the amount in gold,
 // who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source; Write a post
 // to discuss it in the Community. A deal read against its source carries "Verified by Perfect Nations Auditor" (18 Dec 2026).
+// 19 Dec 2026: More opens the deal's term sheet; the source is linked only when it is trusted (a news report is held on
+// file, and the Auditor's check shows in its place).
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -71,6 +73,23 @@ export function RegisterCard({ d, iso2, tag, startOpen = false, noWrite = false 
         <View style={st.more}>
           {d.detail ? <Text style={st.detail}>{d.detail}</Text> : null}
           {d.note ? <Text style={st.note}>{d.note}</Text> : null}
+          {d.sheet?.terms?.length ? (
+            <View style={[st.ts, { borderColor: tint(col, 0.35) }]}>
+              <Text style={[st.tsK, { color: col }]}>{t('The term sheet')}</Text>
+              {d.sheet.terms.map(([k, v], i) => (
+                <View key={i} style={[st.tsRow, i % 2 === 1 && { backgroundColor: tint(col, 0.05) }]}>
+                  <Text style={[st.tsL, { color: col }]}>{t(k)}</Text>
+                  <Text style={st.tsV}>{k === 'BASE standard' || k === 'BASE standards' || k === 'Status' ? v.split(', ').map((x) => t(x)).join(', ') : v}</Text>
+                </View>
+              ))}
+              {d.sheet.unstated?.length ? <Text style={st.tsN}>{t('Not yet stated: {x}.', { x: d.sheet.unstated.map((u) => t(u)).join(', ') })}</Text> : null}
+              <Text style={st.tsN}>
+                {d.sheet.official ? t('From the institution’s own project record.') + ' ' : ''}
+                {!d.url && d.url_held ? t('Reported in the news. Perfect Nations holds the report on file, and the Perfect Nations Auditor checks the deal against it.') + ' ' : ''}
+                {t('Not an offer or investment advice.')}
+              </Text>
+            </View>
+          ) : null}
         </View>
       ) : null}
       <View style={st.bar}>
@@ -119,4 +138,10 @@ const st = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, marginTop: 6, borderTopWidth: 1, borderColor: C.line },
   act: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   actT: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.earth },
+  ts: { marginTop: 6, borderWidth: 1, borderRadius: 12, overflow: 'hidden', backgroundColor: C.ivory },
+  tsK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.4, textTransform: 'uppercase', paddingHorizontal: 10, paddingTop: 8, paddingBottom: 4 },
+  tsRow: { flexDirection: 'row', gap: 10, paddingHorizontal: 10, paddingVertical: 6, borderTopWidth: 1, borderColor: C.line },
+  tsL: { width: 108, fontFamily: F.head, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', paddingTop: 2 },
+  tsV: { flex: 1, fontFamily: F.bodyMed, fontSize: 14.5, lineHeight: 19, color: C.ink },
+  tsN: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13, lineHeight: 17, color: C.muted, paddingHorizontal: 10, paddingVertical: 6, borderTopWidth: 1, borderColor: C.line },
 });

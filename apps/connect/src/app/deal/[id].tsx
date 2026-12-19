@@ -39,7 +39,7 @@ export default function DealRoom() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [{ data }, n, dn] = await Promise.all([supabase.from('capital_wire').select('*').eq('id', id).maybeSingle(), nations(), fetchNote(id)]);
+      const [{ data }, n, dn] = await Promise.all([supabase.from('wire_cards').select('*').eq('id', id).maybeSingle(), nations(), fetchNote(id)]);
       if (!alive) return;
       const wire = data as Wire | null;
       setW(wire);

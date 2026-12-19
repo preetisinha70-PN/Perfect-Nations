@@ -46,7 +46,7 @@ export default function NationPage() {
     nav.setOptions({ title: nat.name });
     const [ws, nw, ps] = await Promise.all([
       fetchWire(0, 12, nat.name),
-      supabase.from('newswire').select('id, published_on, title, source, url').eq('nation_slug', slug).order('published_on', { ascending: false }).limit(8),
+      supabase.from('newswire_trusted').select('id, published_on, title, source, url').eq('nation_slug', slug).order('published_on', { ascending: false }).limit(8),
       session ? fetchPosts({ nation: slug, size: 20 }) : Promise.resolve([] as Post[]),
     ]);
     setWires(ws);
