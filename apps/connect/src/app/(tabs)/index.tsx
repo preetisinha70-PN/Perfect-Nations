@@ -158,19 +158,22 @@ export default function Feed() {
   };
   const top = (
     <View>
-          {!session ? (
-        <View style={st.hero}>
-          <Text style={st.heroK}>{t('The deal flow of development finance')}</Text>
-          <Text style={st.heroH}>{t('Every new deal for the nations, and the people who make them.')}</Text>
-          <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
-          <View style={st.joinRow}>
-            <Btn label={t('Join as a member, free')} onPress={() => router.push('/sign-in')} />
-            <Btn kind="gline" label={t('Become a Co-Designer')} onPress={() => router.push('/co-designer')} />
-          </View>
-          <Text style={st.heroS}>{t('Co-Designers are members approved by Perfect Nations to design deals with each nation. Join free, then ask, saying why you want to co-design.')}</Text>
-        </View>
-      ) : null}
-      {!session ? <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} /> : null}
+      {/* The Deals page opens on her headline for everyone (19 Dec 2026); visitors also get the Join buttons. */}
+      <View style={[st.hero, !!session && st.heroMember]}>
+        <Text style={st.heroH}>{t('Civilization Redefined.')}</Text>
+        <Text style={st.heroH2}>{t('Designing the Prosperity of Nations.')}</Text>
+        {!session ? (
+          <>
+            <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
+            <View style={st.joinRow}>
+              <Btn label={t('Join as a member, free')} onPress={() => router.push('/sign-in')} />
+              <Btn kind="gline" label={t('Become a Co-Designer')} onPress={() => router.push('/co-designer')} />
+            </View>
+            <Text style={st.heroS}>{t('Co-Designers are members approved by Perfect Nations to design deals with each nation. Join free, then ask, saying why you want to co-design.')}</Text>
+          </>
+        ) : null}
+      </View>
+      <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} />
       {me?.is_admin ? (
         <Pressable onPress={() => router.push('/verify')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Deals to check">
           <Ionicons name="shield-checkmark-outline" size={22} color={C.depth} />
@@ -199,7 +202,6 @@ export default function Feed() {
         </Pressable>
       </View>
           <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
-          {mode === 'news' ? <Text style={st.disclaim}>{t('Term sheets are set out by Perfect Nations from the facts of each deal. Sources are linked only when they are trusted: development banks, governments, the UN family and major news agencies. Not investment advice.')}</Text> : null}
     </View>
   );
   if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;
@@ -244,8 +246,9 @@ const st = StyleSheet.create({
   hintH: { fontFamily: F.head, fontSize: 17, color: C.depth },
   hintL: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.depth, marginTop: 2 },
   hero: { backgroundColor: C.earth, padding: 18, paddingBottom: 20 },
-  heroK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.6, textTransform: 'uppercase', color: C.gold },
-  heroH: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.ivory, marginTop: 6 },
+  heroMember: { paddingTop: 16, paddingBottom: 20 },
+  heroH: { fontFamily: F.head, fontSize: 34, lineHeight: 36, color: C.ivory },
+  heroH2: { fontFamily: F.head, fontSize: 22, lineHeight: 26, color: 'rgba(244,236,216,0.86)', marginTop: 4 },
   heroL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: 'rgba(244,236,216,0.86)', marginTop: 8 },
   compose: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', margin: 12, marginBottom: 0, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold },
   composeT: { fontFamily: F.bodyMed, fontSize: 15.5, color: C.muted, flex: 1 },
@@ -256,7 +259,6 @@ const st = StyleSheet.create({
   joinRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
   heroS: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: 'rgba(244,236,216,0.82)', marginTop: 10, maxWidth: 560 },
   modeLine: { fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
-  disclaim: { fontFamily: F.body, fontSize: 12, lineHeight: 16, color: C.muted, paddingHorizontal: 14, paddingTop: 4, opacity: 0.85 },
   seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
   segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },
   segOn: { backgroundColor: C.earth, borderColor: C.earth },

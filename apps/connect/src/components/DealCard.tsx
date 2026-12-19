@@ -14,7 +14,32 @@ import { C, F, STANDARDS, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint 
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import type { DealText } from '../lib/data';
 import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
+import { Image } from 'expo-image';
 import { Chip, Flag, MoneyText, StdChip } from './ui';
+
+// The laurels and seven stars of the Perfect Nations logo, without the cup: the seal around the
+// Auditor's shield on the source slide (her request, 19 Dec 2026).
+const WREATH = require('../../assets/seal-wreath.png');
+
+// The seal: laurels and stars, the shield in the middle, with the check mark once the Perfect Nations
+// Auditor has verified the deal. It sizes itself to the free space of the slide and hides if there is none.
+function Seal({ verified }: { verified: boolean }) {
+  const t = useT();
+  const [h, setH] = useState(0);
+  const d = Math.min(132, h - 6);
+  return (
+    <View style={st.sealBox} onLayout={(e: LayoutChangeEvent) => setH(e.nativeEvent.layout.height)}>
+      {d >= 64 ? (
+        <View style={{ width: d, height: d * 0.98 }} accessibilityLabel={verified ? t('Verified by Perfect Nations Auditor') : t('Not yet verified by the Perfect Nations Auditor')}>
+          <Image source={WREATH} style={{ width: d, height: d * 0.98 }} contentFit="contain" />
+          <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', paddingTop: d * 0.1 }]}>
+            <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={d * 0.44} color={C.lagoon} />
+          </View>
+        </View>
+      ) : null}
+    </View>
+  );
+}
 
 type Props = {
   w: Wire;
@@ -238,7 +263,6 @@ function SourceSlide({ w, size, note }: { w: Wire; size: number; note?: NoteLite
   const v = w.verified && w.verified.on ? w.verified : null;
   return (
     <View style={[st.slide, st.paperSlide, { width: size, height: size }]}>
-      <Ionicons name={v || w.url ? 'shield-checkmark' : 'shield-outline'} size={size * 0.42} color={tint(C.lagoon, 0.07)} style={st.ghost} />
       <View style={[st.sBand, { backgroundColor: C.lagoon }]} />
       <Text style={[st.sKick, { color: C.lagoon }]}>{t('Where it comes from')}</Text>
       {w.url ? (
@@ -263,7 +287,8 @@ function SourceSlide({ w, size, note }: { w: Wire; size: number; note?: NoteLite
         </>
       )}
       {note ? <Text style={st.srcP}>{t('Deal Note No. {n} sets out the deal from its sources.', { n: note.no })}</Text> : null}
-      <Text style={[st.srcP, { marginTop: 'auto' }]}>{t('Announced {d}.', { d: longDate(w.published_on, loc) })}</Text>
+      <Seal verified={!!v} />
+      <Text style={st.srcP}>{t('Announced {d}.', { d: longDate(w.published_on, loc) })}</Text>
     </View>
   );
 }
@@ -440,6 +465,7 @@ const st = StyleSheet.create({
   tUn: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, color: C.muted, marginTop: 8 },
   tNote: { fontFamily: F.body, fontSize: 13, lineHeight: 17, color: C.muted, marginTop: 10 },
   ghost: { position: 'absolute', right: -10, bottom: -10 },
+  sealBox: { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
 
   whyIcon: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
   whyStd: { fontFamily: F.head, fontSize: 34, color: C.ivory },

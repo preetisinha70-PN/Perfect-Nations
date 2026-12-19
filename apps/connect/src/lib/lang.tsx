@@ -376,6 +376,9 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Full deal · 1 post': { fr: 'Le dossier · 1 publication', es: 'La operación · 1 publicación' },
   'Full deal · {n} posts': { fr: 'Le dossier · {n} publications', es: 'La operación · {n} publicaciones' },
   // The Deals tab
+  'Not yet verified by the Perfect Nations Auditor': { fr: 'Pas encore vérifié par l’Auditeur de Perfect Nations', es: 'Aún no verificado por el Auditor de Perfect Nations' },
+  'Civilization Redefined.': { fr: 'La civilisation redéfinie.', es: 'La civilización redefinida.' },
+  'Designing the Prosperity of Nations.': { fr: 'Concevoir la prospérité des nations.', es: 'Diseñar la prosperidad de las naciones.' },
   'The deal flow of development finance': { fr: 'Le flux des financements du développement', es: 'El flujo de la financiación del desarrollo' },
   'Every new deal for the nations, and the people who make them.': { fr: 'Chaque nouvelle opération pour les nations, et les personnes qui les réalisent.', es: 'Cada nueva operación para las naciones, y las personas que las hacen posibles.' },
   'Follow nations, discuss every deal in the Community, connect with the people behind the deals.': { fr: 'Suivez les nations, discutez de chaque opération dans la Communauté, rencontrez les personnes derrière les opérations.', es: 'Siga a las naciones, comente cada operación en la Comunidad y conecte con las personas detrás de cada operación.' },
