@@ -20,6 +20,7 @@ import { Btn, Empty, Loading } from '../../components/ui';
 import { SearchPanel } from '../../components/SearchPanel';
 import { Register } from '../../components/Register';
 import { GoldLine } from '../../components/GoldLine';
+import { pendingRequests } from '../../lib/tiers';
 
 type Row = { key: string; w: Wire; how?: string };
 
@@ -64,6 +65,14 @@ export default function Feed() {
     if (!me?.is_admin) { setToCheck(null); return; }
     let alive = true;
     supabase.rpc('verify_review', { lim: 500 }).then(({ data }) => { if (alive) setToCheck(Array.isArray(data) ? data.length : null); });
+    return () => { alive = false; };
+  }, [me?.is_admin]));
+  // Co-Designer requests waiting for her, counted at the top of Deals (her choice, 19 Dec 2026: "Both")
+  const [coReq, setCoReq] = useState(0);
+  useFocusEffect(useCallback(() => {
+    if (!me?.is_admin) { setCoReq(0); return; }
+    let alive = true;
+    pendingRequests().then((r) => { if (alive) setCoReq(r.length); });
     return () => { alive = false; };
   }, [me?.is_admin]));
   useEffect(() => { registerCount().then((c) => setRegN(c.deals)); }, [session]);
@@ -174,6 +183,15 @@ export default function Feed() {
         ) : null}
       </View>
       <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} />
+      {me?.is_admin && coReq > 0 ? (
+        <Pressable onPress={() => router.push('/co-designer')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Co-Designer requests">
+          <Ionicons name="ribbon-outline" size={22} color={C.depth} />
+          <View style={{ flex: 1 }}>
+            <Text style={st.hintH}>{`Co-Designer requests \u00b7 ${coReq}`}</Text>
+            <Text style={st.hintL}>{coReq === 1 ? 'One member is waiting for your answer. Approve or decline ›' : `${coReq} members are waiting for your answer. Approve or decline ›`}</Text>
+          </View>
+        </Pressable>
+      ) : null}
       {me?.is_admin ? (
         <Pressable onPress={() => router.push('/verify')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Deals to check">
           <Ionicons name="shield-checkmark-outline" size={22} color={C.depth} />

@@ -10,13 +10,30 @@ import { supabase } from '../lib/supabase';
 import { MEMBER_LITE } from '../lib/data';
 import type { MemberLite } from '../lib/types';
 import { Avatar, Empty, Loading } from '../components/ui';
+import { decideCoDesigner, pendingRequests } from '../lib/tiers';
+import type { CoRequest } from '../lib/tiers';
 
 type Note = { id: number; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; read_at: string | null; actor: MemberLite | null };
 const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer', mention: 'mentioned you', course_request: 'asked about a course' };
 
 export default function Notifications() {
-  const { session } = useAuth();
+  const { session, me } = useAuth();
   const [rows, setRows] = useState<Note[] | null>(null);
+  // Co-Designer requests are answered right here (her choice, 19 Dec 2026): pending requests by member.
+  // Only the Steward-General (an admin) decides, so only she sees the buttons.
+  const [reqs, setReqs] = useState<Map<string, CoRequest>>(new Map());
+  const [done, setDone] = useState<Record<string, 'approved' | 'declined'>>({});
+  useEffect(() => {
+    if (!session || !me?.is_admin) return;
+    pendingRequests().then((r) => setReqs(new Map(r.map((q) => [q.member_id, q]))));
+  }, [session, me?.is_admin]);
+  const decide = async (memberId: string, approve: boolean) => {
+    const q = reqs.get(memberId);
+    if (!q) return;
+    setDone((o) => ({ ...o, [memberId]: approve ? 'approved' : 'declined' }));
+    const { error } = await decideCoDesigner(q.id, approve);
+    if (error) setDone((o) => { const n = { ...o }; delete n[memberId]; return n; });
+  };
   useEffect(() => {
     if (!session) return;
     supabase.from('notifications').select(`id, kind, post_id, wire_id, body, created_at, read_at, actor:members!notifications_actor_id_fkey(${MEMBER_LITE})`)
@@ -50,6 +67,21 @@ export default function Notifications() {
           <View style={{ flex: 1 }}>
             <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' || n.kind === 'co_designer' || n.kind === 'daily_question' || n.kind === 'course_place' ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {n.kind === 'co_designer_request' || n.kind === 'course_request' ? (n.body ?? WORDS[n.kind]) : (WORDS[n.kind] ?? '')}</>}</Text>
             <Text style={st.time}>{ago(n.created_at)}</Text>
+            {n.kind === 'co_designer_request' && n.actor && done[n.actor.id] ? (
+              <Text style={st.decided}>{done[n.actor.id] === 'approved' ? 'Approved: now a Co-Designer' : 'Declined'}</Text>
+            ) : n.kind === 'co_designer_request' && n.actor && reqs.has(n.actor.id) ? (
+              <>
+                {reqs.get(n.actor.id)?.note ? <Text style={st.why} numberOfLines={4}>{reqs.get(n.actor.id)!.note}</Text> : null}
+                <View style={st.acts}>
+                  <Pressable style={[st.act, st.actYes]} onPress={() => decide(n.actor!.id, true)} accessibilityLabel={`Approve ${n.actor.display_name}`}>
+                    <Ionicons name="checkmark" size={16} color={C.depth} /><Text style={st.actYesT}>Approve</Text>
+                  </Pressable>
+                  <Pressable style={st.act} onPress={() => decide(n.actor!.id, false)} accessibilityLabel={`Decline ${n.actor.display_name}`}>
+                    <Text style={st.actT}>Decline</Text>
+                  </Pressable>
+                </View>
+              </>
+            ) : null}
           </View>
         </Pressable>
       )}
@@ -65,4 +97,11 @@ const st = StyleSheet.create({
   t: { fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.ink },
   b: { fontFamily: F.bodySemi, color: C.earth },
   time: { fontFamily: F.body, fontSize: 12, color: C.muted, marginTop: 2 },
+  why: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.ink, marginTop: 6, padding: 8, borderRadius: 10, backgroundColor: C.ivory },
+  acts: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  act: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1.5, borderColor: C.earth },
+  actYes: { backgroundColor: C.gold, borderColor: C.gold },
+  actYesT: { fontFamily: F.bodySemi, fontSize: 14, color: C.depth },
+  actT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
+  decided: { fontFamily: F.bodySemi, fontSize: 13.5, color: C.goldDeep, marginTop: 6 },
 });
