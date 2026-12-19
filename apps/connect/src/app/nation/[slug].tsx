@@ -14,10 +14,12 @@ import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
 import { useLang } from '../../lib/lang';
 import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
+import { fetchEvents, phase, type EventCardData } from '../../lib/events';
+import { EventCard } from '../../components/EventBits';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
 const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
-  'Furthest from reach', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal'];
+  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal'];
 
 export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -35,6 +37,7 @@ export default function NationPage() {
   const [tr, setTr] = useState<Map<string, string>>(new Map());
   const [trNote, setTrNote] = useState('');
   const [maps, setMaps] = useState<Awaited<ReturnType<typeof nations>> | null>(null);
+  const [events, setEvents] = useState<EventCardData[]>([]);
 
   const load = useCallback(async () => {
     const all = await nations();
@@ -51,6 +54,7 @@ export default function NationPage() {
     ]);
     setWires(ws);
     setNews((nw.data as News[]) ?? []);
+    fetchEvents(session?.user.id, { nation: slug, limit: 20 }).then((ev) => setEvents(ev.filter((e) => e.status !== 'draft' && phase(e) !== 'past'))).catch(() => setEvents([]));
     setPosts(ps);
     if (session) {
       const [{ data: a }, { data: f }] = await Promise.all([
@@ -125,6 +129,13 @@ export default function NationPage() {
         <Btn small kind="line" label={t('Every deal')} onPress={() => router.push({ pathname: '/register', params: { nation: slug, name: n.name } })} />
         <Btn small kind="line" label={`Perfect ${n.name} · ${t('Data Room')}`} onPress={() => router.push(`/dataroom/${slug}`)} />
       </View>
+
+      {events.length ? (
+        <>
+          <Text style={st.h}>{t('Coming up')}</Text>
+          <View style={{ marginHorizontal: 12, marginTop: 6, gap: 10 }}>{events.map((e) => <EventCard key={e.id} e={e} maps={maps} />)}</View>
+        </>
+      ) : null}
 
       <Text style={st.h}>{t('Latest deals')}</Text>
       {wires.length ? wires.map((w) => (

@@ -17,6 +17,8 @@ import type { Nation, Post } from '../../lib/types';
 import { PostCard } from '../../components/PostCard';
 import { visiblePhotos } from '../../components/Photos';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
+import { fetchNextEvent, type EventCardData } from '../../lib/events';
+import { NextEvent } from '../../components/EventBits';
 
 const VIEWS = ['Everyone', 'My connections', 'Co-Designers'] as const;
 
@@ -30,6 +32,7 @@ export default function Community() {
   const [refreshing, setRefreshing] = useState(false);
   const [stories, setStories] = useState<StoryGroup[]>([]);
   const [qotd, setQotd] = useState<Post | null>(null);
+  const [nextEv, setNextEv] = useState<EventCardData | null>(null);
   const loadStories = useCallback(async () => { if (session) setStories(await fetchStories(session.user.id)); }, [session]);
   const circle = useRef<string[] | null>(null);
   const more = useRef({ busy: false, end: false });
@@ -45,9 +48,11 @@ export default function Community() {
 
   const load = useCallback(async () => {
     if (!session) { setLoading(false); return; }
-    const [ps, n, q] = await Promise.all([fetchPosts({ size: 20, authors: await authors(), audience: view === 'Co-Designers' ? 'co_designers' : 'all' }), nations(), fetchQuestionOfDay()]);
+    const [ps, n, q, ev] = await Promise.all([fetchPosts({ size: 20, authors: await authors(), audience: view === 'Co-Designers' ? 'co_designers' : 'all' }), nations(), fetchQuestionOfDay(),
+      fetchNextEvent(session.user.id).catch(() => null)]);
     setBySlug(n.bySlug);
     setQotd(q);
+    setNextEv(ev);
     setPosts(ps);
     more.current = { busy: false, end: false };
     setLiked(await fetchMyPostLikes(session.user.id, ps.map((p) => p.id)));
@@ -150,6 +155,7 @@ export default function Community() {
               <Text style={st.qbT}>Saved</Text>
             </Pressable>
           </View>
+          {view === 'Everyone' && nextEv ? <NextEvent e={nextEv} /> : null}
           {view === 'Everyone' && qotd ? <QuestionOfDay q={qotd} /> : null}
           {view === 'Everyone' && !qotd && me?.is_admin ? (
             <Pressable style={st.choose} onPress={() => router.push('/daily-question')}>
