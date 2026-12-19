@@ -1,7 +1,7 @@
 // A deal on the Perfect Nations Wire, as a post in the feed.
 // 19 Dec 2026, Preeti Sinha, President and CEO: "Can we make the deals more like Instagram with videos and images in
 // addition to the facts and termsheet" (in the app's deal feed, with motion cards Perfect Nations designs; the
-// newsletter stays text only). Each deal is a post of four slides to swipe: the motion card (the deal in its BASE
+// newsletter stays text only). Each deal is a post of slides to swipe: the motion card (the deal in its BASE
 // standard's colour, its figure counting up, its nation's flag in moving rings), the term sheet, why it matters, and
 // where it comes from. A news report is never named or linked: the source shows only when it is trusted, else the
 // Perfect Nations Auditor's check. Then the actions: like, discuss in the Community, share, the full deal.
@@ -9,7 +9,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import * as WebBrowser from 'expo-web-browser';
 import { C, F, STANDARDS, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import type { DealText } from '../lib/data';
@@ -38,6 +37,20 @@ export function Seal({ verified, color = C.lagoon }: { verified: boolean; color?
           </View>
         </View>
       ) : null}
+    </View>
+  );
+}
+
+// The Auditor's seal, small, for the row of like and share (19 Dec 2026, her words: "We can just have the badge with
+// laurels and stars small on the right of the line with share and like and just have the shield ticked or not").
+function SealBadge({ verified, size = 32 }: { verified: boolean; size?: number }) {
+  const t = useT();
+  return (
+    <View style={{ width: size, height: size * 0.98 }} accessibilityLabel={verified ? t('Verified by Perfect Nations Auditor') : t('Not yet verified by the Perfect Nations Auditor')}>
+      <Image source={WREATH} style={{ width: size, height: size * 0.98 }} contentFit="contain" />
+      <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', paddingTop: size * 0.1 }]}>
+        <Ionicons name={verified ? 'shield-checkmark' : 'shield-outline'} size={size * 0.46} color={C.lagoon} />
+      </View>
     </View>
   );
 }
@@ -270,43 +283,6 @@ function WhySlide({ w, size, col, home, stds }: { w: Wire; size: number; col: st
   );
 }
 
-function SourceSlide({ w, size, note }: { w: Wire; size: number; note?: NoteLite }) {
-  const t = useT();
-  const { lang } = useLang();
-  const loc = locale(lang);
-  const v = w.verified && w.verified.on ? w.verified : null;
-  return (
-    <View style={[st.slide, st.paperSlide, { width: size, height: size }]}>
-      <View style={[st.sBand, { backgroundColor: C.lagoon }]} />
-      <Text style={[st.sKick, { color: C.lagoon }]}>{t('Where it comes from')}</Text>
-      {w.url ? (
-        <>
-          <Text style={st.srcName}>{w.source ?? t('The source')}</Text>
-          <Text style={st.srcP}>{t('A trusted source: a development bank, a government, the UN family or a major news agency.')}</Text>
-          <Pressable onPress={() => WebBrowser.openBrowserAsync(w.url!)} style={st.srcBtn} hitSlop={6}>
-            <Ionicons name="open-outline" size={17} color={C.depth} />
-            <Text style={st.srcBtnT}>{t('Open the source')}</Text>
-          </Pressable>
-        </>
-      ) : (
-        <>
-          <View style={[st.badge, v ? st.badgeOk : null]}>
-            <Ionicons name={v ? 'shield-checkmark' : 'time-outline'} size={16} color={v ? C.ivory : C.lagoon} />
-            <Text style={[st.badgeT, v ? { color: C.ivory } : null]}>{v ? t('Verified by Perfect Nations Auditor') : t('Perfect Nations Wire')}</Text>
-          </View>
-          <Text style={st.srcP}>
-            {v ? t('Checked on {d} against the report of the deal, which Perfect Nations holds on file.', { d: longDate(v.on, loc) })
-              : t('Reported in the news. Perfect Nations holds the report on file, and the Perfect Nations Auditor checks the deal against it.')}
-          </Text>
-        </>
-      )}
-      {note ? <Text style={st.srcP}>{t('Deal Note No. {n} sets out the deal from its sources.', { n: note.no })}</Text> : null}
-      <Seal verified={!!v} />
-      <Text style={st.srcP}>{t('Announced {d}.', { d: longDate(w.published_on, loc) })}</Text>
-    </View>
-  );
-}
-
 export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text, photo }: Props) {
   const t = useT();
   const { lang: ui } = useLang();
@@ -321,7 +297,9 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
   const stds = dealStandards(w, note);
   const first = (w.nations ?? []).map((n) => byName?.get(n)).find(Boolean) ?? null;
   const iso2 = first ? lang?.get(first.slug)?.iso2 : undefined;
-  const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text) ?? null;
+  // A nation's widest gap is shown only when this deal moves that standard (19 Dec 2026, Preeti Sinha: a pension-reform
+  // loan in Pakistan was shown beside the gap in children's reading, which the deal does not touch).
+  const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text && !!n.weakest_standard && stds.includes(stdKey(n.weakest_standard))) ?? null;
   const [width, setWidth] = useState(0);
   const [page, setPage] = useState(0);
   const go = () => router.push(`/deal/${w.id}`);
@@ -345,7 +323,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
     } catch { /* the member closed the share sheet */ }
   };
   const pic = photo && !open ? dealPhoto(w) : null;
-  const slides = pic ? 5 : 4;
+  const slides = pic ? 4 : 3;
   const where = nations.length ? nations.map((n) => nn(n, byName?.get(n) ? lang?.get(byName.get(n)!.slug)?.iso2 : undefined)).join(', ') + (more > 0 ? ` +${more}` : '') : w.region ? t(w.region) : t('Perfect Nations Wire');
   const v = w.verified && w.verified.on ? w.verified : null;
 
@@ -375,7 +353,6 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
             </Pressable>
             <TermSlide w={w} size={width} col={col} note={note} />
             <WhySlide w={w} size={width} col={col} home={home} stds={stds} />
-            <SourceSlide w={w} size={width} note={note} />
           </ScrollView>
         ) : <View style={{ aspectRatio: 1 }} />}
         <View style={st.count}><Text style={st.countT}>{page + 1}/{slides}</Text></View>
@@ -394,17 +371,17 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         <View style={st.dots}>
           {Array.from({ length: slides }, (_, i) => i).map((i) => <View key={i} style={[st.dot, i === page && { backgroundColor: col, width: 7, height: 7 }]} />)}
         </View>
-        <View style={[st.act, st.full, { gap: 14 }]}>
-          {/* Deal Stories (19 Dec 2026): the deal as a story of six slides */}
+        <View style={[st.act, st.full, { gap: 12 }]}>
+          {/* Deal Stories (19 Dec 2026): the deal as a story */}
           <Pressable onPress={() => router.push(`/deal-story/${w.id}`)} hitSlop={8} accessibilityLabel={t('Watch the Deal Story')}>
             <Ionicons name="play-circle-outline" size={27} color={C.earth} />
           </Pressable>
           {open ? null : (
-            <Pressable style={st.act} onPress={go} hitSlop={8}>
-              <Ionicons name="document-text-outline" size={18} color={C.earth} />
+            <Pressable onPress={go} hitSlop={8}>
               <Text style={st.fullT}>{t('Full deal')}</Text>
             </Pressable>
           )}
+          <SealBadge verified={!!v} />
         </View>
       </View>
       <Text style={st.likes}>

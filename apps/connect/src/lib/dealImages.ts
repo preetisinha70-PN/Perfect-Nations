@@ -60,14 +60,56 @@ const PICTURED: Record<string, string> = {
 
 const STDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood'];
 
-// The library image for a deal, by its standard and region; null when the deal has no region we hold.
+// Which nations each image can stand for (19 Dec 2026). Preeti Sinha, 3.25 pm, on the Health image of Asia-Pacific shown
+// for an Indonesian deal: "This is not an image of Indonesia". Each image shows people and places of one part of its
+// region (checked by eye, image by image), so an image is used only for the nations it fits. A deal whose nation no image
+// fits opens on its motion card, as before the photo cards.
+const SARI = ['India', 'Bangladesh', 'Nepal', 'Sri Lanka'];
+const PK_AF_BD = ['Pakistan', 'Afghanistan', 'Bangladesh'];
+const SE_ASIA = ['Brunei', 'Cambodia', 'Indonesia', 'Laos', 'Malaysia', 'Myanmar', 'Philippines', 'Singapore', 'Thailand', 'Timor-Leste', 'Vietnam'];
+const PACIFIC = ['Fiji', 'Kiribati', 'Marshall Islands', 'Micronesia', 'Nauru', 'Palau', 'Papua New Guinea', 'Samoa', 'Solomon Islands', 'Tonga', 'Tuvalu', 'Vanuatu'];
+const ASIA_PACIFIC = ['Afghanistan', 'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia', 'China', 'India', 'Indonesia', 'Japan', 'Laos', 'Malaysia', 'Maldives', 'Mongolia', 'Myanmar', 'Nepal', 'North Korea', 'Pakistan', 'Philippines', 'Singapore', 'South Korea', 'Sri Lanka', 'Thailand', 'Timor-Leste', 'Vietnam', 'Australia', 'New Zealand', ...PACIFIC];
+const SUB_SAHARAN = ['Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cameroon', 'Central African Republic', 'Chad', 'Comoros', 'Côte d’Ivoire', 'Djibouti', 'DR Congo', 'Equatorial Guinea', 'Eritrea', 'Eswatini', 'Ethiopia', 'Gabon', 'Gambia', 'Ghana', 'Guinea', 'Guinea-Bissau', 'Kenya', 'Lesotho', 'Liberia', 'Madagascar', 'Malawi', 'Mali', 'Mauritius', 'Mozambique', 'Namibia', 'Niger', 'Nigeria', 'Republic of the Congo', 'Rwanda', 'São Tomé and Príncipe', 'Senegal', 'Seychelles', 'Sierra Leone', 'Somalia', 'South Africa', 'South Sudan', 'Tanzania', 'Togo', 'Uganda', 'Zambia', 'Zimbabwe'];
+const MESO_ANDES = ['Mexico', 'Guatemala', 'Belize', 'Honduras', 'El Salvador', 'Nicaragua', 'Costa Rica', 'Panama', 'Colombia', 'Ecuador', 'Peru', 'Bolivia'];
+const AMERICAS = ['Antigua and Barbuda', 'Argentina', 'Bahamas', 'Barbados', 'Belize', 'Bolivia', 'Brazil', 'Canada', 'Chile', 'Colombia', 'Costa Rica', 'Cuba', 'Dominica', 'Dominican Republic', 'Ecuador', 'El Salvador', 'Grenada', 'Guatemala', 'Guyana', 'Haiti', 'Honduras', 'Jamaica', 'Mexico', 'Nicaragua', 'Panama', 'Paraguay', 'Peru', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines', 'Suriname', 'Trinidad and Tobago', 'United States', 'Uruguay', 'Venezuela'];
+const ARAB = ['Bahrain', 'Iraq', 'Jordan', 'Kuwait', 'Lebanon', 'Oman', 'Palestine', 'Qatar', 'Saudi Arabia', 'Syria', 'United Arab Emirates', 'Yemen', 'Egypt', 'Libya', 'Tunisia', 'Algeria', 'Morocco', 'Sudan', 'Mauritania'];
+const EUROPE = ['Albania', 'Andorra', 'Austria', 'Belarus', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Netherlands', 'North Macedonia', 'Norway', 'Poland', 'Portugal', 'Romania', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Ukraine', 'United Kingdom'];
+
+const FITS: Record<string, string[]> = {
+  'food-asia-pacific': SARI, 'water-asia-pacific': SARI, 'health-asia-pacific': SARI,
+  'education-asia-pacific': PK_AF_BD,
+  'shelter-asia-pacific': [...SE_ASIA, ...PACIFIC], 'livelihood-asia-pacific': SE_ASIA, 'general-asia-pacific': SE_ASIA,
+  'energy-asia-pacific': ASIA_PACIFIC,
+  'general-americas': AMERICAS,
+};
+for (const s of STDS) {
+  const k = s.toLowerCase();
+  FITS[`${k}-africa`] = SUB_SAHARAN;
+  FITS[`${k}-middle-east`] = ARAB;
+  FITS[`${k}-europe`] = EUROPE;
+  if (!FITS[`${k}-americas`]) FITS[`${k}-americas`] = MESO_ANDES;
+}
+FITS['general-africa'] = SUB_SAHARAN;
+FITS['general-middle-east'] = ARAB;
+FITS['general-europe'] = EUROPE;
+
+const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019']/g, "'").toLowerCase().trim();
+const FIT_SETS: Record<string, Set<string>> = Object.fromEntries(Object.entries(FITS).map(([k, v]) => [k, new Set(v.map(norm))]));
+
+// The library image for a deal: the image of its standard (or the general image when it has none) that fits every
+// nation of the deal, looking first in the deal's own region; null when no image fits, or the deal names no nation.
 export function dealPhoto(w: Wire, size: 768 | 1024 = 768): { uri: string; pictured: string } | null {
-  const region = w.region ? REGION[w.region] : undefined;
-  if (!region) return null;
+  const ns = (w.nations ?? []).map(norm);
+  if (!ns.length) return null;
   const s = (w.standard ?? '').replace(/s$/, '');
   const std = STDS.includes(s) ? s.toLowerCase() : 'general';
-  const key = `${std}-${region}`;
-  const pictured = PICTURED[key];
-  if (!pictured) return null;
-  return { uri: `${BASE}${key}-${size}x${size}.jpg`, pictured };
+  const own = w.region ? REGION[w.region] : undefined;
+  const regions = [...(own ? [own] : []), ...Object.values(REGION).filter((r) => r !== own)];
+  for (const region of regions) {
+    const key = `${std}-${region}`;
+    const fit = FIT_SETS[key];
+    const pictured = PICTURED[key];
+    if (fit && pictured && ns.every((n) => fit.has(n))) return { uri: `${BASE}${key}-${size}x${size}.jpg`, pictured };
+  }
+  return null;
 }
