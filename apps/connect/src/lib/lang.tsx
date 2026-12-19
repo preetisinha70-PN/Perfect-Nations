@@ -384,6 +384,7 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Nation spotlight': { fr: 'Pleins feux sur une nation', es: 'Nación destacada' },
   '{n} deals this week': { fr: '{n} opérations cette semaine', es: '{n} operaciones esta semana' },
   'Open the nation portrait': { fr: 'Ouvrir le portrait de la nation', es: 'Abrir el retrato de la nación' },
+  'means the Basic Standards for Everyone: the seven standards of living every citizen needs, food, water, shelter, energy, education, health and a livelihood. Each deal shows, in colour, the standards it moves.': { fr: 'désigne les standards de base pour tous : les sept standards de vie dont chaque citoyen a besoin, l’alimentation, l’eau, le logement, l’énergie, l’éducation, la santé et un moyen de subsistance. Chaque opération affiche, en couleur, les standards qu’elle fait progresser.', es: 'significa los estándares básicos para todos: los siete estándares de vida que todo ciudadano necesita, alimentación, agua, vivienda, energía, educación, salud y un medio de vida. Cada operación muestra, en color, los estándares que impulsa.' },
   'Civilization Redefined': { fr: 'La civilisation redéfinie', es: 'La civilización redefinida' },
   'Designing the Prosperity of Nations': { fr: 'Concevoir la prospérité des nations', es: 'Diseñar la prosperidad de las naciones' },
   'The deal flow of development finance': { fr: 'Le flux des financements du développement', es: 'El flujo de la financiación del desarrollo' },

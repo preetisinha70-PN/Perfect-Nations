@@ -85,6 +85,10 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
           <Text style={[st.allT, extra ? { color: C.gold } : null]}>{extra ? tt('More topics · {n}', { n: extra }) : tt('More topics')}</Text>
         </Pressable>
       </ScrollView>
+      {/* BASE defined in one line, just above the first deal (her request, 19 Dec 2026) */}
+      <Text style={st.baseLine}>
+        <Text style={st.baseB}>BASE</Text> {tt('means the Basic Standards for Everyone: the seven standards of living every citizen needs, food, water, shelter, energy, education, health and a livelihood. Each deal shows, in colour, the standards it moves.')}
+      </Text>
 
       {extra ? (
         <View style={st.wrap}>
@@ -191,6 +195,8 @@ const st = StyleSheet.create({
   input: { flex: 1, fontFamily: F.bodyMed, fontSize: 15.5, color: C.ink, paddingVertical: 10 },
   row: { gap: 6, paddingHorizontal: 12, paddingTop: 10, alignItems: 'center' },
   lab: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.3, color: C.goldDeep, marginLeft: 2 },
+  baseLine: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
+  baseB: { fontFamily: F.head, letterSpacing: 1, color: C.goldDeep },
   topic: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, minHeight: 30, borderRadius: 15, backgroundColor: 'rgba(227,194,88,0.22)', borderWidth: 1, borderColor: C.gold, maxWidth: 240 },
   topicT: { fontFamily: F.bodySemi, fontSize: 13, color: C.earth, flexShrink: 1 },
   all: { paddingHorizontal: 12, minHeight: 28, borderRadius: 14, borderWidth: 1, borderColor: C.earth, justifyContent: 'center', backgroundColor: C.paper },
