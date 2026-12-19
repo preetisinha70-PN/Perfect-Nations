@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import {
-  AI_NOTE, PROGRAMME, cancelPlaceRequest, checkCode, claimInvites, fetchCourse, myInstitution, offLabel, requestPlace, usd,
+  AI_NOTE, COURSE_TERMS, PROGRAMME, cancelPlaceRequest, checkCode, claimInvites, fetchCourse, myInstitution, offLabel, requestPlace, usd,
   type CodeCheck, type Course, type Lesson, type Place,
 } from '../../lib/courses';
 import { ProgressBar, TeacherCard } from '../../components/CourseBits';
@@ -137,6 +137,7 @@ export default function CoursePage() {
           </View>
           {mine && open ? <View style={{ marginBottom: 10 }}><ProgressBar done={done.size} total={lessons.length} dark /></View> : null}
           {showCta ? <Btn label={ctaLabel} onPress={cta} disabled={buying || waiting || (mine && !open)} /> : null}
+          {showCta ? <Text style={st.terms}>{COURSE_TERMS}</Text> : null}
           {mine && inst ? <Text style={st.inst}>Your place is from {inst}. {inst} sees your progress in this course.</Text> : null}
           {waiting && place?.code && place.amount_usd != null ? <Text style={st.inst}>Code {place.code} · {usd(place.amount_usd)} in place of {usd(place.list_price_usd ?? c.price_usd)}</Text> : null}
           {waiting ? (
@@ -302,6 +303,7 @@ const st = StyleSheet.create({
   sheetH: { fontFamily: F.head, fontSize: 24, color: C.earth },
   sheetP: { fontFamily: F.head, fontSize: 24, color: C.goldDeep },
   sheetL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: C.ink, marginBottom: 4 },
+  terms: { fontFamily: F.body, fontSize: 13, lineHeight: 18, color: 'rgba(244,236,216,0.78)', marginTop: 10, textAlign: 'center' },
   inst: { fontFamily: F.bodySemi, fontSize: 14, lineHeight: 19, color: 'rgba(244,236,216,0.88)', marginTop: 10, textAlign: 'center' },
   codeRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   was: { fontFamily: F.head, fontSize: 20, color: C.muted, textDecorationLine: 'line-through' },

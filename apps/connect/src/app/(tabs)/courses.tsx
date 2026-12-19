@@ -6,7 +6,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
-import { AI_NOTE, PROGRAMME, TRACKS, claimInvites, fetchCatalogue, type CourseCard } from '../../lib/courses';
+import { AI_NOTE, COURSE_TERMS, PROGRAMME, TRACKS, claimInvites, fetchCatalogue, type CourseCard } from '../../lib/courses';
 import { CourseCardView } from '../../components/CourseBits';
 import { STORE_APP, recoverPurchases } from '../../lib/store';
 import { GoldLine } from '../../components/GoldLine';
@@ -114,7 +114,8 @@ export default function Courses() {
               <Btn label="Ask for a live course" onPress={() => router.push(session ? '/courses-live' : '/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
             </View>
           ) : null}
-          <Text style={st.ai}>{AI_NOTE}</Text>
+          <Text style={st.ai}>{COURSE_TERMS}</Text>
+          <Text style={[st.ai, { marginTop: 6 }]}>{AI_NOTE}</Text>
         </View>
       ) : null}
     </ScrollView>

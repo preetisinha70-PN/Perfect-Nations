@@ -19,6 +19,11 @@ export const TRACKS: { id: Track; name: string; line: string }[] = [
 ];
 export const AI_NOTE = 'Preeti Sinha teaches each lesson through an AI-generated video likeness of herself, from scripts she has approved.';
 
+// What the courses are, and are not (her request, 19 Dec 2026): educational and professional development courses that
+// promise no job, certificate or qualification, and give no investment advice. Shown on the Courses tab and under the
+// button that requests or buys a place on every course page.
+export const COURSE_TERMS = 'Educational and professional development courses. They do not lead to a job, a certificate or a qualification. For education only, not investment advice.';
+
 export type Track = 'foundations' | 'instruments' | 'institutions';
 export type Course = {
   id: string; position: number; track: Track; title: string; subtitle: string | null; level: string | null;
