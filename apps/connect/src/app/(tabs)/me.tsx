@@ -7,8 +7,9 @@ import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import { notice, openLegal, removeMyFiles } from '../../lib/actions';
-import { Avatar, Btn, Empty, Sheet } from '../../components/ui';
+import { Btn, Empty, Sheet } from '../../components/ui';
 import { Badges } from '../../components/Badges';
+import { ProfilePhoto } from '../../components/ProfilePhoto';
 import { PhotoGrid } from '../../components/Photos';
 import { fetchMemberPhotos } from '../../lib/data';
 import type { Photo } from '../../lib/types';
@@ -51,7 +52,7 @@ export default function Me() {
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
       <View style={st.hero}>
-        <Avatar m={me} size={84} />
+        <ProfilePhoto size={84} />
         <Text style={st.name}>{me?.display_name}</Text>
         <Text style={st.sub}>{[me?.headline, me?.institution].filter(Boolean).join(' · ') || `@${me?.handle}`}</Text>
         <Badges m={me} size="md" />

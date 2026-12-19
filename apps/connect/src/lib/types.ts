@@ -127,7 +127,7 @@ export type Said = {
 };
 
 // A Perfect Nations term sheet (Deal Note) for a deal on the wire.
-export type NoteLite = { no: number; wire_id: string; title: string; figure: string | null; caption: string | null; kicker: string | null; terms?: [string, string][] | null; unstated?: string[] | null };
+export type NoteLite = { no: number; wire_id: string; title: string; figure: string | null; caption: string | null; kicker: string | null; terms?: [string, string][] | null; unstated?: string[] | null; standards?: string[] | null };
 export type DealNote = NoteLite & {
   kind: string;
   published_on: string | null;

@@ -104,7 +104,7 @@ export const LANG_NAMES: Record<string, string> = {
 // The term sheets: a light version for cards, the whole sheet for a deal page.
 export async function fetchNotes(ids: string[]): Promise<Record<string, NoteLite>> {
   if (!ids.length) return {};
-  const { data } = await supabase.from('deal_notes_cards').select('no, wire_id, title, figure, caption, kicker, terms, unstated').in('wire_id', ids).order('no');
+  const { data } = await supabase.from('deal_notes_cards').select('no, wire_id, title, figure, caption, kicker, terms, unstated, standards').in('wire_id', ids).order('no');
   const out: Record<string, NoteLite> = {};
   ((data as NoteLite[]) ?? []).forEach((n) => { out[n.wire_id] = n; });
   return out;

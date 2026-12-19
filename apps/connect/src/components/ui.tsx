@@ -5,15 +5,23 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, STD_ICON, moneyParts, stdColor, stdKey } from '../lib/theme';
 import { useT } from '../lib/lang';
-import { flagUrl } from '../lib/data';
+import { flagUrl, photoUrl } from '../lib/data';
 import type { MemberLite } from '../lib/types';
 
-export function Avatar({ m, size = 40 }: { m?: Pick<MemberLite, 'display_name' | 'is_co_designer'> | null; size?: number }) {
+// A member's photo (19 Dec 2026), or their initials until they add one. avatar_path only ever holds a photo that
+// passed the AI check; `uri` shows the member their own new photo while it is being checked.
+export function Avatar({ m, size = 40, uri }: { m?: (Pick<MemberLite, 'display_name' | 'is_co_designer'> & { avatar_path?: string | null }) | null; size?: number; uri?: string | null }) {
   const name = m?.display_name ?? '?';
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('');
+  const src = uri ?? (m?.avatar_path ? photoUrl(m.avatar_path) : null);
+  const ring = m?.is_co_designer ? 2.5 : 0;
   return (
-    <View style={[s.av, { width: size, height: size, borderRadius: size / 2, borderWidth: m?.is_co_designer ? 2.5 : 0 }]}>
+    <View style={[s.av, { width: size, height: size, borderRadius: size / 2, borderWidth: ring, overflow: 'hidden' }]}>
       <Text style={[s.avT, { fontSize: size * 0.38 }]}>{initials || '?'}</Text>
+      {src ? (
+        <Image source={{ uri: src }} style={{ position: 'absolute', top: 0, left: 0, width: size - ring * 2, height: size - ring * 2, borderRadius: size / 2 }}
+          contentFit="cover" transition={120} accessibilityLabel={`Photo of ${name}`} />
+      ) : null}
     </View>
   );
 }

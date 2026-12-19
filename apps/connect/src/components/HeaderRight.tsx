@@ -9,7 +9,7 @@ import { supabase } from '../lib/supabase';
 import { Avatar } from './ui';
 
 export function HeaderRight() {
-  const { session, me } = useAuth();
+  const { session, me, myNewPhoto } = useAuth();
   const [unread, setUnread] = useState(0);
   const count = useCallback(async () => {
     if (!session) { setUnread(0); return; }
@@ -38,7 +38,7 @@ export function HeaderRight() {
         ) : null}
       </Pressable>
       <Pressable onPress={() => router.push(session ? '/me' : '/sign-in')} hitSlop={8} accessibilityLabel="Your profile">
-        {session && me ? <Avatar m={me} size={30} /> : <Ionicons name="person-circle-outline" size={28} color={C.ivory} />}
+        {session && me ? <Avatar m={me} size={30} uri={myNewPhoto} /> : <Ionicons name="person-circle-outline" size={28} color={C.ivory} />}
       </Pressable>
     </View>
   );

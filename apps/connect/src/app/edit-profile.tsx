@@ -1,12 +1,13 @@
 // Edit your public profile.
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { C, F } from '../lib/theme';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
 import { notice } from '../lib/actions';
 import { Btn, Chip, Kicker } from '../components/ui';
+import { ProfilePhoto } from '../components/ProfilePhoto';
 
 const ROLES = ['government', 'development bank', 'investor', 'bank', 'company', 'foundation', 'civil society', 'academia', 'media', 'student', 'other'];
 
@@ -35,6 +36,11 @@ export default function EditProfile() {
   );
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 8, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <Kicker>Profile photo</Kicker>
+      <View style={st.photo}>
+        <ProfilePhoto size={96} dark={false} />
+        <Text style={st.tip}>Tap the photo to add or change it. Square photos work best; every photo is checked before others see it.</Text>
+      </View>
       {field('Name', 'display_name', 80)}
       {field('Handle', 'handle', 30)}
       {field('Title', 'headline', 120)}
@@ -55,4 +61,5 @@ export default function EditProfile() {
 const st = StyleSheet.create({
   input: { minHeight: 46, borderRadius: 14, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper, paddingHorizontal: 14, fontFamily: F.body, fontSize: 16, color: C.ink, marginBottom: 6 },
   tip: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: -4 },
+  photo: { alignItems: 'center', gap: 12, paddingVertical: 8, marginBottom: 6 },
 });

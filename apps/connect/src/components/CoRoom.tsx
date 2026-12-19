@@ -39,7 +39,7 @@ export function CoRoom({ slug, name, bySlug }: { slug: string; name: string; byS
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingVertical: 4 }}>
           {people.map((p) => (
             <Pressable key={p.id} onPress={() => router.push(`/member/${p.id}`)} style={st.person}>
-              <Avatar m={{ display_name: p.display_name, is_co_designer: true }} size={48} />
+              <Avatar m={{ display_name: p.display_name, is_co_designer: true, avatar_path: p.avatar_path }} size={48} />
               <Text style={st.pName} numberOfLines={2}>{p.display_name}</Text>
               <Badges m={{ is_co_designer: false, is_verified_official: p.is_verified_official }} />
             </Pressable>

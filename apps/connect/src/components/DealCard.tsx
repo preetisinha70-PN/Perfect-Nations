@@ -10,7 +10,7 @@ import { Animated, Easing, LayoutChangeEvent, NativeScrollEvent, NativeSynthetic
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
-import { C, F, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
+import { C, F, STANDARDS, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import type { DealText } from '../lib/data';
 import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
@@ -43,7 +43,30 @@ const WHY: Record<string, string> = {
   Education: 'Schooling and skills for every child and every worker.',
   Health: 'Care within reach, and the clinics and medicines to give it.',
   Livelihood: 'Work, enterprise and income that lift families for good.',
+  Transport: 'Rail, roads and ports that carry people to work, school and care.',
 };
+
+// Every standard a deal serves: the wire's own first, then the others its Deal Note names (19 Dec 2026; Preeti Sinha,
+// President and CEO: "In Bangladesh this deal is not just about education. Can you add the agriculture and railway
+// elements").
+export const dealStandards = (w: Wire, note?: NoteLite) => {
+  const out: string[] = [];
+  for (const x of [w.standard, ...(note?.standards ?? [])]) {
+    const k = stdKey(x);
+    if (k && !out.includes(k)) out.push(k);
+  }
+  return out;
+};
+const listWords = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const NUM_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+// Transport is an Enabler, not a BASE standard: it is named as the ground the standards stand on.
+function whyMany(stds: string[], where: string) {
+  const base = stds.filter((k) => STANDARDS.includes(k)).map((k) => k.toLowerCase());
+  const rest = stds.filter((k) => !STANDARDS.includes(k)).map((k) => k.toLowerCase());
+  const head = base.length > 1 ? `This deal moves ${NUM_WORDS[base.length]} BASE standards at once in ${where}: ${listWords(base)}`
+    : `This deal moves the BASE standard of ${base[0] ?? 'living'} in ${where}`;
+  return rest.length ? `${head}, and the ${listWords(rest)} they stand on` : head;
+}
 
 const longDate = (iso?: string | null, loc = 'en-GB') =>
   iso ? new Date(iso.slice(0, 10) + 'T12:00:00Z').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -158,24 +181,40 @@ function TermSlide({ w, size, col, note }: { w: Wire; size: number; col: string;
   );
 }
 
-function WhySlide({ w, size, col, home }: { w: Wire; size: number; col: string; home: Nation | null }) {
+function WhySlide({ w, size, col, home, stds }: { w: Wire; size: number; col: string; home: Nation | null; stds: string[] }) {
   const t = useT();
   const { lang } = useLang();
-  const std = stdKey(w.standard);
+  const std = stds[0] ?? stdKey(w.standard);
+  const many = stds.length > 1;
   const where = (w.nations ?? []).length === 1 ? w.nations![0] : w.region ?? 'the nations';
   return (
     <View style={[st.slide, { width: size, height: size, backgroundColor: C.earth, padding: 18 }]}>
       <Text style={[st.sKick, { color: C.gold }]}>{t('Why it matters')}</Text>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14 }}>
-        <View style={[st.whyIcon, { backgroundColor: col }]}>
-          <Ionicons name={(STD_ICON[std] ?? 'globe') as any} size={30} color={C.paper} />
+      {many ? (
+        <View style={{ marginTop: 14, gap: 8 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {stds.map((k) => (
+              <View key={k} style={[st.whyIconS, { backgroundColor: stdColor(k) }]}>
+                <Ionicons name={(STD_ICON[k] ?? 'globe') as any} size={22} color={C.paper} />
+              </View>
+            ))}
+          </View>
+          <Text style={st.whyStdS} numberOfLines={2}>{stds.map((k) => t(k)).join(' · ')}</Text>
         </View>
-        <Text style={st.whyStd}>{std ? t(std) : t('Development')}</Text>
-      </View>
-      <Text style={st.whyLine}>{t(WHY[std] ?? 'Capital for the basic standards of living, for everyone.')}</Text>
+      ) : (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14 }}>
+          <View style={[st.whyIcon, { backgroundColor: col }]}>
+            <Ionicons name={(STD_ICON[std] ?? 'globe') as any} size={30} color={C.paper} />
+          </View>
+          <Text style={st.whyStd}>{std ? t(std) : t('Development')}</Text>
+        </View>
+      )}
+      {many ? null : <Text style={st.whyLine}>{t(WHY[std] ?? 'Capital for the basic standards of living, for everyone.')}</Text>}
       {lang === 'en' ? (
         <Text style={st.whyP}>
-          This deal moves the BASE standard of {std ? std.toLowerCase() : 'living'} in {where}
+          {many
+            ? whyMany(stds, where)
+            : `This deal moves the BASE standard of ${std ? std.toLowerCase() : 'living'} in ${where}`}
           {w.capital === 'private' ? ', with private capital' : w.capital === 'public' ? ', with public capital' : ''}.
           {w.sovereign ? ' The nation raised or committed this money itself.' : ''}
         </Text>
@@ -240,6 +279,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
   const nations = (w.nations ?? []).slice(0, compact ? 3 : 6);
   const more = (w.nations?.length ?? 0) - nations.length;
   const col = stdColor(w.standard);
+  const stds = dealStandards(w, note);
   const first = (w.nations ?? []).map((n) => byName?.get(n)).find(Boolean) ?? null;
   const iso2 = first ? lang?.get(first.slug)?.iso2 : undefined;
   const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text) ?? null;
@@ -288,7 +328,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
               <MotionSlide w={w} size={width} col={w.standard ? col : C.lagoon} iso2={iso2} title={noteTitle ?? head} fig={note?.figure ?? w.figure ?? null} run type={type} />
             </Pressable>
             <TermSlide w={w} size={width} col={col} note={note} />
-            <WhySlide w={w} size={width} col={col} home={home} />
+            <WhySlide w={w} size={width} col={col} home={home} stds={stds} />
             <SourceSlide w={w} size={width} note={note} />
           </ScrollView>
         ) : <View style={{ aspectRatio: 1 }} />}
@@ -324,7 +364,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         {noteTitle ?? head}
       </Text>
       <View style={st.chips}>
-        {w.standard ? <StdChip s={w.standard} small /> : null}
+        {stds.map((k) => <StdChip key={k} s={k} small />)}
         {nations.slice(0, 3).map((n) => {
           const nat = byName?.get(n);
           const iso = nat ? lang?.get(nat.slug)?.iso2 : undefined;
@@ -355,7 +395,7 @@ function CompactCard({ w, col, title, note, tag, nations, more, byName, lang, ty
         {fig ? <Text style={st.cFig}>{fig}</Text> : null}
       </View>
       <View style={st.chips}>
-        {w.standard ? <StdChip s={w.standard} small /> : null}
+        {dealStandards(w, note).slice(0, 3).map((k: string) => <StdChip key={k} s={k} small />)}
         {nations.map((n: string) => {
           const nat = byName?.get(n);
           const iso = nat ? lang?.get(nat.slug)?.iso2 : undefined;
@@ -403,6 +443,8 @@ const st = StyleSheet.create({
 
   whyIcon: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
   whyStd: { fontFamily: F.head, fontSize: 34, color: C.ivory },
+  whyIconS: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: 'rgba(244,236,216,0.35)' },
+  whyStdS: { fontFamily: F.head, fontSize: 22, lineHeight: 26, color: C.ivory },
   whyLine: { fontFamily: F.headSemi, fontSize: 23, lineHeight: 26, color: C.gold, marginTop: 14 },
   whyP: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: tint(C.ivory, 0.9), marginTop: 10 },
   whyGap: { marginTop: 'auto', padding: 10, borderRadius: 12, backgroundColor: tint('#FFFFFF', 0.08) },

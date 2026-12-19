@@ -33,9 +33,11 @@ export const STD_COLOR: Record<string, string> = {
   Education: '#5B4B9A',
   Health: '#B03A4E',
   Livelihood: '#0E7C6B',
+  // Transport, an Enabler: the rail, roads and ports every standard stands on (19 Dec 2026; not a search filter).
+  Transport: '#5A6470',
 };
 export const STD_ICON: Record<string, string> = {
-  Food: 'nutrition', Water: 'water', Shelter: 'home', Energy: 'flash', Education: 'school', Health: 'medkit', Livelihood: 'briefcase',
+  Food: 'nutrition', Water: 'water', Shelter: 'home', Energy: 'flash', Education: 'school', Health: 'medkit', Livelihood: 'briefcase', Transport: 'train',
 };
 // "Livelihoods" in a blueprint file is the same standard as "Livelihood".
 export const stdKey = (s?: string | null) => (s ? (STD_COLOR[s] ? s : s.replace(/s$/, '')) : '');
