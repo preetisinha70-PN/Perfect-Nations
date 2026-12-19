@@ -207,7 +207,7 @@ HTML = """<!doctype html>
 <div id="pn-soon">
   <main class="cs-hero" aria-labelledby="cs-h1">
     <p class="cs-eb">Coming soon</p>
-    <div class="cs-seal"><img class="cs-logo" src="""" + seal_url + """" width="200" height="200" alt="The Perfect Nations logo: a cup in laurels, crowned by seven stars, one for each basic standard of living"></div>
+    <div class="cs-seal"><img class="cs-logo" src="SEAL_URL" width="200" height="200" alt="The Perfect Nations logo: a cup in laurels, crowned by seven stars, one for each basic standard of living"></div>
     <p class="cs-word">Perfect Nations<sup>&reg;</sup></p>
     <h1 class="cs-h1" id="cs-h1">Civilization Re-Defined</h1>
     <p class="cs-caps">Designing the Prosperity of Nations</p>
@@ -245,6 +245,7 @@ HTML = """<!doctype html>
 </html>
 """
 
+HTML = HTML.replace('SEAL_URL', seal_url)
 assert all(ord(c) < 128 for c in HTML), 'ASCII only'
 assert "'" not in re.sub(r'<style>.*?</style>|<script>.*?</script>', '', HTML, flags=re.S), 'no straight apostrophes in copy'
 # Defence: no style rule may select body or html with display, height or alignment (the fault of 18 Dec 2026)
