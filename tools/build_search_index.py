@@ -95,6 +95,7 @@ PAGES = [
     ['Perfect Nations Intelligence', '/intelligence/', 'intelligence perfect nations intelligence civilization engine platform'],
     ['For Funders', '/for-funders/', 'funders investors impact deal pipeline development banks foundations climate funds blended finance match of the week'],
     ['Membership', '/membership/', 'membership member join observer portal deal maker portal data room subscription price'],
+    ['Courses', '/courses/', 'courses course making capital do good learn learning lessons class training teach education impact investing development finance innovative instruments outcome bonds blended finance guarantees debt swaps executive university foundation bank preeti sinha'],
     ['Subscribe free', '/subscribe/', 'subscribe newsletter monday email free state of nations sign up'],
     ['About', '/about/', 'about mission vision president ceo preeti sinha logo'],
     ['Contact', '/contact/', 'contact conversation partner invest enquiry email'],

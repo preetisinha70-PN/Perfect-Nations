@@ -1,0 +1,938 @@
+{
+  "_note": "Public outline of the Making Capital Do Good courses, for the website page pages/courses.html (tools/build_courses.py). Outlines only: lesson transcripts, quizzes and materials stay in the app for members with a place. Taken from apps/connect/content/courses.json on branch app-connect-2026-12-15 (19 Dec 2026); the page also reads public.courses and public.course_lessons live, so a price, a status or a lesson changed in the app shows on the site by itself.",
+  "programme": {
+    "name": "Making Capital Do Good",
+    "line": "Courses in impact investing and innovative development finance, taught by Preeti Sinha, President and CEO of Perfect Nations.",
+    "live": "Every course can be taught live for your university, foundation or bank, online or on site. The price is quoted for each institution.",
+    "note": "Preeti Sinha teaches each lesson through an AI-generated video likeness of herself, from scripts she has approved.",
+    "tracks": [
+      {
+        "id": "foundations",
+        "name": "Foundations",
+        "line": "For universities, students and anyone new to the field."
+      },
+      {
+        "id": "instruments",
+        "name": "The instruments, in depth",
+        "line": "One instrument per course, with real term sheets."
+      },
+      {
+        "id": "institutions",
+        "name": "For institutions",
+        "line": "For foundations moving into impact investing, and for banks launching new instruments."
+      }
+    ],
+    "teacher": {
+      "name": "Preeti Sinha",
+      "title": "President and CEO, Perfect Nations",
+      "bio": "Preeti Sinha is a development banker and the President and CEO of Perfect Nations. She has been Executive Secretary and Head of Agency of the UN Capital Development Fund (UNCDF) in New York, President and CEO of FFD Financing for Development in Geneva, and Chief Resource Mobilization Officer of the African Development Bank, after several years in investment banks and multilateral development banks: J.P. Morgan, Lehman Brothers, Rabobank and the World Bank."
+    }
+  },
+  "courses": [
+    {
+      "id": "making-capital-do-good",
+      "position": 1,
+      "track": "foundations",
+      "title": "Making Capital Do Good: The Foundations",
+      "subtitle": "How capital reaches schools, clinics, power and water",
+      "level": "Introductory",
+      "price_usd": 195,
+      "status": "preparing",
+      "summary": "Where the money for schools, clinics, power and water comes from, who lends it, on what terms, and why so much of it arrives late or never arrives at all.",
+      "audience": [
+        "University students and faculty",
+        "New staff at foundations and banks",
+        "Government officials"
+      ],
+      "outcomes": [
+        "Map the institutions that finance development, from the World Bank and regional development banks to bilateral agencies and private lenders",
+        "Read the terms of a sovereign loan: price, tenor, grace period and conditions",
+        "Tell concessional finance from commercial finance, and know when each fits",
+        "Follow a project from appraisal to disbursement to results"
+      ],
+      "lessons": [
+        {
+          "title": "The map of development finance",
+          "summary": "Multilateral and regional development banks, bilateral agencies, development finance institutions and private capital, and what each one does.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "How a nation borrows",
+          "summary": "Sovereign loans, grants and bonds; concessional and commercial terms; what keeps debt sustainable.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Lending to companies",
+          "summary": "How development finance institutions lend to and invest in companies, banks and funds.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "From appraisal to results",
+          "summary": "The project cycle: identification, appraisal, approval, disbursement, supervision and evaluation.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Bringing private capital in",
+          "summary": "Co-financing, syndications, and why private capital follows public capital.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Reading the deal flow",
+          "summary": "Using the Perfect Nations deal database to follow what is financed, where, and for which BASE standard.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "impact-investing",
+      "position": 2,
+      "track": "foundations",
+      "title": "Impact Investing",
+      "subtitle": "From grants to investments",
+      "level": "Introductory",
+      "price_usd": 195,
+      "status": "preparing",
+      "summary": "How investors seek a financial return and a measured social or environmental result at the same time, and what separates impact investing from philanthropy and from ordinary investing.",
+      "audience": [
+        "University students and faculty",
+        "Foundation staff and trustees",
+        "Wealth and asset managers"
+      ],
+      "outcomes": [
+        "Place any investment on the spectrum of capital, from grants to commercial investment",
+        "Judge intention, additionality and measurement in an impact claim",
+        "Use established frameworks such as IRIS+ to measure impact",
+        "Write a first impact thesis"
+      ],
+      "lessons": [
+        {
+          "title": "The spectrum of capital",
+          "summary": "Grants, recoverable grants, concessional loans, impact-first and finance-first investments.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Intention, additionality and measurement",
+          "summary": "The three tests that separate impact investing from ordinary investing.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Measuring impact in practice",
+          "summary": "Indicators, baselines, counterfactuals and the frameworks investors use.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Asset classes for impact",
+          "summary": "Private debt, private equity, funds and bonds, and what each can do.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Avoiding impact washing",
+          "summary": "How to read an impact report critically, and the questions to ask.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Your impact thesis",
+          "summary": "From a problem you care about to an investment strategy you can defend.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "innovative-instruments",
+      "position": 3,
+      "track": "foundations",
+      "title": "Innovative Development Finance Instruments",
+      "subtitle": "The flagship course of Making Capital Do Good",
+      "level": "Intermediate",
+      "price_usd": 295,
+      "status": "open",
+      "summary": "Seven lessons on the instruments that move money forward in time, tie it to verified results, or both: vaccine bonds, education guarantees, impact bonds and the World Bank’s outcome bonds, each with its real terms.",
+      "audience": [
+        "University students and faculty",
+        "Foundations moving into impact investing",
+        "Banks and issuers",
+        "Government officials"
+      ],
+      "outcomes": [
+        "Explain how front-loading, guarantees and outcome-based finance work, with real term sheets",
+        "Name the parties in each structure and what each one risks",
+        "Judge which instrument fits a given problem of timing, results or risk",
+        "Sketch a one-page term sheet for an instrument of your own"
+      ],
+      "lessons": [
+        {
+          "title": "Money that arrives in time",
+          "summary": "The two problems every innovative instrument answers: money that arrives late, and money that pays for activity rather than results.",
+          "minutes": 5,
+          "preview": true
+        },
+        {
+          "title": "Front-loading pledges: the vaccine bonds of IFFIm",
+          "summary": "How eleven donor governments’ long-term pledges became more than US$11.3 billion of bonds for Gavi’s vaccines.",
+          "minutes": 6,
+          "preview": false
+        },
+        {
+          "title": "Guarantees that multiply lending: IFFEd",
+          "summary": "How donor guarantees and grants let the Asian Development Bank lend at least US$500 million more for education, about four dollars for each dollar guaranteed.",
+          "minutes": 6,
+          "preview": false
+        },
+        {
+          "title": "Paying for results: development impact bonds in India",
+          "summary": "Educate Girls and the Quality Education India bond: investors carried the risk, and outcome funders paid only for learning an independent evaluator verified.",
+          "minutes": 7,
+          "preview": false
+        },
+        {
+          "title": "Outcome bonds at the World Bank: from UNICEF to the Rhino Bond",
+          "summary": "How a AAA-rated issuer protects investors’ principal while their return depends on a result in the real world.",
+          "minutes": 7,
+          "preview": false
+        },
+        {
+          "title": "Bringing future climate income forward: the Amazon and Ghana",
+          "summary": "Two World Bank outcome bonds turn future carbon income into up-front finance: native forest in the Amazon and 400,000 cleaner cookstoves in Ghana.",
+          "minutes": 7,
+          "preview": false
+        },
+        {
+          "title": "Design your own instrument",
+          "summary": "Five questions that turn a problem into an instrument, and a one-page term sheet to share with the Community.",
+          "minutes": 6,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "outcome-bonds",
+      "position": 4,
+      "track": "instruments",
+      "title": "Outcome Bonds",
+      "subtitle": "Paying for results",
+      "level": "Intermediate",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "Impact bonds, outcomes funds and the World Bank’s outcome bonds: how to price an outcome, verify it, and share the risk between investors and funders.",
+      "audience": [
+        "Foundations as outcome funders",
+        "Governments",
+        "Impact investors"
+      ],
+      "outcomes": [
+        "Name every party to an outcome-based deal and its risk",
+        "Choose and price outcomes that can be verified",
+        "Compare impact bonds, outcomes funds and outcome bonds",
+        "Learn from the results of real deals"
+      ],
+      "lessons": [
+        {
+          "title": "Why pay for results",
+          "summary": "What changes when money follows verified outcomes rather than activities.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Who is who",
+          "summary": "Outcome funder, investor, service provider, evaluator and intermediary.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Choosing and pricing outcomes",
+          "summary": "Metrics, targets, payment bands and caps.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Measurement and verification",
+          "summary": "Comparison groups, independent evaluators and data.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Cases from India",
+          "summary": "Educate Girls and Quality Education India, term by term.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "From impact bonds to outcome bonds",
+          "summary": "Outcomes funds, and the World Bank’s outcome bonds on the capital markets.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "labelled-bonds",
+      "position": 5,
+      "track": "instruments",
+      "title": "Green, Social, Sustainability and Sustainability-Linked Bonds",
+      "subtitle": "The labelled bond market",
+      "level": "Intermediate",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "How issuers label bonds for their use of proceeds or tie them to sustainability targets, how investors judge them, and how a nation or bank builds a framework.",
+      "audience": [
+        "Banks and issuers",
+        "Finance ministries and debt offices",
+        "Investors"
+      ],
+      "outcomes": [
+        "Tell use-of-proceeds bonds from sustainability-linked bonds",
+        "Read a bond framework and its external review",
+        "Set credible indicators and targets",
+        "Plan the impact report investors expect"
+      ],
+      "lessons": [
+        {
+          "title": "The labelled bond market",
+          "summary": "Green, social, sustainability and sustainability-linked bonds, and who buys them.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Use-of-proceeds bonds",
+          "summary": "Eligible projects, management of proceeds and the market’s voluntary principles.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Sustainability-linked bonds",
+          "summary": "Key performance indicators, targets and coupon step-ups.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Sovereign labelled bonds",
+          "summary": "How nations issue labelled bonds, and what they finance.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "External review and impact reporting",
+          "summary": "Second-party opinions, verification and annual reports.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Building your framework",
+          "summary": "From eligible spending to a framework ready for investors.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "blended-finance",
+      "position": 6,
+      "track": "instruments",
+      "title": "Blended Finance",
+      "subtitle": "Structuring catalytic capital",
+      "level": "Advanced",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "How public and philanthropic capital takes the risks private investors will not, so that far more private capital can follow.",
+      "audience": [
+        "Foundations",
+        "Development finance institutions",
+        "Fund managers"
+      ],
+      "outcomes": [
+        "Design first-loss and subordinated layers",
+        "Use guarantees and technical assistance in a blend",
+        "Judge how much private capital a blend truly mobilises",
+        "Learn from blended deals in the deal database"
+      ],
+      "lessons": [
+        {
+          "title": "What blending means",
+          "summary": "Catalytic capital, mobilisation and the right amount of concession.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "First-loss and subordinated capital",
+          "summary": "Layering a fund or a loan so that each investor takes the risk it can bear.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Guarantees and insurance in a blend",
+          "summary": "Covering the specific risks that keep investors away.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Technical assistance facilities",
+          "summary": "Grants that prepare projects and make them investable.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Funds and platforms",
+          "summary": "Structures that repeat a blend across many deals.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Lessons from real blended deals",
+          "summary": "What worked, what did not, and why.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "guarantees",
+      "position": 7,
+      "track": "instruments",
+      "title": "Guarantees and Risk Sharing",
+      "subtitle": "How a promise multiplies capital",
+      "level": "Advanced",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "Partial credit and partial risk guarantees, political risk insurance, portfolio guarantees and currency protection: the tools that let lenders lend where they otherwise would not.",
+      "audience": [
+        "Banks",
+        "Foundations",
+        "Development finance institutions"
+      ],
+      "outcomes": [
+        "Explain why a guarantee multiplies lending",
+        "Choose between credit, risk and portfolio guarantees",
+        "Understand currency risk and local-currency lending",
+        "Price a guarantee and judge its capital effect"
+      ],
+      "lessons": [
+        {
+          "title": "Why guarantees multiply capital",
+          "summary": "Capital, ratings and the lending a guarantee unlocks.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Partial credit and partial risk guarantees",
+          "summary": "Covering a lender’s default risk, or a specific government risk.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Political risk insurance",
+          "summary": "Protection against expropriation, war and currency inconvertibility.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Portfolio guarantees",
+          "summary": "Guaranteeing a share of a bank’s loans, as IFFEd does at ADB.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Currency risk",
+          "summary": "Why local-currency lending matters, and how it is hedged.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Pricing and capital",
+          "summary": "What a guarantee costs, and what it saves.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "debt-swaps",
+      "position": 8,
+      "track": "instruments",
+      "title": "Debt Swaps for Nature, Climate and Education",
+      "subtitle": "Turning debt service into investment",
+      "level": "Advanced",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "How a nation can buy back or refinance debt on better terms and commit the savings to nature, climate or schooling.",
+      "audience": [
+        "Finance ministries",
+        "Banks",
+        "Conservation and education funders"
+      ],
+      "outcomes": [
+        "Explain how a debt swap works, step by step",
+        "Compare swaps for nature, climate, education and health",
+        "Understand the credit enhancement behind a swap",
+        "Judge when a swap makes sense for a nation"
+      ],
+      "lessons": [
+        {
+          "title": "How a debt swap works",
+          "summary": "Buy-backs, refinancing and the savings a swap creates.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Swaps for nature and climate",
+          "summary": "Committing savings to conservation and adaptation.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Swaps for education and health",
+          "summary": "Converting debt service into schools and clinics.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Credit enhancement",
+          "summary": "The guarantees and insurance that make the new debt cheaper.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Monitoring the commitments",
+          "summary": "Trust funds, targets and independent oversight.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "When a swap makes sense",
+          "summary": "The costs, the risks and the alternatives.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "front-loading",
+      "position": 9,
+      "track": "instruments",
+      "title": "Front-Loading Finance",
+      "subtitle": "Vaccine bonds and education guarantees",
+      "level": "Intermediate",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "How long-term donor commitments become money today: IFFIm’s vaccine bonds, IFFEd’s guarantees and advance commitments that pay for products before they exist.",
+      "audience": [
+        "Donor agencies",
+        "Foundations",
+        "Health and education ministries"
+      ],
+      "outcomes": [
+        "Explain the timing problem in aid",
+        "Read the terms of IFFIm and IFFEd in depth",
+        "Understand advance market commitments",
+        "Judge whether a pledge is bankable"
+      ],
+      "lessons": [
+        {
+          "title": "The timing problem in aid",
+          "summary": "Why money promised over years is worth more when it arrives now.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "IFFIm in depth",
+          "summary": "Twenty years of vaccine bonds, from structure to results.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "IFFEd in depth",
+          "summary": "Guarantees and grants that multiply education lending.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Advance market commitments",
+          "summary": "Promising to buy so that producers will invest.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "What makes a pledge bankable",
+          "summary": "Legal form, payment conditions and credit quality.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Beyond vaccines and schools",
+          "summary": "Applying front-loading to water, nutrition and housing.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "learning-finance",
+      "position": 10,
+      "track": "instruments",
+      "title": "Financing Learning and Early Childhood",
+      "subtitle": "Capital for children",
+      "level": "Intermediate",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "The instruments that finance schools, learning and the earliest years of life, and how a foundation can put its money where children learn most.",
+      "audience": [
+        "Foundations focused on children and learning",
+        "Education ministries",
+        "Impact investors"
+      ],
+      "outcomes": [
+        "Price the learning gap a nation faces",
+        "Use outcome funding for learning",
+        "Combine guarantees and grants for school systems",
+        "Design a foundation’s portfolio for children"
+      ],
+      "lessons": [
+        {
+          "title": "The learning crisis and its price",
+          "summary": "What it costs a nation when children are in school but not learning.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Paying for learning",
+          "summary": "Education impact bonds and outcomes funds.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Guarantees and grants for school systems",
+          "summary": "How IFFEd’s model reaches a million students in Karnataka.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "The earliest years",
+          "summary": "Financing care, nutrition and learning through play.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Measuring learning credibly",
+          "summary": "Assessments, comparison groups and data a funder can trust.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "A portfolio for children",
+          "summary": "Grants, guarantees and outcome funding in one strategy.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "climate-livelihoods",
+      "position": 11,
+      "track": "instruments",
+      "title": "Climate Finance for Livelihoods and Resilience",
+      "subtitle": "Climate money that reaches people",
+      "level": "Intermediate",
+      "price_usd": 295,
+      "status": "preparing",
+      "summary": "How climate finance can create work and protect incomes: clean energy access, carbon markets under the Paris Agreement, outcome bonds and climate insurance.",
+      "audience": [
+        "Foundations focused on climate and livelihoods",
+        "Banks",
+        "Governments"
+      ],
+      "outcomes": [
+        "Connect climate finance to livelihoods",
+        "Explain carbon markets and Article 6",
+        "Read outcome bonds linked to carbon",
+        "Build a climate and livelihoods portfolio"
+      ],
+      "lessons": [
+        {
+          "title": "Climate finance for people",
+          "summary": "Why the best climate investments also create work.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Clean energy access",
+          "summary": "Pay-as-you-go solar, mini-grids and clean cooking.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Carbon markets and Article 6",
+          "summary": "How nations trade emission reductions, and what it finances.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Outcome bonds linked to carbon",
+          "summary": "The Amazon and Ghana bonds, in depth.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Adaptation and insurance",
+          "summary": "Protecting farmers and families from climate shocks.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "A climate and livelihoods portfolio",
+          "summary": "From grants to investments, in one strategy.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "foundation-playbook",
+      "position": 12,
+      "track": "institutions",
+      "title": "From Philanthropy to Impact Investing",
+      "subtitle": "A foundation’s playbook",
+      "level": "Executive",
+      "price_usd": 395,
+      "status": "preparing",
+      "summary": "For foundations moving part of their endowment and grants into impact investing: the tools, the governance and a three-year plan.",
+      "audience": [
+        "Foundation boards, chief executives and investment teams"
+      ],
+      "outcomes": [
+        "Choose between programme-related and mission-related investments",
+        "Use recoverable grants, guarantees and first-loss capital",
+        "Act as an outcome funder",
+        "Set the policy and governance for impact investing"
+      ],
+      "lessons": [
+        {
+          "title": "Why foundations invest for impact",
+          "summary": "Putting more than the annual grant budget to work.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Programme-related and mission-related investments",
+          "summary": "Two routes, two sets of rules.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Recoverable grants, guarantees and first loss",
+          "summary": "Catalytic tools only a foundation can offer.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Becoming an outcome funder",
+          "summary": "Paying for verified results, and what it takes.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Governance and policy",
+          "summary": "The investment committee, the policy and the reporting.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "A three-year plan",
+          "summary": "From a first deal to a portfolio.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "launch-instrument",
+      "position": 13,
+      "track": "institutions",
+      "title": "Launching an Innovative Instrument",
+      "subtitle": "From idea to market",
+      "level": "Executive",
+      "price_usd": 395,
+      "status": "preparing",
+      "summary": "For banks and issuers: how an idea becomes a term sheet, a rated and documented bond or loan, an order book and a track record.",
+      "audience": [
+        "Banks",
+        "Development finance institutions",
+        "Issuers and their advisers"
+      ],
+      "outcomes": [
+        "Turn an idea into a term sheet",
+        "Choose the issuer, structure and hedges",
+        "Prepare ratings, documentation and listing",
+        "Build the order book and the impact report"
+      ],
+      "lessons": [
+        {
+          "title": "From idea to term sheet",
+          "summary": "The problem, the payer, the result and the structure.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Issuer and structure",
+          "summary": "Who issues, who hedges and who carries the risk.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Ratings, documents and listing",
+          "summary": "What investors and regulators need to see.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "The impact framework",
+          "summary": "Metrics, verification and reporting from day one.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Building the order book",
+          "summary": "Finding the investors who buy outcome-linked paper.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "After the issue",
+          "summary": "Reporting, lessons and the next deal.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "resource-mobilization",
+      "position": 14,
+      "track": "institutions",
+      "title": "Resource Mobilization for Development Institutions",
+      "subtitle": "Raising capital for the public good",
+      "level": "Executive",
+      "price_usd": 395,
+      "status": "preparing",
+      "summary": "From Preeti Sinha’s years as Chief Resource Mobilization Officer of the African Development Bank: how development institutions raise funds from governments, foundations and markets.",
+      "audience": [
+        "Development banks and agencies",
+        "Multilateral funds",
+        "Large non-profits"
+      ],
+      "outcomes": [
+        "Plan a replenishment of concessional funds",
+        "Use co-financing and trust funds",
+        "Build partnerships with foundations and companies",
+        "Make the case to donors and investors"
+      ],
+      "lessons": [
+        {
+          "title": "What resource mobilization is",
+          "summary": "Every source of capital a development institution can draw on.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Replenishments",
+          "summary": "How concessional funds are refilled by donor governments.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Co-financing and trust funds",
+          "summary": "Pooling money with partners, and the rules that come with it.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Foundations and the private sector",
+          "summary": "New partners, new expectations.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Making the case",
+          "summary": "Evidence, stories and the numbers that persuade.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "A resource mobilization plan",
+          "summary": "Targets, partners and a calendar.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    },
+    {
+      "id": "capital-architecture",
+      "position": 15,
+      "track": "institutions",
+      "title": "Designing a Nation’s Capital Architecture",
+      "subtitle": "The Perfect Nations method",
+      "level": "Executive",
+      "price_usd": 395,
+      "status": "preparing",
+      "summary": "The capstone: price the BASE standards for every citizen, read a nation’s asset ledger, find the weakest link, and match each gap to the instrument and institution that closes it.",
+      "audience": [
+        "Government officials",
+        "Development banks",
+        "Advisers to nations"
+      ],
+      "outcomes": [
+        "Price the seven BASE standards per citizen",
+        "Read a nation’s asset ledger",
+        "Find the weakest link that sets Perfect Capita",
+        "Match each gap to an instrument and an institution"
+      ],
+      "lessons": [
+        {
+          "title": "The BASE standards",
+          "summary": "The Basic Standards for Everyone, and how to measure them.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "The asset ledger",
+          "summary": "What a nation owns: land, minerals, water, energy, institutions and people.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Perfect Capita",
+          "summary": "Pricing the standards per citizen, and the seven stars.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "The weakest link",
+          "summary": "Why the furthest standard sets the pace for a nation.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Matching instruments to gaps",
+          "summary": "Which instrument and which institution closes each gap.",
+          "minutes": null,
+          "preview": false
+        },
+        {
+          "title": "Capstone: a blueprint for one nation",
+          "summary": "Your own capital architecture, presented to the Community.",
+          "minutes": null,
+          "preview": false
+        }
+      ]
+    }
+  ]
+}
