@@ -184,7 +184,7 @@ function WhySlide({ w, size, col, home }: { w: Wire; size: number; col: string; 
       )}
       {home?.gap_text ? (
         <View style={st.whyGap}>
-          <Text style={st.whyGapK}>{t('Where {x} stands', { x: home.name })}</Text>
+          <Text style={st.whyGapK}>{t('The widest gap: {x}', { x: home.name })}</Text>
           <Text style={st.whyGapT} numberOfLines={3}>{home.gap ? `${home.gap} ${home.gap_text.charAt(0).toLowerCase()}${home.gap_text.slice(1)}` : home.gap_text}</Text>
         </View>
       ) : null}

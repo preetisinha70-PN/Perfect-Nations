@@ -199,7 +199,7 @@ export default function Feed() {
         </Pressable>
       </View>
           <Text style={st.modeLine}>{mode === 'news' ? t('Deals since March 2026: the news, term sheets and the Perfect Nations analysis.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
-          {mode === 'news' ? <Text style={st.disclaim}>{t('Each headline links to the original article, which belongs to its publisher. Perfect Nations is not affiliated with the publishers. Figures as each source states them; not investment advice.')}</Text> : null}
+          {mode === 'news' ? <Text style={st.disclaim}>{t('Term sheets are set out by Perfect Nations from the facts of each deal. Sources are linked only when they are trusted: development banks, governments, the UN family and major news agencies. Not investment advice.')}</Text> : null}
     </View>
   );
   if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;

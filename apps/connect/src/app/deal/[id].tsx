@@ -108,7 +108,7 @@ export default function DealRoom() {
             {more.map((x) => <DealCard key={x.id} w={x} compact note={moreNotes[x.id]} text={moreTexts[x.id]} byName={maps?.byName} lang={maps?.lang} />)}
           </View>
         ) : null} />
-      <Text style={st.disclaim}>{t('Each headline links to the original article, which belongs to its publisher. Perfect Nations is not affiliated with the publishers. Figures as each source states them; not investment advice.')}</Text>
+      <Text style={st.disclaim}>{t('Term sheets are set out by Perfect Nations from the facts of each deal. Sources are linked only when they are trusted: development banks, governments, the UN family and major news agencies. Not investment advice.')}</Text>
     </ScrollView>
   );
 }
