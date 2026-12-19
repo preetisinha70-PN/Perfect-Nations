@@ -63,7 +63,7 @@ export default function Compose() {
     if (!session) { router.replace('/sign-in'); return; }
     (async () => {
       if (params.nation) { const n = (await nations()).bySlug.get(params.nation); if (n) setNation({ slug: n.slug, name: n.name }); }
-      if (params.wire) { const { data } = await supabase.from('capital_wire').select('*').eq('id', params.wire).maybeSingle(); setWire(data as Wire); }
+      if (params.wire) { const { data } = await supabase.from('wire_cards').select('*').eq('id', params.wire).maybeSingle(); setWire(data as Wire); }
       if (params.photos) pick();
     })();
   }, [session, params.nation, params.wire]);

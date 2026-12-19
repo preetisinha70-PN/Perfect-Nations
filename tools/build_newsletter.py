@@ -2,6 +2,8 @@
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
 v4.13 (18 Dec 2026): links leave perfectnations.com only for trusted sources (see TRUSTED); other sources are named without a link.
+v4.15 (19 Dec 2026): the trusted sources are one list, data/trusted-sources.json (tools/trusted_sources.py), shared with the
+website, the app and the database (public.is_trusted_url).
 v4.14 (19 Dec 2026): only trusted sources are named; blocked domains (data/blocked-sources.json) never appear; a featured deal
        with no trusted source stops the build; the post body and excerpt are written in ASCII so that Jetpack sends them.
 
@@ -225,6 +227,9 @@ import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import trusted_sources as TS  # noqa: E402  (tools/trusted_sources.py, v4.15)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://perfectnations.com'
@@ -640,21 +645,17 @@ def day_month(iso):
 # (Preeti Sinha, President and CEO: "Wonder what malicious sites?"). The issue now links out only to trusted sources:
 # development banks and finance institutions, governments and central banks, the UN family and major news agencies. A
 # source anywhere else is named, without a link; the Deal Note on perfectnations.com keeps every source and its link.
-TRUSTED = PRIMARY + ('bis.org', 'oecd.org', 'unicef.org', 'undp.org', 'unep.org', 'wfp.org', 'fao.org', 'ifad.org', 'who.int',
-                     'gavi.org', 'iffim.org', 'greenclimate.fund', 'thegef.org', 'idbinvest.org', 'caf.com', 'eib.org', 'bii.co.uk',
-                     'jica.go.jp', 'go.jp', 'kfw.de', 'afd.fr', 'proparco.fr', 'fmo.nl', 'dfc.gov', 'norfund.no', 'finnfund.fi',
-                     'ifu.dk', 'swedfund.se', 'convergence.finance', 'rbi.org.in', 'ecb.europa.eu', 'bankofengland.co.uk',
-                     'reuters.com', 'bloomberg.com', 'ft.com', 'apnews.com', 'economist.com', 'wsj.com', 'climatebonds.net',
-                     'gov.uk', 'gov.in', 'gc.ca', 'gov.au', 'govt.nz', 'gov.za', 'gov.br', 'gob.mx', 'mof.gov.sa', 'treasury.gov')
+# v4.15: the list of trusted sources is data/trusted-sources.json (tools/trusted_sources.py); see primary().
 
 
 def primary(url):
-    """v4.13: True when a link may leave perfectnations.com (a trusted source), else False. v4.14: never a blocked one."""
-    host = urlparse(str(url or '')).netloc.lower().split(':')[0]
-    parts = host.split('.')
-    if not host or blocked(url):
-        return False
-    return host.endswith('perfectnations.com') or any(t in parts or host == t or host.endswith('.' + t) for t in TRUSTED)
+    """v4.13: True when a link may leave perfectnations.com (a trusted source), else False. v4.14: never a blocked one.
+    v4.15: the one rule, data/trusted-sources.json, read by tools/trusted_sources.py (the database keeps the same rule
+    in public.is_trusted_url)."""
+    u = str(url or '')
+    if u.startswith('http://'):
+        u = 'https://' + u[7:]
+    return TS.trusted(u)
 
 
 # v4.14 (19 Dec 2026): Preeti Sinha, President and CEO: "remove lesser know sites and any suspicious sites like Hurriyet
@@ -670,14 +671,11 @@ def _blocked_domains():
     return tuple(sorted({d.lower() for g in data.get('groups', []) for d in g.get('domains', {})}))
 
 
-BLOCKED = _blocked_domains()
+BLOCKED = TS.BLOCKED
 
 
 def blocked(url):
-    host = urlparse(str(url or '')).netloc.lower().split(':')[0]
-    if host.startswith('www.'):
-        host = host[4:]
-    return bool(host) and any(host == x or host.endswith('.' + x) for x in BLOCKED)
+    return TS.blocked(url)
 
 
 def trusted_sources(d):
@@ -787,7 +785,9 @@ def body(spec, map_src=None):
     check_spec(spec)
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
     add_sources(spec, by)
-    an = {int(x['an']): x for x in data['deals'] if x.get('an')}
+    # v4.15: a held (untrusted) source's name is taken out of a Deal Note's text, not only its source line
+    by = {k: TS.scrub_note(v) for k, v in by.items()}
+    an = {int(x['an']): TS.scrub_note(x) for x in data['deals'] if x.get('an')}
     check_v4(spec, by)
     day = long_date(spec['date'])
     d0 = date.fromisoformat(spec['date'])
@@ -1199,7 +1199,7 @@ def body(spec, map_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': ascii_only(spec.get('preheader') or spec['intro']), 'date': spec['date'], 'issue': issue,
-            'version': '4.14', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '4.15', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead

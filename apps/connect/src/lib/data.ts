@@ -18,8 +18,10 @@ export async function fetchMemberPhotos(memberId: string, mine = false) {
 
 export const flagUrl = (iso2?: string | null, w = 80) => (iso2 ? `https://flagcdn.com/w${w}/${iso2.toLowerCase()}.png` : undefined);
 
+// 19 Dec 2026: the wire is read from public.wire_cards (trusted sources only, a term sheet for every deal).
+export const WIRE = 'wire_cards';
 export async function fetchWire(from = 0, size = 20, nationName?: string, standard?: string): Promise<Wire[]> {
-  let q = supabase.from('capital_wire').select('*').order('published_on', { ascending: false }).order('position').range(from, from + size - 1);
+  let q = supabase.from(WIRE).select('*').order('published_on', { ascending: false }).order('position').range(from, from + size - 1);
   if (nationName) q = q.contains('nations', [nationName]);
   if (standard) q = q.eq('standard', standard);
   const { data } = await q;
@@ -96,13 +98,13 @@ export const LANG_NAMES: Record<string, string> = {
 // The term sheets: a light version for cards, the whole sheet for a deal page.
 export async function fetchNotes(ids: string[]): Promise<Record<string, NoteLite>> {
   if (!ids.length) return {};
-  const { data } = await supabase.from('deal_notes').select('no, wire_id, title, figure, caption, kicker').in('wire_id', ids).order('no');
+  const { data } = await supabase.from('deal_notes_cards').select('no, wire_id, title, figure, caption, kicker, terms, unstated').in('wire_id', ids).order('no');
   const out: Record<string, NoteLite> = {};
   ((data as NoteLite[]) ?? []).forEach((n) => { out[n.wire_id] = n; });
   return out;
 }
 export async function fetchNote(wireId: string): Promise<DealNote | null> {
-  const { data } = await supabase.from('deal_notes').select('*').eq('wire_id', wireId).order('no', { ascending: false }).limit(1).maybeSingle();
+  const { data } = await supabase.from('deal_notes_cards').select('*').eq('wire_id', wireId).order('no', { ascending: false }).limit(1).maybeSingle();
   return (data as DealNote) ?? null;
 }
 
@@ -165,7 +167,7 @@ export function topicName(p: SearchParams): string {
 let typesCache: string[] | null = null;
 export async function dealTypes(): Promise<string[]> {
   if (typesCache) return typesCache;
-  const { data } = await supabase.from('capital_wire').select('deal_type');
+  const { data } = await supabase.from(WIRE).select('deal_type');
   const n = new Map<string, number>();
   ((data as { deal_type: string | null }[]) ?? []).forEach((r) => { if (r.deal_type) n.set(r.deal_type, (n.get(r.deal_type) ?? 0) + 1); });
   typesCache = [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([t]) => t);

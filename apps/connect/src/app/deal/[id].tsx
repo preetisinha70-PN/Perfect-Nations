@@ -29,7 +29,7 @@ export default function DealRoom() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [{ data }, n, dn] = await Promise.all([supabase.from('capital_wire').select('*').eq('id', id).maybeSingle(), nations(), fetchNote(id)]);
+      const [{ data }, n, dn] = await Promise.all([supabase.from('wire_cards').select('*').eq('id', id).maybeSingle(), nations(), fetchNote(id)]);
       if (!alive) return;
       const wire = data as Wire | null;
       setW(wire);
@@ -61,7 +61,7 @@ export default function DealRoom() {
   if (!w) return <Loading />;
   const header = (
     <View>
-      <DealCard w={w} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
+      <DealCard w={w} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} note={note ?? undefined} open
         onLike={async () => {
           if (needSignIn(!!session)) return;
           setLiked(!liked);

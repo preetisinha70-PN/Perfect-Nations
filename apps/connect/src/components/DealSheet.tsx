@@ -1,5 +1,6 @@
-// The full deal: the Perfect Nations term sheet when there is one, the facts from the wire, where the nation stands,
-// and more deals in the same nation. Every figure carries the source it came from.
+// The full deal: the Perfect Nations term sheet (the Deal Note's, else the one written from the facts of the deal),
+// the facts, where the nation stands, and more deals in the same nation. 19 Dec 2026: only a trusted source is named
+// and linked; a news report is held on file, and the Perfect Nations Auditor's check is shown in its place.
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -110,17 +111,34 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
             </View>
           ) : null}
 
-          {note.sources?.length ? (
+          {note.sources?.length || note.sources_held ? (
             <View style={st.pad}>
               <Kicker>Sources</Kicker>
-              {note.sources.map((s, i) => <SourceLink key={i} label={s.label ?? s.text ?? s.url ?? ''} url={s.url} />)}
+              {(note.sources ?? []).map((s, i) => <SourceLink key={i} label={s.label ?? s.text ?? s.url ?? ''} url={s.url} />)}
+              {note.sources_held ? <Text style={st.held}>{note.sources?.length ? 'And news reports held on file by Perfect Nations.' : 'News reports, held on file by Perfect Nations for checking.'}</Text> : null}
             </View>
           ) : null}
         </View>
-      ) : noteChecked ? (
-        <View style={[st.box, st.pad]}>
-          <Kicker>About this deal</Kicker>
-          <Text style={st.p}>Perfect Nations has not published a term sheet for this deal. The facts below come from the wire, and the full report is at the source.</Text>
+      ) : noteChecked && w.terms?.length ? (
+        <View style={[st.box, { borderColor: tint(col, 0.45) }]}>
+          <View style={[st.boxBand, { backgroundColor: col }]} />
+          <View style={st.pad}>
+            <Kicker style={{ color: col === C.gold ? C.goldDeep : col }}>The term sheet</Kicker>
+            <Text style={st.h}>{w.title}</Text>
+            {w.figure ? <View style={st.fig}><Text style={st.figV}>{w.figure}</Text><Text style={st.figC}>{w.deal_type}{w.place ? `, ${w.place}` : ''}</Text></View> : null}
+          </View>
+          <View style={st.terms}>
+            {w.terms.map(([k, v], i) => (
+              <View key={i} style={[st.term, i % 2 === 1 && { backgroundColor: tint(col, 0.05) }]}>
+                <Text style={[st.termK, { color: col === C.gold ? C.goldDeep : col }]}>{k}</Text>
+                <Text style={st.termV}>{v}</Text>
+              </View>
+            ))}
+          </View>
+          <View style={st.pad}>
+            {w.unstated?.length ? <Text style={st.held}>Not yet stated: {w.unstated.join(', ')}.</Text> : null}
+            <Text style={st.held}>Set out by Perfect Nations from the facts of the deal. Not an offer or investment advice. Perfect Nations is not a party to this deal.</Text>
+          </View>
         </View>
       ) : null}
 
@@ -149,8 +167,18 @@ export function DealSheet({ w, note, noteChecked, byName, lang, moreDeals }: Pro
             {w.arrangers_source ? <SourceLink label="Where the arrangers are named" url={w.arrangers_source} /> : null}
           </Row>
         ) : null}
-        <Row k="Reported">{`${w.source}${w.parties?.length ? `, by ${w.parties.join(', ')}` : ''}, ${longDate(w.published_on)}`}</Row>
-        <Btn small kind="line" label={`Read the report at ${w.source}`} onPress={() => WebBrowser.openBrowserAsync(w.url)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+        {w.url ? (
+          <>
+            <Row k="Source">{`${w.source ?? 'A trusted source'}${w.parties?.length ? `, by ${w.parties.join(', ')}` : ''}, ${longDate(w.published_on)}`}</Row>
+            <Btn small kind="line" label={`Open the source: ${w.source ?? 'the source'}`} onPress={() => WebBrowser.openBrowserAsync(w.url!)} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+          </>
+        ) : (
+          <Row k="Checked">
+            {w.verified?.on
+              ? `Verified by ${w.verified.by || 'Perfect Nations Auditor'} on ${longDate(w.verified.on)}, against the report of the deal, which Perfect Nations holds on file.`
+              : `Announced ${longDate(w.published_on)}. Reported in the news: Perfect Nations holds the report on file, and the Perfect Nations Auditor checks the deal against it.`}
+          </Row>
+        )}
       </View>
 
       {home ? (
@@ -205,5 +233,6 @@ const st = StyleSheet.create({
   rowK: { width: 104, fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.1, textTransform: 'uppercase', color: C.terracotta, paddingTop: 3 },
   rowV: { fontFamily: F.bodyMed, fontSize: 15, lineHeight: 20, color: C.ink },
   srcRow: { flexDirection: 'row', gap: 6, marginTop: 6 },
+  held: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, lineHeight: 18, color: C.muted, marginTop: 6 },
   srcT: { flex: 1, fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.lagoon },
 });
