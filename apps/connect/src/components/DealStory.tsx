@@ -194,6 +194,9 @@ function useStory(d: StoryDeal | null | undefined, maps: Maps | null) {
     const explain = howItWorks(w.deal_type, lang);
     const how = terms.filter((p) => !HOW_SKIP.test(p.en) && !(auto && p.en === 'Amount' && p.v === fig)).slice(0, explain ? 4 : 5);
     const stds = dealStandards(w, note ?? undefined);
+    // the nation's widest gap belongs on this story only when the deal moves that very standard (19 Dec 2026, her
+    // correction: a Pakistan pension-reform loan was shown beside the gap in children's reading)
+    const gapFits = !!home?.gap_text && !!home.weakest_standard && stds.includes(stdKey(home.weakest_standard));
     const col = w.standard ? stdColor(w.standard) : stds[0] ? stdColor(stds[0]) : C.lagoon;
     const title = (text?.note?.title as string | undefined) ?? note?.title ?? text?.title ?? w.title;
     const standfirst = note?.standfirst ?? null;
@@ -211,13 +214,13 @@ function useStory(d: StoryDeal | null | undefined, maps: Maps | null) {
       5500,
       secs(words(standfirst ?? title, what?.v)) * 1000,
       secs(words(...how.map((p) => `${p.k} ${p.v}`), unstated.join(' '), explain) + 4) * 1000,
-      secs(words(reach?.v, ...base3.map((k) => WHY[k]), home?.gap_text, popLine)) * 1000,
+      secs(words(reach?.v, ...base3.map((k) => WHY[k]), gapFits ? home?.gap_text : '', gapFits ? popLine : '') + (reach ? 0 : 10)) * 1000,
       secs(words(advises ?? view, note?.kick) + (view || advises ? 0 : 14)) * 1000,
       Infinity,
     ];
     return {
       w, note, base, home, iso2, where, col, stds, base3, enablers, title, fig, standfirst, what, reach, how, unstated, explain,
-      view, advises, locked: !!base?.view_locked, verified, popLine, durs,
+      view, advises, locked: !!base?.view_locked, verified, popLine, durs, gapFits,
       homeName: home ? nn(home.name, maps?.lang.get(home.slug)?.iso2) : '',
       type: dt(w.deal_type, text?.deal_type), date: dayText(w.published_on, lang),
     };
@@ -546,12 +549,12 @@ function SlideBody({ s, n, width, compact, signedIn, share, next, close }: { s: 
       <View style={[st.fill, st.pad]}>
         <Ghost dark col={s.col} />
         <Question n={3} dark col={s.col} />
-        {s.reach ? (
-          <Rise delay={120} style={[st.reach, { borderColor: C.gold }]}>
-            <Text style={st.boxK}>{t('Who it reaches')}</Text>
-            <Text style={st.reachT} numberOfLines={compact ? 3 : 5}>{s.reach.v}</Text>
-          </Rise>
-        ) : null}
+        <Rise delay={120} style={[st.reach, { borderColor: C.gold }]}>
+          <Text style={st.boxK}>{t('Who it reaches')}</Text>
+          {s.reach
+            ? <Text style={st.reachT} numberOfLines={compact ? 3 : 5}>{s.reach.v}</Text>
+            : <Text style={st.reachNone}>{t('The sources of this deal do not yet say who it reaches.')}</Text>}
+        </Rise>
         <Rise delay={240} style={{ gap: 10, marginTop: 12 }}>
           {s.base3.slice(0, compact ? 2 : 3).map((k) => (
             <View key={k} style={st.stdLine}>
@@ -565,8 +568,9 @@ function SlideBody({ s, n, width, compact, signedIn, share, next, close }: { s: 
             </View>
           ))}
           {s.enablers.length ? <Text style={st.enabler}>{t('And the {x} they stand on.', { x: s.enablers.map((k) => t(k).toLowerCase()).join(', ') })}</Text> : null}
+          {!s.base3.length && !s.enablers.length ? <Text style={st.enabler}>{t('Perfect Nations has not yet tied this deal to a BASE standard.')}</Text> : null}
         </Rise>
-        {s.home?.gap_text ? (
+        {s.gapFits && s.home?.gap_text ? (
           <Rise delay={360} style={st.gap}>
             <Text style={st.gapK}>{t('The widest gap: {x}', { x: s.homeName })}</Text>
             <Text style={st.gapT} numberOfLines={compact ? 2 : 3}>
@@ -732,6 +736,7 @@ const st = StyleSheet.create({
 
   reach: { marginTop: 12, paddingLeft: 12, borderLeftWidth: 3 },
   reachT: { fontFamily: F.headSemi, fontSize: 21, lineHeight: 25, color: C.ivory, marginTop: 3 },
+  reachNone: { fontFamily: F.bodyMed, fontSize: 16.5, lineHeight: 22, color: tint(C.ivory, 0.85), marginTop: 3 },
   stdLine: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stdIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   stdName: { fontFamily: F.head, fontSize: 18, color: C.ivory },

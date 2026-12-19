@@ -84,6 +84,8 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'The Perfect Nations Auditor checks every deal against its source.': { fr: 'L’Auditeur de Perfect Nations vérifie chaque opération par rapport à sa source.', es: 'El Auditor de Perfect Nations verifica cada operación con su fuente.' },
   'Next Deal Story': { fr: 'Récit suivant', es: 'Siguiente historia' },
   'How it works: {x}': { fr: 'Comment ça marche : {x}', es: 'Cómo funciona: {x}' },
+  'The sources of this deal do not yet say who it reaches.': { fr: 'Les sources de cette opération ne disent pas encore qui elle touche.', es: 'Las fuentes de esta operación aún no dicen a quién llega.' },
+  'Perfect Nations has not yet tied this deal to a BASE standard.': { fr: 'Perfect Nations n’a pas encore rattaché cette opération à une norme BASE.', es: 'Perfect Nations aún no ha vinculado esta operación a un estándar BASE.' },
   'This deal is no longer on the wire.': { fr: 'Cette opération ne figure plus sur le fil.', es: 'Esta operación ya no figura en el cable.' },
   // 19 Dec 2026: the deal as a post (four slides), term sheets for every deal, trusted sources only.
   // 19 Dec 2026: the circles of the community; the Co-Designer space.

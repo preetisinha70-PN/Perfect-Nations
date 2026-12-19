@@ -321,7 +321,9 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
   const stds = dealStandards(w, note);
   const first = (w.nations ?? []).map((n) => byName?.get(n)).find(Boolean) ?? null;
   const iso2 = first ? lang?.get(first.slug)?.iso2 : undefined;
-  const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text) ?? null;
+  // A nation's widest gap is shown only when this deal moves that standard (19 Dec 2026, Preeti Sinha: a pension-reform
+  // loan in Pakistan was shown beside the gap in children's reading, which the deal does not touch).
+  const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text && !!n.weakest_standard && stds.includes(stdKey(n.weakest_standard))) ?? null;
   const [width, setWidth] = useState(0);
   const [page, setPage] = useState(0);
   const go = () => router.push(`/deal/${w.id}`);
