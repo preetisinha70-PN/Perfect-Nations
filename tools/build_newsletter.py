@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Build one issue of State of Nations, the daily Perfect Nations newsletter.
 
+v4.13 (18 Dec 2026): links leave perfectnations.com only for trusted sources (see TRUSTED); other sources are named without a link.
+v4.14 (19 Dec 2026): only trusted sources are named; blocked domains (data/blocked-sources.json) never appear; a featured deal
+       with no trusted source stops the build; the post body and excerpt are written in ASCII so that Jetpack sends them.
+
 v4.12 (18 Dec 2026): sent by Jetpack, from a WordPress post (post.html, written compact to stay under 65,000 bytes).
 On Jetpack the daily issue leaves the Op-Eds section out ("oped": false): the weekend editions carry the Op-Eds.
 
@@ -266,17 +270,20 @@ def name(label):
 
 
 def source(d):
-    """The first primary source of a Deal Note, else its first source: (short name, url)."""
+    """The first primary source of a Deal Note, else its first trusted source: (short name, url). v4.14: a source that
+    is not trusted is never named; with none, the Deal Note itself stands as the source."""
     srcs = d.get('sources') or []
     for s in srcs:
         host = urlparse(s.get('url', '')).netloc.lower()
-        if any(p in host.split('.') or host.endswith(p) for p in PRIMARY):
+        if not blocked(s.get('url')) and any(p in host.split('.') or host.endswith(p) for p in PRIMARY):
             for k, v in SHORT.items():
                 if host.endswith(k):
                     return v, s['url']
             return name(s['label']), s['url']
-    s = srcs[0] if srcs else {'label': 'State of Nations', 'url': SON}
-    return name(s['label']), s['url']
+    for s in srcs:
+        if primary(s.get('url')):
+            return name(s['label']), s['url']
+    return 'Perfect Nations Deal Note', href(d) if d.get('no') is not None else SON
 
 
 def href(d):
@@ -629,10 +636,83 @@ def day_month(iso):
     return '%d %s %d' % (x.day, x.strftime('%b'), x.year)
 
 
+# v4.13 (18 Dec 2026): Buttondown closed the newsletter's account after it "was reported for linking to malicious sites"
+# (Preeti Sinha, President and CEO: "Wonder what malicious sites?"). The issue now links out only to trusted sources:
+# development banks and finance institutions, governments and central banks, the UN family and major news agencies. A
+# source anywhere else is named, without a link; the Deal Note on perfectnations.com keeps every source and its link.
+TRUSTED = PRIMARY + ('bis.org', 'oecd.org', 'unicef.org', 'undp.org', 'unep.org', 'wfp.org', 'fao.org', 'ifad.org', 'who.int',
+                     'gavi.org', 'iffim.org', 'greenclimate.fund', 'thegef.org', 'idbinvest.org', 'caf.com', 'eib.org', 'bii.co.uk',
+                     'jica.go.jp', 'go.jp', 'kfw.de', 'afd.fr', 'proparco.fr', 'fmo.nl', 'dfc.gov', 'norfund.no', 'finnfund.fi',
+                     'ifu.dk', 'swedfund.se', 'convergence.finance', 'rbi.org.in', 'ecb.europa.eu', 'bankofengland.co.uk',
+                     'reuters.com', 'bloomberg.com', 'ft.com', 'apnews.com', 'economist.com', 'wsj.com', 'climatebonds.net',
+                     'gov.uk', 'gov.in', 'gc.ca', 'gov.au', 'govt.nz', 'gov.za', 'gov.br', 'gob.mx', 'mof.gov.sa', 'treasury.gov')
+
+
+def primary(url):
+    """v4.13: True when a link may leave perfectnations.com (a trusted source), else False. v4.14: never a blocked one."""
+    host = urlparse(str(url or '')).netloc.lower().split(':')[0]
+    parts = host.split('.')
+    if not host or blocked(url):
+        return False
+    return host.endswith('perfectnations.com') or any(t in parts or host == t or host.endswith('.' + t) for t in TRUSTED)
+
+
+# v4.14 (19 Dec 2026): Preeti Sinha, President and CEO: "remove lesser know sites and any suspicious sites like Hurriyet
+# news ... especially be careful of iran, lebanon Palestine and any nations under war or considered rogue nations".
+# data/blocked-sources.json lists the domains Perfect Nations never uses (sanctioned or designated media, state media of
+# Iran, Russia and North Korea, Hürriyet, and the lesser-known sites found in the deal data). In the issue a source is
+# named only when it is trusted; a featured deal with no trusted source stops the build (check_sources).
+def _blocked_domains():
+    try:
+        data = json.loads((ROOT / 'data/blocked-sources.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return ()
+    return tuple(sorted({d.lower() for g in data.get('groups', []) for d in g.get('domains', {})}))
+
+
+BLOCKED = _blocked_domains()
+
+
+def blocked(url):
+    host = urlparse(str(url or '')).netloc.lower().split(':')[0]
+    if host.startswith('www.'):
+        host = host[4:]
+    return bool(host) and any(host == x or host.endswith('.' + x) for x in BLOCKED)
+
+
+def trusted_sources(d):
+    return [s for s in (d.get('sources') or []) if primary(s.get('url'))]
+
+
+def add_sources(spec, by):
+    """v4.14: "sources" in a spec adds a primary source found on the day to a Deal Note, ahead of its own:
+    {"193": [{"label": "IDB Invest, ...", "url": "https://idbinvest.org/..."}]}."""
+    for no, extra in (spec.get('sources') or {}).items():
+        d = by.get(int(no))
+        if d is not None:
+            d['sources'] = list(extra) + [s for s in (d.get('sources') or []) if s.get('url') not in {x.get('url') for x in extra}]
+
+
+def check_sources(nos, by, where='The issue'):
+    bad = []
+    for no in nos:
+        d = by.get(int(no))
+        if d is not None and not trusted_sources(d):
+            bad.append('No. %d (%s; sources: %s)' % (int(no), d.get('nation', ''),
+                       ', '.join(urlparse(s.get('url', '')).netloc for s in d.get('sources') or []) or 'none'))
+    if bad:
+        sys.exit('%s cites only trusted sources (v4.14). These Deal Notes have none: %s. Swap them for deals with a '
+                 'trusted source, or add the institution\'s own release under "sources" in the spec.' % (where, '; '.join(bad)))
+
+
 def source_line(d, colour=TD):
     nm, u = source(d)
-    return ('<p style="margin:12px 0 0;font-family:%s;font-size:13px;line-height:1.45;color:%s">Source: <a href="%s" style="color:%s">%s</a>'
-            ' &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>' % (SANS, colour, e(u), colour, e(nm), e(href(d)), colour, int(d['no'])))
+    if not trusted_sources(d):
+        return ('<p style="margin:12px 0 0;font-family:%s;font-size:13px;line-height:1.45;color:%s">Source: '
+                '<a href="%s" style="color:%s">Deal Note No. %d</a></p>' % (SANS, colour, e(href(d)), colour, int(d['no'])))
+    src = ('<a href="%s" style="color:%s">%s</a>' % (e(u), colour, e(nm))) if primary(u) else e(nm)
+    return ('<p style="margin:12px 0 0;font-family:%s;font-size:13px;line-height:1.45;color:%s">Source: %s'
+            ' &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>' % (SANS, colour, src, e(href(d)), colour, int(d['no'])))
 
 
 def figure_line(d, size=34, cls='pn-big'):
@@ -706,6 +786,7 @@ def body(spec, map_src=None):
     check_lead(spec, data)
     check_spec(spec)
     by = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}
+    add_sources(spec, by)
     an = {int(x['an']): x for x in data['deals'] if x.get('an')}
     check_v4(spec, by)
     day = long_date(spec['date'])
@@ -870,11 +951,11 @@ def body(spec, map_src=None):
                         '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">'
                         '<span style="font-family:%s;font-size:15px;letter-spacing:0;text-transform:none;color:%s">%s</span> &nbsp;&middot;&nbsp; %s</p>'
                         '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.35;font-weight:700;color:%s"><a href="%s" style="color:%s;text-decoration:none">%s</a></p>'
-                        '<p style="margin:4px 0 0;font-family:%s;font-size:12px;line-height:1.45;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; '
+                        '<p style="margin:4px 0 0;font-family:%s;font-size:12px;line-height:1.45;color:%s">Source: %s &middot; '
                         '<a href="%s" style="color:%s;font-weight:700;text-decoration:none">Deal Note &rarr;</a></p>%s</td></tr>'
                         % (line, SERIF, EARTH, place, line, HAIR, CAPS, BLUE, SERIF,
                            MONEY if is_money(d.get('figure')) else EARTH, e(money(d.get('figure', ''))), e(kind_of(d)),
-                           SERIF, INK, e(href(d)), INK, e(d['title']), SANS, TD, e(u), TD, e(nm), e(href(d)), EARTH, banks_line(d, data, spec, 13)))
+                           SERIF, INK, e(href(d)), INK, e(d['title']), SANS, TD, ('<a href="%s" style="color:%s">%s</a>' % (e(u), TD, e(nm))) if primary(u) else e(nm), e(href(d)), EARTH, banks_line(d, data, spec, 13)))
         B.append(card(tbl('', ''.join(rows)), pad='6px 16px'))
 
     # ---- v4.8: the Analysis, in Earthrise, directly after the Wire (as Perfect Nations Analysis on State of Nations) -----
@@ -975,10 +1056,10 @@ def body(spec, map_src=None):
                  '<p style="margin:0 0 6px;font-family:%s;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:%s">%s &middot; The Number</p>'
                  '<p class="pn-num" style="margin:0;font-family:%s;font-size:52px;line-height:1;font-weight:700;letter-spacing:-1px;color:%s">%s</p>'
                  '<p style="margin:12px 0 0;font-family:%s;font-size:17px;line-height:1.55;color:%s">%s</p>'
-                 '<p style="margin:10px 0 0;font-family:%s;font-size:13px;color:%s">Source: <a href="%s" style="color:%s">%s</a> &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>'
+                 '<p style="margin:10px 0 0;font-family:%s;font-size:13px;color:%s">Source: %s &middot; <a href="%s" style="color:%s">Deal Note No. %d</a></p>'
                  '</td></tr></table>'
                  % (bg, MONEY if gold else EARTH_DEEP, CAPS, lab, ROMAN[n - 1], SERIF, fg, e(money(nb['figure'])), SERIF, sub, e(nb['text']),
-                    SANS, sub, e(u), sub, e(nm), e(href(d)), sub, int(d['no'])))
+                    SANS, sub, ('<a href="%s" style="color:%s">%s</a>' % (e(u), sub, e(nm))) if primary(u) else e(nm), e(href(d)), sub, int(d['no'])))
 
     # ---- VI. the Wire in numbers: the Brief's chart, counts of deals by kind, never sums of money ---------------------
     if chart_rows and spec.get('chart', True):
@@ -1030,10 +1111,10 @@ def body(spec, map_src=None):
                         '<td valign="top" style="padding:12px 0 12px 12px;%sborder-left:1px solid %s">'
                         '<p style="margin:0 0 3px;font-family:%s;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:%s">%s</p>'
                         '<p style="margin:0;font-family:%s;font-size:16px;line-height:1.45;color:%s">%s</p>'
-                        '<p style="margin:3px 0 0;font-family:%s;font-size:12px;color:%s">Source: <a href="%s" style="color:%s">%s</a></p></td></tr>'
+                        '<p style="margin:3px 0 0;font-family:%s;font-size:12px;color:%s">Source: %s</p></td></tr>'
                         % (line, SERIF, EARTH, dd.day, CAPS, BLUE, dd.strftime('%b %Y') if dd.year != d0.year else dd.strftime('%b'),
                            line, HAIR, CAPS, BLUE, e(c.get('nation', '')) + ((' &middot; <span style="color:%s">%s</span>' % (EARTH, e(c['kind']))) if c.get('kind') else ''),
-                           SERIF, INK, e(c['what']), SANS, TD, e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc))))
+                           SERIF, INK, e(c['what']), SANS, TD, ('<a href="%s" style="color:%s">%s</a>' % (e(c['url']), TD, e(c.get('source') or name(urlparse(c['url']).netloc)))) if primary(c['url']) else 'Perfect Nations'))
         B.append(double_rule())
         B.append(card(eyebrow(n, 'Coming Up') + h2('On the calendar for development finance') + tbl('', ''.join(rows)), pad='22px 24px 10px'))
 
@@ -1117,8 +1198,8 @@ def body(spec, map_src=None):
     mins = max(1, int(round(words(text) / 230.0)))
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
-    meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': spec['intro'], 'date': spec['date'], 'issue': issue,
-            'version': '4.12', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+    meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': ascii_only(spec.get('preheader') or spec['intro']), 'date': spec['date'], 'issue': issue,
+            'version': '4.14', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -1195,7 +1276,15 @@ def compact(sheet):
     t = t.replace(' border="0"', '')
     t = t.replace("font-family:Georgia,'Times New Roman',serif", 'font-family:Georgia,serif')
     t = t.replace("font-family:'Helvetica Neue',Helvetica,Arial,sans-serif", 'font-family:Helvetica,Arial,sans-serif')
-    return t
+    return ascii_only(t)
+
+
+# v4.14 (18 Dec 2026): a post body holding characters beyond plain ASCII (such as €, ü, ’ or ®) never reaches
+# WordPress.com from this site, so Jetpack never emails it; the same body with those characters written as numeric
+# entities (&#8364;) goes through at once. The same holds for the excerpt; the title may keep its characters. Tested on
+# 18 Dec 2026 with test posts 19959 to 19967. So the body (post.html) and the excerpt (issue.json) are written in ASCII.
+def ascii_only(t):
+    return ''.join(c if ord(c) < 128 else '&#%d;' % ord(c) for c in t)
 
 
 def approval(email, spec):
@@ -1230,6 +1319,9 @@ def main():
     son = json.loads((ROOT / 'data/state-of-nations.json').read_text(encoding='utf-8'))
     check_lead(spec, son)
     check_routine(spec, son)
+    by_son = {int(x['no']): x for x in son['deals'] if x.get('no') is not None}
+    add_sources(spec, by_son)
+    check_sources([spec['lead']] + list(spec.get('wire', [])) + ([spec['number']['deal']] if spec.get('number') else []), by_son)
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     map_src = None

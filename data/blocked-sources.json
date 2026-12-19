@@ -1,0 +1,102 @@
+{
+ "about": "Sources that Perfect Nations never uses: not as a Deal Note source, not named or linked in State of Nations, the app or any page. Decided by Preeti Sinha, President and CEO, 18 December 2026: \"remove lesser know sites and any suspicious sites like Hurriyet news ... especially be careful of iran, lebanon Palestine and any nations under war or considered rogue nations\". Each entry is a domain; its subdomains are blocked too. The newsletter also cites only trusted sources (TRUSTED in tools/build_newsletter.py): a deal with no trusted source does not run in it.",
+ "version": "1.0",
+ "updated": "2026-12-19",
+ "groups": [
+  {
+   "id": "designated",
+   "title": "Sanctioned or designated by the United States (OFAC lists, Justice Department seizures)",
+   "domains": {
+    "presstv.ir": "Press TV, Iran: sanctioned by the US Treasury in September 2023; presstv.com seized by the Justice Department in June 2021",
+    "presstv.com": "Press TV, Iran (seized domain)",
+    "presstv.co.uk": "Press TV, Iran",
+    "tasnimnews.com": "Tasnim News Agency, Iran: sanctioned by the US Treasury in September 2023 as IRGC-linked",
+    "tasnimnews.ir": "Tasnim News Agency, Iran",
+    "farsnews.ir": "Fars News Agency, Iran: sanctioned by the US Treasury in September 2023 as IRGC-linked",
+    "farsnews.com": "Fars News Agency, Iran",
+    "irib.ir": "Islamic Republic of Iran Broadcasting: designated by the US Treasury in February 2013",
+    "iribnews.ir": "IRIB News, Iran",
+    "alalam.ir": "Al-Alam, IRIB's Arabic channel, Iran",
+    "alalamtv.net": "Al-Alam, Iran: seized by the Justice Department in June 2021",
+    "hispantv.com": "HispanTV, IRIB's Spanish channel, Iran",
+    "almasirah.net": "Al-Masirah, run by Yemen's Houthis: seized by the Justice Department in June 2021",
+    "almasirah.net.ye": "Al-Masirah, Yemen",
+    "almanar.com.lb": "Al-Manar TV, Hezbollah, Lebanon: Specially Designated Global Terrorist (US Treasury)",
+    "manartv.com": "Al-Manar TV, Lebanon (address in the OFAC entry)",
+    "aqsatv.ps": "Al-Aqsa TV, Hamas, Gaza: Specially Designated Global Terrorist (US Treasury)",
+    "rt.com": "RT, Russia: parent ANO TV-Novosti sanctioned by the US in September 2024; banned in the EU since 2022",
+    "sputniknews.com": "Sputnik, Russia (Rossiya Segodnya): sanctioned by the US in September 2024; banned in the EU",
+    "sputnikglobe.com": "Sputnik, Russia",
+    "ria.ru": "RIA Novosti, Russia (Rossiya Segodnya): sanctioned by the US in September 2024"
+   }
+  },
+  {
+   "id": "state-precaution",
+   "title": "State-run or militia-aligned media of Iran, Russia, North Korea and parties to armed conflict (blocked as a precaution)",
+   "domains": {
+    "irna.ir": "IRNA, Iran's state news agency",
+    "en.irna.ir": "IRNA English, Iran",
+    "mehrnews.com": "Mehr News Agency, Iran (state-run)",
+    "isna.ir": "ISNA, Iran",
+    "tehrantimes.com": "Tehran Times, Iran (state-aligned)",
+    "kayhan.ir": "Kayhan, Iran (state-aligned)",
+    "almayadeen.net": "Al Mayadeen, Lebanon (aligned with Hezbollah and Iran)",
+    "tass.com": "TASS, Russia's state news agency",
+    "tass.ru": "TASS, Russia",
+    "kcna.kp": "KCNA, North Korea's state news agency",
+    "rodong.rep.kp": "Rodong Sinmun, North Korea"
+   }
+  },
+  {
+   "id": "requested",
+   "title": "Removed at the President and CEO's request",
+   "domains": {
+    "hurriyetdailynews.com": "Hürriyet Daily News, Türkiye: removed at the President and CEO's request (it is not on any sanctions list)",
+    "hurriyet.com.tr": "Hürriyet, Türkiye: removed with its English edition",
+    "turkiyetoday.com": "Türkiye Today: lesser known; carried the same story as Hürriyet"
+   }
+  },
+  {
+   "id": "lesser-known",
+   "title": "Lesser-known sites, aggregators and reposting sites found in the Perfect Nations deal data (18 December 2026)",
+   "domains": {
+    "news.fundsforngos.org": "aggregator", "devdiscourse.com": "aggregator", "allafrica.com": "aggregator (reposts press releases)",
+    "trend.az": "lesser known (Azerbaijan)", "report.az": "lesser known (Azerbaijan)", "dealroom.co": "aggregator",
+    "lovguiden.dk": "lesser known", "riotimesonline.com": "lesser known", "caribbeantoday.com": "lesser known",
+    "lesafriques.com": "lesser known", "investing.com": "aggregator", "tradingview.com": "aggregator",
+    "securities.io": "lesser known", "ffnews.com": "lesser known", "revistaeyn.com": "lesser known",
+    "news.europawire.eu": "press-release reposter", "europawire.eu": "press-release reposter", "chemxplore.com": "lesser known",
+    "leguide.ma": "lesser known", "indianinfrastructure.com": "lesser known", "thevaluechainng.com": "lesser known",
+    "energetica-india.net": "lesser known", "africanmanager.com": "lesser known", "revistamercado.do": "lesser known",
+    "caribbeannewsglobal.com": "lesser known", "jamaica-homes.com": "lesser known", "moneytimes.com.br": "lesser known",
+    "sikafinance.com": "lesser known", "africa24tv.com": "lesser known", "miragenews.com": "press-release reposter",
+    "24newshd.tv": "lesser known", "verangola.net": "lesser known", "africa.com": "aggregator",
+    "dailynewsegypt.com": "lesser known", "infrastructurenews.co.za": "lesser known", "latintimes.com": "lesser known",
+    "monte.business": "lesser known", "112.ua": "lesser known (Ukraine)", "unn.ua": "lesser known (Ukraine)",
+    "mezha.net": "lesser known (Ukraine)", "taiyangnews.info": "lesser known", "pakistantoday.com.pk": "lesser known",
+    "europeanwesternbalkans.com": "lesser known", "panafricanvisions.com": "lesser known", "nenow.in": "lesser known",
+    "nenews.in": "lesser known", "afreeque.com": "lesser known", "nyasatimes.com": "lesser known",
+    "greenbuildingafrica.co.za": "lesser known", "startupresearcher.com": "lesser known", "edgex.exchange": "lesser known",
+    "techafricanews.com": "lesser known", "centroamerica360.com": "lesser known", "thailand-business-news.com": "lesser known",
+    "vision360.bo": "lesser known", "eju.tv": "lesser known", "smartwatermagazine.com": "lesser known",
+    "srilankamirror.com": "lesser known", "lankaxpress.com": "lesser known", "businessnews.lk": "lesser known",
+    "croniosv.com": "lesser known", "globalgovernmentfinance.com": "lesser known", "elonce.com": "lesser known",
+    "business-news-today.com": "lesser known", "africannewspage.net": "lesser known", "tavulinews.com.sb": "lesser known",
+    "eagle.co.ug": "lesser known", "dhnet.be": "lesser known", "capitalethiopia.com": "lesser known",
+    "ecofinagency.com": "lesser known", "agenceecofin.com": "lesser known", "heraldonline.co.zw": "state-owned (Zimbabwe)",
+    "chinadailyhk.com": "state-run (China Daily)", "kt.kz": "state-run (Kazakhstan)"
+   }
+  }
+ ],
+ "screens": [
+  "US Treasury OFAC Specially Designated Nationals list (sanctions.ofac.treas.gov)",
+  "US Justice Department domain seizures of Iranian state media and Kata'ib Hezbollah sites, 22 June 2021",
+  "EU Council sanctions on Russian state media (Regulation 2022/350 and later packages; Regulation 2024/2642)",
+  "US State Department Foreign Terrorist Organization list (Hezbollah, Hamas, al-Shabaab, Kata'ib Hezbollah, Ansarallah)",
+  "Google Safe Browsing, for links reported as malicious"
+ ],
+ "named_only": {
+  "note": "Militant media with no website to block, never to be used or quoted:",
+  "names": ["Al-Kataib Media Foundation and Radio al-Andalus (al-Shabaab, Somalia)", "Shahada News Agency (al-Shabaab)", "Kata'ib Hezbollah outlets seized in June 2021 (Al-Etejah TV, Al-Maalomah, KafMedia, Al-Ebaa TV), Iraq", "Palestine Al-Youm (seized in June 2021)"]
+ }
+}
