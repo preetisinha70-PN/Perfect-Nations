@@ -92,7 +92,7 @@ export default function DealRoom() {
         <Ionicons name="play-circle" size={30} color={C.gold} />
         <View style={{ flex: 1 }}>
           <Text style={st.storyT}>{t('Watch the Deal Story')}</Text>
-          <Text style={st.storyL}>{t('Six slides: the deal and the five questions behind it.')}</Text>
+          <Text style={st.storyL}>{t('Five slides: the deal and the four questions behind it.')}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color={C.gold} />
       </Pressable>

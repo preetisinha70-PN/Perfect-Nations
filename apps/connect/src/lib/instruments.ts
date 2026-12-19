@@ -1,4 +1,5 @@
-// How each instrument works, in a line, for the second question of a Deal Story ("How is it being financed?").
+// How each instrument works, and why it is used, in a line each, for the third question of a Deal Story
+// ("How does this deal work?").
 // One line for each of the 44 instruments of the checked list (lib/lang.tsx), in English, French and Spanish.
 // Written by Perfect Nations as general explanations; the terms of each deal stay those of its term sheet.
 import type { Lang } from './lang';
@@ -226,10 +227,240 @@ const HOW: Record<string, { en: string; fr: string; es: string }> = {
   },
 };
 
+// Why each instrument is used, in a line.
+const WHY: Record<string, { en: string; fr: string; es: string }> = {
+  'Development bank loan': {
+    en: 'It brings long-term money at a lower cost than markets, often with expert help to deliver the project.',
+    fr: 'Il apporte des fonds à long terme moins chers que le marché, souvent avec une aide d’experts pour réaliser le projet.',
+    es: 'Aporta dinero a largo plazo más barato que el mercado, a menudo con apoyo experto para ejecutar el proyecto.',
+  },
+  'Development bank financing': {
+    en: 'It lets the bank fit the tool to the need: grants where there is no return, loans where there is, guarantees to draw in others.',
+    fr: 'Il permet d’adapter l’outil au besoin : des dons sans rendement, des prêts quand il y en a un, des garanties pour attirer d’autres financeurs.',
+    es: 'Permite ajustar la herramienta a la necesidad: donaciones sin retorno, préstamos cuando lo hay y garantías para atraer a otros.',
+  },
+  'Development bank grant': {
+    en: 'It pays for what cannot repay a loan, such as health, schooling or recovery after a crisis, without adding to a nation’s debt.',
+    fr: 'Il finance ce qui ne peut rembourser un prêt, comme la santé, l’école ou le relèvement après une crise, sans alourdir la dette.',
+    es: 'Paga lo que no puede devolver un préstamo, como la salud, la escuela o la recuperación tras una crisis, sin aumentar la deuda.',
+  },
+  'Development bank facility': {
+    en: 'It gives certainty that money will be there over several years, while paying out only as the work moves ahead.',
+    fr: 'Elle garantit que les fonds seront disponibles sur plusieurs années, tout en ne les versant qu’au rythme des travaux.',
+    es: 'Da la certeza de que habrá dinero durante varios años, pero solo se desembolsa a medida que avanza el trabajo.',
+  },
+  'Eurobond': {
+    en: 'It reaches a deep pool of global investors and large sums at once, at the cost of taking on currency risk.',
+    fr: 'Elle donne accès à un large vivier d’investisseurs mondiaux et à de gros montants d’un coup, au prix d’un risque de change.',
+    es: 'Llega a una amplia base de inversores globales y a grandes sumas de una vez, a costa de asumir riesgo cambiario.',
+  },
+  'Guarantee': {
+    en: 'A limited public commitment can support much larger private lending, at a lower price and for longer.',
+    fr: 'Un engagement public limité peut soutenir des prêts privés bien plus importants, moins chers et plus longs.',
+    es: 'Un compromiso público limitado puede sostener préstamos privados mucho mayores, más baratos y a más plazo.',
+  },
+  'IMF programme': {
+    en: 'It steadies a nation in a crisis and often unlocks money from other lenders, who wait for the IMF’s view of the reforms.',
+    fr: 'Il stabilise une nation en crise et débloque souvent les fonds d’autres prêteurs, qui attendent l’avis du FMI sur les réformes.',
+    es: 'Estabiliza a una nación en crisis y a menudo desbloquea fondos de otros prestamistas, que esperan la opinión del FMI sobre las reformas.',
+  },
+  'Sukuk': {
+    en: 'It opens the large pool of Islamic investors to a nation, tied to real assets such as roads, buildings or land.',
+    fr: 'Il ouvre à une nation le vaste vivier des investisseurs islamiques, adossé à des actifs réels comme des routes, des bâtiments ou des terres.',
+    es: 'Abre a una nación la amplia base de inversores islámicos, ligada a activos reales como carreteras, edificios o tierras.',
+  },
+  'Liability management': {
+    en: 'It eases the debt a nation already carries, freeing money and time for spending at home.',
+    fr: 'Elle allège la dette qu’une nation porte déjà, libérant argent et temps pour les dépenses intérieures.',
+    es: 'Alivia la deuda que una nación ya tiene y libera dinero y tiempo para el gasto interno.',
+  },
+  'Results-based finance': {
+    en: 'It ties money to what changes: funders pay for reforms done or services delivered, not for promises.',
+    fr: 'Il lie l’argent à ce qui change : les financeurs paient des réformes faites ou des services rendus, pas des promesses.',
+    es: 'Vincula el dinero a lo que cambia: los financiadores pagan reformas hechas o servicios prestados, no promesas.',
+  },
+  'Green bond': {
+    en: 'It draws investors who want climate projects, and the label commits the issuer to show where the money went.',
+    fr: 'Elle attire les investisseurs qui veulent des projets climatiques, et le label engage l’émetteur à montrer où va l’argent.',
+    es: 'Atrae a inversores que buscan proyectos climáticos, y la etiqueta obliga al emisor a mostrar adónde fue el dinero.',
+  },
+  'Catastrophe bond': {
+    en: 'It moves disaster risk from the nation’s budget to investors, so money is ready the moment a disaster strikes.',
+    fr: 'Elle transfère le risque de catastrophe du budget national vers les investisseurs : l’argent est prêt dès que la catastrophe frappe.',
+    es: 'Traslada el riesgo de desastre del presupuesto nacional a los inversores: el dinero está listo en cuanto ocurre el desastre.',
+  },
+  'Project finance': {
+    en: 'It lets large projects be built without loading the state’s or the sponsors’ balance sheets, with risks shared by contract.',
+    fr: 'Il permet de bâtir de grands projets sans charger le bilan de l’État ou des promoteurs, les risques étant répartis par contrat.',
+    es: 'Permite construir grandes proyectos sin cargar el balance del Estado o de los promotores, con los riesgos repartidos por contrato.',
+  },
+  'Blended finance': {
+    en: 'Public money is meant to draw in private money, so scarce public funds go further.',
+    fr: 'L’argent public doit attirer l’argent privé, pour que des fonds publics rares aillent plus loin.',
+    es: 'El dinero público busca atraer dinero privado, para que los escasos fondos públicos lleguen más lejos.',
+  },
+  'Contingent credit': {
+    en: 'A nation does not have to wait months to borrow after a shock, when help matters most.',
+    fr: 'Une nation n’a pas à attendre des mois pour emprunter après un choc, quand l’aide compte le plus.',
+    es: 'Una nación no tiene que esperar meses para endeudarse tras un choque, cuando la ayuda más importa.',
+  },
+  'Forest fund': {
+    en: 'It makes a standing forest worth more than a cleared one, to the nation and to the people who live there.',
+    fr: 'Il rend une forêt debout plus précieuse qu’une forêt rasée, pour la nation et pour ceux qui y vivent.',
+    es: 'Hace que un bosque en pie valga más que uno talado, para la nación y para quienes viven en él.',
+  },
+  'Bilateral loan': {
+    en: 'It often comes on softer terms than the market and deepens ties between the two nations.',
+    fr: 'Il est souvent assorti de conditions plus douces que le marché et resserre les liens entre les deux nations.',
+    es: 'Suele llegar en condiciones más blandas que el mercado y estrecha los lazos entre las dos naciones.',
+  },
+  'Local-currency bond': {
+    en: 'It keeps debt in the money the nation earns, and builds its own capital market for savers at home.',
+    fr: 'Elle garde la dette dans la monnaie que gagne la nation et développe son propre marché de capitaux pour l’épargne locale.',
+    es: 'Mantiene la deuda en la moneda que gana la nación y desarrolla su propio mercado de capitales para el ahorro local.',
+  },
+  'Sustainability bond': {
+    en: 'It funds green and social goals in one issue and opens the door to investors who look for both.',
+    fr: 'Elle finance des objectifs verts et sociaux en une seule émission et ouvre la porte aux investisseurs qui cherchent les deux.',
+    es: 'Financia objetivos verdes y sociales en una sola emisión y abre la puerta a inversores que buscan ambos.',
+  },
+  'EU loan': {
+    en: 'The EU borrows at its own low cost and passes that cost on, so the nation borrows more cheaply than it could alone.',
+    fr: 'L’UE emprunte à son propre coût, bas, et le répercute : la nation emprunte moins cher qu’elle ne le pourrait seule.',
+    es: 'La UE se endeuda a su propio bajo costo y lo traslada: la nación se endeuda más barato de lo que podría sola.',
+  },
+  'Syndicated loan': {
+    en: 'It raises a sum too large for any one bank, with the risk spread across many.',
+    fr: 'Il réunit une somme trop importante pour une seule banque, le risque étant réparti entre plusieurs.',
+    es: 'Reúne una suma demasiado grande para un solo banco, con el riesgo repartido entre muchos.',
+  },
+  'Parametric insurance': {
+    en: 'Money arrives in days, not months, when families and governments need it most.',
+    fr: 'L’argent arrive en quelques jours, pas en mois, quand familles et gouvernements en ont le plus besoin.',
+    es: 'El dinero llega en días, no en meses, cuando familias y gobiernos más lo necesitan.',
+  },
+  'Budget support': {
+    en: 'It lets a nation lead its own plan, with one set of priorities instead of many separate donor projects.',
+    fr: 'Il permet à une nation de conduire son propre plan, avec un seul ensemble de priorités plutôt qu’une multitude de projets de donateurs.',
+    es: 'Permite a una nación dirigir su propio plan, con un solo conjunto de prioridades en lugar de muchos proyectos de donantes.',
+  },
+  'Private equity fund': {
+    en: 'It brings patient capital and management help to companies that banks will not lend to.',
+    fr: 'Il apporte des capitaux patients et un appui à la gestion à des entreprises auxquelles les banques ne prêtent pas.',
+    es: 'Aporta capital paciente y apoyo en la gestión a empresas a las que los bancos no prestan.',
+  },
+  'Equity investment': {
+    en: 'It gives a company capital it does not have to repay on a schedule, so it can grow.',
+    fr: 'Il donne à une entreprise des capitaux qu’elle n’a pas à rembourser selon un échéancier, pour qu’elle puisse croître.',
+    es: 'Da a una empresa capital que no tiene que devolver según un calendario, para que pueda crecer.',
+  },
+  'Panda bond': {
+    en: 'It taps Chinese savings and can match debt to trade and investment paid in renminbi.',
+    fr: 'Elle puise dans l’épargne chinoise et peut aligner la dette sur des échanges et investissements payés en renminbi.',
+    es: 'Aprovecha el ahorro chino y puede ajustar la deuda al comercio y la inversión pagados en renminbi.',
+  },
+  'Currency hedge': {
+    en: 'It lets a borrower take foreign money without the risk that a falling currency multiplies what it owes.',
+    fr: 'Elle permet d’emprunter en devises sans risquer qu’une monnaie en baisse ne multiplie la dette.',
+    es: 'Permite endeudarse en divisas sin el riesgo de que una moneda en caída multiplique lo que se debe.',
+  },
+  'Tokenised bond': {
+    en: 'It can lower the cost of issuing and open bonds to more, and smaller, investors.',
+    fr: 'Elle peut réduire le coût d’émission et ouvrir les obligations à des investisseurs plus nombreux et plus petits.',
+    es: 'Puede reducir el costo de emisión y abrir los bonos a más inversores, y más pequeños.',
+  },
+  'Tokenised note': {
+    en: 'It tests the new digital rails for debt at a size and a term that keep the risk small.',
+    fr: 'Il teste les nouveaux circuits numériques de la dette à une taille et une durée qui limitent le risque.',
+    es: 'Prueba los nuevos circuitos digitales de la deuda con un tamaño y un plazo que mantienen bajo el riesgo.',
+  },
+  'Social bond': {
+    en: 'It draws investors who want to fund people’s basic needs, and the label commits the issuer to report on them.',
+    fr: 'Elle attire les investisseurs qui veulent financer les besoins essentiels des personnes, et le label engage l’émetteur à en rendre compte.',
+    es: 'Atrae a inversores que quieren financiar las necesidades básicas de las personas, y la etiqueta obliga al emisor a informar.',
+  },
+  'Biodiversity bond': {
+    en: 'It gives nature a value investors can see, and a reason to keep it standing.',
+    fr: 'Elle donne à la nature une valeur visible pour les investisseurs, et une raison de la préserver.',
+    es: 'Da a la naturaleza un valor visible para los inversores, y una razón para conservarla.',
+  },
+  'Quasi-sovereign bond': {
+    en: 'It funds state companies, such as power, rail or ports, without the debt sitting on the central budget.',
+    fr: 'Elle finance les entreprises publiques, électricité, rail ou ports, sans que la dette pèse sur le budget central.',
+    es: 'Financia empresas estatales, como electricidad, ferrocarril o puertos, sin que la deuda pese en el presupuesto central.',
+  },
+  'Securitisation': {
+    en: 'It turns slow-paying loans into money that can be lent again, so more borrowers can be reached.',
+    fr: 'Elle transforme des prêts lents à rembourser en fonds à reprêter, pour atteindre davantage d’emprunteurs.',
+    es: 'Convierte préstamos de pago lento en dinero que se puede volver a prestar, para llegar a más prestatarios.',
+  },
+  'Climate fund grant': {
+    en: 'It pays for climate work that markets will not, and often takes the first risk so others can follow.',
+    fr: 'Il finance l’action climatique que les marchés ne financent pas, et prend souvent le premier risque pour que d’autres suivent.',
+    es: 'Paga la acción climática que los mercados no financian, y a menudo asume el primer riesgo para que otros lo sigan.',
+  },
+  'EU growth facility': {
+    en: 'It links money to reforms that bring a nation’s rules closer to the European Union’s.',
+    fr: 'Elle lie les fonds à des réformes qui rapprochent les règles d’une nation de celles de l’Union européenne.',
+    es: 'Vincula el dinero a reformas que acercan las normas de una nación a las de la Unión Europea.',
+  },
+  'Debt-for-development swap': {
+    en: 'It turns old debt into new investment at home, in schools, health or climate.',
+    fr: 'Il transforme une dette ancienne en nouvel investissement national, dans l’école, la santé ou le climat.',
+    es: 'Convierte deuda antigua en nueva inversión nacional, en escuelas, salud o clima.',
+  },
+  'Municipal bond': {
+    en: 'It lets a city build what its people need and repay over the long life of what it builds.',
+    fr: 'Elle permet à une ville de bâtir ce dont ses habitants ont besoin et de rembourser sur la longue durée de vie des ouvrages.',
+    es: 'Permite a una ciudad construir lo que su gente necesita y pagar a lo largo de la larga vida de lo construido.',
+  },
+  'Credit insurance': {
+    en: 'It makes banks and exporters willing to deal with buyers in nations they would otherwise find too risky.',
+    fr: 'Elle rend banques et exportateurs prêts à traiter avec des acheteurs de nations qu’ils jugeraient sinon trop risquées.',
+    es: 'Hace que bancos y exportadores acepten tratar con compradores de naciones que de otro modo verían demasiado arriesgadas.',
+  },
+  'EU recovery funds': {
+    en: 'They pay for a nation’s investment and reform plan, with each payment tied to progress.',
+    fr: 'Ils financent le plan d’investissement et de réformes d’une nation, chaque versement étant lié aux progrès.',
+    es: 'Pagan el plan de inversión y reformas de una nación, con cada pago ligado a los avances.',
+  },
+  'Pooled bond': {
+    en: 'Sharing costs and risk lets small borrowers borrow more cheaply than they could alone.',
+    fr: 'Partager coûts et risques permet aux petits emprunteurs d’emprunter moins cher qu’ils ne le pourraient seuls.',
+    es: 'Compartir costos y riesgos permite a los pequeños prestatarios endeudarse más barato que solos.',
+  },
+  'Venture capital fund': {
+    en: 'It backs new ideas and the firms that can create jobs, long before banks will lend to them.',
+    fr: 'Il soutient des idées nouvelles et des entreprises capables de créer des emplois, bien avant que les banques ne leur prêtent.',
+    es: 'Respalda ideas nuevas y empresas que pueden crear empleo, mucho antes de que los bancos les presten.',
+  },
+  'Debt-for-nature swap': {
+    en: 'It cuts a nation’s debt and protects its nature in the same deal.',
+    fr: 'Il réduit la dette d’une nation et protège sa nature dans une même opération.',
+    es: 'Reduce la deuda de una nación y protege su naturaleza en una misma operación.',
+  },
+  'Transition bond': {
+    en: 'It funds the cleaner future of industries that cannot go green overnight.',
+    fr: 'Elle finance l’avenir plus propre d’industries qui ne peuvent pas devenir vertes du jour au lendemain.',
+    es: 'Financia el futuro más limpio de industrias que no pueden volverse verdes de la noche a la mañana.',
+  },
+  'Currency swap': {
+    en: 'It gives access to a currency when it is scarce, often between central banks in times of stress.',
+    fr: 'Il donne accès à une devise quand elle se fait rare, souvent entre banques centrales en période de tension.',
+    es: 'Da acceso a una divisa cuando escasea, a menudo entre bancos centrales en momentos de tensión.',
+  },
+};
+
 // How an instrument works, in the chosen language, or null for an instrument outside the checked list.
 export function howItWorks(instrument: string | null | undefined, lang: Lang): string | null {
   if (!instrument) return null;
   const x = HOW[instrument];
+  return x ? x[lang] ?? x.en : null;
+}
+// Why an instrument is used, in the chosen language, or null for an instrument outside the checked list.
+export function whyUsed(instrument: string | null | undefined, lang: Lang): string | null {
+  if (!instrument) return null;
+  const x = WHY[instrument];
   return x ? x[lang] ?? x.en : null;
 }
 export const INSTRUMENT_COUNT = Object.keys(HOW).length;

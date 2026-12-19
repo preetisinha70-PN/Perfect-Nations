@@ -1,11 +1,11 @@
 // Deal Stories: every deal on the Perfect Nations Wire told as a story of six slides, in the order of the five questions
 // every deal should answer. 19 Dec 2026, Preeti Sinha, President and CEO: "build the deal stories" (the first of her
 // priorities for the deal feed, with Deal Films and Events).
-// The slides: the deal, then 1 What is being financed? 2 How is it being financed? 3 Whose lives could it change?
-// 4 Is this the best way to finance it? 5 What would you do differently?
+// The slides: the deal, then 1 What is being financed? 2 How is it being financed? 3 How does this deal work? (who
+// provides the money, who receives it, and how the instrument works and why it is used) 4 What would you do differently?
+// Same day, 3.22 pm, her words: "take out whose lives .. and for best way.. try to explain the deal or the instrument".
 // Every slide is built from the facts Perfect Nations holds on the deal (the wire, its term sheet and its Deal Note),
-// never invented: what a deal could change is called a projection, and the full Perfect Nations view stays with the
-// Co-Designers, as on the deal's own page.
+// never invented; the instrument lines are general explanations (lib/instruments.ts).
 // Watched like Instagram stories: each slide plays for a few seconds (longer when there is more to read); tap the right
 // side for the next, the left side to go back, hold to pause, swipe sideways for the next deal, swipe down to close.
 // On a laptop: the arrow keys, the space bar to pause, Escape to close.
@@ -15,29 +15,26 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { C, F, STANDARDS, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
+import { C, F, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 import { fetchDealText, fetchNote, nations } from '../lib/data';
 import type { DealText } from '../lib/data';
 import type { DealNote, Nation, NationLanguage, Wire } from '../lib/types';
-import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
+import { useDealType, useLang, useNationName, useT } from '../lib/lang';
 import type { Lang } from '../lib/lang';
 import { useAuth } from '../lib/auth';
 import { needSignIn } from '../lib/actions';
-import { CountUp, Rings, Rise, Seal, WHY, dealStandards } from './DealCard';
-import { scrubNote, thisDealOnly } from './DealSheet';
-import { NATION_NAMES } from '../lib/nationNames';
-import { howItWorks } from '../lib/instruments';
+import { CountUp, Rings, Rise, Seal, dealStandards } from './DealCard';
+import { scrubNote } from './DealSheet';
+import { howItWorks, whyUsed } from '../lib/instruments';
 import { Flag } from './ui';
-import { goCoDesigner } from './TierRings';
 
 const APP = 'https://app.perfectnations.com';
-const SLIDES = 6;
+const SLIDES = 5;
 const QUESTIONS = [
   'What is being financed?',
   'How is it being financed?',
-  'Whose lives could it change?',
-  'Is this the best way to finance it?',
+  'How does this deal work?',
   'What would you do differently?',
 ];
 type Maps = { byName: Map<string, Nation>; lang: Map<string, NationLanguage> };
@@ -147,8 +144,10 @@ export function loadDealStory(id: string, lang: Lang, who: string): Promise<Stor
 
 // The kinds of line in a term sheet, read from the English names (a translated sheet keeps the same order).
 const WHAT_KEYS = /^(use of proceeds|uses? of (the )?funds?|project|projects|scope|programme|program|purpose)$/i;
-const REACH_KEYS = /^(reach|beneficiaries|who benefits|impact|expected results?|targets?)$/i;
-const HOW_SKIP = /^(nation|nations|region|base standard|announced|dates?|signatories|signed by|record|instrument|capital|reach|use of proceeds|scope|project|projects|programme|program|purpose|beneficiaries|impact|targets?)$/i;
+// who provides the money, who receives it, and who backs it, for the third slide
+const FROM_KEYS = /^(lenders?|funders?|financiers?|investors?|arrangers?|arranged by|lead arrangers?|guarantors?)$/i;
+const TO_KEYS = /^(borrowers?|issuers?|recipients?|obligors?)$/i;
+const HOW_SKIP = /^(nation|nations|region|base standard|announced|dates?|signatories|signed by|record|instrument|capital|reach|use of proceeds|scope|project|projects|programme|program|purpose|beneficiaries|impact|targets?|lenders?|funders?|financiers?|investors?|arrangers?|arranged by|lead arrangers?|guarantors?|borrowers?|issuers?|recipients?|obligors?)$/i;
 type Term = { en: string; k: string; v: string };
 function pairs(base?: [string, string][] | null, tr?: [string, string][] | null, auto?: boolean, t?: (s: string) => string): Term[] {
   const b = base ?? [];
@@ -175,54 +174,39 @@ function useStory(d: StoryDeal | null | undefined, maps: Maps | null) {
     const { w, note: base, text } = d;
     const tn = scrubNote((text?.note ?? null) as Partial<DealNote> | null, base?.held ?? null);
     const note: DealNote | null = base && tn ? ({ ...base, ...Object.fromEntries(Object.entries(tn).filter(([, v]) => v !== null && v !== undefined)) } as DealNote) : base;
-    const known = (w.nations ?? []).map((n) => maps?.byName.get(n)).filter((n): n is Nation => !!n);
-    const home = known.length === 1 ? known[0] : known.find((n) => n.gap_text) ?? null;
     const iso2 = iso2Of(w, maps);
     const isoOf = (n: string) => { const x = maps?.byName.get(n); return x ? maps?.lang.get(x.slug)?.iso2 : undefined; };
     const ns = w.nations ?? [];
     const where = ns.length ? ns.slice(0, 2).map((n) => nn(n, isoOf(n))).join(', ') + (ns.length > 2 ? ` +${ns.length - 2}` : '') : w.region ? t(w.region) : t('Global');
-    // the Perfect Nations view analyses this deal alone, as on the deal's page
-    const allNames = [...(maps ? [...maps.byName.keys()] : []), ...Object.values(NATION_NAMES).flat()];
-    const ownNames = ns.flatMap((n) => { const i = isoOf(n); return [n, ...(i && NATION_NAMES[i.toUpperCase()] ? NATION_NAMES[i.toUpperCase()] : [])]; });
-    const view = thisDealOnly(note?.view, ownNames, allNames);
-    const advises = thisDealOnly(note?.advises, ownNames, allNames);
     const auto = !base?.terms?.length;
-    const terms = auto ? pairs(w.terms, null, true, t) : pairs(base!.terms, note?.terms, false);
+    const autoTerms = pairs(w.terms, null, true, t);
+    const terms = auto ? autoTerms : pairs(base!.terms, note?.terms, false);
     const what = terms.find((p) => WHAT_KEYS.test(p.en)) ?? null;
-    const reach = terms.find((p) => REACH_KEYS.test(p.en)) ?? null;
     const fig = note?.figure ?? w.figure ?? null;
+    const how = terms.filter((p) => !HOW_SKIP.test(p.en) && !(auto && p.en === 'Amount' && p.v === fig)).slice(0, 5);
+    // the third slide: who provides the money, who receives it, who backs it
+    const giver = terms.find((p) => FROM_KEYS.test(p.en))?.v ?? autoTerms.find((p) => /^(funder|lender|guarantor|investor)s?$/i.test(p.en))?.v ?? null;
+    const backerT = autoTerms.find((p) => /^guarantors?$/i.test(p.en)) ?? terms.find((p) => /^guarantors?$/i.test(p.en));
+    const backer = backerT && backerT.v !== giver ? backerT.v : null;
+    const receiver = terms.find((p) => TO_KEYS.test(p.en))?.v ?? where;
     const explain = howItWorks(w.deal_type, lang);
-    const how = terms.filter((p) => !HOW_SKIP.test(p.en) && !(auto && p.en === 'Amount' && p.v === fig)).slice(0, explain ? 4 : 5);
+    const why = whyUsed(w.deal_type, lang);
     const stds = dealStandards(w, note ?? undefined);
-    // the nation's widest gap belongs on this story only when the deal moves that very standard (19 Dec 2026, her
-    // correction: a Pakistan pension-reform loan was shown beside the gap in children's reading)
-    const gapFits = !!home?.gap_text && !!home.weakest_standard && stds.includes(stdKey(home.weakest_standard));
     const col = w.standard ? stdColor(w.standard) : stds[0] ? stdColor(stds[0]) : C.lagoon;
     const title = (text?.note?.title as string | undefined) ?? note?.title ?? text?.title ?? w.title;
     const standfirst = note?.standfirst ?? null;
     const unstated = ((note && base?.terms?.length ? note.unstated : w.unstated) ?? []).filter(Boolean);
     const verified = w.verified && w.verified.on ? w.verified : null;
-    const pop = home?.population ?? null;
-    const popLine = pop && known.length === 1
-      ? pop >= 1e6
-        ? t('A nation of {n} million people.', { n: (pop / 1e6).toLocaleString(locale(lang), { maximumFractionDigits: pop >= 1e7 ? 0 : 1 }) })
-        : t('A nation of {n} people.', { n: pop.toLocaleString(locale(lang)) })
-      : null;
-    const base3 = stds.filter((k) => STANDARDS.includes(k)).slice(0, 3);
-    const enablers = stds.filter((k) => !STANDARDS.includes(k));
     const durs = [
       5500,
       secs(words(standfirst ?? title, what?.v)) * 1000,
-      secs(words(...how.map((p) => `${p.k} ${p.v}`), unstated.join(' '), explain) + 4) * 1000,
-      secs(words(reach?.v, ...base3.map((k) => WHY[k]), gapFits ? home?.gap_text : '', gapFits ? popLine : '') + (reach ? 0 : 10)) * 1000,
-      secs(words(advises ?? view, note?.kick) + (view || advises ? 0 : 14)) * 1000,
+      secs(words(...how.map((p) => `${p.k} ${p.v}`), unstated.join(' ')) + 4) * 1000,
+      secs(words(giver, receiver, backer, explain, why) + 6) * 1000,
       Infinity,
     ];
     return {
-      w, note, base, home, iso2, where, col, stds, base3, enablers, title, fig, standfirst, what, reach, how, unstated, explain,
-      view, advises, locked: !!base?.view_locked, verified, popLine, durs, gapFits,
-      homeName: home ? nn(home.name, maps?.lang.get(home.slug)?.iso2) : '',
-      type: dt(w.deal_type, text?.deal_type), date: dayText(w.published_on, lang),
+      w, note, base, iso2, where, col, stds, title, fig, standfirst, what, how, unstated, giver, backer, receiver, explain, why,
+      verified, durs, type: dt(w.deal_type, text?.deal_type), date: dayText(w.published_on, lang),
     };
   }, [d, maps, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 }
@@ -417,24 +401,19 @@ function Fade({ from = 0.38, max = 0.82, steps = 28 }: { from?: number; max?: nu
   );
 }
 
-// A gap line reads on from its figure ("4 in 5 Kenyan children ..."); a sentence that opens on a common word is
-// lowered, a name (a people, a nation) keeps its capital.
-const LOWER = /^(Of|The|In|Out|On|At|For|A|An|People|Children|Households|Adults|Women|Girls|Boys|Families|Homes|Students|Pupils|Workers|Farmers|Babies|Mothers|Citizens|Residents)\b/;
-const gapLine = (gap: string | null, text: string) => (gap && LOWER.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text);
-
 // The question mark behind each question, faint, as the deal card's ghost icons are.
 function Ghost({ dark, col }: { dark: boolean; col: string }) {
   return <Text pointerEvents="none" style={[st.ghost, { color: dark ? tint('#FFFFFF', 0.05) : tint(col === C.gold ? C.goldDeep : col, 0.07) }]}>?</Text>;
 }
 
-const slideBg = (n: number, col: string) => (n === 0 ? col : n === 2 || n === 4 ? C.ivory : n === 3 ? C.depth : n === 5 ? col : C.earth);
+const slideBg = (n: number, col: string) => (n === 0 ? col : n === 2 ? C.ivory : n === 3 ? C.depth : n === 4 ? col : C.earth);
 
 // ---------------------------------------------------------------------------------------------------------------
 function Question({ n, dark, col }: { n: number; dark: boolean; col: string }) {
   const t = useT();
   return (
     <Rise>
-      <Text style={[st.qNo, { color: dark ? C.gold : col === C.gold ? C.goldDeep : col }]}>{t('Question {n} of 5', { n })}</Text>
+      <Text style={[st.qNo, { color: dark ? C.gold : col === C.gold ? C.goldDeep : col }]}>{t('Question {n} of 4', { n })}</Text>
       <Text style={[st.q, { color: dark ? C.ivory : C.earth }]}>{t(QUESTIONS[n - 1])}</Text>
       <View style={[st.qRule, { backgroundColor: dark ? C.gold : col }]} />
     </Rise>
@@ -522,7 +501,7 @@ function SlideBody({ s, n, width, compact, signedIn, share, next, close }: { s: 
           <Text style={st.figPillL} numberOfLines={2}>{s.note?.caption ?? s.type}</Text>
         </Rise>
         <Rise delay={240} style={{ marginTop: 8 }}>
-          {s.how.slice(0, compact && s.explain ? 3 : 5).map((p, i) => (
+          {s.how.slice(0, compact ? 4 : 5).map((p, i) => (
             <View key={i} style={[st.tRow, i % 2 === 1 && { backgroundColor: tint(s.col, 0.07) }]}>
               <Text style={[st.tK, { color: ink }]} numberOfLines={2}>{p.k}</Text>
               <Text style={st.tV} numberOfLines={compact ? 2 : 3}>{p.v}</Text>
@@ -534,100 +513,60 @@ function SlideBody({ s, n, width, compact, signedIn, share, next, close }: { s: 
           {s.w.sovereign ? <View style={[st.tag, { borderColor: C.goldDeep }]}><Text style={[st.tagT, { color: C.goldDeep }]}>{t('Nation-led')}</Text></View> : null}
         </Rise>
         {s.unstated.length ? <Text style={st.unstated} numberOfLines={compact ? 1 : 3}>{t('Not yet stated: {x}.', { x: s.unstated.map((u) => t(u)).join(', ') })}</Text> : null}
-        {s.explain ? (
-          <Rise delay={460} style={[st.howBox, { borderColor: tint(s.col, 0.35) }]}>
-            <Text style={[st.howK, { color: ink }]} numberOfLines={1}>{t('How it works: {x}', { x: s.type })}</Text>
-            <Text style={st.howT} numberOfLines={compact ? 3 : 4}>{s.explain}</Text>
-          </Rise>
-        ) : null}
       </View>
     );
   }
 
   if (n === 3) {
+    const lines = compact ? 2 : 3;
+    const tag = [s.fig, s.type].filter(Boolean).join(' · ');
     return (
       <View style={[st.fill, st.pad]}>
         <Ghost dark col={s.col} />
         <Question n={3} dark col={s.col} />
-        <Rise delay={120} style={[st.reach, { borderColor: C.gold }]}>
-          <Text style={st.boxK}>{t('Who it reaches')}</Text>
-          {s.reach
-            ? <Text style={st.reachT} numberOfLines={compact ? 3 : 5}>{s.reach.v}</Text>
-            : <Text style={st.reachNone}>{t('The sources of this deal do not yet say who it reaches.')}</Text>}
-        </Rise>
-        <Rise delay={240} style={{ gap: 10, marginTop: 12 }}>
-          {s.base3.slice(0, compact ? 2 : 3).map((k) => (
-            <View key={k} style={st.stdLine}>
-              <View style={[st.stdIcon, { backgroundColor: stdColor(k) }]}>
-                <Ionicons name={(STD_ICON[k] ?? 'globe') as any} size={20} color={C.paper} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={st.stdName}>{t(k)}</Text>
-                <Text style={st.stdWhy} numberOfLines={compact ? 1 : 2}>{t(WHY[k] ?? '')}</Text>
-              </View>
+        <Rise delay={120} style={{ marginTop: 12 }}>
+          <View style={st.node}>
+            <Text style={st.nodeK}>{t('Who provides the money')}</Text>
+            <Text style={[st.nodeV, !s.giver && st.nodeMuted]} numberOfLines={lines}>{s.giver ?? t('Not yet named')}</Text>
+          </View>
+          <View style={st.arrowRow}>
+            <View style={st.stemCol}>
+              <View style={st.stem} />
+              <Ionicons name="caret-down" size={16} color={C.gold} style={{ marginTop: -5 }} />
             </View>
-          ))}
-          {s.enablers.length ? <Text style={st.enabler}>{t('And the {x} they stand on.', { x: s.enablers.map((k) => t(k).toLowerCase()).join(', ') })}</Text> : null}
-          {!s.base3.length && !s.enablers.length ? <Text style={st.enabler}>{t('Perfect Nations has not yet tied this deal to a BASE standard.')}</Text> : null}
+            <View style={{ flex: 1 }}>
+              <Text style={st.arrowT} numberOfLines={1}>{tag}</Text>
+              {s.backer ? <Text style={st.arrowB} numberOfLines={1}>{t('Backed by {x}', { x: s.backer })}</Text> : null}
+            </View>
+          </View>
+          <View style={st.node}>
+            <Text style={st.nodeK}>{t('Who receives it')}</Text>
+            <Text style={st.nodeV} numberOfLines={lines}>{s.receiver}</Text>
+          </View>
         </Rise>
-        {s.gapFits && s.home?.gap_text ? (
-          <Rise delay={360} style={st.gap}>
-            <Text style={st.gapK}>{t('The widest gap: {x}', { x: s.homeName })}</Text>
-            <Text style={st.gapT} numberOfLines={compact ? 2 : 3}>
-              {s.home.gap ? <Text style={{ color: C.gold, fontFamily: F.head }}>{s.home.gap} </Text> : null}
-              {gapLine(s.home.gap, s.home.gap_text)}
-            </Text>
-            {s.popLine && !compact ? <Text style={st.pop}>{s.popLine}</Text> : null}
+        {s.explain ? (
+          <Rise delay={300} style={st.howDark}>
+            <Text style={st.boxK} numberOfLines={1}>{t('How it works: {x}', { x: s.type })}</Text>
+            <Text style={st.howDarkT} numberOfLines={compact ? 3 : 4}>{s.explain}</Text>
+            {s.why ? (
+              <>
+                <Text style={[st.boxK, { marginTop: 10 }]}>{t('Why it is used')}</Text>
+                <Text style={st.howDarkT} numberOfLines={compact ? 2 : 3}>{s.why}</Text>
+              </>
+            ) : null}
           </Rise>
         ) : null}
-        <Text style={st.proj}>{t('What a deal could change is a projection until its results are reported.')}</Text>
       </View>
     );
   }
 
-  if (n === 4) {
-    const text = s.advises ?? s.view;
-    return (
-      <View style={[st.fill, st.pad]}>
-        <Ghost dark={false} col={s.col} />
-        <Question n={4} dark={false} col={s.col} />
-        {text ? (
-          <Rise delay={140} style={st.viewBox}>
-            <Text style={st.viewK}>{t(s.advises ? 'What Perfect Nations advises' : 'The Perfect Nations view')}</Text>
-            <Text style={st.viewT} numberOfLines={s.locked ? 5 : 11}>{text}</Text>
-            {s.note?.kick && !s.locked ? <Text style={st.kick} numberOfLines={2}>{s.note.kick}</Text> : null}
-            {s.locked ? (
-              <View style={st.lock}>
-                <Ionicons name="lock-closed" size={16} color={C.gold} />
-                <Text style={st.lockT}>{t('The full Perfect Nations view is for Co-Designers.')}</Text>
-                <Pressable onPress={() => goCoDesigner(signedIn)} style={st.lockB} hitSlop={6}>
-                  <Text style={st.lockBT}>{t(signedIn ? 'Ask to become a Co-Designer' : 'Join, then ask')}</Text>
-                </Pressable>
-              </View>
-            ) : (
-              <Pressable onPress={() => router.push(`/deal/${id}`)} hitSlop={6} style={{ marginTop: 10 }}>
-                <Text style={st.readOn}>{t('Read on in the full deal')} ›</Text>
-              </Pressable>
-            )}
-          </Rise>
-        ) : (
-          <Rise delay={140}>
-            <Text style={st.paperLead}>{t('Perfect Nations has not yet weighed this deal in a Deal Note.')}</Text>
-            {s.unstated.length ? <Text style={st.paperP}>{t('Not yet stated: {x}.', { x: s.unstated.map((u) => t(u)).join(', ') })}</Text> : null}
-            <Text style={st.paperP}>{t('Members weigh it in the Community: the price, the terms, and whether the money reaches the people it is meant for.')}</Text>
-          </Rise>
-        )}
-      </View>
-    );
-  }
-
-  // 5: the reader's turn
+  // 4: the reader's turn
   return (
     <View style={st.fill}>
       <Fade from={0} max={0.72} />
       <View style={[st.fill, st.pad]}>
         <Ghost dark col={s.col} />
-        <Question n={5} dark col={s.col} />
+        <Question n={4} dark col={s.col} />
         <Rise delay={120}>
           <Text style={st.turn}>{t('Your turn. Would you structure this deal another way? Bankers, officials and students weigh every deal in the Community.')}</Text>
         </Rise>
@@ -730,35 +669,18 @@ const st = StyleSheet.create({
   tK: { width: 104, fontFamily: F.head, fontSize: 12.5, letterSpacing: 1, textTransform: 'uppercase', paddingTop: 2 },
   tV: { flex: 1, fontFamily: F.bodyMed, fontSize: 15, lineHeight: 19, color: C.ink },
   unstated: { fontFamily: F.body, fontStyle: 'italic', fontSize: 14, color: C.muted, marginTop: 10 },
-  howBox: { marginTop: 'auto', padding: 12, borderRadius: 14, borderWidth: 1, backgroundColor: C.paper },
-  howK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.3, textTransform: 'uppercase' },
-  howT: { fontFamily: F.bodyMed, fontSize: 15.5, lineHeight: 21, color: C.ink, marginTop: 4 },
 
-  reach: { marginTop: 12, paddingLeft: 12, borderLeftWidth: 3 },
-  reachT: { fontFamily: F.headSemi, fontSize: 21, lineHeight: 25, color: C.ivory, marginTop: 3 },
-  reachNone: { fontFamily: F.bodyMed, fontSize: 16.5, lineHeight: 22, color: tint(C.ivory, 0.85), marginTop: 3 },
-  stdLine: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  stdIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  stdName: { fontFamily: F.head, fontSize: 18, color: C.ivory },
-  stdWhy: { fontFamily: F.body, fontSize: 14.5, lineHeight: 19, color: tint(C.ivory, 0.85) },
-  enabler: { fontFamily: F.bodyMed, fontSize: 14.5, color: tint(C.ivory, 0.85) },
-  gap: { marginTop: 14, padding: 12, borderRadius: 14, backgroundColor: tint('#FFFFFF', 0.08) },
-  gapK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.3, textTransform: 'uppercase', color: C.gold },
-  gapT: { fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.ivory, marginTop: 4 },
-  pop: { fontFamily: F.bodySemi, fontSize: 13.5, color: tint(C.ivory, 0.75), marginTop: 6 },
-  proj: { marginTop: 'auto', paddingTop: 10, fontFamily: F.body, fontStyle: 'italic', fontSize: 13, lineHeight: 17, color: tint(C.ivory, 0.7) },
-
-  viewBox: { marginTop: 14, padding: 14, borderRadius: 16, backgroundColor: C.earth },
-  viewK: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.5, textTransform: 'uppercase', color: C.gold },
-  viewT: { fontFamily: F.bodyMed, fontSize: 17, lineHeight: 24, color: C.ivory, marginTop: 6 },
-  kick: { fontFamily: F.headSemi, fontSize: 19, lineHeight: 23, color: C.gold, marginTop: 10 },
-  lock: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderColor: tint(C.gold, 0.4) },
-  lockT: { flex: 1, minWidth: 180, fontFamily: F.bodySemi, fontSize: 14, color: C.ivory },
-  lockB: { backgroundColor: C.gold, paddingHorizontal: 12, minHeight: 34, borderRadius: 17, justifyContent: 'center' },
-  lockBT: { fontFamily: F.head, fontSize: 13.5, letterSpacing: 0.8, textTransform: 'uppercase', color: C.depth },
-  readOn: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.gold },
-  paperLead: { fontFamily: F.headSemi, fontSize: 23, lineHeight: 27, color: C.earth, marginTop: 14 },
-  paperP: { fontFamily: F.body, fontSize: 16, lineHeight: 22, color: C.ink, marginTop: 10 },
+  node: { padding: 11, borderRadius: 12, borderLeftWidth: 3, borderColor: C.gold, backgroundColor: tint('#FFFFFF', 0.08) },
+  nodeK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.3, textTransform: 'uppercase', color: C.gold },
+  nodeV: { fontFamily: F.headSemi, fontSize: 18.5, lineHeight: 23, color: C.ivory, marginTop: 2 },
+  nodeMuted: { fontFamily: F.bodyMed, fontSize: 16, color: tint(C.ivory, 0.65) },
+  arrowRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
+  stemCol: { width: 16, alignItems: 'center', marginLeft: 12, marginRight: 12 },
+  stem: { width: 2, height: 30, backgroundColor: C.gold },
+  arrowT: { fontFamily: F.head, fontSize: 16, letterSpacing: 0.4, color: C.gold },
+  arrowB: { fontFamily: F.bodySemi, fontSize: 13.5, color: tint(C.ivory, 0.8), marginTop: 1 },
+  howDark: { marginTop: 18, padding: 13, borderRadius: 14, backgroundColor: tint('#FFFFFF', 0.07), borderWidth: 1, borderColor: tint(C.gold, 0.35) },
+  howDarkT: { fontFamily: F.bodyMed, fontSize: 15.5, lineHeight: 21, color: C.ivory, marginTop: 4 },
 
   turn: { fontFamily: F.bodyMed, fontSize: 18, lineHeight: 25, color: C.ivory, marginTop: 12 },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, borderRadius: 23, paddingHorizontal: 16 },
