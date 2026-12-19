@@ -110,8 +110,13 @@ alter table public.events enable row level security;
 alter table public.event_access enable row level security;
 alter table public.event_registrations enable row level security;
 
+-- Visitors (the website, signed-out app) have no right to call private.me_is_admin(), so they get their own rule.
 drop policy if exists "Anyone sees published events" on public.events;
-create policy "Anyone sees published events" on public.events for select to anon, authenticated
+drop policy if exists "Visitors see published events" on public.events;
+create policy "Visitors see published events" on public.events for select to anon
+  using (status in ('published', 'cancelled'));
+drop policy if exists "Members see published events" on public.events;
+create policy "Members see published events" on public.events for select to authenticated
   using (status in ('published', 'cancelled') or (select private.me_is_admin()));
 drop policy if exists "Admins edit events" on public.events;
 create policy "Admins edit events" on public.events for all to authenticated
