@@ -54,6 +54,28 @@ export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ?
 
 const DICT: Record<string, { fr: string; es: string }> = {
   // 19 Dec 2026: the deal as a post (four slides), term sheets for every deal, trusted sources only.
+  // 19 Dec 2026: the circles of the community; the Co-Designer space.
+  "The three circles of the Perfect Nations community": { fr: "Les trois cercles de la communauté Perfect Nations", es: "Los tres círculos de la comunidad Perfect Nations" },
+  "Read the deals and term sheets": { fr: "Lire les opérations et les fiches de termes", es: "Leer las operaciones y las fichas de términos" },
+  "Members, free": { fr: "Membres, gratuit", es: "Miembros, gratis" },
+  "Every deal, the Community, alerts": { fr: "Toutes les opérations, la Communauté, les alertes", es: "Todas las operaciones, la Comunidad, las alertas" },
+  "By invitation or approval": { fr: "Sur invitation ou approbation", es: "Por invitación o aprobación" },
+  "The latest deals and their term sheets": { fr: "Les dernières opérations et leurs fiches de termes", es: "Las últimas operaciones y sus fichas de términos" },
+  "Deal Notes and the first lines of the Perfect Nations view": { fr: "Les Notes d’opération et les premières lignes de l’avis de Perfect Nations", es: "Las Notas de operación y las primeras líneas de la opinión de Perfect Nations" },
+  "Nation pages and sample deals of Every deal": { fr: "Les pages des nations et des exemples de Toutes les opérations", es: "Las páginas de las naciones y ejemplos de Todas las operaciones" },
+  "Every deal of 195 nations, and search": { fr: "Toutes les opérations de 195 nations, et la recherche", es: "Todas las operaciones de 195 naciones, y la búsqueda" },
+  "The Community: posts, comments, stories and messages": { fr: "La Communauté : publications, commentaires, stories et messages", es: "La Comunidad: publicaciones, comentarios, historias y mensajes" },
+  "Alerts on topics and nations you follow": { fr: "Des alertes sur les sujets et les nations que vous suivez", es: "Alertas sobre los temas y las naciones que sigue" },
+  "Each nation\u2019s private room and Data Room": { fr: "Le salon privé et la Data Room de chaque nation", es: "La sala privada y la Data Room de cada nación" },
+  "The PN Pipeline: deals coming to market and debts falling due": { fr: "Le PN Pipeline : les opérations à venir et les dettes arrivant à échéance", es: "El PN Pipeline: las operaciones por llegar y las deudas por vencer" },
+  "The full Perfect Nations view and advice on every deal": { fr: "L’avis complet et les conseils de Perfect Nations sur chaque opération", es: "La opinión completa y los consejos de Perfect Nations sobre cada operación" },
+  "Data downloads": { fr: "Téléchargement des données", es: "Descarga de datos" },
+  "Live Deal Drops with Perfect Nations": { fr: "Des Deal Drops en direct avec Perfect Nations", es: "Deal Drops en directo con Perfect Nations" },
+  "The gold badge; the first 100 are Founding Co-Designers": { fr: "Le badge doré ; les 100 premiers sont Co-Designers fondateurs", es: "La insignia dorada; los 100 primeros son Co-Designers fundadores" },
+  "Join, then ask": { fr: "Rejoignez, puis demandez", es: "Únase y luego pida" },
+  "The full Perfect Nations view is for Co-Designers.": { fr: "L’avis complet de Perfect Nations est réservé aux Co-Designers.", es: "La opinión completa de Perfect Nations es para los Co-Designers." },
+  "{n} deals in the PN Pipeline, for Co-Designers": { fr: "{n} opérations dans le PN Pipeline, pour les Co-Designers", es: "{n} operaciones en el PN Pipeline, para los Co-Designers" },
+  "Deals coming to market, debts falling due and comparable deals: the PN Pipeline is in the Co-Designer space.": { fr: "Opérations à venir, dettes arrivant à échéance et opérations comparables : le PN Pipeline est dans l’espace Co-Designer.", es: "Operaciones por llegar, deudas por vencer y operaciones comparables: el PN Pipeline está en el espacio Co-Designer." },
   "Why it matters": { fr: "Pourquoi c’est important", es: "Por qué importa" },
   "Where it comes from": { fr: "D’où cela vient", es: "De dónde viene" },
   "Open the source": { fr: "Ouvrir la source", es: "Abrir la fuente" },

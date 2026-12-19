@@ -14,6 +14,7 @@ import { useAuth } from '../../lib/auth';
 import { useT } from '../../lib/lang';
 import { Btn, Empty, Kicker, Loading } from '../../components/ui';
 import { GoldLine } from '../../components/GoldLine';
+import { goCoDesigner } from '../../components/TierRings';
 
 type Std = { standard: string; value: number | null; display: string | null; note: string | null; source: string | null; url: string | null };
 type Cap = { id: string; deal: string; amount: string | null; status: string | null; date_text: string | null; funders: string[] | null; url: string | null };
@@ -24,7 +25,7 @@ type Room = {
   slug: string; nation: string; full: boolean; signed_in: boolean; ready: boolean; priced: string | null;
   counts: { cap: number; ll: number; al: number; al_classes: number; pl: number };
   cap: Cap[]; standards: Std[]; living_line: LL | null; ledger: [string, string, string, string, string, string][];
-  uncounted: Record<string, string> | null; open: string[] | null; gaps: string[] | null; pipeline: Pl[];
+  uncounted: Record<string, string> | null; open: string[] | null; gaps: string[] | null; pipeline: Pl[]; pipeline_locked?: boolean;
 };
 
 const usd = (n: number | null | undefined, d = 0) => (n == null ? '' : `US$${n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`);
@@ -164,8 +165,18 @@ export default function DataRoom() {
             <Text style={st.itemM}>{[p.amount, p.status].filter(Boolean).join(' · ')}</Text>
           </Pressable>
         ))}
-        {!r.pipeline.length ? <Text style={st.itemM}>{t('No deals in the PN Pipeline for {x} yet.', { x: r.nation })}</Text> : null}
-        {more(r.counts.pl, r.pipeline.length)}
+        {r.pipeline_locked ? (
+          <View style={st.box}>
+            <Text style={st.boxH}>{t('{n} deals in the PN Pipeline, for Co-Designers', { n: r.counts.pl.toLocaleString('en-US') })}</Text>
+            <Text style={st.note}>{t('Deals coming to market, debts falling due and comparable deals: the PN Pipeline is in the Co-Designer space.')}</Text>
+            <Btn small label={t(session ? 'Ask to become a Co-Designer' : 'Join, then ask')} onPress={() => goCoDesigner(!!session)} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
+          </View>
+        ) : (
+          <>
+            {!r.pipeline.length ? <Text style={st.itemM}>{t('No deals in the PN Pipeline for {x} yet.', { x: r.nation })}</Text> : null}
+            {more(r.counts.pl, r.pipeline.length)}
+          </>
+        )}
       </Section>
 
       <GoldLine style={{ marginTop: 20, marginBottom: -11, zIndex: 2 }} />

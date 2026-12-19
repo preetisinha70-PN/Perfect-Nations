@@ -281,8 +281,8 @@ export type DealText = { wire_id: string; title: string | null; deal_type?: stri
 export async function fetchDealText(ids: string[], lang: string): Promise<Record<string, DealText>> {
   if (!ids.length) return {};
   // French and Spanish come with the English headline, shown while a translation is still on its way.
-  const cols = lang === 'en' ? 'wire_id, lang, title' : 'wire_id, lang, title, deal_type, note';
-  const { data } = await supabase.from('deal_text').select(cols).in('lang', lang === 'en' ? ['en'] : [lang, 'en']).in('wire_id', ids);
+  // 19 Dec 2026: read through public.deal_texts, which keeps the full Perfect Nations view for Co-Designers
+  const { data } = await supabase.rpc('deal_texts', { p_ids: ids, p_langs: lang === 'en' ? ['en'] : [lang, 'en'] });
   const rows = (data as unknown as (DealText & { lang: string })[]) ?? [];
   const en: Record<string, string | null> = {};
   rows.forEach((d) => { if (d.lang === 'en') en[d.wire_id] = d.title; });

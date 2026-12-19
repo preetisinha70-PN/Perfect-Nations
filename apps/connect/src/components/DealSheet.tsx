@@ -11,6 +11,8 @@ import type { DealText } from '../lib/data';
 import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Btn, Chip, Flag, Kicker, StdChip } from './ui';
 import { NATION_NAMES } from '../lib/nationNames';
+import { useAuth } from '../lib/auth';
+import { goCoDesigner } from './TierRings';
 
 // The view analyses this deal alone (Preeti Sinha, 16 Dec 2026: "don't mention another nation where it could be done.
 // It would confuse the reader. Just analyze the current deal"): a sentence that names another nation where the deal
@@ -84,6 +86,7 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
   const dt = useDealType();
   const nn = useNationName();
   const { lang: L } = useLang();
+  const { session } = useAuth();
   // In French or Spanish, the term sheet's words come translated; figures and sources stay as published.
   // 19 Dec 2026: the names of held (untrusted) sources stay out of the translated words too.
   const tn = scrubNote((text?.note ?? null) as Partial<DealNote> | null, base?.held ?? null);
@@ -164,6 +167,15 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
               <Text style={st.viewT}>{advises ?? view}</Text>
               {advises && view ? <Text style={[st.viewT, { marginTop: 8 }]}>{view}</Text> : null}
               {note.kick ? <Text style={st.kick}>{note.kick}</Text> : null}
+              {base?.view_locked ? (
+                <View style={st.lock}>
+                  <Ionicons name="lock-closed" size={16} color={C.gold} />
+                  <Text style={st.lockT}>{t('The full Perfect Nations view is for Co-Designers.')}</Text>
+                  <Pressable onPress={() => goCoDesigner(!!session)} style={st.lockB} hitSlop={6}>
+                    <Text style={st.lockBT}>{t(session ? 'Ask to become a Co-Designer' : 'Join, then ask')}</Text>
+                  </Pressable>
+                </View>
+              ) : null}
             </View>
           ) : null}
 
@@ -276,6 +288,10 @@ const st = StyleSheet.create({
   rowK: { width: 104, fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.1, textTransform: 'uppercase', color: C.terracotta, paddingTop: 3 },
   rowV: { fontFamily: F.bodyMed, fontSize: 15, lineHeight: 20, color: C.ink },
   srcRow: { flexDirection: 'row', gap: 6, marginTop: 6 },
+  lock: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderColor: 'rgba(227,194,88,0.35)' },
+  lockT: { flex: 1, minWidth: 180, fontFamily: F.bodySemi, fontSize: 14.5, lineHeight: 19, color: C.ivory },
+  lockB: { paddingHorizontal: 12, minHeight: 34, borderRadius: 17, backgroundColor: C.gold, justifyContent: 'center' },
+  lockBT: { fontFamily: F.head, fontSize: 13.5, letterSpacing: 0.8, textTransform: 'uppercase', color: C.depth },
   held: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, lineHeight: 18, color: C.muted, marginTop: 6 },
   srcT: { flex: 1, fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.lagoon },
 });

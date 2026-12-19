@@ -10,7 +10,7 @@ import { supabase } from '../lib/supabase';
 import { notice, openLegal } from '../lib/actions';
 import { Btn } from '../components/ui';
 import { nations } from '../lib/data';
-import { TierLines } from '../components/TierLines';
+import { TierRings } from '../components/TierRings';
 
 export default function SignIn() {
   const params = useLocalSearchParams<{ as?: string }>();
@@ -72,7 +72,8 @@ export default function SignIn() {
       <Text style={st.k}>Perfect Nations</Text>
       <Text style={st.h}>{mode === 'join' ? 'Join Perfect Nations.' : 'Welcome back.'}</Text>
       <Text style={st.lead}>{mode === 'join' ? 'Joining is for new members, and free. Already a member? Tap Sign in.' : 'For members who have already joined. New here? Tap New member.'}</Text>
-      {mode === 'join' ? <View style={st.tiers}><TierLines /></View> : null}
+      {/* 19 Dec 2026: the three circles of the community, as rings (her request) */}
+      {mode === 'join' ? <TierRings onCo={() => setAsCo(true)} /> : null}
       <View style={st.tabs}>
         <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>New member</Text></Pressable>
         <Pressable onPress={() => setMode('in')} style={[st.tab, mode === 'in' && st.tabOn]}><Text style={[st.tabT, mode === 'in' && st.tabTOn]}>Sign in</Text></Pressable>

@@ -140,6 +140,7 @@ export type DealNote = NoteLite & {
   sources: { url?: string; label?: string; text?: string }[]; // trusted sources only (public.deal_notes_cards)
   sources_held?: number; // news reports Perfect Nations holds on file
   held?: string[] | null; // their publishers, whose names are kept out of the text
+  view_locked?: boolean; // 19 Dec 2026: the full Perfect Nations view and advice are for Co-Designers
   challenge: string | null;
   advises: string | null;
   body: string[] | string | null;
