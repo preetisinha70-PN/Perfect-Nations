@@ -10,7 +10,7 @@ export const TEACHER = {
   name: 'Preeti Sinha',
   title: 'President and CEO, Perfect Nations',
   photo: 'https://perfectnations.com/wp-content/uploads/2026/02/Preeti-BW.jpeg',
-  bio: 'Preeti Sinha is a development banker and the President and CEO of Perfect Nations. She has been Senior President of the YES Global Institute in New Delhi, President and CEO of FFD Financing for Development in Geneva, and Chief Resource Mobilization Officer of the African Development Bank, after several years in investment banks and multilateral development banks: J.P. Morgan, Lehman Brothers, Rabobank and the World Bank.',
+  bio: 'Preeti Sinha is a development banker and the President and CEO of Perfect Nations. She has been Executive Secretary and Head of Agency of the UN Capital Development Fund (UNCDF) in New York, President and CEO of FFD Financing for Development in Geneva, and Chief Resource Mobilization Officer of the African Development Bank, after several years in investment banks and multilateral development banks: J.P. Morgan, Lehman Brothers, Rabobank and the World Bank.',
 };
 export const TRACKS: { id: Track; name: string; line: string }[] = [
   { id: 'foundations', name: 'Foundations', line: 'For universities, students and anyone new to the field.' },
