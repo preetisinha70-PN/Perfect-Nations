@@ -23,7 +23,7 @@ import { GoldLine } from '../../components/GoldLine';
 import { pendingRequests } from '../../lib/tiers';
 import { ExtraCard, buildExtras } from '../../components/FeedExtras';
 import { LandmarkCard } from '../../components/Landmarks';
-import { fetchLandmarks } from '../../lib/landmarks';
+import { fetchLandmarks, landmarksFor } from '../../lib/landmarks';
 import type { Landmark } from '../../lib/landmarks';
 import type { Extra } from '../../components/FeedExtras';
 
@@ -163,7 +163,8 @@ export default function Feed() {
   // Latest news mixes a different post in after every fourth deal (19 Dec 2026): Number of the day, weekly round-ups
   // by BASE standard and nation spotlights. Search results stay deals only.
   const rows: Row[] = useMemo(() => {
-    if (found) return found.map((f) => ({ key: 'f' + f.w.id, w: f.w, how: f.how }));
+    // A search shows the landmark deals it names first (19 Dec 2026: "why is there no outcome bond in the deals?"), then the deals.
+    if (found) return [...landmarksFor(lms, sp).map((l): Row => ({ key: 'l' + l.key, l })), ...found.map((f): Row => ({ key: 'f' + f.w.id, w: f.w, how: f.how }))];
     const xs = buildExtras(wires, maps);
     // Landmark deals (19 Dec 2026): the instruments that changed development finance (Rhino Bond, M-Akiba, Educate
     // Girls, Ecuador's social bond, Chile's sustainability-linked bond and the rest), one after every sixth deal,
@@ -178,7 +179,7 @@ export default function Feed() {
       if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
     });
     return out;
-  }, [wires, found, maps, lms]);
+  }, [wires, found, maps, lms, sp]);
   const titleOf = (w: Wire) => texts[w.id + ':' + lang]?.title ?? w.title;
 
   const likeWire = async (w: Wire) => {

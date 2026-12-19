@@ -4,8 +4,9 @@
 // the Rhino Bond, IFFIm, education, educate girls", then "take other examples from the capital architecture page as well,
 // especially the 5 or 6 key deals we have, including the Kenyan token", and to place them between the deals.
 // Eleven come from the audited Perfect Nations Analyses (Deal Notes, read from public.deal_notes_cards); three from the
-// five the Capital Architecture page leads with, written here from their sources (Ecuador, Chile, Kenya). English only
-// for now: the Analyses have no French or Spanish text yet.
+// five the Capital Architecture page leads with, written here from their sources (Ecuador, Chile, Kenya); three more
+// written from their sources (Danske Bank's Financing for Healthier Lives, the IFC Forests Bond and the ICRC humanitarian
+// impact bond). English only for now: the Analyses have no French or Spanish text yet.
 import { supabase } from './supabase';
 import type { DealNote } from './types';
 
@@ -38,7 +39,7 @@ export type Landmark = {
 };
 
 // The order they appear in: a mix of standards, places and instruments.
-export const LANDMARK_ORDER = ['n217', 'kenya-m-akiba', 'n206', 'ecuador-social-bond', 'n215', 'chile-slb', 'n222', 'n216', 'n221', 'n218', 'n207', 'n219', 'n220', 'n223'];
+export const LANDMARK_ORDER = ['n217', 'kenya-m-akiba', 'n206', 'danske-healthier-lives', 'ecuador-social-bond', 'n215', 'ifc-forests-bond', 'chile-slb', 'n222', 'icrc-hib', 'n216', 'n221', 'n218', 'n207', 'n219', 'n220', 'n223'];
 const NOTES = LANDMARK_ORDER.filter((k) => k.startsWith('n')).map((k) => Number(k.slice(1)));
 
 // The Capital Architecture page's images for the deals it leads with
@@ -51,7 +52,7 @@ const IMAGES: Record<string, [string, string]> = {
   'kenya-m-akiba': [`${CA_IMG}standard-tokens-phone-768x432.jpg`, 'A shopkeeper checking her phone at her counter'],
 };
 
-// The three written from their sources (checked 19 Dec 2026).
+// Those written from their sources (checked 19 Dec 2026).
 const WRITTEN: Landmark[] = [
   {
     key: 'kenya-m-akiba',
@@ -122,6 +123,80 @@ const WRITTEN: Landmark[] = [
     elsewhere: 'Chile was the first nation to issue one, after its green bonds of 2019 and its social and sustainable bonds of 2021. Any nation with targets it can measure can tie its borrowing cost to them, and investors then watch the targets as closely as the budget.',
     kick: 'A nation put its climate promise into the price of its debt.',
     source: { label: 'Ministry of Finance of Chile', url: 'https://biblio.hacienda.cl/chile-s-sustainability-linked-bond-report/2-2022-slb-bond-issuance-and-slb-framework' },
+  },  // Three more (19 Dec 2026, 5.25 pm, her request: "create at least the landmark deals of all the outcome bonds done by
+  // the World Bank and others ... add the landmark deal done by Danske Bank ... when Alecta, the Swedish pension fund,
+  // bought the bonds"). The World Bank's seven outcome bonds are the Deal Notes 217 to 223 above.
+  {
+    key: 'danske-healthier-lives',
+    kicker: 'Social bond with an aid-agency guarantee, 2021–2026 · Developing nations',
+    instrument: 'Guaranteed social bond',
+    title: 'Financing for Healthier Lives: a Swedish guarantee brought pension money to clinics and small firms',
+    nation: 'Developing nations', nations: [],
+    figure: '$177.5M', figureLabel: 'raised from Swedish institutional investors, June 2021',
+    standards: ['Health', 'Water', 'Livelihood'],
+    problem: 'Companies in health care, water and sanitation and lending to small businesses in developing nations struggle to raise capital, and pension funds had few ways to lend to them at a risk they could accept.',
+    idea: 'Danske Bank, the Swiss impact manager responsAbility and Sida, Sweden’s development agency, built a US$177.5 million social bond. Sida guarantees the first 25% of any losses, so Swedish pension money could lend to companies in health care, water and sanitation, clean energy and financial inclusion.',
+    roles: [
+      { k: 'Who puts the money in', v: 'Alecta, Sweden’s largest pension fund (US$100 million), and Afa Försäkring' },
+      { k: 'Who backs it', v: 'Sida, Sweden’s development agency: a guarantee on the first 25% of any losses' },
+      { k: 'Who arranges it', v: 'Danske Bank, which designed the bond and placed it with investors' },
+      { k: 'Where the money goes', v: 'Loans chosen and managed by responsAbility; the first to a hospital in An Giang, Vietnam' },
+    ],
+    how: 'A social bond keeps its money for social lending. Here a public guarantor takes the first losses, and each dollar Sida guaranteed brought in four dollars of private investment.',
+    results: [['$177.5M', 'raised, June 2021'], ['$100M', 'from Alecta'], ['25%', 'of first losses guaranteed by Sida'], ['1 to 4', 'each guaranteed dollar brought four private dollars']],
+    status: 'Launched in June 2021 for five and a half years, paying six-month US dollar Libor plus 2%.',
+    notYet: ['Loans made and people reached so far'],
+    elsewhere: 'Danske Bank says the deal made Sida the first public aid agency in the world to guarantee a social bond to private investors. The pattern travels: an aid agency takes the first loss, a specialist manager picks the borrowers, and a bank brings the pension funds.',
+    kick: 'A small public guarantee unlocked pension money four times its size.',
+    source: { label: 'responsAbility, 14 June 2021', url: 'https://www.responsability.com/en/press-releases/sweden-s-government-teams-up-with-responsability-to-mobilize-usd-177-5-million-from-private-investors-via-innovative-social-bond' },
+  },
+  {
+    key: 'ifc-forests-bond',
+    kicker: 'Forests Bond, cash or carbon-credit coupon, 2016–2021 · Kenya',
+    instrument: 'Forests Bond',
+    title: 'The IFC Forests Bond: interest paid in cash or in carbon credits from a Kenyan forest',
+    nation: 'Kenya', nations: ['Kenya'],
+    figure: '$152M', figureLabel: 'raised for a forest on an elephant migration corridor',
+    standards: ['Livelihood'],
+    problem: 'The Kasigau Corridor in eastern Kenya, between two national parks, is a migration route for endangered African elephants, and private money to keep such forests standing was scarce: there was no established market for what they provide.',
+    idea: 'IFC, a member of the World Bank Group, sold a five-year US$152 million bond whose investors could take each coupon in cash, at 1.546% a year, or in carbon credits from the Kasigau Corridor REDD project, which pays tens of thousands of farmers to protect the forest.',
+    roles: [
+      { k: 'Who puts the money in', v: 'CalSTRS, TIAA-CREF, QBE and Treehouse Investments' },
+      { k: 'Who issues it', v: 'IFC, a member of the World Bank Group' },
+      { k: 'Who backs the credits', v: 'BHP Billiton: a US$12 million price support that buys the credits when investors take cash' },
+      { k: 'Where the money goes', v: 'The Kasigau Corridor REDD project, run by Wildlife Works' },
+    ],
+    how: 'Investors could take each coupon in what the project produced: carbon credits from avoided deforestation, which they could retire against their own emissions or sell.',
+    results: [['$152M', 'raised, above a $75–150M target'], ['1.546%', 'cash coupon, five years'], ['$12M', 'price support from BHP Billiton'], ['4 Nov 2021', 'matured']],
+    status: 'Completed: issued in November 2016, it matured on 4 November 2021.',
+    notYet: ['How many investors took carbon credits instead of cash'],
+    elsewhere: 'Any nation with a verified carbon, water or biodiversity project can use the pattern: a highly rated issuer borrows, the project’s output can pay the coupon, and a company that needs the credits stands behind their price.',
+    kick: 'A standing forest paid the interest.',
+    source: { label: 'IFC, 31 October 2016', url: 'https://pressroom.ifc.org/all/pages/PressDetail.aspx?ID=25834' },
+  },
+  {
+    key: 'icrc-hib',
+    kicker: 'Humanitarian impact bond, 2017–2022 · Mali, Nigeria and DR Congo',
+    instrument: 'Humanitarian impact bond',
+    title: 'The first humanitarian impact bond: three rehabilitation centres for people disabled by conflict',
+    nation: 'Mali, Nigeria and DR Congo', nations: ['Mali', 'Nigeria', 'DR Congo'],
+    figure: 'CHF 26M', figureLabel: 'pledged for results by four governments and a foundation',
+    standards: ['Health'],
+    problem: 'People who lose a limb or their mobility in conflict need a mobility device and years of care. In Nigeria alone about 29 million people live with a disability, and many have no rehabilitation service.',
+    idea: 'The ICRC borrowed from social investors to build and run three new physical rehabilitation centres, in Mopti, Maiduguri and Kinshasa. After five years, governments and a foundation repaid the investors according to how efficiently the centres gave people back their mobility.',
+    roles: [
+      { k: 'Who puts the money in', v: 'Social investors, including Bank Lombard Odier and New Re' },
+      { k: 'Who pays for results', v: 'Switzerland, Belgium, Italy, the United Kingdom and the “la Caixa” Foundation' },
+      { k: 'Where the money goes', v: 'The ICRC, with the local partners that own and run each centre' },
+      { k: 'What decides the repayment', v: 'People given back their mobility for each rehabilitation professional' },
+    ],
+    how: 'An impact bond lends today against payments that come only if agreed results are reached. Here investors carried the risk for five years, and the outcome funders paid at the end, on results.',
+    results: [['3,000+', 'people with disabilities helped'], ['3', 'new centres: Mopti, Maiduguri, Kinshasa'], ['9%', 'more efficient than the benchmark centre'], ['100%', 'of their money back to investors']],
+    status: 'Completed in July 2022: investors were repaid in full, with no financial gain.',
+    notYet: [],
+    elsewhere: 'Where donors will pay for results but cannot pay up front, investors can carry the years in between. The pattern fits any service with a measure that can be checked: devices fitted, children vaccinated, girls enrolled.',
+    kick: 'Investors took the risk, donors paid for results, and people walked again.',
+    source: { label: 'ICRC, 28 July 2022', url: 'https://ir.icrc.org/en/2022/07/first-humanitarian-impact-bond-successfully-brings-physical-rehabilitation-services-to-conflict-affected-communities/' },
   },
 ];
 
@@ -245,4 +320,20 @@ export function fetchLandmarks(): Promise<Landmark[]> {
     cache.then(() => { if (!complete) cache = null; });
   }
   return cache;
+}
+
+// Landmark deals that answer a search in Latest news (her question, 19 Dec 2026: "why is there no outcome bond in the
+// deals?"). Every word of the search (accents and a plural s ignored) must appear in the landmark's own words; a BASE
+// standard or a deal type chosen must match too. Regions, public or private capital and nation-led filters leave them out.
+const fold = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export function landmarksFor(all: Landmark[], p: { q: string; standards: string[]; regions: string[]; types: string[]; capital: string | null; nation_led: boolean }): Landmark[] {
+  if (p.regions.length || p.capital || p.nation_led) return [];
+  const words = fold(p.q).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map((w) => w.replace(/s$/, ''));
+  if (!words.length && !p.standards.length && !p.types.length) return [];
+  return all.filter((l) => {
+    const hay = fold([l.title, l.instrument, l.kicker, l.nation, l.nations.join(' '), l.idea, l.problem, l.roles.map((r) => r.v).join(' '), l.standards.join(' ')].join(' '));
+    if (p.standards.length && !l.standards.some((s) => p.standards.includes(s))) return false;
+    if (p.types.length && !p.types.some((ty) => hay.includes(fold(ty).replace(/s$/, '')))) return false;
+    return words.every((w) => hay.includes(w));
+  });
 }
