@@ -94,6 +94,9 @@ export default function Root() {
         <Stack.Screen name="lesson/[id]" options={{ title: 'Lesson' }} />
         <Stack.Screen name="courses-live" options={{ title: 'Teach it live', presentation: 'modal' }} />
         <Stack.Screen name="courses-admin" options={{ title: 'Courses (admin)' }} />
+        <Stack.Screen name="events" options={{ title: 'Events' }} />
+        <Stack.Screen name="event/[id]" options={{ title: 'Event' }} />
+        <Stack.Screen name="event-edit" options={{ title: 'Event (admin)' }} />
       </Stack>
       </WideShell>
       </NationPopProvider>

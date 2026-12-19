@@ -10,6 +10,10 @@
 // 18 Dec 2026: Courses. Requests for a place or a live course reach the admins; a confirmed place reaches the member.
 // 19 Dec 2026: course_offer, the one email after a member finishes a course's free lesson (price and the link to
 // the course on the web app). It is emailed only: the app never shows it (store payment rules).
+// 19 Dec 2026: Events. A new event reaches the followers of its nation (or every member when announced); a place
+// confirmed, the waiting list, the reminders (a day and an hour before), a cancellation and the report reach the member
+// with a place; places taken reach the admins. Each opens the event page. Reminders, places and cancellations go out at
+// once even to members who chose one email a day: they cannot wait until the next morning.
 // Body {"dry": true} composes without sending or marking and returns only counts (no names or addresses).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
@@ -29,18 +33,23 @@ const WORDS: Record<string, string> = {
   mention: "mentioned you in the Community",
 };
 
-type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null };
+type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null; event_id?: string | null };
+
+// Notes that cannot wait for the morning email.
+const URGENT = new Set(["event_reminder", "event_place", "event_cancelled"]);
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 
 function line(n: Note, names: Map<string, string>): { text: string; href: string } {
   const who = (n.actor_id && names.get(n.actor_id)) || "A member";
-  const text = n.kind === "topic" || n.kind === "moderation" || n.kind === "co_designer" || n.kind === "daily_question" || n.kind === "course_place" || n.kind === "course_offer" ? (n.body ?? "An update from Perfect Nations")
+  const text = n.kind === "topic" || n.kind === "moderation" || n.kind === "co_designer" || n.kind === "daily_question" || n.kind === "course_place" || n.kind === "course_offer"
+      || (n.kind.startsWith("event_") && n.kind !== "event_request") ? (n.body ?? "An update from Perfect Nations")
+    : n.kind === "event_request" ? `${who} ${n.body ?? "registered for an event"}`
     : n.kind === "co_designer_request" ? `${who} ${n.body ?? "asked to become a Co-Designer"}`
     : n.kind === "course_request" ? `${who} ${n.body ?? "asked about a course"}`
     : `${who} ${WORDS[n.kind] ?? "has an update for you"}`;
-  const href = n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections`
+  const href = n.event_id ? `${APP}/event/${n.event_id}` : n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections`
     : n.kind.startsWith("co_designer") ? `${APP}/co-designer` : n.kind === "daily_question" ? `${APP}/daily-question`
     : n.kind === "course_request" ? `${APP}/courses-admin` : n.kind === "course_place" ? `${APP}/courses`
     : n.kind === "course_offer" ? `${APP}/course/${n.course_id ?? ""}`
@@ -80,7 +89,7 @@ Deno.serve(async (req) => {
 
   const since = new Date(Date.now() - 2 * 864e5).toISOString();
   const { data: notes, error } = await sb.from("notifications")
-    .select("id, member_id, kind, post_id, wire_id, body, created_at, actor_id, course_id")
+    .select("id, member_id, kind, post_id, wire_id, body, created_at, actor_id, course_id, event_id")
     .is("emailed_at", null).gt("created_at", since).order("created_at").limit(500);
   if (error) return json({ error: error.message }, 500);
   const list = (notes ?? []) as Note[];
@@ -106,15 +115,20 @@ Deno.serve(async (req) => {
   let client: SMTPClient | null = null;
   const out = { sent: 0, skipped_off: 0, waiting_daily: 0, failed: 0, composed: 0 };
   try {
-    for (const [memberId, ns] of byMember) {
+    for (const [memberId, all] of byMember) {
       const p = pref.get(memberId) ?? "instant";
-      if (p === "off") { await mark(ns); out.skipped_off++; continue; }
-      if (p === "daily" && !dailyNow) { out.waiting_daily++; continue; }
+      if (p === "off") { await mark(all); out.skipped_off++; continue; }
+      // Once a day: everything waits for the morning, except what cannot wait (event reminders, places, cancellations).
+      let ns = all;
+      if (p === "daily" && !dailyNow) {
+        ns = all.filter((n) => URGENT.has(n.kind));
+        if (!ns.length) { out.waiting_daily++; continue; }
+      }
       const { data: u } = await sb.auth.admin.getUserById(memberId);
       const to = u?.user?.email;
       if (!to) { await mark(ns); continue; }
       const first = (names.get(memberId) ?? "").split(" ")[0] || "member";
-      const mail = compose(first, ns.map((n) => line(n, names)), p === "daily");
+      const mail = compose(first, ns.map((n) => line(n, names)), p === "daily" && dailyNow);
       if (dry) { if (mail.subject && mail.html) out.composed++; continue; }
       try {
         client ??= new SMTPClient({ connection: { hostname: "smtp.hostinger.com", port: 465, tls: true, auth: { username: "contact@perfectnations.com", password: pass! } } });

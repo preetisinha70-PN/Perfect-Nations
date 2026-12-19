@@ -33,6 +33,7 @@ function LeftNav() {
     { icon: 'person-add-outline', label: 'Members', go: () => router.navigate('/people'), on: path === '/people' },
     { icon: 'earth', label: 'Nations', go: () => router.navigate('/nations'), on: path === '/nations' },
     { icon: 'school', label: 'Courses', go: () => router.navigate('/courses'), on: path === '/courses' || path.startsWith('/course') || path.startsWith('/lesson') },
+    { icon: 'calendar', label: 'Events', go: () => router.navigate('/events'), on: path === '/events' || path.startsWith('/event') },
     { icon: 'chatbubbles', label: 'Messages', go: () => router.navigate('/messages'), on: path === '/messages' },
     { icon: 'notifications-outline', label: 'Notifications', go: () => router.navigate('/notifications'), on: path === '/notifications' },
     session

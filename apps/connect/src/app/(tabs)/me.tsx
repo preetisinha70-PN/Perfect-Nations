@@ -81,6 +81,7 @@ export default function Me() {
         {row('mail-outline', 'Email notifications', () => router.push('/email-settings'))}
         {row('people-outline', 'Connections and requests', () => router.push('/connections'), counts.req)}
         {row('search-outline', 'Find members', () => router.push('/people'))}
+        {row('calendar-outline', 'Events and your places', () => router.push('/events'))}
         {row('bookmark-outline', 'Saved posts', () => router.push('/saved'))}
         {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
