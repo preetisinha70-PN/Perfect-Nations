@@ -81,6 +81,8 @@ GROUPS = {
     'MicroBuild Fund 1': 'Habitat for Humanity, MicroBuild Fund',
     "Habitat for Humanity's MicroBuild Fund": 'Habitat for Humanity, MicroBuild Fund',
     'Habitat for Humanity\u2019s MicroBuild Fund': 'Habitat for Humanity, MicroBuild Fund',
+    'Amethis Fund III': 'Amethis', 'Amethis MENA Fund II': 'Amethis', 'Amethis MENA Fund III': 'Amethis',
+    'Poul Due Jensen Foundation': 'Grundfos Foundation', 'The Grundfos Foundation': 'Grundfos Foundation',
 }
 # The type of each funder, as the capital instruments register labels deal types (multi, regional, bilat,
 # private, impact). Known institutions are typed here; any other funder takes the most common type of its
@@ -117,7 +119,8 @@ for _t, _names in {
                'Save the Children Australia', 'GiveWell', 'Coefficient Giving', 'Gates Foundation',
                'Development Partners International', 'GEF Capital Partners', 'Uptime Global',
                'British Asian Trust', 'Children\u2019s Investment Fund Foundation', 'Michael & Susan Dell Foundation',
-               'JSW Foundation', 'Dubai Cares', 'Habitat for Humanity, MicroBuild Fund'],
+               'JSW Foundation', 'Dubai Cares', 'Habitat for Humanity, MicroBuild Fund', 'Amethis',
+               'Grundfos Foundation', 'Google.org'],
 }.items():
     for _n in _names:
         FUNDER_TYPE[_n] = _t
