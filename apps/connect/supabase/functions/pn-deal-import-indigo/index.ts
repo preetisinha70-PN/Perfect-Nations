@@ -7,6 +7,10 @@
 // by name; a link to the bond's own page on the GO Lab site.
 // Body {"dry": true} maps without writing and returns counts and the Educate Girls and Quality Education India bonds.
 // Called by private.run_deal_import('indigo') (pg_cron, every Sunday), which logs every run in private.import_runs.
+// The instrument written here is not the last word (19 Dec 2026): the trigger pn_keep_indigo_bond_type on public.deals
+// sets each bond's type from private.indigo_bond_type() (the reviewed types in private.impact_bond_types; social impact
+// bonds in high-income nations; GO Lab's and the World Bank's definitions), because the rule below labelled more than
+// 280 government-commissioned social impact bonds "Development impact bond". Migration 20261220_32_pn_bond_types.sql.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
 import { parse } from "jsr:@std/csv@1";
