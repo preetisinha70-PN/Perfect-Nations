@@ -456,6 +456,7 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'More topics · {n}': { fr: 'Plus de thèmes · {n}', es: 'Más temas · {n}' },
   'Searching…': { fr: 'Recherche…', es: 'Buscando…' },
   '{n} deals': { fr: '{n} opérations', es: '{n} operaciones' },
+  'More from Every deal': { fr: 'Plus dans Toutes les opérations', es: 'Más en Todas las operaciones' },
   '1 deal': { fr: '1 opération', es: '1 operación' },
   ' · by words and meaning': { fr: ' · par les mots et le sens', es: ' · por palabras y sentido' },
   ' · adding deals found by meaning…': { fr: ' · ajout des opérations trouvées par le sens…', es: ' · añadiendo operaciones encontradas por el sentido…' },
