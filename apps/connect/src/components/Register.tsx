@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F, NO_OUTLINE, STANDARDS } from '../lib/theme';
+import { C, F, FILTER_STANDARDS, NO_OUTLINE } from '../lib/theme';
 import { EMPTY_REG, REG_REGIONS, REG_SCOPES, REG_SOURCES, nations, registerCount, registerSources, searchRegister } from '../lib/data';
 import type { RegFound, RegParams, RegSources } from '../lib/data';
 import type { NationLanguage } from '../lib/types';
@@ -84,7 +84,7 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
           <Text style={[st.allT, !active && { color: C.gold }]}>{t('All deals')}</Text>
         </Pressable>
         <Text style={st.lab}>BASE</Text>
-        {STANDARDS.map((s) => <StdChip key={s} s={s} on={p.standards.includes(s)} onPress={() => setP({ ...p, standards: toggle(p.standards, s) })} />)}
+        {FILTER_STANDARDS.map((s) => <StdChip key={s} s={s} on={p.standards.includes(s)} onPress={() => setP({ ...p, standards: toggle(p.standards, s) })} />)}
       </ScrollView>
       {nation ? null : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>

@@ -27,6 +27,10 @@ export const F = {
 };
 
 export const STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood'];
+// The search filters: the seven BASE standards, then the Enablers, every deal that serves no BASE standard directly
+// (transport, digital, climate resilience, trade and business finance, governance). 20 Dec 2026, Preeti Sinha:
+// "are you adding the tab enablers in addition to base for the deals found on the app?"
+export const FILTER_STANDARDS = [...STANDARDS, 'Enablers'];
 
 // One colour for each of the BASE standards (the basic standards of living for everyone), so a deal shows at a glance what it moves.
 export const STD_COLOR: Record<string, string> = {
@@ -39,9 +43,11 @@ export const STD_COLOR: Record<string, string> = {
   Livelihood: '#0E7C6B',
   // Transport, an Enabler: the rail, roads and ports every standard stands on (19 Dec 2026; not a search filter).
   Transport: '#5A6470',
+  // The Enablers: the roads, reforms and finance that make BASE possible (a search filter since 20 Dec 2026).
+  Enablers: '#5A6470',
 };
 export const STD_ICON: Record<string, string> = {
-  Food: 'nutrition', Water: 'water', Shelter: 'home', Energy: 'flash', Education: 'school', Health: 'medkit', Livelihood: 'briefcase', Transport: 'train',
+  Food: 'nutrition', Water: 'water', Shelter: 'home', Energy: 'flash', Education: 'school', Health: 'medkit', Livelihood: 'briefcase', Transport: 'train', Enablers: 'git-network',
 };
 // "Livelihoods" in a blueprint file is the same standard as "Livelihood".
 export const stdKey = (s?: string | null) => (s ? (STD_COLOR[s] ? s : s.replace(/s$/, '')) : '');

@@ -359,7 +359,10 @@ export type RegDeal = {
 };
 export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[] };
 export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null, capital: null, sources: [] };
-export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['wire', 'The Wire'], ['research', 'Research'], ['indigo', 'Impact bonds'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC']];
+// 20 Dec 2026: Impact funds (Symbiotics, BlueOrchard, responsAbility, Triodos and other private impact and blended
+// finance managers, from their own releases) and SIFEM (the Swiss development finance institution under SECO, its
+// whole portfolio), with FinDev Canada and the World Bank, which were in the database but not yet in this row.
+export const REG_SOURCES: [string, string][] = [['register', 'Registers'], ['wire', 'The Wire'], ['research', 'Research'], ['impact', 'Impact funds'], ['sifem', 'SIFEM (SECO)'], ['indigo', 'Impact bonds'], ['ifc', 'IFC'], ['dfc', 'U.S. DFC'], ['findev', 'FinDev Canada'], ['wb', 'World Bank']];
 // Deals of a region with no single nation, and deals of no single region (17 Dec 2026, Preeti Sinha: "a category called
 // regional or global in addition to the nations"). They travel in the regions list as 'scope:regional' and 'scope:global'.
 export const REG_SCOPES: [string, string][] = [['scope:regional', 'Regional'], ['scope:global', 'Global']];

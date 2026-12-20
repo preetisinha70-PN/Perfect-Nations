@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { C, F, NO_OUTLINE, STANDARDS } from '../lib/theme';
+import { C, F, FILTER_STANDARDS, NO_OUTLINE } from '../lib/theme';
 import { REGIONS, dealTypes, deleteTopic, saveTopic, searchActive, setTopicAlerts, topicName } from '../lib/data';
 import type { SearchParams, Topic } from '../lib/data';
 import { notice } from '../lib/actions';
@@ -79,7 +79,7 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
           <Text style={[st.allT, !active && { color: C.gold }]}>{tt('All deals')}</Text>
         </Pressable>
         <Text style={st.lab}>BASE</Text>
-        {STANDARDS.map((s) => <StdChip key={s} s={s} on={sp.standards.includes(s)} onPress={() => setSp({ ...sp, standards: toggle(sp.standards, s) })} />)}
+        {FILTER_STANDARDS.map((s) => <StdChip key={s} s={s} on={sp.standards.includes(s)} onPress={() => setSp({ ...sp, standards: toggle(sp.standards, s) })} />)}
         <Pressable onPress={() => setMore(true)} style={[st.all, extra ? st.allOn : null, { flexDirection: 'row', alignItems: 'center', gap: 5 }]}>
           <Ionicons name="options-outline" size={15} color={extra ? C.gold : C.earth} />
           <Text style={[st.allT, extra ? { color: C.gold } : null]}>{extra ? tt('More topics · {n}', { n: extra }) : tt('More topics')}</Text>
@@ -133,7 +133,7 @@ function TopicsSheet({ open, onClose, sp, setSp, types }: { open: boolean; onClo
           <Text style={st.sheetH}>{tt('Combine topics')}</Text>
           <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ gap: 6, paddingBottom: 8 }}>
             <Kicker>{tt('BASE standards')}</Kicker>
-            <View style={st.wrap0}>{STANDARDS.map((s) => <StdChip key={s} s={s} on={sp.standards.includes(s)} onPress={() => setSp({ ...sp, standards: toggle(sp.standards, s) })} />)}</View>
+            <View style={st.wrap0}>{FILTER_STANDARDS.map((s) => <StdChip key={s} s={s} on={sp.standards.includes(s)} onPress={() => setSp({ ...sp, standards: toggle(sp.standards, s) })} />)}</View>
             <Kicker style={{ marginTop: 10 }}>{tt('Region')}</Kicker>
             <View style={st.wrap0}>{REGIONS.map((r) => <Chip key={r} label={tt(r)} tone={sp.regions.includes(r) ? 'earth' : 'line'} onPress={() => setSp({ ...sp, regions: toggle(sp.regions, r) })} />)}</View>
             <Kicker style={{ marginTop: 10 }}>{tt('Instrument')}</Kicker>
