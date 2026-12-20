@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -2929,6 +2929,34 @@
       "version": "1.0",
       "title": "Courses: Making Capital Do Good, the courses in impact investing and innovative development finance taught by Preeti Sinha; built from data/courses.json by tools/build_courses.py, then read live from the Perfect Nations database; places taken in the app",
       "url": "https://perfectnations.com/courses/"
+    },
+    "pn-dr-malaysia": {
+      "file": "pages/data-room-malaysia.html",
+      "version": "1.9",
+      "title": "Perfect Malaysia · Perfect Nations Design Studio (root pn-dr-malaysia): the capital already committed (8 lines), the Living Line (7 standards, priced), the asset ledger (47 lines) and the PN Pipeline (7 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-malaysia.sealed.json, members set dr-malaysia). Built by tools/build_data_room.py from data/malaysia.json and the locked private input (data/vault/private/malaysia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/malaysia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-maldives": {
+      "file": "pages/data-room-maldives.html",
+      "version": "1.9",
+      "title": "Perfect Maldives · Perfect Nations Design Studio (root pn-dr-maldives): the capital already committed (15 lines), the Living Line (7 standards, priced), the asset ledger (47 lines) and the PN Pipeline (10 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-maldives.sealed.json, members set dr-maldives). Built by tools/build_data_room.py from data/maldives.json and the locked private input (data/vault/private/maldives.json.enc).",
+      "url": "https://perfectnations.com/blueprints/maldives/data-room/",
+      "virtual": true
+    },
+    "pn-dr-mali": {
+      "file": "pages/data-room-mali.html",
+      "version": "1.9",
+      "title": "Perfect Mali · Perfect Nations Design Studio (root pn-dr-mali): the capital already committed (20 lines), the Living Line (7 standards, priced), the asset ledger (51 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-mali.sealed.json, members set dr-mali). Built by tools/build_data_room.py from data/mali.json and the locked private input (data/vault/private/mali.json.enc).",
+      "url": "https://perfectnations.com/blueprints/mali/data-room/",
+      "virtual": true
+    },
+    "pn-dr-malta": {
+      "file": "pages/data-room-malta.html",
+      "version": "1.9",
+      "title": "Perfect Malta · Perfect Nations Design Studio (root pn-dr-malta): the capital already committed (5 lines), the Living Line (7 standards, priced), the asset ledger (41 lines) and the PN Pipeline (5 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-malta.sealed.json, members set dr-malta). Built by tools/build_data_room.py from data/malta.json and the locked private input (data/vault/private/malta.json.enc).",
+      "url": "https://perfectnations.com/blueprints/malta/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -4554,6 +4582,66 @@
         6
       ],
       "about": "The whole of Perfect Malawi. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-malaysia": {
+      "file": "data/vault/dr-malaysia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Malaysia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-maldives": {
+      "file": "data/vault/dr-maldives.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Maldives. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-mali": {
+      "file": "data/vault/dr-mali.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Mali. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-malta": {
+      "file": "data/vault/dr-malta.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Malta. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
