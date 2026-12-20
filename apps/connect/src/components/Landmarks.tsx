@@ -401,18 +401,22 @@ function SlideBody({ l, n, col, iso2, width, compact, signedIn, share, next, clo
   }
 
   // 5: the reader's turn
-  const discuss = () => { if (needSignIn(signedIn)) return; router.push(l.wire ? `/compose?wire=${l.wire}` : '/compose'); };
+  // Comments sit under the deal (20 Dec 2026); a landmark written for the Capital Architecture page has no deal record
+  // to hang them on, so it shows no comment button.
+  const discuss = () => { if (needSignIn(signedIn)) return; if (l.wire) router.push(`/deal/${l.wire}?c=write`); };
   return (
     <View style={st.fill}>
       <Fade from={0} max={0.72} />
       <View style={[st.fill, st.pad]}>
         <Step n={5} dark col={col} />
-        <Rise delay={120}><Text style={st.turn}>{t('Your turn. Could your nation use this instrument, and what would you change? Bankers, officials and students discuss every landmark in the Community.')}</Text></Rise>
+        <Rise delay={120}><Text style={st.turn}>{l.wire ? t('Your turn. Could your nation use this instrument, and what would you change? Bankers, officials and students comment under every deal.') : t('Your turn. Could your nation use this instrument, and what would you change?')}</Text></Rise>
         <Rise delay={240} style={{ gap: 10, marginTop: 14 }}>
-          <Pressable onPress={discuss} style={({ pressed }) => [st.btn, st.btnGold, pressed && { opacity: 0.85 }]}>
-            <Ionicons name="chatbubble-ellipses-outline" size={20} color={C.depth} />
-            <Text style={st.btnGoldT}>{t('Discuss in the Community')}</Text>
-          </Pressable>
+          {l.wire ? (
+            <Pressable onPress={discuss} style={({ pressed }) => [st.btn, st.btnGold, pressed && { opacity: 0.85 }]}>
+              <Ionicons name="chatbubble-ellipses-outline" size={20} color={C.depth} />
+              <Text style={st.btnGoldT}>{t('Comment on this deal')}</Text>
+            </Pressable>
+          ) : null}
           <Pressable onPress={() => router.push('/courses')} style={({ pressed }) => [st.btn, st.btnLine, pressed && { opacity: 0.85 }]}>
             <Ionicons name="school-outline" size={18} color={C.gold} />
             <Text style={st.btnLineT}>{t('Learn it in Courses')}</Text>

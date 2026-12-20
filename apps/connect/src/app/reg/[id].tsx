@@ -1,6 +1,8 @@
-// One deal from Every deal (the capital instruments registers): the deal, open, then Write a post (posts go to the
-// Community feed, linked to the deal) and every deal of its nation. Reached from a post about the deal.
-import React, { useEffect, useState } from 'react';
+// One deal from Every deal (the capital instruments registers): the deal, open, then the comments under the deal (her
+// decision, 20 Dec 2026, replacing posts in the Community feed) and every deal of its nation. ?c=read or ?c=write
+// brings the comments into view.
+import type { ScrollViewInstance } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -10,7 +12,7 @@ import { useAuth } from '../../lib/auth';
 import { nations, scopeLabel } from '../../lib/data';
 import type { RegDeal } from '../../lib/data';
 import { useNationName, useT } from '../../lib/lang';
-import { needSignIn } from '../../lib/actions';
+import { DealComments } from '../../components/DealComments';
 import { RegisterCard } from '../../components/RegisterCard';
 import { GoldLine } from '../../components/GoldLine';
 import { Btn, Empty, Loading } from '../../components/ui';
@@ -18,7 +20,8 @@ import { Btn, Empty, Loading } from '../../components/ui';
 const COLS = 'id, nation_slug, scope, region, deal, detail, amount, status, funder_type, date_text, year, month, standards, enabler, funders, named_parties, url, note, summary, is_preview, verified_by, verified_on';
 
 export default function RegDealScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, c } = useLocalSearchParams<{ id: string; c?: string }>();
+  const scroll = useRef<ScrollViewInstance>(null);
   const { session } = useAuth();
   const t = useT();
   const nn = useNationName();
@@ -41,19 +44,11 @@ export default function RegDealScreen() {
       : <Empty title={t('Join to see every deal')} line={t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: 195 })} action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   }
   const name = nn(d.nation ?? d.nation_slug ?? '', iso2);
-  const write = () => { if (needSignIn(!!session)) return; router.push(`/compose?deal=${encodeURIComponent(d.id)}`); };
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+    <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 32 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <RegisterCard d={d} iso2={iso2} startOpen noWrite />
       <View style={{ paddingHorizontal: 12, marginTop: 14 }}>
-        <Pressable onPress={write} style={({ pressed }) => [st.post, pressed && { opacity: 0.85 }]}>
-          <Ionicons name="create-outline" size={24} color={C.depth} />
-          <View style={{ flex: 1 }}>
-            <Text style={st.postT}>{t('Write a post about this deal')}</Text>
-            <Text style={st.postL}>{t('Your post appears in the Community feed, linked to this deal.')}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={20} color={C.depth} />
-        </Pressable>
+        <DealComments deal={d.id} focus={c === 'write' || c === 'read' ? c : null} scroll={scroll} />
       </View>
       <GoldLine style={{ marginTop: 22, marginBottom: -11, zIndex: 2 }} />
       {d.nation_slug ? (
@@ -74,9 +69,6 @@ export default function RegDealScreen() {
 }
 
 const st = StyleSheet.create({
-  post: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch', backgroundColor: C.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16 },
-  postT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.depth },
-  postL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.depth, marginTop: 1 },
   more: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 18, paddingBottom: 14, backgroundColor: C.earth },
   moreT: { fontFamily: F.head, fontSize: 18, color: C.ivory },
 });

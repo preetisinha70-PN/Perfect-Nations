@@ -36,6 +36,11 @@ const ASK_MAX = 300;
 export default function Compose() {
   const { session, me } = useAuth();
   const params = useLocalSearchParams<{ nation?: string; wire?: string; deal?: string; photos?: string; repost?: string; audience?: string; kind?: string }>();
+  // A post on a deal is now a comment under the deal (20 Dec 2026): old links to compose with a deal open its comments.
+  useEffect(() => {
+    if (params.wire) router.replace(`/deal/${params.wire}?c=write`);
+    else if (params.deal) router.replace(`/reg/${encodeURIComponent(params.deal)}?c=write`);
+  }, [params.wire, params.deal]);
   const [kind, setKind] = useState<Kind>(params.kind === 'question' || params.kind === 'poll' ? params.kind : 'post');
   const [style, setStyle] = useState<PollStyle>('choice');
   const [options, setOptions] = useState<string[]>(['', '']);

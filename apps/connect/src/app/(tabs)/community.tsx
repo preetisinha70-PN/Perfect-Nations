@@ -77,6 +77,7 @@ export default function Community() {
       if (!data) return;
       const p = (await withExtras([data as unknown as Post]))[0];
       if (p.featured === 'question_of_day') { setQotd(p); return; }
+      if (p.wire_id || p.deal_id) return; // comments on deals stay under their deals (20 Dec 2026)
       if (circle.current && view !== 'Everyone' && !circle.current.includes(p.author_id) && p.author_id !== session.user.id) return;
       setPosts((o) => (o.some((x) => x.id === p.id) ? o.map((x) => (x.id === p.id ? p : x)) : [p, ...o]));
     };

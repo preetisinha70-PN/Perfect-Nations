@@ -1,6 +1,6 @@
 // Reading and writing the Perfect Nations record and the community.
 import { supabase } from './supabase';
-import type { DealNote, Nation, NationLanguage, NoteLite, Photo, PollResult, Post, Story, Wire, WireActivity } from './types';
+import type { DealNote, DealTalk, Nation, NationLanguage, NoteLite, Photo, PollResult, Post, Story, Wire, WireActivity } from './types';
 
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer, is_founding, is_verified_official';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
@@ -36,6 +36,20 @@ export async function fetchActivity(ids: string[]): Promise<Record<string, WireA
   return out;
 }
 
+// The newest two comments under each deal, for the deal cards (20 Dec 2026). Hidden comments and blocked members are
+// left out by the database's read rule.
+export async function fetchDealTalk(ids: string[]): Promise<Record<string, DealTalk[]>> {
+  if (!ids.length) return {};
+  const { data } = await supabase.from('posts').select('id, wire_id, body, body_en, lang, author:members!posts_author_id_fkey(display_name)')
+    .in('wire_id', ids).eq('is_hidden', false).order('created_at', { ascending: false }).limit(200);
+  const out: Record<string, DealTalk[]> = {};
+  ((data ?? []) as unknown as { id: string; wire_id: string; body: string; body_en: string | null; lang: string | null; author: { display_name: string } | null }[]).forEach((r) => {
+    const l = (out[r.wire_id] ??= []);
+    if (l.length < 2) l.unshift({ id: r.id, name: r.author?.display_name ?? 'Member', body: r.lang && r.lang !== 'en' && r.body_en ? r.body_en : r.body });
+  });
+  return out;
+}
+
 export async function fetchMyWireLikes(memberId: string, ids: string[]): Promise<Set<string>> {
   if (!ids.length) return new Set();
   const { data } = await supabase.from('wire_likes').select('wire_id').eq('member_id', memberId).in('wire_id', ids);
@@ -59,6 +73,9 @@ export async function fetchPosts(opts: { before?: string; nation?: string; wire?
   if (opts.kind) q = q.eq('kind', opts.kind);
   if (opts.wire) q = q.eq('wire_id', opts.wire);
   if (opts.deal) q = q.eq('deal_id', opts.deal);
+  // Comments on deals stay under their deals (her decision, 20 Dec 2026): the Community feed, nation pages, profiles and
+  // #hashtag pages show only the other posts. Saved posts (ids) still open whatever was saved.
+  if (!opts.wire && !opts.deal && !opts.ids) q = q.is('wire_id', null).is('deal_id', null);
   if (opts.author) q = q.eq('author_id', opts.author);
   if (opts.authors) q = q.in('author_id', opts.authors.length ? opts.authors : ['00000000-0000-0000-0000-000000000000']);
   const { data } = await q;
