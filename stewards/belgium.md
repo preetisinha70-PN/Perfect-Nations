@@ -49,7 +49,9 @@ Other published figures, opened 17 November 2026:
 - Belgian Debt Agency, 2025 Review – 2026 Outlook: “By the end of 2025, Belgium’s debt-to-GDP ratio is expected to reach 106.9%”, up from 103.9% at the end of 2024 (National Bank of Belgium, Economic Review, December 2025, as cited by the Agency).
 - European Commission, Belgium’s plan page: “€5.299 bn Value of the plan”; “Belgium has also requested €264 million of loans under the RRF, most of which is used to finance its REPowerEU chapter.”
 
-## The register (15 lines)
+## The register (12 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: OLO 108, five-year benchmark bond; Federal government bonds (OLOs), 2026; OLO 106, ten-year benchmark bond.
 
 Sources opened on 17 November 2026.
 

@@ -47,7 +47,9 @@ Not re-read at source on 21 November 2026.
 
 Also read on 21 November 2026: Federal Finance Administration, Federal Treasury Activity report 2025 (March 2026): in 2025 “a total of CHF 4.0 billion in nominal terms was raised on the capital market.”; of the debt managed by the Federal Treasury, “83 billion of this is market debt.”; “bonds with a nominal value of CHF 4.5 billion are to be issued in 2026.”, https://www.efv.admin.ch/dam/en/sd-web/Q3rrYhDUhKTF/BT-T%C3%A4tigkeitsbericht-2025-e.pdf . Market debt is a different measure from the IMF general government gross debt on the page.
 
-## The register (5 lines)
+## The register (4 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Confederation bonds, 2026.
 
 Sources opened on 21 November 2026 unless stated.
 

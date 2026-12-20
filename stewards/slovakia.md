@@ -46,7 +46,9 @@ Not re-read at source on 20 November 2026.
 
 Also read on 20 November 2026: IMF, “IMF Executive Board Concludes 2026 Article IV Consultation with the Slovak Republic”, “IMF News, March 25, 2026”: “The economy slowed sharply in 2025, to 0.8 percent from 1.9 percent in 2024.”; “Growth is forecast to increase modestly to 0.9 percent in 2026, before rising to 1.8 percent in 2027.”; its table gives general government debt of 61.7 percent of GDP in 2025 and 63.4 percent in 2026, and an overall balance of −5.0 percent of GDP in 2025, https://www.imf.org/en/news/articles/2026/03/25/pr-26088-slovak-republic-imf-executive-board-concludes-2026-art-iv-consult . The IMF country page gives “2026 Projected Real GDP (% Change) : 0.6” with no source note, https://www.imf.org/en/countries/svk
 
-## The register (14 lines)
+## The register (11 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Ten-year euro government bond; Three-, six- and ten-year bonds in Swiss francs; Twenty-year euro government bond.
 
 Sources opened on 20 November 2026 unless stated.
 

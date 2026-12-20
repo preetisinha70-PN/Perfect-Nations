@@ -44,7 +44,9 @@ World Bank API, https://api.worldbank.org/v2/country/MLT/indicator/{indicator}?f
 - **46.2%:** General government gross debt, share of GDP, 2025. IMF, WEO October 2026, https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/MLT (accessed 10 November 2026).
 - **€11.2bn:** “Consolidated Outstanding Central Government Debt* €11.2 billion €10.4 billion” (2025 and 2024); “the consolidated figure for total outstanding central government debt rose by nearly €888 million, or 8.6%.” Treasury of Malta, Annual Report 2025, https://treasury.gov.mt/wp-content/uploads/2026/05/Annual_Report_2025.pdf (opened 19 November 2026). The report states no ratio to GDP. The Treasury’s next annual report, for 2026, is not yet published.
 
-## The register (8 lines)
+## The register (5 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Malta Government Stocks, August 2026 (3.80% 2036 and 4.25% 2046); Malta Government Stocks, April 2026 (3.80% 2036 and 4.10% 2041); Malta Government Stocks issued in 2025.
 
 Sources opened on 19 November 2026, unless stated; lines added or changed on 7 December 2026 are marked.
 

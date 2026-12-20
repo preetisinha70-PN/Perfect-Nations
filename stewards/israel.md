@@ -43,7 +43,9 @@ Not re-read at source on 18 November 2026.
 - **NIS 207bn:** Gross government debt raised in 2025, 85% of it in the domestic tradable market. Ministry of Finance, press release on the initial estimate of the 2025 debt-to-GDP ratio, https://www.gov.il/BlobFolder/news/press_25012026/en/PressReleases_eng_press_25012026-en-file.pdf (opened 18 November 2026): “total gross debt issuance amounted to approximately NIS 207 billion”.
 - **4.5%:** Real GDP growth projected for 2026. IMF, WEO October 2026, https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/ISR (accessed 10 November 2026).
 
-## The register (4 lines)
+## The register (1 line)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: International dollar bonds, 5, 10 and 30 years; Israel Bonds, sales in 2025; International dollar bonds, 5 and 10 years.
 
 Sources opened on 18 November 2026.
 

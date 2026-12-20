@@ -48,7 +48,9 @@ Other published figures, opened 17 November 2026:
 
 - OeBFA, Jahresrückblick 2025: Bundesschatz “Per 31. Dezember 2025 belief sich das veranlagte Gesamtvolumen auf mehr als 7,5 Mrd. EUR”; green financing of €6.1 billion in 2025 and about €6.0 billion expected in 2026; target volume for green federal bonds of €6 to €9 billion; short-term instruments to rise by €2 to €4 billion.
 
-## The register (10 lines)
+## The register (8 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Federal bonds, 2026; Bundesschatz.
 
 Sources opened on 17 November 2026.
 

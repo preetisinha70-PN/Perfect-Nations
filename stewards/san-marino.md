@@ -49,7 +49,9 @@ Also read on 20 November 2026:
 - Secretariat of State for Finance and Budget, “San Marino - Budget at a Glance” (13 July 2026): “Real GDP rose by 1.5% in 2025 compared to 2024”; the Government “pre-issued in April 2026 a 350 million Eurobond”, at 3.625% over five years against 6.5% on the previous issue; “public debt is expected to reach EUR 1,192 million (58.1% of GDP)” at the end of 2026, a projection that assumes the full repurchase of the old Eurobond, https://www.finanze.sm/pub2/FinanzeSM/en/dam/jcr:eb732a6d-ea42-4f41-a4fc-586a4ab300ea/BILANCIO%20IN%20BREVE%202026%20GB.pdf
 - IMF, Press Release No. 25/390, “IMF Executive Board Concludes 2025 Article IV Consultation with the Republic of San Marino” (25 November 2025): “Growth is higher than expected; inflation has stabilized at 2 percent.”; “Real GDP: 14.4 (2021); 7.9 (2022); 0.4 (2023); 1.0 (2024); 1.2 (2025).”; “Directors welcomed strong fiscal performance, substantial debt reduction, and progress in financial sector reforms,” (link above). The IMF estimate of growth in 2025 (1.2%) and the Government’s outturn (1.5%) differ by date of publication.
 
-## The register (2 lines)
+## The register (0 lines)
+
+Removed on 19 December 2026, at the Steward-General's word: plain treasury issuance by developed nations (the IMF's advanced economies) leaves the register and the Perfect Nations deal database. Green, social, sustainability and climate transition bonds, blockchain-native issues, and bonds of agencies, cities and state companies stay. Do not add plain government bonds, bills, savings bonds or borrowing programmes back. Lines removed: Eurobond due 2031 (3.625%); Domestic government bonds of 2025 (2.00% 2026, 2.15% 2030 and 2.45% 2035).
 
 Sources opened on 20 November 2026.
 
