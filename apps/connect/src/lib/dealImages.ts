@@ -56,6 +56,16 @@ const PICTURED: Record<string, string> = {
   'health-middle-east': 'A nurse gives a toddler a routine vaccination.',
   'livelihood-middle-east': 'A young woman paints pottery in a ceramics workshop.',
   'general-middle-east': 'Port workers on a canal as a container ship passes.',
+  // Photos made for one deal each (20 Dec 2026, her "Yes make new images"): perfectnations.com media 20062 to 20070
+  'indonesia-marine-plastic': 'Villagers sort plastic bottles into sacks at a community waste bank on a beach lined with fishing boats.',
+  'turkiye-exports': 'Workers in a textile factory fold finished garments and pack them into export cartons.',
+  'argentina-urea-wheat': 'A farmer checks young wheat on the Pampas at dawn, a tractor with a fertilizer spreader behind him.',
+  'bosnia-green-business': 'A woodworker and his apprentice fit an energy-efficient window in a family workshop, a snowy town beyond the door.',
+  'samoa-resilience': 'Villagers rebuild a traditional open-sided fale with a strengthened roof beside the lagoon.',
+  'egypt-suez-wind': 'Two engineers walk beneath wind turbines on the desert coast of the Gulf of Suez.',
+  'bahamas-affordable-homes': 'A mother and her children carry boxes into their new home as builders finish the house next door.',
+  'drc-census': 'A census worker with a tablet talks with a mother outside her home.',
+  'cambodia-water-solar': 'A farmer waters her vegetables from a rainwater tank with a small solar pump, rice paddies behind.',
 };
 
 const STDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood'];
@@ -141,6 +151,16 @@ const PHOTO_OF: Record<string, string> = {
   'e3b1075195b975cfc91f028fa2589d4e': 'health-middle-east', // 2026-11-16 Sudan: $26 million committed to restore healthcare for 3.1 million Sudanese
   '6998af546793c2fc22619d4ef1770e1f': 'general-europe', // 2026-11-13 Ukraine: EIB Group agrees new guarantees to unlock €286 million for Ukrainian S
   'a44a1a00c34d190a64a7cbcdf04df9de': 'livelihood-asia-pacific', // 2026-11-10 Vietnam: IFC and SMBC Help Expand Finance for Small Businesses and Support Job 
+  // New photos, one made for each deal (20 Dec 2026, her "Yes make new images"), so the newest deals alternate photo and motion cards
+  'a9725f9c26ae2683b7cd2e78e39850a3': 'indonesia-marine-plastic', // 2026-12-16 Indonesia: ADB, waste management and marine plastic
+  'fde1ff0ccec3fc8c03c3839445d01e29': 'turkiye-exports', // 2026-12-16 Türkiye: World Bank backs $2 bln facility for exports, jobs
+  '9e63ac7844ed94022ed9a58c237a7e2e': 'argentina-urea-wheat', // 2026-12-16 Argentina: Pampa project finance for its urea plant
+  '2124c664cd53fa6e0683e7b345e8d672': 'bosnia-green-business', // 2026-12-15 Bosnia and Herzegovina: EBRD €15m, green business loans (Deal Note No. 210)
+  '993e7dd75cf70e4d51bd6e5dc541486b': 'samoa-resilience', // 2026-12-14 Samoa: World Bank, disaster resilience and private investment
+  'beafd074682674eda4534f9c2d5b58d8': 'egypt-suez-wind', // 2026-12-14 Egypt: AfDB $100m in the 900 MW Shadwan wind project
+  '9a6241603f88f5228dbeeeeb164e67ba': 'bahamas-affordable-homes', // 2026-12-12 The Bahamas: IDB $50m for affordable housing
+  '67e407d67c2f5f9daf40e88c3a03b018': 'drc-census', // 2026-12-11 DR Congo: ADF $90m for census and mining governance
+  '26a49559a507cc1f45c22aeed46885ec': 'cambodia-water-solar', // 2026-12-10 Cambodia: WISE and AMK Bank, climate-resilient water and solar
 };
 
 // The guard: if an image were ever listed for two deals, only the first keeps it.
