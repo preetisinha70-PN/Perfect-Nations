@@ -1,5 +1,19 @@
 <!-- ===========================================================================
-PERFECT NATIONS - EVENTS (/events/) - v2.0 - 2026-12-19
+PERFECT NATIONS - EVENTS (/events/) - v2.1 - 2026-12-20
+v2.1 (Preeti Sinha, President and CEO, 20 Dec 2026: "Can you take another crack at this diagram? Is there another
+  way to depict it that is more professional? And in the middle, say, structuring the perfect nations deal, and maybe
+  add perfect nations audience." Then: "try the deep earth colors or just keep it earthrise and make more images,
+  graphics or design."): Earthrise kept, colour only where it has a job, more images and graphics.
+  - The Roundtable is drawn as a deal structure, as in a bank's pitch book: the nation above (the ministry of finance,
+    which owns the deal, and the UN mission, which co-hosts), the capital below (the arranging bank, a development
+    bank, an investor), Structuring the Perfect Nations deal on the paper card in the middle, and the Perfect Nations
+    audience beneath it. Ivory lines on Earthrise; each party keeps a thin line in a colour of the BASE standards.
+  - The opening keeps Earthrise. The aurora of the standard colours is replaced by a dotted map of the world, drawn
+    from the land mask of the globe (assets/home/pn-globe-water-1024.jpg, one dot every 2.5 degrees), New York lit.
+  - The format panels are deep earth colours (terracotta, ocean, forest), each with a line drawing of its format. The
+    format colours stay as codes on the cards, date tiles and tags; the decorative four-colour stripes are gone.
+  - The close is Earthrise Depth with the Earth rising (assets/home/pn-home-globe-earth-poster.webp, the homepage
+    globe, no overlay); it hides itself if the picture cannot load.
 v2.0 (Preeti Sinha, President and CEO, 19 Dec 2026: "Can you make the events page on the website a little bit more,
   have a little bit more color, or be a little bit more interesting in design?"): the page in colour.
   - Each format has its own colour, taken from the colours of the BASE standards, and keeps it on every card, tile and
@@ -82,33 +96,20 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
 /* 01 the opening */
 #pn-events .pnev-top{
   position:relative; overflow:hidden; color:var(--fg); padding:clamp(34px,6vh,76px) 0 clamp(34px,6vh,68px);
-  background:linear-gradient(160deg, var(--bg) 0%, var(--bg2) 52%, var(--lg) 100%);
+  background:radial-gradient(55% 70% at 82% 34%, rgba(143,214,203,.12) 0%, transparent 62%), linear-gradient(160deg, var(--bg) 0%, var(--bg2) 52%, var(--lg) 100%);
   border-bottom:3px solid var(--g);
 }
-#pn-events .pnev-aur{
-  position:absolute; inset:-25%; z-index:0; pointer-events:none;
-  background:
-    radial-gradient(28% 32% at 18% 28%, rgba(14,90,128,.75) 0%, transparent 70%),
-    radial-gradient(26% 30% at 78% 22%, rgba(154,62,34,.62) 0%, transparent 70%),
-    radial-gradient(30% 30% at 68% 82%, rgba(22,122,95,.62) 0%, transparent 70%),
-    radial-gradient(22% 24% at 14% 86%, rgba(192,138,18,.42) 0%, transparent 70%),
-    radial-gradient(24% 26% at 46% 52%, rgba(31,76,150,.45) 0%, transparent 70%);
-  animation:pnev-drift 26s ease-in-out infinite alternate; will-change:transform;
-}
-#pn-events .pnev-top::after{
-  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  background:radial-gradient(rgba(245,241,232,.11) 1px, transparent 1.4px) 0 0/22px 22px;
-  -webkit-mask-image:linear-gradient(90deg, #000 0%, rgba(0,0,0,.2) 60%, transparent 100%); mask-image:linear-gradient(90deg, #000 0%, rgba(0,0,0,.2) 60%, transparent 100%);
-}
-@keyframes pnev-drift{
-  0%{ transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1); }
-  50%{ transform:translate3d(2%,3%,0) rotate(7deg) scale(1.08); }
-  100%{ transform:translate3d(4%,-3%,0) rotate(-5deg) scale(1.03); }
-}
+/* the world in dots, New York lit */
+#pn-events .pnev-map{ position:absolute; left:13.8%; top:50%; z-index:0; width:max(116%,1100px); height:auto; transform:translateY(-50%); pointer-events:none; color:rgba(245,241,232,.22);
+  -webkit-mask-image:radial-gradient(72% 78% at 50% 50%, #000 45%, transparent 100%); mask-image:radial-gradient(72% 78% at 50% 50%, #000 45%, transparent 100%); }
+#pn-events .pnev-map path{ fill:none; stroke:currentColor; stroke-width:1.05; stroke-linecap:round; stroke-dasharray:0 2.5; }
+#pn-events .pnev-map circle{ fill:#8FD6CB; }
+#pn-events .pnev-map .pnev-map__p{ fill:none; stroke:#8FD6CB; stroke-width:.5; transform-box:view-box; transform-origin:106px 49.3px; animation:pnev-nyc 2.8s ease-out infinite; }
+@keyframes pnev-nyc{ 0%{ transform:scale(.4); opacity:.95; } 100%{ transform:scale(3.2); opacity:0; } }
 #pn-events .pnev-grid{ position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); grid-template-areas:"copy rt" "next rt"; gap:22px clamp(28px,5vw,64px); align-items:center; }
 #pn-events .pnev-copy{ grid-area:copy; align-self:end; }
 #pn-events .pnev-next{ grid-area:next; align-self:start; }
-#pn-events .pnev-rt{ grid-area:rt; }
+#pn-events .pnev-ds{ grid-area:rt; }
 #pn-events .pnev-top .pnev-eb{ color:var(--fg); display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
 #pn-events .pnev-live{ display:inline-flex; align-items:center; gap:8px; padding:4px 12px 3px; border-radius:999px; background:rgba(245,241,232,.1); border:1px solid var(--hair); color:var(--fg); letter-spacing:.2em; }
 #pn-events .pnev-live i{ position:relative; width:8px; height:8px; border-radius:50%; background:#6EC8C4; }
@@ -117,12 +118,12 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
 #pn-events h1.pnev-h{ margin-top:14px; font-family:var(--hd); font-weight:600; font-size:clamp(2.9rem,6.2vw,5.8rem); line-height:.9; letter-spacing:-.028em; color:var(--fg) !important; text-transform:none; }
 #pn-events .pnev-h span{ display:block; animation:pnev-rise .9s cubic-bezier(.2,.7,.2,1) both; }
 #pn-events .pnev-h span + span{ animation-delay:.12s; }
-#pn-events .pnev-grad{ width:fit-content; color:#F2B08C; background:linear-gradient(92deg, #F2A58C 0%, #F6CF92 45%, #8FD6CB 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; padding-bottom:.06em; }
+#pn-events .pnev-grad{ width:fit-content; color:#F2B08C; padding-bottom:.06em; }
 @keyframes pnev-rise{ 0%{ opacity:0; transform:translateY(.45em); } 100%{ opacity:1; transform:none; } }
 #pn-events .pnev-line{ margin-top:14px; max-width:42ch; font-size:clamp(1.04rem,1.4vw,1.24rem); line-height:1.45; color:var(--mut); }
 #pn-events .pnev-fmts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-#pn-events .pnev-fmts li{ display:inline-flex; align-items:center; gap:8px; padding:6px 13px 5px 6px; border-radius:999px; background:var(--k); font-family:var(--hd); font-size:.9rem; font-weight:600; letter-spacing:.04em; color:#fff; box-shadow:0 8px 20px -12px rgba(0,0,0,.7); }
-#pn-events .pnev-fmts svg{ width:22px; height:22px; padding:3px; border-radius:50%; background:rgba(255,255,255,.18); color:#fff; }
+#pn-events .pnev-fmts li{ display:inline-flex; align-items:center; gap:8px; padding:6px 13px 5px 6px; border-radius:999px; background:rgba(245,241,232,.08); border:1px solid var(--hair); font-family:var(--hd); font-size:.9rem; font-weight:600; letter-spacing:.04em; color:var(--fg); }
+#pn-events .pnev-fmts svg{ width:22px; height:22px; padding:3px; border-radius:50%; background:var(--k); color:#fff; }
 #pn-events .pnev-acts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
 
 /* the next event, a paper card */
@@ -130,7 +131,7 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
   position:relative; overflow:hidden; padding:clamp(18px,2.2vw,26px); padding-top:clamp(22px,2.6vw,30px); border-radius:22px; color:var(--ink);
   background:var(--pp); box-shadow:0 34px 80px -30px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
 }
-#pn-events .pnev-next::before{ content:""; position:absolute; left:0; right:0; top:0; height:6px; background:linear-gradient(90deg, var(--shelter) 0 25%, var(--water) 25% 50%, var(--health) 50% 75%, var(--food) 75% 100%); }
+#pn-events .pnev-next::before{ content:""; position:absolute; left:0; right:0; top:0; height:6px; background:linear-gradient(90deg, var(--kl), var(--k), var(--kd)); }
 #pn-events .pnev-next:not(.pnev-next--empty)::before{ background:linear-gradient(90deg, var(--kl), var(--k), var(--kd)); }
 #pn-events .pnev-next__k{ display:flex; align-items:center; gap:8px; font-family:var(--hd); font-size:.76rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--k); }
 #pn-events .pnev-next__k svg{ flex:none; width:22px; height:22px; color:var(--k); }
@@ -141,10 +142,6 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
 #pn-events .pnev-next__w small{ display:block; font-weight:400; font-size:.9rem; color:var(--ink2); }
 #pn-events .pnev-next__who{ margin-top:6px; font-size:.95rem; color:var(--ink2); }
 #pn-events .pnev-next .pnev-btn{ margin-top:16px; width:100%; }
-#pn-events .pnev-dots{ display:flex; gap:6px; margin-top:12px; }
-#pn-events .pnev-dots i{ width:28px; height:6px; border-radius:6px; background:var(--k); animation:pnev-bounce 2.4s ease-in-out infinite; }
-#pn-events .pnev-dots i:nth-child(2){ animation-delay:.2s; } #pn-events .pnev-dots i:nth-child(3){ animation-delay:.4s; } #pn-events .pnev-dots i:nth-child(4){ animation-delay:.6s; }
-@keyframes pnev-bounce{ 0%,100%{ transform:scaleX(1); opacity:1; } 50%{ transform:scaleX(.45); opacity:.55; } }
 /* the countdown */
 #pn-events .pnev-cd{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px; }
 #pn-events .pnev-cd div{ padding:9px 4px 7px; border-radius:12px; text-align:center; color:#fff; background:linear-gradient(160deg, var(--kl), var(--k) 55%, var(--kd)); }
@@ -155,34 +152,40 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
 #pn-events .pnev-date b{ display:block; font-family:var(--hd); font-size:2.1rem; line-height:1; font-weight:700; color:#fff; }
 #pn-events .pnev-date span{ display:block; font-family:var(--hd); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.88); }
 
-/* the Roundtable, drawn as a table */
-#pn-events .pnev-rt{ position:relative; width:100%; max-width:500px; margin:0 auto; aspect-ratio:1/1; container-type:inline-size; }
-#pn-events .pnev-rt svg.pnev-rt__svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-#pn-events .pnev-rt__ring{ fill:none; stroke:rgba(245,241,232,.16); stroke-width:1; }
-#pn-events .pnev-rt__ring--d{ stroke-dasharray:2 9; stroke:rgba(245,241,232,.32); transform-origin:200px 200px; animation:pnev-spin 70s linear infinite; }
-#pn-events .pnev-rt__ring--d2{ animation-duration:110s; animation-direction:reverse; }
-@keyframes pnev-spin{ to{ transform:rotate(360deg); } }
-#pn-events .pnev-rt__sp{ stroke:rgba(245,241,232,.2); stroke-width:1.5; }
-#pn-events .pnev-rt__pl{ fill:none; stroke-width:3.5; stroke-linecap:round; stroke-dasharray:22 200; stroke-dashoffset:22; opacity:0; animation:pnev-talk 7.5s ease-in-out infinite; }
-#pn-events .pnev-rt__pl:nth-of-type(2){ animation-delay:1.5s; } #pn-events .pnev-rt__pl:nth-of-type(3){ animation-delay:3s; }
-#pn-events .pnev-rt__pl:nth-of-type(4){ animation-delay:4.5s; } #pn-events .pnev-rt__pl:nth-of-type(5){ animation-delay:6s; }
-@keyframes pnev-talk{ 0%{ stroke-dashoffset:22; opacity:0; } 3%{ opacity:1; } 18%{ stroke-dashoffset:-140; opacity:1; } 21%,100%{ stroke-dashoffset:-140; opacity:0; } }
-#pn-events .pnev-rt__mid{ position:absolute; left:50%; top:50%; width:32%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-  background:radial-gradient(circle at 35% 30%, #1A6474 0%, var(--lg) 45%, var(--bg) 100%); box-shadow:0 0 0 1px rgba(245,241,232,.22), 0 0 0 10px rgba(245,241,232,.04), 0 30px 60px -20px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,255,255,.08); }
-#pn-events .pnev-rt__mid b{ font-family:var(--hd); font-weight:600; font-size:clamp(1.3rem,3vw,2.2rem); font-size:7.4cqw; line-height:.95; color:var(--fg); }
-#pn-events .pnev-rt__mid span{ margin-top:4px; font-family:var(--hd); font-size:clamp(.62rem,1.1vw,.82rem); font-size:max(.62rem,2.5cqw); font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#8FD6CB; }
-#pn-events .pnev-seat{ position:absolute; left:var(--x); top:var(--y); width:14%; aspect-ratio:1/1; transform:translate(-50%,-50%); }
-#pn-events .pnev-seat i{ position:absolute; inset:0; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff;
-  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.28), transparent 55%), var(--c); box-shadow:0 0 0 3px rgba(245,241,232,.9), 0 14px 26px -10px rgba(0,0,0,.65); animation:pnev-seat 7.5s ease-in-out infinite; animation-delay:var(--dl); }
-#pn-events .pnev-seat svg{ width:48%; height:48%; }
-#pn-events .pnev-seat span{ position:absolute; left:50%; top:calc(100% + 8px); transform:translateX(-50%); white-space:nowrap; padding:3px 10px 2px; border-radius:999px; background:rgba(8,42,48,.78); border:1px solid rgba(245,241,232,.2); font-family:var(--hd); font-size:clamp(.74rem,1.15vw,.9rem); font-weight:600; letter-spacing:.04em; color:var(--fg); }
-#pn-events .pnev-seat--up span{ top:auto; bottom:calc(100% + 8px); }
-@keyframes pnev-seat{ 0%,100%{ transform:scale(1); } 6%{ transform:scale(1.12); box-shadow:0 0 0 3px #fff, 0 0 0 10px rgba(245,241,232,.12), 0 14px 26px -10px rgba(0,0,0,.65); } 16%{ transform:scale(1); } }
-#pn-events .pnev-s1{ --x:50%; --y:10%; --c:var(--shelter); --dl:0s; }
-#pn-events .pnev-s2{ --x:88%; --y:37.6%; --c:var(--water); --dl:1.5s; }
-#pn-events .pnev-s3{ --x:73.5%; --y:82.4%; --c:var(--food); --dl:3s; }
-#pn-events .pnev-s4{ --x:26.5%; --y:82.4%; --c:var(--health); --dl:4.5s; }
-#pn-events .pnev-s5{ --x:12%; --y:37.6%; --c:var(--educ); --dl:6s; }
+/* the Roundtable, drawn as a deal structure: the nation above, the capital below, the audience beneath */
+#pn-events .pnev-ds{ position:relative; width:100%; max-width:480px; margin:0 auto; }
+#pn-events .pnev-ds__g{ margin:0 0 8px; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:#8FD6CB; }
+#pn-events .pnev-ds__g--b{ margin:8px 0 0; text-align:right; }
+#pn-events .pnev-ds__r{ display:grid; gap:8px; }
+#pn-events .pnev-ds__r--2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+#pn-events .pnev-ds__r--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+#pn-events .pnev-ds__p{ position:relative; padding:12px 12px 10px; border-radius:10px; background:rgba(8,42,48,.8); border:1px solid rgba(245,241,232,.22); }
+#pn-events .pnev-ds__p::before{ content:""; position:absolute; left:12px; right:12px; top:-1px; height:2px; border-radius:2px; background:var(--c); }
+#pn-events .pnev-ds__p b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1rem,1.5vw,1.14rem); line-height:1.04; letter-spacing:.01em; color:var(--fg); }
+#pn-events .pnev-ds__p small{ display:block; margin-top:4px; font-size:.85rem; line-height:1.25; color:var(--dim); }
+#pn-events .pnev-ds__l{ display:grid; height:28px; }
+#pn-events .pnev-ds__l--2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+#pn-events .pnev-ds__l--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+#pn-events .pnev-ds__l i{ position:relative; justify-self:center; width:1px; height:100%; background:rgba(245,241,232,.42); }
+#pn-events .pnev-ds__l i::after{ content:""; position:absolute; left:-4px; bottom:0; border-left:4.5px solid transparent; border-right:4.5px solid transparent; border-top:6px solid rgba(245,241,232,.8); }
+#pn-events .pnev-ds__l--up i::after{ bottom:auto; top:0; border-top:0; border-bottom:6px solid rgba(245,241,232,.8); }
+#pn-events .pnev-ds__l i::before{ content:""; position:absolute; left:-2.5px; top:0; width:6px; height:6px; border-radius:50%; background:#8FD6CB; opacity:0; animation:pnev-down 7s ease-in infinite; animation-delay:var(--dl,0s); }
+#pn-events .pnev-ds__l--up i::before{ top:auto; bottom:0; animation-name:pnev-up; }
+@keyframes pnev-down{ 0%{ transform:translateY(0); opacity:0; } 3%{ opacity:1; } 13%{ transform:translateY(20px); opacity:1; } 16%,100%{ transform:translateY(20px); opacity:0; } }
+@keyframes pnev-up{ 0%{ transform:translateY(0); opacity:0; } 3%{ opacity:1; } 13%{ transform:translateY(-20px); opacity:1; } 16%,100%{ transform:translateY(-20px); opacity:0; } }
+#pn-events .pnev-ds__deal{ position:relative; padding:16px 18px 14px; border-radius:14px; background:var(--pp); text-align:center; box-shadow:0 26px 56px -24px rgba(0,0,0,.75); }
+#pn-events .pnev-ds__deal::after{ content:""; position:absolute; inset:-7px; border-radius:20px; border:1px solid rgba(245,241,232,.3); pointer-events:none; animation:pnev-breathe 7s ease-in-out infinite; }
+@keyframes pnev-breathe{ 0%,100%{ opacity:.35; } 50%{ opacity:.9; } }
+#pn-events .pnev-ds__deal small{ display:block; font-family:var(--hd); font-size:.74rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--tc); }
+#pn-events .pnev-ds__deal b{ display:block; margin:5px auto 6px; max-width:15em; font-family:var(--hd); font-weight:600; font-size:clamp(1.5rem,2.5vw,2rem); line-height:.98; letter-spacing:-.01em; color:var(--bg2); text-wrap:balance; }
+#pn-events .pnev-ds__deal span{ display:block; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ink2); }
+#pn-events .pnev-ds__aud{ display:flex; align-items:center; gap:12px; margin-top:12px; padding:11px 14px; border-radius:10px; border:1px dashed rgba(143,214,203,.6); background:rgba(143,214,203,.08); }
+#pn-events .pnev-ds__aud b{ display:block; font-family:var(--hd); font-weight:600; font-size:clamp(1.02rem,1.5vw,1.14rem); line-height:1.05; color:var(--fg); }
+#pn-events .pnev-ds__aud small{ display:block; margin-top:3px; font-size:.85rem; line-height:1.25; color:var(--dim); }
+#pn-events .pnev-ds__crowd{ flex:none; margin-left:auto; display:grid; grid-template-columns:repeat(7,6px); gap:5px; }
+#pn-events .pnev-ds__crowd i{ width:6px; height:6px; border-radius:50%; background:#8FD6CB; opacity:.9; animation:pnev-crowd 5s ease-in-out infinite; }
+#pn-events .pnev-ds__crowd i:nth-child(2n){ animation-delay:.6s; } #pn-events .pnev-ds__crowd i:nth-child(3n){ animation-delay:1.3s; } #pn-events .pnev-ds__crowd i:nth-child(5n){ animation-delay:2.1s; }
+@keyframes pnev-crowd{ 0%,100%{ opacity:.9; } 50%{ opacity:.3; } }
 
 /* the moving band */
 #pn-events .pnev-mq{ overflow:hidden; background:linear-gradient(90deg, #7A2F19 0%, var(--shelter) 30%, #B5532F 70%, var(--shelter) 100%); color:var(--fg); border-bottom:1px solid rgba(0,0,0,.12); }
@@ -237,31 +240,29 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
 #pn-events details.pnev-rep summary{ cursor:pointer; font-family:var(--hd); font-size:.86rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gd); }
 #pn-events details.pnev-rep p{ margin-top:8px; font-size:1rem; line-height:1.55; color:var(--ink); white-space:pre-line; }
 #pn-events .pnev-empty{ grid-column:1 / -1; position:relative; overflow:hidden; display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; padding:22px 24px; border-radius:20px; background:var(--pp); border:1px solid var(--line); }
-#pn-events .pnev-empty::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:linear-gradient(180deg, var(--shelter) 0 25%, var(--water) 25% 50%, var(--health) 50% 75%, var(--food) 75% 100%); }
+#pn-events .pnev-empty::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--shelter); }
 #pn-events .pnev-cal{ flex:none; display:grid; grid-template-columns:repeat(7,12px); gap:6px; padding:12px; border-radius:14px; background:var(--iv); }
 #pn-events .pnev-cal i{ width:12px; height:12px; border-radius:4px; background:rgba(11,61,69,.1); }
-#pn-events .pnev-cal i:nth-child(4){ background:var(--shelter); } #pn-events .pnev-cal i:nth-child(10){ background:var(--water); }
-#pn-events .pnev-cal i:nth-child(16){ background:var(--health); } #pn-events .pnev-cal i:nth-child(25){ background:var(--food); }
+#pn-events .pnev-cal i:nth-child(18){ background:var(--shelter); }
 #pn-events .pnev-empty__b{ flex:1 1 300px; min-width:0; }
 #pn-events .pnev-empty b{ display:block; font-family:var(--hd); font-weight:600; font-size:1.5rem; line-height:1.05; color:var(--bg2); }
 #pn-events .pnev-empty p{ margin-top:5px; color:var(--ink2); }
 
 /* 03 how it works and the formats */
 #pn-events .pnev-steps{ position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:24px; }
-#pn-events .pnev-steps::before{ content:""; position:absolute; left:28px; right:28px; top:27px; height:4px; border-radius:4px; background:linear-gradient(90deg, var(--shelter), var(--water) 50%, var(--health)); opacity:.85; }
+#pn-events .pnev-steps::before{ content:""; position:absolute; left:28px; right:28px; top:27px; height:2px; border-radius:2px; background:var(--lg); opacity:.4; }
 #pn-events .pnev-steps li{ position:relative; }
-#pn-events .pnev-n{ position:relative; display:flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:50%; font-family:var(--hd); font-weight:700; font-size:1.5rem; color:#fff; background:linear-gradient(160deg, var(--kl), var(--k) 60%, var(--kd)); box-shadow:0 0 0 6px var(--pp), 0 14px 26px -14px var(--kd); }
+#pn-events .pnev-n{ position:relative; display:flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:50%; font-family:var(--hd); font-weight:700; font-size:1.5rem; color:var(--fg); background:linear-gradient(160deg, var(--lg), var(--bg2) 60%, var(--bg)); box-shadow:0 0 0 6px var(--pp), 0 14px 26px -14px var(--bg); }
 #pn-events .pnev-steps b{ display:block; margin-top:12px; font-family:var(--hd); font-weight:600; font-size:1.32rem; line-height:1.1; color:var(--bg2); }
 #pn-events .pnev-steps p{ margin-top:4px; color:var(--ink2); font-size:.98rem; max-width:34ch; }
 #pn-events .pnev-kinds{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:30px; }
 #pn-events .pnev-kind{ position:relative; overflow:hidden; min-height:260px; display:flex; flex-direction:column; padding:22px; border-radius:22px; color:#fff;
-  background:radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,.16) 0%, transparent 55%), linear-gradient(155deg, var(--kl) 0%, var(--k) 52%, var(--kd) 100%);
+  background:linear-gradient(160deg, var(--k) 0%, var(--kd) 100%);
   box-shadow:0 24px 50px -28px var(--kd); transition:transform .25s ease, box-shadow .25s ease; }
 #pn-events .pnev-kind:hover{ transform:translateY(-4px); box-shadow:0 34px 60px -28px var(--kd); }
-#pn-events .pnev-kind__i{ display:flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:16px; background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
-#pn-events .pnev-kind__i svg{ width:32px; height:32px; color:#fff; }
-#pn-events .pnev-kind__bg{ position:absolute; right:-34px; bottom:-38px; width:190px; height:190px; color:#fff; opacity:.13; transform:rotate(-12deg); transition:transform .6s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
-#pn-events .pnev-kind:hover .pnev-kind__bg{ transform:rotate(8deg) scale(1.08); }
+#pn-events .pnev-kind__art{ display:block; width:132px; height:72px; color:rgba(255,255,255,.82); }
+#pn-events .pnev-kind__art .f{ fill:currentColor; stroke:none; }
+#pn-events .pnev-kind::after{ content:""; position:absolute; right:-70px; top:-70px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(255,255,255,.12); box-shadow:0 0 0 34px rgba(255,255,255,.03); pointer-events:none; }
 #pn-events .pnev-kind b{ position:relative; display:block; margin-top:16px; font-family:var(--hd); font-weight:600; font-size:1.6rem; line-height:1.02; color:#fff; }
 #pn-events .pnev-kind p{ position:relative; margin-top:8px; color:rgba(255,255,255,.9); font-size:1rem; line-height:1.45; }
 #pn-events .pnev-kind small{ position:relative; align-self:flex-start; margin-top:auto; padding:5px 12px 4px; border-radius:999px; background:var(--pp); font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--kd); }
@@ -269,27 +270,33 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
 
 /* 05 co-host */
 #pn-events .pnev-host{ position:relative; overflow:hidden; padding:clamp(34px,6vh,64px) 0; color:var(--fg);
-  background:radial-gradient(70% 90% at 100% 0%, rgba(110,200,196,.16) 0%, transparent 60%), linear-gradient(135deg, #0E2A1C 0%, #1B432E 48%, var(--live) 100%); border-top:3px solid var(--g); }
-#pn-events .pnev-host__rings{ position:absolute; right:-140px; top:50%; width:520px; height:520px; transform:translateY(-50%); pointer-events:none; color:rgba(245,241,232,.1); }
+  background:radial-gradient(50% 80% at 88% 100%, rgba(86,160,214,.22) 0%, transparent 62%), linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%); border-top:3px solid var(--g); }
+#pn-events .pnev-host__c{ position:relative; z-index:1; max-width:min(640px,58%); }
+#pn-events .pnev-host__earth{ position:absolute; z-index:0; right:clamp(-120px,-4vw,-40px); bottom:-42%; width:min(600px,46vw); aspect-ratio:1/1; pointer-events:none; }
+#pn-events .pnev-host__earth img{ display:block; width:100%; height:100%; object-fit:contain; }
+#pn-events .pnev-host__earth--off{ display:none; }
 #pn-events .pnev-host .pnev-eb{ color:#A9E2C9; }
 #pn-events .pnev-host .pnev-h2{ color:var(--fg) !important; }
 #pn-events .pnev-host .pnev-lead{ color:var(--mut); }
 #pn-events .pnev-who{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 #pn-events .pnev-who li{ display:inline-flex; align-items:center; gap:8px; padding:7px 14px 6px 10px; border-radius:999px; border:1px solid var(--hair); background:rgba(245,241,232,.07); font-family:var(--hd); font-size:.94rem; font-weight:600; letter-spacing:.04em; color:var(--fg); }
-#pn-events .pnev-who li i{ width:10px; height:10px; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px rgba(245,241,232,.25); }
+#pn-events .pnev-who li i{ width:9px; height:9px; border-radius:50%; border:1.5px solid rgba(245,241,232,.75); }
 
 @media (max-width:900px){
   #pn-events .pnev-grid{ grid-template-columns:1fr; grid-template-areas:"copy" "next" "rt"; gap:22px; }
-  #pn-events .pnev-rt{ max-width:340px; margin-top:12px; margin-bottom:14px; }
+  #pn-events .pnev-ds{ max-width:520px; margin-top:4px; }
+  #pn-events .pnev-map{ left:24%; top:94px; width:180%; transform:none; }
   #pn-events .pnev-list{ grid-template-columns:1fr; }
   #pn-events .pnev-steps{ grid-template-columns:1fr; gap:14px; }
-  #pn-events .pnev-steps::before{ left:27px; right:auto; top:20px; bottom:20px; width:4px; height:auto; background:linear-gradient(180deg, var(--shelter), var(--water) 50%, var(--health)); }
+  #pn-events .pnev-steps::before{ left:27px; right:auto; top:20px; bottom:20px; width:2px; height:auto; background:var(--lg); }
   #pn-events .pnev-steps li{ display:grid; grid-template-columns:58px minmax(0,1fr); gap:0 14px; align-items:start; }
   #pn-events .pnev-steps b{ margin-top:4px; }
   #pn-events .pnev-steps .pnev-n{ grid-row:span 2; }
   #pn-events .pnev-kinds{ grid-template-columns:1fr; gap:12px; }
   #pn-events .pnev-kind{ min-height:0; }
-  #pn-events .pnev-host__rings{ width:340px; height:340px; right:-150px; top:0; transform:none; }
+  #pn-events .pnev-host{ padding-bottom:0; }
+  #pn-events .pnev-host__c{ max-width:none; }
+  #pn-events .pnev-host__earth{ position:relative; right:auto; bottom:auto; width:min(520px,112vw); margin:22px auto calc(min(520px,112vw) * -.52); }
 }
 @media (max-width:520px){
   #pn-events .pnev-card{ padding:20px 14px 14px; gap:12px; }
@@ -297,15 +304,22 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
   #pn-events .pnev-date b{ font-size:1.75rem; }
   #pn-events .pnev-acts .pnev-btn{ flex:1 1 100%; }
   #pn-events .pnev-fmts li{ font-size:.84rem; }
-  #pn-events .pnev-rt{ max-width:300px; }
-  #pn-events .pnev-seat span{ font-size:.7rem; padding:2px 8px 1px; }
+  #pn-events .pnev-ds__r{ gap:6px; }
+  #pn-events .pnev-ds__p{ padding:11px 9px 9px; }
+  #pn-events .pnev-ds__p::before{ left:9px; right:9px; }
+  #pn-events .pnev-ds__p b{ font-size:1rem; }
+  #pn-events .pnev-ds__p small{ font-size:.8rem; }
+  #pn-events .pnev-ds__deal{ padding:14px 12px 12px; }
+  #pn-events .pnev-ds__aud{ padding:10px 12px; }
+  #pn-events .pnev-ds__crowd{ grid-template-columns:repeat(4,6px); }
+  #pn-events .pnev-ds__crowd i:nth-child(n+9){ display:none; }
   #pn-events .pnev-cal{ display:none; }
 }
 @media (prefers-reduced-motion:reduce){
-  #pn-events .pnev-aur, #pn-events .pnev-mq__t, #pn-events .pnev-rt__ring--d, #pn-events .pnev-seat i, #pn-events .pnev-h span,
-  #pn-events .pnev-live i::after, #pn-events .pnev-dots i, #pn-events .pnev-tag--live::before{ animation:none; }
-  #pn-events .pnev-rt__pl{ display:none; }
-  #pn-events .pnev-btn, #pn-events .pnev-card, #pn-events .pnev-kind, #pn-events .pnev-kind__bg{ transition:none; }
+  #pn-events .pnev-mq__t, #pn-events .pnev-map .pnev-map__p, #pn-events .pnev-ds__deal::after, #pn-events .pnev-ds__crowd i, #pn-events .pnev-h span,
+  #pn-events .pnev-live i::after, #pn-events .pnev-tag--live::before{ animation:none; }
+  #pn-events .pnev-ds__l i::before, #pn-events .pnev-map .pnev-map__p{ display:none; }
+  #pn-events .pnev-btn, #pn-events .pnev-card, #pn-events .pnev-kind{ transition:none; }
   #pn-events.pnev-js .pnev-rv{ opacity:1; transform:none; transition:none; }
 }
 </style>
@@ -320,7 +334,7 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
   </svg>
 
   <section class="pnev-top" aria-labelledby="pnev-h">
-    <div class="pnev-aur" aria-hidden="true"></div>
+    <svg class="pnev-map" viewBox="0 10 360 140" aria-hidden="true" focusable="false"><path d="M66.25 13.75h0M71.25 13.75h0M81.25 13.75h0M88.75 13.75h0M121.25 13.75h37.5M241.25 13.75h0M278.75 13.75h12.5M56.25 16.25h7.5M81.25 16.25h0M86.25 16.25h0M126.25 16.25h32.5M236.25 16.25h0M266.25 16.25h20M291.25 16.25h0M1.25 18.75h0M63.75 18.75h10M86.25 18.75h0M93.75 18.75h12.5M128.75 18.75h27.5M233.75 18.75h0M248.75 18.75h2.5M256.25 18.75h52.5M313.75 18.75h17.5M16.25 21.25h47.5M68.75 21.25h0M73.75 21.25h0M86.25 21.25h5M96.25 21.25h0M106.25 21.25h5M131.25 21.25h20M196.25 21.25h20M238.75 21.25h12.5M256.25 21.25h102.5M1.25 23.75h7.5M18.75 23.75h37.5M63.75 23.75h27.5M108.75 23.75h2.5M116.25 23.75h0M128.75 23.75h15M193.75 23.75h20M218.75 23.75h0M223.75 23.75h135M21.25 26.25h67.5M108.75 26.25h5M131.25 26.25h7.5M161.25 26.25h0M191.25 26.25h7.5M203.75 26.25h152.5M16.25 28.75h47.5M68.75 28.75h15M103.75 28.75h2.5M133.75 28.75h2.5M186.25 28.75h10M203.75 28.75h5M213.75 28.75h122.5M341.25 28.75h0M346.25 28.75h5M23.75 31.25h0M43.75 31.25h40M103.75 31.25h5M116.25 31.25h0M186.25 31.25h10M206.25 31.25h115M341.25 31.25h0M48.75 33.75h42.5M103.75 33.75h15M176.25 33.75h0M188.75 33.75h0M193.75 33.75h0M201.25 33.75h115M336.25 33.75h5M51.25 36.25h27.5M83.75 36.25h12.5M101.25 36.25h20M171.25 36.25h0M178.75 36.25h0M188.75 36.25h97.5M291.25 36.25h27.5M336.25 36.25h2.5M53.75 38.75h67.5M176.25 38.75h2.5M183.75 38.75h135M56.25 41.25h32.5M96.25 41.25h17.5M123.75 41.25h0M178.75 41.25h140M56.25 43.75h35M96.25 43.75h17.5M181.25 43.75h27.5M213.75 43.75h0M218.75 43.75h10M233.75 43.75h82.5M56.25 46.25h35M96.25 46.25h2.5M103.75 46.25h5M178.75 46.25h7.5M191.25 46.25h0M196.25 46.25h10M221.25 46.25h5M233.75 46.25h80M323.75 46.25h0M56.25 48.75h50M171.25 48.75h10M193.75 48.75h0M201.25 48.75h5M213.75 48.75h0M223.75 48.75h5M236.25 48.75h72.5M58.75 51.25h45M171.25 51.25h7.5M201.25 51.25h0M208.75 51.25h20M236.25 51.25h60M306.25 51.25h0M321.25 51.25h0M58.75 53.75h45M181.25 53.75h7.5M216.25 53.75h82.5M308.75 53.75h0M318.75 53.75h0M63.75 56.25h35M173.75 56.25h15M216.25 56.25h82.5M311.25 56.25h0M68.75 58.75h27.5M171.25 58.75h25M201.25 58.75h5M211.25 58.75h87.5M68.75 61.25h12.5M98.75 61.25h0M171.25 61.25h55M233.75 61.25h67.5M71.25 63.75h10M98.75 63.75h0M166.25 63.75h47.5M218.75 63.75h10M238.75 63.75h60M73.75 66.25h7.5M166.25 66.25h47.5M218.75 66.25h17.5M248.75 66.25h47.5M301.25 66.25h0M76.25 68.75h5M91.25 68.75h0M163.75 68.75h52.5M221.25 68.75h15M251.25 68.75h15M273.75 68.75h12.5M78.75 71.25h5M88.75 71.25h2.5M108.75 71.25h0M166.25 71.25h50M223.75 71.25h12.5M253.75 71.25h10M276.25 71.25h7.5M83.75 73.75h7.5M166.25 73.75h52.5M223.75 73.75h7.5M253.75 73.75h5M278.75 73.75h7.5M301.25 73.75h0M91.25 76.25h5M163.75 76.25h62.5M256.25 76.25h2.5M278.75 76.25h10M96.25 78.75h0M106.25 78.75h5M166.25 78.75h55M228.75 78.75h0M256.25 78.75h2.5M283.75 78.75h2.5M98.75 81.25h0M103.75 81.25h15M168.75 81.25h60M278.75 81.25h0M103.75 83.75h17.5M171.25 83.75h7.5M186.25 83.75h42.5M281.25 83.75h0M103.75 86.25h22.5M191.25 86.25h35M281.25 86.25h0M296.25 86.25h0M101.25 88.75h27.5M191.25 88.75h32.5M281.25 88.75h0M291.25 88.75h5M101.25 91.25h32.5M191.25 91.25h20M216.25 91.25h5M281.25 91.25h2.5M291.25 91.25h5M301.25 91.25h0M313.75 91.25h0M101.25 93.75h40M191.25 93.75h27.5M283.75 93.75h0M313.75 93.75h10M101.25 96.25h42.5M193.75 96.25h25M318.75 96.25h7.5M101.25 98.75h42.5M193.75 98.75h25M321.25 98.75h0M103.75 101.25h37.5M193.75 101.25h25M103.75 103.75h35M193.75 103.75h25M228.75 103.75h0M311.25 103.75h2.5M108.75 106.25h30M193.75 106.25h25M226.25 106.25h2.5M306.25 106.25h10M323.75 106.25h0M111.25 108.75h27.5M193.75 108.75h20M226.25 108.75h2.5M303.75 108.75h20M111.25 111.25h27.5M196.25 111.25h17.5M226.25 111.25h0M296.25 111.25h32.5M111.25 113.75h22.5M196.25 113.75h17.5M223.75 113.75h2.5M293.75 113.75h35M111.25 116.25h20M196.25 116.25h15M296.25 116.25h35M108.75 118.75h20M198.75 118.75h12.5M296.25 118.75h35M108.75 121.25h17.5M198.75 121.25h10M296.25 121.25h35M108.75 123.75h15M198.75 123.75h5M296.25 123.75h2.5M316.25 123.75h12.5M108.75 126.25h12.5M321.25 126.25h7.5M108.75 128.75h10M356.25 128.75h0M106.25 131.25h7.5M326.25 131.25h0M108.75 133.75h5M351.25 133.75h0M106.25 136.25h5M348.75 136.25h0M106.25 138.75h5M106.25 141.25h2.5M108.75 143.75h2.5"/><circle cx="106" cy="49.3" r="1.6"/><circle class="pnev-map__p" cx="106" cy="49.3" r="1.6"/></svg>
     <div class="pnev-in pnev-grid">
       <div class="pnev-copy">
         <p class="pnev-eb">Perfect Nations Events <span class="pnev-live"><i></i>Online, from New York</span></p>
@@ -345,34 +359,32 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
             <p class="pnev-next__s">Follow your nations in the app: you hear first, in the app and by email, when Perfect Nations convenes about one of them.</p>
           </div>
         </div>
-        <div class="pnev-dots" aria-hidden="true"><i class="pnev-k-rt"></i><i class="pnev-k-nw"></i><i class="pnev-k-ci"></i><i class="pnev-k-br"></i></div>
         <a class="pnev-btn" href="https://app.perfectnations.com/" target="_blank" rel="noopener">Join Perfect Nations, free</a>
       </div>
 
-      <figure class="pnev-rt" aria-label="A Perfect Nations Roundtable: the ministry of finance, the arranging bank, an investor, a development bank and the UN mission of the nation, around one deal for one hour">
-        <svg class="pnev-rt__svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-          <circle class="pnev-rt__ring" cx="200" cy="200" r="196"/>
-          <circle class="pnev-rt__ring pnev-rt__ring--d" cx="200" cy="200" r="160"/>
-          <circle class="pnev-rt__ring pnev-rt__ring--d pnev-rt__ring--d2" cx="200" cy="200" r="100"/>
-          <line class="pnev-rt__sp" x1="200" y1="40" x2="200" y2="200"/>
-          <line class="pnev-rt__sp" x1="352.2" y1="150.6" x2="200" y2="200"/>
-          <line class="pnev-rt__sp" x1="294" y1="329.4" x2="200" y2="200"/>
-          <line class="pnev-rt__sp" x1="106" y1="329.4" x2="200" y2="200"/>
-          <line class="pnev-rt__sp" x1="47.8" y1="150.6" x2="200" y2="200"/>
-          <g>
-            <path class="pnev-rt__pl" d="M200 40L200 200" stroke="#F2A58C"/>
-            <path class="pnev-rt__pl" d="M352.2 150.6L200 200" stroke="#7CC3E8"/>
-            <path class="pnev-rt__pl" d="M294 329.4L200 200" stroke="#E9B98A"/>
-            <path class="pnev-rt__pl" d="M106 329.4L200 200" stroke="#8FD6CB"/>
-            <path class="pnev-rt__pl" d="M47.8 150.6L200 200" stroke="#A9BDF0"/>
-          </g>
-        </svg>
-        <div class="pnev-rt__mid" aria-hidden="true"><b>One deal</b><span>One hour</span></div>
-        <div class="pnev-seat pnev-seat--up pnev-s1" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 10.5h15"/><path d="M6.5 11v7M10 11v7M14 11v7M17.5 11v7"/><path d="M3.5 19.5h17"/></svg></i><span>Ministry of finance</span></div>
-        <div class="pnev-seat pnev-s2" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 12h6M9.5 15h6M9.5 18h4"/></svg></i><span>Arranging bank</span></div>
-        <div class="pnev-seat pnev-s3" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M5 16l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg></i><span>Investor</span></div>
-        <div class="pnev-seat pnev-s4" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></i><span>Development bank</span></div>
-        <div class="pnev-seat pnev-s5" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V3.5"/><path d="M6 4.5h11l-2.2 3.5 2.2 3.5H6"/></svg></i><span>UN mission</span></div>
+      <figure class="pnev-ds">
+        <p class="pnev-ds__g">The nation</p>
+        <div class="pnev-ds__r pnev-ds__r--2">
+          <div class="pnev-ds__p" style="--c:#D0694A"><b>Ministry of finance</b><small>Owns the deal</small></div>
+          <div class="pnev-ds__p" style="--c:#8DA6E3"><b>UN mission</b><small>Co-hosts for the nation</small></div>
+        </div>
+        <div class="pnev-ds__l pnev-ds__l--2" aria-hidden="true"><i></i><i style="--dl:1.2s"></i></div>
+        <div class="pnev-ds__deal">
+          <small>Perfect Nations Roundtable</small>
+          <b>Structuring the Perfect Nations deal</b>
+          <span>One hour, on video</span>
+        </div>
+        <div class="pnev-ds__l pnev-ds__l--3 pnev-ds__l--up" aria-hidden="true"><i style="--dl:2.4s"></i><i style="--dl:3.6s"></i><i style="--dl:4.8s"></i></div>
+        <div class="pnev-ds__r pnev-ds__r--3">
+          <div class="pnev-ds__p" style="--c:#4FA3D1"><b>Arranging bank</b><small>Structures and places it</small></div>
+          <div class="pnev-ds__p" style="--c:#3FAE8C"><b>Development bank</b><small>Co-finances, guarantees</small></div>
+          <div class="pnev-ds__p" style="--c:#C98A3A"><b>Investor</b><small>Brings the capital</small></div>
+        </div>
+        <p class="pnev-ds__g pnev-ds__g--b">The capital</p>
+        <div class="pnev-ds__aud">
+          <div><b>Perfect Nations audience</b><small>Members watch and send their questions</small></div>
+          <span class="pnev-ds__crowd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
       </figure>
     </div>
   </section>
@@ -417,22 +429,19 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
       </ol>
       <div class="pnev-kinds">
         <div class="pnev-kind pnev-k-rt pnev-rv">
-          <svg class="pnev-kind__bg" aria-hidden="true"><use href="#pnev-i-rt"/></svg>
-          <span class="pnev-kind__i"><svg aria-hidden="true"><use href="#pnev-i-rt"/></svg></span>
+          <svg class="pnev-kind__art" viewBox="0 0 132 72" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="12" y="2" width="48" height="14" rx="3"/><rect x="72" y="2" width="48" height="14" rx="3"/><path d="M36 16v9M96 16v9"/><rect class="f" x="14" y="26" width="104" height="18" rx="4"/><path d="M22 56v-11M66 56v-11M110 56v-11"/><rect x="2" y="56" width="40" height="14" rx="3"/><rect x="46" y="56" width="40" height="14" rx="3"/><rect x="90" y="56" width="40" height="14" rx="3"/></g></svg>
           <b>Perfect Nations Roundtable</b>
           <p>One nation and one deal: the finance ministry, the arranging bank, an investor and a development bank, in one hour on video.</p>
           <small>Free for members</small>
         </div>
         <div class="pnev-kind pnev-k-nw pnev-rv">
-          <svg class="pnev-kind__bg" aria-hidden="true"><use href="#pnev-i-nw"/></svg>
-          <span class="pnev-kind__i"><svg aria-hidden="true"><use href="#pnev-i-nw"/></svg></span>
+          <svg class="pnev-kind__art" viewBox="0 0 132 72" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="60" height="68" rx="5"/><rect x="70" y="2" width="60" height="68" rx="5"/><path d="M2 15h60M70 15h60"/><rect x="8" y="22" width="38" height="10" rx="5"/><rect x="20" y="37" width="36" height="10" rx="5"/><rect x="8" y="52" width="28" height="10" rx="5"/><rect x="76" y="22" width="42" height="10" rx="5"/><rect class="f" x="88" y="37" width="36" height="10" rx="5"/><rect x="76" y="52" width="24" height="10" rx="5"/></g></svg>
           <b>Nation Week</b>
           <p>A written conversation in the Community about one nation, with a featured guest answering questions over about two days.</p>
           <small>Free for members</small>
         </div>
         <div class="pnev-kind pnev-k-ci pnev-rv">
-          <svg class="pnev-kind__bg" aria-hidden="true"><use href="#pnev-i-ci"/></svg>
-          <span class="pnev-kind__i"><svg aria-hidden="true"><use href="#pnev-i-ci"/></svg></span>
+          <svg class="pnev-kind__art" viewBox="0 0 132 72" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="38" cy="36" r="20" stroke-dasharray="3 4"/><circle class="f" cx="38" cy="36" r="4"/><circle cx="68" cy="36" r="5"/><circle cx="59.2" cy="57.2" r="5"/><circle cx="38" cy="66" r="5"/><circle cx="16.8" cy="57.2" r="5"/><circle cx="8" cy="36" r="5"/><circle cx="16.8" cy="14.8" r="5"/><circle cx="38" cy="6" r="5"/><circle cx="59.2" cy="14.8" r="5"/></g></svg>
           <b>Co-Designer Circle</b>
           <p>A small private meeting of the Co-Designers of Perfect Nations, on the designs and deals they are working on.</p>
           <small>For Co-Designers</small>
@@ -453,8 +462,8 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
   </section>
 
   <section class="pnev-host" aria-labelledby="pnev-h2d">
-    <svg class="pnev-host__rings" viewBox="0 0 520 520" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="260" cy="260" r="250"/><circle cx="260" cy="260" r="200"/><circle cx="260" cy="260" r="150" stroke-dasharray="3 10"/><circle cx="260" cy="260" r="96"/></g></svg>
     <div class="pnev-in pnev-rv">
+      <div class="pnev-host__c">
       <p class="pnev-eb">05 &middot; Co-host a Roundtable</p>
       <h2 class="pnev-h2" id="pnev-h2d">Bring your next deal to the table.</h2>
       <p class="pnev-lead">Ministries of finance, missions to the United Nations, development banks and investors co-host Roundtables on the deals they are preparing, with Perfect Nations as the convenor.</p>
@@ -465,7 +474,9 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
         <a class="pnev-btn" href="mailto:contact@perfectnations.com?subject=Proposing%20a%20Perfect%20Nations%20Roundtable">Propose a Roundtable</a>
         <a class="pnev-btn pnev-btn--line" href="https://perfectnations.com/contact/">Speak to Perfect Nations</a>
       </div>
+      </div>
     </div>
+    <div class="pnev-host__earth" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/home/pn-home-globe-earth-poster.webp" alt="" width="820" height="820" loading="lazy" decoding="async"></div>
   </section>
 </div>
 
@@ -474,6 +485,8 @@ Served live from GitHub (pages/events.html) by the Perfect Nations Live Pages pl
   var root = document.getElementById('pn-events');
   if (!root || root.getAttribute('data-on') === '1') { return; }
   root.setAttribute('data-on', '1');
+  var earth = root.querySelector('.pnev-host__earth img');
+  if (earth) { earth.addEventListener('error', function(){ earth.parentNode.className += ' pnev-host__earth--off'; }); }
   var DB = root.getAttribute('data-db'), KEY = root.getAttribute('data-key'), APP = root.getAttribute('data-app');
   var NY = 'America/New_York';
   var SVG = 'http://www.w3.org/2000/svg';
