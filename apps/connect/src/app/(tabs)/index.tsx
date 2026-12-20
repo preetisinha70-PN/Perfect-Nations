@@ -238,8 +238,8 @@ export default function Feed() {
     const ls = lms.length ? [...lms.slice(day % lms.length), ...lms.slice(0, day % lms.length)] : [];
     const out: Row[] = [];
     wires.forEach((w, i) => {
-      // every second deal opens on a photo from the deal image library (19 Dec 2026)
-      out.push({ key: 'w' + w.id, w, photo: i % 2 === 1 });
+      // a deal opens on a photo only when a library image is its own (one photo, one deal, 20 Dec 2026; dealImages.ts)
+      out.push({ key: 'w' + w.id, w, photo: true });
       if (i % 6 === 2 && ls.length) { const l = ls.shift()!; out.push({ key: 'l' + l.key, l }); }
       if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
     });

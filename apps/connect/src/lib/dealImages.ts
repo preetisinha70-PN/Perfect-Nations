@@ -96,20 +96,63 @@ FITS['general-europe'] = EUROPE;
 const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019']/g, "'").toLowerCase().trim();
 const FIT_SETS: Record<string, Set<string>> = Object.fromEntries(Object.entries(FITS).map(([k, v]) => [k, new Set(v.map(norm))]));
 
-// The library image for a deal: the image of its standard (or the general image when it has none) that fits every
-// nation of the deal, looking first in the deal's own region; null when no image fits, or the deal names no nation.
-export function dealPhoto(w: Wire, size: 768 | 1024 = 768): { uri: string; pictured: string } | null {
+// Every fitting library image for a deal, best first: the image of its standard (or the general image when it has
+// none) that fits every nation of the deal, looking first in the deal's own region. Used only when a new image is added
+// to the library and given to a deal in PHOTO_OF below.
+export function photoCandidates(w: Wire): string[] {
   const ns = (w.nations ?? []).map(norm);
-  if (!ns.length) return null;
+  if (!ns.length) return [];
   const s = (w.standard ?? '').replace(/s$/, '');
   const std = STDS.includes(s) ? s.toLowerCase() : 'general';
   const own = w.region ? REGION[w.region] : undefined;
   const regions = [...(own ? [own] : []), ...Object.values(REGION).filter((r) => r !== own)];
-  for (const region of regions) {
-    const key = `${std}-${region}`;
-    const fit = FIT_SETS[key];
-    const pictured = PICTURED[key];
-    if (fit && pictured && ns.every((n) => fit.has(n))) return { uri: `${BASE}${key}-${size}x${size}.jpg`, pictured };
-  }
-  return null;
+  return regions.map((r) => `${std}-${r}`).filter((k) => FIT_SETS[k] && PICTURED[k] && ns.every((n) => FIT_SETS[k].has(n)));
+}
+
+// One photo, one deal (20 Dec 2026). Preeti Sinha, on the rooftop solar image shown for the Bosnia and Herzegovina deal
+// (EBRD, EUR 15m, Deal Note No. 210) after the Austrian wind deal: "Do not use the same photo twice for different deals.
+// Just use it once. Take this out as photo already used." Each library image now belongs to one deal only, for good:
+// the deal where it first showed in Latest news keeps it, and images not yet shown went to the newest deal they fit,
+// never next to another photo card. Every other deal opens on its motion card. A new image added to the library is
+// given to one deal here (photoCandidates lists the images a deal can take); an image is never given twice.
+const PHOTO_OF: Record<string, string> = {
+  '4420b23b0c1a92a2d6444e1f26713f89': 'education-asia-pacific', // 2026-12-18 Bangladesh: ADB, Bangladesh sign $795m loans for agri, education
+  '0f43ff20f7e8427d1ce151a3cfae4dcd': 'energy-europe', // 2026-12-16 Austria: EIB commits €400 million to Austrian wind
+  '1eee1202bde107eb44e0542d2fbf39ff': 'livelihood-middle-east', // 2026-12-16 Tunisia: AfDB approves €154 million loan to modernize Tunis-Bizerte railway lin
+  '516f05f387faa63206ecd6cbfee83a00': 'water-middle-east', // 2026-12-16 Morocco: Le Maroc signe avec la KfW des accords de financement de 501 millions 
+  '6fd0f696acfd28980833d938e75bcf9d': 'general-africa', // 2026-12-15 Ethiopia: Bondholders back Ethiopia’s $1 billion eurobond restructuring with 98
+  '87ce6b407acce4e283b7d06e98152e8c': 'food-africa', // 2026-12-14 Zambia, Uganda, Tanzania, Malawi: BII deepens long-standing partnership with ET
+  '11c269e030b1976679a003db079ee4ac': 'livelihood-americas', // 2026-12-14 El Salvador: El Salvador podría recibir hasta $214 millones para modernizar adu
+  'cc19797416ebcea81bec78a0a49591cd': 'energy-middle-east', // 2026-12-11 Syria: Signing of Grant Agreement with Syria: Contributing to stable power supp
+  '6bd9d74f0740fafda1ecb269859a3560': 'water-europe', // 2026-12-11 Germany: K+S secures €250 million EIB loan for Werra 2060
+  'b083f04176644f3f3e9c29114b322d3e': 'water-africa', // 2026-12-11 Madagascar: World Bank Pumps $59.5M More into Madagascar’s Drought-Ravaged Sout
+  'f70d41505ac3f83eab8c5675975246f2': 'energy-asia-pacific', // 2026-12-09 India: MIGA Mobilizes $1 Billion For India’s Solar, Battery Projects
+  '5cb52ee4d5555d618198e8ab22779922': 'general-asia-pacific', // 2026-12-07 Philippines: ADB Approves $650 Million Loan to Advance Resilience in the Philip
+  '816914a557ecbc92d80312ed9e5f1aee': 'energy-africa', // 2026-12-04 Nigeria: Renewvia Closes US$3 Million for Niger Delta Mesh-Grids
+  '250e6e64214f81437ec6c9fc658bbf77': 'food-asia-pacific', // 2026-12-03 Bangladesh: ADB Approves $100 Million to Transform High-Value Crops, Agribusine
+  '1d73b7fd88e1b78cb600caf6efacc8d7': 'livelihood-africa', // 2026-12-02 Kenya: EBRD extends US$ 100 million trade line to KCB Bank Kenya
+  '326cd0bf7d3e00b772ac18037923137e': 'energy-americas', // 2026-12-02 Mexico: Banca Mifel prints green bonds
+  'e5b719489af74eea59f993b6c6a9cd3a': 'shelter-americas', // 2026-12-02 El Salvador: Asamblea autoriza préstamo de $230 millones del Banco Mundial para
+  '9706e609926a4259340a3db22a0e677d': 'general-americas', // 2026-12-02 Costa Rica: BID aprueba préstamo de $25 millones para revitalizar el centro his
+  '666f9c1e9d26a7f3f78034829a654b9e': 'water-asia-pacific', // 2026-11-27 Nepal: ADB approves $50 million loan for Kathmandu Valley water sector reforms
+  'dcbfdc7e832c17c9870e79db2e23bb97': 'livelihood-europe', // 2026-11-26 Portugal: EIF and Five Credit Open New Financing Channel for Portuguese SMEs wi
+  '69e232d655ccdb6a7ebcc012b8ee4997': 'shelter-europe', // 2026-11-25 Ireland: Dublin City Council and EIB announce €119 million housing partnership
+  'ce5e96a08b18ccf04f2c9e08c42129d3': 'general-middle-east', // 2026-11-17 Jordan: Jordan raises $564m through 1st municipal sukuk issuance
+  'e3b1075195b975cfc91f028fa2589d4e': 'health-middle-east', // 2026-11-16 Sudan: $26 million committed to restore healthcare for 3.1 million Sudanese
+  '6998af546793c2fc22619d4ef1770e1f': 'general-europe', // 2026-11-13 Ukraine: EIB Group agrees new guarantees to unlock €286 million for Ukrainian S
+  'a44a1a00c34d190a64a7cbcdf04df9de': 'livelihood-asia-pacific', // 2026-11-10 Vietnam: IFC and SMBC Help Expand Finance for Small Businesses and Support Job 
+};
+
+// The guard: if an image were ever listed for two deals, only the first keeps it.
+const GIVEN = new Set<string>();
+for (const [id, key] of Object.entries(PHOTO_OF)) {
+  if (GIVEN.has(key) || !PICTURED[key]) delete PHOTO_OF[id];
+  else GIVEN.add(key);
+}
+
+// The deal's own library image, or null: a deal without an image of its own opens on its motion card.
+export function dealPhoto(w: Wire, size: 768 | 1024 = 768): { uri: string; pictured: string } | null {
+  const key = PHOTO_OF[w.id];
+  if (!key) return null;
+  return { uri: `${BASE}${key}-${size}x${size}.jpg`, pictured: PICTURED[key] };
 }
