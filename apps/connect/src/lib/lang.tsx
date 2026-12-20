@@ -55,6 +55,13 @@ export const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : lang === 'es' ?
 const DICT: Record<string, { fr: string; es: string }> = {
   // 19 Dec 2026: comparable deals from before 2017, kept with their year in the PN Pipeline.
   'Earlier deals': { fr: 'Opérations antérieures', es: 'Operaciones anteriores' },
+  // 19 Dec 2026: what is new and what moved in the PN Pipeline, and World Bank Board votes to come.
+  'New': { fr: 'Nouveau', es: 'Nuevo' },
+  'Moved': { fr: 'A évolué', es: 'Avanzó' },
+  'Board vote today': { fr: 'Vote du Conseil aujourd’hui', es: 'Votación del Directorio hoy' },
+  'Board vote tomorrow': { fr: 'Vote du Conseil demain', es: 'Votación del Directorio mañana' },
+  'Board vote in {n} days': { fr: 'Vote du Conseil dans {n} jours', es: 'Votación del Directorio en {n} días' },
+  'Board vote {m} {y}': { fr: 'Vote du Conseil {m} {y}', es: 'Votación del Directorio {m} {y}' },
   // 19 Dec 2026: Landmark deals, the instruments that changed development finance, as stories between the deals.
   'Landmark deal': { fr: 'Opération phare', es: 'Operación emblemática' },
   'Watch the story': { fr: 'Voir le récit', es: 'Ver la historia' },

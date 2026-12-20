@@ -36,7 +36,7 @@ const WORDS: Record<string, string> = {
   mention: "mentioned you in the Community",
 };
 
-type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null; event_id?: string | null };
+type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null; event_id?: string | null };
 
 // Notes that cannot wait for the morning email.
 const URGENT = new Set(["event_reminder", "event_place", "event_cancelled"]);
@@ -46,13 +46,13 @@ const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { sta
 
 function line(n: Note, names: Map<string, string>): { text: string; href: string } {
   const who = (n.actor_id && names.get(n.actor_id)) || "A member";
-  const text = n.kind === "topic" || n.kind === "moderation" || n.kind === "co_designer" || n.kind === "daily_question" || n.kind === "course_place" || n.kind === "course_offer"
+  const text = n.kind === "topic" || n.kind === "pipeline" || n.kind === "moderation" || n.kind === "co_designer" || n.kind === "daily_question" || n.kind === "course_place" || n.kind === "course_offer"
       || (n.kind.startsWith("event_") && n.kind !== "event_request") ? (n.body ?? "An update from Perfect Nations")
     : n.kind === "event_request" ? `${who} ${n.body ?? "registered for an event"}`
     : n.kind === "co_designer_request" ? `${who} ${n.body ?? "asked to become a Co-Designer"}`
     : n.kind === "course_request" ? `${who} ${n.body ?? "asked about a course"}`
     : `${who} ${WORDS[n.kind] ?? "has an update for you"}`;
-  const href = n.event_id ? `${APP}/event/${n.event_id}` : n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections`
+  const href = n.kind === "pipeline" && n.nation_slug ? `${APP}/dataroom/${n.nation_slug}` : n.event_id ? `${APP}/event/${n.event_id}` : n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections`
     : n.kind.startsWith("co_designer") ? `${APP}/co-designer` : n.kind === "daily_question" ? `${APP}/daily-question`
     : n.kind === "course_request" ? `${APP}/courses-admin` : n.kind === "course_place" ? `${APP}/courses`
     : n.kind === "course_offer" ? `${APP}/course/${n.course_id ?? ""}`
@@ -162,7 +162,7 @@ Deno.serve(async (req) => {
 
   const since = new Date(Date.now() - 2 * 864e5).toISOString();
   const { data: notes, error } = await sb.from("notifications")
-    .select("id, member_id, kind, post_id, wire_id, body, created_at, actor_id, course_id, event_id")
+    .select("id, member_id, kind, post_id, wire_id, nation_slug, body, created_at, actor_id, course_id, event_id")
     .is("emailed_at", null).gt("created_at", since).order("created_at").limit(500);
   if (error) return json({ error: error.message }, 500);
   const list = (notes ?? []) as Note[];

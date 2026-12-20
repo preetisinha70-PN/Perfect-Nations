@@ -18,7 +18,7 @@ import { goCoDesigner } from '../../components/TierRings';
 
 type Std = { standard: string; value: number | null; display: string | null; note: string | null; source: string | null; url: string | null };
 type Cap = { id: string; deal: string; amount: string | null; status: string | null; date_text: string | null; funders: string[] | null; url: string | null };
-type Pl = { list: string; product_label: string | null; when_label: string | null; deal: string; amount: string | null; status: string | null; url: string | null; earlier?: boolean };
+type Pl = { list: string; product_label: string | null; when_label: string | null; deal: string; amount: string | null; status: string | null; url: string | null; earlier?: boolean; tag?: 'new' | 'moved' | null; board_date?: string | null };
 type LL = { rows: [string, number | null, number | null, string, string, string][]; perfect_capita?: string; price?: string; gap?: string;
   gap_share?: string; population?: string; currency?: string; notes?: string[] };
 type Room = {
@@ -164,6 +164,13 @@ export default function DataRoom() {
             {p.earlier && !r.pipeline[i - 1]?.earlier ? <Text style={st.grpH}>{t('Earlier deals')}</Text> : null}
             <Pressable style={st.item} onPress={() => open(p.url)}>
               <Text style={st.cls}>{[p.product_label, p.when_label].filter(Boolean).join(' · ')}</Text>
+              {p.tag || p.board_date ? (
+                <View style={st.tags}>
+                  {p.tag === 'new' ? <Text style={[st.tag, st.tagNew]}>{t('New')}</Text> : null}
+                  {p.tag === 'moved' ? <Text style={[st.tag, st.tagMoved]}>{t('Moved')}</Text> : null}
+                  {p.board_date ? <Text style={[st.tag, st.tagBoard]}>{boardVote(p.board_date, t)}</Text> : null}
+                </View>
+              ) : null}
               <Text style={st.itemT}>{p.deal}</Text>
               <Text style={st.itemM}>{[p.amount, p.status].filter(Boolean).join(' · ')}</Text>
             </Pressable>
@@ -191,6 +198,15 @@ export default function DataRoom() {
       </Pressable>
     </ScrollView>
   );
+}
+
+// 19 Dec 2026: a World Bank Board date still to come, as days when it is near and as a date when it is further off.
+function boardVote(d: string, t: (s: string, v?: Record<string, string | number>) => string) {
+  const days = Math.round((new Date(`${d}T12:00:00Z`).getTime() - Date.now()) / 86400000);
+  if (days <= 0) return t('Board vote today');
+  if (days <= 60) return t(days === 1 ? 'Board vote tomorrow' : 'Board vote in {n} days', { n: days });
+  const [y, m] = d.split('-');
+  return t('Board vote {m} {y}', { m: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m) - 1], y });
 }
 
 function Kpi({ n, l }: { n: number; l: string }) {
@@ -231,6 +247,11 @@ const st = StyleSheet.create({
   secL: { fontFamily: F.body, fontSize: 14, lineHeight: 19, color: C.muted, marginTop: 2, marginBottom: 6 },
   item: { paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.line },
   grpH: { fontFamily: F.head, fontSize: 17, color: C.earth, marginTop: 14, marginBottom: 4 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 3, marginBottom: 1 },
+  tag: { fontFamily: F.bodySemi, fontSize: 12, lineHeight: 16, paddingHorizontal: 7, paddingVertical: 1, borderRadius: 9, overflow: 'hidden' },
+  tagNew: { backgroundColor: C.gold, color: C.depth },
+  tagMoved: { backgroundColor: C.terracotta, color: C.paper },
+  tagBoard: { backgroundColor: 'rgba(11,61,69,0.09)', color: C.earth },
   itemT: { fontFamily: F.bodySemi, fontSize: 15.5, lineHeight: 20, color: C.ink },
   itemM: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.muted, marginTop: 2 },
   cls: { fontFamily: F.head, fontSize: 12, letterSpacing: 1.1, color: C.terracotta, textTransform: 'uppercase' },
