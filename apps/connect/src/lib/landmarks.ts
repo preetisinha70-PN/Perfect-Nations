@@ -326,14 +326,18 @@ export function fetchLandmarks(): Promise<Landmark[]> {
 // deals?"). Every word of the search (accents and a plural s ignored) must appear in the landmark's own words; a BASE
 // standard or a deal type chosen must match too. Regions, public or private capital and nation-led filters leave them out.
 const fold = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-export function landmarksFor(all: Landmark[], p: { q: string; standards: string[]; regions: string[]; types: string[]; capital: string | null; nation_led: boolean }): Landmark[] {
+// alts (19 Dec 2026): the search as the database reads it (public.search_terms): the words typed, corrected, then the
+// other names of the same thing. A landmark answers when every word of any one of them is in it.
+export function landmarksFor(all: Landmark[], p: { q: string; standards: string[]; regions: string[]; types: string[]; capital: string | null; nation_led: boolean }, alts: string[] = []): Landmark[] {
   if (p.regions.length || p.capital || p.nation_led) return [];
-  const words = fold(p.q).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map((w) => w.replace(/s$/, ''));
+  const wordsOf = (s: string) => fold(s).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map((w) => w.replace(/s$/, ''));
+  const words = wordsOf(p.q);
+  const sets = [words, ...alts.map(wordsOf)].filter((ws) => ws.length);
   if (!words.length && !p.standards.length && !p.types.length) return [];
   return all.filter((l) => {
     const hay = fold([l.title, l.instrument, l.kicker, l.nation, l.nations.join(' '), l.idea, l.problem, l.roles.map((r) => r.v).join(' '), l.standards.join(' ')].join(' '));
     if (p.standards.length && !l.standards.some((s) => p.standards.includes(s))) return false;
     if (p.types.length && !p.types.some((ty) => hay.includes(fold(ty).replace(/s$/, '')))) return false;
-    return words.every((w) => hay.includes(w));
+    return !words.length || sets.some((ws) => ws.every((w) => hay.includes(w)));
   });
 }
