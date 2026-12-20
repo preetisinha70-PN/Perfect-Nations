@@ -22,8 +22,9 @@ export type Landmark = {
   nations: string[]; // nation names for flags
   figure: string;
   figureLabel: string;
-  image?: string; // the Capital Architecture page's photograph, where it has one
+  image?: string; // a picture of the main thing of the deal (every landmark has one since 20 Dec 2026)
   imageAlt?: string;
+  imageFocus?: number; // where the subject sits across the picture, 0 to 100 (the story's first slide is cut to a tall frame)
   standards: string[];
   problem: string;
   idea: string;
@@ -44,13 +45,32 @@ const NOTES = LANDMARK_ORDER.filter((k) => k.startsWith('n')).map((k) => Number(
 
 // The Capital Architecture page's images for the deals it leads with
 const CA_IMG = 'https://perfectnations.com/wp-content/uploads/2026/12/pn-ca-';
-const IMAGES: Record<string, [string, string]> = {
+const LM_IMG = 'https://perfectnations.com/wp-content/uploads/2026/12/pn-landmark-';
+const IMAGES: Record<string, [string, string, number?]> = {
   n221: [`${CA_IMG}outcome-bond-reforestation-768x432.jpg`, 'Forestry workers planting native seedlings at the edge of a rainforest'],
   n206: [`${CA_IMG}development-impact-bond-classroom-768x432.jpg`, 'Girls in school uniforms listening to their teacher in a village classroom'],
   'ecuador-social-bond': [`${CA_IMG}social-bond-family-homes-768x432.jpg`, 'A mother and child walking past new family homes'],
   'chile-slb': [`${CA_IMG}sustainability-linked-solar-768x432.jpg`, 'Rows of solar panels in a high desert below the Andes'],
   'kenya-m-akiba': [`${CA_IMG}standard-tokens-phone-768x432.jpg`, 'A shopkeeper checking her phone at her counter'],
+  // A picture of the main thing of each deal (20 Dec 2026, her request: a black rhino for the Rhino Bond, and for every
+  // other landmark deal a picture of the main thing of the deal). Made in Canva in the same documentary style as the deal
+  // image library; in the perfectnations.com media library (ids 20043 to 20054), shown at 1024 x 576.
+  ...Object.fromEntries(([
+    ['n217', 'black-rhino', 'A black rhino browsing the leaves of a thorny bush in South African thicket', 70],
+    ['n223', 'spekboom-restoration', 'Workers planting rows of spekboom cuttings on degraded land in the Eastern Cape', 35],
+    ['danske-healthier-lives', 'hospital-vietnam', 'A nurse checks the blood pressure of an elderly woman in a hospital ward in Vietnam', 45],
+    ['n215', 'vaccination', 'A nurse gives a baby a routine vaccine on the mother’s lap in a rural health clinic', 45],
+    ['ifc-forests-bond', 'kasigau-elephants', 'A herd of elephants with a calf walks through bushland below Mount Kasigau in Kenya', 40],
+    ['n222', 'clean-cookstove-ghana', 'A woman in Ghana cooks on a clean cookstove in her courtyard while her daughter watches', 45],
+    ['icrc-hib', 'rehabilitation-nigeria', 'A young man with a new prosthetic leg walks between parallel bars as a physiotherapist encourages him', 50],
+    ['n216', 'school-karnataka', 'Pupils in uniform walk through the gate of a public school in Karnataka, India', 45],
+    ['n218', 'pandemic-support', 'A masked health worker hands a box of supplies to a mother holding her small daughter', 60],
+    ['n207', 'classroom-india', 'A young girl reads from a picture book as her teacher listens in a primary school in India', 40],
+    ['n219', 'water-purifier-vietnam', 'Schoolchildren in Vietnam fill their cups with clean water from a purifier at school', 50],
+    ['n220', 'plastic-recycling-accra', 'Workers sort used plastic bottles by colour at a recycling centre in Accra, Ghana', 40],
+  ] as const).map(([k, f, alt, x]): [string, [string, string, number]] => [k, [`${LM_IMG}${f}-1024x576.jpg`, alt, x]])),
 };
+const pic = (key: string) => ({ image: IMAGES[key]?.[0], imageAlt: IMAGES[key]?.[1], imageFocus: IMAGES[key]?.[2] });
 
 // Those written from their sources (checked 19 Dec 2026).
 const WRITTEN: Landmark[] = [
@@ -282,7 +302,7 @@ function fromNote(n: DealNote): Landmark {
     nations,
     figure: n.figure ?? (n.figures?.[0]?.[0] ?? ''),
     figureLabel: n.caption ?? (n.figures?.[0]?.[1] ?? ''),
-    image: IMAGES[key]?.[0], imageAlt: IMAGES[key]?.[1],
+    ...pic(key),
     standards: n.standards ?? [],
     problem: n.challenge ?? n.standfirst ?? n.title,
     idea: n.standfirst ?? '',
@@ -316,9 +336,9 @@ export function fetchLandmarks(): Promise<Landmark[]> {
         if (!n) continue;
         try { byKey.set(`n${n.no}`, fromNote(n)); } catch { complete = false; }
       }
-      for (const w of WRITTEN) byKey.set(w.key, { ...w, image: IMAGES[w.key]?.[0], imageAlt: IMAGES[w.key]?.[1] });
+      for (const w of WRITTEN) byKey.set(w.key, { ...w, ...pic(w.key) });
       return LANDMARK_ORDER.map((k) => byKey.get(k)).filter((x): x is Landmark => !!x);
-    })().catch(() => { complete = false; return WRITTEN.map((w) => ({ ...w, image: IMAGES[w.key]?.[0], imageAlt: IMAGES[w.key]?.[1] })); });
+    })().catch(() => { complete = false; return WRITTEN.map((w) => ({ ...w, ...pic(w.key) })); });
     cache.then(() => { if (!complete) cache = null; });
   }
   return cache;

@@ -292,7 +292,7 @@ function SlideBody({ l, n, col, iso2, width, compact, signedIn, share, next, clo
       <View style={st.fill}>
         {l.image ? (
           <>
-            <Image source={{ uri: l.image }} style={[StyleSheet.absoluteFill, { height: '62%' }]} contentFit="cover" accessibilityLabel={l.imageAlt} />
+            <Image source={{ uri: l.image }} style={[StyleSheet.absoluteFill, { height: '62%' }]} contentFit="cover" contentPosition={{ left: `${l.imageFocus ?? 50}%` }} accessibilityLabel={l.imageAlt} />
             <Fade from={0.2} max={0.97} steps={30} />
           </>
         ) : (
