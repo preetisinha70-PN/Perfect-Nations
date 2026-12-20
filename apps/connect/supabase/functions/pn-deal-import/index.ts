@@ -1,3 +1,7 @@
+// pn-deal-import v9 (19 Dec 2026, Preeti Sinha: "Can we make the pipeline across all nations more vibrant and current?",
+// then "Yes all 1 to 6"): adds wb, the World Bank's projects (Projects API v3): its pipeline with the planned Board dates,
+// and the projects its Board approved since 1 July 2025, so a deal moves from coming to market to approved by itself.
+// A project already on a nation's register (its P number) is skipped there; one that leaves both lists is removed.
 // pn-deal-import v8: the deal database of Perfect Nations (the Steward-General, 16 Dec 2026: "I need more private sector
 // impact Investing deals ... How cam i build this in a 100,000 deals darabase", then "Yes please begin").
 // Imports deals from open data into public.deals (source = 'ifc', 'dfc', ...), beside the register deals, so that Every
@@ -20,7 +24,11 @@ const FROM_YEAR = 2006;
 const NOTE: Record<string, string> = {
   ifc: "Source: IFC Investment Services Projects, World Bank Finances One (CC BY 4.0)",
   dfc: "Source: DFC Annual Project Data, active transactions as of 30 September 2024",
+  wb: "Source: World Bank Projects API (v3): the pipeline with planned Board dates, and approvals since 1 July 2025",
 };
+const WB3 = "https://search.worldbank.org/api/v3/projects?format=json";
+const WB_FL = "id,project_name,countryshortname,boardapprovaldate,status,projectfinancialtype,curr_total_commitment,totalcommamt,lendinginstr,borrower,impagency,url,project_abstract";
+const WB_SINCE = "2025-07-01";
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -193,7 +201,75 @@ async function fromDfc(nation: (c: string) => string | null) {
   return { fetched: rows.length - 2, rows: out, skipped: { regional, before2006: old, redacted }, unmatched: top };
 }
 
-const BASEPOS: Record<string, number> = { ifc: 200000, dfc: 300000 };
+async function wbList(query: string, stopBefore?: string) {
+  const out: Row[] = [];
+  for (let os = 0; os < 20000; os += 500) {
+    const r = await fetch(`${WB3}&rows=500&os=${os}&fl=${WB_FL}&${query}`, { headers: UA });
+    if (!r.ok) throw new Error(`World Bank API ${r.status}`);
+    const j = await r.json() as { total?: string; projects?: Record<string, Row> };
+    const page = Object.values(j.projects ?? {});
+    if (!page.length) break;
+    out.push(...page);
+    if (stopBefore && page.some((p) => String(p.boardapprovaldate ?? "") < stopBefore)) break;
+    if (out.length >= Number(j.total ?? 0)) break;
+  }
+  return out;
+}
+
+async function fromWb(nation: (c: string) => string | null) {
+  // The register's own World Bank lines, by P number, so that a project is listed once.
+  const onRegister = new Set<string>();
+  for (let from = 0; from < 20000; from += 1000) {
+    const { data, error } = await sb.from("deals").select("url, detail").eq("source", "register").range(from, from + 999);
+    if (error) throw new Error("register: " + error.message);
+    for (const d of data as { url: string | null; detail: string | null }[]) {
+      for (const m of `${d.url ?? ""} ${d.detail ?? ""}`.matchAll(/\bP\d{6}\b/g)) onRegister.add(m[0]);
+    }
+    if ((data as unknown[]).length < 1000) break;
+  }
+  const pipeline = await wbList("status_exact=Pipeline");
+  const approved = (await wbList("status_exact=Active&srt=boardapprovaldate&order=desc", WB_SINCE))
+    .filter((p) => String(p.boardapprovaldate ?? "") >= WB_SINCE);
+  const out: Row[] = []; let regional = 0, onReg = 0, nodate = 0;
+  const unmatched: Record<string, number> = {};
+  const seen = new Set<string>();
+  for (const p of [...pipeline, ...approved]) {
+    const id = String(p.id ?? "").trim();
+    if (!/^P\d{6}$/.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    if (onRegister.has(id)) { onReg++; continue; }
+    const country = String(p.countryshortname ?? "");
+    const slug = nation(country);
+    if (!slug) { regional++; tally(unmatched, country); continue; }
+    const inPipeline = String(p.status) === "Pipeline";
+    const d = parseDate(String(p.boardapprovaldate ?? ""));
+    if (!d) { nodate++; continue; }
+    const iso = String(p.boardapprovaldate).slice(0, 10);
+    const ft = (Array.isArray(p.projectfinancialtype) ? p.projectfinancialtype : p.projectfinancialtype ? [p.projectfinancialtype] : []) as string[];
+    const fin = ft.map((x) => x === "IBRD" ? "IBRD loan" : x === "IDA" ? "IDA credit" : /grant/i.test(x) ? "grant" : x).filter(Boolean);
+    const usd = Number(String(p.curr_total_commitment ?? p.totalcommamt ?? "0").replace(/,/g, ""));
+    const name = String(p.project_name ?? "").trim();
+    const instr = String(p.lendinginstr ?? "").trim();
+    const borrower = String(p.borrower ?? "").trim();
+    const agency = String(p.impagency ?? "").trim();
+    out.push({
+      id: `wb-${id}`, source: "wb", source_id: id, nation_slug: slug,
+      deal: name, company: null,
+      detail: [`World Bank ${instr ? instr.toLowerCase() : "financing"}`, fin.join(" and "), borrower ? `borrower ${borrower}` : "", agency ? `implemented by ${agency}` : "",
+        inPipeline ? `planned Board date ${d.text}` : `approved by the World Bank Board ${d.text}`, `World Bank project ${id}`].filter(Boolean).join(" \u00b7 "),
+      amount: usd > 0 ? `${fmtMillions(usd / 1e6)} (World Bank ${inPipeline ? "financing proposed" : "commitment"})` : null, has_amount: usd > 0,
+      status: inPipeline ? "Pipeline" : "Active", funder_type: "multi", funders: ["World Bank"], named_parties: ["World Bank", ...(borrower ? [borrower] : [])],
+      date_text: iso, year: d.y, month: d.m,
+      standards: standardsFor(`${name} ${String(p.project_abstract ?? "").slice(0, 600)}`),
+      url: String(p.url ?? "") || `https://projects.worldbank.org/en/projects-operations/project-detail/${id}`,
+      capital: "public", instrument: instr || fin[0] || null, note: NOTE.wb,
+    });
+  }
+  const top = Object.entries(unmatched).sort((a, b) => b[1] - a[1]).slice(0, 40);
+  return { fetched: pipeline.length + approved.length, rows: out, skipped: { regional, on_register: onReg, no_date: nodate }, unmatched: top };
+}
+
+const BASEPOS: Record<string, number> = { ifc: 200000, dfc: 300000, wb: 400000 };
 
 Deno.serve(async (req) => {
   let body: { source?: string; dry?: boolean } = {};
@@ -201,8 +277,8 @@ Deno.serve(async (req) => {
   const src = body.source ?? "";
   try {
     const nation = await nationLookup();
-    const res = src === "ifc" ? await fromIfc(nation) : src === "dfc" ? await fromDfc(nation) : null;
-    if (!res) return json({ error: "source must be ifc or dfc" }, 400);
+    const res = src === "ifc" ? await fromIfc(nation) : src === "dfc" ? await fromDfc(nation) : src === "wb" ? await fromWb(nation) : null;
+    if (!res) return json({ error: "source must be ifc, dfc or wb" }, 400);
     const std: Record<string, number> = {};
     for (const r of res.rows) for (const s of r.standards as string[]) tally(std, s);
     if (body.dry) return json({ source: src, fetched: res.fetched, mapped: res.rows.length, skipped: res.skipped, standards: std, ...("statuses" in res ? { statuses: res.statuses } : {}), unmatched: res.unmatched, samples: res.rows.filter((_, i) => i % 700 === 0).slice(0, 6) });
@@ -214,7 +290,21 @@ Deno.serve(async (req) => {
       if (error) throw new Error(`upsert at ${i}: ${error.message}`);
       upserted += batch.length;
     }
-    return json({ source: src, fetched: res.fetched, upserted, skipped: res.skipped, standards: std });
+    // World Bank: a project that has left both the pipeline and the recent approvals (dropped, or approved before them
+    // and so outside this list) is removed, as the build removes a register line that has gone.
+    let removed = 0;
+    if (src === "wb") {
+      const keep = new Set(res.rows.map((r) => r.id as string));
+      const { data: had, error: e1 } = await sb.from("deals").select("id").eq("source", "wb");
+      if (e1) throw new Error("wb ids: " + e1.message);
+      const gone = (had as { id: string }[]).map((x) => x.id).filter((x) => !keep.has(x));
+      for (let i = 0; i < gone.length; i += 200) {
+        const { error } = await sb.from("deals").delete().in("id", gone.slice(i, i + 200));
+        if (error) throw new Error("wb remove: " + error.message);
+        removed += Math.min(200, gone.length - i);
+      }
+    }
+    return json({ source: src, fetched: res.fetched, upserted, removed, skipped: res.skipped, standards: std });
   } catch (e) {
     return json({ source: src, error: String(e).slice(0, 500) }, 500);
   }
