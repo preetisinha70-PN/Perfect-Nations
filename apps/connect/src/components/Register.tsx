@@ -110,9 +110,8 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       </ScrollView>
       <View style={st.sumRow}>
         <Text style={[st.sum, { flex: 1 }]}>
-          {busy && rows === null ? t('Searching…') : t(total === 1 ? '1 deal' : '{n} deals', { n: total.toLocaleString('en-US') })}
-          {meaning ? ` · ${t('words and meaning')}` : ''}
-          {busy && rows !== null ? ` · ${t('searching…')}` : ''}
+          {/* Only the number (her words, 19 Dec 2026: "Just say the number of deals found"); never 0 */}
+          {total > 0 ? t(active ? (total === 1 ? '1 deal found' : '{n} deals found') : (total === 1 ? '1 deal' : '{n} deals'), { n: total.toLocaleString('en-US') }) : busy ? t('Searching…') : ''}
         </Text>
         {!visitor && total > 0 ? (
           <Pressable style={st.dl} hitSlop={6} onPress={async () => {

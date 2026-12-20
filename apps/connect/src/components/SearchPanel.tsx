@@ -19,14 +19,14 @@ type Props = {
   signedIn: boolean;
   topics: Topic[];
   reloadTopics: () => void;
+  // deals found: the landmark deals, Latest news and Every deal together (null before the first answer)
   count: number | null;
-  meaning: boolean;
   busy: boolean;
 };
 
 const toggle = (a: string[], x: string) => (a.includes(x) ? a.filter((y) => y !== x) : [...a, x]);
 
-export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reloadTopics, count, meaning, busy }: Props) {
+export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reloadTopics, count, busy }: Props) {
   const [more, setMore] = useState(false);
   const [saving, setSaving] = useState(false);
   const [menu, setMenu] = useState<Topic | null>(null);
@@ -101,9 +101,9 @@ export function SearchPanel({ sp, setSp, text, setText, signedIn, topics, reload
 
       {active ? (
         <View style={st.sum}>
+          {/* Only the number found (her words, 19 Dec 2026: "Just say the number of deals found"); never 0 */}
           <Text style={st.sumT}>
-            {busy && count === null ? tt('Searching…') : count === 1 ? tt('1 deal') : tt('{n} deals', { n: count ?? 0 })}
-            {sp.q.trim().length >= 3 ? tt(meaning ? ' · by words and meaning' : busy ? ' · adding deals found by meaning…' : ' · by words') : ''}
+            {count ? (count === 1 ? tt('1 deal found') : tt('{n} deals found', { n: count.toLocaleString('en-US') })) : busy ? tt('Searching…') : ''}
           </Text>
           <Pressable onPress={() => (signedIn ? setSaving(true) : router.push('/sign-in'))} style={st.save} hitSlop={6}>
             <Ionicons name="notifications-outline" size={16} color={C.depth} />

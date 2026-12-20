@@ -135,16 +135,46 @@ export type Found = { w: Wire; how: string };
 export const searchActive = (p: SearchParams) =>
   !!(p.q.trim() || p.standards.length || p.regions.length || p.types.length || p.capital || p.nation_led);
 
-export async function searchDeals(p: SearchParams, meaning: boolean): Promise<{ found: Found[]; meaning: boolean }> {
+// 19 Dec 2026: up to 200 deals, so the number found is the true number (Latest news holds about 330 deals).
+export async function searchDeals(p: SearchParams, meaning: boolean, lim = 200): Promise<{ found: Found[]; meaning: boolean }> {
   const args = { q: p.q.trim(), standards: p.standards, regions: p.regions, types: p.types, capital: p.capital, nation_led: p.nation_led };
   if (meaning && args.q.length >= 3) {
-    const { data, error } = await supabase.functions.invoke('pn-search', { body: { mode: 'search', ...args } });
+    const { data, error } = await supabase.functions.invoke('pn-search', { body: { mode: 'search', ...args, lim } });
     if (!error && Array.isArray(data?.results)) {
       return { found: (data.results as { deal: Wire; how: string }[]).map((r) => ({ w: r.deal, how: r.how })), meaning: !!data.meaning };
     }
   }
-  const { data } = await supabase.rpc('search_deals', { ...args, q_embedding: null, lim: 60 });
+  const { data } = await supabase.rpc('search_deals', { ...args, q_embedding: null, lim });
   return { found: (((data as { deal: Wire; how: string }[]) ?? [])).map((r) => ({ w: r.deal, how: r.how })), meaning: false };
+}
+
+// The search as the database reads it (19 Dec 2026): the words typed, corrected and made singular, then the other
+// names of the same thing (outcome bond: impact bond, pay for success ...). Used to find the landmark deals too.
+export async function searchTerms(q: string): Promise<string[]> {
+  if (q.trim().length < 2) return [];
+  const { data, error } = await supabase.rpc('search_terms', { q: q.trim() });
+  return !error && Array.isArray(data) ? (data as string[]) : [];
+}
+
+// The words of a search and how many deals it found, kept 90 days without the member's name, so the searches that
+// find little can be studied and the search improved (her words, 19 Dec 2026: "keep trying to improve the search").
+export function logSearch(q: string, lang: string, nNews: number, nAll: number) {
+  if (q.trim().length < 3) return;
+  supabase.rpc('log_search', { q: q.trim(), lang, n_news: nNews, n_all: nAll }).then(() => {}, () => {});
+}
+
+// Latest news shows Every deal's matches below its own (19 Dec 2026): the same topic buttons, in Every deal's terms.
+// Instruments and Nation-led have no match in Every deal, so with either of them on, only Latest news answers.
+const REG_OF_REGION: Record<string, string[]> = {
+  Africa: ['africa'], Americas: ['americas'], 'Asia-Pacific': ['asia', 'oceania'], Europe: ['europe'], 'Middle East': ['middle-east'],
+};
+export function regParamsOf(p: SearchParams): RegParams | null {
+  if (p.types.length || p.nation_led) return null;
+  return {
+    q: p.q.trim(), standards: p.standards, nation: null, capital: p.capital,
+    // the wire's own deals are already in Latest news
+    regions: [...p.regions.flatMap((r) => REG_OF_REGION[r] ?? []), 'nosource:wire'], sources: [],
+  };
 }
 
 export type Topic = SearchParams & { id: string; name: string; alerts: boolean; created_at: string };
@@ -322,6 +352,14 @@ export const scopeLabel = (scope?: string | null, region?: string | null) =>
 export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`capital:${p.capital}`] : []), ...(p.sources ?? []).map((x) => `source:${x}`)];
 export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
 export type RegFound = { d: RegDeal; how: string };
+
+// The rows of Every deal, under the same filters, that are the news deals shown (a news item attached to a register or
+// FinDev deal), so a search across both shows and counts each deal once (public.register_overlap, 19 Dec 2026).
+export async function registerOverlap(p: RegParams, wireIds: string[]): Promise<string[]> {
+  if (!wireIds.length || p.q.trim().length < 2) return [];
+  const { data, error } = await supabase.rpc('register_overlap', { q: p.q.trim(), wire_ids: wireIds, standards: p.standards, regions: regFilters(p), nation: p.nation });
+  return !error && Array.isArray(data) ? (data as string[]) : [];
+}
 
 export async function searchRegister(p: RegParams, off: number, meaning: boolean, lim = 30): Promise<{ rows: RegFound[]; total: number; meaning: boolean }> {
   const args = { q: p.q.trim(), standards: p.standards, regions: regFilters(p), nation: p.nation };
