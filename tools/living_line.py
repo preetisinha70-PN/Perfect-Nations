@@ -39,6 +39,12 @@ own releases; it is used only for a nation listed there and only when the World 
 Every other step of the method is unchanged. Argentina joined on 7 December 2026 ("Yes price argentina", decision 1
 in pull request #455): INDEC's national consumer price index, the average of 2025 over the average of 2021.
 
+A NATIONAL EXCHANGE RATE, MALAWI ALONE (19 Dec 2026). The World Bank file carries Malawi's consumer price index to 2025
+but its official exchange rate (PA.NUS.FCRF) only to 2023. Preeti Sinha, President and CEO, chose on 19 December 2026:
+"Use Malawian exchange rate" (decision 1 in pull request #772). NATIONAL_FX below holds the Reserve Bank of Malawi's
+official US dollar middle rate for 2025; it is used only for a nation listed there, only for the year of its consumer
+price index, and only when the World Bank file has no official rate for that year. Every other step is unchanged.
+
 It writes "living_line" (method one) and "wb" (the inputs, for the audit) into .local-dr/<slug>.json, and adds the
 World Bank lines of the asset ledger (LEDGER below) that the input does not already carry. It prints every step of
 the arithmetic, for the Auditor.
@@ -122,6 +128,23 @@ NATIONAL_CPI = {
             ('2025-10', 119.59, A142 % '20251117'),
             ('2025-11', 119.99, A142 % '20251215'),
         ],
+    },
+}
+# National official exchange rates, only where the World Bank file has no official rate (PA.NUS.FCRF) for the year of the
+# consumer price index and the President and CEO has chosen the nation's own (Preeti Sinha, 19 Dec 2026, Malawi alone).
+# Malawi: the Reserve Bank of Malawi's table of official exchange rates, US dollar, 1 January to 31 December 2025, read
+# on 19 December 2026: the middle rate was 1,734.0118 kwacha per US dollar on every one of the 247 days it lists (buying
+# 1,717.0236, selling 1,751.0000), from 2 January to 31 December 2025, so its average for 2025 is 1,734.0118.
+NATIONAL_FX = {
+    'malawi': {
+        'source': 'Reserve Bank of Malawi, official exchange rates, US dollar middle rate, 2025 (1,734.0118 kwacha per US '
+                  'dollar on every day listed, 2 January to 31 December 2025)',
+        'short': 'Reserve Bank of Malawi',
+        'url': 'https://www.rbm.mw/Statistics/MajorRates/',
+        'year': '2025',
+        'rate': 1734.0118,
+        'decided': 'Preeti Sinha, President and CEO, 19 December 2026 (\u201cUse Malawian exchange rate\u201d, decision 1 '
+                   'in pull request #772)',
     },
 }
 WB = 'https://data.worldbank.org/indicator/%s?locations=%s'
@@ -224,6 +247,10 @@ def price(name, meta, vals, cov, log, slug=None):
             log.append('  %s  %.2f  %s' % (m, v, u))
         log.append('  average of %d months = %.4f (base %s = %.4f)' % (len(nat['months']), cpi, yb, cpi21))
     yfx, fx = latest(vals, 'PA.NUS.FCRF', yc) if yc else (None, None)
+    natfx = NATIONAL_FX.get(slug) if (fx is None and (NATIONAL_FX.get(slug) or {}).get('year') == yc) else None
+    if natfx:
+        yfx, fx = natfx['year'], natfx['rate']
+        log.append('No World Bank official exchange rate for %s: %s, chosen by %s.' % (yc, natfx['source'], natfx['decided']))
     if fx is None:
         yfx, fx = latest(vals, 'PA.NUS.FCRF')
     yp, pop = latest(vals, 'SP.POP.TOTL')
@@ -295,9 +322,15 @@ def price(name, meta, vals, cov, log, slug=None):
     if not gaps.get('Livelihood') and gaps.get('Livelihood') != 0:
         notes.append('Livelihood coverage is not measured on the blueprint, so the Gap leaves out what people need to buy.')
     out = {'method': 'one-method v%s' % VERSION, 'priced': None, 'population': '{:,.0f} ({}, World Bank)'.format(pop, yp),
-           'currency': 'US dollars, at %.6g local currency units to US$1.00 (%s, World Bank)' % (fx, yfx),
+           'currency': 'US dollars, at %.6g local currency units to US$1.00 (%s, %s)' % (fx, yfx, natfx['short'] if natfx else 'World Bank'),
            'rows': rows, 'perfect_capita': 'US${:,.2f}'.format(pc), 'price': money(total), 'gap': money(gap),
            'gap_share': ('%.1f%% of GDP' % (100.0 * gap / gdp)) if gdp else 'GDP not published', 'notes': notes}
+    if natfx:
+        out['notes'].append('Prices are turned into US dollars at the official rate of the %s for %s (%s kwacha per US dollar), '
+                            'because the World Bank publishes no official exchange rate for %s for that year.'
+                            % (natfx['short'], natfx['year'], '{:,.4f}'.format(natfx['rate']), name))
+        out['fx'] = {'source': natfx['source'], 'url': natfx['url'], 'decided': natfx['decided'], 'year': natfx['year'],
+                     'rate': natfx['rate']}
     if nat:
         out['cpi'] = {'source': nat['source'], 'url': nat['url'], 'decided': nat['decided'], 'period': at,
                       'base': list(nat['base']) if nat.get('base') else ['2021', round(cpi21, 4)], 'average': round(cpi, 4),
