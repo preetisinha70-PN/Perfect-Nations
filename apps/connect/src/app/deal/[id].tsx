@@ -1,7 +1,10 @@
-// A deal: the deal on top, the full term sheet and facts, Write a post (posts go to the Community feed, linked to the
-// deal), the nation's blueprint and follow buttons, then more deals in the same nation. No chat on this page.
-import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+// A deal: the deal on top, the full term sheet and facts, the comments under the deal (her decision, 20 Dec 2026:
+// "Deal-related comments should come under the deal", replacing posts in the Community feed), the nation's blueprint
+// and follow buttons, then more deals in the same nation. ?c=read or ?c=write (the deal card's comment button)
+// brings the comments into view, and for write opens the keyboard.
+import type { ScrollViewInstance } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { C, F } from '../../lib/theme';
@@ -12,6 +15,7 @@ import type { DealText } from '../../lib/data';
 import { useLang, useNationName, useT } from '../../lib/lang';
 import { useNavigation } from 'expo-router';
 import { needSignIn, toggleWireLike } from '../../lib/actions';
+import { DealComments } from '../../components/DealComments';
 import type { DealNote, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { DealSheet } from '../../components/DealSheet';
@@ -19,8 +23,9 @@ import { GoldLine } from '../../components/GoldLine';
 import { Loading } from '../../components/ui';
 
 export default function DealRoom() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, c } = useLocalSearchParams<{ id: string; c?: string }>();
   const { session } = useAuth();
+  const scroll = useRef<ScrollViewInstance>(null);
   const { lang } = useLang();
   const t = useT();
   const nn = useNationName();
@@ -77,9 +82,8 @@ export default function DealRoom() {
   }, [id, session]);
 
   if (!w) return <Loading />;
-  const write = () => { if (needSignIn(!!session)) return; router.push(`/compose?wire=${id}`); };
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+    <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 32 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <DealCard w={w} note={note ?? undefined} text={text} act={act} liked={liked} byName={maps?.byName} lang={maps?.lang} open
         onLike={async () => {
           if (needSignIn(!!session)) return;
@@ -88,16 +92,7 @@ export default function DealRoom() {
           await toggleWireLike(session!.user.id, id, liked);
         }} />
       <DealSheet w={w} note={note} text={text} noteChecked={noteChecked} byName={maps?.byName} lang={maps?.lang}
-        post={
-          <Pressable onPress={write} style={({ pressed }) => [st.post, pressed && { opacity: 0.85 }]}>
-            <Ionicons name="create-outline" size={24} color={C.depth} />
-            <View style={{ flex: 1 }}>
-              <Text style={st.postT}>{t('Write a post about this deal')}</Text>
-              <Text style={st.postL}>{t('Your post appears in the Community feed, linked to this deal.')}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={C.depth} />
-          </Pressable>
-        }
+        post={<DealComments wire={id} focus={c === 'write' || c === 'read' ? c : null} scroll={scroll} />}
         moreDeals={more.length ? (
           <View>
             <GoldLine style={{ marginTop: 22, marginBottom: -11, zIndex: 2 }} />
@@ -115,9 +110,6 @@ export default function DealRoom() {
 
 const st = StyleSheet.create({
   disclaim: { fontFamily: F.body, fontSize: 12, lineHeight: 16, color: C.muted, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24 },
-  post: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch', backgroundColor: C.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16 },
-  postT: { fontFamily: F.head, fontSize: 19, letterSpacing: 0.4, color: C.depth },
-  postL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.depth, marginTop: 1 },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 18, paddingBottom: 14, backgroundColor: C.earth },
   dividerT: { flex: 1, fontFamily: F.head, fontSize: 22, color: C.ivory },
 });

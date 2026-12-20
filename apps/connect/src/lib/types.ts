@@ -47,7 +47,9 @@ export type Wire = {
   figure?: string | null;
   verified?: { on: string; by: string } | null; // the Perfect Nations Auditor's check against the source
 };
-export type WireActivity = { wire_id: string; likes: number; room_messages: number; posts: number };
+export type WireActivity = { wire_id: string; likes: number; room_messages: number; posts: number }; // posts: the comments under the deal
+// A comment under a deal, as the deal card shows it (the newest two, in English when written in another language).
+export type DealTalk = { id: string; name: string; body: string };
 
 export type Post = {
   id: string;

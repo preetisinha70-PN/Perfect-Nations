@@ -4,13 +4,15 @@
 // newsletter stays text only). Each deal is a post of slides to swipe: the motion card (the deal in its BASE
 // standard's colour, its figure counting up, its nation's flag in moving rings), the term sheet, why it matters, and
 // where it comes from. A news report is never named or linked: the source shows only when it is trusted, else the
-// Perfect Nations Auditor's check. Then the actions: like, discuss in the Community, share, the full deal.
+// Perfect Nations Auditor's check. Then the actions: like, comment, share, the full deal.
+// 20 Dec 2026: comments sit under the deal (the bubble opens them on the deal's page), and the newest show under the
+// card; the term sheet is shown whole, over two pages when it must be (see TermSlide).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F, STANDARDS, STD_ICON, dayText, moneyParts, stdColor, stdKey, tint } from '../lib/theme';
-import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
+import type { DealTalk, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../lib/types';
 import type { DealText } from '../lib/data';
 import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Image } from 'expo-image';
@@ -70,6 +72,7 @@ type Props = {
   tag?: string;
   text?: DealText;
   photo?: boolean; // open with a photo from the deal image library (19 Dec 2026)
+  talk?: DealTalk[]; // the newest comments under the deal, shown under the card like Instagram (20 Dec 2026)
 };
 
 // A photo card: an image from the library (made with an image generator, not a photograph), the deal's figure on a small
@@ -222,26 +225,124 @@ function MotionSlide({ w, size, h, col, iso2, title, fig, run, type }: { w: Wire
   );
 }
 
-function TermSlide({ w, size, h, col, note }: { w: Wire; size: number; h: number; col: string; note?: NoteLite }) {
+// The term sheet, whole. 20 Dec 2026, Preeti Sinha: "can the entire term sheet be there in print small to match the
+// space available ... It's a little annoying to not be able to complete the sentences", then "Or we could split the
+// term sheets onto 2 slides and call them term sheet and say page 1 and page 2 at the bottom". So no row is ever cut:
+// the type shrinks step by step (15 px down to 12.5 px) until every row fits one slide; a sheet that still does not
+// fit is set at the largest size (down to 12 px) that fits two slides (then three), with whole rows on each,
+// "Page 1 of 2" at the bottom of each, and "Not yet stated" and the note on the last page. A hidden copy measures
+// the rows first.
+const TERM_SIZES = [15, 14.5, 14, 13.5, 13, 12.5, 12];
+const ONE_PAGE_FLOOR = 12.5; // one slide down to 12.5 px; a sheet set over two pages may go to 12 px
+type TermFit = { size: number; pages: number[][] };
+type TermDims = { rows: number[]; kick: number; un: number; note: number };
+const PAGE_LABEL = 20; // "Page 1 of 2" and its gap
+
+const termRows = (w: Wire, note?: NoteLite) => ((note?.terms?.length ? note.terms : w.terms) ?? []).filter((x) => x && x[0] && x[1] && x[0] !== 'Announced');
+const termUnstated = (w: Wire, note?: NoteLite) => ((note?.terms?.length ? note.unstated : w.unstated) ?? []).filter(Boolean);
+const tSizes = (size: number) => ({
+  v: { fontSize: size, lineHeight: Math.round(size * 1.27) },
+  k: { fontSize: Math.max(10.5, Math.round(size * 0.8 * 2) / 2), lineHeight: Math.round(Math.max(10.5, size * 0.8) * 1.25), width: Math.round(size * 6.6) },
+  row: { paddingVertical: size >= 14 ? 6 : size >= 13 ? 4 : 3 },
+});
+
+// Whole rows into pages of the slide's height; the last page also holds "Not yet stated" and the note.
+function packTerms(d: TermDims, h: number): number[][] {
+  const avail = h - 16 - d.kick - 6 - 14;
+  const last = (d.un ? d.un + 8 : 0) + d.note + 10;
+  const all = d.rows.map((_, i) => i);
+  if (d.rows.reduce((a, b) => a + b, 0) + last <= avail) return [all];
+  const pages: number[][] = [];
+  let cur: number[] = [];
+  let used = 0;
+  d.rows.forEach((rh, i) => {
+    if (cur.length && used + rh > avail - PAGE_LABEL) { pages.push(cur); cur = []; used = 0; }
+    cur.push(i);
+    used += rh;
+  });
+  // the last page needs room for its foot: move its first rows on to a page of their own until it fits
+  while (cur.length > 1 && used + last > avail - PAGE_LABEL) {
+    const moved: number[] = [];
+    while (cur.length > 1 && used + last > avail - PAGE_LABEL) { const j = cur.shift()!; used -= d.rows[j]; moved.push(j); }
+    pages.push(moved);
+  }
+  pages.push(cur);
+  return pages;
+}
+
+// The hidden copy: lays the rows out at each size in turn (largest first) and reports the fit.
+function TermMeasure({ w, note, col, width, h, onFit }: { w: Wire; note?: NoteLite; col: string; width: number; h: number; onFit: (f: TermFit) => void }) {
+  const t = useT();
+  const rows = termRows(w, note);
+  const un = termUnstated(w, note);
+  const [i, setI] = useState(0);
+  const got = useRef<Record<string, number>>({});
+  const dims = useRef<TermDims[]>([]);
+  const done = useRef(false);
+  const size = TERM_SIZES[i];
+  const z = tSizes(size);
+  const kc = col === C.gold ? C.goldDeep : col;
+  const want = rows.length + 2 + (un.length ? 1 : 0);
+  const record = (key: string, v: number) => {
+    if (done.current) return;
+    got.current[key] = Math.ceil(v);
+    if (Object.keys(got.current).length < want) return;
+    const g = got.current;
+    const d: TermDims = { rows: rows.map((_, j) => g['r' + j] ?? 0), kick: g.k ?? 0, un: g.u ?? 0, note: g.n ?? 0 };
+    dims.current[i] = d;
+    if (size >= ONE_PAGE_FLOOR && packTerms(d, h).length === 1) { done.current = true; onFit({ size, pages: [rows.map((_, j) => j)] }); return; }
+    if (i < TERM_SIZES.length - 1) { got.current = {}; setI(i + 1); return; }
+    done.current = true;
+    for (let k = 2; k <= 8; k++) {
+      for (let s = 0; s < TERM_SIZES.length; s++) {
+        const pg = dims.current[s] ? packTerms(dims.current[s], h) : null;
+        if (pg && pg.length <= k) { onFit({ size: TERM_SIZES[s], pages: pg }); return; }
+      }
+    }
+  };
+  const on = (key: string) => (e: LayoutChangeEvent) => record(key, e.nativeEvent.layout.height);
+  return (
+    <View key={i} pointerEvents="none" style={[st.measure, { width: width - 32 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+      <Text onLayout={on('k')} style={[st.sKick, { color: kc }]}>{t('The term sheet')}</Text>
+      {rows.map(([k, v], j) => (
+        <View key={j} onLayout={on('r' + j)} style={[st.tRow, z.row]}>
+          <Text style={[st.tK, z.k, { color: kc }]}>{t(k)}</Text>
+          <Text style={[st.tV, z.v]}>{v}</Text>
+        </View>
+      ))}
+      {un.length ? <Text onLayout={on('u')} style={st.tUn}>{t('Not yet stated: {x}.', { x: un.map((u) => t(u)).join(', ') })}</Text> : null}
+      <Text onLayout={on('n')} style={st.tNote}>{note ? t('Deal Note No. {n} sets out the full terms.', { n: note.no }) : t('Set out by Perfect Nations from the facts of the deal. Not an offer or investment advice.')}</Text>
+    </View>
+  );
+}
+
+function TermSlide({ w, size, h, col, note, fit, page = 0 }: { w: Wire; size: number; h: number; col: string; note?: NoteLite; fit?: TermFit | null; page?: number }) {
   const t = useT();
   // the Deal Note's own term sheet when there is one, else the one written from the facts of the deal
-  const terms = ((note?.terms?.length ? note.terms : w.terms) ?? []).filter((t) => t && t[0] && t[1] && t[0] !== 'Announced').slice(0, 7);
-  const un = ((note?.terms?.length ? note.unstated : w.unstated) ?? []).filter(Boolean);
+  const all = termRows(w, note);
+  const un = termUnstated(w, note);
+  const pages = fit?.pages ?? [all.map((_, i) => i)];
+  const z = tSizes(fit?.size ?? TERM_SIZES[0]);
+  const rows = (pages[page] ?? []).map((i) => all[i]).filter(Boolean);
+  const first = pages.slice(0, page).reduce((a, p) => a + p.length, 0);
+  const last = page === pages.length - 1;
+  const kc = col === C.gold ? C.goldDeep : col;
   return (
     <View style={[st.slide, st.paperSlide, { width: size, height: h }]}>
       <Ionicons name="document-text" size={h * 0.42} color={tint(col, 0.07)} style={st.ghost} />
       <View style={[st.sBand, { backgroundColor: col }]} />
-      <Text style={[st.sKick, { color: col === C.gold ? C.goldDeep : col }]}>{t('The term sheet')}</Text>
+      <Text style={[st.sKick, { color: kc }]}>{t('The term sheet')}</Text>
       <View style={{ marginTop: 6 }}>
-        {terms.map(([k, v], i) => (
-          <View key={i} style={[st.tRow, i % 2 === 1 && { backgroundColor: tint(col, 0.06) }]}>
-            <Text style={[st.tK, { color: col === C.gold ? C.goldDeep : col }]} numberOfLines={1}>{t(k)}</Text>
-            <Text style={st.tV} numberOfLines={2}>{v}</Text>
+        {rows.map(([k, v], i) => (
+          <View key={i} style={[st.tRow, z.row, (first + i) % 2 === 1 && { backgroundColor: tint(col, 0.06) }]}>
+            <Text style={[st.tK, z.k, { color: kc }]}>{t(k)}</Text>
+            <Text style={[st.tV, z.v]}>{v}</Text>
           </View>
         ))}
       </View>
-      {un.length ? <Text style={st.tUn}>{t('Not yet stated: {x}.', { x: un.map((u) => t(u)).join(', ') })}</Text> : null}
-      <Text style={st.tNote}>{note ? t('Deal Note No. {n} sets out the full terms.', { n: note.no }) : t('Set out by Perfect Nations from the facts of the deal. Not an offer or investment advice.')}</Text>
+      {last && un.length ? <Text style={st.tUn}>{t('Not yet stated: {x}.', { x: un.map((u) => t(u)).join(', ') })}</Text> : null}
+      {last ? <Text style={st.tNote}>{note ? t('Deal Note No. {n} sets out the full terms.', { n: note.no }) : t('Set out by Perfect Nations from the facts of the deal. Not an offer or investment advice.')}</Text> : null}
+      {pages.length > 1 ? <Text style={st.tPage}>{t('Page {a} of {b}', { a: page + 1, b: pages.length })}</Text> : null}
     </View>
   );
 }
@@ -296,7 +397,7 @@ function WhySlide({ w, size, h, col, home, stds }: { w: Wire; size: number; h: n
   );
 }
 
-export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text, photo }: Props) {
+export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, note, open, tag, text, photo, talk }: Props) {
   const t = useT();
   const { lang: ui } = useLang();
   const dt = useDealType();
@@ -315,6 +416,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
   const home = (w.nations ?? []).map((n) => byName?.get(n)).find((n) => n?.gap_text && !!n.weakest_standard && stds.includes(stdKey(n.weakest_standard))) ?? null;
   const [width, setWidth] = useState(0);
   const [page, setPage] = useState(0);
+  const [fit, setFit] = useState<TermFit | null>(null);
   const go = () => router.push(`/deal/${w.id}`);
 
   if (compact) return <CompactCard {...{ w, col, title: head, note, tag, nations, more, byName, lang, type }} />;
@@ -339,7 +441,9 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
   // big and needs to be a bit more compact"); on a phone they stay square.
   const H = width > 520 ? Math.round(width * 0.58) : width;
   const pic = photo && !open ? dealPhoto(w) : null;
-  const slides = pic ? 4 : 3;
+  const termPages = fit?.pages.length ?? 1;
+  const slides = (pic ? 2 : 1) + termPages + 1;
+  const termKey = `${w.id}:${note?.no ?? ''}:${width}:${H}:${ui}`;
   const where = nations.length ? nations.map((n) => nn(n, byName?.get(n) ? lang?.get(byName.get(n)!.slug)?.iso2 : undefined)).join(', ') + (more > 0 ? ` +${more}` : '') : w.region ? t(w.region) : t('Perfect Nations Wire');
   const v = w.verified && w.verified.on ? w.verified : null;
 
@@ -367,10 +471,11 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
             <Pressable onPress={open ? undefined : go} disabled={open}>
               <MotionSlide w={w} size={width} h={H} col={w.standard ? col : C.lagoon} iso2={iso2} title={noteTitle ?? head} fig={note?.figure ?? w.figure ?? null} run type={type} />
             </Pressable>
-            <TermSlide w={w} size={width} h={H} col={col} note={note} />
+            {Array.from({ length: termPages }, (_, i) => <TermSlide key={i} w={w} size={width} h={H} col={col} note={note} fit={fit} page={i} />)}
             <WhySlide w={w} size={width} h={H} col={col} home={home} stds={stds} />
           </ScrollView>
         ) : <View style={{ aspectRatio: 1 }} />}
+        {width ? <TermMeasure key={termKey} w={w} note={note} col={col} width={width} h={H} onFit={setFit} /> : null}
         <View style={st.count}><Text style={st.countT}>{page + 1}/{slides}</Text></View>
       </View>
 
@@ -378,7 +483,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
         <Pressable style={st.act} onPress={onLike} hitSlop={8} accessibilityLabel={t(liked ? 'Unlike' : 'Like')}>
           <Ionicons name={liked ? 'heart' : 'heart-outline'} size={27} color={liked ? C.terracotta : C.earth} />
         </Pressable>
-        <Pressable style={st.act} onPress={() => router.push(`/compose?wire=${w.id}`)} hitSlop={8} accessibilityLabel={t('Discuss in the Community')}>
+        <Pressable style={st.act} onPress={() => router.push(`/deal/${w.id}?c=write`)} hitSlop={8} accessibilityLabel={t('Comment')}>
           <Ionicons name="chatbubble-outline" size={24} color={C.earth} />
         </Pressable>
         <Pressable style={st.act} onPress={share} hitSlop={8} accessibilityLabel={t('Share')}>
@@ -398,7 +503,7 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
       </View>
       <Text style={st.likes}>
         {act?.likes ? t(act.likes === 1 ? '1 like' : '{n} likes', { n: act.likes }) : t('Be the first to like this')}
-        {act?.posts ? ` · ${t(act.posts === 1 ? '1 post in the Community' : '{n} posts in the Community', { n: act.posts })}` : ''}
+        {act?.posts ? ` · ${t(act.posts === 1 ? '1 comment' : '{n} comments', { n: act.posts })}` : ''}
       </Text>
       <Text style={st.caption} numberOfLines={open ? undefined : 2}>
         <Text style={st.capB}>{note ? `${t('Deal Note No. {n}', { n: note.no })} ` : `${t('Perfect Nations Wire')} `}</Text>
@@ -412,6 +517,20 @@ export function DealCard({ w, act, liked, onLike, byName, lang, title, compact, 
           return <Chip key={n} label={nn(n, iso)} left={<Flag iso2={iso} size={16} />} onPress={nat ? () => router.push(`/nation/${nat.slug}`) : undefined} />;
         })}
       </View>
+      {!open && act?.posts ? (
+        <View style={st.talk}>
+          {act.posts > (talk?.length ?? 0) ? (
+            <Pressable onPress={() => router.push(`/deal/${w.id}?c=read`)} hitSlop={6}>
+              <Text style={st.talkAll}>{t(act.posts === 1 ? 'View the comment' : 'View all {n} comments', { n: act.posts })}</Text>
+            </Pressable>
+          ) : null}
+          {(talk ?? []).map((c) => (
+            <Pressable key={c.id} onPress={() => router.push(`/deal/${w.id}?c=read`)}>
+              <Text style={st.talkT} numberOfLines={2}><Text style={st.talkN}>{c.name} </Text>{c.body}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -475,11 +594,13 @@ const st = StyleSheet.create({
   sBand: { position: 'absolute', top: 0, left: 0, right: 0, height: 6 },
   sKick: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase' },
   tRow: { flexDirection: 'row', gap: 10, paddingVertical: 6, paddingHorizontal: 6, borderBottomWidth: 1, borderColor: C.line },
-  tK: { width: 112, fontFamily: F.head, fontSize: 12.5, letterSpacing: 1, textTransform: 'uppercase', paddingTop: 2 },
+  tK: { width: 99, fontFamily: F.head, fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase', paddingTop: 2 },
   tV: { flex: 1, fontFamily: F.bodyMed, fontSize: 15, lineHeight: 19, color: C.ink },
   tUn: { fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, color: C.muted, marginTop: 8 },
   tNote: { fontFamily: F.body, fontSize: 13, lineHeight: 17, color: C.muted, marginTop: 10 },
   ghost: { position: 'absolute', right: -10, bottom: -10 },
+  tPage: { position: 'absolute', right: 16, bottom: 12, fontFamily: F.head, fontSize: 12, letterSpacing: 1.3, textTransform: 'uppercase', color: C.muted },
+  measure: { position: 'absolute', left: 0, top: 0, opacity: 0, zIndex: -1 },
   sealBox: { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
 
   whyIcon: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
@@ -514,6 +635,10 @@ const st = StyleSheet.create({
   full: { marginLeft: 'auto' },
   fullT: { fontFamily: F.bodySemi, fontSize: 14, color: C.earth },
   likes: { fontFamily: F.bodySemi, fontSize: 14, color: C.ink, paddingHorizontal: 12, paddingTop: 8 },
+  talk: { paddingHorizontal: 12, paddingTop: 2, paddingBottom: 12, gap: 3, marginTop: -4 },
+  talkAll: { fontFamily: F.body, fontSize: 14.5, color: C.muted },
+  talkT: { fontFamily: F.body, fontSize: 14.5, lineHeight: 19, color: C.ink },
+  talkN: { fontFamily: F.bodySemi, color: C.ink },
   caption: { fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.ink, paddingHorizontal: 12, paddingTop: 4 },
   capB: { fontFamily: F.bodySemi, color: C.earth },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12 },

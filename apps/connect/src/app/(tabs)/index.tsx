@@ -9,12 +9,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_SEARCH, registerCount, registerOverlap, searchRegister, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, logSearch, nations, regParamsOf, searchActive, searchDeals, searchTerms } from '../../lib/data';
+import { EMPTY_SEARCH, registerCount, registerOverlap, searchRegister, fetchActivity, fetchDealTalk, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, logSearch, nations, regParamsOf, searchActive, searchDeals, searchTerms } from '../../lib/data';
 import type { DealText, RegFound } from '../../lib/data';
 import { LANGS, useLang, useT } from '../../lib/lang';
 import type { Found, SearchParams, Topic } from '../../lib/data';
 import { needSignIn, toggleWireLike } from '../../lib/actions';
-import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
+import type { DealTalk, Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { Btn, Empty, Loading } from '../../components/ui';
 import { RegisterCard } from '../../components/RegisterCard';
@@ -54,6 +54,7 @@ export default function Feed() {
   const [texts, setTexts] = useState<Record<string, DealText>>({});
   const [wires, setWires] = useState<Wire[]>([]);
   const [act, setAct] = useState<Record<string, WireActivity>>({});
+  const [talk, setTalk] = useState<Record<string, DealTalk[]>>({});
   const [notes, setNotes] = useState<Record<string, NoteLite>>({});
   const [sp, setSp] = useState<SearchParams>(EMPTY_SEARCH);
   const [text, setText] = useState('');
@@ -99,10 +100,22 @@ export default function Feed() {
     fetchNotes(ws.map((w) => w.id)).then((n) => setNotes((o) => ({ ...o, ...n })));
     if (!session) return;
     const ids = ws.map((w) => w.id);
-    const [a, l] = await Promise.all([fetchActivity(ids), fetchMyWireLikes(session.user.id, ids)]);
+    const [a, l, c] = await Promise.all([fetchActivity(ids), fetchMyWireLikes(session.user.id, ids), fetchDealTalk(ids)]);
     setAct((o) => ({ ...o, ...a }));
+    setTalk((o) => ({ ...o, ...c }));
     setWl((o) => new Set([...o, ...l]));
   }, [session]);
+
+  // Back on Deals after commenting under a deal: the counts and the newest comments are read again, quietly.
+  const shown = useRef<Wire[]>([]);
+  shown.current = wires;
+  const back = useRef(false);
+  useFocusEffect(useCallback(() => {
+    if (!back.current) { back.current = true; return; }
+    const ids = shown.current.slice(0, 80).map((w) => w.id);
+    if (!session || !ids.length) return;
+    Promise.all([fetchActivity(ids), fetchDealTalk(ids)]).then(([a, c]) => { setAct((o) => ({ ...o, ...a })); setTalk((o) => ({ ...o, ...c })); });
+  }, [session]));
 
   const load = useCallback(async () => {
     const [ws, n] = await Promise.all([fetchWire(0, 20), nations()]);
@@ -271,7 +284,7 @@ export default function Feed() {
         </View>
         {!session ? (
           <>
-            <Text style={st.heroL}>{t('Follow nations, discuss every deal in the Community, connect with the people behind the deals.')}</Text>
+            <Text style={st.heroL}>{t('Follow nations, comment on every deal, connect with the people behind the deals.')}</Text>
             <View style={st.joinRow}>
               <Btn label={t('Join as a member, free')} onPress={() => router.push('/sign-in')} />
               <Btn kind="gline" label={t('Become a Co-Designer')} onPress={() => router.push('/co-designer')} />
@@ -358,7 +371,7 @@ export default function Feed() {
       )) : item.r ? (
         <RegisterCard d={item.r.d} iso2={item.r.d.nation_slug ? maps?.lang.get(item.r.d.nation_slug)?.iso2 : undefined} tag={item.r.how === 'meaning' ? 'Found by meaning' : undefined} />
       ) : item.l ? <LandmarkCard l={item.l} all={lms} maps={maps} /> : item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : !item.w ? null : (
-        <DealCard w={item.w} photo={'photo' in item ? item.photo : undefined} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => item.w && likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
+        <DealCard w={item.w} photo={'photo' in item ? item.photo : undefined} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} talk={talk[item.w.id]} liked={wl.has(item.w.id)} onLike={() => item.w && likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
       )}
     />
   );

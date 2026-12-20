@@ -1,6 +1,6 @@
 // One deal of a nation's capital instruments register: the nation, when, its status, the deal, the amount in gold,
-// who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source; Write a post
-// to discuss it in the Community. A deal read against its source carries "Verified by Perfect Nations Auditor" (18 Dec 2026).
+// who financed it and the BASE standards it serves. Tap to open the summary, the detail and the source; Comment opens
+// the comments under the deal (20 Dec 2026). A deal read against its source carries "Verified by Perfect Nations Auditor" (18 Dec 2026).
 // 19 Dec 2026: More opens the deal's term sheet; the source is linked only when it is trusted (a news report is held on
 // file, and the Auditor's check shows in its place).
 import React, { useState } from 'react';
@@ -98,9 +98,9 @@ export function RegisterCard({ d, iso2, tag, startOpen = false, noWrite = false 
           <Text style={st.actT}>{t(open ? 'Less' : 'More')}</Text>
         </View>
         {noWrite ? null : (
-          <Pressable style={[st.act, { marginLeft: 18 }]} hitSlop={8} onPress={() => { if (needSignIn(!!session)) return; router.push(`/compose?deal=${encodeURIComponent(d.id)}`); }}>
-            <Ionicons name="create-outline" size={18} color={C.earth} />
-            <Text style={st.actT}>{t('Write a post')}</Text>
+          <Pressable style={[st.act, { marginLeft: 18 }]} hitSlop={8} onPress={() => { if (needSignIn(!!session)) return; router.push(`/reg/${encodeURIComponent(d.id)}?c=write`); }}>
+            <Ionicons name="chatbubble-outline" size={18} color={C.earth} />
+            <Text style={st.actT}>{t('Comment')}</Text>
           </Pressable>
         )}
         {d.url ? (
