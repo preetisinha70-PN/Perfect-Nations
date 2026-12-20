@@ -1,0 +1,450 @@
+{
+ "about": "The nations whose blueprints and deals are written in the cautious register (Preeti Sinha, President and CEO, 19 Dec 2026: \"review all the nations that are currently run by dictators or authoritarian regimes ... the language on these blueprints and deals should not be overly complimentary. There should be a cautious tone\"; the tone guide and its six decisions approved the same evening). A nation is listed when any one holds: the EIU Democracy Index 2025 rates it authoritarian; Freedom House, Freedom in the World 2026, rates it Not Free; it is on the Hotspots page. Register governance: the rulers are not freely elected or not accountable. Register crisis: an elected government facing war or a humanitarian emergency (caution about conditions only). us_sanctions comprehensive: no advisory mandates at all. Refresh each spring when the two indexes publish, and each month with data/hotspots.json. The rules are in the Stewards' rulebook (steward-standard, Cautious tone) and the Project doc claude/cautious-tone-guide.md.",
+ "updated": "2026-12-19",
+ "sources": [
+  {
+   "text": "EIU Democracy Index 2025 (regime types as listed by World Population Review)",
+   "url": "https://worldpopulationreview.com/country-rankings/democracy-index-by-country"
+  },
+  {
+   "text": "Freedom House, Freedom in the World 2026 scores",
+   "url": "https://www.freedomhouse.org/country/Scores"
+  },
+  {
+   "text": "Perfect Nations Hotspots, INFORM Severity Index, September 2026",
+   "url": "https://perfectnations.com/hotspots/"
+  }
+ ],
+ "nations": {
+  "afghanistan": {
+   "nation": "Afghanistan",
+   "register": "governance",
+   "eiu": 0.25,
+   "freedom_house": 8,
+   "hotspot_rank": 5
+  },
+  "algeria": {
+   "nation": "Algeria",
+   "register": "governance",
+   "eiu": 3.55,
+   "freedom_house": 31
+  },
+  "angola": {
+   "nation": "Angola",
+   "register": "governance",
+   "eiu": 3.94,
+   "freedom_house": 28
+  },
+  "azerbaijan": {
+   "nation": "Azerbaijan",
+   "register": "governance",
+   "eiu": 2.8,
+   "freedom_house": 6
+  },
+  "bahrain": {
+   "nation": "Bahrain",
+   "register": "governance",
+   "eiu": 2.45,
+   "freedom_house": 12
+  },
+  "belarus": {
+   "nation": "Belarus",
+   "register": "governance",
+   "eiu": 1.99,
+   "freedom_house": 7
+  },
+  "brunei": {
+   "nation": "Brunei",
+   "register": "governance",
+   "freedom_house": 27
+  },
+  "burkina-faso": {
+   "nation": "Burkina Faso",
+   "register": "governance",
+   "eiu": 2.55,
+   "freedom_house": 20,
+   "hotspot_rank": 13
+  },
+  "burundi": {
+   "nation": "Burundi",
+   "register": "governance",
+   "eiu": 2.13,
+   "freedom_house": 13
+  },
+  "cambodia": {
+   "nation": "Cambodia",
+   "register": "governance",
+   "eiu": 2.7,
+   "freedom_house": 22
+  },
+  "cameroon": {
+   "nation": "Cameroon",
+   "register": "governance",
+   "eiu": 2.56,
+   "freedom_house": 15,
+   "hotspot_rank": 18
+  },
+  "central-african-republic": {
+   "nation": "Central African Republic",
+   "register": "governance",
+   "eiu": 1.18,
+   "freedom_house": 5,
+   "hotspot_rank": 22
+  },
+  "chad": {
+   "nation": "Chad",
+   "register": "governance",
+   "eiu": 1.76,
+   "freedom_house": 15,
+   "hotspot_rank": 13
+  },
+  "china": {
+   "nation": "China",
+   "register": "governance",
+   "eiu": 2.24,
+   "freedom_house": 9
+  },
+  "colombia": {
+   "nation": "Colombia",
+   "register": "crisis",
+   "hotspot_rank": 13
+  },
+  "comoros": {
+   "nation": "Comoros",
+   "register": "governance",
+   "eiu": 2.81
+  },
+  "cuba": {
+   "nation": "Cuba",
+   "register": "governance",
+   "eiu": 2.58,
+   "freedom_house": 9,
+   "us_sanctions": "comprehensive"
+  },
+  "djibouti": {
+   "nation": "Djibouti",
+   "register": "governance",
+   "eiu": 2.7,
+   "freedom_house": 24
+  },
+  "dr-congo": {
+   "nation": "DR Congo",
+   "register": "governance",
+   "eiu": 1.92,
+   "freedom_house": 18,
+   "hotspot_rank": 5
+  },
+  "egypt": {
+   "nation": "Egypt",
+   "register": "governance",
+   "eiu": 2.79,
+   "freedom_house": 18
+  },
+  "equatorial-guinea": {
+   "nation": "Equatorial Guinea",
+   "register": "governance",
+   "eiu": 1.92,
+   "freedom_house": 5
+  },
+  "eritrea": {
+   "nation": "Eritrea",
+   "register": "governance",
+   "eiu": 1.97,
+   "freedom_house": 3
+  },
+  "eswatini": {
+   "nation": "Eswatini",
+   "register": "governance",
+   "eiu": 2.6,
+   "freedom_house": 17
+  },
+  "ethiopia": {
+   "nation": "Ethiopia",
+   "register": "governance",
+   "eiu": 3.13,
+   "freedom_house": 18,
+   "hotspot_rank": 13
+  },
+  "gabon": {
+   "nation": "Gabon",
+   "register": "governance",
+   "eiu": 3.49,
+   "freedom_house": 25
+  },
+  "guinea": {
+   "nation": "Guinea",
+   "register": "governance",
+   "eiu": 2.15,
+   "freedom_house": 28
+  },
+  "guinea-bissau": {
+   "nation": "Guinea-Bissau",
+   "register": "governance",
+   "eiu": 1.37
+  },
+  "haiti": {
+   "nation": "Haiti",
+   "register": "governance",
+   "eiu": 2.81,
+   "freedom_house": 22,
+   "hotspot_rank": 8
+  },
+  "iran": {
+   "nation": "Iran",
+   "register": "governance",
+   "eiu": 1.96,
+   "freedom_house": 10,
+   "hotspot_rank": 13,
+   "us_sanctions": "comprehensive"
+  },
+  "iraq": {
+   "nation": "Iraq",
+   "register": "governance",
+   "eiu": 3.13,
+   "freedom_house": 31
+  },
+  "jordan": {
+   "nation": "Jordan",
+   "register": "governance",
+   "eiu": 3.28
+  },
+  "kazakhstan": {
+   "nation": "Kazakhstan",
+   "register": "governance",
+   "eiu": 2.91,
+   "freedom_house": 23
+  },
+  "kuwait": {
+   "nation": "Kuwait",
+   "register": "governance",
+   "eiu": 2.78,
+   "freedom_house": 30
+  },
+  "kyrgyzstan": {
+   "nation": "Kyrgyzstan",
+   "register": "governance",
+   "eiu": 3.27,
+   "freedom_house": 25
+  },
+  "laos": {
+   "nation": "Laos",
+   "register": "governance",
+   "eiu": 1.71,
+   "freedom_house": 13
+  },
+  "lebanon": {
+   "nation": "Lebanon",
+   "register": "governance",
+   "eiu": 3.81,
+   "hotspot_rank": 20
+  },
+  "libya": {
+   "nation": "Libya",
+   "register": "governance",
+   "eiu": 2.31,
+   "freedom_house": 10
+  },
+  "mali": {
+   "nation": "Mali",
+   "register": "governance",
+   "eiu": 2.4,
+   "freedom_house": 21,
+   "hotspot_rank": 11
+  },
+  "mauritania": {
+   "nation": "Mauritania",
+   "register": "governance",
+   "eiu": 3.84
+  },
+  "mozambique": {
+   "nation": "Mozambique",
+   "register": "governance",
+   "eiu": 3.38
+  },
+  "myanmar": {
+   "nation": "Myanmar",
+   "register": "governance",
+   "eiu": 0.96,
+   "freedom_house": 4,
+   "hotspot_rank": 1
+  },
+  "nicaragua": {
+   "nation": "Nicaragua",
+   "register": "governance",
+   "eiu": 1.97,
+   "freedom_house": 14
+  },
+  "niger": {
+   "nation": "Niger",
+   "register": "governance",
+   "eiu": 1.95,
+   "freedom_house": 27
+  },
+  "nigeria": {
+   "nation": "Nigeria",
+   "register": "crisis",
+   "hotspot_rank": 11
+  },
+  "north-korea": {
+   "nation": "North Korea",
+   "register": "governance",
+   "eiu": 1.08,
+   "freedom_house": 3,
+   "us_sanctions": "comprehensive",
+   "voices": "To keep people safe, Perfect Nations does not seek voices from inside North Korea. North Koreans abroad are welcome, under a pen name if they wish."
+  },
+  "oman": {
+   "nation": "Oman",
+   "register": "governance",
+   "eiu": 3.05,
+   "freedom_house": 24
+  },
+  "pakistan": {
+   "nation": "Pakistan",
+   "register": "governance",
+   "eiu": 2.44
+  },
+  "palestine": {
+   "nation": "Palestine",
+   "register": "governance",
+   "eiu": 3.44,
+   "hotspot_rank": 20
+  },
+  "qatar": {
+   "nation": "Qatar",
+   "register": "governance",
+   "eiu": 3.17,
+   "freedom_house": 25
+  },
+  "republic-of-congo": {
+   "nation": "Republic of the Congo",
+   "register": "governance",
+   "eiu": 2.79,
+   "freedom_house": 17
+  },
+  "russia": {
+   "nation": "Russia",
+   "register": "governance",
+   "eiu": 2.03,
+   "freedom_house": 12
+  },
+  "rwanda": {
+   "nation": "Rwanda",
+   "register": "governance",
+   "eiu": 3.34,
+   "freedom_house": 21
+  },
+  "saudi-arabia": {
+   "nation": "Saudi Arabia",
+   "register": "governance",
+   "eiu": 2.08,
+   "freedom_house": 9
+  },
+  "somalia": {
+   "nation": "Somalia",
+   "register": "governance",
+   "freedom_house": 8,
+   "hotspot_rank": 10
+  },
+  "south-sudan": {
+   "nation": "South Sudan",
+   "register": "governance",
+   "freedom_house": 0,
+   "hotspot_rank": 1
+  },
+  "sudan": {
+   "nation": "Sudan",
+   "register": "governance",
+   "eiu": 1.46,
+   "freedom_house": 1,
+   "hotspot_rank": 1
+  },
+  "syria": {
+   "nation": "Syria",
+   "register": "governance",
+   "eiu": 1.37,
+   "freedom_house": 10,
+   "hotspot_rank": 8
+  },
+  "tajikistan": {
+   "nation": "Tajikistan",
+   "register": "governance",
+   "eiu": 1.94,
+   "freedom_house": 5
+  },
+  "tanzania": {
+   "nation": "Tanzania",
+   "register": "governance",
+   "freedom_house": 28
+  },
+  "thailand": {
+   "nation": "Thailand",
+   "register": "governance",
+   "freedom_house": 33
+  },
+  "togo": {
+   "nation": "Togo",
+   "register": "governance",
+   "eiu": 2.88
+  },
+  "turkiye": {
+   "nation": "Türkiye",
+   "register": "governance",
+   "freedom_house": 32
+  },
+  "turkmenistan": {
+   "nation": "Turkmenistan",
+   "register": "governance",
+   "eiu": 1.54,
+   "freedom_house": 1
+  },
+  "uganda": {
+   "nation": "Uganda",
+   "register": "governance",
+   "freedom_house": 33
+  },
+  "ukraine": {
+   "nation": "Ukraine",
+   "register": "crisis",
+   "hotspot_rank": 7
+  },
+  "united-arab-emirates": {
+   "nation": "United Arab Emirates",
+   "register": "governance",
+   "eiu": 3.18,
+   "freedom_house": 18
+  },
+  "uzbekistan": {
+   "nation": "Uzbekistan",
+   "register": "governance",
+   "eiu": 2.1,
+   "freedom_house": 12
+  },
+  "venezuela": {
+   "nation": "Venezuela",
+   "register": "governance",
+   "eiu": 2.13,
+   "freedom_house": 13,
+   "hotspot_rank": 18
+  },
+  "vietnam": {
+   "nation": "Vietnam",
+   "register": "governance",
+   "eiu": 2.62,
+   "freedom_house": 20
+  },
+  "yemen": {
+   "nation": "Yemen",
+   "register": "governance",
+   "eiu": 1.95,
+   "freedom_house": 10,
+   "hotspot_rank": 4
+  },
+  "zimbabwe": {
+   "nation": "Zimbabwe",
+   "register": "governance",
+   "eiu": 2.98,
+   "freedom_house": 25
+  }
+ }
+}
