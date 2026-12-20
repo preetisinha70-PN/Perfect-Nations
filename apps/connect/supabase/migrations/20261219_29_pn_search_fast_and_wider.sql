@@ -614,6 +614,51 @@ $function$;
 revoke all on function public.log_search(text, text, integer, integer) from public;
 grant execute on function public.log_search(text, text, integer, integer) to anon, authenticated;
 
+-- 9 ------------------------------------------------------------------------------------------------------------------
+-- Each deal once (her words in a second chat, 8.30 pm: "So all search results, it should say found 111 deals"). A news
+-- item the copy from GitHub attached to a register or FinDev deal (the DQD loan, the Absa cocoa facility in Ghana) is
+-- both a Latest news deal and a row of Every deal, so the search showed it twice and counted it twice (Findev 112). This
+-- returns the Every deal rows, under the same filters and the same wider query as public.search_register, that are the
+-- news deals shown; the app leaves them out of the Every deal part and out of the count. Replaces the two-argument
+-- version applied earlier the same evening (file 20261219_30_pn_register_overlap.sql), which nothing calls.
+drop function if exists public.register_overlap(text, text[]);
+create or replace function public.register_overlap(q text, wire_ids text[], standards text[] default '{}'::text[], regions text[] default '{}'::text[], nation text default null::text)
+returns text[]
+language plpgsql
+stable security definer
+set search_path to 'extensions', 'pg_temp'
+as $function$
+declare
+  tq tsquery := private.alts_tsquery(private.search_alts(q), false);
+  full_access boolean := private.sees_register();
+  rg text[] := array(select r from unnest(coalesce(register_overlap.regions, '{}')) r where position(':' in r) = 0);
+  caps text[] := array(select substr(r, 9) from unnest(coalesce(register_overlap.regions, '{}')) r where r like 'capital:%');
+  srcs text[] := array(select substr(r, 8) from unnest(coalesce(register_overlap.regions, '{}')) r where r like 'source:%');
+  nosrcs text[] := array(select substr(r, 10) from unnest(coalesce(register_overlap.regions, '{}')) r where r like 'nosource:%');
+  scopes text[] := array(select substr(r, 7) from unnest(coalesce(register_overlap.regions, '{}')) r where r like 'scope:%');
+  ids text[] := array(select distinct w from unnest(coalesce(wire_ids, '{}'::text[])) w where w is not null limit 500);
+begin
+  if tq is null or cardinality(ids) = 0 then return '{}'::text[]; end if;
+  return coalesce((
+    select array_agg(distinct d.id)
+    from public.deals x
+    join public.deals d on d.id = coalesce(x.same_as, x.id)
+    left join public.nations nt on nt.slug = d.nation_slug
+    join public.register_search s on s.deal_id = d.id
+    where (x.id = any(array(select 'wire:' || i from unnest(ids) i)) or (x.wire->>'id') = any(ids))
+      and d.same_as is null and (full_access or d.is_preview)
+      and (cardinality(register_overlap.standards) = 0 or d.standards && register_overlap.standards)
+      and (cardinality(rg) = 0 or coalesce(nt.region, d.region) = any(rg))
+      and (cardinality(caps) = 0 or private.deal_capital(d) = any(caps))
+      and (cardinality(srcs) = 0 or d.source = any(srcs)) and (cardinality(nosrcs) = 0 or d.source <> all(nosrcs))
+      and (cardinality(scopes) = 0 or d.scope = any(scopes))
+      and (register_overlap.nation is null or d.nation_slug = register_overlap.nation or d.scope = register_overlap.nation)
+      and s.fts @@ tq
+  ), '{}'::text[]);
+end $function$;
+revoke all on function public.register_overlap(text, text[], text[], text[], text) from public;
+grant execute on function public.register_overlap(text, text[], text[], text[], text) to anon, authenticated;
+
 -- the record's words, now and each night
 select private.refresh_search_vocab();
 select cron.schedule('pn-search-vocab', '47 8 * * *', 'select private.refresh_search_vocab()');

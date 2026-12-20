@@ -9,7 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_SEARCH, registerCount, searchRegister, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, logSearch, nations, regParamsOf, searchActive, searchDeals, searchTerms } from '../../lib/data';
+import { EMPTY_SEARCH, registerCount, registerOverlap, searchRegister, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, logSearch, nations, regParamsOf, searchActive, searchDeals, searchTerms } from '../../lib/data';
 import type { DealText, RegFound } from '../../lib/data';
 import { LANGS, useLang, useT } from '../../lib/lang';
 import type { Found, SearchParams, Topic } from '../../lib/data';
@@ -61,6 +61,7 @@ export default function Feed() {
   // Every deal's matches, shown in Latest news below its own deals (her words, 19 Dec 2026: "improve the search so you
   // get the results here. I don't want it to say 0 deals found in latest news or deals. Just say the number of deals found.")
   const [reg, setReg] = useState<{ rows: RegFound[]; total: number; meaning: boolean } | null>(null);
+  const [same, setSame] = useState<string[]>([]);
   const [alts, setAlts] = useState<string[]>([]);
   const regMore = useRef(false);
   const [regQ, setRegQ] = useState('');
@@ -127,7 +128,7 @@ export default function Feed() {
   // moment later. Every deal's matches come below the news deals, so a search always shows what the record holds.
   useEffect(() => {
     const my = ++ticket.current;
-    if (!searchActive(sp)) { setFound(null); setReg(null); setAlts([]); setBusy(false); return; }
+    if (!searchActive(sp)) { setFound(null); setReg(null); setSame([]); setAlts([]); setBusy(false); return; }
     setBusy(true);
     const q = sp.q.trim();
     const rp = regParamsOf(sp);
@@ -138,8 +139,10 @@ export default function Feed() {
         rp ? searchRegister(rp, 0, false, REG_PAGE).catch(() => none) : Promise.resolve(none),
         searchTerms(q).catch(() => [] as string[]),
       ]);
+      // Every deal rows that are the news deals found (her words: "it should say found 111 deals", not 112)
+      const sm = rp && rq.total ? await registerOverlap(rp, quick.found.map((f) => f.w.id)).catch(() => [] as string[]) : [];
       if (my !== ticket.current) return;
-      setFound(quick.found); setReg(rq); setAlts(al);
+      setFound(quick.found); setReg(rq); setAlts(al); setSame(sm);
       enrich(quick.found.map((f) => f.w));
       if (q.length >= 3) {
         const [deep, rd] = await Promise.all([
@@ -147,8 +150,12 @@ export default function Feed() {
           rp ? searchRegister(rp, 0, true, REG_PAGE).catch(() => none) : Promise.resolve(none),
         ]);
         if (my !== ticket.current) return;
+        const regNow = rd.meaning && rd.total >= rq.total ? rd : rq;
+        const sm2 = deep.meaning && rp && regNow.total ? await registerOverlap(rp, deep.found.map((f) => f.w.id)).catch(() => sm) : sm;
+        if (my !== ticket.current) return;
         if (deep.meaning) { setFound(deep.found); enrich(deep.found.map((f) => f.w)); }
         if (rd.meaning && rd.total >= rq.total) setReg(rd);
+        setSame(sm2);
       }
       if (my === ticket.current) setBusy(false);
     })();
@@ -196,21 +203,31 @@ export default function Feed() {
     const told = new Set(marks.map((l) => l.wire).filter(Boolean));
     return (found ?? []).filter((f) => !told.has(f.w.id));
   }, [found, marks]);
-  const total = found ? marks.length + news.length + (reg?.total ?? 0) : null;
+  // Every deal's part of the search, without the deals already shown above as news deals (each deal once)
+  const regRows = useMemo(() => {
+    if (!reg) return [];
+    const shownIds = new Set((found ?? []).map((f) => f.w.id));
+    return reg.rows.filter((r) => {
+      const wid = (r.d as { wire?: { id?: string } | null }).wire?.id;
+      return !same.includes(r.d.id) && !(wid && shownIds.has(wid));
+    });
+  }, [reg, same, found]);
+  const everyN = reg ? Math.max(0, reg.total - same.length) : 0;
+  const total = found ? marks.length + news.length + everyN : null;
   // the words of each settled search and what it found, for improving the search
   useEffect(() => {
     if (busy || !found || sp.q.trim().length < 3) return;
-    const h = setTimeout(() => logSearch(sp.q, lang, marks.length + news.length, reg?.total ?? 0), 2500);
+    const h = setTimeout(() => logSearch(sp.q, lang, marks.length + news.length, everyN), 2500);
     return () => clearTimeout(h);
-  }, [busy, found, reg, marks, news, sp.q, lang]);
+  }, [busy, found, everyN, marks, news, sp.q, lang]);
   const rows: Row[] = useMemo(() => {
     if (found) {
       const out: Row[] = [...marks.map((l): Row => ({ key: 'l' + l.key, l })), ...news.map((f): Row => ({ key: 'f' + f.w.id, w: f.w, how: f.how }))];
-      if (reg?.rows.length) {
+      if (regRows.length) {
         if (out.length) out.push({ key: 'div-every', div: 'every' });
-        reg.rows.forEach((r) => out.push({ key: 'r' + r.d.id, r }));
+        regRows.forEach((r) => out.push({ key: 'r' + r.d.id, r }));
       }
-      if (!session && (reg?.rows.length || out.length)) out.push({ key: 'div-join', div: 'join' });
+      if (!session && (regRows.length || out.length)) out.push({ key: 'div-join', div: 'join' });
       return out;
     }
     const xs = buildExtras(wires, maps);
@@ -227,7 +244,7 @@ export default function Feed() {
       if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
     });
     return out;
-  }, [wires, found, maps, lms, marks, news, reg, session]);
+  }, [wires, found, maps, lms, marks, news, regRows, session]);
   const titleOf = (w: Wire) => texts[w.id + ':' + lang]?.title ?? w.title;
 
   const likeWire = async (w: Wire) => {

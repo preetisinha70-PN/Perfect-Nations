@@ -353,6 +353,14 @@ export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`cap
 export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
 export type RegFound = { d: RegDeal; how: string };
 
+// The rows of Every deal, under the same filters, that are the news deals shown (a news item attached to a register or
+// FinDev deal), so a search across both shows and counts each deal once (public.register_overlap, 19 Dec 2026).
+export async function registerOverlap(p: RegParams, wireIds: string[]): Promise<string[]> {
+  if (!wireIds.length || p.q.trim().length < 2) return [];
+  const { data, error } = await supabase.rpc('register_overlap', { q: p.q.trim(), wire_ids: wireIds, standards: p.standards, regions: regFilters(p), nation: p.nation });
+  return !error && Array.isArray(data) ? (data as string[]) : [];
+}
+
 export async function searchRegister(p: RegParams, off: number, meaning: boolean, lim = 30): Promise<{ rows: RegFound[]; total: number; meaning: boolean }> {
   const args = { q: p.q.trim(), standards: p.standards, regions: regFilters(p), nation: p.nation };
   const shape = (data: unknown) => {
