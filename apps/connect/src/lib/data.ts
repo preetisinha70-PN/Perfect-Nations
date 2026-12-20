@@ -337,6 +337,14 @@ export async function searchRegister(p: RegParams, off: number, meaning: boolean
   return { ...shape(data), meaning: false };
 }
 
+// The Every deal rows that are the same deals as the Latest news deals shown and that the words also find, so a search
+// across both shows and counts each deal once (public.register_overlap, 19 Dec 2026).
+export async function registerOverlap(q: string, wireIds: string[]): Promise<string[]> {
+  if (!wireIds.length || q.trim().length < 3) return [];
+  const { data } = await supabase.rpc('register_overlap', { q: q.trim(), wire_ids: wireIds });
+  return Array.isArray(data) ? (data as string[]) : [];
+}
+
 export async function registerCount(): Promise<{ deals: number; nations: number; preview: number; full: boolean }> {
   const { data } = await supabase.rpc('register_count');
   return (data as { deals: number; nations: number; preview: number; full: boolean }) ?? { deals: 0, nations: 0, preview: 0, full: false };

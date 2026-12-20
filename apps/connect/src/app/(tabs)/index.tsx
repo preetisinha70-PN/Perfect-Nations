@@ -9,13 +9,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { EMPTY_REG, EMPTY_SEARCH, registerCount, searchRegister, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
-import type { DealText } from '../../lib/data';
+import { EMPTY_REG, EMPTY_SEARCH, registerCount, registerOverlap, searchRegister, fetchActivity, fetchDealText, fetchMyWireLikes, fetchNotes, fetchTopics, fetchWire, nations, searchActive, searchDeals } from '../../lib/data';
+import type { DealText, RegFound } from '../../lib/data';
 import { LANGS, useLang, useT } from '../../lib/lang';
 import type { Found, SearchParams, Topic } from '../../lib/data';
 import { needSignIn, toggleWireLike } from '../../lib/actions';
 import type { Nation, NationLanguage, NoteLite, Wire, WireActivity } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
+import { RegisterCard } from '../../components/RegisterCard';
 import { Btn, Empty, Loading } from '../../components/ui';
 import { SearchPanel } from '../../components/SearchPanel';
 import { Register } from '../../components/Register';
@@ -27,7 +28,12 @@ import { fetchLandmarks, landmarksFor } from '../../lib/landmarks';
 import type { Landmark } from '../../lib/landmarks';
 import type { Extra } from '../../components/FeedExtras';
 
-type Row = { key: string; w: Wire; how?: string; photo?: boolean; x?: undefined; l?: undefined } | { key: string; x: Extra; w?: undefined; how?: undefined; l?: undefined } | { key: string; l: Landmark; w?: undefined; x?: undefined; how?: undefined };
+type Row = { key: string; w: Wire; how?: string; photo?: boolean; x?: undefined; l?: undefined; r?: undefined; head?: undefined }
+  | { key: string; x: Extra; w?: undefined; how?: undefined; l?: undefined; r?: undefined; head?: undefined }
+  | { key: string; l: Landmark; w?: undefined; x?: undefined; how?: undefined; r?: undefined; head?: undefined }
+  | { key: string; r: RegFound; w?: undefined; x?: undefined; how?: undefined; l?: undefined; head?: undefined }
+  | { key: string; head: string; w?: undefined; x?: undefined; how?: undefined; l?: undefined; r?: undefined };
+const REG_PAGE = 30;
 
 export default function Feed() {
   const { session, me } = useAuth();
@@ -52,6 +58,11 @@ export default function Feed() {
   const [text, setText] = useState('');
   const [found, setFound] = useState<Found[] | null>(null);
   const [regHint, setRegHint] = useState<{ q: string; n: number } | null>(null);
+  // A search by words also finds every deal in Every deal that names them, shown below the Latest news deals, with one
+  // count for both (19 Dec 2026: "So all search results, it should say found 111 deals. You should not have the line 0
+  // deals found in the latest news."). same: the Every deal rows that are Latest news deals already shown.
+  const [reg, setReg] = useState<{ q: string; rows: RegFound[]; total: number; same: string[] } | null>(null);
+  const regMore = useRef(false);
   const [regQ, setRegQ] = useState('');
   const [meaning, setMeaning] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -116,27 +127,52 @@ export default function Feed() {
   // Words and topic buttons answer at once; deals found by meaning follow a moment later.
   useEffect(() => {
     const my = ++ticket.current;
-    if (!searchActive(sp)) { setFound(null); setMeaning(false); setBusy(false); setRegHint(null); return; }
+    if (!searchActive(sp)) { setFound(null); setMeaning(false); setBusy(false); setRegHint(null); setReg(null); return; }
     setBusy(true);
     (async () => {
-      const quick = await searchDeals(sp, false);
-      if (my !== ticket.current) return;
-      setFound(quick.found);
-      // No deal in Latest news names these words: say so, and count the deals in Every deal that do.
       const q = sp.q.trim();
-      if (q.length >= 3 && !quick.found.some((f) => f.how.includes('words'))) {
-        searchRegister({ ...EMPTY_REG, q }, 0, false, 1).then((r) => { if (my === ticket.current) setRegHint({ q, n: r.total }); });
+      // Words alone (no topic buttons): Latest news and Every deal are searched together.
+      const both = q.length >= 3 && !sp.standards.length && !sp.regions.length && !sp.types.length && !sp.capital && !sp.nation_led;
+      const [quick, first] = await Promise.all([
+        searchDeals(sp, false),
+        both ? searchRegister({ ...EMPTY_REG, q }, 0, false, REG_PAGE).catch(() => null) : Promise.resolve(null),
+      ]);
+      const same = first && first.total ? await registerOverlap(q, quick.found.map((f) => f.w.id)).catch(() => [] as string[]) : [];
+      if (my !== ticket.current) return;
+      setReg(first ? { q, rows: first.rows, total: first.total, same } : null);
+      setFound(quick.found);
+      // No deal names these words, in Latest news or, when topic buttons are on, in what is shown: say so, and count
+      // the deals in Every deal that do.
+      if (q.length >= 3 && !quick.found.some((f) => f.how.includes('words')) && !(first && first.total)) {
+        if (first) setRegHint({ q, n: 0 });
+        else searchRegister({ ...EMPTY_REG, q }, 0, false, 1).then((r) => { if (my === ticket.current) setRegHint({ q, n: r.total }); });
       } else setRegHint(null);
       setMeaning(false);
       enrich(quick.found.map((f) => f.w));
-      if (sp.q.trim().length >= 3) {
+      if (q.length >= 3) {
         const deep = await searchDeals(sp, true);
         if (my !== ticket.current) return;
-        if (deep.meaning) { setFound(deep.found); setMeaning(true); enrich(deep.found.map((f) => f.w)); }
+        if (deep.meaning) {
+          // deals found by meaning may also be in Every deal: look again so each deal is shown and counted once
+          const same2 = first && first.total ? await registerOverlap(q, deep.found.map((f) => f.w.id)).catch(() => same) : [];
+          if (my !== ticket.current) return;
+          if (first) setReg((o) => (o && o.q === q ? { ...o, same: same2 } : o));
+          setFound(deep.found); setMeaning(true); enrich(deep.found.map((f) => f.w));
+        }
       }
       if (my === ticket.current) setBusy(false);
     })();
   }, [sp, enrich]);
+
+  // Further deals from Every deal, 30 at a time, as the search results are scrolled.
+  const loadMoreReg = async () => {
+    if (!reg || regMore.current || reg.rows.length >= reg.total) return;
+    regMore.current = true;
+    const my = ticket.current;
+    const next = await searchRegister({ ...EMPTY_REG, q: reg.q }, reg.rows.length, false, REG_PAGE).catch(() => null);
+    if (next && my === ticket.current) setReg((o) => (o && o.q === reg.q ? { ...o, rows: [...o.rows, ...next.rows.filter((r) => !o.rows.some((x) => x.d.id === r.d.id))] } : o));
+    regMore.current = false;
+  };
 
   const loadMore = async () => {
     if (more.current.busy || more.current.end) return;
@@ -164,7 +200,15 @@ export default function Feed() {
   // by BASE standard and nation spotlights. Search results stay deals only.
   const rows: Row[] = useMemo(() => {
     // A search shows the landmark deals it names first (19 Dec 2026: "why is there no outcome bond in the deals?"), then the deals.
-    if (found) return [...landmarksFor(lms, sp).map((l): Row => ({ key: 'l' + l.key, l })), ...found.map((f): Row => ({ key: 'f' + f.w.id, w: f.w, how: f.how }))];
+    if (found) {
+      const out: Row[] = [...landmarksFor(lms, sp).map((l): Row => ({ key: 'l' + l.key, l })), ...found.map((f): Row => ({ key: 'f' + f.w.id, w: f.w, how: f.how }))];
+      const extra = reg ? reg.rows.filter((r) => !reg.same.includes(r.d.id)) : [];
+      if (extra.length) {
+        if (found.length) out.push({ key: 'head-reg', head: 'More from Every deal' });
+        extra.forEach((r) => out.push({ key: 'r' + r.d.id, r }));
+      }
+      return out;
+    }
     const xs = buildExtras(wires, maps);
     // Landmark deals (19 Dec 2026): the instruments that changed development finance (Rhino Bond, M-Akiba, Educate
     // Girls, Ecuador's social bond, Chile's sustainability-linked bond and the rest), one after every sixth deal,
@@ -179,7 +223,9 @@ export default function Feed() {
       if ((i + 1) % 4 === 0 && xs.length) { const x = xs.shift()!; out.push({ key: 'x' + x.key, x }); }
     });
     return out;
-  }, [wires, found, maps, lms, sp]);
+  }, [wires, found, maps, lms, sp, reg]);
+  // One count for the search: the Latest news deals found, and every other deal in Every deal that names the words.
+  const shown = found ? found.length + (reg ? Math.max(0, reg.total - reg.same.length) : 0) : null;
   const titleOf = (w: Wire) => texts[w.id + ':' + lang]?.title ?? w.title;
 
   const likeWire = async (w: Wire) => {
@@ -262,7 +308,7 @@ export default function Feed() {
       data={rows}
       keyExtractor={(r) => r.key}
       contentContainerStyle={{ paddingBottom: 28 }}
-      onEndReached={found ? undefined : loadMore}
+      onEndReached={found ? loadMoreReg : loadMore}
       keyboardShouldPersistTaps="handled"
       onEndReachedThreshold={0.6}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.earth} />}
@@ -270,7 +316,7 @@ export default function Feed() {
         <View>
           {top}
           <SearchPanel sp={sp} setSp={setSp} text={text} setText={setText} signedIn={!!session} topics={topics} reloadTopics={reloadTopics}
-            count={found ? found.length : null} meaning={meaning} busy={busy} />
+            count={shown} meaning={meaning} busy={busy} />
           {regHint ? (
             <Pressable onPress={() => { setRegQ(regHint.q); setMode('all'); }} style={st.hint}>
               <Ionicons name="albums-outline" size={22} color={C.depth} />
@@ -285,7 +331,9 @@ export default function Feed() {
       ListEmptyComponent={
         found ? <Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics, or save this as a topic to hear when a deal arrives.')} /> : <Empty title={t('No deals yet')} />
       }
-      renderItem={({ item }) => item.l ? <LandmarkCard l={item.l} all={lms} maps={maps} /> : item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : (
+      renderItem={({ item }) => item.head !== undefined ? <Text style={st.regHead}>{t(item.head)}</Text> : item.r ? (
+        <RegisterCard d={item.r.d} iso2={item.r.d.nation_slug ? maps?.lang?.get(item.r.d.nation_slug)?.iso2 : undefined} />
+      ) : item.l ? <LandmarkCard l={item.l} all={lms} maps={maps} /> : item.x ? <ExtraCard x={item.x} maps={maps} titleOf={titleOf} /> : (
         <DealCard w={item.w} photo={item.photo} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} note={notes[item.w.id]} text={texts[item.w.id + ':' + lang]} act={act[item.w.id]} liked={wl.has(item.w.id)} onLike={() => likeWire(item.w)} byName={maps?.byName} lang={maps?.lang} />
       )}
     />
@@ -293,6 +341,7 @@ export default function Feed() {
 }
 
 const st = StyleSheet.create({
+  regHead: { fontFamily: F.head, fontSize: 13, letterSpacing: 1.3, textTransform: 'uppercase', color: C.goldDeep, paddingHorizontal: 14, paddingTop: 14, paddingBottom: 2 },
   hint: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 12, marginTop: 4, marginBottom: 8, padding: 14, borderRadius: 16, backgroundColor: C.gold },
   hintH: { fontFamily: F.head, fontSize: 17, color: C.depth },
   hintL: { fontFamily: F.bodySemi, fontSize: 14.5, color: C.depth, marginTop: 2 },
