@@ -349,6 +349,7 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Trade': { fr: 'Commerce', es: 'Comercio' },
   'Governance': { fr: 'Gouvernance', es: 'Gobernanza' },
   'Transport': { fr: 'Transport', es: 'Transporte' },
+  'Enablers': { fr: 'Leviers', es: 'Facilitadores' },
   'Digital': { fr: 'Numérique', es: 'Digital' },
   // The instruments, translated once and checked (the AI translation is used only for a new instrument).
   'Development bank loan': { fr: 'Prêt de banque de développement', es: 'Préstamo de banco de desarrollo' },
@@ -449,6 +450,10 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'SOURCE': { fr: 'SOURCE', es: 'FUENTE' },
   'Registers': { fr: 'Registres', es: 'Registros' },
   'Impact bonds': { fr: 'Obligations à impact', es: 'Bonos de impacto' },
+  'Impact funds': { fr: 'Fonds à impact', es: 'Fondos de impacto' },
+  'SIFEM (SECO)': { fr: 'SIFEM (SECO)', es: 'SIFEM (SECO)' },
+  'FinDev Canada': { fr: 'FinDev Canada', es: 'FinDev Canada' },
+  'World Bank': { fr: 'Banque mondiale', es: 'Banco Mundial' },
   'Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.': { fr: 'Toutes les opérations de 195 nations depuis 2006 : les registres des instruments de capital, toutes les obligations à impact, et les investissements de la SFI et de la DFC dans des entreprises privées.', es: 'Todas las operaciones de 195 naciones desde 2006: los registros de instrumentos de capital, todos los bonos de impacto, y las inversiones de la CFI y de la DFC en empresas privadas.' },
   'Every deal holds {n} deals for members. Open ›': { fr: 'Toutes les opérations : {n} opérations pour les membres. Ouvrir ›', es: 'Todas las operaciones: {n} operaciones para los miembros. Abrir ›' },
   'Every deal is open to members. Open ›': { fr: 'Toutes les opérations sont ouvertes aux membres. Ouvrir ›', es: 'Todas las operaciones están abiertas a los miembros. Abrir ›' },
