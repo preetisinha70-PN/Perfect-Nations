@@ -125,7 +125,9 @@ const WRITTEN: Landmark[] = [
     source: { label: 'Ministry of Finance of Chile', url: 'https://biblio.hacienda.cl/chile-s-sustainability-linked-bond-report/2-2022-slb-bond-issuance-and-slb-framework' },
   },  // Three more (19 Dec 2026, 5.25 pm, her request: "create at least the landmark deals of all the outcome bonds done by
   // the World Bank and others ... add the landmark deal done by Danske Bank ... when Alecta, the Swedish pension fund,
-  // bought the bonds"). The World Bank's seven outcome bonds are the Deal Notes 217 to 223 above.
+  // bought the bonds"). The World Bank's seven outcome bonds are the Deal Notes 217 to 223 above. Danske Bank's is a
+  // guaranteed social bond, not an outcome bond (her correction, 19 Dec 2026, 10.01 pm), so it does not answer a search
+  // for outcome or impact bonds.
   {
     key: 'danske-healthier-lives',
     kicker: 'Social bond with an aid-agency guarantee, 2021–2026 · Developing nations',
@@ -138,7 +140,7 @@ const WRITTEN: Landmark[] = [
     idea: 'Danske Bank, the Swiss impact manager responsAbility and Sida, Sweden’s development agency, built a US$177.5 million social bond. Sida guarantees the first 25% of any losses, so Swedish pension money could lend to companies in health care, water and sanitation, clean energy and financial inclusion.',
     roles: [
       { k: 'Who puts the money in', v: 'Alecta, Sweden’s largest pension fund (US$100 million), and Afa Försäkring' },
-      { k: 'Who backs it', v: 'Sida, Sweden’s development agency: a guarantee on the first 25% of any losses' },
+      { k: 'Who backs it', v: 'Sida, Sweden’s development agency: a first-loss guarantee on the first 25% of any losses' },
       { k: 'Who arranges it', v: 'Danske Bank, which designed the bond and placed it with investors' },
       { k: 'Where the money goes', v: 'Loans chosen and managed by responsAbility; the first to a hospital in An Giang, Vietnam' },
     ],
@@ -327,17 +329,28 @@ export function fetchLandmarks(): Promise<Landmark[]> {
 // standard or a deal type chosen must match too. Regions, public or private capital and nation-led filters leave them out.
 const fold = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // alts (19 Dec 2026): the search as the database reads it (public.search_terms): the words typed, corrected, then the
-// other names of the same thing. A landmark answers when every word of any one of them is in it.
+// other names of the same thing. The other names count only as whole phrases. A search of two words or more looks for
+// itself as a phrase first, and only when no landmark has the phrase does it fall back to every word, in any order.
+// Phrases first, because word by word "impact bond" also found "a Swiss impact manager ... a social bond": her
+// correction, 19 Dec 2026, 10.01 pm, on Danske Bank's Financing for Healthier Lives, "This one is a social bond. It's not
+// an outcome bond."
 export function landmarksFor(all: Landmark[], p: { q: string; standards: string[]; regions: string[]; types: string[]; capital: string | null; nation_led: boolean }, alts: string[] = []): Landmark[] {
   if (p.regions.length || p.capital || p.nation_led) return [];
   const wordsOf = (s: string) => fold(s).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map((w) => w.replace(/s$/, ''));
   const words = wordsOf(p.q);
-  const sets = [words, ...alts.map(wordsOf)].filter((ws) => ws.length);
   if (!words.length && !p.standards.length && !p.types.length) return [];
-  return all.filter((l) => {
+  const typed = [words, wordsOf(alts[0] ?? '')].filter((ws) => ws.length);
+  const others = alts.slice(1).map(wordsOf).filter((ws) => ws.length);
+  const phrases = [...(words.length >= 2 ? typed : []), ...others].map((ws) => ` ${ws.join(' ')} `);
+  const rows = all.map((l) => {
     const hay = fold([l.title, l.instrument, l.kicker, l.nation, l.nations.join(' '), l.idea, l.problem, l.roles.map((r) => r.v).join(' '), l.standards.join(' ')].join(' '));
-    if (p.standards.length && !l.standards.some((s) => p.standards.includes(s))) return false;
-    if (p.types.length && !p.types.some((ty) => hay.includes(fold(ty).replace(/s$/, '')))) return false;
-    return !words.length || sets.some((ws) => ws.every((w) => hay.includes(w)));
-  });
+    return { l, hay, hayWords: ` ${wordsOf(hay).join(' ')} ` };
+  }).filter(({ l, hay }) => (!p.standards.length || l.standards.some((s) => p.standards.includes(s)))
+    && (!p.types.length || p.types.some((ty) => hay.includes(fold(ty).replace(/s$/, '')))));
+  if (!words.length) return rows.map((r) => r.l);
+  const byPhrase = rows.filter((r) => phrases.some((ph) => r.hayWords.includes(ph)));
+  if (words.length >= 2 && byPhrase.length) return byPhrase.map((r) => r.l);
+  // a named idea (it has other names of another length: social impact bond, SIB) is never matched word by word
+  if (words.length >= 2 && others.some((ws) => ws.length !== words.length)) return [];
+  return rows.filter((r) => byPhrase.includes(r) || typed.some((ws) => ws.every((w) => r.hay.includes(w)))).map((r) => r.l);
 }
