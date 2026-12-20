@@ -186,7 +186,7 @@ def build_data():
             continue
         x = dict(x, product=p, stage=s)
         (closed if s == 'closed' else coming).append(x)
-        if p in ('labelled', 'swaps', 'bonds', 'disaster') and s == 'closed' and x['status'] not in rules['wall_skip_status']:
+        if p in ('labelled', 'swaps', 'bonds', 'disaster', 'sukuk') and s == 'closed' and x['status'] not in rules['wall_skip_status']:
             for y in due_years(x, rules):
                 wall.append(dict(x, due=y))
     wall.sort(key=lambda w: (w['due'], w['name_of_nation'], w['deal']))

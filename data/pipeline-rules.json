@@ -1,13 +1,25 @@
 {
   "page": "pipeline-rules",
-  "updated": "2026-12-10",
-  "about": "The rules of the PN Pipeline (Preeti Sinha, Founder, 29 Nov 2026: \"build the PN Pipeline of most interest to investment banks to earn fees and those announced by sovereigns from all the 195 open blueprints\"). A deal joins the Pipeline when it is a product an investment bank arranges, and it is coming to market when its status says it has not closed. Read by tools/build_pn_pipeline.py; kept by the Pipeline Steward. Since 3 Dec 2026 (Preeti Sinha, Founder: \"I only want deals that have a development finance aspects. ESG products. Not the general bond or treasury issuance of governments. Remove those.\"; \"Sustainable debt market\"; \"And other financings equity, impact funds, and more linked to development and esg\") the Pipeline holds development finance and ESG alone, in the products listed in \"pipeline\": GSS+ bonds and their frameworks, sustainable loans and debt-for-nature and development swaps always (\"always\"); bonds and loans only with a development bank, guarantee agency or export credit agency named in the deal or among its funders (\"with_development\", \"development\"); equity, impact funds and project finance with such an institution, or for one of the purposes in \"esg_purpose\" (\"with_development_or_purpose\"); never the deals in \"not_esg\". General government bonds and funding plans, buybacks and restructurings, and plain commercial loans are left out. And \"I want as many development financing structures as possible\": sixteen structures, from GSS+ bonds, sustainable loans and debt-for-nature swaps to guarantees and risk-sharing, results-based finance, disaster risk finance, climate and nature funds, carbon finance, equity and impact funds, project finance, credit lines and SME finance, development bank loans, grants, development programmes, IMF facilities and development bank bonds; the smallest deal kept is US$5 million. Every deal is still read against all the products, in this order, so that a funding plan that mentions a green gilt stays a funding plan and is left out. Since 10 Dec 2026 (Preeti Sinha, Founder, \"yes\"): a GSS+ Eurobond counts as a GSS+ bond, and the GSS+ bonds of private banks and companies join the refinancing wall even when no development bank is named.",
+  "updated": "2026-12-19",
+  "about": "The rules of the PN Pipeline (Preeti Sinha, Founder, 29 Nov 2026: \"build the PN Pipeline of most interest to investment banks to earn fees and those announced by sovereigns from all the 195 open blueprints\"). A deal joins the Pipeline when it is a product an investment bank arranges, and it is coming to market when its status says it has not closed. Read by tools/build_pn_pipeline.py; kept by the Pipeline Steward. Since 3 Dec 2026 (Preeti Sinha, Founder: \"I only want deals that have a development finance aspects. ESG products. Not the general bond or treasury issuance of governments. Remove those.\"; \"Sustainable debt market\"; \"And other financings equity, impact funds, and more linked to development and esg\") the Pipeline holds development finance and ESG alone, in the products listed in \"pipeline\": GSS+ bonds and their frameworks, sustainable loans and debt-for-nature and development swaps always (\"always\"); bonds and loans only with a development bank, guarantee agency or export credit agency named in the deal or among its funders (\"with_development\", \"development\"); equity, impact funds and project finance with such an institution, or for one of the purposes in \"esg_purpose\" (\"with_development_or_purpose\"); never the deals in \"not_esg\". General government bonds and funding plans, buybacks and restructurings, and plain commercial loans are left out. And \"I want as many development financing structures as possible\": sixteen structures, from GSS+ bonds, sustainable loans and debt-for-nature swaps to guarantees and risk-sharing, results-based finance, disaster risk finance, climate and nature funds, carbon finance, equity and impact funds, project finance, credit lines and SME finance, development bank loans, grants, development programmes, IMF facilities and development bank bonds; the smallest deal kept is US$5 million. Every deal is still read against all the products, in this order, so that a funding plan that mentions a green gilt stays a funding plan and is left out. Since 10 Dec 2026 (Preeti Sinha, Founder, \"yes\"): a GSS+ Eurobond counts as a GSS+ bond, and the GSS+ bonds of private banks and companies join the refinancing wall even when no development bank is named. Since 19 Dec 2026 (Preeti Sinha, President and CEO: \"Can we make the pipeline across all nations more vibrant and current?\", then \"Yes all 1 to 6\"; \"My goal is to maximize innovative financing for development structures\"): sukuk and Islamic finance and outcome funds and impact bonds have labels of their own and count always; a development bank's \"Pending Approval\" and \"Pending Signing\" mean coming to market.",
   "products": [
     {
       "key": "swaps",
       "label": "Debt-for-nature swaps",
       "short": "Debt conversions for nature, climate, resilience, health and education",
       "match": "\\b(debt[- ]for[- ][a-z]+|debt swaps?|debt conversions?)\\b"
+    },
+    {
+      "key": "outcomes",
+      "label": "Outcome funds and impact bonds",
+      "short": "Outcome funds, social and development impact bonds, outcome bonds and social outcomes contracts",
+      "match": "\\b(outcomes? funds?|outcomes? bonds?|social impact bonds?|development impact bonds?|impact bonds?|social outcomes? contracts?|SIBs?|DIBs?)\\b"
+    },
+    {
+      "key": "sukuk",
+      "label": "Sukuk and Islamic finance",
+      "short": "Sovereign, green and corporate sukuk and their frameworks, murabaha, ijara and other Islamic finance",
+      "match": "\\b(sukuk|murabaha|ijara|ijarah|istisna[a-z\u2019']*|musharaka|mudaraba|wakala|Islamic finance)\\b"
     },
     {
       "key": "labelled",
@@ -112,7 +124,7 @@
       "detail_match": "\\b(projects?|programs?|programmes?|P\\d{6}|approved|financing|facilit(y|ies)|operations?|investments?|signed)\\b"
     }
   ],
-  "exclude": "\\b(treasury bills?|T-bills?|UMOA-Titres|savings bonds?|retail bonds?|humanitarian|country partnership framework|country engagement note)\\b",
+  "exclude": "\\b(treasury bills?|T-bills?|UMOA-Titres|savings bonds?|retail bonds?|humanitarian|country partnership framework|country engagement note|issuance calendars?|borrowing (plans?|programmes?|programs?|calendars?)|funding plans?|20[0-9]{2} calendar|20[0-9]{2} borrowing)\\b",
   "coming": [
     "Pipeline",
     "Plan",
@@ -146,7 +158,9 @@
     "In contracting",
     "Investment decision",
     "Authorised",
-    "Authorized"
+    "Authorized",
+    "Pending Approval",
+    "Pending Signing"
   ],
   "coming_since": "2025-07",
   "approved_since": "2025-12",
@@ -165,6 +179,8 @@
   "short_term": "\\b(364|273|182|91)[- ]days?\\b|\\btreasury bills?\\b",
   "not_due": "(repurchas|buy[- ]?back|bought back|tender|exchange|over (US )?Treasur|UST|swap)[^·]{0,40}$",
   "pipeline": [
+    "outcomes",
+    "sukuk",
     "labelled",
     "sloans",
     "swaps",
@@ -183,6 +199,8 @@
     "bonds"
   ],
   "always": [
+    "outcomes",
+    "sukuk",
     "labelled",
     "sloans",
     "swaps",
