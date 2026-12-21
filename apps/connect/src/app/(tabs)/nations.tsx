@@ -1,7 +1,7 @@
 // Nations: every nation with a blueprint, as a page to follow.
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { C, F, NO_OUTLINE } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
@@ -19,6 +19,13 @@ export default function Nations() {
   const [list, setList] = useState<Nation[]>([]);
   const [lang, setLang] = useState<Map<string, NationLanguage>>(new Map());
   const [follows, setFollows] = useState<Set<string>>(new Set());
+  // The order of the list: the nations followed when the tab was opened come first. It is kept as it is while the
+  // member follows and unfollows, so a nation never jumps to the top under their finger and the next tap never lands
+  // on the nation that slid into its place (21 Dec 2026: one tap was following a run of nations).
+  const [pinned, setPinned] = useState<Set<string>>(new Set());
+  const followsRef = useRef(follows);
+  followsRef.current = follows;
+  const busy = useRef(new Set<string>());
   const [q, setQ] = useState('');
   const [ready, setReady] = useState(false);
 
@@ -28,24 +35,35 @@ export default function Nations() {
     setLang(n.lang);
     if (session) {
       const { data } = await supabase.from('nation_follows').select('nation_slug').eq('member_id', session.user.id);
-      setFollows(new Set((data ?? []).map((r: { nation_slug: string }) => r.nation_slug)));
+      const mine = new Set((data ?? []).map((r: { nation_slug: string }) => r.nation_slug));
+      setFollows(mine);
+      setPinned(new Set(mine));
     }
     setReady(true);
   }, [session]);
   useEffect(() => { load(); }, [load]);
+  // Coming back to the tab puts the nations followed since then at the top.
+  useFocusEffect(useCallback(() => { setPinned(new Set(followsRef.current)); }, []));
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
     const f = list.filter((n) => !s || n.name.toLowerCase().includes(s) || (n.region ?? '').toLowerCase().includes(s));
-    return [...f.filter((n) => follows.has(n.slug)), ...f.filter((n) => !follows.has(n.slug))];
-  }, [list, q, follows]);
+    return [...f.filter((n) => pinned.has(n.slug)), ...f.filter((n) => !pinned.has(n.slug))];
+  }, [list, q, pinned]);
 
   const toggle = async (slug: string) => {
     if (needSignIn(!!session)) return;
-    const on = follows.has(slug);
-    setFollows((o) => { const n = new Set(o); on ? n.delete(slug) : n.add(slug); return n; });
-    if (on) await supabase.from('nation_follows').delete().eq('member_id', session!.user.id).eq('nation_slug', slug);
-    else await supabase.from('nation_follows').insert({ member_id: session!.user.id, nation_slug: slug });
+    if (busy.current.has(slug)) return; // a second press before the first is saved does nothing
+    busy.current.add(slug);
+    const on = followsRef.current.has(slug);
+    const flip = (o: Set<string>) => { const n = new Set(o); on ? n.delete(slug) : n.add(slug); return n; };
+    setFollows(flip);
+    const { error } = on
+      ? await supabase.from('nation_follows').delete().eq('member_id', session!.user.id).eq('nation_slug', slug)
+      : await supabase.from('nation_follows').insert({ member_id: session!.user.id, nation_slug: slug });
+    // Not saved (23505: it was already followed, which is what the member wanted): show it as it was.
+    if (error && error.code !== '23505') setFollows((o) => { const n = new Set(o); on ? n.add(slug) : n.delete(slug); return n; });
+    busy.current.delete(slug);
   };
 
   if (!ready) return <Loading />;
