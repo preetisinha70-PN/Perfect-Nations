@@ -2,7 +2,7 @@ mkdir -p out; P=com.perfectnations.app
 adb install -r universal.apk
 adb shell settings put global window_animation_scale 0
 adb logcat -c
-shot(){ adb exec-out screencap -p > out/$1.png; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > out/$1.xml; echo "$1 $(adb shell pidof $P)"; }
+shot(){ adb exec-out screencap -p > out/$1.png; timeout 25 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > out/$1.xml; echo "$1 $(adb shell pidof $P)"; }
 tap(){ python3 - "$1" <<'E'
 import re,sys,subprocess
 x=open('/tmp/u.xml',encoding='utf-8',errors='replace').read(); want=sys.argv[1].lower()
@@ -15,7 +15,7 @@ if not c: print('NOT FOUND',want); sys.exit()
 b=sorted(c)[0][2]; subprocess.run(['adb','shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2)]); print('tapped',want,b)
 E
 }
-ui(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > /tmp/u.xml; }
+ui(){ timeout 25 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > /tmp/u.xml; }
 adb shell am start -W -n $(adb shell cmd package resolve-activity --brief $P | tail -1 | tr -d '\r')
 sleep 4; shot 00-opening; sleep 22; shot 01-deals
 adb shell input swipe 540 1800 540 500 400; sleep 5; shot 02-deals-scrolled
