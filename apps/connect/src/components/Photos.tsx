@@ -7,10 +7,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, F } from '../lib/theme';
 import { photoUrl } from '../lib/data';
-import type { Photo } from '../lib/types';
+import type { AssetPicture, Photo, Post } from '../lib/types';
 
 export const visiblePhotos = (photos: Photo[] | undefined, mine: boolean) =>
   (photos ?? []).filter((p) => (p.ai_status === 'ok' && !p.is_hidden) || (mine && p.ai_status === 'pending')).sort((a, b) => a.position - b.position);
+
+// The pictures of a nation's assets on a Question of the Day, as photos: the asset asked about comes first.
+export const assetPhotos = (pictures: AssetPicture[] | null | undefined): Photo[] =>
+  (pictures ?? []).map((a, k) => ({ id: `asset-${k}-${a.url}`, path: a.url, width: 768, height: 576, position: k, ai_status: 'ok', is_hidden: false, caption: `${a.name} · ${a.nation}`, alt: a.alt }));
+
+// Everything pictured in a post: the asset pictures, then the member's own photos the reader may see.
+export const postPhotos = (p: Pick<Post, 'pictures' | 'photos'>, mine: boolean) => [...assetPhotos(p.pictures), ...visiblePhotos(p.photos, mine)];
 
 // Instagram's range: from a little taller than square (4:5) to wide (1.91:1).
 const ratioOf = (p?: Photo) => {
@@ -66,7 +73,13 @@ export function PostPhotos({ photos }: { photos: Photo[] }) {
 function Shot({ p, width, height }: { p: Photo; width: number; height: number }) {
   return (
     <View style={{ width, height, backgroundColor: C.ivory }}>
-      <Image source={{ uri: photoUrl(p.path) }} style={{ width, height }} contentFit="cover" transition={150} accessibilityLabel="Photo in the post" />
+      <Image source={{ uri: photoUrl(p.path) }} style={{ width, height }} contentFit="cover" transition={150} accessibilityLabel={p.alt ?? 'Photo in the post'} />
+      {p.caption ? (
+        <View style={st.cap} pointerEvents="none">
+          <Text style={st.capT} numberOfLines={1}>{p.caption}</Text>
+          <Text style={st.capC}>Image: Perfect Nations</Text>
+        </View>
+      ) : null}
       {p.ai_status === 'pending' ? (
         <View style={st.wait}>
           <Ionicons name="shield-checkmark-outline" size={15} color={C.paper} />
@@ -132,6 +145,9 @@ const st = StyleSheet.create({
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 5, paddingTop: 8 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(11,61,69,0.25)' },
   dotOn: { backgroundColor: C.earth, width: 8 },
+  cap: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(8,42,48,0.72)' },
+  capT: { flexShrink: 1, fontFamily: F.head, fontSize: 15, letterSpacing: 0.4, color: C.gold },
+  capC: { fontFamily: F.body, fontSize: 11.5, color: C.paper },
   wait: { position: 'absolute', left: 8, right: 8, bottom: 8, flexDirection: 'row', alignItems: 'center', gap: 6, padding: 8, borderRadius: 10, backgroundColor: 'rgba(8,42,48,0.78)' },
   waitT: { flex: 1, fontFamily: F.bodySemi, fontSize: 12.5, color: C.paper },
   close: { position: 'absolute', left: 14, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },

@@ -16,7 +16,7 @@ import { setReaction, setSaved } from '../lib/data';
 import { nationsIn } from '../lib/rich';
 import { useNationPop } from './NationPop';
 import { Poll } from './Poll';
-import { PostPhotos, visiblePhotos } from './Photos';
+import { PostPhotos, postPhotos } from './Photos';
 import { ReactButton, ReactionSummary } from './Reactions';
 
 type Props = { p: Post; meId?: string; isAdmin?: boolean; liked?: boolean; onLike?: () => void; bySlug?: Map<string, Nation>; onGone?: () => void; full?: boolean };
@@ -34,7 +34,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
   const a = p.author;
   const comments = p.comments?.[0]?.count ?? 0;
   const isMine = meId === p.author_id;
-  const photos = visiblePhotos(p.photos, isMine);
+  const photos = postPhotos(p, isMine);
   const quick = !!p.repost_of && !p.body && !photos.length; // a repost with no words of its own
   const target = quick && p.original ? p.original : p; // what a repost of this card applies to
 
@@ -180,7 +180,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
 
 // The post being reposted, inside the card: its author, words and photos.
 export function Original({ o, meId, flat }: { o: Post; meId?: string; flat?: boolean }) {
-  const photos = visiblePhotos(o.photos, meId === o.author_id);
+  const photos = postPhotos(o, meId === o.author_id);
   return (
     <Pressable onPress={() => router.push(`/post/${o.id}`)} style={flat ? st.origFlat : st.orig}>
       <View style={[st.head, { paddingTop: 10 }]}>

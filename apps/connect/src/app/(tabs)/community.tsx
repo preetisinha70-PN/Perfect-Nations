@@ -15,7 +15,7 @@ import { myConnections } from '../../lib/people';
 import { togglePostLike } from '../../lib/actions';
 import type { Nation, Post } from '../../lib/types';
 import { PostCard } from '../../components/PostCard';
-import { visiblePhotos } from '../../components/Photos';
+import { assetPhotos, PostPhotos, visiblePhotos } from '../../components/Photos';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
 import { fetchNextEvent, type EventCardData } from '../../lib/events';
 import { NextEvent } from '../../components/EventBits';
@@ -196,6 +196,7 @@ function QuestionOfDay({ q }: { q: Post }) {
         <Ionicons name="sunny" size={16} color={C.gold} />
         <Text style={st.qK}>Question of the Day · {dayText(q.featured_on)}</Text>
       </View>
+      {q.pictures?.length ? <PostPhotos photos={assetPhotos(q.pictures)} /> : null}
       <Text style={st.qT}>{q.body_en && q.lang && q.lang !== 'en' ? q.body_en : q.body}</Text>
       <View style={st.qFoot}>
         <Text style={st.qN}>{answers ? `${answers} ${answers === 1 ? 'answer' : 'answers'} so far` : 'Be the first to answer'}</Text>

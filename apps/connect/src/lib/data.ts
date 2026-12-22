@@ -5,8 +5,8 @@ import type { DealNote, DealTalk, Nation, NationLanguage, NoteLite, Photo, PollR
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer, is_founding, is_verified_official';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
 
-// The address of a photo in the post-photos bucket.
-export const photoUrl = (path: string) => supabase.storage.from('post-photos').getPublicUrl(path).data.publicUrl;
+// The address of a photo in the post-photos bucket. A picture of a nation's asset already has its full address.
+export const photoUrl = (path: string) => path.startsWith('https://perfectnations.com/') ? path : supabase.storage.from('post-photos').getPublicUrl(path).data.publicUrl;
 
 // A member's photos for the grid on their profile (only photos that passed the check, unless they are yours).
 export async function fetchMemberPhotos(memberId: string, mine = false) {

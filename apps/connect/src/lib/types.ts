@@ -81,6 +81,8 @@ export type Post = {
   mentions?: string[];
   featured?: string | null;
   featured_on?: string | null;
+  // Pictures of a nation's assets on a Question of the Day (22 Dec 2026), from the nation's blueprint.
+  pictures?: AssetPicture[] | null;
   // Added by withExtras: reaction counts, the reader's own reaction, the post it reposts, and how often it was reposted.
   reactions?: Record<string, number>;
   my_reaction?: string | null;
@@ -102,7 +104,9 @@ export type PollResult = {
 export type Story = { id: string; author_id: string; path: string; width: number | null; height: number | null; caption: string; ai_status: string; is_hidden: boolean; created_at: string; expires_at: string; author: MemberLite | null };
 
 // A photo in a post. Shown to others only once the AI check has passed (ai_status 'ok').
-export type Photo = { id: string; post_id?: string; path: string; width: number | null; height: number | null; position: number; ai_status: string; is_hidden: boolean };
+export type Photo = { id: string; post_id?: string; path: string; width: number | null; height: number | null; position: number; ai_status: string; is_hidden: boolean; caption?: string; alt?: string };
+// One of a nation's assets, pictured on its blueprint: the asset's name, the nation, and what the picture shows.
+export type AssetPicture = { url: string; name: string; nation: string; alt: string };
 
 export type Nation = {
   slug: string;
