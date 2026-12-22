@@ -3,10 +3,11 @@
   "name": "Tennessee",
   "abbr": "TN",
   "fips": "47",
-  "version": "1.2",
-  "updated": "2026-12-11",
+  "version": "1.3",
+  "updated": "2026-12-22",
   "about": "The blueprint of Tennessee (perfectstates.com/tennessee/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/tennessee/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.3: the Daily Steward, 22 Dec 2026: the people figure moves to the Census Bureau’s Vintage 2026 population estimates (1 July 2026, released 17 December 2026), from Vintage 2025 (1 July 2025).",
     "v1.2: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.0: Perfect Tennessee, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed.",
     "v1.1: the Daily Steward, 7 Dec 2026: the Tennessee Consolidated Retirement System $74.9bn (30 June 2025) to $83.4bn (30 June 2026; Tennessee Treasury, 13 October 2026), with the fiscal 2026 return of 14.18%."
@@ -66,7 +67,7 @@
         "figure": "computed:people",
         "money": false,
         "name": "The people",
-        "line": "Tennesseans on 1 July 2025: the asset every other asset serves.",
+        "line": "Tennesseans on 1 July 2026: the asset every other asset serves.",
         "src": "pop"
       }
     ]
@@ -246,9 +247,9 @@
       "short": "BEA, 2025"
     },
     "pop": {
-      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "label": "U.S. Census Bureau, Vintage 2026 population estimates, 1 July 2026",
       "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
-      "short": "Census Bureau, 2025"
+      "short": "Census Bureau, 2026"
     },
     "acs_pov": {
       "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",

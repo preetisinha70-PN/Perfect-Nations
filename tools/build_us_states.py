@@ -22,7 +22,7 @@ a key pn-us-<slug> (for example pn-us-texas) turns that state bright gold on the
 links it to the url given in the manifest.
 
 Sources (the downloads and their addresses are listed in data/us/raw/README.md):
-  Population  U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025 (NST-EST2025-ALLDATA.csv)
+  Population  U.S. Census Bureau, Vintage 2026 population estimates, 1 July 2026 (NST-EST2026-ALLDATA.csv)
   GDP         U.S. Bureau of Economic Analysis, SAGDP1, current-dollar GDP, 2025 (last updated 30 Sep 2026)
   Poverty     U.S. Census Bureau, American Community Survey 2025 1-year, table B17001 (E001 universe,
               E002 income in the past 12 months below poverty level)
@@ -62,8 +62,8 @@ REGIONS = [('1', 'northeast', 'Northeast'), ('2', 'midwest', 'Midwest'), ('3', '
 
 SOURCES = {
     'population': {
-        'label': 'U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025',
-        'short': 'Census Bureau, 2025',
+        'label': 'U.S. Census Bureau, Vintage 2026 population estimates, 1 July 2026',
+        'short': 'Census Bureau, 2026',
         'url': 'https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html',
     },
     'gdp': {
@@ -90,13 +90,13 @@ def slug_of(name):
 
 # ----------------------------------------------------------------------------------------------- data
 def read_population():
-    rows = list(csv.DictReader(open(RAW / 'NST-EST2025-ALLDATA.csv', encoding='latin-1')))
+    rows = list(csv.DictReader(open(RAW / 'NST-EST2026-ALLDATA.csv', encoding='latin-1')))
     out, us = {}, None
     for r in rows:
         if r['SUMLEV'] == '010':
-            us = int(r['POPESTIMATE2025'])
+            us = int(r['POPESTIMATE2026'])
         elif r['SUMLEV'] == '040' and r['STATE'] in ABBR:
-            out[r['STATE']] = (r['NAME'], r['REGION'], int(r['POPESTIMATE2025']))
+            out[r['STATE']] = (r['NAME'], r['REGION'], int(r['POPESTIMATE2026']))
     return out, us
 
 
@@ -453,7 +453,7 @@ v1.0: the section for the 50 states of the United States, where state blueprints
 Steward-General, 10 Nov 2026). Bands: 01 the golden map of the 50 states (Earthrise, the hero stays deep for
 the map), with region tabs and a card for each state; 02 every state in one line (ivory): GDP, people and
 the share below the poverty line, sortable, searchable; 03 how a state blueprint works (paper); the gold
-line; 04 the close (ivory). Figures: Census Bureau (population, Vintage 2025; poverty, ACS 2025) and BEA
+line; 04 the close (ivory). Figures: Census Bureau (population, Vintage 2026; poverty, ACS 2025) and BEA
 (GDP 2025). A state turns bright gold when a pn-us-[slug] key is merged into pages/manifest.json.
 =========================================================================== -->
 ''' % (VERSION, today)

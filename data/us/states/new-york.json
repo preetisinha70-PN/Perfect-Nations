@@ -3,8 +3,8 @@
   "name": "New York",
   "abbr": "NY",
   "fips": "36",
-  "version": "1.7",
-  "updated": "2026-12-11",
+  "version": "1.8",
+  "updated": "2026-12-22",
   "about": "The blueprint of New York State (perfectnations.com/perfect-states/new-york/). Words and the figures found on official pages are written here, each with its source id; the Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from the official files in data/us/raw/new-york/ and data/us-states.json. No figure is estimated.",
   "hero": {
     "eyebrow": "Perfect New York · Perfect States",
@@ -68,7 +68,7 @@
         "figure": "computed:people",
         "money": false,
         "name": "The people",
-        "line": "New Yorkers on 1 July 2025: the asset every other asset serves.",
+        "line": "New Yorkers on 1 July 2026: the asset every other asset serves.",
         "src": "pop"
       }
     ]
@@ -218,6 +218,7 @@
     ]
   },
   "notes": [
+    "v1.8: the Daily Steward, 22 Dec 2026: the people figure moves to the Census Bureau’s Vintage 2026 population estimates (1 July 2026, released 17 December 2026), from Vintage 2025 (1 July 2025).",
     "v1.7: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.4: the blueprint moves to its own website, perfectstates.com/new-york/ (Preeti Sinha, Founder, 2 Dec 2026: “We are now going to move the state files over to perfectstates.com”); the old address on perfectnations.com answers with a 301.",
     "v1.3: the blueprint stands under two flags: the flag of the United States and the flag of the State in the hero, a Symbols band (bird, flower, tree, motto or nickname, each from the State’s own record) and a financing wire of the State’s latest bonds, ratings and grants, each linked to its source (Preeti Sinha, Founder, 2 Dec 2026: “Can the ticker tape have top news of the state? Financing.”).",
@@ -257,9 +258,9 @@
       "short": "BEA, 2025"
     },
     "pop": {
-      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "label": "U.S. Census Bureau, Vintage 2026 population estimates, 1 July 2026",
       "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
-      "short": "Census Bureau, 2025"
+      "short": "Census Bureau, 2026"
     },
     "acs_pov": {
       "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
