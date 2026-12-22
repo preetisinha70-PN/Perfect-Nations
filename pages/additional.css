@@ -1704,7 +1704,7 @@ body.buddypress .pn-app-get{bottom: calc(76px + env(safe-area-inset-bottom));}
 .pn-my-x,
 .pn-my-saved button{text-transform: none !important; letter-spacing: normal !important;}
 .pn-my-q::placeholder{color: #4A585C !important; opacity: 1;}
-/* Follow and Save for offline, on every blueprint */
+/* Follow and Save as PDF, on every blueprint */
 .pn-bp-actions{position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 99970; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
   font-family: var(--pn-font-body, "Barlow Semi Condensed", Arial, sans-serif);}
 .pn-bp-actions button{display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.20.0
+ * Version:           1.21.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -196,6 +196,10 @@
  *      The platform (League Tables, Funder Profiles, Innovator Profiles, Op-Eds, Capital Architecture, Sovereign
  *      Assets, Perfect Capita, Art of Nations), then one row of small links (Home, Search, About, Contact). The Store
  *      leaves More while the Art of Nations store is offline.
+ * 27. v1.21 (22 Dec 2026, Preeti Sinha, President and CEO: "I would like the file to be saved as a PDF on the device or in
+ *     a folder of their choosing, like Google Drive"): on every blueprint, Save as PDF takes the place of Save for offline.
+ *     The PDF is made in the reader's browser by assets/app/blueprint-pdf.js, read from the repository on the first tap.
+ *     Blueprints saved for offline reading before v1.21 still open offline and are still listed on My nations.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -204,7 +208,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.20.0';
+	const VERSION  = '1.21.0';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -4414,7 +4418,7 @@ JS;
 		if ( '' !== $slug ) {
 			$name = $this->nations()[ $slug ];
 			$o   .= '<div class="pn-bp-actions" data-slug="' . esc_attr( $slug ) . '" data-name="' . esc_attr( $name ) . '"><button type="button" class="pn-bp-follow" aria-pressed="false"><span class="pn-bp-star" aria-hidden="true">&#9734;</span><span class="pn-bp-label">Follow ' . esc_html( $name ) . '</span></button>'
-				. '<button type="button" class="pn-bp-save" hidden><span aria-hidden="true">&#8595;</span><span class="pn-bp-label">Save for offline</span></button></div>';
+				. '<button type="button" class="pn-bp-save"><span aria-hidden="true">&#8595;</span><span class="pn-bp-label">Save as PDF</span></button></div>';
 		}
 		$v   = ( $my || '' !== $slug ) ? $this->vapid() : null;
 		$cfg = array(
@@ -4427,6 +4431,7 @@ JS;
 			'data'      => array( 'https://raw.githubusercontent.com/' . PN_Live_Pages::REPO . '/' . PN_Live_Pages::BRANCH . '/data/', 'https://cdn.jsdelivr.net/gh/' . PN_Live_Pages::REPO . '@' . PN_Live_Pages::BRANCH . '/data/' ),
 			'nations'   => ( $my || '' !== $slug ) ? $this->nations() : null,
 			'home'      => home_url( '/' ),
+			'pdf'       => self::CDN . 'blueprint-pdf.js',
 		);
 		$o .= '<script id="pn-app-cfg" type="application/json">' . wp_json_encode( $cfg, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 		$o .= '<script id="pn-app">' . $this->script() . ( $my ? $this->my_script() : '' ) . '</script>';
@@ -4460,16 +4465,16 @@ var app=(w.matchMedia&&w.matchMedia('(display-mode: standalone)').matches)||navi
 var mb=d.querySelector('.pn-app-more'),sh=d.getElementById('pn-app-sheet');function tog(o){if(!sh)return;sh.hidden=!o;if(mb)mb.setAttribute('aria-expanded',o?'true':'false');}
 if(mb)mb.addEventListener('click',function(){tog(sh.hidden);});if(sh){sh.addEventListener('click',function(e){if(e.target===sh||e.target.classList.contains('pn-app-sheet__close'))tog(false);});}
 d.addEventListener('keydown',function(e){if(e.key==='Escape')tog(false);});
-/* Follow and Save on a blueprint */
+/* Follow and Save as PDF on a blueprint */
 var ba=d.querySelector('.pn-bp-actions');
 if(ba){var slug=ba.getAttribute('data-slug'),name=ba.getAttribute('data-name'),fb=ba.querySelector('.pn-bp-follow'),sb=ba.querySelector('.pn-bp-save');
- function paint(){var on=C.follows().indexOf(slug)>=0;fb.setAttribute('aria-pressed',on?'true':'false');fb.querySelector('.pn-bp-star').innerHTML=on?'&#9733;':'&#9734;';fb.querySelector('.pn-bp-label').textContent=on?'Following '+name:'Follow '+name;
-  var sv=C.saved().some(function(x){return x.slug===slug;});sb.querySelector('.pn-bp-label').textContent=sv?'Saved for offline':'Save for offline';sb.classList.toggle('is-on',sv);}
+ function paint(){var on=C.follows().indexOf(slug)>=0;fb.setAttribute('aria-pressed',on?'true':'false');fb.querySelector('.pn-bp-star').innerHTML=on?'&#9733;':'&#9734;';fb.querySelector('.pn-bp-label').textContent=on?'Following '+name:'Follow '+name;}
  fb.addEventListener('click',function(){var l=C.follows().slice(),i=l.indexOf(slug);if(i>=0)l.splice(i,1);else l.push(slug);C.setFollows(l);paint();});
- if('serviceWorker' in navigator&&'caches' in w){sb.hidden=false;
-  sb.addEventListener('click',function(){navigator.serviceWorker.ready.then(function(reg){var a=[];try{a=performance.getEntriesByType('resource').map(function(e){return e.name;}).filter(function(u){return /^https?:/.test(u)&&!/rest_route|wp-json|admin-ajax|pn-sw\.js|google-analytics|googletagmanager|doubleclick|pixel|stats\.wp\.com/.test(u);});}catch(e){}
-   sb.querySelector('.pn-bp-label').textContent='Saving\u2026';reg.active&&reg.active.postMessage({type:'save',url:location.href,assets:a});});});
-  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='saved'){var l=C.saved().filter(function(x){return x.slug!==slug;});l.unshift({slug:slug,name:name,url:location.pathname,at:Date.now()});put('pn-saved',l.slice(0,30));paint();}});}
+ var sl=sb.querySelector('.pn-bp-label');
+ sb.addEventListener('click',function(){if(sb.disabled)return;
+  function go(){sb.disabled=false;sl.textContent='Save as PDF';w.PNBlueprintPDF.open({slug:slug,name:name});}
+  if(w.PNBlueprintPDF){go();return;}sb.disabled=true;sl.textContent='Opening\u2026';
+  var j=d.createElement('script');j.src=C.pdf;j.onload=go;j.onerror=function(){j.remove();sb.disabled=false;sl.textContent='No connection. Try again';};d.head.appendChild(j);});
  paint();}
 /* the offer of the app, on a phone browser, from the second page of a visit */
 if(app)return;var g=d.querySelector('.pn-app-get');if(!g||!w.matchMedia||!w.matchMedia('(max-width: 820px)').matches)return;
