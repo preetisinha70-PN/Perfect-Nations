@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import us_extras  # noqa: E402
+import audit_state_wire  # noqa: E402
 
 PAGES = ROOT / 'pages'
 OUT = ROOT / 'sites' / 'perfectstates'
@@ -883,6 +884,7 @@ def statehouse_wire(states):
     flags = us_extras.symbols()['states']
     counts = {}
     rows, month = [], None
+    done = audit_state_wire.checks()
     for it in items:
         g = wire_group(it['type'])
         counts[g] = counts.get(g, 0) + 1
@@ -899,16 +901,21 @@ def statehouse_wire(states):
         state = ('<a class="psw-s" href="/%s/">%s%s</a>' % (it['slug'], flag, name)) if it['slug'] in open_slugs \
             else '<span class="psw-s">%s%s</span>' % (flag, name)
         sig = ' <span class="psw-sig">%s</span>' % ent(it['signal']) if it.get('signal') else ''
+        also = ' and <a href="%s">%s</a>' % (ent(it['url2']), ent(it['source2'])) if it.get('url2') else ''
+        # the verified mark: only on an item that passed its second reading and has not changed since
+        on = audit_state_wire.verified_on(it, done)
+        mark = ('<img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States '
+                'against its source, %s" width="46" height="46" loading="lazy" decoding="async">' % us_extras.when(on)) if on else ''
         rows.append('''<li class="psw-i" data-g="%s">
-  <p class="psw-d"><time datetime="%s">%s</time></p>
+  <p class="psw-d"><time datetime="%s">%s</time></p>%s
   <div class="psw-b">
     <p class="psw-top">%s<span class="psw-k">%s</span>%s</p>
     <p class="psw-f">%s</p>
     <p class="psw-t">%s</p>
-    <p class="psw-src">Source: <a href="%s">%s</a></p>
+    <p class="psw-src">Source: <a href="%s">%s</a>%s</p>
   </div>
-</li>''' % (g, it['date'], us_extras.when(it['date']), state, ent(it['type']), sig, ent(it['figure']), ent(it['line']),
-             ent(it['url']), ent(it['source'])))
+</li>''' % (g, it['date'], us_extras.when(it['date']), mark, state, ent(it['type']), sig, ent(it['figure']), ent(it['line']),
+             ent(it['url']), ent(it['source']), also))
     if month is not None:
         rows.append('</ol>')
     n_states = len(set(it['slug'] for it in items))
@@ -933,8 +940,10 @@ def statehouse_wire(states):
 .psw-m{ margin:26px 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.82rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#B31942; }
 .psw-l{ margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .psw-l[hidden],.psw-m[hidden]{ display:none; }
-.psw-i{ display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; background:#fff; border-radius:14px; border-top:3px solid #0A3161; box-shadow:0 1px 0 rgba(10,49,97,.12); }
+.psw-i{ position:relative; display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; background:#fff; border-radius:14px; border-top:3px solid #0A3161; box-shadow:0 1px 0 rgba(10,49,97,.12); }
 .psw-i[hidden]{ display:none; }
+.psw-v{ position:absolute; top:12px; right:14px; width:46px; height:46px; }
+.psw-d,.psw-top{ padding-right:56px; }
 .psw-d{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#B31942; }
 .psw-b{ display:flex; flex-direction:column; flex:1; }
 .psw-src{ margin-top:auto !important; padding-top:10px; }
@@ -949,6 +958,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 .psw-t{ margin-top:6px !important; font-size:1.08rem; line-height:1.45; color:#0E1B2E; }
 .psw-src{ font-size:.88rem; color:#3B475A; }
 .psw-src a{ color:#1B4F8F; }
+.psw-note img{ float:left; margin:2px 14px 6px 0; }
 .psw-note{ margin:34px 0 0; padding:18px 20px; border-left:4px solid #B31942; background:#fff; border-radius:8px; font-size:1rem; line-height:1.55; color:#3B475A; }
 @media (max-width:760px){
   .psw-cs{ top:56px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
@@ -974,7 +984,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 <section class="psw" aria-label="The Statehouse Wire">
   <div class="psw-cs" role="group" aria-label="Show">%s</div>
   %s
-  <p class="psw-note">Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the BASE standards, is on its blueprint.</p>
+  <p class="psw-note"><img src="/assets/ps-verified.svg" alt="" width="46" height="46" loading="lazy" decoding="async">The shield inside the fifty stars marks a story that Perfect States has read a second time against its source. Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the BASE standards, is on its blueprint.</p>
 </section>
 <script>(function(){
   var chips = document.querySelectorAll('.psw-c');
@@ -1046,6 +1056,7 @@ def main():
     write('favicon.svg', LOGO)
     write('assets/ps-logo.svg', LOGO)
     write('assets/ps-mark.svg', MARK)
+    write('assets/ps-verified.svg', (ROOT / 'tools' / 'perfect_states_verified.svg').read_text(encoding='utf-8'))
     write('assets/ps-flag.svg', (ROOT / 'tools' / 'perfect_states_flag.svg').read_text(encoding='utf-8'))
     write('.htaccess', '''# perfectstates.com (built by tools/build_perfect_states_site.py; never edit by hand)
 Options -Indexes

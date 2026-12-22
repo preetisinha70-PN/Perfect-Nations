@@ -375,8 +375,10 @@ main .ps-creed h2{ margin:0 auto; text-align:center; font-size:clamp(2rem,4vw,3.
 .psw-m{ margin:26px 0 8px; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.82rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#B31942; }
 .psw-l{ margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .psw-l[hidden],.psw-m[hidden]{ display:none; }
-.psw-i{ display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; background:#fff; border-radius:14px; border-top:3px solid #0A3161; box-shadow:0 1px 0 rgba(10,49,97,.12); }
+.psw-i{ position:relative; display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; background:#fff; border-radius:14px; border-top:3px solid #0A3161; box-shadow:0 1px 0 rgba(10,49,97,.12); }
 .psw-i[hidden]{ display:none; }
+.psw-v{ position:absolute; top:12px; right:14px; width:46px; height:46px; }
+.psw-d,.psw-top{ padding-right:56px; }
 .psw-d{ margin:0; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#B31942; }
 .psw-b{ display:flex; flex-direction:column; flex:1; }
 .psw-src{ margin-top:auto !important; padding-top:10px; }
@@ -391,6 +393,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 .psw-t{ margin-top:6px !important; font-size:1.08rem; line-height:1.45; color:#0E1B2E; }
 .psw-src{ font-size:.88rem; color:#3B475A; }
 .psw-src a{ color:#1B4F8F; }
+.psw-note img{ float:left; margin:2px 14px 6px 0; }
 .psw-note{ margin:34px 0 0; padding:18px 20px; border-left:4px solid #B31942; background:#fff; border-radius:8px; font-size:1rem; line-height:1.55; color:#3B475A; }
 @media (max-width:760px){
   .psw-cs{ top:56px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
@@ -417,7 +420,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   <div class="psw-cs" role="group" aria-label="Show"><button type="button" class="psw-c is-on" data-g="">All <b>73</b></button><button type="button" class="psw-c" data-g="bonds">Bonds <b>33</b></button><button type="button" class="psw-c" data-g="ratings">Ratings <b>15</b></button><button type="button" class="psw-c" data-g="funds">Grants and funds <b>23</b></button><button type="button" class="psw-c" data-g="budgets">Budgets <b>2</b></button></div>
   <h2 class="psw-m" data-m="2026-12">December 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-18">18 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-18">18 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="30" height="20" loading="lazy" decoding="async">California</a><span class="psw-k">State grants</span></p>
     <p class="psw-f">US$746.6m</p>
@@ -426,7 +429,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-17">17 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-17">17 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/michigan/"><img src="https://flagcdn.com/us-mi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Michigan</a><span class="psw-k">Housing tax credits</span></p>
     <p class="psw-f">US$14.4m</p>
@@ -435,16 +438,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-10">10 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-10">10 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/west-virginia/"><img src="https://flagcdn.com/us-wv.svg" alt="" width="30" height="20" loading="lazy" decoding="async">West Virginia</a><span class="psw-k">State funding</span></p>
     <p class="psw-f">US$1.5m</p>
-    <p class="psw-t">From the Governor&#8217;s contingency fund to feed families through Christmas and into the new year: $900,000 for Mountaineer Food Bank and $600,000 for Facing Hunger Foodbank</p>
+    <p class="psw-t">The Governor&#8217;s holiday food aid, through Christmas and into the new year: $900,000 from the contingency fund for Mountaineer Food Bank and $600,000 for Facing Hunger Foodbank</p>
     <p class="psw-src">Source: <a href="https://governor.wv.gov/article/governor-morrisey-announces-900000-mountaineer-food-bank-help-feed-west-virginia-families">Office of the Governor of West Virginia</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-09">9 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-09">9 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Massachusetts</a><span class="psw-k">State loans and grants</span></p>
     <p class="psw-f">US$44.7m</p>
@@ -453,7 +456,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-08">8 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-08">8 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">Housing investment</span></p>
     <p class="psw-f">US$269m</p>
@@ -462,7 +465,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-08">8 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-08">8 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-jersey/"><img src="https://flagcdn.com/us-nj.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Jersey</a><span class="psw-k">State funding</span></p>
     <p class="psw-f">US$5m</p>
@@ -471,7 +474,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-12-07">7 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-07">7 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">Special tax obligation bonds</span></p>
     <p class="psw-f">US$1.2bn</p>
@@ -480,7 +483,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-03">3 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-03">3 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/texas/"><img src="https://flagcdn.com/us-tx.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Texas</a><span class="psw-k">State grants</span></p>
     <p class="psw-f">US$579.9m</p>
@@ -489,7 +492,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-12-02">2 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-02">2 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">State grants</span></p>
     <p class="psw-f">US$45.9m</p>
@@ -498,10 +501,10 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-12-01">1 Dec 2026</time></p>
+  <p class="psw-d"><time datetime="2026-12-01">1 Dec 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Carolina</a><span class="psw-k">Revenue bonds</span></p>
-    <p class="psw-f">US$8.3m</p>
+    <p class="psw-f">Up to US$8.3m</p>
     <p class="psw-t">Bonds approved for 85 affordable homes in Mecklenburg County</p>
     <p class="psw-src">Source: <a href="https://www.nctreasurer.gov/news/press-releases/2026/12/01/lgc-approves-financing-affordable-housing-technology-and-municipal-equipment">North Carolina Department of State Treasurer</a></p>
   </div>
@@ -509,16 +512,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-11">November 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-11-30">30 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-30">30 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
-    <p class="psw-top"><a class="psw-s" href="/west-virginia/"><img src="https://flagcdn.com/us-wv.svg" alt="" width="30" height="20" loading="lazy" decoding="async">West Virginia</a><span class="psw-k">State grants</span></p>
+    <p class="psw-top"><a class="psw-s" href="/west-virginia/"><img src="https://flagcdn.com/us-wv.svg" alt="" width="30" height="20" loading="lazy" decoding="async">West Virginia</a><span class="psw-k">Water projects</span></p>
     <p class="psw-f">US$8.3m</p>
     <p class="psw-t">Water projects in Clay County as a statewide water and wastewater dashboard opens</p>
     <p class="psw-src">Source: <a href="https://governor.wv.gov/article/governor-morrisey-unveils-statewide-water-and-wastewater-dashboard-announces-nearly-83">Office of the Governor of West Virginia</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-11-30">30 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-30">30 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="30" height="20" loading="lazy" decoding="async">California</a><span class="psw-k">State grants</span></p>
     <p class="psw-f">US$56m</p>
@@ -527,7 +530,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-11-25">25 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-25">25 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/west-virginia/"><img src="https://flagcdn.com/us-wv.svg" alt="" width="30" height="20" loading="lazy" decoding="async">West Virginia</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AA</p>
@@ -536,7 +539,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-11-23">23 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-23">23 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/tennessee/"><img src="https://flagcdn.com/us-tn.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Tennessee</a><span class="psw-k">State loans</span></p>
     <p class="psw-f">US$38.4m</p>
@@ -545,7 +548,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="budgets">
-  <p class="psw-d"><time datetime="2026-11-19">19 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-19">19 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/south-carolina/"><img src="https://flagcdn.com/us-sc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">South Carolina</a><span class="psw-k">Budget surplus</span></p>
     <p class="psw-f">US$574.6m</p>
@@ -554,7 +557,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-11-18">18 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-18">18 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/arkansas/"><img src="https://flagcdn.com/us-ar.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arkansas</a><span class="psw-k">State loans and grants</span></p>
     <p class="psw-f">US$261.1m</p>
@@ -563,7 +566,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-11-09">9 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-09">9 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/kansas/"><img src="https://flagcdn.com/us-ks.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Kansas</a><span class="psw-k">Federal grant</span></p>
     <p class="psw-f">US$225.9m</p>
@@ -572,7 +575,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-11-09">9 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-09">9 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/north-dakota/"><img src="https://flagcdn.com/us-nd.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Dakota</a><span class="psw-k">Trust distributions</span> <span class="psw-sig">Record</span></p>
     <p class="psw-f">US$762m</p>
@@ -581,7 +584,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-11-04">4 Nov 2026</time></p>
+  <p class="psw-d"><time datetime="2026-11-04">4 Nov 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Carolina</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">Aaa</p>
@@ -592,16 +595,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-10">October 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Hawaii</a><span class="psw-k">Federal grant</span></p>
     <p class="psw-f">US$7.45m</p>
-    <p class="psw-t">Federal rental help for homes for people with disabilities, the largest award in the program</p>
+    <p class="psw-t">Federal rental help for homes for people with disabilities, the largest award of this round</p>
     <p class="psw-src">Source: <a href="https://governor.hawaii.gov/newsroom/news-release-hhfdc-awarded-7-45-million-grant-to-support-housing-opportunities-for-individuals-with-disabilities/">Hawaii Housing Finance and Development Corporation</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/north-carolina/"><img src="https://flagcdn.com/us-nc.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Carolina</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AAA</p>
@@ -610,7 +613,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">State grants</span></p>
     <p class="psw-f">US$249m</p>
@@ -619,7 +622,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-30">30 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">Housing bonds</span></p>
     <p class="psw-f">US$872m</p>
@@ -628,7 +631,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-10-27">27 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-27">27 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-mexico/"><img src="https://flagcdn.com/us-nm.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Mexico</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AAA</p>
@@ -637,7 +640,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-10-20">20 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-20">20 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">Green bonds</span> <span class="psw-sig">Green</span></p>
     <p class="psw-f">US$738m</p>
@@ -646,16 +649,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-10-15">15 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-15">15 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
-    <p class="psw-top"><a class="psw-s" href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Massachusetts</a><span class="psw-k">Water revolving fund</span> <span class="psw-sig">Record</span></p>
+    <p class="psw-top"><a class="psw-s" href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Massachusetts</a><span class="psw-k">Water revolving fund</span></p>
     <p class="psw-f">US$10bn</p>
     <p class="psw-t">The Clean Water Trust passes $10bn in loans to nearly 300 communities</p>
     <p class="psw-src">Source: <a href="https://www.mass.gov/news/treasurer-goldberg-and-clean-water-trust-celebrate-over-10-billion-in-loans-to-cities-towns-and-water-utilities-across-massachusetts">Massachusetts Treasurer</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-10-12">12 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-12">12 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/nevada/"><img src="https://flagcdn.com/us-nv.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Nevada</a><span class="psw-k">State housing fund</span></p>
     <p class="psw-f">US$38.16m</p>
@@ -664,7 +667,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-10-09">9 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-09">9 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$1.44bn</p>
@@ -673,7 +676,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-10-07">7 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-07">7 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$2.04bn</p>
@@ -682,7 +685,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-10-01">1 Oct 2026</time></p>
+  <p class="psw-d"><time datetime="2026-10-01">1 Oct 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/alabama/"><img src="https://flagcdn.com/us-al.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alabama</a><span class="psw-k">Federal grants</span></p>
     <p class="psw-f">nearly US$55m</p>
@@ -693,16 +696,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-09">September 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-09-22">22 Sep 2026</time></p>
+  <p class="psw-d"><time datetime="2026-09-22">22 Sep 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/illinois/"><img src="https://flagcdn.com/us-il.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Illinois</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$900m</p>
-    <p class="psw-t">The State sells general obligation bonds in three series</p>
+    <p class="psw-t">The State offers general obligation bonds in three series by competitive sale</p>
     <p class="psw-src">Source: <a href="https://capitalmarkets.illinois.gov/content/dam/soi/en/web/capitalmarkets/documents/presentations/State%20of%20Illinois%20October%202026ABC%20GO%20Bonds%20Investor%20Presentation_FINAL.pdf">State of Illinois Capital Markets</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-09-17">17 Sep 2026</time></p>
+  <p class="psw-d"><time datetime="2026-09-17">17 Sep 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-york/"><img src="https://flagcdn.com/us-ny.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New York</a><span class="psw-k">Sustainability bonds</span> <span class="psw-sig">First</span></p>
     <p class="psw-f">US$318.9m</p>
@@ -711,25 +714,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-09-14">14 Sep 2026</time></p>
+  <p class="psw-d"><time datetime="2026-09-14">14 Sep 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/alaska/"><img src="https://flagcdn.com/us-ak.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alaska</a><span class="psw-k">Housing bonds</span></p>
     <p class="psw-f">US$80m</p>
-    <p class="psw-t">Veterans Mortgage Program bonds, 2026 First Series</p>
+    <p class="psw-t">Veterans Mortgage Program bonds, 2026 First Series, offered by competitive sale</p>
     <p class="psw-src">Source: <a href="https://arizent.brightspotcdn.com/85/e1/fc4d92b04644aac5268628390439/090826-ak-alaska-housing-finance-corporation-bonds-snos-091426.pdf">Alaska Housing Finance Corporation</a></p>
   </div>
 </li>
-<li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-09-03">3 Sep 2026</time></p>
-  <div class="psw-b">
-    <p class="psw-top"><a class="psw-s" href="/new-jersey/"><img src="https://flagcdn.com/us-nj.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Jersey</a><span class="psw-k">Credit rating</span></p>
-    <p class="psw-f">AA-</p>
-    <p class="psw-t">KBRA raises New Jersey to AA-, its highest rating for the State since it began rating it in 2015</p>
-    <p class="psw-src">Source: <a href="https://www.nj.gov/governor/news/2026/20260903b.shtml">Office of the Governor of New Jersey</a></p>
-  </div>
-</li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-09">Sep 2026</time></p>
+  <p class="psw-d"><time datetime="2026-09-14">14 Sep 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/minnesota/"><img src="https://flagcdn.com/us-mn.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Minnesota</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$1.03bn</p>
@@ -737,10 +731,19 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
     <p class="psw-src">Source: <a href="https://mn.gov/mmb/mmbhome/?id=1059-767902">Minnesota Management and Budget</a></p>
   </div>
 </li>
+<li class="psw-i" data-g="ratings">
+  <p class="psw-d"><time datetime="2026-09-03">3 Sep 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
+  <div class="psw-b">
+    <p class="psw-top"><a class="psw-s" href="/new-jersey/"><img src="https://flagcdn.com/us-nj.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Jersey</a><span class="psw-k">Credit rating</span></p>
+    <p class="psw-f">AA-</p>
+    <p class="psw-t">KBRA raises New Jersey to AA-, its highest rating for the State since it began rating it in 2015</p>
+    <p class="psw-src">Source: <a href="https://www.nj.gov/governor/news/2026/20260903b.shtml">Office of the Governor of New Jersey</a></p>
+  </div>
+</li>
 </ol>
 <h2 class="psw-m" data-m="2026-08">August 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-08-27">27 Aug 2026</time></p>
+  <p class="psw-d"><time datetime="2026-08-27">27 Aug 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/texas/"><img src="https://flagcdn.com/us-tx.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Texas</a><span class="psw-k">Federal grant</span> <span class="psw-sig">Record</span></p>
     <p class="psw-f">US$755m+</p>
@@ -749,7 +752,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-08-27">27 Aug 2026</time></p>
+  <p class="psw-d"><time datetime="2026-08-27">27 Aug 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="30" height="20" loading="lazy" decoding="async">California</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$3.1bn</p>
@@ -758,16 +761,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-08-26">26 Aug 2026</time></p>
+  <p class="psw-d"><time datetime="2026-08-26">26 Aug 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/illinois/"><img src="https://flagcdn.com/us-il.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Illinois</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">A1</p>
     <p class="psw-t">Moody&#8217;s raises the State&#8217;s rating to its highest in nearly 15 years</p>
-    <p class="psw-src">Source: <a href="https://illinoiscomptroller.gov/newsroom/press-releases/comptroller-susana-mendoza-welcomes-11th-credit-upgrade">Illinois Comptroller</a></p>
+    <p class="psw-src">Source: <a href="https://illinoiscomptroller.gov/newsroom/press-releases/comptroller-susana-mendoza-welcomes-11th-credit-upgrade">Illinois Comptroller</a> and <a href="https://capitalmarkets.illinois.gov/content/dam/soi/en/web/capitalmarkets/documents/recent-bond-sales/State%20of%20Illinois%20General%20Obligation%20Bonds%20Series%20of%20October%202026ABC.pdf">State of Illinois Capital Markets</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-08-24">24 Aug 2026</time></p>
+  <p class="psw-d"><time datetime="2026-08-24">24 Aug 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/alabama/"><img src="https://flagcdn.com/us-al.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alabama</a><span class="psw-k">Federal grants</span> <span class="psw-sig">First</span></p>
     <p class="psw-f">US$144m</p>
@@ -776,18 +779,18 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-08-04">4 Aug 2026</time></p>
+  <p class="psw-d"><time datetime="2026-08-04">4 Aug 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Mississippi</a><span class="psw-k">General obligation note</span></p>
     <p class="psw-f">Up to US$216m</p>
-    <p class="psw-t">A taxable general obligation note to finance an economic development project</p>
+    <p class="psw-t">The State Bond Commission considers a taxable general obligation note to finance an economic development project</p>
     <p class="psw-src">Source: <a href="https://www.ms.gov/dfa/pmn/Home/DownloadAttachmentFile/7453a42c-e8fd-4be1-a3d1-8620675937b7">Mississippi State Bond Commission</a></p>
   </div>
 </li>
 </ol>
 <h2 class="psw-m" data-m="2026-07">July 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-07-17">17 Jul 2026</time></p>
+  <p class="psw-d"><time datetime="2026-07-17">17 Jul 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/idaho/"><img src="https://flagcdn.com/us-id.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Idaho</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AAA</p>
@@ -796,16 +799,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-07-09">9 Jul 2026</time></p>
+  <p class="psw-d"><time datetime="2026-07-09">9 Jul 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/california/"><img src="https://flagcdn.com/us-ca.svg" alt="" width="30" height="20" loading="lazy" decoding="async">California</a><span class="psw-k">Revenue bonds</span></p>
     <p class="psw-f">US$1.805bn</p>
     <p class="psw-t">Revenue bonds sold for California State University</p>
-    <p class="psw-src">Source: <a href="https://website-prod.treasurer.ca.gov/sites/default/files/executive-office/26.34.pdf">California State Treasurer</a></p>
+    <p class="psw-src">Source: <a href="https://www.treasurer.ca.gov/sites/default/files/executive-office/26.34.pdf">California State Treasurer</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="budgets">
-  <p class="psw-d"><time datetime="2026-07-02">2 Jul 2026</time></p>
+  <p class="psw-d"><time datetime="2026-07-02">2 Jul 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/arkansas/"><img src="https://flagcdn.com/us-ar.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arkansas</a><span class="psw-k">Budget surplus</span></p>
     <p class="psw-f">US$655m</p>
@@ -814,18 +817,18 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-07">Jul 2026</time></p>
+  <p class="psw-d"><time datetime="2026-07">Jul 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/florida/"><img src="https://flagcdn.com/us-fl.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Florida</a><span class="psw-k">Refunding bonds</span></p>
     <p class="psw-f">US$285m</p>
-    <p class="psw-t">Florida refinances school construction bonds to lower what it pays</p>
+    <p class="psw-t">Florida refinances its public school construction bonds</p>
     <p class="psw-src">Source: <a href="https://bondfinance.sbafla.com/bond-sales/bond-sales-archive/">Florida Division of Bond Finance</a></p>
   </div>
 </li>
 </ol>
 <h2 class="psw-m" data-m="2026-06">June 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-06-30">30 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-30">30 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/arkansas/"><img src="https://flagcdn.com/us-ar.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arkansas</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AA+ / Aa1</p>
@@ -834,7 +837,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-06-25">25 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-25">25 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/alaska/"><img src="https://flagcdn.com/us-ak.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Alaska</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AA+</p>
@@ -843,7 +846,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-06-12">12 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-12">12 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/georgia/"><img src="https://flagcdn.com/us-ga.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Georgia</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$1.5bn</p>
@@ -852,7 +855,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-06-10">10 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-10">10 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">Special tax obligation bonds</span> <span class="psw-sig">First</span></p>
     <p class="psw-f">US$444m</p>
@@ -861,16 +864,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-06-09">9 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-09">9 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/new-mexico/"><img src="https://flagcdn.com/us-nm.svg" alt="" width="30" height="20" loading="lazy" decoding="async">New Mexico</a><span class="psw-k">Transportation bonds</span> <span class="psw-sig">First</span></p>
     <p class="psw-f">US$220m</p>
-    <p class="psw-t">The first sale of a US$1.5 billion transportation bond programme</p>
+    <p class="psw-t">The first sale of a US$1.5 billion transportation bond program</p>
     <p class="psw-src">Source: <a href="https://www.dot.nm.gov/blog/2026/06/11/state-sells-first-220-million-in-transportation-bonds/">New Mexico Department of Transportation</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-06-04">4 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-04">4 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">Green bonds</span> <span class="psw-sig">Green</span></p>
     <p class="psw-f">US$163.1m</p>
@@ -879,7 +882,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-06-03">3 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-03">3 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/kentucky/"><img src="https://flagcdn.com/us-ky.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Kentucky</a><span class="psw-k">Revenue refunding bonds</span></p>
     <p class="psw-f">US$136.3m</p>
@@ -888,7 +891,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-06-03">3 Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06-03">3 Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/maryland/"><img src="https://flagcdn.com/us-md.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Maryland</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$800m</p>
@@ -897,18 +900,18 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-06">Jun 2026</time></p>
+  <p class="psw-d"><time datetime="2026-06">Jun 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Indiana</a><span class="psw-k">Revolving fund loans</span></p>
     <p class="psw-f">US$76.3m</p>
-    <p class="psw-t">Low-interest water and sewer financing for seven communities from the State Revolving Fund</p>
+    <p class="psw-t">Low-interest financing for drinking water in seven communities from the State Revolving Fund</p>
     <p class="psw-src">Source: <a href="https://www.in.gov/ifa/srf/files/June-2026-SRF-PR.pdf">Indiana Finance Authority</a></p>
   </div>
 </li>
 </ol>
 <h2 class="psw-m" data-m="2026-05">May 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-05-27">27 May 2026</time></p>
+  <p class="psw-d"><time datetime="2026-05-27">27 May 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/louisiana/"><img src="https://flagcdn.com/us-la.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Louisiana</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AA</p>
@@ -917,7 +920,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p>
+  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Hawaii</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$1.5bn</p>
@@ -926,7 +929,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p>
+  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/hawaii/"><img src="https://flagcdn.com/us-hi.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Hawaii</a><span class="psw-k">Revenue bonds</span></p>
     <p class="psw-f">US$438m</p>
@@ -935,7 +938,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p>
+  <p class="psw-d"><time datetime="2026-05-08">8 May 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/maine/"><img src="https://flagcdn.com/us-me.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Maine</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">Aa1</p>
@@ -944,7 +947,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-05">May 2026</time></p>
+  <p class="psw-d"><time datetime="2026-05">May 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/texas/"><img src="https://flagcdn.com/us-tx.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Texas</a><span class="psw-k">Refunding bonds</span></p>
     <p class="psw-f">US$798m</p>
@@ -955,7 +958,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-04">April 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-04-24">24 Apr 2026</time></p>
+  <p class="psw-d"><time datetime="2026-04-24">24 Apr 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Indiana</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AAA</p>
@@ -964,16 +967,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-04-15">15 Apr 2026</time></p>
+  <p class="psw-d"><time datetime="2026-04-15">15 Apr 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Mississippi</a><span class="psw-k">Housing bonds</span></p>
     <p class="psw-f">Up to US$110m</p>
-    <p class="psw-t">Single-family mortgage revenue bonds, Series 2026C, for home buyers</p>
+    <p class="psw-t">Single-family mortgage revenue bonds, Series 2026C, proposed for home buyers</p>
     <p class="psw-src">Source: <a href="https://www.mshomecorp.com/notice-of-public-hearing-on-proposed-issuance-of-bonds-5/">Mississippi Home Corporation</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-04-08">8 Apr 2026</time></p>
+  <p class="psw-d"><time datetime="2026-04-08">8 Apr 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/mississippi/"><img src="https://flagcdn.com/us-ms.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Mississippi</a><span class="psw-k">Securitization</span></p>
     <p class="psw-f"></p>
@@ -982,7 +985,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-04-07">7 Apr 2026</time></p>
+  <p class="psw-d"><time datetime="2026-04-07">7 Apr 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/rhode-island/"><img src="https://flagcdn.com/us-ri.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Rhode Island</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$221.4m</p>
@@ -993,7 +996,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-03">March 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-03-25">25 Mar 2026</time></p>
+  <p class="psw-d"><time datetime="2026-03-25">25 Mar 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/louisiana/"><img src="https://flagcdn.com/us-la.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Louisiana</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AA</p>
@@ -1002,16 +1005,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-03-18">18 Mar 2026</time></p>
+  <p class="psw-d"><time datetime="2026-03-18">18 Mar 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/connecticut/"><img src="https://flagcdn.com/us-ct.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Connecticut</a><span class="psw-k">University bonds</span> <span class="psw-sig">Record</span></p>
     <p class="psw-f">US$582m</p>
-    <p class="psw-t">The largest bond sale in the history of the UConn 2000 programme</p>
+    <p class="psw-t">The largest bond sale in the history of the UConn 2000 program</p>
     <p class="psw-src">Source: <a href="https://portal.ct.gov/ott/newsroom/news/news-releases/treasurer-russell-announces-historic-university-of-connecticut-bond-sale">Connecticut State Treasurer</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="funds">
-  <p class="psw-d"><time datetime="2026-03-17">17 Mar 2026</time></p>
+  <p class="psw-d"><time datetime="2026-03-17">17 Mar 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/north-dakota/"><img src="https://flagcdn.com/us-nd.svg" alt="" width="30" height="20" loading="lazy" decoding="async">North Dakota</a><span class="psw-k">State bank lending</span></p>
     <p class="psw-f">US$100m</p>
@@ -1020,16 +1023,16 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-03-09">9 Mar 2026</time></p>
+  <p class="psw-d"><time datetime="2026-03-09">9 Mar 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/indiana/"><img src="https://flagcdn.com/us-in.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Indiana</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">AAA</p>
-    <p class="psw-t">Fitch affirms the State&#8217;s top credit rating, outlook stable</p>
+    <p class="psw-t">Fitch&#8217;s rating report holds the State at its top credit rating, outlook stable</p>
     <p class="psw-src">Source: <a href="https://secure.in.gov/ifa/files/Fitch-Rating-Report-for-State-of-Indiana-3.9.20262.pdf">Fitch Ratings, via Indiana Finance Authority</a></p>
   </div>
 </li>
 <li class="psw-i" data-g="ratings">
-  <p class="psw-d"><time datetime="2026-03-04">4 Mar 2026</time></p>
+  <p class="psw-d"><time datetime="2026-03-04">4 Mar 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/iowa/"><img src="https://flagcdn.com/us-ia.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Iowa</a><span class="psw-k">Credit rating</span></p>
     <p class="psw-f">Aaa</p>
@@ -1038,7 +1041,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-03">Mar 2026</time></p>
+  <p class="psw-d"><time datetime="2026-03">Mar 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/arizona/"><img src="https://flagcdn.com/us-az.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Arizona</a><span class="psw-k">Highway revenue bonds</span></p>
     <p class="psw-f">US$794.8m</p>
@@ -1049,7 +1052,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-02">February 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p>
+  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/ohio/"><img src="https://flagcdn.com/us-oh.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Ohio</a><span class="psw-k">Highway bonds</span></p>
     <p class="psw-f">US$325.6m</p>
@@ -1058,7 +1061,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p>
+  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/washington/"><img src="https://flagcdn.com/us-wa.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Washington</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$773.6m</p>
@@ -1067,7 +1070,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p>
+  <p class="psw-d"><time datetime="2026-02-10">10 Feb 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/washington/"><img src="https://flagcdn.com/us-wa.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Washington</a><span class="psw-k">General obligation bonds</span></p>
     <p class="psw-f">US$298m</p>
@@ -1076,7 +1079,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-02">Feb 2026</time></p>
+  <p class="psw-d"><time datetime="2026-02">Feb 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/massachusetts/"><img src="https://flagcdn.com/us-ma.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Massachusetts</a><span class="psw-k">Green bonds</span> <span class="psw-sig">Green</span></p>
     <p class="psw-f">US$700.7m</p>
@@ -1087,7 +1090,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
 </ol>
 <h2 class="psw-m" data-m="2026-01">January 2026</h2><ol class="psw-l">
 <li class="psw-i" data-g="bonds">
-  <p class="psw-d"><time datetime="2026-01-22">22 Jan 2026</time></p>
+  <p class="psw-d"><time datetime="2026-01-22">22 Jan 2026</time></p><img class="psw-v" src="/assets/ps-verified.svg" alt="Verified by Perfect States" title="Verified by Perfect States against its source, 22 Dec 2026" width="46" height="46" loading="lazy" decoding="async">
   <div class="psw-b">
     <p class="psw-top"><a class="psw-s" href="/colorado/"><img src="https://flagcdn.com/us-co.svg" alt="" width="30" height="20" loading="lazy" decoding="async">Colorado</a><span class="psw-k">Tax revenue anticipation notes</span></p>
     <p class="psw-f">US$560m</p>
@@ -1096,7 +1099,7 @@ a.psw-s:hover{ text-decoration:underline; text-underline-offset:3px; }
   </div>
 </li>
 </ol>
-  <p class="psw-note">Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the BASE standards, is on its blueprint.</p>
+  <p class="psw-note"><img src="/assets/ps-verified.svg" alt="" width="46" height="46" loading="lazy" decoding="async">The shield inside the fifty stars marks a story that Perfect States has read a second time against its source. Every figure is shown as its source published it, and every story links to that source: a state treasurer, a state agency, a federal department or a rating agency. Each state's full picture, with its Proposals for the BASE standards, is on its blueprint.</p>
 </section>
 <script>(function(){
   var chips = document.querySelectorAll('.psw-c');
