@@ -356,3 +356,7 @@
   #R .bpf-nw__top.bpf-nw__top--port{ grid-template-columns:minmax(0,1fr); }
   #R .bpf-nw__top--port .bpx-port--flag{ order:-1; width:min(52vw,190px); margin:0 auto 2px; }
 }
+
+/* v16.27 (Preeti Sinha, President and CEO, 22 Dec 2026): the landmark deals in place of the rolling Newswire; the flag edition beside their heading */
+#R .bpf-rec .bpf-nw__top--port .bpf-rec__head{ grid-template-columns:minmax(0,1fr); gap:12px; }
+#R .bpf-rec .bpf-nw__foot{ margin-top:clamp(16px,2.4vh,22px); }

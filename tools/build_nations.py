@@ -1773,7 +1773,7 @@ FLAGSHIP = {'barbados'}
 # alphabetically without a second layout.
 FORMAL = FLAGSHIP = {f.stem for f in (Path(__file__).resolve().parent / 'nation').glob('*.json')
                      if (Path(__file__).resolve().parent.parent / 'data' / (f.stem + '.json')).exists()}
-FORMAL_VERSION = '16.26'  # 16.26: the cautious register for the 71 nations in data/caution.json: no ruler, photograph or greeting on the National Day band, the Letter to the people, the mandates to partners and investors (none under comprehensive US sanctions), a pen name for every Co-designer and Voice, no government said to confirm the estimate (Preeti Sinha, President and CEO, 19 Dec 2026: "There should be a cautious tone to these blueprints and the deals").  # 16.25: Perfect <Nation> Design Studio shows how many more deals the nation has in the Perfect Nations deal database (IFC, DFC and INDIGO), from its snapshot, read again after the page loads every 15 minutes; members open them in the app (Preeti Sinha, President and CEO, 17 Dec 2026: "For blueprints yes n more deals... in deal database").  # 16.24: Enter Perfect <Nation> opens the nation's Data Room in the Perfect Nations app, for every nation (Preeti Sinha, 17 Dec 2026: "Move the Data Rooms into the app's Co-Designer tier").  # 16.23: the Design Studio band in the app's three tiers: Visitors see a first look, Members (free, in the Perfect Nations app) see every deal, Co-Designers (by invitation) see everything; Join Perfect Nations, free and Become a Co-Designer open the app; the Letter is signed President and CEO (Preeti Sinha, 16 Dec 2026: "This section needs updating on all blueprints to align with Visitor, Member and Co-Designer" and "Yes change everywhere to President and CEO on website and app").  # 16.22: the band reads SI for development and How super intelligence (SI) is helping <nation> develop; each programme keeps its own word for its technology (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 16.21.1: a name that takes the article reads with it in nine more places ("Who is financing the Holy See.", "What the Bahamas owns"), through the_name() (the Nation Stewards, 6 Dec 2026; the Blueprints Steward, 7 Dec 2026).  # 16.21: the band reads Perfect <Nation> Design Studio, under the gold line Design Perfect <Nation>, together (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026).  # 16.20: the Data Room becomes Perfect <Nation>, under the Perfect Nations Design Studio; Become a Co-Designer (free, by invitation) in place of Join as a Deal Maker and Join the Deal Maker Portal; officials join as Co-Designers; the Letter is signed Founder and Chief Designer (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026).  # 16.19: the BASE standards, never a count of seven: the stars panel reads "Every BASE standard, with its source" (Preeti Sinha, Founder, 5 Dec 2026).  # 16.18: Innovators already working in <Nation> with its own eyebrow; the portrait line one size smaller and tighter, like a subheading (Preeti Sinha, Founder, 4 Dec 2026)  # 16.17: Innovators already working in <Nation>, with its own eyebrow; the Nation Portrait is larger and carries one poetic line on the national symbols and assets it portrays; the flag edition (41 nations) opens Who is financing <Nation> (Preeti Sinha, Founder, 4 Dec 2026)  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
+FORMAL_VERSION = '16.27'  # 16.27: a nation with its landmark deals (capital.landmarks) shows them in place of the rolling Newswire, so its blueprint needs no continuous news updates; the flag edition, the seal and Get State of Nations move to the landmarks band; a nation without landmarks keeps the Newswire until they are written (Preeti Sinha, President and CEO, 22 Dec 2026: "Remove the continuous updates deals ... modify that to permanent landmark deals").  # 16.26: the cautious register for the 71 nations in data/caution.json: no ruler, photograph or greeting on the National Day band, the Letter to the people, the mandates to partners and investors (none under comprehensive US sanctions), a pen name for every Co-designer and Voice, no government said to confirm the estimate (Preeti Sinha, President and CEO, 19 Dec 2026: "There should be a cautious tone to these blueprints and the deals").  # 16.25: Perfect <Nation> Design Studio shows how many more deals the nation has in the Perfect Nations deal database (IFC, DFC and INDIGO), from its snapshot, read again after the page loads every 15 minutes; members open them in the app (Preeti Sinha, President and CEO, 17 Dec 2026: "For blueprints yes n more deals... in deal database").  # 16.24: Enter Perfect <Nation> opens the nation's Data Room in the Perfect Nations app, for every nation (Preeti Sinha, 17 Dec 2026: "Move the Data Rooms into the app's Co-Designer tier").  # 16.23: the Design Studio band in the app's three tiers: Visitors see a first look, Members (free, in the Perfect Nations app) see every deal, Co-Designers (by invitation) see everything; Join Perfect Nations, free and Become a Co-Designer open the app; the Letter is signed President and CEO (Preeti Sinha, 16 Dec 2026: "This section needs updating on all blueprints to align with Visitor, Member and Co-Designer" and "Yes change everywhere to President and CEO on website and app").  # 16.22: the band reads SI for development and How super intelligence (SI) is helping <nation> develop; each programme keeps its own word for its technology (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 16.21.1: a name that takes the article reads with it in nine more places ("Who is financing the Holy See.", "What the Bahamas owns"), through the_name() (the Nation Stewards, 6 Dec 2026; the Blueprints Steward, 7 Dec 2026).  # 16.21: the band reads Perfect <Nation> Design Studio, under the gold line Design Perfect <Nation>, together (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026).  # 16.20: the Data Room becomes Perfect <Nation>, under the Perfect Nations Design Studio; Become a Co-Designer (free, by invitation) in place of Join as a Deal Maker and Join the Deal Maker Portal; officials join as Co-Designers; the Letter is signed Founder and Chief Designer (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026).  # 16.19: the BASE standards, never a count of seven: the stars panel reads "Every BASE standard, with its source" (Preeti Sinha, Founder, 5 Dec 2026).  # 16.18: Innovators already working in <Nation> with its own eyebrow; the portrait line one size smaller and tighter, like a subheading (Preeti Sinha, Founder, 4 Dec 2026)  # 16.17: Innovators already working in <Nation>, with its own eyebrow; the Nation Portrait is larger and carries one poetic line on the national symbols and assets it portrays; the flag edition (41 nations) opens Who is financing <Nation> (Preeti Sinha, Founder, 4 Dec 2026)  # 16.16: How AI is helping <Nation> develop, before Already working in <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.15: a Newswire headline in another language shows in English (title_en, translated by Perfect Nations), with the source's own words in small type under it, named by language (Preeti Sinha, Founder, 3 Dec 2026: "Should we have English translation, at least of the headlines")  # 16.14: all 195 nations on the flagship layout (Preeti Sinha, Founder, 3 Dec 2026)  # 16.13: the <Nation> Blueprint in brief moves into the Letter as its blueprint panel, and its band is gone; the Concept leaves the Letter and stays in Concepts for <Nation> (Preeti Sinha, Founder, 3 Dec 2026)  # 16.12: the Letter carries the nation's Concept as a blueprint panel, The <Nation> Blueprint over the Concept's title; the Barbados Letter refined to one page (Preeti Sinha, Founder, 3 Dec 2026)  # 16.11: the <Nation> Blueprint in brief (data key brief, the flagship); Perfect Nations(R) Intelligence as a slim Earthrise band; the Blueprint band reads Contact Perfect Nations alone (Preeti Sinha, Founder, 3 Dec 2026)  # 16.10: Already working in <Nation> rotates as a carousel, every enterprise ever found kept (Preeti Sinha, Founder, 3 Dec 2026)  # 16.9: The <Nation> Blueprint band made neutral (Perfect Nations can convene; Contact Perfect Nations; no Convened by, no Scope and fees); 03 Perfect Capita with BASE, the Basic Standards for Everyone; the Letter above the stars (Preeti Sinha, Founder, 3 Dec 2026)  # 16.8: Enter the <Nation> Data Room, where the nation has its Data Room page (pn-dr-<slug> in the manifest), Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.7: The Perfect Nations(R) Wire . <Nation>, and Read the Perfect Nations(R) Wire  # 16.6: The <Nation> Blueprint, Financing Basic Standards of Living for All, in place of the Accord; Join as a Deal Maker in place of Open the Data Room; Perfect Nations(R) Intelligence alone on the Newswire card; Get State of Nations, free (Preeti Sinha, Founder, 3 Dec 2026)  # 16.5: the flagship formal blueprint, Barbados first (Preeti Sinha, Founder, 3 Dec 2026)  # 16.4: 16.4: Perfect Nations Intelligence in place of the Nation Steward, no character line; Deal Notes and External article on the Newswire (Preeti Sinha, 30 Nov 2026)  # 16.3: the Solutions leave the Data Room; the nation's approved Concepts show, free, as Concepts for <Nation> (Preeti Sinha, 30 Nov 2026)  # 16.2: "Every development loan, bond, grant and guarantee" (Preeti Sinha, 29 Nov 2026: use the word development)
 
 
 def hero_formal(d, p):
@@ -1790,7 +1790,7 @@ def hero_formal(d, p):
         '<section class="bpx-band bpx-er bpx-hero bpf-hero" aria-labelledby="bp-h1"><div class="bpx-in bpx-hero__grid">'
         '<div class="bpx-hero__head"><div class="bpx-kick"><span class="bpx-cup">%s</span><p class="bpx-eb">%s</p></div>'
         '<h1 class="bpx-h1%s" id="bp-h1">%s</h1><p class="bpx-hero__nation">%s</p>%s'
-        '<div class="bpx-btns bpf-ctas"><a class="bpx-btn" href="#bp-newswire">Read the Perfect Nations&#174; Wire</a>'
+        '<div class="bpx-btns bpf-ctas">%s'
         # v16.6 (Preeti Sinha, Founder, 3 Dec 2026): "open Data room should be join as a deal-maker"
         # v16.20 (Preeti Sinha, Founder and Chief Designer, 6 Dec 2026): no fees; the second membership is the
         # Co-Designer, by invitation, in the Perfect Nations Design Studio
@@ -1799,10 +1799,20 @@ def hero_formal(d, p):
         '%s<canvas class="bpx-globe__still"></canvas><canvas class="bpx-globe__gl"></canvas></div></div>'
         '</div></section>'
         % (cup(), ent(p['eyebrow']), long_name, ent(name), ent((d.get('hero') or {}).get('lead', '')), fig,
+           '<a class="bpx-btn" href="#bp-record">See the landmark deals</a>' if landmarks(d) else
+           '<a class="bpx-btn" href="#bp-newswire">Read the Perfect Nations&#174; Wire</a>',
            p['slug'], ent(name), globe_svg(p['slug'], p['globe'])))
 
 
+def landmarks(d):
+    """v16.27: the landmark deals a nation shows, each with a year, a title and an https source."""
+    return [x for x in (d.get('capital') or {}).get('landmarks') or [] if x.get('year') and x.get('title') and ok_https(x.get('url'))]
+
+
 def newswire_formal(d, p):
+    # v16.27 (Preeti Sinha, President and CEO, 22 Dec 2026): the landmark deals replace the rolling Newswire
+    if landmarks(d):
+        return ''
     name = d['nation']
     steward = d.get('steward') or {}
     rows = []
@@ -2147,12 +2157,12 @@ def milestone_formal(p):
     return '<div class="bpf-ms"><span class="bpf-ms__k">%s</span><b>%s</b></div>' % (k, ent(m['text']))
 
 
-def record_formal(d):
+def record_formal(d, p):
     """The nation's record: its landmarks in development finance, oldest first, each with its year, its figure (gold
     only when it is money), one line and its source (data/<slug>.json, capital.landmarks). Without landmarks, no band."""
     name = d['nation']
     c = d.get('capital') or {}
-    items = [x for x in c.get('landmarks') or [] if x.get('year') and x.get('title') and ok_https(x.get('url'))]
+    items = landmarks(d)
     if not items:
         return ''
     lis = []
@@ -2165,17 +2175,22 @@ def record_formal(d):
                    % (i, ent(x['year']), fig, ent(x['title']), '<p>%s</p>' % ent(x['text']) if x.get('text') else '',
                       ent(https(x['url'])), ent(x.get('source') or 'Source')))
     first, last = items[0]['year'], items[-1]['year']
+    # v16.27: the flag edition of the Nation Portrait sits beside the heading, as it did on the Newswire band
+    flag = flag_fig(name, p.get('slug') or '', (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name), p.get('flag_portrait'))
     return (
         '<section class="bpx-band bpx-lg bpf-rec" id="bp-record" aria-labelledby="bp-rec-h"><div class="bpx-in">'
-        '<div class="bpx-head bpf-rec__head"><div>%s<h2 class="bpx-h2" id="bp-rec-h">%s</h2></div>'
+        '%s<div class="bpx-head bpf-rec__head"><div>%s<h2 class="bpx-h2" id="bp-rec-h">%s</h2></div>'
         '<div><p class="bpx-lead">%s</p>'
-        '<a class="bpx-link" href="https://perfectnations.com/capital-architecture/" target="_blank" rel="noopener noreferrer">Capital Architecture</a></div></div>'
+        '<a class="bpx-link" href="https://perfectnations.com/capital-architecture/" target="_blank" rel="noopener noreferrer">Capital Architecture</a></div></div>%s'
         '<p class="bpx-swipe" aria-hidden="true">Swipe for all %s</p><ol class="bpf-tl bpx-rail" data-n="%d">%s</ol>'
+        '<div class="bpf-nw__foot"><div class="bpx-stew bpf-stew bpx-pni">%s<p><b>Perfect Nations&#174; Intelligence</b></p></div>'
+        '<a class="bpx-btn" href="https://perfectnations.com/subscribe/">Get State of Nations &#183; free</a></div>'
         '</div></section>'
-        % (step_eb('02', 'Capital', 'The laurels', '%s Record' % the_title(name)), ent(c.get('heading') or 'The record of %s.' % name),
+        % ('<div class="bpf-nw__top bpf-nw__top--port"><div class="bpf-nw__head">' if flag else '', step_eb('02', 'Capital', 'The laurels', '%s Record' % the_title(name)), ent(c.get('heading') or 'The record of %s.' % name),
            ent(c['lead']) if c.get('lead') else '%s landmarks in how %s finances its future, from %s to %s, each with its source.' % (
                WORDS[len(items)] if len(items) < len(WORDS) else len(items), ent(the_name(name)), ent(first), ent(last)),
-           WORDS[len(items)].lower() if len(items) < len(WORDS) else len(items), len(items), ''.join(lis)))
+           ('</div>%s</div>' % flag) if flag else '',
+           WORDS[len(items)].lower() if len(items) < len(WORDS) else len(items), len(items), ''.join(lis), pni_seal()))
 
 
 def strength_line(g, bind):
@@ -2338,7 +2353,7 @@ def build_formal(slug, d, p, rid, css, globe, script, today, son=None):
         hero_formal(d, p),
         protocol_band(d, slug, milestone_formal(p)),
         newswire_formal(d, p),
-        record_formal(d),
+        record_formal(d, p),
         assets(d, False),
         symbols_formal(d),
         RULE,
