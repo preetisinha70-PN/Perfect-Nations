@@ -1,0 +1,31 @@
+# Temporary: Census Vintage 2026 state population estimates (released 17 Dec 2026) for the Perfect States blueprints.
+# Branch only: the file is copied into the Steward pull request, then this branch can go.
+name: perfect-states-data
+on:
+  push:
+    branches: [perfect-states-data-2026-12-22]
+    paths: ['.github/workflows/perfect-states-data.yml']
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          set +e
+          R=data/us/raw
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          curl -sSL -m 120 -A "$UA" -o $R/_shared/popest-2020-2026-state-totals.html -w "list %{http_code}\n" "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/"
+          curl -sSL -m 120 -A "$UA" -o $R/NST-EST2026-ALLDATA.csv -w "csv %{http_code} %{size_download}\n" "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv"
+          head -c 300 $R/NST-EST2026-ALLDATA.csv; echo
+          date -u +%Y-%m-%dT%H:%MZ > $R/_shared/pulled-at-2026-12-22.txt
+      - name: Commit
+        run: |
+          git config user.name "Perfect Nations data"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/us/raw
+          git commit -m "Data: Census Vintage 2026 state population estimates" || echo nothing
+          git push
