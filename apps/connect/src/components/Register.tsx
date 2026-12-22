@@ -19,16 +19,17 @@ import { downloadRegister } from '../lib/tiers';
 const toggle = (a: string[], x: string) => (a.includes(x) ? a.filter((y) => y !== x) : [...a, x]);
 const PAGE = 30;
 
-export function Register({ header, nation, q0, sources0, capital0 }: { header?: React.ReactElement; nation?: string | null; q0?: string; sources0?: string[]; capital0?: 'private' | 'public' | null }) {
+// grants: the Grants tab, the same list and search over plain grants (22 Dec 2026).
+export function Register({ header, nation, q0, sources0, capital0, grants }: { grants?: boolean; header?: React.ReactElement; nation?: string | null; q0?: string; sources0?: string[]; capital0?: 'private' | 'public' | null }) {
   const { me } = useAuth();
   const t = useT();
-  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, nation: nation ?? null, q: q0 ?? '', sources: sources0 ?? [], capital: capital0 ?? null });
+  const [p, setP] = useState<RegParams>({ ...EMPTY_REG, grants, nation: nation ?? null, q: q0 ?? '', sources: sources0 ?? [], capital: capital0 ?? null });
   const [text, setText] = useState(q0 ?? '');
   const [rows, setRows] = useState<RegFound[] | null>(null);
   const [total, setTotal] = useState(0);
   const [meaning, setMeaning] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [count, setCount] = useState<{ deals: number; nations: number; preview: number; full: boolean } | null>(null);
+  const [count, setCount] = useState<{ deals: number; nations: number; preview: number; full: boolean; grants?: number } | null>(null);
   const [iso, setIso] = useState<Map<string, NationLanguage> | null>(null);
   const [srcN, setSrcN] = useState<RegSources | null>(null);
   const ticket = useRef(0);
@@ -75,13 +76,13 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       {header}
       <View style={st.bar}>
         <Ionicons name="search" size={19} color={C.muted} />
-        <TextInput value={text} onChangeText={setText} placeholder={t('Search every deal: a nation, a funder, an idea')} placeholderTextColor={C.muted}
+        <TextInput value={text} onChangeText={setText} placeholder={t(grants ? 'Search the grants: a nation, a funder, an idea' : 'Search every deal: a nation, a funder, an idea')} placeholderTextColor={C.muted}
           style={[st.input, NO_OUTLINE]} returnKeyType="search" autoCorrect={false} />
         {text ? <Pressable onPress={() => setText('')} hitSlop={10}><Ionicons name="close-circle" size={19} color={C.muted} /></Pressable> : null}
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
-        <Pressable onPress={() => { setText(''); setP({ ...EMPTY_REG, nation: nation ?? null }); }} style={[st.all, !active && st.allOn]}>
-          <Text style={[st.allT, !active && { color: C.gold }]}>{t('All deals')}</Text>
+        <Pressable onPress={() => { setText(''); setP({ ...EMPTY_REG, grants, nation: nation ?? null }); }} style={[st.all, !active && st.allOn]}>
+          <Text style={[st.allT, !active && { color: C.gold }]}>{t(grants ? 'All grants' : 'All deals')}</Text>
         </Pressable>
         <Text style={st.lab}>BASE</Text>
         {FILTER_STANDARDS.map((s) => <StdChip key={s} s={s} on={p.standards.includes(s)} onPress={() => setP({ ...p, standards: toggle(p.standards, s) })} />)}
@@ -96,7 +97,7 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
           ))}
         </ScrollView>
       )}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
+      {grants ? null : <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row}>
         <Text style={st.lab}>{t('CAPITAL')}</Text>
         {(['private', 'public'] as const).map((c) => (
           <Chip key={c} label={t(c === 'private' ? 'Private capital' : 'Public capital') + n(count?.full ? srcN?.[c] : undefined)}
@@ -107,11 +108,11 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
           <Chip key={slug} label={t(label) + n(count?.full ? srcN?.sources?.[slug] : undefined)}
             tone={p.sources.includes(slug) ? 'earth' : 'line'} onPress={() => setP({ ...p, sources: toggle(p.sources, slug) })} />
         ))}
-      </ScrollView>
+      </ScrollView>}
       <View style={st.sumRow}>
         <Text style={[st.sum, { flex: 1 }]}>
           {/* Only the number (her words, 19 Dec 2026: "Just say the number of deals found"); never 0 */}
-          {total > 0 ? t(active ? (total === 1 ? '1 deal found' : '{n} deals found') : (total === 1 ? '1 deal' : '{n} deals'), { n: total.toLocaleString('en-US') }) : busy ? t('Searching…') : ''}
+          {total > 0 ? grants ? t(total === 1 ? '1 grant' : '{n} grants', { n: total.toLocaleString('en-US') }) : t(active ? (total === 1 ? '1 deal found' : '{n} deals found') : (total === 1 ? '1 deal' : '{n} deals'), { n: total.toLocaleString('en-US') }) : busy ? t('Searching…') : ''}
         </Text>
         {!visitor && total > 0 ? (
           <Pressable style={st.dl} hitSlop={6} onPress={async () => {
@@ -127,8 +128,8 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       </View>
       {visitor ? (
         <View style={st.join}>
-          <Text style={st.joinH}>{t('You are seeing {a} of {b} deals.', { a: count!.preview, b: count!.deals.toLocaleString('en-US') })}</Text>
-          <Text style={st.joinL}>{t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: count!.nations })}</Text>
+          <Text style={st.joinH}>{grants ? t('{n} grants, open to members.', { n: (count!.grants ?? 0).toLocaleString('en-US') }) : t('You are seeing {a} of {b} deals.', { a: count!.preview, b: count!.deals.toLocaleString('en-US') })}</Text>
+          <Text style={st.joinL}>{grants ? t('Join Perfect Nations, free, to see who gives grants, and to which nations.') : t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: count!.nations })}</Text>
           <Btn small label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
         </View>
       ) : null}
@@ -145,7 +146,7 @@ export function Register({ header, nation, q0, sources0, capital0 }: { header?: 
       onEndReached={loadMore}
       onEndReachedThreshold={0.6}
       ListHeaderComponent={top}
-      ListEmptyComponent={<Empty title={t('No deals match yet')} line={t('Try fewer words or fewer topics.')} />}
+      ListEmptyComponent={grants && visitor ? undefined : <Empty title={t(grants ? 'No grants match yet' : 'No deals match yet')} line={t('Try fewer words or fewer topics.')} />}
       renderItem={({ item }) => (
         <RegisterCard d={item.d} iso2={(item.d.nation_slug ? iso?.get(item.d.nation_slug)?.iso2 : undefined)} tag={item.how === 'meaning' ? 'Found by meaning' : undefined} />
       )}
