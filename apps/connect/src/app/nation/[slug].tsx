@@ -12,6 +12,7 @@ import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
+import { isQuestionAbout, NationQuestion } from '../../components/NationQuestions';
 import { useLang } from '../../lib/lang';
 import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
 import { fetchEvents, phase, type EventCardData } from '../../lib/events';
@@ -19,7 +20,7 @@ import { EventCard } from '../../components/EventBits';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
 const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
-  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal'];
+  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', 'Questions and answers'];
 
 export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -89,6 +90,11 @@ export default function NationPage() {
 
   const t = (s: string) => (local ? tr.get(s) ?? s : s);
   if (!n) return <Loading />;
+  // Questions about this nation have their own place near the top; the other posts stay under From the community.
+  const said = (p: Post) => (local && p.lang !== l?.lang ? { ...p, body: t(p.body), body_en: null, lang: null } : p);
+  const gone = (id: string) => setPosts((o) => o.filter((x) => x.id !== id));
+  const questions = posts.filter((p) => isQuestionAbout(p, n.name));
+  const others = posts.filter((p) => !isQuestionAbout(p, n.name));
 
   const toggle = async () => {
     if (needSignIn(!!session)) return;
@@ -137,6 +143,9 @@ export default function NationPage() {
         </>
       ) : null}
 
+      {questions.length ? <Text style={st.h}>{t('Questions and answers')}</Text> : null}
+      {questions.map((p) => <NationQuestion key={p.id} p={said(p)} bySlug={maps?.bySlug} onGone={() => gone(p.id)} />)}
+
       <Text style={st.h}>{t('Latest deals')}</Text>
       {wires.length ? wires.map((w) => (
         <DealCard key={w.id} w={w} compact byName={maps?.byName} lang={maps?.lang} title={local ? t(w.title) : undefined} />
@@ -153,9 +162,8 @@ export default function NationPage() {
       <Text style={st.h}>{t('From the community')}</Text>
       {session ? <Btn small kind="line" label={`${t('Write a post about')} ${t(n.name)}`} onPress={() => router.push(`/compose?nation=${slug}`)} style={{ marginHorizontal: 12, alignSelf: 'flex-start' }} />
         : <Btn small label="Sign in" onPress={() => router.push('/sign-in')} style={{ marginHorizontal: 12, alignSelf: 'flex-start' }} />}
-      {posts.length ? posts.map((p) => (
-        <PostCard key={p.id} p={local && p.lang !== l?.lang ? { ...p, body: t(p.body), body_en: null, lang: null } : p}
-          meId={session?.user.id} isAdmin={me?.is_admin} bySlug={maps?.bySlug} onGone={() => setPosts((o) => o.filter((x) => x.id !== p.id))} />
+      {others.length ? others.map((p) => (
+        <PostCard key={p.id} p={said(p)} meId={session?.user.id} isAdmin={me?.is_admin} bySlug={maps?.bySlug} onGone={() => gone(p.id)} />
       )) : <Text style={st.none}>{t('No posts yet. Start the conversation.')}</Text>}
 
       <CoRoom slug={slug} name={n.name} bySlug={maps?.bySlug} />
