@@ -331,6 +331,16 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'Learn how capital is made to do good, one real deal at a time.': { fr: 'Apprenez comment le capital sert le bien commun, une opération réelle après l’autre.', es: 'Aprenda cómo el capital se pone al servicio del bien, una operación real tras otra.' },
   'New member': { fr: 'Nouveau membre', es: 'Nuevo miembro' },
   'Perfect Nations member': { fr: 'Membre de Perfect Nations', es: 'Miembro de Perfect Nations' },
+  // Grants, apart from the deals (22 Dec 2026)
+  'Grants': { fr: 'Dons', es: 'Donaciones' },
+  'All grants': { fr: 'Tous les dons', es: 'Todas las donaciones' },
+  '1 grant': { fr: '1 don', es: '1 donación' },
+  '{n} grants': { fr: '{n} dons', es: '{n} donaciones' },
+  '{n} grants, open to members.': { fr: '{n} dons, ouverts aux membres.', es: '{n} donaciones, abiertas a los miembros.' },
+  'No grants match yet': { fr: 'Aucun don ne correspond', es: 'Ninguna donación coincide' },
+  'Search the grants: a nation, a funder, an idea': { fr: 'Chercher parmi les dons : une nation, un financeur, une idée', es: 'Buscar en las donaciones: una nación, un financiador, una idea' },
+  'Join Perfect Nations, free, to see who gives grants, and to which nations.': { fr: 'Rejoignez gratuitement Perfect Nations pour voir qui accorde des dons, et à quelles nations.', es: 'Únase gratis a Perfect Nations para ver quién concede donaciones y a qué naciones.' },
+  'Aid, gifts and relief, kept apart from the deals and never counted as deals. Grants that unlock investment stay in Every deal.': { fr: 'Aide, dons et secours, tenus à part des opérations et jamais comptés comme des opérations. Les dons qui mobilisent l’investissement restent dans Toutes les opérations.', es: 'Ayuda, donaciones y socorro, aparte de las operaciones y nunca contados como operaciones. Las donaciones que movilizan inversión siguen en Todas las operaciones.' },
   // Every deal (the registers)
   'Latest news': { fr: 'Dernières nouvelles', es: 'Últimas noticias' },
   'Every deal': { fr: 'Toutes les opérations', es: 'Todas las operaciones' },

@@ -2,7 +2,7 @@
 // and topics. Every deal: the capital instruments registers of 195 nations (components/Register).
 // What members share (words and photos) is on the Community tab.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
@@ -76,7 +76,8 @@ export default function Feed() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const more = useRef({ busy: false, end: false });
-  const [mode, setMode] = useState<'news' | 'all'>('news');
+  const wide = useWindowDimensions().width >= 520; // icons on the three buttons only where they fit
+  const [mode, setMode] = useState<'news' | 'all' | 'grants'>('news');
   const [regN, setRegN] = useState<number | null>(null);
   // the Steward-General's list from the Perfect Nations Auditor (the verification machine, named 18 Dec 2026), at the top of Deals (17 Dec 2026: "I don't see the deals to verify")
   const [toCheck, setToCheck] = useState<number | null>(null);
@@ -322,17 +323,22 @@ export default function Feed() {
       </View>
           <View style={st.modes}>
         <Pressable onPress={() => setMode('news')} style={[st.mode, mode === 'news' && st.modeOn]}>
-          <Ionicons name="pulse-outline" size={17} color={mode === 'news' ? C.gold : C.earth} />
+          {wide ? <Ionicons name="pulse-outline" size={17} color={mode === 'news' ? C.gold : C.earth} /> : null}
           <Text style={[st.modeT, mode === 'news' && { color: C.gold }]}>{t('Latest news')}</Text>
         </Pressable>
         <Pressable onPress={() => { setRegQ(''); setMode('all'); }} style={[st.mode, mode === 'all' && st.modeOn]}>
-          <Ionicons name="albums-outline" size={17} color={mode === 'all' ? C.gold : C.earth} />
+          {wide ? <Ionicons name="albums-outline" size={17} color={mode === 'all' ? C.gold : C.earth} /> : null}
           <Text style={[st.modeT, mode === 'all' && { color: C.gold }]}>{regN ? t('Every deal · {n}', { n: regN.toLocaleString('en-US') }) : t('Every deal')}</Text>
         </Pressable>
+        <Pressable onPress={() => setMode('grants')} style={[st.mode, mode === 'grants' && st.modeOn]}>
+          {wide ? <Ionicons name="gift-outline" size={17} color={mode === 'grants' ? C.gold : C.earth} /> : null}
+          <Text style={[st.modeT, mode === 'grants' && { color: C.gold }]}>{t('Grants')}</Text>
+        </Pressable>
       </View>
-          <Text style={st.modeLine}>{mode === 'news' ? t('Deals in detail since March 2026.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
+          <Text style={st.modeLine}>{mode === 'news' ? t('Deals in detail since March 2026.') : mode === 'grants' ? t('Aid, gifts and relief, kept apart from the deals and never counted as deals. Grants that unlock investment stay in Every deal.') : t('Every deal of 195 nations since 2006: the capital instruments registers, every impact bond, and IFC and DFC investments in private companies.')}</Text>
     </View>
   );
+  if (mode === 'grants') return <Register key="grants" header={top} grants />;
   if (mode === 'all') return <Register key={regQ} header={top} q0={regQ} />;
   if (loading) return <Loading />;
   return (
@@ -394,10 +400,10 @@ const st = StyleSheet.create({
   heroL: { fontFamily: F.body, fontSize: 15.5, lineHeight: 21, color: 'rgba(244,236,216,0.86)', marginTop: 8 },
   compose: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', margin: 12, marginBottom: 0, padding: 14, borderRadius: 16, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold },
   composeT: { fontFamily: F.bodyMed, fontSize: 15.5, color: C.muted, flex: 1 },
-  modes: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
-  mode: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 42, borderRadius: 21, borderWidth: 1.5, borderColor: C.earth, backgroundColor: C.paper },
+  modes: { flexDirection: 'row', gap: 6, paddingHorizontal: 12, paddingTop: 12 },
+  mode: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', paddingHorizontal: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 42, borderRadius: 21, borderWidth: 1.5, borderColor: C.earth, backgroundColor: C.paper },
   modeOn: { backgroundColor: C.earth },
-  modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth },
+  modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth, textAlign: 'center' },
   joinRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
   heroS: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: 'rgba(244,236,216,0.82)', marginTop: 10, maxWidth: 560 },
   modeLine: { fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },

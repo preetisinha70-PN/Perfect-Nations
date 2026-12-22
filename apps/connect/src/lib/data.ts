@@ -357,7 +357,9 @@ export type RegDeal = {
   sheet?: { terms: [string, string][]; unstated: string[]; official?: boolean } | null;
   url_held?: boolean;
 };
-export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[] };
+export type RegParams = { q: string; standards: string[]; regions: string[]; nation: string | null; capital: 'private' | 'public' | null; sources: string[];
+  // 22 Dec 2026: the Grants tab lists plain grants, which are never counted as deals ('grants:only' in the regions list)
+  grants?: boolean };
 export const EMPTY_REG: RegParams = { q: '', standards: [], regions: [], nation: null, capital: null, sources: [] };
 // 20 Dec 2026: Impact funds (Symbiotics, BlueOrchard, responsAbility, Triodos and other private impact and blended
 // finance managers, from their own releases) and SIFEM (the Swiss development finance institution under SECO, its
@@ -369,7 +371,7 @@ export const REG_SCOPES: [string, string][] = [['scope:regional', 'Regional'], [
 // The label of a deal with no single nation: "Regional · Africa" or "Global" (public.search_register gives the same).
 export const scopeLabel = (scope?: string | null, region?: string | null) =>
   scope === 'global' ? 'Global' : scope === 'regional' ? 'Regional' + (region ? ' · ' + region.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '') : '';
-export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`capital:${p.capital}`] : []), ...(p.sources ?? []).map((x) => `source:${x}`)];
+export const regFilters = (p: RegParams) => [...p.regions, ...(p.capital ? [`capital:${p.capital}`] : []), ...(p.sources ?? []).map((x) => `source:${x}`), ...(p.grants ? ['grants:only'] : [])];
 export const REG_REGIONS: [string, string][] = [['africa', 'Africa'], ['americas', 'Americas'], ['asia', 'Asia'], ['europe', 'Europe'], ['middle-east', 'Middle East'], ['oceania', 'Oceania']];
 export type RegFound = { d: RegDeal; how: string };
 
@@ -395,9 +397,9 @@ export async function searchRegister(p: RegParams, off: number, meaning: boolean
   return { ...shape(data), meaning: false };
 }
 
-export async function registerCount(): Promise<{ deals: number; nations: number; preview: number; full: boolean }> {
+export async function registerCount(): Promise<{ deals: number; nations: number; preview: number; full: boolean; grants?: number }> {
   const { data } = await supabase.rpc('register_count');
-  return (data as { deals: number; nations: number; preview: number; full: boolean }) ?? { deals: 0, nations: 0, preview: 0, full: false };
+  return (data as { deals: number; nations: number; preview: number; full: boolean; grants?: number }) ?? { deals: 0, nations: 0, preview: 0, full: false };
 }
 
 // How many deals each filter holds: by source (register, ifc, dfc) and by private or public capital.
