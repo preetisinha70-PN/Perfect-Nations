@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Build one issue of State of Nations, the daily Perfect Nations newsletter.
+"""Build one issue of State of Nations, the Perfect Nations newsletter.
+
+v5.1 (22 Dec 2026), Preeti Sinha, President and CEO: one weekly edition on Mondays, with the Op-Eds, and "Deal of the week
+should be selected as the most innovative deal of the week or the first of its kind to market". "weekly": true in a spec
+makes the issue the weekly edition: "lead" is then required and is the editor's choice, a deal dated in the seven days up
+to the issue's date (it need not be the State of Nations page's lead), and the daily labels become weekly ones. Without
+"weekly" nothing changes.
 
 v5.0 (19 Dec 2026), Preeti Sinha, President and CEO: "Can we make the newsletter design more innovative, new-age and
 exciting", then, of the draft, "Yes I like it". The vintage masthead gives way to a hero on deep Earthrise (NIGHT): a
@@ -360,8 +366,38 @@ def son_lead(data):
     return (int(n['no']) if n else None), w
 
 
+def check_weekly_lead(spec, data):
+    """v5.1: the Deal of the Week is chosen (the most innovative, or a first of its kind), from the last seven days."""
+    if spec.get('lead') in (None, '', 'auto'):
+        sys.exit('The Deal of the Week: set "lead" to the Deal Note number of the most innovative deal of the week, or of a first of its kind.')
+    no = int(spec['lead'])
+    d = {int(x['no']): x for x in data['deals'] if x.get('no') is not None}.get(no)
+    if not d:
+        sys.exit('The Deal of the Week: there is no Deal Note No. %d.' % no)
+    age = (date.fromisoformat(spec['date']) - date.fromisoformat(d['date'])).days
+    if not 0 <= age <= 7:
+        sys.exit('The Deal of the Week: Deal Note No. %d is dated %s, outside the seven days before the issue.' % (no, d['date']))
+    if no in [int(x) for x in spec.get('wire', [])]:
+        sys.exit('The Deal of the Week: Deal Note No. %d leads the issue, so take it out of "wire".' % no)
+
+
+WEEKLY_WORDS = [('The Daily Briefing', 'The Weekly Briefing'), ('The Deal of the Day', 'The Deal of the Week'),
+                ('deals today', 'deals this week'), ('more to know today', 'more to know this week'),
+                ('of today&#8217;s deals', 'of this week&#8217;s deals'), ('Seen today.', 'Seen this week.'),
+                ('Today&#8217;s answer', 'This week&#8217;s answer')]
+
+
+def weekly_words(sheet):
+    """v5.1: the builder's own daily labels, in the weekly edition's words."""
+    for a, b in WEEKLY_WORDS:
+        sheet = sheet.replace(a, b)
+    return sheet
+
+
 def check_lead(spec, data):
     """v4.4: the Deal of the Day is the deal State of Nations leads with. Fills a missing "lead"; refuses any other."""
+    if spec.get('weekly'):
+        return check_weekly_lead(spec, data)
     no, w = son_lead(data)
     if no is None:
         sys.exit('The lead: State of Nations leads with "%s" (%s), which has no Deal Note, so no issue can lead with the same '
@@ -1233,7 +1269,7 @@ def body(spec, map_src=None, globe_src=None):
     B = [b.replace('<!--READ-->', 'A %s-minute read' % NUMBER.get(mins, str(mins))) for b in B]
     title = 'State of Nations · %s' % day
     meta = {'title': title, 'subject': spec.get('subject') or title, 'excerpt': ascii_only(spec.get('preheader') or spec['intro']), 'date': spec['date'], 'issue': issue,
-            'version': '5.0', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
+            'version': '5.1', 'oped': (op or {}).get('no'), 'lead': int(spec['lead']), 'wire': [int(x) for x in spec.get('wire', [])], 'analysis': spec.get('analysis'),
             'portrait': spec.get('portrait'), 'nations': nations, 'explainer': (spec.get('explainer') or {}).get('term'),
             'number': spec.get('number'), 'coming': spec.get('coming') or [], 'quiz': spec.get('quiz'), 'map': map_src, 'globe': globe_src, 'minutes': mins}
     return ''.join(B), meta, lead
@@ -1400,6 +1436,8 @@ def main():
     except Exception as ex:  # the hero then shows the map
         print('globe: not drawn (%s)' % ex)
     email, post, meta = build(spec, map_src, globe_src)
+    if spec.get('weekly'):
+        email, post = weekly_words(email), weekly_words(post)
     (out / 'email.html').write_text(email, encoding='utf-8')
     (out / 'post.html').write_text(post, encoding='utf-8')
     (out / 'issue.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
