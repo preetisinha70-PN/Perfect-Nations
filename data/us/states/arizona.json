@@ -3,10 +3,11 @@
   "name": "Arizona",
   "abbr": "AZ",
   "fips": "04",
-  "version": "1.1",
-  "updated": "2026-12-11",
+  "version": "1.2",
+  "updated": "2026-12-22",
   "about": "The blueprint of Arizona (perfectstates.com/arizona/). Census, NAEP and USDA figures marked \"computed\" are read by tools/build_us_state.py from data/us/raw/arizona/ and data/us-states.json. No figure is estimated.",
   "notes": [
+    "v1.2: the Daily Steward, 22 Dec 2026: the people figure moves to the Census Bureau’s Vintage 2026 population estimates (1 July 2026, released 17 December 2026), from Vintage 2025 (1 July 2025). The pension fund $62.4bn (31 March 2026) to $67.3bn (fiduciary net position, 30 June 2026; Arizona State Retirement System, 2026 Annual Comprehensive Financial Report).",
     "v1.1: the opening sentence about national wealth is removed from the hero; the blueprint now opens with what Perfect States shows (Preeti Sinha, Founder, 11 Dec 2026).",
     "v1.0: Perfect Arizona, a Perfect States blueprint, one of the 44 that complete the fifty states (Preeti Sinha, Founder, 2 Dec 2026: \"Work on creating the blueprints of all 50 states\"). Water and Energy are shown as not yet measured: no primary state figure was confirmed."
   ],
@@ -55,17 +56,17 @@
         "src": "asld"
       },
       {
-        "figure": "$62.4bn",
+        "figure": "$67.3bn",
         "money": true,
         "name": "The pension fund",
-        "line": "The Arizona State Retirement System at 31 March 2026, invested for teachers, state and local workers.",
+        "line": "The Arizona State Retirement System at 30 June 2026, invested for teachers, state and local workers.",
         "src": "asrs"
       },
       {
         "figure": "computed:people",
         "money": false,
         "name": "The people",
-        "line": "Arizonans on 1 July 2025: the asset every other asset serves.",
+        "line": "Arizonans on 1 July 2026: the asset every other asset serves.",
         "src": "pop"
       }
     ]
@@ -227,9 +228,9 @@
       "short": "BEA, 2025"
     },
     "pop": {
-      "label": "U.S. Census Bureau, Vintage 2025 population estimates, 1 July 2025",
+      "label": "U.S. Census Bureau, Vintage 2026 population estimates, 1 July 2026",
       "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html",
-      "short": "Census Bureau, 2025"
+      "short": "Census Bureau, 2026"
     },
     "acs_pov": {
       "label": "U.S. Census Bureau, American Community Survey 2025 1-year, table B17001",
@@ -282,8 +283,8 @@
       "short": "State Land Department"
     },
     "asrs": {
-      "label": "Arizona State Retirement System, General Investment Consultation Report, first quarter 2026: total fund market value of $62.44 billion at 31 March 2026",
-      "url": "https://www.azasrs.gov/sites/default/files/pdf/ASRS-General-Investment-Consultation-Report-1st%20Quarter%2C%202026.pdf",
+      "label": "Arizona State Retirement System, 2026 Annual Comprehensive Financial Report (30 October 2026): fiduciary net position restricted for pension and OPEB benefits of $67,327,696 thousand at 30 June 2026 (Retirement Fund, Health Benefit Supplement Fund and Long Term Disability Fund combined)",
+      "url": "https://www.azasrs.gov/sites/default/files/pdf/2026-11/ACFR-FY2026-ASRS.pdf",
       "short": "ASRS, 2026"
     },
     "ltwaf": {

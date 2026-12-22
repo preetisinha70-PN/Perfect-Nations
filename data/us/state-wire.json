@@ -1,8 +1,30 @@
 {
  "page": "us-state-wire",
- "updated": "2026-12-14",
+ "updated": "2026-12-22",
  "about": "The financing news of the open Perfect States, shown as a moving tape on each state blueprint and on /perfect-states/. Each item: the state, the date (YYYY-MM-DD, or YYYY-MM when the source gives only the month), the headline figure as published, one line in Perfect Nations words, the kind of deal, an optional signal (First, Record, Green), the source and its https address. Primary sources first (the issuer, the State, the rating agency); every figure as the source states it. Built in by tools/build_us_state.py and tools/build_us_states.py (Preeti Sinha, Founder, 2 Dec 2026: 'Can the ticker tape have top news of the state? Financing.').",
  "items": [
+  {
+   "state": "California",
+   "slug": "california",
+   "date": "2026-12-18",
+   "figure": "US$746.6m",
+   "line": "Affordable Housing and Sustainable Communities grants to build 2,091 new rent-restricted homes, over half for extremely or very low-income households, with transit, bikeways and sidewalks",
+   "type": "State grants",
+   "signal": "",
+   "source": "California Department of Housing and Community Development",
+   "url": "https://www.hcd.ca.gov/about-hcd/newsroom/AHSC-awards-1226"
+  },
+  {
+   "state": "Michigan",
+   "slug": "michigan",
+   "date": "2026-12-17",
+   "figure": "US$14.4m",
+   "line": "Low-Income Housing Tax Credits awarded to create and preserve more than 700 affordable homes in 12 developments across 10 communities",
+   "type": "Housing tax credits",
+   "signal": "",
+   "source": "Michigan State Housing Development Authority",
+   "url": "https://www.michigan.gov/mshda/about/press-releases/2026/12/17/mshda-awards-14-million-in-lihtc"
+  },
   {
    "state": "West Virginia",
    "slug": "west-virginia",
