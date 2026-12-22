@@ -1,0 +1,42 @@
+# One-off test of the Google Play bundle (22 Dec 2026): installs the release play-bundle on an Android phone emulator,
+# opens it as a visitor and keeps screenshots and the crash log. Reads only; publishes nothing.
+name: play-build-test
+on:
+  push:
+    branches: [test-play-build-6-2026-12-22]
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Let the emulator use the machine's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Make an installable app from the bundle
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download play-bundle -p '*.aab' -R "$GITHUB_REPOSITORY"
+          sha256sum *.aab
+          gh release download 1.18.1 -R google/bundletool -p 'bundletool-all-*.jar' -O bundletool.jar
+          java -jar bundletool.jar dump manifest --bundle perfect-nations.aab > manifest.xml
+          keytool -genkeypair -keystore t.jks -storepass testtest -keypass testtest -alias t -keyalg RSA -validity 30 -dname CN=test
+          java -jar bundletool.jar build-apks --mode=universal --bundle perfect-nations.aab --output app.apks --ks t.jks --ks-pass pass:testtest --ks-key-alias t --key-pass pass:testtest
+          unzip -o app.apks universal.apk
+      - name: Test on a phone
+        run: |
+          S=$ANDROID_HOME; export PATH=$PATH:$S/platform-tools:$S/emulator:$S/cmdline-tools/latest/bin
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64" >/dev/null
+          echo no | avdmanager create avd -n t -k "system-images;android-35;google_apis;x86_64" -d pixel_6 --force
+          (emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 4096 > emu.log 2>&1 &)
+          adb wait-for-device; timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 4; done'
+          sleep 10; bash .github/play-test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: phone-test, path: "out\nmanifest.xml\nemu.log" }
