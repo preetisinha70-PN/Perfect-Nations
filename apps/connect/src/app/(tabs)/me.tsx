@@ -64,6 +64,7 @@ export default function Me() {
         <View style={st.stat}><Text style={[st.statN, (standing?.strikes ?? 0) > 0 && { color: C.danger }]}>{standing?.strikes ?? 0}</Text><Text style={st.statL}>Strikes (30 days)</Text></View>
       </View>
       <View style={st.list}>
+        {me?.is_admin ? row('trending-up-outline', 'PN Pipeline (private to you)', () => router.push('/pipeline')) : null}
         {me?.is_admin ? row('shield-checkmark-outline', 'Deals to check (admin)', () => router.push('/verify')) : null}
         {row('person-outline', 'See my profile as members see it', () => router.push(`/member/${session.user.id}`))}
       </View>

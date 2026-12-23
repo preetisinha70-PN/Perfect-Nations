@@ -273,6 +273,15 @@ export default function Feed() {
       </View>
       <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} />
       {me?.is_admin ? (
+        <Pressable onPress={() => router.push('/pipeline')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="PN Pipeline">
+          <Ionicons name="trending-up-outline" size={22} color={C.depth} />
+          <View style={{ flex: 1 }}>
+            <Text style={st.hintH}>PN Pipeline</Text>
+            <Text style={st.hintL}>Private to you: three deals for this week, and every nation{'\u2019'}s Pipeline ›</Text>
+          </View>
+        </Pressable>
+      ) : null}
+      {me?.is_admin ? (
         <Pressable onPress={() => router.push('/verify')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Deals to check">
           <Ionicons name="shield-checkmark-outline" size={22} color={C.depth} />
           <View style={{ flex: 1 }}>
