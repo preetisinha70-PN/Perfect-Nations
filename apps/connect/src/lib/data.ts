@@ -1,6 +1,6 @@
 // Reading and writing the Perfect Nations record and the community.
 import { supabase } from './supabase';
-import type { DealNote, DealTalk, Nation, NationLanguage, NoteLite, Photo, PollResult, Post, Story, Wire, WireActivity } from './types';
+import type { DealNote, DealTalk, Nation, NationLanguage, NoteLite, Photo, PollResult, Post, QuizResult, Story, Wire, WireActivity } from './types';
 
 export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_co_designer, is_founding, is_verified_official';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
@@ -234,15 +234,18 @@ export async function withExtras(posts: Post[]): Promise<Post[]> {
   const me = (await supabase.auth.getSession()).data.session?.user.id;
   const ids = posts.map((p) => p.id);
   const origIds = [...new Set(posts.map((p) => p.repost_of).filter((x): x is string => !!x))];
-  const pollIds = posts.filter((p) => p.kind === 'poll').map((p) => p.id);
-  const [counts, mine, origs, reps, polls, saved] = await Promise.all([
+  const pollIds = posts.filter((p) => p.kind === 'poll' && p.poll_style !== 'quiz').map((p) => p.id);
+  const quizIds = posts.filter((p) => p.poll_style === 'quiz').map((p) => p.id);
+  const [counts, mine, origs, reps, polls, saved, quizzes] = await Promise.all([
     supabase.from('post_reaction_counts').select('post_id, reaction, n').in('post_id', ids),
     me ? supabase.from('post_likes').select('post_id, reaction').eq('member_id', me).in('post_id', ids) : Promise.resolve({ data: [] as { post_id: string; reaction: string }[] }),
     origIds.length ? supabase.from('posts').select(POST_SELECT).in('id', origIds) : Promise.resolve({ data: [] }),
     supabase.from('posts').select('repost_of').in('repost_of', ids),
     pollIds.length && me ? supabase.rpc('poll_results', { ids: pollIds }) : Promise.resolve({ data: [] as PollResult[] }),
     me ? supabase.from('saved_posts').select('post_id').in('post_id', ids) : Promise.resolve({ data: [] as { post_id: string }[] }),
+    quizIds.length && me ? supabase.rpc('quiz_results', { ids: quizIds }) : Promise.resolve({ data: [] as QuizResult[] }),
   ]);
+  const qz = new Map(((quizzes.data as QuizResult[] | null) ?? []).map((x) => [x.post_id, x]));
   const pr = new Map(((polls.data as PollResult[] | null) ?? []).map((x) => [x.post_id, x]));
   const sv = new Set(((saved.data as { post_id: string }[] | null) ?? []).map((x) => x.post_id));
   const rc: Record<string, Record<string, number>> = {};
@@ -253,7 +256,7 @@ export async function withExtras(posts: Post[]): Promise<Post[]> {
   const rp: Record<string, number> = {};
   ((reps.data as { repost_of: string }[]) ?? []).forEach((r) => { rp[r.repost_of] = (rp[r.repost_of] ?? 0) + 1; });
   return posts.map((p) => ({ ...p, reactions: rc[p.id] ?? {}, my_reaction: my[p.id] ?? null, original: p.repost_of ? og.get(p.repost_of) ?? null : undefined, repost_count: rp[p.id] ?? 0,
-    poll: p.kind === 'poll' ? pr.get(p.id) ?? null : undefined, saved: sv.has(p.id) }));
+    poll: p.kind === 'poll' ? pr.get(p.id) ?? null : undefined, quiz: p.poll_style === 'quiz' ? qz.get(p.id) ?? null : undefined, saved: sv.has(p.id) }));
 }
 
 // The Question of the Day: the newest one the Steward-General has chosen, while it is fresh (36 hours).

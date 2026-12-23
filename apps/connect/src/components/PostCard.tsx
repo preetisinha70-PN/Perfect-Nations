@@ -16,6 +16,7 @@ import { setReaction, setSaved } from '../lib/data';
 import { nationsIn } from '../lib/rich';
 import { useNationPop } from './NationPop';
 import { Poll } from './Poll';
+import { Quiz, QUIZ_NAME } from './Quiz';
 import { PostPhotos, postPhotos } from './Photos';
 import { ReactButton, ReactionSummary } from './Reactions';
 
@@ -79,6 +80,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
   const chips = [...new Set([...(p.nation_slug ? [p.nation_slug] : []), ...named])].slice(0, 6);
   const kind = p.kind ?? 'post';
   const qotd = p.featured === 'question_of_day';
+  const quiz = p.featured === 'asset_quiz';
 
   return (
     <View style={st.card}>
@@ -112,16 +114,17 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
         <>
           {kind !== 'post' ? (
             <View style={st.kindRow}>
-              <Ionicons name={kind === 'poll' ? (p.poll_style === 'hotcold' ? 'thermometer' : p.poll_style === 'percent' ? 'pie-chart' : 'stats-chart') : qotd ? 'sunny' : 'help-circle'} size={15} color={qotd ? C.terracotta : C.goldDeep} />
-              <Text style={[st.kindT, qotd && { color: C.terracotta }]}>{qotd ? `Question of the Day · ${dayText(p.featured_on)}` : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'Poll · Hot or cold' : p.poll_style === 'percent' ? 'Poll · Percentage' : 'Poll') : 'Question for the community'}</Text>
+              <Ionicons name={quiz ? 'diamond' : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'thermometer' : p.poll_style === 'percent' ? 'pie-chart' : 'stats-chart') : qotd ? 'sunny' : 'help-circle'} size={15} color={qotd ? C.terracotta : C.goldDeep} />
+              <Text style={[st.kindT, qotd && { color: C.terracotta }]}>{qotd ? `Question of the Day · ${dayText(p.featured_on)}` : quiz ? QUIZ_NAME : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'Poll · Hot or cold' : p.poll_style === 'percent' ? 'Poll · Percentage' : 'Poll') : 'Question for the community'}</Text>
             </View>
           ) : null}
           <Pressable onPress={() => !full && router.push(`/post/${p.id}`)} disabled={full}>
             {p.body ? <Said body={p.body} body_en={p.body_en} lang={p.lang} lines={full ? undefined : 8}
               style={kind === 'post' ? { paddingHorizontal: 14, paddingTop: 10 } : { paddingHorizontal: 14, paddingTop: 6, fontFamily: F.headSemi, fontSize: 22, lineHeight: 26, color: C.earth }} /> : null}
           </Pressable>
-          {kind === 'poll' ? <Poll p={p} meId={meId} /> : null}
+          {kind === 'poll' && !quiz ? <Poll p={p} meId={meId} /> : null}
           <PostPhotos photos={photos} />
+          {quiz ? <Quiz p={p} meId={meId} /> : null}
           {p.repost_of ? (p.original ? <Original o={p.original} meId={meId} /> : <Text style={st.gone}>The post shared here is no longer available.</Text>) : null}
         </>
       )}

@@ -92,7 +92,7 @@ export default function Root() {
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
         <Stack.Screen name="saved" options={{ title: 'Saved posts' }} />
         <Stack.Screen name="tag/[tag]" options={{ title: 'Hashtag' }} />
-        <Stack.Screen name="daily-question" options={{ title: 'Question of the Day' }} />
+        <Stack.Screen name="daily-question" options={{ title: 'Questions' }} />
         <Stack.Screen name="course/[id]" options={{ title: 'Course' }} />
         <Stack.Screen name="lesson/[id]" options={{ title: 'Lesson' }} />
         <Stack.Screen name="courses-live" options={{ title: 'Teach it live', presentation: 'modal' }} />

@@ -90,16 +90,21 @@ export type Post = {
   repost_count?: number;
   // Added by withExtras: the totals of a poll, and whether the reader saved the post.
   poll?: PollResult | null;
+  quiz?: QuizResult | null;
   saved?: boolean;
 };
 
 // Polls: multiple choice, hot or cold (0 cold to 100 hot), percentage (0 to 100). Only totals are shown.
-export type PollStyle = 'choice' | 'hotcold' | 'percent';
+export type PollStyle = 'choice' | 'hotcold' | 'percent' | 'quiz';
 export type PollOption = { id: string; label: string; position: number; votes: number };
 export type PollResult = {
   post_id: string; style: PollStyle; total: number; options: PollOption[]; average: number | null; bands: number[] | null;
   my_option: string | null; my_value: number | null;
 };
+
+// Tell me about my nation's asset (22 Dec 2026): three choices, one right. The votes, the right choice, the fact and its
+// source come only once the reader has answered.
+export type QuizResult = { post_id: string; total: number; options: PollOption[]; my_option: string | null; right_option: string | null; fact: string | null; source_url: string | null };
 
 export type Story = { id: string; author_id: string; path: string; width: number | null; height: number | null; caption: string; ai_status: string; is_hidden: boolean; created_at: string; expires_at: string; author: MemberLite | null };
 

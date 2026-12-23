@@ -88,7 +88,7 @@ export default function Me() {
         {row('lock-closed-outline', 'Privacy Policy', () => openLegal('privacy'))}
         {row('document-text-outline', 'Terms of Use', () => openLegal('terms'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
-        {me?.is_admin ? row('sunny-outline', 'Question of the Day', () => router.push('/daily-question')) : null}
+        {me?.is_admin ? row('sunny-outline', 'Questions to post', () => router.push('/daily-question')) : null}
       </View>
       <View style={st.list}>
         {row('log-out-outline', 'Sign out', () => signOut())}
