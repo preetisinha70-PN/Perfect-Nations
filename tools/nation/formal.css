@@ -357,6 +357,17 @@
   #R .bpf-nw__top--port .bpx-port--flag{ order:-1; width:min(52vw,190px); margin:0 auto 2px; }
 }
 
+/* 23 Dec 2026 (Preeti Sinha, President and CEO): the plain national flag where the flag edition paintings used to be; whole, in its own proportions, no frame */
+#R .bpf-nw__top--port .bpf-flag{ width:250px; margin:0; text-align:center; }
+#R .bpf-flag img{ display:block; width:auto; height:auto; max-width:100%; max-height:200px; margin:0 auto; box-shadow:0 0 0 1px rgba(8,42,48,.16),0 14px 30px rgba(8,42,48,.22); }
+#R .bpf-flag--cut img{ box-shadow:none; }
+#R .bpf-flag figcaption{ margin-top:12px; font-family:var(--bd); font-size:.86rem; line-height:1.35; color:inherit; }
+@media (max-width:899px){
+  #R .bpf-nw__top--port .bpf-flag{ order:-1; width:min(46vw,180px); margin:0 0 4px; text-align:left; }
+  #R .bpf-flag img{ max-height:130px; margin:0; }
+  #R .bpf-flag figcaption{ margin-top:8px; font-size:.8rem; }
+}
+
 /* v16.27 (Preeti Sinha, President and CEO, 22 Dec 2026): the landmark deals in place of the rolling Newswire; the flag edition beside their heading */
 #R .bpf-rec .bpf-nw__top--port .bpf-rec__head{ grid-template-columns:minmax(0,1fr); gap:12px; }
 #R .bpf-rec .bpf-nw__foot{ margin-top:clamp(16px,2.4vh,22px); }

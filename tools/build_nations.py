@@ -1689,6 +1689,26 @@ def flag_fig(name, slug, title, fp=None):
         % (u, u, u, ent(title), ent(name), ent(title), ent(FLAG_RULES['note'])))
 
 
+# 23 Dec 2026 (Preeti Sinha, President and CEO: "In each blueprint, add the nation's flag where the flag edition paintings
+# used to be."): the plain national flag, whole and in its own proportions, from data/nation-flags.json and assets/flags/.
+# No gold frame and nothing painted on it. A nation under "held" there shows none until she approves it.
+NATION_FLAGS = json.loads((DATA / 'nation-flags.json').read_text(encoding='utf-8'))
+
+
+def nation_flag(name, slug):
+    size = NATION_FLAGS['flags'].get(slug)
+    if not size or slug in NATION_FLAGS['held']:
+        return ''
+    cap = NATION_FLAGS['captions'].get(slug) or 'The flag of %s' % the_name(name)
+    return (
+        '<figure class="bpf-flag%s"><img src="https://cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main/assets/flags/%s.webp" '
+        'alt="%s" width="%d" height="%d" loading="lazy" decoding="async" '
+        # a flag just merged can take hours to reach jsDelivr: GitHub itself is tried before the figure is removed
+        'onerror="var i=this,f=i.closest(\'figure\');if(!i.dataset.r){i.dataset.r=1;i.src=i.src.replace(\'cdn.jsdelivr.net/gh/preetisinha70-PN/perfect-nations@main\',\'raw.githubusercontent.com/preetisinha70-PN/perfect-nations/main\');}else if(f){f.remove();}">'
+        '<figcaption aria-hidden="true">%s</figcaption></figure>'
+        % (' bpf-flag--cut' if slug == 'nepal' else '', slug, ent(cap), size[0], size[1], ent(cap)))
+
+
 def committed(s):
     """v11.5: the Sources name the list as visitors see it: "each register line" (or entry) becomes "each line of
     Capital already committed". Only the name of the list changes; every source, date and figure is kept."""
@@ -1846,7 +1866,8 @@ def newswire_formal(d, p):
     disclose = ''
     # v16.17 (Preeti Sinha, Founder, 4 Dec 2026): the flag edition of the Nation Portrait "On the top above or with who
     # is financing [nation]": beside the heading on a laptop, above it on a phone. Only where the flag edition is painted.
-    flag = flag_fig(name, p.get('slug') or '', (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name), p.get('flag_portrait'))
+    # 23 Dec 2026: the plain national flag takes the place of the flag edition (retired)
+    flag = nation_flag(name, p.get('slug') or '')
     return (
         '<section class="bpx-band bpx-iv bpf-nw" id="bp-newswire" aria-labelledby="bp-nw-h"><div class="bpx-in">'
         '<div class="bpf-nw__top%s"><div class="bpf-nw__head"><div><p class="bpx-eb">The Perfect Nations&#174; Wire &#183; %s</p><h2 class="bpx-h2" id="bp-nw-h">Who is financing %s.</h2>'
@@ -2180,7 +2201,8 @@ def record_formal(d, p):
                       ent(https(x['url'])), ent(x.get('source') or 'Source')))
     first, last = items[0]['year'], items[-1]['year']
     # v16.27: the flag edition of the Nation Portrait sits beside the heading, as it did on the Newswire band
-    flag = flag_fig(name, p.get('slug') or '', (p.get('portrait') or {}).get('title') or ('%s in Bloom' % name), p.get('flag_portrait'))
+    # 23 Dec 2026: the plain national flag takes the place of the flag edition (retired)
+    flag = nation_flag(name, p.get('slug') or '')
     return (
         '<section class="bpx-band bpx-lg bpf-rec" id="bp-record" aria-labelledby="bp-rec-h"><div class="bpx-in">'
         '%s<div class="bpx-head bpf-rec__head"><div>%s<h2 class="bpx-h2" id="bp-rec-h">%s</h2></div>'
