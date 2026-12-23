@@ -12,7 +12,7 @@ import type { Photo, Member, Nation, NationLanguage, Post } from '../../lib/type
 import { PostCard } from '../../components/PostCard';
 import { Avatar, Btn, Chip, Flag, Kicker, Loading, Sheet } from '../../components/ui';
 import { Badges } from '../../components/Badges';
-import { inviteCoDesigner, setVerifiedOfficial } from '../../lib/tiers';
+import { awardCoDesigner, setVerifiedOfficial } from '../../lib/tiers';
 
 export default function MemberPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -76,12 +76,11 @@ export default function MemberPage() {
             {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="line" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
             {conn?.status === 'pending' && conn.requester === id ? <Btn small label="Accept" onPress={accept} /> : null}
             {conn?.status === 'accepted' || me?.is_admin ? <Btn small kind="gold" label="Message" onPress={message} /> : null}
-            {(me?.is_co_designer || me?.is_admin) && !m.is_co_designer ? (
-              <Btn small kind="gold" label={me?.is_admin ? 'Make Co-Designer' : 'Invite as Co-Designer'} onPress={async () => {
-                const { data, error } = await inviteCoDesigner(m.id);
-                if (error) return notice('Not sent', error.message);
-                if (data === 'approved') { setM({ ...m, is_co_designer: true }); notice(`${m.display_name} is now a Co-Designer`); }
-                else notice('Invitation sent', 'Perfect Nations will review it, and you will both hear when it is decided.');
+            {me?.is_admin && !m.is_co_designer ? (
+              <Btn small kind="gold" label="Award the Co-Designer badge" onPress={async () => {
+                const { data, error } = await awardCoDesigner(m.id);
+                if (error) return notice('Not saved', error.message);
+                if (data === 'approved' || data === 'already') { setM({ ...m, is_co_designer: true }); notice(`${m.display_name} now has the Co-Designer badge`); }
               }} />
             ) : null}
             <Btn small kind="line" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />

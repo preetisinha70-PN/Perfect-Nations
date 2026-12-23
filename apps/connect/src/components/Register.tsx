@@ -116,13 +116,13 @@ export function Register({ header, nation, q0, sources0, capital0, grants }: { g
         </Text>
         {!visitor && total > 0 ? (
           <Pressable style={st.dl} hitSlop={6} onPress={async () => {
-            if (!(me?.is_co_designer || me?.is_admin)) { router.push('/co-designer'); return; }
             const r = await downloadRegister(p);
             if (r.error === 'web') notice(t('Download on a computer'), t('Open app.perfectnations.com in a browser to download the spreadsheet.'));
-            else if (r.error) notice(t('Not downloaded'), r.error);
+            else if (r.error) notice(t('Not downloaded'), t(r.error));
+            else if (r.n < total) notice(t('{n} deals downloaded', { n: r.n.toLocaleString('en-US') }), t('The most in one day is 2,000 deals. Narrow the search to a nation or a standard, or come back tomorrow for more.'));
           }}>
-            <Ionicons name={me?.is_co_designer || me?.is_admin ? 'download-outline' : 'lock-closed'} size={16} color={C.goldDeep} />
-            <Text style={st.dlT}>{t(me?.is_co_designer || me?.is_admin ? 'Download' : 'Download: Co-Designers')}</Text>
+            <Ionicons name="download-outline" size={16} color={C.goldDeep} />
+            <Text style={st.dlT}>{t('Download')}</Text>
           </Pressable>
         ) : null}
       </View>

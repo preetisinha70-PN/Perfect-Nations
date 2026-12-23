@@ -95,7 +95,7 @@ export default function EventPage() {
   else if (has) cta = { label: 'You have a place' };
   else if (waiting) cta = { label: PLACE_WORDS[e.mine!] };
   else if (e.mine === 'declined') cta = { label: 'Not approved this time' };
-  else if (closedToMe) cta = { label: 'Ask to become a Co-Designer', go: () => router.push('/co-designer') };
+  else if (closedToMe) cta = { label: 'About the Co-Designer badge', go: () => router.push('/co-designer') };
   else cta = { label: e.audience === 'invited' ? 'Ask to join' : full ? 'Join the waiting list' : 'Take a place · free', go: () => setAsking(true) };
   const ctaLive = !!cta?.go;
 

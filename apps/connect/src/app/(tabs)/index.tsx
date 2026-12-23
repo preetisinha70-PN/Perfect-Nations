@@ -4,7 +4,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
@@ -21,7 +20,6 @@ import { RegisterCard } from '../../components/RegisterCard';
 import { SearchPanel } from '../../components/SearchPanel';
 import { Register } from '../../components/Register';
 import { GoldLine } from '../../components/GoldLine';
-import { pendingRequests } from '../../lib/tiers';
 import { ExtraCard, buildExtras } from '../../components/FeedExtras';
 import { LandmarkCard } from '../../components/Landmarks';
 import { fetchLandmarks, landmarksFor } from '../../lib/landmarks';
@@ -38,17 +36,6 @@ const REG_PAGE = 30;
 
 export default function Feed() {
   const { session, me } = useAuth();
-  // a new member who joined as a Co-Designer is taken once to the request, after the first sign-in (17 Dec 2026)
-  useEffect(() => {
-    const u = session?.user;
-    if (!u || !u.user_metadata?.wants_co_designer || me?.is_co_designer) return;
-    const key = 'pn-co-prompted-' + u.id;
-    AsyncStorage.getItem(key).then((v) => {
-      if (v) return;
-      AsyncStorage.setItem(key, '1').catch(() => {});
-      router.push('/co-designer');
-    }).catch(() => {});
-  }, [session, me?.is_co_designer]);
   const { lang, setLang } = useLang();
   const t = useT();
   const [texts, setTexts] = useState<Record<string, DealText>>({});
@@ -85,14 +72,6 @@ export default function Feed() {
     if (!me?.is_admin) { setToCheck(null); return; }
     let alive = true;
     supabase.rpc('verify_review', { lim: 500 }).then(({ data }) => { if (alive) setToCheck(Array.isArray(data) ? data.length : null); });
-    return () => { alive = false; };
-  }, [me?.is_admin]));
-  // Co-Designer requests waiting for her, counted at the top of Deals (her choice, 19 Dec 2026: "Both")
-  const [coReq, setCoReq] = useState(0);
-  useFocusEffect(useCallback(() => {
-    if (!me?.is_admin) { setCoReq(0); return; }
-    let alive = true;
-    pendingRequests().then((r) => { if (alive) setCoReq(r.length); });
     return () => { alive = false; };
   }, [me?.is_admin]));
   useEffect(() => { registerCount().then((c) => setRegN(c.deals)); }, [session]);
@@ -287,23 +266,12 @@ export default function Feed() {
           <>
             <Text style={st.heroL}>{t('Follow nations, comment on every deal, connect with the people behind the deals.')}</Text>
             <View style={st.joinRow}>
-              <Btn label={t('Join as a member, free')} onPress={() => router.push('/sign-in')} />
-              <Btn kind="gline" label={t('Become a Co-Designer')} onPress={() => router.push('/co-designer')} />
+              <Btn label={t('Join the Design Studio, free')} onPress={() => router.push('/sign-in')} />
             </View>
-            <Text style={st.heroS}>{t('Co-Designers are members approved by Perfect Nations to design deals with each nation. Join free, then ask, saying why you want to co-design.')}</Text>
           </>
         ) : null}
       </View>
       <GoldLine bg={C.earth} style={{ marginTop: -11, marginBottom: -11, zIndex: 2 }} />
-      {me?.is_admin && coReq > 0 ? (
-        <Pressable onPress={() => router.push('/co-designer')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Co-Designer requests">
-          <Ionicons name="ribbon-outline" size={22} color={C.depth} />
-          <View style={{ flex: 1 }}>
-            <Text style={st.hintH}>{`Co-Designer requests \u00b7 ${coReq}`}</Text>
-            <Text style={st.hintL}>{coReq === 1 ? 'One member is waiting for your answer. Approve or decline ›' : `${coReq} members are waiting for your answer. Approve or decline ›`}</Text>
-          </View>
-        </Pressable>
-      ) : null}
       {me?.is_admin ? (
         <Pressable onPress={() => router.push('/verify')} style={[st.hint, { marginTop: 12, marginBottom: 0 }]} accessibilityLabel="Deals to check">
           <Ionicons name="shield-checkmark-outline" size={22} color={C.depth} />
@@ -405,7 +373,6 @@ const st = StyleSheet.create({
   modeOn: { backgroundColor: C.earth },
   modeT: { fontFamily: F.head, fontSize: 15.5, letterSpacing: 0.4, color: C.earth, textAlign: 'center' },
   joinRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
-  heroS: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: 'rgba(244,236,216,0.82)', marginTop: 10, maxWidth: 560 },
   modeLine: { fontFamily: F.bodyMed, fontSize: 13.5, lineHeight: 18, color: C.muted, paddingHorizontal: 14, paddingTop: 8 },
   seg: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingTop: 12 },
   segB: { paddingHorizontal: 14, minHeight: 34, borderRadius: 17, borderWidth: 1, borderColor: C.line, justifyContent: 'center', backgroundColor: C.paper },

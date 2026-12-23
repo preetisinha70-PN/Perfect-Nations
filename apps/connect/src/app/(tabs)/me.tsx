@@ -83,9 +83,10 @@ export default function Me() {
         {row('search-outline', 'Find members', () => router.push('/people'))}
         {row('calendar-outline', 'Events and your places', () => router.push('/events'))}
         {row('bookmark-outline', 'Saved posts', () => router.push('/saved'))}
-        {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
+        {row('lock-closed-outline', 'Messages and private rooms', () => router.push('/messages'))}
+        {me?.is_co_designer ? row('ribbon-outline', 'You are a Co-Designer', () => router.push('/co-designer')) : null}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
-        {row('lock-closed-outline', 'Privacy Policy', () => openLegal('privacy'))}
+        {row('eye-off-outline', 'Privacy Policy', () => openLegal('privacy'))}
         {row('document-text-outline', 'Terms of Use', () => openLegal('terms'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
         {me?.is_admin ? row('sunny-outline', 'Questions to post', () => router.push('/daily-question')) : null}

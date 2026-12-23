@@ -46,7 +46,7 @@ export default function Events() {
         <View style={st.rule} />
         <Text style={st.lede}>Online roundtables where a nation, its bankers and its investors talk through one deal at a time. Free for members, from wherever you are.</Text>
         <View style={{ gap: 8, marginTop: 14 }}>
-          {KINDS.filter((k) => k.id !== 'briefing').map((k) => (
+          {KINDS.filter((k) => k.id !== 'briefing' && k.id !== 'circle').map((k) => (
             <View key={k.id} style={st.fmt}>
               <Ionicons name={k.icon as never} size={20} color={C.gold} style={{ marginTop: 1 }} />
               <View style={{ flex: 1 }}>

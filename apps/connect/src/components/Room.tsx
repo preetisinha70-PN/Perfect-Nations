@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase';
 import { MEMBER_LITE, REASON_WORDS } from '../lib/data';
 import { block, notice, report } from '../lib/actions';
 import { useAuth } from '../lib/auth';
+import { markConversationRead } from '../lib/rooms';
 import type { Said as SaidT } from '../lib/types';
 import { Avatar, Btn, Sheet, SheetItem } from './ui';
 import { Said } from './Said';
@@ -34,6 +35,7 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
       .on('postgres_changes', { event: '*', schema: 'public', table, filter: `${field}=eq.${value}` }, async (pl) => {
         const id = (pl.new as { id?: number })?.id ?? (pl.old as { id?: number })?.id;
         if (pl.eventType === 'DELETE') { setRows((o) => o.filter((r) => r.id !== id)); return; }
+        if (table === 'messages' && pl.eventType === 'INSERT' && (pl.new as { author_id?: string }).author_id !== session.user.id) markConversationRead(value, session.user.id);
         const { data } = await supabase.from(table).select(sel).eq('id', id!).maybeSingle();
         setRows((o) => {
           const r = data as unknown as SaidT | null;

@@ -15,6 +15,7 @@ import { LangProvider } from '../lib/lang';
 import { WideShell } from '../components/WideShell';
 import { Opening } from '../components/Opening';
 import { NationPopProvider } from '../components/NationPop';
+import { ProfileGate } from '../components/ProfileGate';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -87,7 +88,9 @@ export default function Root() {
         <Stack.Screen name="connections" options={{ title: 'Connections' }} />
         <Stack.Screen name="people" options={{ title: 'Members' }} />
         <Stack.Screen name="email-settings" options={{ title: 'Email notifications' }} />
-        <Stack.Screen name="co-designer" options={{ title: 'Co-Designers' }} />
+        <Stack.Screen name="co-designer" options={{ title: 'Co-Designer' }} />
+        <Stack.Screen name="welcome" options={{ title: 'Your profile', presentation: 'modal' }} />
+        <Stack.Screen name="new-room" options={{ title: 'New private room', presentation: 'modal' }} />
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
         <Stack.Screen name="saved" options={{ title: 'Saved posts' }} />
@@ -103,6 +106,7 @@ export default function Root() {
       </Stack>
       </WideShell>
       </NationPopProvider>
+      <ProfileGate />
       <Opening />
     </AuthProvider>
     </LangProvider>

@@ -1,8 +1,6 @@
-// Perfect <Nation>: the nation's Data Room, in the app's Co-Designer tier (Preeti Sinha, 16 Dec 2026: "Move the Data
-// Rooms into the app's Co-Designer tier"). Four rooms, as on the website: Capital already committed, The Living Line,
-// The Asset Ledger and The PN Pipeline. public.data_room(slug) decides what each person sees: Co-Designers (and the
-// administrator) every room in full, with what is still open and what could not be sourced; members and visitors the
-// counts and the first lines, and the way in (Join Perfect Nations, or Become a Co-Designer).
+// Perfect <Nation>: the nation's Data Room. Capital already committed, The Living Line and The Asset Ledger are open to
+// every member (22 Dec 2026: one open community, open data); visitors see the counts and the first lines, and Join. The
+// fourth room, The PN Pipeline, shows for the administrator alone. public.data_room(slug) decides what each person sees.
 import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
@@ -14,7 +12,6 @@ import { useAuth } from '../../lib/auth';
 import { useT } from '../../lib/lang';
 import { Btn, Empty, Kicker, Loading } from '../../components/ui';
 import { GoldLine } from '../../components/GoldLine';
-import { goCoDesigner } from '../../components/TierRings';
 
 type Std = { standard: string; value: number | null; display: string | null; note: string | null; source: string | null; url: string | null };
 type Cap = { id: string; deal: string; amount: string | null; status: string | null; date_text: string | null; funders: string[] | null; url: string | null };
@@ -34,44 +31,43 @@ const open = (u?: string | null) => { if (u && /^https:\/\//.test(u)) WebBrowser
 export default function DataRoom() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const nav = useNavigation();
-  const { session, me } = useAuth();
+  const { session } = useAuth();
   const t = useT();
   const [r, setR] = useState<Room | null | undefined>(undefined);
   const load = useCallback(async () => {
     const { data } = await supabase.rpc('data_room', { p_slug: slug });
     setR((data as Room | null) ?? null);
   }, [slug]);
-  useEffect(() => { load(); }, [load, session?.user.id, me?.is_co_designer]);
+  useEffect(() => { load(); }, [load, session?.user.id]);
   useEffect(() => { if (r) nav.setOptions({ title: `Perfect ${r.nation}` }); }, [r?.nation]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (r === undefined) return <Loading />;
   if (r === null) return <Empty title={t('No such nation')} action={<Btn label={t('Nations')} onPress={() => router.replace('/nations')} />} />;
   const locked = !r.full;
-  const more = (n: number, shown: number) => (locked && n > shown ? <Text style={st.more}>{t('{n} more for Co-Designers', { n: n - shown })}</Text> : null);
+  const more = (n: number, shown: number) => (locked && n > shown ? <Text style={st.more}>{t('{n} more for members', { n: n - shown })}</Text> : null);
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
       <View style={st.hero}>
         <Kicker style={{ color: C.gold }}>{t('Perfect Nations Design Studio')}</Kicker>
         <Text style={st.h1}>{`Perfect ${r.nation}`}</Text>
-        <Text style={st.lead}>{t('The Data Room of {x}: who already finances it, what the BASE standards cost, what it owns and what is coming to market.', { x: r.nation })}</Text>
+        <Text style={st.lead}>{t('The Data Room of {x}: who already finances it, what the BASE standards cost and what it owns.', { x: r.nation })}</Text>
         <View style={st.kpis}>
           <Kpi n={r.counts.cap} l={t('lines of capital already committed')} />
           <Kpi n={r.counts.ll} l={t('BASE standards on the Living Line')} />
           <Kpi n={r.counts.al} l={t('assets in the asset ledger')} />
-          <Kpi n={r.counts.pl} l={t('deals in the PN Pipeline')} />
+          {r.pipeline_locked ? null : <Kpi n={r.counts.pl} l={t('deals in the PN Pipeline')} />}
         </View>
         {r.full ? (
-          <View style={st.badge}><Ionicons name="key" size={15} color={C.depth} /><Text style={st.badgeT}>{t('Open to you as a Co-Designer')}</Text></View>
+          <View style={st.badge}><Ionicons name="key" size={15} color={C.depth} /><Text style={st.badgeT}>{t('Open to every member')}</Text></View>
         ) : (
           <View style={st.gate}>
             <Ionicons name="lock-closed" size={18} color={C.gold} />
             <View style={{ flex: 1 }}>
-              <Text style={st.gateH}>{t('The full Data Room is for Co-Designers')}</Text>
-              <Text style={st.gateL}>{t('Visitors and members see the first lines of each room. Co-Designers, by invitation, see everything.')}</Text>
+              <Text style={st.gateH}>{t('The full Data Room is for members')}</Text>
+              <Text style={st.gateL}>{t('Visitors see the first lines of each room. Members, free, see everything.')}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-                {session ? <Btn small label={t('Become a Co-Designer')} onPress={() => router.push('/co-designer')} />
-                  : <Btn small label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />}
+                <Btn small label={t('Join the Design Studio, free')} onPress={() => router.push('/sign-in')} />
               </View>
             </View>
           </View>
@@ -90,7 +86,7 @@ export default function DataRoom() {
         <Btn small kind="line" label={t('Every deal in {x}', { x: r.nation })} onPress={() => router.push({ pathname: '/register', params: { nation: r.slug, name: r.nation } })} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
       </Section>
 
-      <Section no="02" title={t('The Living Line')} line={t('Where {x} stands on each BASE standard; for Co-Designers, the cost of each standard a person a year, and the Gap.', { x: r.nation })}>
+      <Section no="02" title={t('The Living Line')} line={t('Where {x} stands on each BASE standard; for members, the cost of each standard a person a year, and the Gap.', { x: r.nation })}>
         {r.living_line?.perfect_capita ? (
           <View style={st.sum}>
             <SumFig v={r.living_line.perfect_capita} l={t('a person a year: the cost of the BASE standards for one citizen')} />
@@ -118,7 +114,7 @@ export default function DataRoom() {
             </View>
           );
         })}
-        {locked ? <Text style={st.more}>{t('The cost of each standard and the Gap are for Co-Designers.')}</Text> : null}
+        {locked ? <Text style={st.more}>{t('The cost of each standard and the Gap are for members.')}</Text> : null}
         {r.living_line?.notes?.length ? (
           <View style={{ marginTop: 6 }}>
             {r.living_line.notes.map((x, i) => <Text key={i} style={st.note}>{x}</Text>)}
@@ -157,7 +153,7 @@ export default function DataRoom() {
         ) : null}
       </Section>
 
-      <Section no="04" title={t('The PN Pipeline')} line={t('What is coming to market for {x}, what has closed, and comparable deals.', { x: r.nation })}>
+      {r.pipeline_locked ? null : <Section no="04" title={t('The PN Pipeline')} line={t('What is coming to market for {x}, what has closed, and comparable deals.', { x: r.nation })}>
         {r.pipeline.map((p, i) => (
           <React.Fragment key={i}>
             {/* Preeti Sinha, 19 Dec 2026: comparable deals from before 2017 stay, with their year, under Earlier deals. */}
@@ -176,19 +172,9 @@ export default function DataRoom() {
             </Pressable>
           </React.Fragment>
         ))}
-        {r.pipeline_locked ? (
-          <View style={st.box}>
-            <Text style={st.boxH}>{t('{n} deals in the PN Pipeline, for Co-Designers', { n: r.counts.pl.toLocaleString('en-US') })}</Text>
-            <Text style={st.note}>{t('Deals coming to market, debts falling due and comparable deals: the PN Pipeline is in the Co-Designer space.')}</Text>
-            <Btn small label={t(session ? 'Ask to become a Co-Designer' : 'Join, then ask')} onPress={() => goCoDesigner(!!session)} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
-          </View>
-        ) : (
-          <>
-            {!r.pipeline.length ? <Text style={st.itemM}>{t('No deals in the PN Pipeline for {x} yet.', { x: r.nation })}</Text> : null}
-            {more(r.counts.pl, r.pipeline.length)}
-          </>
-        )}
-      </Section>
+        {!r.pipeline.length ? <Text style={st.itemM}>{t('No deals in the PN Pipeline for {x} yet.', { x: r.nation })}</Text> : null}
+        {more(r.counts.pl, r.pipeline.length)}
+      </Section>}
 
       <GoldLine style={{ marginTop: 20, marginBottom: -11, zIndex: 2 }} />
       <Pressable style={st.out} onPress={() => router.push(`/nation/${r.slug}`)}>
