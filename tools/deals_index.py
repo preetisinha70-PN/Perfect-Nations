@@ -83,6 +83,12 @@ GROUPS = {
     'Habitat for Humanity\u2019s MicroBuild Fund': 'Habitat for Humanity, MicroBuild Fund',
     'Amethis Fund III': 'Amethis', 'Amethis MENA Fund II': 'Amethis', 'Amethis MENA Fund III': 'Amethis',
     'Poul Due Jensen Foundation': 'Grundfos Foundation', 'The Grundfos Foundation': 'Grundfos Foundation',
+    'Lok Capital Fund V': 'Lok Capital', 'Lok Capital V': 'Lok Capital', 'Lok Capital Fund IV': 'Lok Capital',
+    'Lok Capital IV': 'Lok Capital', 'Lok Capital IV LLC': 'Lok Capital',
+    'CFBF': 'Climate Finance Blending Facility', 'Climate Finance Blending Facility Limited':
+    'Climate Finance Blending Facility', 'Infracredit': 'InfraCredit',
+    'Infrastructure Credit Guarantee Company': 'InfraCredit',
+    'Acumen Hardest-to-Reach': 'Acumen', 'Hardest-to-Reach': 'Acumen',
 }
 # The type of each funder, as the capital instruments register labels deal types (multi, regional, bilat,
 # private, impact). Known institutions are typed here; any other funder takes the most common type of its
@@ -111,16 +117,17 @@ for _t, _names in {
               'Saudi Fund for Development', 'Abu Dhabi Fund for Development', 'Millennium Challenge Corporation',
               'UK Caribbean Infrastructure Fund', 'Ireland Trust Fund', 'International Partners Group', 'Proparco',
               'FMO', 'DEG', 'British International Investment', 'Norfund', 'Swedfund', 'Finnfund', 'FinDev Canada',
-              'Japan Fund for the Joint Crediting Mechanism', 'Japan Fund for Prosperous and Resilient Asia and the Pacific'],
+              'Japan Fund for the Joint Crediting Mechanism', 'Japan Fund for Prosperous and Resilient Asia and the Pacific',
+              'Climate Finance Blending Facility'],
     'private': ['Standard Chartered', 'HSBC', 'BNP Paribas', 'Soci\u00e9t\u00e9 G\u00e9n\u00e9rale', 'Commerzbank',
                 'First Abu Dhabi Bank', 'NMB Bank', 'Masdar', 'ACWA Power', 'TotalEnergies', 'Eni', 'ConocoPhillips',
-                'Qair', 'Sunly', 'ACEA', 'Copenhagen Infrastructure Partners'],
+                'Qair', 'Sunly', 'ACEA', 'Copenhagen Infrastructure Partners', 'InfraCredit'],
     'impact': ['The Nature Conservancy', 'Conservation International', 'Acumen', 'responsAbility',
                'Save the Children Australia', 'GiveWell', 'Coefficient Giving', 'Gates Foundation',
                'Development Partners International', 'GEF Capital Partners', 'Uptime Global',
                'British Asian Trust', 'Children\u2019s Investment Fund Foundation', 'Michael & Susan Dell Foundation',
                'JSW Foundation', 'Dubai Cares', 'Habitat for Humanity, MicroBuild Fund', 'Amethis',
-               'Grundfos Foundation', 'Google.org'],
+               'Grundfos Foundation', 'Google.org', 'Lok Capital'],
 }.items():
     for _n in _names:
         FUNDER_TYPE[_n] = _t

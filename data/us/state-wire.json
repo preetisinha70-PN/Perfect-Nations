@@ -1,7 +1,7 @@
 {
  "page": "us-state-wire",
  "updated": "2026-12-22",
- "about": "The financing news of the open Perfect States, shown as a moving tape on each state blueprint and on /perfect-states/. Each item: the state, the date (YYYY-MM-DD, or YYYY-MM when the source gives only the month), the headline figure as published, one line in Perfect Nations words, the kind of deal, an optional signal (First, Record, Green), the source and its https address. Primary sources first (the issuer, the State, the rating agency); every figure as the source states it. Built in by tools/build_us_state.py and tools/build_us_states.py (Preeti Sinha, Founder, 2 Dec 2026: 'Can the ticker tape have top news of the state? Financing.').",
+ "about": "The financing news of the open Perfect States, shown as a moving tape on each state blueprint and on /perfect-states/. Each item: the state, the date (YYYY-MM-DD, or YYYY-MM when the source gives only the month), the headline figure as published, one line in Perfect Nations words, the kind of deal, an optional signal (First, Record, Green), the source and its https address. Primary sources first (the issuer, the State, the rating agency); every figure as the source states it. Built in by tools/build_us_state.py and tools/build_us_states.py (Preeti Sinha, Founder, 2 Dec 2026: 'Can the ticker tape have top news of the state? Financing.'). source2 and url2 are an optional second source. Each item is checked by a second reader: tools/audit_state_wire.py.",
  "items": [
   {
    "state": "California",
@@ -30,7 +30,7 @@
    "slug": "west-virginia",
    "date": "2026-12-10",
    "figure": "US$1.5m",
-   "line": "From the Governor’s contingency fund to feed families through Christmas and into the new year: $900,000 for Mountaineer Food Bank and $600,000 for Facing Hunger Foodbank",
+   "line": "The Governor’s holiday food aid, through Christmas and into the new year: $900,000 from the contingency fund for Mountaineer Food Bank and $600,000 for Facing Hunger Foodbank",
    "type": "State funding",
    "signal": "",
    "source": "Office of the Governor of West Virginia",
@@ -106,7 +106,7 @@
    "state": "North Carolina",
    "slug": "north-carolina",
    "date": "2026-12-01",
-   "figure": "US$8.3m",
+   "figure": "Up to US$8.3m",
    "line": "Bonds approved for 85 affordable homes in Mecklenburg County",
    "type": "Revenue bonds",
    "signal": "",
@@ -119,7 +119,7 @@
    "date": "2026-11-30",
    "figure": "US$8.3m",
    "line": "Water projects in Clay County as a statewide water and wastewater dashboard opens",
-   "type": "State grants",
+   "type": "Water projects",
    "signal": "",
    "source": "Office of the Governor of West Virginia",
    "url": "https://governor.wv.gov/article/governor-morrisey-unveils-statewide-water-and-wastewater-dashboard-announces-nearly-83"
@@ -217,7 +217,7 @@
    "slug": "hawaii",
    "date": "2026-10-30",
    "figure": "US$7.45m",
-   "line": "Federal rental help for homes for people with disabilities, the largest award in the program",
+   "line": "Federal rental help for homes for people with disabilities, the largest award of this round",
    "type": "Federal grant",
    "signal": "",
    "source": "Hawaii Housing Finance and Development Corporation",
@@ -285,7 +285,7 @@
    "figure": "US$10bn",
    "line": "The Clean Water Trust passes $10bn in loans to nearly 300 communities",
    "type": "Water revolving fund",
-   "signal": "Record",
+   "signal": "",
    "source": "Massachusetts Treasurer",
    "url": "https://www.mass.gov/news/treasurer-goldberg-and-clean-water-trust-celebrate-over-10-billion-in-loans-to-cities-towns-and-water-utilities-across-massachusetts"
   },
@@ -338,7 +338,7 @@
    "slug": "illinois",
    "date": "2026-09-22",
    "figure": "US$900m",
-   "line": "The State sells general obligation bonds in three series",
+   "line": "The State offers general obligation bonds in three series by competitive sale",
    "type": "General obligation bonds",
    "signal": "",
    "source": "State of Illinois Capital Markets",
@@ -360,11 +360,22 @@
    "slug": "alaska",
    "date": "2026-09-14",
    "figure": "US$80m",
-   "line": "Veterans Mortgage Program bonds, 2026 First Series",
+   "line": "Veterans Mortgage Program bonds, 2026 First Series, offered by competitive sale",
    "type": "Housing bonds",
    "signal": "",
    "source": "Alaska Housing Finance Corporation",
    "url": "https://arizent.brightspotcdn.com/85/e1/fc4d92b04644aac5268628390439/090826-ak-alaska-housing-finance-corporation-bonds-snos-091426.pdf"
+  },
+  {
+   "state": "Minnesota",
+   "slug": "minnesota",
+   "date": "2026-09-14",
+   "figure": "US$1.03bn",
+   "line": "State general obligation bonds for programs and capital improvements, with a refinancing for savings",
+   "type": "General obligation bonds",
+   "signal": "",
+   "source": "Minnesota Management and Budget",
+   "url": "https://mn.gov/mmb/mmbhome/?id=1059-767902"
   },
   {
    "state": "New Jersey",
@@ -376,17 +387,6 @@
    "signal": "",
    "source": "Office of the Governor of New Jersey",
    "url": "https://www.nj.gov/governor/news/2026/20260903b.shtml"
-  },
-  {
-   "state": "Minnesota",
-   "slug": "minnesota",
-   "date": "2026-09",
-   "figure": "US$1.03bn",
-   "line": "State general obligation bonds for programs and capital improvements, with a refinancing for savings",
-   "type": "General obligation bonds",
-   "signal": "",
-   "source": "Minnesota Management and Budget",
-   "url": "https://mn.gov/mmb/mmbhome/?id=1059-767902"
   },
   {
    "state": "Texas",
@@ -419,7 +419,9 @@
    "type": "Credit rating",
    "signal": "",
    "source": "Illinois Comptroller",
-   "url": "https://illinoiscomptroller.gov/newsroom/press-releases/comptroller-susana-mendoza-welcomes-11th-credit-upgrade"
+   "url": "https://illinoiscomptroller.gov/newsroom/press-releases/comptroller-susana-mendoza-welcomes-11th-credit-upgrade",
+   "source2": "State of Illinois Capital Markets",
+   "url2": "https://capitalmarkets.illinois.gov/content/dam/soi/en/web/capitalmarkets/documents/recent-bond-sales/State%20of%20Illinois%20General%20Obligation%20Bonds%20Series%20of%20October%202026ABC.pdf"
   },
   {
    "state": "Alabama",
@@ -437,7 +439,7 @@
    "slug": "mississippi",
    "date": "2026-08-04",
    "figure": "Up to US$216m",
-   "line": "A taxable general obligation note to finance an economic development project",
+   "line": "The State Bond Commission considers a taxable general obligation note to finance an economic development project",
    "type": "General obligation note",
    "signal": "",
    "source": "Mississippi State Bond Commission",
@@ -463,7 +465,7 @@
    "type": "Revenue bonds",
    "signal": "",
    "source": "California State Treasurer",
-   "url": "https://website-prod.treasurer.ca.gov/sites/default/files/executive-office/26.34.pdf"
+   "url": "https://www.treasurer.ca.gov/sites/default/files/executive-office/26.34.pdf"
   },
   {
    "state": "Arkansas",
@@ -481,7 +483,7 @@
    "slug": "florida",
    "date": "2026-07",
    "figure": "US$285m",
-   "line": "Florida refinances school construction bonds to lower what it pays",
+   "line": "Florida refinances its public school construction bonds",
    "type": "Refunding bonds",
    "signal": "",
    "source": "Florida Division of Bond Finance",
@@ -536,7 +538,7 @@
    "slug": "new-mexico",
    "date": "2026-06-09",
    "figure": "US$220m",
-   "line": "The first sale of a US$1.5 billion transportation bond programme",
+   "line": "The first sale of a US$1.5 billion transportation bond program",
    "type": "Transportation bonds",
    "signal": "First",
    "source": "New Mexico Department of Transportation",
@@ -580,7 +582,7 @@
    "slug": "indiana",
    "date": "2026-06",
    "figure": "US$76.3m",
-   "line": "Low-interest water and sewer financing for seven communities from the State Revolving Fund",
+   "line": "Low-interest financing for drinking water in seven communities from the State Revolving Fund",
    "type": "Revolving fund loans",
    "signal": "",
    "source": "Indiana Finance Authority",
@@ -657,7 +659,7 @@
    "slug": "mississippi",
    "date": "2026-04-15",
    "figure": "Up to US$110m",
-   "line": "Single-family mortgage revenue bonds, Series 2026C, for home buyers",
+   "line": "Single-family mortgage revenue bonds, Series 2026C, proposed for home buyers",
    "type": "Housing bonds",
    "signal": "",
    "source": "Mississippi Home Corporation",
@@ -701,7 +703,7 @@
    "slug": "connecticut",
    "date": "2026-03-18",
    "figure": "US$582m",
-   "line": "The largest bond sale in the history of the UConn 2000 programme",
+   "line": "The largest bond sale in the history of the UConn 2000 program",
    "type": "University bonds",
    "signal": "Record",
    "source": "Connecticut State Treasurer",
@@ -723,7 +725,7 @@
    "slug": "indiana",
    "date": "2026-03-09",
    "figure": "AAA",
-   "line": "Fitch affirms the State’s top credit rating, outlook stable",
+   "line": "Fitch’s rating report holds the State at its top credit rating, outlook stable",
    "type": "Credit rating",
    "signal": "",
    "source": "Fitch Ratings, via Indiana Finance Authority",
