@@ -16,6 +16,9 @@ A file is rewritten only when its numbers change, so the branch gains a commit o
 answer is refused, and the files kept as they are, if it is not whole: fewer than 1,000 deals or 150 nations, no
 funders, or a total more than 2 percent below the last snapshot (a large removal is a decision, not a refresh;
 run with --allow-drop once it is confirmed).
+From 23 December 2026 a fall in the total holds back the counts only: the wire is still written, so State of Nations
+keeps its new deals. (558 grants moved to their own tab on 22 December, and the refusal had frozen the wire too.) The
+run then ends marked as failed, after the wire is committed, so the held counts are seen: held=1 in GITHUB_OUTPUT.
 
     python3 tools/site_snapshot.py [--out site-data] [--from answer.json] [--allow-drop] [--wait MINUTES]
 
@@ -123,15 +126,22 @@ def main():
     site = os.path.join(a.out, 'site')
     os.makedirs(site, exist_ok=True)
     prev = read(os.path.join(site, 'counts.json'))
-    if prev and not a.allow_drop and deals < 0.98 * int(prev.get('deals') or 0):
-        sys.exit('site_snapshot: refused, the total fell from %d to %d deals (more than 2 percent); kept the last '
-                 'snapshot. Run with --allow-drop once the removal is confirmed.' % (int(prev['deals']), deals))
+    held = bool(prev and not a.allow_drop and deals < 0.98 * int(prev.get('deals') or 0))
+    if held:
+        print('::error::site_snapshot: counts held, the total fell from %d to %d deals (more than 2 percent); the '
+              'wire is still written. Run with --allow-drop once the removal is confirmed.'
+              % (int(prev['deals']), deals))
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+                f.write('held=1\n')
     asof = snap.get('asof') or ''
     files = {
         'counts': dict(c, v=1),
         'league': dict(lg, v=1, std=STD8),
         'nations': {'v': 1, 'n': nat},
     }
+    if held:
+        files = {}
     try:
         wsnap = read(a.wsrc) if a.wsrc else (None if a.src else ask(WIRE_URL))
     except Exception as e:  # noqa: BLE001

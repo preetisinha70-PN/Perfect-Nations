@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      allow_drop:
+        description: 'Accept a fall of more than 2 percent in the number of deals (a confirmed removal)'
+        type: boolean
+        default: false
   # 19 Dec 2026: GitHub runs the schedule above only every few hours, so a new edition of the wire also starts a
   # refresh, which waits (at most 75 minutes) for the deal database to take it in at its hourly sync.
   push:
@@ -36,7 +41,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Ask the deal database and write the snapshot
-        run: python3 tools/site_snapshot.py --out site-data ${{ github.event_name == 'push' && '--wait 75' || '' }}
+        id: snap
+        run: python3 tools/site_snapshot.py --out site-data ${{ github.event_name == 'push' && '--wait 75' || '' }} ${{ inputs.allow_drop && '--allow-drop' || '' }}
       - name: Commit it to site-data when a number changed
         working-directory: site-data
         run: |
@@ -50,3 +56,8 @@ jobs:
           fi
           git commit -q -m "Site snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin HEAD:refs/heads/site-data
+      - name: Say so when the counts were held back
+        if: steps.snap.outputs.held == '1'
+        run: |
+          echo "::error::The wire was published; the counts were held because the total fell by more than 2 percent. Run this workflow with allow_drop once the removal is confirmed."
+          exit 1
