@@ -73,7 +73,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full, local }: Prop
     if (needSignIn(!!meId)) return;
     const { error } = await supabase.from('posts').insert({ author_id: meId, body: '', repost_of: target.id });
     if (error) return notice('Not reposted', /row-level security/i.test(error.message) ? 'Posting is paused for this account, or the Community Rules have not been accepted yet.' : error.message);
-    notice('Reposted', 'It is on your profile and in the Community feed.');
+    notice('Reposted', 'It is on your profile and in the Design Studio feed.');
   };
   // The nations this post is about or names: the one it was written about first, then the ones in its words.
   const named = (p.nations?.length ? p.nations : nationsIn(`${p.body}\n${p.body_en ?? ''}`, pop.list));

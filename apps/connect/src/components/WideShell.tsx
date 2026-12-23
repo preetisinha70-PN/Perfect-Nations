@@ -29,7 +29,7 @@ function LeftNav() {
   const app: Item[] = [
     { icon: 'trending-up', label: 'Deals', go: () => router.navigate('/'), on: path === '/' },
     { icon: 'albums-outline', label: 'Every deal', go: () => router.navigate('/register'), on: path === '/register' },
-    { icon: 'people', label: 'Community', go: () => router.navigate('/community'), on: path === '/community' },
+    { icon: 'people', label: 'Design Studio', go: () => router.navigate('/community'), on: path === '/community' },
     { icon: 'person-add-outline', label: 'Members', go: () => router.navigate('/people'), on: path === '/people' },
     { icon: 'earth', label: 'Nations', go: () => router.navigate('/nations'), on: path === '/nations' },
     { icon: 'school', label: 'Courses', go: () => router.navigate('/courses'), on: path === '/courses' || path.startsWith('/course') || path.startsWith('/lesson') },
@@ -114,7 +114,7 @@ function RightRail() {
         </View>
       )}
       <View style={st.box}>
-        <Text style={st.boxH}>{t('Who the Community is for')}</Text>
+        <Text style={st.boxH}>{t('Who the Design Studio is for')}</Text>
         {AUDIENCE.map(([icon, h, l]) => (
           <View key={h} style={st.aud}>
             <Ionicons name={icon as never} size={20} color={C.goldDeep} style={{ marginTop: 2 }} />

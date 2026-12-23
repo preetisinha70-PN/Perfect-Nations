@@ -12,7 +12,7 @@ type Ring = 'visitor' | 'member' | 'co';
 
 const OPENS: Record<Ring, string[]> = {
   visitor: ['The latest deals and their term sheets', 'Deal Notes and the first lines of the Perfect Nations view', 'Nation pages and sample deals of Every deal'],
-  member: ['Every deal of 195 nations, and search', 'The Community: posts, comments, stories and messages', 'Alerts on topics and nations you follow'],
+  member: ['Every deal of 195 nations, and search', 'The Design Studio: posts, comments, stories and messages', 'Alerts on topics and nations you follow'],
   co: ['Each nation’s private room and Data Room', 'The PN Pipeline: deals coming to market and debts falling due', 'The full Perfect Nations view and advice on every deal', 'Data downloads', 'Live Deal Drops with Perfect Nations', 'The gold badge; the first 100 are Founding Co-Designers'],
 };
 
@@ -45,7 +45,7 @@ export function TierRings({ onCo }: { onCo?: () => void }) {
       {head('visitor', 'Visitors', 'Read the deals and term sheets', 'eye-outline')}
       {list('visitor')}
       <View style={st.middle}>
-        {head('member', 'Members, free', 'Every deal, the Community, alerts', 'people-outline')}
+        {head('member', 'Members, free', 'Every deal, the Design Studio, alerts', 'people-outline')}
         {list('member')}
         <View style={st.inner}>
           {head('co', 'Co-Designers', 'By invitation or approval', 'ribbon-outline', true)}

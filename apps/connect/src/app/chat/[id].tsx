@@ -37,7 +37,7 @@ export default function Chat() {
         {Platform.OS !== 'web' ? <NoScreenshots /> : null}
         <View style={st.band}>
           <Ionicons name="lock-closed" size={14} color={C.gold} />
-          <Text style={st.bandT}>Private to Co-Designers. Nothing here reaches the Community feed, and no message is sent by email.</Text>
+          <Text style={st.bandT}>Private to Co-Designers. Nothing here reaches the Design Studio feed, and no message is sent by email.</Text>
         </View>
         <Room table="messages" field="conversation_id" value={id} emptyLine="The Circle is open. Write to every Co-Designer, in any language: it is shown in English to the others." />
       </View>

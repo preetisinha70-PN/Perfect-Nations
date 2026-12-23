@@ -147,7 +147,7 @@ export default function EventEdit() {
         ) : null}
         {d.format === 'written' ? (
           <>
-            <Label t="The discussion post in the Community (paste its link once posted)" />
+            <Label t="The discussion post in the Design Studio (paste its link once posted)" />
             <Field value={d.post_id} onChange={(v) => set('post_id', v.trim())} placeholder="https://app.perfectnations.com/post/..." max={200} />
           </>
         ) : null}

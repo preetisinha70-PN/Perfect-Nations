@@ -108,7 +108,7 @@ export default function People() {
       }
       ListEmptyComponent={rows === null ? <Loading /> : (
         <Empty title={browsing ? t('You are the first member here') : t('No members match')}
-          line={browsing ? t('Invite colleagues to join the Community.') : t('Try another name, institution or country, or another field.')} />
+          line={browsing ? t('Invite colleagues to join the Design Studio.') : t('Try another name, institution or country, or another field.')} />
       )}
       renderItem={({ item: m }) => (
         <View style={st.row}>
