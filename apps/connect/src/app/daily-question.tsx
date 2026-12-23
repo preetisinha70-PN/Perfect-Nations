@@ -72,7 +72,7 @@ export default function DailyQuestion() {
       <View key={d.id} style={st.card}>
         <Kicker>{[d.pictures?.[0]?.nation, `Draft · ${dayText(d.day)}`].filter(Boolean).join(' · ')}</Kicker>
         {d.pictures?.length ? <PostPhotos photos={assetPhotos(d.pictures)} /> : null}
-        <TextInput value={t} onChangeText={(v) => setText((o) => ({ ...o, [d.id]: v }))} multiline maxLength={MAX} style={[st.input, isQuiz && { minHeight: 80 }]} />
+        <QuestionBox value={t} onChange={(v) => setText((o) => ({ ...o, [d.id]: v }))} />
         {isQuiz ? (picks[d.id] ?? d.choices ?? []).map((c, i) => (
           <View key={i} style={[st.choice, i === d.answer && st.choiceOn]}>
             <Text style={st.letter}>{'ABC'[i]}</Text>
@@ -116,12 +116,25 @@ export default function DailyQuestion() {
       {day.length ? day.map(card) : <Text style={st.l}>No drafts waiting. The next three arrive tomorrow morning.</Text>}
       <View style={st.card}>
         <Kicker>Or write your own</Kicker>
-        <TextInput value={own} onChangeText={setOwn} multiline maxLength={MAX} placeholder="Your question for the community" placeholderTextColor={C.muted} style={st.input} />
+        <QuestionBox value={own} onChange={setOwn} placeholder="Your question for the community" />
         <Text style={st.count}>{own.length} / {MAX}</Text>
         <Btn small label="Post my question" onPress={() => post(null, own)} disabled={busy || own.trim().length < 3} style={{ alignSelf: 'flex-start' }} />
       </View>
       </>)}
     </ScrollView>
+  );
+}
+
+// The question, ready to edit, in a box that always fits its words with the same space above and below. A hidden copy of
+// the words sets the height, so the box never cuts or scrolls them (Preeti Sinha, 22 Dec 2026: "The words are not
+// centered in the boxes").
+function QuestionBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+  return (
+    <View style={st.box}>
+      <Text style={[st.words, { opacity: 0 }]} aria-hidden importantForAccessibility="no-hide-descendants">{(value || placeholder || ' ') + (value.endsWith('\n') ? ' ' : '')}</Text>
+      <TextInput value={value} onChangeText={onChange} multiline scrollEnabled={false} maxLength={MAX} placeholder={placeholder} placeholderTextColor={C.muted}
+        accessibilityLabel="The question" style={[st.words, st.typing]} />
+    </View>
   );
 }
 
@@ -131,7 +144,9 @@ const st = StyleSheet.create({
   today: { padding: 14, borderRadius: 18, backgroundColor: C.earth, borderWidth: 2, borderColor: C.gold },
   todayT: { fontFamily: F.head, fontSize: 22, lineHeight: 26, color: C.ivory, marginTop: 6 },
   card: { padding: 14, borderRadius: 18, backgroundColor: C.paper, borderWidth: 1, borderColor: C.gold, gap: 8 },
-  input: { minHeight: 152, textAlignVertical: 'top', borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.ivory, padding: 12, fontFamily: F.headSemi, fontSize: 19, lineHeight: 24, color: C.earth },
+  box: { borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.ivory, overflow: 'hidden' },
+  words: { paddingHorizontal: 12, paddingTop: 13, paddingBottom: 13, fontFamily: F.headSemi, fontSize: 19, lineHeight: 24, color: C.earth, includeFontPadding: false },
+  typing: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, margin: 0, borderWidth: 0, textAlignVertical: 'top' },
   why: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: C.muted },
   tabs: { flexDirection: 'row', gap: 8 },
   tab: { flex: 1, minHeight: 50, borderRadius: 16, borderWidth: 1.5, borderColor: C.gold, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingVertical: 6 },
