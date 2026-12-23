@@ -2,7 +2,7 @@
 import { supabase } from './supabase';
 import type { DealNote, DealTalk, Nation, NationLanguage, NoteLite, Photo, PollResult, Post, QuizResult, Story, Wire, WireActivity } from './types';
 
-export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_principal, is_founding, is_verified_official';
+export const MEMBER_LITE = 'id, handle, display_name, headline, institution, avatar_path, is_principal, is_chief, is_founding, is_verified_official';
 export const POST_SELECT = `*, author:members!posts_author_id_fkey(${MEMBER_LITE}), likes:post_likes(count), comments:post_comments(count), photos:post_photos(id, path, width, height, position, ai_status, is_hidden)`;
 
 // The address of a photo in the post-photos bucket. A picture of a nation's asset already has its full address.

@@ -92,7 +92,7 @@ function RightRail() {
           {people === null ? null : people.length ? people.map((p) => (
             <View key={p.id} style={st.person}>
               <Pressable onPress={() => router.push(`/member/${p.id}`)} style={st.personL}>
-                <Avatar m={p} size={42} />
+                <Avatar m={{ ...p, is_principal: !!p.is_principal }} size={42} />
                 <View style={{ flex: 1 }}>
                   <Text style={st.pName} numberOfLines={2}>{p.display_name}</Text>
                   {p.headline || p.institution ? <Text style={st.pLine} numberOfLines={1}>{p.headline || p.institution}</Text> : null}

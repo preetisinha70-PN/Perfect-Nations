@@ -1,11 +1,11 @@
 // One membership (Preeti Sinha, 22 and 23 Dec 2026): everyone who joins is a Co-Designer with the same Design Studio.
-// Principal Designer is a title the administrator awards, and Verified official a badge. Downloads: 2,000 deals a day.
+// The Chief Designer names Principal Designers and the 100 Founding Co-Designers; Verified official is a badge. Downloads: 2,000 deals a day.
 import { Platform } from 'react-native';
 import { supabase } from './supabase';
 import type { RegParams } from './data';
 import { regFilters } from './data';
 
-export const setPrincipal = (member: string, award: boolean) => supabase.rpc('set_principal', { member, award });
+export const setTitle = (member: string, title: 'principal' | 'founding', award: boolean) => supabase.rpc('set_designer_title', { member, title, award });
 export const setVerifiedOfficial = (member: string, verified: boolean) => supabase.rpc('set_verified_official', { member, verified });
 
 // Download the deals of a search in Every deal as a spreadsheet (CSV).
