@@ -1,22 +1,27 @@
-// The badges of Perfect Nations: the gold Co-Designer badge (Founding Co-Designer for the first 100) and Verified official.
+// The titles of Perfect Nations (23 Dec 2026): everyone is a Co-Designer, the first 100 Founding Co-Designers; Principal
+// Designer, in gold, is awarded by Perfect Nations. Verified official is a badge of its own.
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { C, F } from '../lib/theme';
 import { useT } from '../lib/lang';
 
-type B = { is_co_designer?: boolean | null; is_founding?: boolean | null; is_verified_official?: boolean | null } | null | undefined;
+type B = { is_principal?: boolean | null; is_founding?: boolean | null; is_verified_official?: boolean | null } | null | undefined;
 
 export function Badges({ m, size = 'sm', dark = false }: { m: B; size?: 'sm' | 'md'; dark?: boolean }) {
   const t = useT();
-  if (!m || (!m.is_co_designer && !m.is_verified_official)) return null;
+  if (!m) return null;
   const big = size === 'md';
+  // Everyone is a Co-Designer: the plain word shows on a profile, not beside every name in a list.
+  const title = m.is_principal ? 'Principal Designer' : m.is_founding ? 'Founding Co-Designer' : big ? 'Co-Designer' : null;
+  if (!title && !m.is_verified_official) return null;
+  const gold = !!m.is_principal;
   return (
     <View style={[st.row, big && { justifyContent: 'center', marginTop: 6 }]}>
-      {m.is_co_designer ? (
-        <View style={[st.co, big && st.big]}>
-          <Ionicons name="ribbon" size={big ? 14 : 11} color={C.depth} />
-          <Text style={[st.coT, big && st.bigT]}>{t(m.is_founding ? 'Founding Co-Designer' : 'Co-Designer')}</Text>
+      {title ? (
+        <View style={[gold ? st.co : st.off, big && st.big, !gold && { borderColor: C.gold }]}>
+          <Ionicons name={gold ? 'ribbon' : 'color-wand-outline'} size={big ? 14 : 11} color={gold ? C.depth : dark ? C.gold : C.goldDeep} />
+          <Text style={[st.coT, !gold && { color: dark ? C.ivory : C.earth }, big && st.bigT]}>{t(title)}</Text>
         </View>
       ) : null}
       {m.is_verified_official ? (

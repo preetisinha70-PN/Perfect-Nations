@@ -29,7 +29,7 @@ export function PeopleStrip({ title = 'People you may know', seeAll = true }: { 
     <View style={st.wrap}>
       <View style={st.head}>
         <Text style={st.h}>{t(title)}</Text>
-        {seeAll ? <Pressable onPress={() => router.push('/people')} hitSlop={8}><Text style={st.all}>{t('See all members')} ›</Text></Pressable> : null}
+        {seeAll ? <Pressable onPress={() => router.push('/people')} hitSlop={8}><Text style={st.all}>{t('See all Co-Designers')} ›</Text></Pressable> : null}
       </View>
       {people.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 12 }}>
@@ -39,8 +39,8 @@ export function PeopleStrip({ title = 'People you may know', seeAll = true }: { 
               <View key={p.id} style={st.item}>
                 <View>
                   <Pressable onPress={() => router.push(`/member/${p.id}`)} accessibilityLabel={p.display_name}
-                    style={[st.ring, { borderColor: p.is_co_designer ? C.gold : C.earth }]}>
-                    <Avatar m={{ ...p, is_co_designer: false }} size={PHOTO} />
+                    style={[st.ring, { borderColor: p.is_principal ? C.gold : C.earth }]}>
+                    <Avatar m={{ ...p, is_principal: false }} size={PHOTO} />
                   </Pressable>
                   <Pressable disabled={sent} hitSlop={8} style={[st.badge, sent && st.badgeSent]}
                     accessibilityLabel={sent ? t('Asked') : t('Connect')}

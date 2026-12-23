@@ -169,7 +169,7 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
               {base?.view_locked ? (
                 <View style={st.lock}>
                   <Ionicons name="lock-closed" size={16} color={C.gold} />
-                  <Text style={st.lockT}>{t('The full Perfect Nations view is for members.')}</Text>
+                  <Text style={st.lockT}>{t('The full Perfect Nations view is for Co-Designers.')}</Text>
                   <Pressable onPress={() => router.push('/sign-in')} style={st.lockB} hitSlop={6}>
                     <Text style={st.lockBT}>{t('Join the Design Studio, free')}</Text>
                   </Pressable>

@@ -1,5 +1,5 @@
-// Co-Designer: a gold badge that Perfect Nations awards for what a member brings to the Design Studio (22 Dec 2026).
-// It opens nothing: every member has the same Design Studio. Old links and emails to requests still land here.
+// Co-Designers and Principal Designers (23 Dec 2026): everyone who joins is a Co-Designer; Perfect Nations names
+// Principal Designers. The title opens nothing. Old links and emails to requests still land here.
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -15,13 +15,13 @@ export default function CoDesigner() {
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
       <View style={st.card}>
-        <Badges m={{ is_co_designer: true, is_founding: me?.is_co_designer ? me.is_founding : false }} size="md" />
-        <Text style={st.h}>{t(me?.is_co_designer ? 'You are a Co-Designer' : 'The Co-Designer badge')}</Text>
-        <Text style={st.l}>{t('Perfect Nations awards this badge to members for what they bring to the Design Studio: ideas, expertise and help to others.')}</Text>
-        <Text style={st.l}>{t('It is an honor, not a key. Every member sees every deal and every Data Room, and can open a private room.')}</Text>
+        <Badges m={me ?? {}} size="md" />
+        <Text style={st.h}>{t(me?.is_principal ? 'You are a Principal Designer' : session ? 'You are a Co-Designer' : 'Everyone here is a Co-Designer')}</Text>
+        <Text style={st.l}>{t('Everyone who joins the Design Studio designs the prosperity of nations with us. The first 100 are Founding Co-Designers.')}</Text>
+        <Text style={st.l}>{t('Perfect Nations names Principal Designers for what they bring: ideas, expertise and help to others. It is an honor, not a key: every Co-Designer sees every deal and every Data Room, and can open a private room.')}</Text>
         {!session ? <Btn label={t('Join the Design Studio, free')} onPress={() => router.push('/sign-in')} />
           : <Btn label={t('Open the Design Studio')} onPress={() => router.navigate('/community')} />}
-        {me?.is_admin ? <Text style={st.s}>To award the badge, open a member’s profile and tap Award the Co-Designer badge.</Text> : null}
+        {me?.is_admin ? <Text style={st.s}>To award the title, open a profile and tap Name Principal Designer.</Text> : null}
       </View>
     </ScrollView>
   );

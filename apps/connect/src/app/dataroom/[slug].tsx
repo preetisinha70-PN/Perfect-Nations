@@ -44,7 +44,7 @@ export default function DataRoom() {
   if (r === undefined) return <Loading />;
   if (r === null) return <Empty title={t('No such nation')} action={<Btn label={t('Nations')} onPress={() => router.replace('/nations')} />} />;
   const locked = !r.full;
-  const more = (n: number, shown: number) => (locked && n > shown ? <Text style={st.more}>{t('{n} more for members', { n: n - shown })}</Text> : null);
+  const more = (n: number, shown: number) => (locked && n > shown ? <Text style={st.more}>{t('{n} more for Co-Designers', { n: n - shown })}</Text> : null);
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
@@ -59,13 +59,13 @@ export default function DataRoom() {
           {r.pipeline_locked ? null : <Kpi n={r.counts.pl} l={t('deals in the PN Pipeline')} />}
         </View>
         {r.full ? (
-          <View style={st.badge}><Ionicons name="key" size={15} color={C.depth} /><Text style={st.badgeT}>{t('Open to every member')}</Text></View>
+          <View style={st.badge}><Ionicons name="key" size={15} color={C.depth} /><Text style={st.badgeT}>{t('Open to every Co-Designer')}</Text></View>
         ) : (
           <View style={st.gate}>
             <Ionicons name="lock-closed" size={18} color={C.gold} />
             <View style={{ flex: 1 }}>
-              <Text style={st.gateH}>{t('The full Data Room is for members')}</Text>
-              <Text style={st.gateL}>{t('Visitors see the first lines of each room. Members, free, see everything.')}</Text>
+              <Text style={st.gateH}>{t('The full Data Room is for Co-Designers')}</Text>
+              <Text style={st.gateL}>{t('Visitors see the first lines of each room. Co-Designers, free, see everything.')}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
                 <Btn small label={t('Join the Design Studio, free')} onPress={() => router.push('/sign-in')} />
               </View>
@@ -86,7 +86,7 @@ export default function DataRoom() {
         <Btn small kind="line" label={t('Every deal in {x}', { x: r.nation })} onPress={() => router.push({ pathname: '/register', params: { nation: r.slug, name: r.nation } })} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
       </Section>
 
-      <Section no="02" title={t('The Living Line')} line={t('Where {x} stands on each BASE standard; for members, the cost of each standard a person a year, and the Gap.', { x: r.nation })}>
+      <Section no="02" title={t('The Living Line')} line={t('Where {x} stands on each BASE standard; for Co-Designers, the cost of each standard a person a year, and the Gap.', { x: r.nation })}>
         {r.living_line?.perfect_capita ? (
           <View style={st.sum}>
             <SumFig v={r.living_line.perfect_capita} l={t('a person a year: the cost of the BASE standards for one citizen')} />
@@ -114,7 +114,7 @@ export default function DataRoom() {
             </View>
           );
         })}
-        {locked ? <Text style={st.more}>{t('The cost of each standard and the Gap are for members.')}</Text> : null}
+        {locked ? <Text style={st.more}>{t('The cost of each standard and the Gap are for Co-Designers.')}</Text> : null}
         {r.living_line?.notes?.length ? (
           <View style={{ marginTop: 6 }}>
             {r.living_line.notes.map((x, i) => <Text key={i} style={st.note}>{x}</Text>)}

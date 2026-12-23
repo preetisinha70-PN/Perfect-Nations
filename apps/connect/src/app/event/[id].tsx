@@ -56,7 +56,7 @@ export default function EventPage() {
   const has = e.mine === 'registered' || e.mine === 'attended';
   const waiting = e.mine === 'waitlist' || e.mine === 'requested';
   const full = !!(e.capacity && e.seats && e.seats.registered >= e.capacity);
-  const closedToMe = e.audience === 'co_designers' && !(me?.is_co_designer || me?.is_admin);
+  const closedToMe = e.audience === 'co_designers' && !(me?.is_principal || me?.is_admin);
   const open = e.status === 'published' && p !== 'past';
 
   const send = async () => {
@@ -95,7 +95,7 @@ export default function EventPage() {
   else if (has) cta = { label: 'You have a place' };
   else if (waiting) cta = { label: PLACE_WORDS[e.mine!] };
   else if (e.mine === 'declined') cta = { label: 'Not approved this time' };
-  else if (closedToMe) cta = { label: 'About the Co-Designer badge', go: () => router.push('/co-designer') };
+  else if (closedToMe) cta = { label: 'About Co-Designers', go: () => router.push('/co-designer') };
   else cta = { label: e.audience === 'invited' ? 'Ask to join' : full ? 'Join the waiting list' : 'Take a place · free', go: () => setAsking(true) };
   const ctaLive = !!cta?.go;
 
@@ -158,7 +158,7 @@ export default function EventPage() {
               <View style={st.list}>
                 {speakers.map((s, i) => (
                   <Pressable key={s.name + i} disabled={!s.member_id} onPress={() => s.member_id && router.push(`/member/${s.member_id}`)} style={st.sp}>
-                    <Avatar m={{ display_name: s.name, is_co_designer: false }} size={44} />
+                    <Avatar m={{ display_name: s.name, is_principal: false }} size={44} />
                     <View style={{ flex: 1 }}>
                       <Text style={st.spN}>{s.name}</Text>
                       {s.title || s.organisation ? <Text style={st.spT}>{[s.title, s.organisation].filter(Boolean).join(', ')}</Text> : null}

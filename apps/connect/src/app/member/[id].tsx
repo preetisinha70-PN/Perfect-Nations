@@ -12,7 +12,7 @@ import type { Photo, Member, Nation, NationLanguage, Post } from '../../lib/type
 import { PostCard } from '../../components/PostCard';
 import { Avatar, Btn, Chip, Flag, Kicker, Loading, Sheet } from '../../components/ui';
 import { Badges } from '../../components/Badges';
-import { awardCoDesigner, setVerifiedOfficial } from '../../lib/tiers';
+import { setPrincipal, setVerifiedOfficial } from '../../lib/tiers';
 
 export default function MemberPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -76,11 +76,11 @@ export default function MemberPage() {
             {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="line" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
             {conn?.status === 'pending' && conn.requester === id ? <Btn small label="Accept" onPress={accept} /> : null}
             {conn?.status === 'accepted' || me?.is_admin ? <Btn small kind="gold" label="Message" onPress={message} /> : null}
-            {me?.is_admin && !m.is_co_designer ? (
-              <Btn small kind="gold" label="Award the Co-Designer badge" onPress={async () => {
-                const { data, error } = await awardCoDesigner(m.id);
+            {me?.is_admin && !m.is_principal ? (
+              <Btn small kind="gold" label="Name Principal Designer" onPress={async () => {
+                const { error } = await setPrincipal(m.id, true);
                 if (error) return notice('Not saved', error.message);
-                if (data === 'approved' || data === 'already') { setM({ ...m, is_co_designer: true }); notice(`${m.display_name} now has the Co-Designer badge`); }
+                setM({ ...m, is_principal: true }); notice(`${m.display_name} is now a Principal Designer`);
               }} />
             ) : null}
             <Btn small kind="line" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />
@@ -116,6 +116,7 @@ export default function MemberPage() {
         ...(me?.is_admin && !self ? [
           { label: 'Pause posting for 30 days (admin)', danger: true, onPress: async () => { await supabase.rpc('set_member_block', { member: m.id, until: new Date(Date.now() + 30 * 86400000).toISOString(), reason: 'admin' }); notice('Posting paused for 30 days'); } },
           { label: 'Lift any pause (admin)', onPress: async () => { await supabase.rpc('set_member_block', { member: m.id, until: null }); notice('Pause lifted'); } },
+          ...(m.is_principal ? [{ label: 'Remove the title Principal Designer (admin)', onPress: async () => { const { error } = await setPrincipal(m.id, false); if (error) return notice('Not saved', error.message); setM({ ...m, is_principal: false }); } }] : []),
           { label: m.is_verified_official ? 'Remove Verified official (admin)' : 'Mark as Verified official (admin)', onPress: async () => { const v = !m.is_verified_official; const { error } = await setVerifiedOfficial(m.id, v); if (error) return notice('Not saved', error.message); setM({ ...m, is_verified_official: v }); } },
         ] : []),
       ]} />

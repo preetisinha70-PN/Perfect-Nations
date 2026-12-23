@@ -1,11 +1,11 @@
-// One membership (Preeti Sinha, 22 Dec 2026): every member has the same Design Studio. Co-Designer is a badge the
-// administrator awards, and Verified official another. Every member downloads deals, 2,000 a day at most.
+// One membership (Preeti Sinha, 22 and 23 Dec 2026): everyone who joins is a Co-Designer with the same Design Studio.
+// Principal Designer is a title the administrator awards, and Verified official a badge. Downloads: 2,000 deals a day.
 import { Platform } from 'react-native';
 import { supabase } from './supabase';
 import type { RegParams } from './data';
 import { regFilters } from './data';
 
-export const awardCoDesigner = (member: string) => supabase.rpc('invite_co_designer', { member, note: null });
+export const setPrincipal = (member: string, award: boolean) => supabase.rpc('set_principal', { member, award });
 export const setVerifiedOfficial = (member: string, verified: boolean) => supabase.rpc('set_verified_official', { member, verified });
 
 // Download the deals of a search in Every deal as a spreadsheet (CSV).

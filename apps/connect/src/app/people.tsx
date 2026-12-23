@@ -49,7 +49,7 @@ export default function People() {
 
   if (!ready) return <Loading />; // sign-in still being read: no Join screen flash for members
   if (!session) {
-    return <Empty title={t('Meet the members')} line={t('Join Perfect Nations, free, to connect with officials, bankers and students in 195 nations.')}
+    return <Empty title={t('Meet the Co-Designers')} line={t('Join Perfect Nations, free, to connect with officials, bankers and students in 195 nations.')}
       action={<Btn label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} />} />;
   }
   const set = (id: string, s: ConnState) => setStates((o) => new Map(o ?? []).set(id, s));
@@ -103,11 +103,11 @@ export default function People() {
             </Pressable>
           ) : null}
           {browsing ? <PeopleStrip seeAll={false} /> : null}
-          <Text style={st.count}>{rows === null ? ' ' : browsing ? t('All members · {n}', { n: total }) : t('{n} found', { n: total })}</Text>
+          <Text style={st.count}>{rows === null ? ' ' : browsing ? t('All Co-Designers · {n}', { n: total }) : t('{n} found', { n: total })}</Text>
         </View>
       }
       ListEmptyComponent={rows === null ? <Loading /> : (
-        <Empty title={browsing ? t('You are the first member here') : t('No members match')}
+        <Empty title={browsing ? t('You are the first Co-Designer here') : t('No Co-Designers match')}
           line={browsing ? t('Invite colleagues to join the Design Studio.') : t('Try another name, institution or country, or another field.')} />
       )}
       renderItem={({ item: m }) => (
@@ -117,7 +117,7 @@ export default function People() {
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <Text style={st.name} numberOfLines={1}>{m.display_name}</Text>
-                {isNew(m.created_at) ? <Text style={st.new}>{t('New member')}</Text> : null}
+                {isNew(m.created_at) ? <Text style={st.new}>{t('New Co-Designer')}</Text> : null}
               </View>
               {m.headline || m.institution ? <Text style={st.sub} numberOfLines={1}>{[m.headline, m.institution].filter(Boolean).join(' · ')}</Text> : null}
               {m.city || m.country || m.role_kind ? <Text style={st.meta} numberOfLines={1}>{[[m.city, m.country].filter(Boolean).join(', ') || null, m.role_kind ? t(m.role_kind.charAt(0).toUpperCase() + m.role_kind.slice(1)) : null].filter(Boolean).join(' · ')}</Text> : null}

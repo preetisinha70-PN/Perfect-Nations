@@ -10,7 +10,7 @@ export type Member = {
   bio: string | null;
   avatar_path: string | null;
   language: string;
-  is_co_designer: boolean;
+  is_principal: boolean;
   is_founding?: boolean;
   is_verified_official?: boolean;
   co_designer_since?: string | null;
@@ -20,7 +20,7 @@ export type Member = {
   email_notes?: string;
   created_at: string;
 };
-export type MemberLite = Pick<Member, 'id' | 'handle' | 'display_name' | 'headline' | 'institution' | 'avatar_path' | 'is_co_designer' | 'is_founding' | 'is_verified_official'>;
+export type MemberLite = Pick<Member, 'id' | 'handle' | 'display_name' | 'headline' | 'institution' | 'avatar_path' | 'is_principal' | 'is_founding' | 'is_verified_official'>;
 
 // A deal on the Perfect Nations Wire, as public.wire_cards gives it (19 Dec 2026: trusted sources only, and a term
 // sheet for every deal). A news report is held on file for checking: its address, publisher and writers are never sent.

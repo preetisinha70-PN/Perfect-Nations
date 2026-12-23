@@ -27,7 +27,7 @@ export default function Messages() {
   useFocusEffect(useCallback(() => {
     if (!session) { setRows([]); return; }
     supabase.from('conversations')
-      .select('id, is_group, title, kind, last_message_at, conversation_members(member_id, last_read_at, member:members(id, handle, display_name, headline, institution, avatar_path, is_co_designer))')
+      .select('id, is_group, title, kind, last_message_at, conversation_members(member_id, last_read_at, member:members(id, handle, display_name, headline, institution, avatar_path, is_principal))')
       .order('last_message_at', { ascending: false }).limit(100)
       .then(({ data }) => setRows((data as unknown as Conv[]) ?? []));
   }, [session]));

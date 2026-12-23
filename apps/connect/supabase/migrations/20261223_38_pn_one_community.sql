@@ -2,7 +2,8 @@
 -- communities so shld I decide not to have separate official rooms or restricted data", then "Yes please").
 -- 1. Every member sees every nation's Data Room, the full Perfect Nations view and downloads (2,000 deals a day).
 -- 2. The PN Pipeline is for the administrator alone, with its alerts.
--- 3. Co-Designer is a badge the administrator awards; it opens nothing. Requests and members' invitations stop.
+-- 3. Everyone who joins is a Co-Designer (the first 100, Founding). Principal Designer is a title the administrator
+--    awards; it opens nothing. Requests and members' invitations stop.
 -- 4. Private rooms: any member opens one and invites their connections, who accept or decline. Unlisted.
 -- 5. Messages and room invitations alert the member, in the app and by email, never with the words or the room's name.
 -- 6. Sign-up takes the field a member works in (a student is recorded as one).
@@ -97,25 +98,46 @@ begin
   end if;
 end $function$;
 
--- ---------------------------------------------------------------- 3. Co-Designer, a badge
-select private.patch_fn('private.make_co_designer(uuid,uuid)',
-  'You are now a Co-Designer of Perfect Nations: the gold badge, the Co-Designers'''' rooms of every nation and downloads are open to you.',
-  'Perfect Nations has awarded you the gold Co-Designer badge, for what you bring to the Design Studio. It shows beside your name.');
+-- ---------------------------------------------------------------- 3. everyone a Co-Designer; Principal Designer, a title
+-- Preeti Sinha, 23 Dec 2026: "I am thinking of calling everyone a co-designer .. can there be an elevated co-designer",
+-- then "Yes" to Principal Designer. members.is_co_designer stays as it was: it only guards the hidden Circle and rooms.
+alter table public.members add column if not exists is_principal boolean not null default false;
+alter policy "Members create their own profile" on public.members
+  with check (id = (select auth.uid()) and not is_admin and not is_co_designer and not is_principal and not is_founding and not is_verified_official and posting_blocked_until is null);
+-- the first 100 to join are Founding Co-Designers
+update public.members m set is_founding = true
+where not m.is_founding and m.id in (select x.id from public.members x order by x.created_at, x.id limit 100);
+
+create or replace function public.set_principal(member uuid, award boolean) returns boolean
+language plpgsql security definer set search_path to '' as $$
+begin
+  if not private.me_is_admin() then raise exception 'Perfect Nations awards the title of Principal Designer'; end if;
+  update public.members set is_principal = award where id = member and is_principal is distinct from award;
+  if found and award then
+    insert into public.notifications (member_id, kind, actor_id, body) values (member, 'co_designer', (select auth.uid()),
+      'Perfect Nations has named you a Principal Designer, for what you bring to the Design Studio. The title and its gold badge now show beside your name.');
+  end if;
+  return award;
+end $$;
+revoke all on function public.set_principal(uuid, boolean) from public, anon;
+grant execute on function public.set_principal(uuid, boolean) to authenticated, service_role;
+
 select private.patch_fn('public.invite_co_designer(uuid,text)',
   'if not private.me_is_co_designer() then raise exception ''Only Co-Designers can invite''; end if;',
-  'if not private.me_is_admin() then raise exception ''Perfect Nations awards the Co-Designer badge''; end if;');
+  'if me is not null then raise exception ''Everyone in the Design Studio is now a Co-Designer''; end if;');
 select private.patch_fn('public.request_co_designer(text)',
   'if me is null or not exists',
-  'if me is not null then raise exception ''The Co-Designer badge is now awarded by Perfect Nations. Everything in the Design Studio is open to every member.''; end if;
+  'if me is not null then raise exception ''You are already a Co-Designer: everyone in the Design Studio is''; end if;
   if me is null or not exists');
 
 -- ---------------------------------------------------------------- 6. sign-up
 select private.patch_fn('private.handle_new_user()',
   'insert into public.members (id, handle, display_name, headline, institution, city, country)',
-  'insert into public.members (id, handle, display_name, role_kind, headline, institution, city, country)');
+  'insert into public.members (id, handle, display_name, is_founding, role_kind, headline, institution, city, country)');
 select private.patch_fn('private.handle_new_user()',
   'coalesce(left(nm, 80), ''New member''),',
   'coalesce(left(nm, 80), ''New member''),
+          (select count(*) < 100 from public.members),
           case when md ->> ''role_kind'' = ''student'' then ''student'' end,');
 
 -- ---------------------------------------------------------------- 4. private rooms
