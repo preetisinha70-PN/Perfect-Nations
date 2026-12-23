@@ -48,7 +48,6 @@ function Intro() {
       <Text style={st.l}>{t('A photo and a few words help the right people find you in the Design Studio.')}</Text>
       <View style={st.photo}>
         <ProfilePhoto size={104} dark={false} />
-        <Text style={st.small}>{t('Tap to add your photo')}</Text>
       </View>
       {ask.title ? <TextInput value={title} onChangeText={setTitle} placeholder={t('Title, for example Director of Debt')} placeholderTextColor={C.muted} style={st.input} maxLength={120} /> : null}
       {ask.org ? <TextInput value={org} onChangeText={setOrg} placeholder={t('Organization')} placeholderTextColor={C.muted} style={st.input} maxLength={120} /> : null}

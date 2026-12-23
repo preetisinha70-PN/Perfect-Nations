@@ -515,7 +515,6 @@ const DICT: Record<string, { fr: string; es: string }> = {
   "You have downloaded 2,000 deals today, the most in one day. Please come back tomorrow.": { fr: "Vous avez téléchargé 2 000 opérations aujourd’hui, le maximum par jour. Revenez demain.", es: "Ha descargado 2.000 operaciones hoy, el máximo diario. Vuelva mañana." },
   "Introduce yourself.": { fr: "Présentez-vous.", es: "Preséntese." },
   "A photo and a few words help the right people find you in the Design Studio.": { fr: "Une photo et quelques mots aident les bonnes personnes à vous trouver dans le Design Studio.", es: "Una foto y unas palabras ayudan a que las personas adecuadas le encuentren en el Design Studio." },
-  "Tap to add your photo": { fr: "Touchez pour ajouter votre photo", es: "Toque para añadir su foto" },
   "Title, for example Director of Debt": { fr: "Titre, par exemple Directeur de la dette", es: "Cargo, por ejemplo Director de Deuda" },
   "Organization": { fr: "Organisation", es: "Organización" },
   "What do you work on, and which nations do you care about?": { fr: "Sur quoi travaillez-vous, et quelles nations vous tiennent à cœur ?", es: "¿En qué trabaja y qué naciones le importan?" },

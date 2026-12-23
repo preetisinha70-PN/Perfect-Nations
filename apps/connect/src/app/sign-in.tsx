@@ -80,7 +80,7 @@ export default function SignIn() {
       {mode === 'join' ? (
         <>
           <TextInput value={name} onChangeText={setName} placeholder="Your full name" placeholderTextColor={C.muted} style={st.input} autoComplete="name" maxLength={80} />
-          <Text style={st.asK}>You work</Text>
+          <Text style={st.asK}>Your work or study</Text>
           <View style={st.asRow}>
             {WORK.map(([k, label]) => (
               <Pressable key={k} onPress={() => setWork(k)} style={[st.as, work === k && st.asOn]} accessibilityRole="radio" accessibilityState={{ checked: work === k }}>
