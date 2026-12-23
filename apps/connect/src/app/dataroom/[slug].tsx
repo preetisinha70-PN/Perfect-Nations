@@ -1,4 +1,4 @@
-// Perfect <Nation>: the nation's Data Room. Capital already committed, The Living Line and The Asset Ledger are open to
+// Perfect <Nation> Design Studio: the nation's Data Room, under the name she gave it on 23 Dec 2026. Capital already committed, The Living Line and The Asset Ledger are open to
 // every member (22 Dec 2026: one open community, open data); visitors see the counts and the first lines, and Join. The
 // fourth room, The PN Pipeline, shows for the administrator alone. public.data_room(slug) decides what each person sees.
 import React, { useCallback, useEffect, useState } from 'react';
@@ -49,9 +49,9 @@ export default function DataRoom() {
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
       <View style={st.hero}>
-        <Kicker style={{ color: C.gold }}>{t('Perfect Nations Design Studio')}</Kicker>
-        <Text style={st.h1}>{`Perfect ${r.nation}`}</Text>
-        <Text style={st.lead}>{t('The Data Room of {x}: who already finances it, what the BASE standards cost and what it owns.', { x: r.nation })}</Text>
+        <Kicker style={{ color: C.gold }}>{t('For those who will design and finance {x}', { x: r.nation })}</Kicker>
+        <Text style={st.h1}>{t('Perfect {x} Design Studio', { x: r.nation })}</Text>
+        <Text style={st.lead}>{t('Who already finances {x}, what the BASE standards cost and what the nation owns.', { x: r.nation })}</Text>
         <View style={st.kpis}>
           <Kpi n={r.counts.cap} l={t('lines of capital already committed')} />
           <Kpi n={r.counts.ll} l={t('BASE standards on the Living Line')} />
@@ -64,8 +64,8 @@ export default function DataRoom() {
           <View style={st.gate}>
             <Ionicons name="lock-closed" size={18} color={C.gold} />
             <View style={{ flex: 1 }}>
-              <Text style={st.gateH}>{t('The full Data Room is for Co-Designers')}</Text>
-              <Text style={st.gateL}>{t('Visitors see the first lines of each room. Co-Designers, free, see everything.')}</Text>
+              <Text style={st.gateH}>{t('The full Design Studio is for Co-Designers')}</Text>
+              <Text style={st.gateL}>{t('Visitors see the first lines of each part. Co-Designers, free, see everything.')}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
                 <Btn small label={t('Join the Design Studio, free')} onPress={() => router.push('/sign-in')} />
               </View>

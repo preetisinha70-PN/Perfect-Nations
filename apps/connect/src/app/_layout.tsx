@@ -72,7 +72,7 @@ export default function Root() {
         <Stack.Screen name="deal-story/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="landmark/[key]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade', contentStyle: { backgroundColor: C.depth } }} />
         <Stack.Screen name="register" options={{ title: 'Every deal' }} />
-        <Stack.Screen name="dataroom/[slug]" options={{ title: 'Data Room' }} />
+        <Stack.Screen name="dataroom/[slug]" options={{ title: 'Design Studio' }} />
         <Stack.Screen name="reg/[id]" options={{ title: 'The deal' }} />
         <Stack.Screen name="blueprint/[slug]" options={{ title: 'Blueprint' }} />
         <Stack.Screen name="nation/[slug]" options={{ title: '' }} />
@@ -93,6 +93,7 @@ export default function Root() {
         <Stack.Screen name="new-room" options={{ title: 'New private room', presentation: 'modal' }} />
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
+        <Stack.Screen name="pipeline" options={{ title: 'PN Pipeline' }} />
         <Stack.Screen name="saved" options={{ title: 'Saved posts' }} />
         <Stack.Screen name="tag/[tag]" options={{ title: 'Hashtag' }} />
         <Stack.Screen name="daily-question" options={{ title: 'Questions' }} />

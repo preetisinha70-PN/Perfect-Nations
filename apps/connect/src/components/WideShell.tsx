@@ -25,10 +25,11 @@ type Item = { icon: string; label: string; go: () => void; on?: boolean };
 function LeftNav() {
   const t = useT();
   const path = usePathname();
-  const { session } = useAuth();
+  const { session, me } = useAuth();
   const app: Item[] = [
     { icon: 'trending-up', label: 'Deals', go: () => router.navigate('/'), on: path === '/' },
     { icon: 'albums-outline', label: 'Every deal', go: () => router.navigate('/register'), on: path === '/register' },
+    ...(me?.is_admin ? [{ icon: 'lock-closed-outline', label: 'PN Pipeline', go: () => router.navigate('/pipeline'), on: path === '/pipeline' }] : []),
     { icon: 'people', label: 'Design Studio', go: () => router.navigate('/community'), on: path === '/community' },
     { icon: 'person-add-outline', label: 'Co-Designers', go: () => router.navigate('/people'), on: path === '/people' },
     { icon: 'earth', label: 'Nations', go: () => router.navigate('/nations'), on: path === '/nations' },
