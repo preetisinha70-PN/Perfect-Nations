@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Perfect Nations Live Pages
  * Description:       Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates without copying and pasting its code. Pages stay in Elementor; if GitHub cannot be reached, the page shows the code pasted in its widget.
- * Version:           1.21.0
+ * Version:           1.21.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Perfect Nations
@@ -208,7 +208,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PN_Live_Pages {
 
-	const VERSION  = '1.21.0';
+	const VERSION  = '1.21.1';
 	const NEWS_LEVELS = array( 1, 2, 3, 5 );  // v1.7: Observer, Deal Maker Annual, Deal Maker Monthly, Government Access; v1.9 adds the Co-Designer level (community.level)
 	const REPO     = 'preetisinha70-PN/perfect-nations';
 	const BRANCH   = 'main';
@@ -1832,7 +1832,7 @@ final class PN_Design_Studio {
 		if ( null !== $this->portraits ) {
 			return $this->portraits;
 		}
-		$got = get_transient( 'pn_live_portraits' );
+		$got = get_transient( 'pn_live_portraits_2' );
 		if ( is_array( $got ) ) {
 			$this->portraits = $got;
 			return $got;
@@ -1847,6 +1847,10 @@ final class PN_Design_Studio {
 				continue;
 			}
 			$slug = $m[2];
+			// v1.21.1: the walls and covers cannot carry the flag editions' note, so they show colours editions only
+			if ( $m[1] ) {
+				continue;
+			}
 			if ( $nations && ! isset( $nations[ $slug ] ) ) {
 				continue;
 			}
@@ -1868,14 +1872,14 @@ final class PN_Design_Studio {
 				$out[ $slug ]['p3'] = $out[ $slug ]['p'];
 			}
 		}
-		set_transient( 'pn_live_portraits', $out, 12 * HOUR_IN_SECONDS );
+		set_transient( 'pn_live_portraits_2', $out, 12 * HOUR_IN_SECONDS );
 		$this->portraits = $out;
 		return $out;
 	}
 
 	/** A file added to or deleted from the Media Library may be a new Nation Portrait. */
 	public function portraits_reset() {
-		delete_transient( 'pn_live_portraits' );
+		delete_transient( 'pn_live_portraits_2' );
 		$this->portraits = null;
 	}
 

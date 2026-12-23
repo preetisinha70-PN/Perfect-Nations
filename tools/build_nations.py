@@ -1661,7 +1661,14 @@ FLAG_EDITION = ('angola', 'bangladesh', 'barbados', 'botswana', 'brazil', 'burun
 FLAG_DIR = 'https://perfectnations.com/wp-content/uploads/2026/12/'
 
 
+# 23 Dec 2026 (Preeti Sinha, President and CEO): a flag edition shows only for the nations listed under "shown" in
+# data/flag-editions.json, always with the note there. A flag_portrait in a nation file is not enough by itself.
+FLAG_RULES = json.loads((DATA / 'flag-editions.json').read_text(encoding='utf-8'))
+
+
 def flag_fig(name, slug, title, fp=None):
+    if slug not in FLAG_RULES['shown']:
+        return ''
     # v16.17: a nation painted later carries its own flag edition in tools/nation/<slug>.json as "flag_portrait"
     # {"image": the 768 px copy, ending -768x768.png}, so no list needs editing when the scheduled task adds one
     img = (fp or {}).get('image') or ''
@@ -1677,8 +1684,9 @@ def flag_fig(name, slug, title, fp=None):
         'alt="%s, flag edition: the nation portrait of %s painted with its flag" width="768" height="768" loading="lazy" decoding="async" '
         'onerror="var f=this.closest(\'figure\');if(f){f.remove();}"></span>'
         '<figcaption class="bpx-frame__cap">%s<small>Nation Portrait, flag edition &#183; '
-        '<a href="https://perfectnations.com/art-of-nations/" target="_blank" rel="noopener noreferrer">Art of Nations</a></small></figcaption></figure>'
-        % (u, u, u, ent(title), ent(name), ent(title)))
+        '<a href="https://perfectnations.com/art-of-nations/" target="_blank" rel="noopener noreferrer">Art of Nations</a></small>'
+        '<span style="display:block;margin-top:6px;font-size:.78rem;font-weight:400;line-height:1.4">%s</span></figcaption></figure>'
+        % (u, u, u, ent(title), ent(name), ent(title), ent(FLAG_RULES['note'])))
 
 
 def committed(s):
