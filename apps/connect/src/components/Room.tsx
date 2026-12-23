@@ -10,7 +10,7 @@ import { block, notice, report } from '../lib/actions';
 import { useAuth } from '../lib/auth';
 import { markConversationRead } from '../lib/rooms';
 import type { Said as SaidT } from '../lib/types';
-import { Avatar, Btn, Sheet, SheetItem } from './ui';
+import { Avatar, Btn, Loading, Sheet, SheetItem } from './ui';
 import { Said } from './Said';
 
 type Props = { table: 'room_messages' | 'messages'; field: 'wire_id' | 'conversation_id'; value: string; header?: React.ReactElement; emptyLine: string };
@@ -18,6 +18,10 @@ type Props = { table: 'room_messages' | 'messages'; field: 'wire_id' | 'conversa
 export function Room({ table, field, value, header, emptyLine }: Props) {
   const { session, me } = useAuth();
   const [rows, setRows] = useState<SaidT[]>([]);
+  // Until the messages are in, a quiet wait: never the "Say hello" line of an empty conversation. They then show only
+  // once the list stands at the newest one, so the screen does not jump as it opens (Preeti Sinha, 23 Dec 2026).
+  const [loaded, setLoaded] = useState(false);
+  const [settled, setSettled] = useState(false);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [menu, setMenu] = useState<SaidT | null>(null);
@@ -28,8 +32,19 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
   useEffect(() => {
     if (!session) return;
     let alive = true;
+    setLoaded(false);
+    setSettled(false);
     supabase.from(table).select(sel).eq(field, value).order('created_at', { ascending: false }).limit(200).then(({ data }) => {
-      if (alive) setRows(((data as unknown as SaidT[]) ?? []).reverse());
+      if (!alive) return;
+      setRows(((data as unknown as SaidT[]) ?? []).reverse());
+      setLoaded(true);
+      // the list needs a moment to measure its messages before it can go to the last one
+      setTimeout(() => { if (alive) list.current?.scrollToEnd({ animated: false }); }, 60);
+      setTimeout(() => {
+        if (!alive) return;
+        list.current?.scrollToEnd({ animated: false });
+        requestAnimationFrame(() => { if (alive) setSettled(true); });
+      }, 140);
     });
     const ch = supabase.channel(`${table}-${value}-${Math.random().toString(36).slice(2, 10)}`)
       .on('postgres_changes', { event: '*', schema: 'public', table, filter: `${field}=eq.${value}` }, async (pl) => {
@@ -78,12 +93,14 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
       <FlatList
         ref={list}
+        style={rows.length > 0 && !settled ? { opacity: 0 } : undefined}
         data={rows}
+        initialNumToRender={200}
         keyExtractor={(r) => String(r.id)}
         ListHeaderComponent={header}
         contentContainerStyle={{ paddingBottom: 16 }}
-        onContentSizeChange={() => rows.length && list.current?.scrollToEnd({ animated: false })}
-        ListEmptyComponent={session ? <Text style={st.empty}>{emptyLine}</Text> : undefined}
+        onContentSizeChange={() => { if (rows.length) list.current?.scrollToEnd({ animated: false }); }}
+        ListEmptyComponent={!session ? undefined : loaded ? <Text style={st.empty}>{emptyLine}</Text> : <Loading />}
         renderItem={({ item }) => {
           const mine = item.author_id === session?.user.id;
           return (

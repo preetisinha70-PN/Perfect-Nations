@@ -11,7 +11,7 @@ import type { MemberLite } from '../../lib/types';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
 import { useT } from '../../lib/lang';
 import { notice } from '../../lib/actions';
-import { answerInvite, myRoomInvites } from '../../lib/rooms';
+import { answerInvite, chatNames, myRoomInvites } from '../../lib/rooms';
 import type { RoomInvite } from '../../lib/rooms';
 
 type Conv = { id: string; is_group: boolean; title: string | null; kind?: string | null; last_message_at: string; conversation_members: { member_id: string; last_read_at: string; member: MemberLite | null }[] };
@@ -73,7 +73,7 @@ export default function Messages() {
         const unread = mine && new Date(item.last_message_at) > new Date(mine.last_read_at);
         const name = item.title || others.map((o) => o.display_name).join(', ') || 'Conversation';
         return (
-          <Pressable style={st.row} onPress={() => router.push(`/chat/${item.id}`)}>
+          <Pressable style={st.row} onPress={() => { chatNames.set(item.id, name); router.push(`/chat/${item.id}`); }}>
             {item.kind === 'private_room' ? <View style={st.lock}><Ionicons name="lock-closed" size={20} color={C.gold} /></View> : <Avatar m={others[0]} size={46} />}
             <View style={{ flex: 1 }}>
               <Text style={[st.name, unread && { color: C.terracotta }]} numberOfLines={1}>{name}</Text>

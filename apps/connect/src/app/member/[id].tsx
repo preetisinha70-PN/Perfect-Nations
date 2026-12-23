@@ -12,6 +12,7 @@ import type { Photo, Member, Nation, NationLanguage, Post } from '../../lib/type
 import { PostCard } from '../../components/PostCard';
 import { Avatar, Btn, Chip, Flag, Kicker, Loading, Sheet } from '../../components/ui';
 import { Badges } from '../../components/Badges';
+import { chatNames } from '../../lib/rooms';
 import { setTitle, setVerifiedOfficial } from '../../lib/tiers';
 
 export default function MemberPage() {
@@ -66,6 +67,7 @@ export default function MemberPage() {
   const message = async () => {
     const { data, error } = await supabase.rpc('start_conversation', { member_ids: [id] });
     if (error) return notice('Could not open a conversation', error.message);
+    chatNames.set(String(data), m.display_name);
     router.push(`/chat/${data}`);
   };
   return (
