@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_standards  # noqa: E402  (label_of: the label a visitor reads for one item of a standard)
 
-VERSION = '1.1'
+VERSION = '1.2'
 OUT = os.path.join(ROOT, 'pages', 'solutions.html')
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 SON = 'https://perfectnations.com/state-of-nations/'
@@ -397,9 +397,9 @@ what the dots mean (the Founder: "add a line under the diagram as to what the do
   <div class="so-in">
     <p class="so-eye">Design with us</p>
     <h2 id="so-join-t">The next Solution may be yours</h2>
-    <p class="so-sub">Co-Designers, the invited members of the Perfect Nations Design Studio, propose the way out for a standard, a nation or one of the {{NHOT}} hotspots. The strongest proposals are published here, beside the standard they close.</p>
+    <p class="so-sub">Co-Designers, the members of the Perfect Nations Design Studio, propose the way out for a standard, a nation or one of the {{NHOT}} hotspots. The strongest proposals are published here, beside the standard they close.</p>
     <ul class="so-rules" aria-label="The house rules"><li>Solutions, not blame</li><li>Finance first, then SI</li><li>A primary source for every figure</li><li>Institutions for reference, never as partners</li></ul>
-    <p class="so-cta"><a class="so-btn" href="{{PROP}}">Propose a solution</a><a class="so-btn ghost" href="https://perfectnations.com/hotspots/">See the Hotspots</a><a class="so-btn ghost" href="https://perfectnations.com/contact/?about=co-designer">Become a Co-Designer</a></p>
+    <p class="so-cta"><a class="so-btn" href="{{PROP}}">Propose a solution</a><a class="so-btn ghost" href="https://perfectnations.com/hotspots/">See the Hotspots</a><a class="so-btn ghost" href="https://app.perfectnations.com/sign-in" target="_blank" rel="noopener">Become a Co-Designer</a></p>
   </div>
 </section>
 

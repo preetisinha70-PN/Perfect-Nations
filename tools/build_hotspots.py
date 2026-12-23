@@ -19,7 +19,7 @@ import re
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = '1.2'
+VERSION = '1.3'
 OUT = os.path.join(ROOT, 'pages', 'hotspots.html')
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -422,7 +422,7 @@ more emotional ... the human spirit coming together to solve some of our most di
   <div class="hs-in">
     <p class="hs-eye">The human spirit, together</p>
     <h2 id="hs-design-t">No crisis is beyond the reach of people who refuse to look away</h2>
-    <p class="hs-sub">Behind every score on this page is a family waiting for water, a child waiting for school, a mother waiting for a harvest that did not come. They need more than our sympathy. They need our finest thinking. Co-Designers, the invited members of the Perfect Nations Design Studio, bring their finance, their science and their conscience to the hardest development challenges of our time, and the boldest ideas are carried to every reader of State of Nations.</p>
+    <p class="hs-sub">Behind every score on this page is a family waiting for water, a child waiting for school, a mother waiting for a harvest that did not come. They need more than our sympathy. They need our finest thinking. Co-Designers, the members of the Perfect Nations Design Studio, bring their finance, their science and their conscience to the hardest development challenges of our time, and the boldest ideas are carried to every reader of State of Nations.</p>
     <ol class="hs-steps">
       <li><b>01</b><h3>Stand with one place</h3><p>Choose a hotspot and begin where life is hardest: the standard furthest from reach.</p></li>
       <li><b>02</b><h3>Offer your best idea</h3><p>A solution on a single page, or an op-ed of up to 800 words. Finance first, then technology, always in service of people.</p></li>
@@ -431,7 +431,7 @@ more emotional ... the human spirit coming together to solve some of our most di
     <ul class="hs-rules" aria-label="What we hold to">
       <li>Solutions, not blame</li><li>Truth: a primary source for every figure</li><li>Institutions for reference, never as partners</li><li>Dignity for every person living the crisis</li>
     </ul>
-    <p class="hs-cta"><a class="hs-btn" href="{{PROP}}">Propose a solution</a><a class="hs-btn ghost" href="{{OPED}}">Write an op-ed</a><a class="hs-btn ghost" href="https://perfectnations.com/contact/?about=co-designer">Become a Co-Designer</a></p>
+    <p class="hs-cta"><a class="hs-btn" href="{{PROP}}">Propose a solution</a><a class="hs-btn ghost" href="{{OPED}}">Write an op-ed</a><a class="hs-btn ghost" href="https://app.perfectnations.com/sign-in" target="_blank" rel="noopener">Become a Co-Designer</a></p>
   </div>
 </section>
 

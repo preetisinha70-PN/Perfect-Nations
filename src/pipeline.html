@@ -38,35 +38,20 @@ v1.6 (3 Dec 2026), Preeti Sinha, Founder: "I want as many development financing 
 #__ROOTID__ .st-kind{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:var(--iv2); border:1px solid var(--rule); color:var(--e); font-family:var(--hd); font-size:.64rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; vertical-align:2px; white-space:nowrap; }
 #__ROOTID__ .st-kind.is-sov{ background:var(--e); border-color:var(--e); color:#F5F1E8; }
 #__ROOTID__ .st-kind.is-appr{ background:#fff; border-color:var(--g2, #7E5A0C); color:var(--g2, #7E5A0C); }
-#__ROOTID__ .pl-due{ font-family:var(--hd); font-weight:600; font-size:1.25rem; color:var(--e); font-variant-numeric:tabular-nums; }
 #__ROOTID__ .pl-t td:first-child{ white-space:nowrap; }
 #__ROOTID__ .pl-t .st-dn + .st-sm{ max-width:62ch; }
-#__ROOTID__ .pl-tools{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:12px; }
-#__ROOTID__ .pl-tools .st-tools{ margin:0; }
-#__ROOTID__ tr.pl-ghost td{ padding:14px 12px; border-bottom:1px solid var(--rule); }
-#__ROOTID__ tr.pl-ghost td span{ display:inline-block; height:12px; margin-right:18px; border-radius:6px; vertical-align:middle;
-  background:linear-gradient(90deg, rgba(11,61,69,.16), rgba(11,61,69,.07)); filter:blur(2.5px); }
-#__ROOTID__ tr.pl-ghost td span:nth-child(1){ width:14%; }
-#__ROOTID__ tr.pl-ghost td span:nth-child(2){ width:38%; }
-#__ROOTID__ tr.pl-ghost td span:nth-child(3){ width:12%; }
-#__ROOTID__ tr.pl-ghost td span:nth-child(4){ width:20%; }
-#__ROOTID__ tr.pl-ghost + tr.pl-ghost td span{ opacity:.75; }
-#__ROOTID__ tr.pl-ghost + tr.pl-ghost + tr.pl-ghost td span{ opacity:.5; }
-#__ROOTID__ .pl-lockgo{ display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; }
-#__ROOTID__ .pl-signin{ font-family:var(--hd); font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); border-bottom:1px solid currentColor; padding:2px 0; }
-#__ROOTID__.is-in .pl-signin{ display:none; }
-#__ROOTID__.is-member tr.pl-ghost, #__ROOTID__.is-member tr.st-lock{ display:none !important; }
-#__ROOTID__ .pl-dl{ margin-left:auto; font-family:var(--hd); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); background:none; border:1px solid var(--e); border-radius:999px; padding:7px 14px 6px; cursor:pointer; }
-#__ROOTID__ .pl-dl:hover{ background:var(--e); color:#F5F1E8; }
-#__ROOTID__ .pl-dl[hidden]{ display:none; }
-#__ROOTID__.is-member .pl-joinbtn{ display:none; }
+/* v1.23: the shop window: counts by region and by structure, and the samples of the week */
+#__ROOTID__ .pl-counts{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 44px; }
+#__ROOTID__ .pl-counts h3{ margin:0 0 10px; font-family:var(--hd); font-size:.82rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--e); }
+#__ROOTID__ .pl-bars{ list-style:none; margin:0; padding:0; }
+#__ROOTID__ .pl-bars li{ position:relative; display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin:0; padding:9px 0 11px; border-bottom:1px solid var(--rule); font-size:1rem; line-height:1.3; color:var(--e); }
+#__ROOTID__ .pl-bars li b{ font-family:var(--hd); font-weight:600; font-size:1.2rem; font-variant-numeric:tabular-nums; }
+#__ROOTID__ .pl-bars li i{ position:absolute; left:0; bottom:-1px; height:3px; border-radius:2px; background:var(--e); }
+#__ROOTID__ .pl-ask{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; margin-top:22px; }
+#__ROOTID__ .pl-ask p{ margin:0; flex:1 1 320px; max-width:62ch; font-size:1.05rem; line-height:1.5; color:var(--e); }
 @media (max-width:720px){
-  #__ROOTID__ tr.st-lock, #__ROOTID__ tr.st-lock td{ display:block; width:auto; }
-  #__ROOTID__ .st-lockrow p{ flex:1 1 100%; min-width:0; white-space:normal; line-height:1.45; }
-  #__ROOTID__ .st-lockrow p b{ display:block; margin:0 0 4px; }
-  #__ROOTID__ tr.pl-ghost, #__ROOTID__ tr.pl-ghost td{ display:block; }
-  #__ROOTID__ tr.pl-ghost td{ padding:12px 18px; border-bottom:0; }
-  #__ROOTID__ tr.pl-ghost td::before{ display:none; }
+  #__ROOTID__ .pl-counts{ grid-template-columns:1fr; gap:24px; }
+  #__ROOTID__ .pl-ask .st-btn{ width:100%; text-align:center; }
 }
 @media (max-width:720px){
   #__ROOTID__ .pl-t tr.st-d td:nth-child(1){ grid-row:1; grid-column:1; white-space:normal; }
@@ -76,12 +61,10 @@ v1.6 (3 Dec 2026), Preeti Sinha, Founder: "I want as many development financing 
   #__ROOTID__ .pl-t tr.st-d td:nth-child(5){ grid-row:3; grid-column:1; }
   #__ROOTID__ .pl-t tr.st-d td:nth-child(4){ grid-row:3; grid-column:2; }
   #__ROOTID__ .pl-t tr.st-d td:nth-child(2) .st-sm{ display:block; }
-  #__ROOTID__ .pl-tools{ gap:8px; }
-  #__ROOTID__ .pl-tools .st-tools{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; max-width:100%; }
-}
+    }
 </style>
 
-<div id="__ROOTID__" data-members="pipeline">
+<div id="__ROOTID__">
 
   <header class="st-top">
     <canvas class="st-wave" aria-hidden="true"></canvas>
@@ -90,10 +73,10 @@ v1.6 (3 Dec 2026), Preeti Sinha, Founder: "I want as many development financing 
       <div class="st-prof">
         <div class="st-ico" aria-hidden="true"><!--pn:icon--></div>
         <div>
-          <p class="st-eb">The PN Pipeline &#183; For Co-Designers</p>
+          <p class="st-eb">Perfect Nations &#183; Deal pipeline</p>
           <h1 class="st-h1">The Pipeline</h1>
           <p class="st-line">The development finance and ESG deals coming to market, and the debt falling due.</p>
-          <p class="st-lead">Sixteen development financing structures, from GSS+ bonds and debt-for-nature swaps to guarantees, results-based and disaster risk finance, climate funds, carbon, equity, impact funds, project finance, development bank loans, grants and IMF facilities, read from the capital instruments registers of 195 nations. General government bonds and treasury issuance are left out. Each line carries its source.</p>
+          <p class="st-lead">Sixteen development financing structures, from GSS+ bonds and debt-for-nature swaps to guarantees, results-based and disaster risk finance, climate funds, carbon, equity, impact funds, project finance, development bank loans, grants and IMF facilities, across 195 nations. Perfect Nations keeps the full record and briefs governments, banks and funders on one nation at a time.</p>
         </div>
       </div>
       <div class="st-kpis"><!--pn:kpis--></div>
@@ -113,96 +96,46 @@ v1.6 (3 Dec 2026), Preeti Sinha, Founder: "I want as many development financing 
           <h2 class="st-h2" id="pl-coming-h"><!--pn:n-coming--> deals before they close.</h2>
           <p class="st-sub">Announced, planned or approved in the last twelve months, in <!--pn:n-cnat--> nations. <!--pn:n-sov--> were announced by the sovereign itself.</p>
         </div>
-        <input class="st-q" id="pl-cq" type="search" placeholder="Search a nation, deal or institution" aria-label="Search the deals coming to market">
       </div>
-      <div class="pl-tools">
-        <div class="st-tools" role="group" aria-label="Filter the deals coming to market by product"><!--pn:cbtn--></div>
-        <div class="st-tools" role="group" aria-label="Filter the deals coming to market by who announced them"><!--pn:obtn--></div>
+      <div class="pl-counts">
+        <div><h3>By region</h3><ul class="pl-bars"><!--pn:regions--></ul></div>
+        <div><h3>By structure</h3><ul class="pl-bars"><!--pn:products--></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-band" id="pl-week" aria-labelledby="pl-week-h">
+    <div class="st-in">
+      <div class="st-hrow">
+        <div>
+          <p class="st-k">A first look</p>
+          <h2 class="st-h2" id="pl-week-h"><!--pn:n-week--> deals to know this week.</h2>
+          <p class="st-sub">A new selection every week from across the world, each with its source.</p>
+        </div>
       </div>
       <div class="st-tw">
         <table class="st-t pl-t" id="pl-ct">
           <thead><tr><th>Nation</th><th>Deal</th><th class="n">Amount</th><th>Status</th><th>Issuer or funders</th></tr></thead>
-          <tbody>
-            <tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n></span> development finance and ESG deals coming to market are open to Co-Designers, with an alert the day each one moves.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
-          </tbody>
+          <tbody><!--pn:week--></tbody>
         </table>
       </div>
-      <div class="st-foot"><span data-note="c"></span><button type="button" class="pl-dl" data-dl="c" hidden>Download the spreadsheet</button><span>Amounts as each source states them, in their own currencies.</span></div>
+      <div class="st-foot"><span>Amounts as each source states them, in their own currencies.</span><span>Not investment advice.</span></div>
+      <div class="pl-ask">
+        <p>A nation briefing covers what is coming to market, the debt falling due and the closed deals to price it against.</p>
+        <a class="st-btn is-ink is-gold" href="https://perfectnations.com/contact/?about=briefing">Request a nation briefing</a>
+      </div>
     </div>
-  </section>
-
-  <section class="st-band" id="pl-wall" aria-labelledby="pl-wall-h">
-    <div class="st-in">
-      <div class="st-hrow">
-        <div>
-          <p class="st-k">Falling due</p>
-          <h2 class="st-h2" id="pl-wall-h">The refinancing wall.</h2>
-          <p class="st-sub"><!--pn:n-wall--> GSS+, catastrophe and development bank bonds on record that mature from 2027 to 2030, in <!--pn:n-wnat--> nations: each one a sustainable refinancing to come.</p>
-        </div>
-      </div>
-      <div class="pl-tools">
-        <div class="st-tools" role="group" aria-label="Filter the bonds falling due by year"><!--pn:wbtn--></div>
-      </div>
-      <div class="st-tw">
-        <table class="st-t pl-t" id="pl-wt">
-          <thead><tr><th>Nation</th><th>Bond</th><th class="n">Amount</th><th>Due</th><th>Issuer</th></tr></thead>
-          <tbody>
-            <tr class="st-empty" hidden><td colspan="5">No bond falls due that year on record.</td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n></span> GSS+, catastrophe and development bank bonds falling due, nation by nation, with their terms, are open to Co-Designers.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="st-foot"><span data-note="w"></span><button type="button" class="pl-dl" data-dl="w" hidden>Download the spreadsheet</button><span>Read from the GSS+, catastrophe and development bank bonds in each capital instruments register.</span></div>
-    </div>
-  </section>
-
-  <section class="st-band alt" id="pl-comps" aria-labelledby="pl-comps-h">
-    <div class="st-in">
-      <div class="st-hrow">
-        <div>
-          <p class="st-k">Comparable deals</p>
-          <h2 class="st-h2" id="pl-comps-h"><!--pn:n-comps--> development finance and ESG deals, closed, with their terms.</h2>
-          <p class="st-sub">The coupon, tenor, spread and guarantee wherever the source publishes them: the terms to price the next deal against.</p>
-        </div>
-        <input class="st-q" id="pl-xq" type="search" placeholder="Search a nation, deal or term" aria-label="Search the comparable deals">
-      </div>
-      <div class="pl-tools">
-        <div class="st-tools" role="group" aria-label="Filter the comparable deals by product"><!--pn:xbtn--></div>
-      </div>
-      <div class="st-tw">
-        <table class="st-t pl-t" id="pl-xt">
-          <thead><tr><th>Nation</th><th>Deal and terms</th><th class="n">Amount</th><th>Status</th><th>Issuer or funders</th></tr></thead>
-          <tbody>
-            <tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="pl-ghost" aria-hidden="true"><td colspan="5"><span></span><span></span><span></span><span></span></td></tr>
-            <tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n></span> comparable deals with their terms are open to Co-Designers, with the spreadsheet to download.</p><div class="pl-lockgo"><a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a><a class="pl-signin" href="https://perfectnations.com/login/?redirect_to=https%3A%2F%2Fperfectnations.com%2Fpipeline%2F">Sign in</a></div></div></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="st-foot"><span data-note="x"></span><button type="button" class="pl-dl" data-dl="x" hidden>Download the spreadsheet</button><span>Not investment advice.</span></div>
-    </div>
-    <script type="application/json" id="pl-data"><!--pn:data--></script>
   </section>
 
   <section class="st-close" aria-labelledby="st-close-h">
     <div class="st-in">
       <div>
-        <p class="st-eb">For banks, funds, ministries and missions</p>
+        <p class="st-eb">For governments, banks, funds and missions</p>
         <h2 id="st-close-h">See the deal before it closes.</h2>
-        <p class="st-cl">Co-Designers open the whole Pipeline, the refinancing wall and the comparable deals, with an alert the day a deal moves in the nations you follow.</p>
+        <p class="st-cl">Name the nation. Perfect Nations will prepare a briefing on the deals coming to market and what to price them against.</p>
       </div>
       <div class="st-cta">
-        <a class="st-btn is-gold pl-joinbtn" href="https://perfectnations.com/membership/">Become a Co-Designer</a>
-        <a class="st-btn is-line" href="https://perfectnations.com/membership/">Compare the memberships</a>
+        <a class="st-btn is-gold" href="https://perfectnations.com/contact/?about=briefing">Request a nation briefing</a>
         <a class="st-btn is-line" href="https://perfectnations.com/league-tables/">League Tables</a>
       </div>
     </div>
@@ -212,107 +145,7 @@ v1.6 (3 Dec 2026), Preeti Sinha, Founder: "I want as many development financing 
 (function () {
   var root = document.getElementById('__ROOTID__');
   if (!root) { return; }
-  var LIMIT = __LIMIT__;
   function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
-  function press(group, btn) { all('button', group).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
-  var D = null, full = false, canDl = false, drawers = [];
-  try { var dn = document.getElementById('pl-data'); if (dn) { D = JSON.parse(dn.textContent); } } catch (e) { D = null; }
-  if (!D) { return; }
-  function fold(s) {
-    s = (s || '').toLowerCase().replace(/['\u2019"]/g, '').trim();
-    return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
-  }
-  /* one row: [nation, product, when, deal, detail, amount, money, status, who, search, extra] */
-  function row(r, wall) {
-    var n = D.n[r[0]];
-    var tag = (!wall && r[10] === 's') ? ' <span class="st-kind is-sov">Sovereign</span>' : '';
-    return '<tr class="st-d"><td><a class="st-nat" href="' + n[1] + '">' + n[0] + '</a><span class="st-sm">' + r[2] + '</span></td>' +
-      '<td><span class="st-dn">' + r[3] + ' <span class="st-kind">' + D.k[r[1]] + '</span>' + tag + '</span><span class="st-sm">' + r[4] + '</span></td>' +
-      '<td class="n"><span class="st-amt' + (r[6] ? '' : ' is-plain') + '">' + r[5] + '</span></td>' +
-      (wall ? '<td><span class="pl-due">' + r[10] + '</span></td>' : '<td><span class="st-stat">' + r[7] + '</span></td>') +
-      '<td><span class="st-by">' + r[8] + '</span></td></tr>';
-  }
-  /* how many lines the whole record holds behind a filter (the free page knows the counts, not the lines) */
-  function counted(key, f) {
-    var c = (D.cnt && D.cnt[key]) || {};
-    if (key === 'c') { return c[(f.p || 'all') + '|' + (f.o || 'all')] || 0; }
-    if (key === 'w') { return c[f.y || 'all'] || 0; }
-    return c[f.p || 'all'] || 0;
-  }
-  /* a table: its rows, its filters and its search */
-  function Table(id, key, q, groups, wall) {
-    var t = document.getElementById(id); if (!t) { return null; }
-    var body = t.querySelector('tbody'), lock = t.querySelector('tr.st-lock'), empty = t.querySelector('tr.st-empty');
-    var ghosts = all('tr.pl-ghost', t);
-    var note = root.querySelector('[data-note="' + key + '"]'), input = q ? document.getElementById(q) : null, f = {};
-    function draw() {
-      var s = fold(input && input.value), n = 0, out = [];
-      D[key].forEach(function (r) {
-        if (f.p && f.p !== 'all' && r[1] !== f.p) { return; }
-        if (f.o && f.o !== 'all' && r[10] !== f.o) { return; }
-        if (f.y && f.y !== 'all' && String(r[10]) !== f.y) { return; }
-        if (s && r[9].indexOf(s) < 0) { return; }
-        n += 1; if (full || n <= LIMIT) { out.push(row(r, wall)); }
-      });
-      var whole = full ? n : counted(key, f);
-      all('tr.st-d', t).forEach(function (tr) { tr.parentNode.removeChild(tr); });
-      body.insertAdjacentHTML('afterbegin', out.join(''));
-      if (empty) { empty.hidden = out.length > 0 || (!full && whole > 0); }
-      ghosts.forEach(function (g) { g.hidden = full || whole <= out.length; });
-      if (lock) { lock.hidden = full || whole <= out.length; var c = lock.querySelector('[data-n]'); if (c) { c.textContent = whole.toLocaleString('en-US'); } }
-      if (note) {
-        note.textContent = full ? 'All ' + out.length.toLocaleString('en-US') + (out.length === 1 ? ' line.' : ' lines.')
-          : 'Showing ' + out.length + ' of ' + whole.toLocaleString('en-US') + (whole === 1 ? ' line.' : ' lines.') + (s ? ' The search covers the free lines; Co-Designers search them all.' : '');
-      }
-    }
-    groups.forEach(function (g) {
-      var el = root.querySelector('[aria-label="' + g[1] + '"]'); if (!el) { return; }
-      el.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) { return; }
-        press(el, b); f[g[0]] = b.getAttribute('data-' + g[0]); draw();
-      });
-    });
-    if (input) { input.addEventListener('input', draw); }
-    draw();
-    drawers.push(draw);
-    return draw;
-  }
-  Table('pl-ct', 'c', 'pl-cq', [['p', 'Filter the deals coming to market by product'], ['o', 'Filter the deals coming to market by who announced them']], false);
-  Table('pl-wt', 'w', null, [['y', 'Filter the bonds falling due by year']], true);
-  Table('pl-xt', 'x', 'pl-xq', [['p', 'Filter the comparable deals by product']], false);
-  /* the spreadsheet: plain text of every line in a list, with its source */
-  function text(html) { var d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
-  function href(html) { var m = /href="([^"]+)"/.exec(html || ''); return m ? m[1].replace(/&amp;/g, '&') : ''; }
-  function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  var NAMES = { c: 'Coming to market', w: 'Falling due', x: 'Comparable deals' };
-  function download(key) {
-    var wall = key === 'w', lines = [['Nation', 'Product', 'When', 'Deal', 'Detail', 'Amount', wall ? 'Due' : 'Status', 'Issuer or funders', 'Source'].join(',')];
-    D[key].forEach(function (r) {
-      lines.push([text(D.n[r[0]][0]), text(D.k[r[1]]), text(r[2]), text(r[3]), text(r[4]), text(r[5]), wall ? r[10] : text(r[7]), text(r[8]), href(r[3])].map(cell).join(','));
-    });
-    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'Perfect Nations - PN Pipeline - ' + NAMES[key] + ' - ' + (D.updated || '') + '.csv';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
-  }
-  all('.pl-dl').forEach(function (b) { b.addEventListener('click', function () { if (full && canDl) { download(b.getAttribute('data-dl')); } }); });
-  /* members: the whole record, for Deal Makers, verified governments and administrators (Live Pages 1.6) */
-  var signedIn = document.body && document.body.classList.contains('logged-in');
-  if (signedIn) { root.classList.add('is-in'); }
-  if (signedIn && window.fetch) {
-    fetch('/wp-admin/admin-ajax.php?action=pn_members_data&set=' + encodeURIComponent(root.getAttribute('data-members') || 'pipeline'), { credentials: 'same-origin', cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j || !j.ok || !j.data || !j.data.c) { return; }
-        D = j.data; full = true; canDl = !!j.download;
-        root.classList.add('is-member');
-        all('.pl-dl').forEach(function (b) { b.hidden = !canDl; });
-        drawers.forEach(function (d) { d(); });
-      })
-      .catch(function () {});
-  }
 /*pn:common*/
 })();
 //--></script>
