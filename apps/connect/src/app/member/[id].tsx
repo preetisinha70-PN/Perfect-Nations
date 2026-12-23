@@ -79,10 +79,10 @@ export default function MemberPage() {
         {!self ? (
           <View style={st.acts}>
             {!conn ? <Btn small label="Connect" onPress={connect} /> : null}
-            {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="line" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
+            {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="gline" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
             {conn?.status === 'pending' && conn.requester === id ? <Btn small label="Accept" onPress={accept} /> : null}
             {conn?.status === 'accepted' || me?.is_admin ? <Btn small kind="gold" label="Message" onPress={message} /> : null}
-            <Btn small kind="line" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />
+            <Btn small kind="gline" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />
           </View>
         ) : <Btn small label="Edit profile" onPress={() => router.push('/edit-profile')} style={{ marginTop: 10 }} />}
       </View>
