@@ -16,13 +16,13 @@ import { setReaction, setSaved } from '../lib/data';
 import { nationsIn } from '../lib/rich';
 import { useNationPop } from './NationPop';
 import { Poll } from './Poll';
-import { Quiz, QUIZ_NAME } from './Quiz';
+import { Quiz, QUIZ_NAME, type QuizLang } from './Quiz';
 import { PostPhotos, postPhotos } from './Photos';
 import { ReactButton, ReactionSummary } from './Reactions';
 
-type Props = { p: Post; meId?: string; isAdmin?: boolean; liked?: boolean; onLike?: () => void; bySlug?: Map<string, Nation>; onGone?: () => void; full?: boolean };
+type Props = { p: Post; meId?: string; isAdmin?: boolean; liked?: boolean; onLike?: () => void; bySlug?: Map<string, Nation>; onGone?: () => void; full?: boolean; local?: QuizLang; };
 
-export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
+export function PostCard({ p, meId, isAdmin, bySlug, onGone, full, local }: Props) {
   const [menu, setMenu] = useState(false);
   const [share, setShare] = useState(false);
   const [mine, setMine] = useState<string | null>(p.my_reaction ?? null);
@@ -115,7 +115,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
           {kind !== 'post' ? (
             <View style={st.kindRow}>
               <Ionicons name={quiz ? 'diamond' : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'thermometer' : p.poll_style === 'percent' ? 'pie-chart' : 'stats-chart') : qotd ? 'sunny' : 'help-circle'} size={15} color={qotd ? C.terracotta : C.goldDeep} />
-              <Text style={[st.kindT, qotd && { color: C.terracotta }]}>{qotd ? `Question of the Day · ${dayText(p.featured_on)}` : quiz ? QUIZ_NAME : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'Poll · Hot or cold' : p.poll_style === 'percent' ? 'Poll · Percentage' : 'Poll') : 'Question for the community'}</Text>
+              <Text style={[st.kindT, qotd && { color: C.terracotta }]}>{qotd ? `Question of the Day · ${dayText(p.featured_on)}` : quiz ? local?.t(QUIZ_NAME) ?? QUIZ_NAME : kind === 'poll' ? (p.poll_style === 'hotcold' ? 'Poll · Hot or cold' : p.poll_style === 'percent' ? 'Poll · Percentage' : 'Poll') : 'Question for the community'}</Text>
             </View>
           ) : null}
           <Pressable onPress={() => !full && router.push(`/post/${p.id}`)} disabled={full}>
@@ -124,7 +124,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full }: Props) {
           </Pressable>
           {kind === 'poll' && !quiz ? <Poll p={p} meId={meId} /> : null}
           <PostPhotos photos={photos} />
-          {quiz ? <Quiz p={p} meId={meId} /> : null}
+          {quiz ? <Quiz p={p} meId={meId} local={local} /> : null}
           {p.repost_of ? (p.original ? <Original o={p.original} meId={meId} /> : <Text style={st.gone}>The post shared here is no longer available.</Text>) : null}
         </>
       )}

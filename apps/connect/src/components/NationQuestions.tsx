@@ -14,6 +14,7 @@ import { MEMBER_LITE, REASON_WORDS } from '../lib/data';
 import { notice } from '../lib/actions';
 import type { Nation, Post, Said as SaidT } from '../lib/types';
 import { PostCard } from './PostCard';
+import type { QuizLang } from './Quiz';
 import { Said } from './Said';
 import { Avatar } from './ui';
 
@@ -22,12 +23,13 @@ const SHOWN = 5;
 
 export const isQuizAbout = (p: Post, slug: string) => p.featured === 'asset_quiz' && p.nation_slug === slug;
 
-export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<string, Nation>; onGone: () => void }) {
+export function NationQuestion({ p, bySlug, onGone, local }: { p: Post; bySlug?: Map<string, Nation>; onGone: () => void; local?: QuizLang }) {
   const { session, me } = useAuth();
   const [cs, setCs] = useState<SaidT[]>([]);
   const [total, setTotal] = useState(p.comments?.[0]?.count ?? 0);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
+  const t = (x: string) => local?.t(x) ?? x;
 
   // The newest comments, read again each time the page comes back into view.
   const load = useCallback(async () => {
@@ -53,7 +55,7 @@ export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<st
 
   return (
     <View>
-      <PostCard p={{ ...p, comments: [{ count: total }] }} meId={session?.user.id} isAdmin={me?.is_admin} bySlug={bySlug} onGone={onGone} />
+      <PostCard p={{ ...p, comments: [{ count: total }] }} meId={session?.user.id} isAdmin={me?.is_admin} bySlug={bySlug} onGone={onGone} local={local} />
       <View style={st.box}>
         {total > cs.length && cs.length ? (
           <Pressable onPress={() => router.push(`/post/${p.id}`)} hitSlop={8}><Text style={st.all}>View all {total} comments</Text></Pressable>
@@ -69,7 +71,7 @@ export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<st
         ))}
         {session ? (
           <View style={st.bar}>
-            <TextInput value={text} onChangeText={setText} placeholder={cs.length ? 'Add a comment' : 'Tell us more about this asset'} placeholderTextColor={C.muted} style={st.input} multiline maxLength={1500} />
+            <TextInput value={text} onChangeText={setText} placeholder={t(cs.length ? 'Add a comment' : 'Tell us more about this asset')} placeholderTextColor={C.muted} style={st.input} multiline maxLength={1500} />
             <Pressable onPress={send} disabled={!text.trim() || busy} accessibilityLabel="Send your comment" style={[st.send, (!text.trim() || busy) && { opacity: 0.4 }]}>
               <Ionicons name="arrow-up" size={20} color={C.depth} />
             </Pressable>
