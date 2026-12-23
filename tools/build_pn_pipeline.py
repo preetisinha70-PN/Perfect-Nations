@@ -59,7 +59,7 @@ from build_standards import esc, plain, SVG  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.23.1'
+VERSION = '1.24'
 ASOF = '2026-12-23'
 # v1.15 (10 Dec 2026), Preeti Sinha, Founder, "yes": a GSS+ Eurobond counts as a GSS+ bond ("Eurobonds?" in the pattern of
 # data/pipeline-rules.json), and GSS+ bonds of private banks and companies join the refinancing wall with no development bank named.
