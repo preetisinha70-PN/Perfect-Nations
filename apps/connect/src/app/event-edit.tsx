@@ -138,7 +138,7 @@ export default function EventEdit() {
 
         {d.format === 'video' ? (
           <>
-            <Label t="Video link (Zoom, Google Meet or Teams): shown only to members with a place" />
+            <Label t="Video link (Zoom, Google Meet or Teams): shown only to Co-Designers with a place" />
             <Field value={d.join_url} onChange={(v) => set('join_url', v.trim())} placeholder="https://zoom.us/j/..." max={500} />
             <Label t="Passcode or dial-in (optional, shown with the link)" />
             <Field value={d.join_note} onChange={(v) => set('join_note', v)} placeholder="Passcode 123456" max={500} />
@@ -156,7 +156,7 @@ export default function EventEdit() {
         <Pressable onPress={() => set('announce', !d.announce)} style={st.toggle}>
           <Ionicons name={d.announce ? 'checkbox' : 'square-outline'} size={22} color={C.earth} />
           <View style={{ flex: 1 }}>
-            <Text style={st.toggleT}>Tell every member when it is published</Text>
+            <Text style={st.toggleT}>Tell every Co-Designer when it is published</Text>
             <Text style={st.toggleL}>Otherwise only the followers of its nation are told.</Text>
           </View>
         </Pressable>
@@ -165,7 +165,7 @@ export default function EventEdit() {
           <Text style={st.afterK}>After the event</Text>
           <Label t="The report (shown to everyone, here and on perfectnations.com/events/)" />
           <Field value={d.report} onChange={(v) => set('report', v)} placeholder="What was said, in a few paragraphs." max={20000} multi />
-          <Label t="Recording link (shown to members)" />
+          <Label t="Recording link (shown to Co-Designers)" />
           <Field value={d.recording_url} onChange={(v) => set('recording_url', v.trim())} placeholder="https://..." max={500} />
         </View>
 
@@ -184,7 +184,7 @@ export default function EventEdit() {
           )}
           {d.id && d.status === 'draft' ? <Btn kind="line" label="Delete the draft" onPress={remove} /> : null}
         </View>
-        <Text style={st.note}>Members with a place get a reminder a day and an hour before, in the app and by email. Cancelling tells them at once.</Text>
+        <Text style={st.note}>Co-Designers with a place get a reminder a day and an hour before, in the app and by email. Cancelling tells them at once.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );

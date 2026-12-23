@@ -47,7 +47,7 @@ export default function Messages() {
         <View key={i.conversation_id} style={st.ask}>
           <Text style={st.aK}>{t('Invitation to a private room')}</Text>
           <Text style={st.aH}>{i.title}</Text>
-          <Text style={st.aL}>{t('From {x}', { x: i.inviter ?? t('A member') })} · {i.members === 1 ? t('1 member') : t('{n} members', { n: i.members })}</Text>
+          <Text style={st.aL}>{t('From {x}', { x: i.inviter ?? t('A Co-Designer') })} · {i.members === 1 ? t('1 Co-Designer') : t('{n} Co-Designers', { n: i.members })}</Text>
           {i.purpose ? <Text style={st.aL}>{i.purpose}</Text> : null}
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
             <Btn small label={t('Accept')} onPress={() => answer(i, true)} />
@@ -66,7 +66,7 @@ export default function Messages() {
       data={rows.filter((c) => c.kind !== 'co_designers')}
       keyExtractor={(c) => c.id}
       ListHeaderComponent={head}
-      ListEmptyComponent={<Empty title={t('No conversations yet')} line={t('Connect with members, then message them here or invite them to a private room.')} />}
+      ListEmptyComponent={<Empty title={t('No conversations yet')} line={t('Connect with Co-Designers, then message them here or invite them to a private room.')} />}
       renderItem={({ item }) => {
         const others = item.conversation_members.filter((m) => m.member_id !== session.user.id).map((m) => m.member).filter(Boolean) as MemberLite[];
         const mine = item.conversation_members.find((m) => m.member_id === session.user.id);
@@ -77,7 +77,7 @@ export default function Messages() {
             {item.kind === 'private_room' ? <View style={st.lock}><Ionicons name="lock-closed" size={20} color={C.gold} /></View> : <Avatar m={others[0]} size={46} />}
             <View style={{ flex: 1 }}>
               <Text style={[st.name, unread && { color: C.terracotta }]} numberOfLines={1}>{name}</Text>
-              <Text style={st.sub} numberOfLines={1}>{item.kind === 'private_room' ? `${t('Private room')} · ${others.length ? t('{n} members', { n: others.length + 1 }) : t('1 member')}` : item.is_group ? t('{n} members', { n: others.length + 1 }) : others[0]?.headline ?? ''}</Text>
+              <Text style={st.sub} numberOfLines={1}>{item.kind === 'private_room' ? `${t('Private room')} · ${others.length ? t('{n} Co-Designers', { n: others.length + 1 }) : t('1 Co-Designer')}` : item.is_group ? t('{n} Co-Designers', { n: others.length + 1 }) : others[0]?.headline ?? ''}</Text>
             </View>
             <View style={{ alignItems: 'flex-end', gap: 4 }}>
               <Text style={st.time}>{ago(item.last_message_at)}</Text>

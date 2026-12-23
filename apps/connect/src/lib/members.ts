@@ -8,7 +8,7 @@ export type MemberRow = {
   role_kind: string | null; city: string | null; country: string | null; avatar_path: string | null; is_principal: boolean; created_at: string;
 };
 export const FIELDS: [string, string[] | null][] = [
-  ['All members', null],
+  ['All Co-Designers', null],
   ['Government', ['government']],
   ['Development banks', ['development bank']],
   ['Banks and investors', ['bank', 'investor']],

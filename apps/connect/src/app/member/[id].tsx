@@ -108,7 +108,7 @@ export default function MemberPage() {
       <Text style={st.h}>Posts</Text>
       {posts.length ? posts.map((p) => <PostCard key={p.id} p={p} meId={session?.user.id} isAdmin={me?.is_admin} bySlug={maps?.bySlug} />) : <Text style={st.none}>No posts yet.</Text>}
       <Sheet open={menu} onClose={() => setMenu(false)} title={m.display_name} items={[
-        { label: 'Report this member', onPress: () => report('member', m.id) },
+        { label: 'Report this Co-Designer', onPress: () => report('member', m.id) },
         { label: `Block ${m.display_name}`, danger: true, onPress: () => block(m.id, m.display_name) },
         ...(conn ? [{ label: conn.status === 'accepted' ? 'Remove connection' : 'Withdraw the request', danger: true, onPress: async () => {
           await supabase.from('connections').delete().or(`and(requester.eq.${session!.user.id},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${session!.user.id})`);

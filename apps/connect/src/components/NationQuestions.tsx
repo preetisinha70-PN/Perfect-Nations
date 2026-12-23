@@ -64,7 +64,7 @@ export function NationQuestion({ p, bySlug, onGone, local }: { p: Post; bySlug?:
           <View key={c.id} style={st.c}>
             <Pressable onPress={() => c.author && router.push(`/member/${c.author.id}`)}><Avatar m={c.author} size={32} /></Pressable>
             <View style={st.cb}>
-              <Text style={st.cw}>{c.author?.display_name ?? 'Member'} <Text style={st.ct}>{ago(c.created_at)}</Text></Text>
+              <Text style={st.cw}>{c.author?.display_name ?? 'Co-Designer'} <Text style={st.ct}>{ago(c.created_at)}</Text></Text>
               <Said body={c.body} body_en={c.body_en} lang={c.lang} style={{ fontSize: 15.5, lineHeight: 21 }} />
             </View>
           </View>

@@ -104,7 +104,7 @@ function RightRail() {
                 <Pressable onPress={() => connect(p.id)} style={st.conn} hitSlop={6}><Text style={st.connT}>{t('Connect')}</Text></Pressable>
               )}
             </View>
-          )) : <Text style={st.boxL}>{t('As members join and follow nations, people you may know appear here.')}</Text>}
+          )) : <Text style={st.boxL}>{t('As Co-Designers join and follow nations, people you may know appear here.')}</Text>}
           <Pressable onPress={() => router.push('/people')} hitSlop={6} style={{ marginTop: 10 }}><Text style={st.pWhy}>{t('See all Co-Designers')} ›</Text></Pressable>
         </View>
       ) : (

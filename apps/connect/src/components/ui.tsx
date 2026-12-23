@@ -125,7 +125,7 @@ export const s = StyleSheet.create({
   chipT: { fontFamily: F.bodySemi, fontSize: 13, maxWidth: 220 },
   btn: { minHeight: 44, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   btnSmall: { minHeight: 36, paddingHorizontal: 14, borderRadius: 18 },
-  btnT: { fontFamily: F.head, fontSize: 16, letterSpacing: 0.6, textTransform: 'uppercase' },
+  btnT: { fontFamily: F.head, fontSize: 16, letterSpacing: 0.6, textTransform: 'uppercase', textAlign: 'center' },
   kicker: { fontFamily: F.head, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase', color: C.terracotta },
   empty: { padding: 28, alignItems: 'center', gap: 8 },
   emptyH: { fontFamily: F.head, fontSize: 22, color: C.earth, textAlign: 'center' },

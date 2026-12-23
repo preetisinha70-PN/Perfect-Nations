@@ -23,7 +23,7 @@ export default function NewMessage() {
     router.replace(`/chat/${data}`);
   };
   if (!list) return <Loading />;
-  if (!list.length) return <Empty title="No connections yet" line="Messages are open between connected members. Find people in the Design Studio and on nation pages, then tap Connect." />;
+  if (!list.length) return <Empty title="No connections yet" line="Messages are open between connected Co-Designers. Find people in the Design Studio and on nation pages, then tap Connect." />;
   return (
     <FlatList
       data={list}

@@ -348,7 +348,7 @@ export default function Feed() {
           <Ionicons name="lock-open-outline" size={22} color={C.depth} />
           <View style={{ flex: 1 }}>
             <Text style={st.hintH}>{t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: 195 })}</Text>
-            <Text style={st.hintL}>{t('Join as a member, free')} ›</Text>
+            <Text style={st.hintL}>{t('Join as a Co-Designer, free')} ›</Text>
           </View>
         </Pressable>
       )) : item.r ? (

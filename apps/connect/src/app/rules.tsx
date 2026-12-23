@@ -10,7 +10,7 @@ import { Btn } from '../components/ui';
 const RULES: [string, string][] = [
   ['Write to be read', 'Posts, comments and messages must be readable words. Gibberish, keyboard mashing and empty posts are not published.'],
   ['No spam or scams', 'No unsolicited promotion, get-rich offers, or requests for money, bank details or passwords.'],
-  ['Respect every member', 'No harassment, personal attacks or hate against people for who they are.'],
+  ['Respect every Co-Designer', 'No harassment, personal attacks or hate against people for who they are.'],
   ['No threats', 'No threats or incitement to violence, in any language. One threat stops an account from posting.'],
   ['No sexual content', 'Perfect Nations is a professional network.'],
   ['Disagree on the deal, not the person', 'Criticism of governments, institutions and deals is welcome. Argue with facts and sources.'],
@@ -35,9 +35,9 @@ export default function Rules() {
         </View>
       ))}
       <Text style={st.h2}>How it is kept</Text>
-      <Text style={st.l}>Every item is checked twice: once by the database before it appears, then within about a minute by an AI reviewer that reads every language. Members can report anything; three reports from different members hide an item until Perfect Nations reviews it.</Text>
-      <Text style={st.l}>Each item that is refused or hidden is a strike. Three strikes in 30 days pause posting for 30 days. One threat or hateful item pauses posting until Perfect Nations lifts it. The same rules apply to every member. To appeal, write to contact@perfectnations.com.</Text>
-      <Text style={st.l}>Posts, comments and messages are read by the automated reviewer and translated into English for other members. Your email is never shown. You can delete your account at any time from your profile.</Text>
+      <Text style={st.l}>Every item is checked twice: once by the database before it appears, then within about a minute by an AI reviewer that reads every language. Co-Designers can report anything; three reports from different Co-Designers hide an item until Perfect Nations reviews it.</Text>
+      <Text style={st.l}>Each item that is refused or hidden is a strike. Three strikes in 30 days pause posting for 30 days. One threat or hateful item pauses posting until Perfect Nations lifts it. The same rules apply to every Co-Designer. To appeal, write to contact@perfectnations.com.</Text>
+      <Text style={st.l}>Posts, comments and messages are read by the automated reviewer and translated into English for other Co-Designers. Your email is never shown. You can delete your account at any time from your profile.</Text>
       {session && !me?.accepted_rules_at ? <Btn label="I accept the Community Rules" onPress={accept} /> : null}
     </ScrollView>
   );

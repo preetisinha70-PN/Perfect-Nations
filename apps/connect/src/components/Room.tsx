@@ -107,7 +107,7 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
             <Pressable onLongPress={() => setMenu(item)} delayLongPress={300} style={[st.row, mine && { flexDirection: 'row-reverse' }]}>
               {!mine ? <Pressable onPress={() => item.author && router.push(`/member/${item.author.id}`)}><Avatar m={item.author} size={34} /></Pressable> : null}
               <View style={[st.bub, mine ? st.mine : st.theirs, item.is_hidden && st.hidden]}>
-                {!mine ? <Text style={st.who}>{item.author?.display_name ?? 'Member'}{item.author?.is_principal ? ' ✦' : ''}</Text> : null}
+                {!mine ? <Text style={st.who}>{item.author?.display_name ?? 'Co-Designer'}{item.author?.is_principal ? ' ✦' : ''}</Text> : null}
                 {item.is_hidden ? (
                   <Text style={st.hiddenT}>Not published: {REASON_WORDS[item.hidden_reason ?? ''] ?? 'it broke the Community Rules'}.</Text>
                 ) : (

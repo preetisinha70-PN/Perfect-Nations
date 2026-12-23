@@ -94,11 +94,11 @@ export default function CoursesAdmin() {
       {part === 'Places' ? (
         <>
           <Text style={st.h2}>Waiting for a decision</Text>
-          <Text style={st.l}>Confirm a place once payment is agreed; every lesson then opens to the member, who is told in the app and by email.</Text>
+          <Text style={st.l}>Confirm a place once payment is agreed; every lesson then opens to the Co-Designer, who is told in the app and by email.</Text>
           {!waiting.length ? <Text style={st.none}>No requests waiting.</Text> : null}
           {waiting.map((p) => (
             <View key={p.course_id + p.member_id} style={st.card}>
-              <Pressable onPress={() => router.push(`/member/${p.member_id}`)}><Text style={st.who}>{p.member?.display_name ?? 'A member'}</Text></Pressable>
+              <Pressable onPress={() => router.push(`/member/${p.member_id}`)}><Text style={st.who}>{p.member?.display_name ?? 'A Co-Designer'}</Text></Pressable>
               {p.member?.headline || p.member?.institution ? <Text style={st.meta}>{[p.member?.headline, p.member?.institution].filter(Boolean).join(' · ')}</Text> : null}
               <Text style={st.what}>{p.course?.title}  ·  {p.code && p.amount_usd != null ? `${usd(p.amount_usd)} with code ${p.code} (in place of ${usd(p.list_price_usd ?? p.course?.price_usd ?? 0)})` : p.course ? usd(p.course.price_usd) : ''}</Text>
               {p.note ? <Text style={st.note}>“{p.note}”</Text> : null}
@@ -109,10 +109,10 @@ export default function CoursesAdmin() {
               </View>
             </View>
           ))}
-          <Text style={[st.h2, { marginTop: 18 }]}>Members with a place ({active.length})</Text>
+          <Text style={[st.h2, { marginTop: 18 }]}>Co-Designers with a place ({active.length})</Text>
           {active.map((p) => (
             <View key={'a' + p.course_id + p.member_id} style={st.line}>
-              <Text style={st.lineT}><Text style={{ fontFamily: F.bodySemi }}>{p.member?.display_name ?? 'A member'}</Text>  ·  {p.course?.title}{p.institution ? `  ·  from ${p.institution.name}` : p.code ? `  ·  code ${p.code}${p.amount_usd === 0 ? ', free' : ''}` : p.source === 'play' ? '  ·  Google Play' : ''}</Text>
+              <Text style={st.lineT}><Text style={{ fontFamily: F.bodySemi }}>{p.member?.display_name ?? 'A Co-Designer'}</Text>  ·  {p.course?.title}{p.institution ? `  ·  from ${p.institution.name}` : p.code ? `  ·  code ${p.code}${p.amount_usd === 0 ? ', free' : ''}` : p.source === 'play' ? '  ·  Google Play' : ''}</Text>
             </View>
           ))}
         </>
@@ -128,7 +128,7 @@ export default function CoursesAdmin() {
           {live.map((r) => (
             <View key={r.id} style={[st.card, r.status !== 'new' && { opacity: 0.7 }]}>
               <Text style={st.what}>{r.organisation}</Text>
-              <Pressable onPress={() => router.push(`/member/${r.member_id}`)}><Text style={st.who}>{r.member?.display_name ?? 'A member'}{r.role ? `, ${r.role}` : ''}</Text></Pressable>
+              <Pressable onPress={() => router.push(`/member/${r.member_id}`)}><Text style={st.who}>{r.member?.display_name ?? 'A Co-Designer'}{r.role ? `, ${r.role}` : ''}</Text></Pressable>
               <Text style={st.meta}>{r.course?.title ?? 'A course shaped for them'}  ·  {r.format === 'on_site' ? 'On site' : r.format === 'online' ? 'Online' : 'Online or on site'}{r.group_size ? `  ·  ${r.group_size} people` : ''}{r.timing ? `  ·  ${r.timing}` : ''}</Text>
               {r.message ? <Text style={st.note}>“{r.message}”</Text> : null}
               <Text style={st.meta}>{r.status === 'new' ? 'New' : r.status === 'replied' ? 'Replied' : 'Closed'}  ·  {ago(r.created_at)}</Text>
@@ -145,7 +145,7 @@ export default function CoursesAdmin() {
       {part === 'Videos' ? (
         <>
           <Text style={st.h2}>Lesson videos</Text>
-          <Text style={st.l}>Upload the MP4 of each lesson (made with HeyGen or Higgsfield from the lesson’s transcript), or paste a link to a video hosted elsewhere. Members with a place see it at once.</Text>
+          <Text style={st.l}>Upload the MP4 of each lesson (made with HeyGen or Higgsfield from the lesson’s transcript), or paste a link to a video hosted elsewhere. Co-Designers with a place see it at once.</Text>
           {videos.map((v) => {
             const has = v.content?.video_path || v.content?.video_url;
             return (

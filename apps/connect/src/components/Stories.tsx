@@ -35,7 +35,7 @@ export function StoriesRow({ groups, me, meId, onChanged }: { groups: StoryGroup
             <View style={[st.ring, { borderColor: g.seen ? 'rgba(83,103,107,0.35)' : C.gold }]}>
               <Avatar m={g.author} size={58} />
             </View>
-            <Text style={st.name} numberOfLines={1}>{g.author?.display_name?.split(' ')[0] ?? 'Member'}</Text>
+            <Text style={st.name} numberOfLines={1}>{g.author?.display_name?.split(' ')[0] ?? 'Co-Designer'}</Text>
           </Pressable>
         ))}
       </ScrollView>
@@ -87,7 +87,7 @@ function Viewer({ groups, start, meId, onClose }: { groups: StoryGroup[]; start:
         </View>
         <View style={[st.who, { top: insets.top + 20 }]}>
           <Avatar m={group.author} size={34} />
-          <Text style={st.whoT} numberOfLines={1}>{group.author?.display_name ?? 'Member'}</Text>
+          <Text style={st.whoT} numberOfLines={1}>{group.author?.display_name ?? 'Co-Designer'}</Text>
           <Text style={st.whoAgo}>{ago(story.created_at)}</Text>
           <Pressable onPress={() => { setPaused(true); setMenu(true); }} hitSlop={10} style={{ marginLeft: 'auto' }}><Ionicons name="ellipsis-horizontal" size={22} color="#fff" /></Pressable>
           <Pressable onPress={onClose} hitSlop={10}><Ionicons name="close" size={28} color="#fff" /></Pressable>

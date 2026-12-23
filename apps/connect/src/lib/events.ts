@@ -39,7 +39,7 @@ export const KINDS: { id: EventKind; name: string; line: string; icon: string }[
 export const kindName = (k: EventKind) => KINDS.find((x) => x.id === k)?.name ?? 'Perfect Nations Event';
 export const kindIcon = (k: EventKind) => KINDS.find((x) => x.id === k)?.icon ?? 'calendar';
 export const FORMAT_WORDS: Record<EventFormat, string> = { video: 'Online, on video', written: 'Written, in the Design Studio', in_person: 'In person' };
-export const AUDIENCE_WORDS: Record<EventAudience, string> = { members: 'Free for members', co_designers: 'For Co-Designers', invited: 'By invitation' };
+export const AUDIENCE_WORDS: Record<EventAudience, string> = { members: 'Free for Co-Designers', co_designers: 'For Co-Designers', invited: 'By invitation' };
 export const ROLE_WORDS: Record<SpeakerRole, string> = { co_chair: 'Co-chair', moderator: 'Moderator', speaker: 'Speaker', guest: 'Featured guest' };
 
 // ---------- time ----------

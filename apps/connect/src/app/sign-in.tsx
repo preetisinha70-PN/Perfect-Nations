@@ -114,7 +114,7 @@ export default function SignIn() {
         </Pressable>
       ) : null}
       <Btn label={busy ? 'One moment…' : mode === 'join' ? 'Join the Design Studio' : 'Sign in'} onPress={go} disabled={!ok || busy} />
-      <Text style={st.small}>Membership is free. Your email is never shown to other members. <Text style={st.link} onPress={() => openLegal('privacy')}>Privacy Policy</Text></Text>
+      <Text style={st.small}>Membership is free. Your email is never shown to other Co-Designers. <Text style={st.link} onPress={() => openLegal('privacy')}>Privacy Policy</Text></Text>
     </ScrollView>
   );
 }

@@ -88,7 +88,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full, local }: Prop
         <View style={st.reposted}>
           <Ionicons name="repeat" size={15} color={C.muted} />
           <Pressable onPress={() => a && router.push(`/member/${a.id}`)} style={{ flexShrink: 1 }}>
-            <Text style={st.repostedT} numberOfLines={1}>{a?.display_name ?? 'A member'} reposted {'·'} {ago(p.created_at)}</Text>
+            <Text style={st.repostedT} numberOfLines={1}>{a?.display_name ?? 'A Co-Designer'} reposted {'·'} {ago(p.created_at)}</Text>
           </Pressable>
           {isMine ? <Pressable onPress={() => setMenu(true)} hitSlop={10} style={{ marginLeft: 'auto' }}><Ionicons name="ellipsis-horizontal" size={18} color={C.muted} /></Pressable> : null}
         </View>
@@ -98,7 +98,7 @@ export function PostCard({ p, meId, isAdmin, bySlug, onGone, full, local }: Prop
             <Avatar m={a} size={42} />
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <Text style={[st.name, { flexShrink: 1 }]} numberOfLines={1}>{a?.display_name ?? 'Member'}</Text>
+                <Text style={[st.name, { flexShrink: 1 }]} numberOfLines={1}>{a?.display_name ?? 'Co-Designer'}</Text>
                 <Badges m={a} />
               </View>
               <Text style={st.line} numberOfLines={1}>{[a?.headline, a?.institution].filter(Boolean).join(' · ') || `@${a?.handle ?? ''}`} {'·'} {ago(p.created_at)}</Text>
@@ -189,7 +189,7 @@ export function Original({ o, meId, flat }: { o: Post; meId?: string; flat?: boo
       <View style={[st.head, { paddingTop: 10 }]}>
         <Avatar m={o.author} size={32} />
         <View style={{ flex: 1 }}>
-          <Text style={[st.name, { fontSize: 16 }]} numberOfLines={1}>{o.author?.display_name ?? 'Member'}</Text>
+          <Text style={[st.name, { fontSize: 16 }]} numberOfLines={1}>{o.author?.display_name ?? 'Co-Designer'}</Text>
           <Text style={st.line} numberOfLines={1}>{[o.author?.headline, o.author?.institution].filter(Boolean).join(' · ')} {'·'} {ago(o.created_at)}</Text>
         </View>
       </View>

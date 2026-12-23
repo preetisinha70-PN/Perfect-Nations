@@ -34,7 +34,7 @@ export default function Admin() {
       renderItem={({ item: r }) => (
         <View style={st.card}>
           <Kicker>{r.target_kind.replace('_', ' ')} {'·'} {r.reason} {'·'} {ago(r.created_at)}</Kicker>
-          {r.text ? <Text style={st.t}>{r.text}</Text> : <Text style={st.muted}>Member report or item removed.</Text>}
+          {r.text ? <Text style={st.t}>{r.text}</Text> : <Text style={st.muted}>Co-Designer report or item removed.</Text>}
           {r.details ? <Text style={st.muted}>{r.details}</Text> : null}
           {TABLE[r.target_kind] ? (
             <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>

@@ -63,7 +63,7 @@ export function Quiz({ p, meId, local }: { p: Post; meId?: string; local?: QuizL
           {r.source_url ? <Text style={st.src} accessibilityRole="link" onPress={() => Linking.openURL(r.source_url!)}>{t('See the source')}</Text> : null}
         </View>
       ) : null}
-      <Text style={st.foot}>{!r.total ? t('Be the first to answer') : lang ? `${t('Answers')}: ${r.total.toLocaleString('en-US')}` : `${r.total.toLocaleString('en-US')} ${r.total === 1 ? 'member has' : 'members have'} answered`}{done ? '' : ` · ${t('Tap your answer')}`}</Text>
+      <Text style={st.foot}>{!r.total ? t('Be the first to answer') : lang ? `${t('Answers')}: ${r.total.toLocaleString('en-US')}` : `${r.total.toLocaleString('en-US')} ${r.total === 1 ? 'Co-Designer has' : 'Co-Designers have'} answered`}{done ? '' : ` · ${t('Tap your answer')}`}</Text>
     </View>
   );
 }

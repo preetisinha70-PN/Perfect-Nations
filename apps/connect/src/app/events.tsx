@@ -44,7 +44,7 @@ export default function Events() {
         <Text style={st.kick}>Perfect Nations Events</Text>
         <Text style={st.h1}>WHERE NATIONS MEET CAPITAL</Text>
         <View style={st.rule} />
-        <Text style={st.lede}>Online roundtables where a nation, its bankers and its investors talk through one deal at a time. Free for members, from wherever you are.</Text>
+        <Text style={st.lede}>Online roundtables where a nation, its bankers and its investors talk through one deal at a time. Free for Co-Designers, from wherever you are.</Text>
         <View style={{ gap: 8, marginTop: 14 }}>
           {KINDS.filter((k) => k.id !== 'briefing' && k.id !== 'circle').map((k) => (
             <View key={k.id} style={st.fmt}>
@@ -97,7 +97,7 @@ export default function Events() {
           {past.length ? (
             <>
               <GoldLine style={{ marginTop: 20 }} />
-              <Section title="Past events" line="The reports are open to everyone; the recordings to members.">
+              <Section title="Past events" line="The reports are open to everyone; the recordings to Co-Designers.">
                 {past.map((e) => <EventCard key={e.id} e={e} maps={maps} />)}
               </Section>
             </>

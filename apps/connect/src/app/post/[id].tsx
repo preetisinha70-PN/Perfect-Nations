@@ -78,7 +78,7 @@ export default function PostPage() {
           <View style={st.c}>
             <Pressable onPress={() => item.author && router.push(`/member/${item.author.id}`)}><Avatar m={item.author} size={34} /></Pressable>
             <View style={st.cb}>
-              <Text style={st.cw}>{item.author?.display_name ?? 'Member'} <Text style={st.ct}>{ago(item.created_at)}</Text></Text>
+              <Text style={st.cw}>{item.author?.display_name ?? 'Co-Designer'} <Text style={st.ct}>{ago(item.created_at)}</Text></Text>
               {item.is_hidden ? <Text style={st.hid}>Not published: {REASON_WORDS[item.hidden_reason ?? ''] ?? 'it broke the Community Rules'}.</Text>
                 : <Said body={item.body} body_en={item.body_en} lang={item.lang} style={{ fontSize: 15.5, lineHeight: 21 }} />}
             </View>

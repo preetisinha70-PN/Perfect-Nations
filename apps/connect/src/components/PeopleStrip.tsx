@@ -55,7 +55,7 @@ export function PeopleStrip({ title = 'People you may know', seeAll = true }: { 
         </ScrollView>
       ) : (
         <Pressable onPress={() => router.push('/people')} style={st.empty}>
-          <Text style={st.emptyT}>{t('Find members by name, institution or country.')}</Text>
+          <Text style={st.emptyT}>{t('Find Co-Designers by name, institution or country.')}</Text>
         </Pressable>
       )}
     </View>

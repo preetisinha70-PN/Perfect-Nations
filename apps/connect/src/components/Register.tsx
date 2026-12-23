@@ -128,7 +128,7 @@ export function Register({ header, nation, q0, sources0, capital0, grants }: { g
       </View>
       {visitor ? (
         <View style={st.join}>
-          <Text style={st.joinH}>{grants ? t('{n} grants, open to members.', { n: (count!.grants ?? 0).toLocaleString('en-US') }) : t('You are seeing {a} of {b} deals.', { a: count!.preview, b: count!.deals.toLocaleString('en-US') })}</Text>
+          <Text style={st.joinH}>{grants ? t('{n} grants, open to Co-Designers.', { n: (count!.grants ?? 0).toLocaleString('en-US') }) : t('You are seeing {a} of {b} deals.', { a: count!.preview, b: count!.deals.toLocaleString('en-US') })}</Text>
           <Text style={st.joinL}>{grants ? t('Join Perfect Nations, free, to see who gives grants, and to which nations.') : t('Join Perfect Nations, free, to see every deal of {n} nations.', { n: count!.nations })}</Text>
           <Btn small label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
         </View>

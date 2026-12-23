@@ -72,7 +72,7 @@ export function InstitutionsPanel({ rows, courses, codes, reload }: { rows: Inst
   return (
     <>
       <Text style={cst.h2}>Institutions</Text>
-      <Text style={cst.l}>Record the order once, then enter the participants’ email addresses. Each person is emailed an invitation, and the course opens as soon as they sign in with that address; members who already have an account get it at once. Never more people than the places agreed.</Text>
+      <Text style={cst.l}>Record the order once, then enter the participants’ email addresses. Each person is emailed an invitation, and the course opens as soon as they sign in with that address; Co-Designers who already have an account get it at once. Never more people than the places agreed.</Text>
       {!f ? <View style={[cst.row, { marginTop: 0, marginBottom: 10 }]}><Btn small label="New institution" onPress={startNew} /></View> : null}
 
       {f ? (
@@ -135,7 +135,7 @@ function InstitutionCard({ i, open, onToggle, onEdit, reload }: { i: Institution
       setEmails('');
       await refresh();
       const lines = [
-        r.added ? `${r.added} invited${r.opened ? ` (${r.opened} already ${r.opened === 1 ? 'a member: the course is' : 'members: the course is'} open for them now)` : ''}.` : '',
+        r.added ? `${r.added} invited${r.opened ? ` (${r.opened} already ${r.opened === 1 ? 'a Co-Designer: the course is' : 'Co-Designers: the course is'} open for them now)` : ''}.` : '',
         r.already ? `${r.already} already on the list.` : '',
         r.full ? `${r.full} not added: all ${i.places} places are taken. Raise the number of places with Edit, or move a place.` : '',
         r.bad.length ? `Not an email address: ${r.bad.join(', ')}.` : '',
