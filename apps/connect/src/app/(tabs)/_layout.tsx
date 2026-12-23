@@ -1,4 +1,6 @@
-// The bottom bar: Deals, Community, Post, Nations, Courses, Messages (You is reached from the header).
+// The bottom bar: Deals, Design Studio, Post, Nations, Courses, Messages (You is reached from the header).
+// Preeti Sinha, 22 Dec 2026: the Community tab is the Design Studio, and its header reads Perfect Nations Design Studio.
+// Its place in the bar is a little wider, so the name shows whole. The address stays /community, so old links open.
 import React from 'react';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -24,17 +26,17 @@ export default function TabsLayout() {
         headerTitle: (p) => <LogoTitle>{p.children}</LogoTitle>,
         headerRight: () => <HeaderRight />,
         headerShadowVisible: false,
-        tabBarStyle: wide ? { display: 'none' } : { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 58 + pad, paddingTop: 6, paddingBottom: pad },
-        tabBarItemStyle: { height: 52 },
+        tabBarStyle: wide ? { display: 'none' } : { backgroundColor: C.depth, borderTopColor: 'rgba(227,194,88,0.35)', height: 64 + pad, paddingTop: 6, paddingBottom: pad },
+        tabBarItemStyle: { height: 58 },
         tabBarIconStyle: { marginTop: 0 },
         tabBarActiveTintColor: C.gold,
         tabBarInactiveTintColor: 'rgba(244,236,216,0.72)',
-        tabBarLabelStyle: { fontFamily: F.bodySemi, fontSize: 12, lineHeight: 15, marginTop: 2 },
+        tabBarLabelStyle: { fontFamily: F.bodySemi, fontSize: 12, lineHeight: 18, marginTop: 0, marginHorizontal: -4, flexShrink: 0 },
         sceneStyle: { backgroundColor: C.ivory },
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Deals', headerTitle: () => <LogoTitle>Perfect Nations</LogoTitle>, tabBarIcon: ({ color, size }) => <Ionicons name="trending-up" size={size} color={color as string} /> }} />
-      <Tabs.Screen name="community" options={{ title: 'Community', tabBarIcon: ({ color, size }) => <Ionicons name="people" size={size} color={color as string} /> }} />
+      <Tabs.Screen name="community" options={{ title: 'Design Studio', headerTitle: () => <LogoTitle over="Perfect Nations">Design Studio</LogoTitle>, tabBarItemStyle: { height: 58, flex: 1.4 }, tabBarIcon: ({ color, size }) => <Ionicons name="people" size={size} color={color as string} /> }} />
       <Tabs.Screen
         name="post"
         options={{
@@ -50,7 +52,7 @@ export default function TabsLayout() {
       />
       <Tabs.Screen name="nations" options={{ title: 'Nations', tabBarIcon: ({ color, size }) => <Ionicons name="earth" size={size} color={color as string} /> }} />
       <Tabs.Screen name="courses" options={{ title: 'Courses', tabBarIcon: ({ color, size }) => <Ionicons name="school" size={size} color={color as string} /> }} />
-      <Tabs.Screen name="messages" options={{ title: 'Messages', tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles" size={size} color={color as string} /> }} />
+      <Tabs.Screen name="messages" options={{ title: 'Messages', tabBarItemStyle: { height: 58, flex: 1.12 }, tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles" size={size} color={color as string} /> }} />
       <Tabs.Screen name="me" options={{ title: 'You', href: null }} />
     </Tabs>
   );

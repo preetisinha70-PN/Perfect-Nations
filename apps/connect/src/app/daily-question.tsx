@@ -101,11 +101,11 @@ export default function DailyQuestion() {
       </View>
       {tab === 'quiz' ? (
         <>
-          <Text style={st.l}>One asset of one nation, three choices, one right answer. It shows in the Community and stays on the nation’s page. Three drafts arrive each morning.</Text>
+          <Text style={st.l}>One asset of one nation, three choices, one right answer. It shows in the Design Studio and stays on the nation’s page. Three drafts arrive each morning.</Text>
           {quiz.length ? quiz.map(card) : <Text style={st.l}>No drafts waiting. The next three arrive tomorrow morning.</Text>}
         </>
       ) : (<>
-      <Text style={st.l}>An open question for everyone, shown in the Community only. Three drafts arrive each morning. Post one as it is, edit it first, or write your own. It leads the Community tab for the day, and every answer is a comment.</Text>
+      <Text style={st.l}>An open question for everyone, shown in the Design Studio only. Three drafts arrive each morning. Post one as it is, edit it first, or write your own. It leads the Design Studio tab for the day, and every answer is a comment.</Text>
       {today ? (
         <View style={st.today}>
           <Kicker style={{ color: C.gold }}>Posted · {dayText(today.featured_on)}</Kicker>

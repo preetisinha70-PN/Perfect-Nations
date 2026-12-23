@@ -28,7 +28,7 @@ export default function Saved() {
       keyExtractor={(p) => p.id}
       contentContainerStyle={{ paddingBottom: 28 }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.earth} />}
-      ListEmptyComponent={<Empty title="Nothing saved yet" line="Tap the three dots on any post, question or poll, then Save this post, to keep it here." action={<Btn label="Open the Community" onPress={() => router.navigate('/community')} />} />}
+      ListEmptyComponent={<Empty title="Nothing saved yet" line="Tap the three dots on any post, question or poll, then Save this post, to keep it here." action={<Btn label="Open the Design Studio" onPress={() => router.navigate('/community')} />} />}
       renderItem={({ item }) => (
         <PostCard p={item} meId={session?.user.id} isAdmin={me?.is_admin} bySlug={bySlug} onGone={() => setRows((o) => (o ?? []).filter((x) => x.id !== item.id))} />
       )}

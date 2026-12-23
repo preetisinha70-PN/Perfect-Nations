@@ -32,13 +32,13 @@ export type Links = { join_url: string | null; join_note: string | null; recordi
 
 export const KINDS: { id: EventKind; name: string; line: string; icon: string }[] = [
   { id: 'roundtable', name: 'Perfect Nations Roundtable', line: 'One nation, one deal and the people who made it, in one hour on video.', icon: 'people-circle' },
-  { id: 'nation_week', name: 'Nation Week', line: 'A written conversation in the Community, with a featured guest, over about two days.', icon: 'chatbubbles' },
+  { id: 'nation_week', name: 'Nation Week', line: 'A written conversation in the Design Studio, with a featured guest, over about two days.', icon: 'chatbubbles' },
   { id: 'circle', name: 'Co-Designer Circle', line: 'A small private meeting of Co-Designers, on video.', icon: 'ribbon' },
   { id: 'briefing', name: 'Perfect Nations Briefing', line: 'A briefing on a new instrument or a new deal.', icon: 'mic' },
 ];
 export const kindName = (k: EventKind) => KINDS.find((x) => x.id === k)?.name ?? 'Perfect Nations Event';
 export const kindIcon = (k: EventKind) => KINDS.find((x) => x.id === k)?.icon ?? 'calendar';
-export const FORMAT_WORDS: Record<EventFormat, string> = { video: 'Online, on video', written: 'Written, in the Community', in_person: 'In person' };
+export const FORMAT_WORDS: Record<EventFormat, string> = { video: 'Online, on video', written: 'Written, in the Design Studio', in_person: 'In person' };
 export const AUDIENCE_WORDS: Record<EventAudience, string> = { members: 'Free for members', co_designers: 'For Co-Designers', invited: 'By invitation' };
 export const ROLE_WORDS: Record<SpeakerRole, string> = { co_chair: 'Co-chair', moderator: 'Moderator', speaker: 'Speaker', guest: 'Featured guest' };
 

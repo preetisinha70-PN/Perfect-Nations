@@ -39,7 +39,7 @@ export default function Me() {
     })();
   }, [session]));
 
-  if (!session) return <Empty title="Your Perfect Nations" line="Join to follow nations, discuss deals in the Community and connect with the people behind the deals." action={<View style={{ alignItems: 'center', gap: 12 }}><Btn label="Join or sign in" onPress={() => router.push('/sign-in')} /><Text style={st.legal}><Text onPress={() => openLegal('privacy')}>Privacy Policy</Text>{'  ·  '}<Text onPress={() => openLegal('terms')}>Terms of Use</Text></Text></View>} />;
+  if (!session) return <Empty title="Your Perfect Nations" line="Join to follow nations, discuss deals in the Design Studio and connect with the people behind the deals." action={<View style={{ alignItems: 'center', gap: 12 }}><Btn label="Join or sign in" onPress={() => router.push('/sign-in')} /><Text style={st.legal}><Text onPress={() => openLegal('privacy')}>Privacy Policy</Text>{'  ·  '}<Text onPress={() => openLegal('terms')}>Terms of Use</Text></Text></View>} />;
   const paused = standing?.posting_blocked_until && new Date(standing.posting_blocked_until) > new Date();
   const row = (icon: keyof typeof Ionicons.glyphMap, label: string, onPress: () => void, badge?: number) => (
     <Pressable style={st.row} onPress={onPress}>
