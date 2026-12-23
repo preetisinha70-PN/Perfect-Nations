@@ -7,6 +7,9 @@ import type { MemberLite } from './types';
 export type RoomInvite = { conversation_id: string; title: string; purpose: string | null; nation_slug: string | null; invited_by: string | null; inviter: string | null; members: number; created_at: string };
 export type PendingInvite = { member_id: string; status: string; member: MemberLite | null };
 
+// The name of a conversation the member has just tapped, so its header is right from the first moment.
+export const chatNames = new Map<string, string>();
+
 export async function myRoomInvites(): Promise<RoomInvite[]> {
   const { data } = await supabase.rpc('my_room_invites');
   return (data as RoomInvite[] | null) ?? [];

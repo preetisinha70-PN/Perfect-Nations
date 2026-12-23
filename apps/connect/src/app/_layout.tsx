@@ -10,6 +10,7 @@ import { useFonts, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold } from '
 import { BarlowSemiCondensed_400Regular, BarlowSemiCondensed_500Medium, BarlowSemiCondensed_600SemiBold } from '@expo-google-fonts/barlow-semi-condensed';
 import { AuthProvider } from '../lib/auth';
 import { C, F } from '../lib/theme';
+import { chatNames } from '../lib/rooms';
 import { LogoTitle } from '../components/LogoTitle';
 import { LangProvider } from '../lib/lang';
 import { WideShell } from '../components/WideShell';
@@ -77,7 +78,7 @@ export default function Root() {
         <Stack.Screen name="blueprint/[slug]" options={{ title: 'Blueprint' }} />
         <Stack.Screen name="nation/[slug]" options={{ title: '' }} />
         <Stack.Screen name="post/[id]" options={{ title: 'Post' }} />
-        <Stack.Screen name="chat/[id]" options={{ title: 'Messages' }} />
+        <Stack.Screen name="chat/[id]" options={({ route }) => ({ title: chatNames.get(String((route.params as { id?: string } | undefined)?.id)) ?? 'Messages' })} />
         <Stack.Screen name="member/[id]" options={{ title: '' }} />
         <Stack.Screen name="compose" options={{ title: 'New post', presentation: 'modal' }} />
         <Stack.Screen name="story-new" options={{ title: 'New story', presentation: 'modal' }} />

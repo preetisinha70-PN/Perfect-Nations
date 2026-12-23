@@ -8,6 +8,7 @@ import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
 import { myConnections, Conn } from '../lib/people';
 import { notice } from '../lib/actions';
+import { chatNames } from '../lib/rooms';
 import { Avatar, Btn, Empty, Loading } from '../components/ui';
 
 export default function NewMessage() {
@@ -15,9 +16,10 @@ export default function NewMessage() {
   const [list, setList] = useState<Conn[] | null>(null);
   useEffect(() => { if (session) myConnections(session.user.id).then((c) => setList(c.filter((x) => x.status === 'accepted'))); }, [session]);
 
-  const start = async (ids: string[]) => {
+  const start = async (ids: string[], name: string) => {
     const { data, error } = await supabase.rpc('start_conversation', { member_ids: ids, title: null });
     if (error) return notice('Could not start the conversation', error.message);
+    chatNames.set(String(data), name);
     router.replace(`/chat/${data}`);
   };
   if (!list) return <Loading />;
@@ -38,7 +40,7 @@ export default function NewMessage() {
       }
       renderItem={({ item }) => {
         return (
-          <Pressable style={st.row} onPress={() => start([item.other.id])}>
+          <Pressable style={st.row} onPress={() => start([item.other.id], item.other.display_name)}>
             <Avatar m={item.other} size={42} />
             <View style={{ flex: 1 }}>
               <Text style={st.name}>{item.other.display_name}</Text>
