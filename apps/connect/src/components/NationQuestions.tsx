@@ -1,7 +1,8 @@
-// The Questions of the Day about a nation, on the nation's own page, each with its answers under it and a box to
-// answer. It is the same post as in the Community, never a copy, so an answer written in one place shows in the other.
-// Preeti Sinha, President and CEO, 22 Dec 2026: "can we move this question about a particular country into its nations
-// page as well, including the comments following it? So like a replication from the community page".
+// Tell me about my nation's asset, on the nation's own page: each question with its three choices, then its comments and
+// a box to comment. It is the same post as in the Community, never a copy, so a comment or an answer in one place counts
+// in the other. The Question of the Day, which asks about the reader's own nation, stays in the Community (Preeti Sinha,
+// President and CEO, 22 Dec 2026: "It seems a bit awkward to send a question where people will talk about other nations to
+// a nations page").
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
@@ -19,8 +20,7 @@ import { Avatar } from './ui';
 const SEL = `id, author_id, body, lang, body_en, is_hidden, hidden_reason, created_at, author:members!post_comments_author_id_fkey(${MEMBER_LITE})`;
 const SHOWN = 5;
 
-// A question belongs to the nation in its picture, not to every nation its words happen to name.
-export const isQuestionAbout = (p: Post, nation: string) => p.featured === 'question_of_day' && p.pictures?.[0]?.nation === nation;
+export const isQuizAbout = (p: Post, slug: string) => p.featured === 'asset_quiz' && p.nation_slug === slug;
 
 export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<string, Nation>; onGone: () => void }) {
   const { session, me } = useAuth();
@@ -29,7 +29,7 @@ export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<st
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // The newest answers, read again each time the page comes back into view.
+  // The newest comments, read again each time the page comes back into view.
   const load = useCallback(async () => {
     const { data, count } = await supabase.from('post_comments').select(SEL, { count: 'exact' }).eq('post_id', p.id).eq('is_hidden', false)
       .order('created_at', { ascending: false }).limit(SHOWN);
@@ -47,7 +47,7 @@ export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<st
     if (error) return notice('Not sent', /row-level security/i.test(error.message) ? 'Posting is paused for this account, or the Community Rules have not been accepted yet.' : error.message);
     setText('');
     const r = data as unknown as SaidT;
-    if (r.is_hidden) return notice('Not published', `This answer was not published because ${REASON_WORDS[r.hidden_reason ?? ''] ?? 'it broke the Community Rules'}. It counts as a strike.`);
+    if (r.is_hidden) return notice('Not published', `This comment was not published because ${REASON_WORDS[r.hidden_reason ?? ''] ?? 'it broke the Community Rules'}. It counts as a strike.`);
     load();
   };
 
@@ -56,7 +56,7 @@ export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<st
       <PostCard p={{ ...p, comments: [{ count: total }] }} meId={session?.user.id} isAdmin={me?.is_admin} bySlug={bySlug} onGone={onGone} />
       <View style={st.box}>
         {total > cs.length && cs.length ? (
-          <Pressable onPress={() => router.push(`/post/${p.id}`)} hitSlop={8}><Text style={st.all}>View all {total} answers</Text></Pressable>
+          <Pressable onPress={() => router.push(`/post/${p.id}`)} hitSlop={8}><Text style={st.all}>View all {total} comments</Text></Pressable>
         ) : null}
         {cs.map((c) => (
           <View key={c.id} style={st.c}>
@@ -69,8 +69,8 @@ export function NationQuestion({ p, bySlug, onGone }: { p: Post; bySlug?: Map<st
         ))}
         {session ? (
           <View style={st.bar}>
-            <TextInput value={text} onChangeText={setText} placeholder={cs.length ? 'Add your answer' : 'Be the first to answer'} placeholderTextColor={C.muted} style={st.input} multiline maxLength={1500} />
-            <Pressable onPress={send} disabled={!text.trim() || busy} accessibilityLabel="Send your answer" style={[st.send, (!text.trim() || busy) && { opacity: 0.4 }]}>
+            <TextInput value={text} onChangeText={setText} placeholder={cs.length ? 'Add a comment' : 'Tell us more about this asset'} placeholderTextColor={C.muted} style={st.input} multiline maxLength={1500} />
+            <Pressable onPress={send} disabled={!text.trim() || busy} accessibilityLabel="Send your comment" style={[st.send, (!text.trim() || busy) && { opacity: 0.4 }]}>
               <Ionicons name="arrow-up" size={20} color={C.depth} />
             </Pressable>
           </View>

@@ -7,7 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F, tint } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 import { needSignIn, notice } from '../lib/actions';
-import type { PollResult, Post } from '../lib/types';
+import type { PollResult, PollStyle, Post } from '../lib/types';
 
 // Cold to hot, in five steps.
 const HEAT = ['#1F6FA3', '#5E9BB8', '#C8A75A', '#D9772E', '#B0382A'];
@@ -86,7 +86,7 @@ function Choice({ label, share, mine, show, onPress }: { label: string; share: n
 }
 
 // Hot or cold, or a percentage: tap or drag along the scale, then let go to vote.
-function Scale({ style, r, show, onPick }: { style: 'hotcold' | 'percent' | 'choice'; r: PollResult; show: boolean; onPick: (v: number) => void }) {
+function Scale({ style, r, show, onPick }: { style: PollStyle; r: PollResult; show: boolean; onPick: (v: number) => void }) {
   const [w, setW] = useState(0);
   const [drag, setDrag] = useState<number | null>(null);
   const at = (x: number) => Math.max(0, Math.min(100, Math.round((x / Math.max(1, w)) * 100)));

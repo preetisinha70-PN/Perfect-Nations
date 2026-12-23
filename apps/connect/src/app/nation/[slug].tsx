@@ -12,7 +12,7 @@ import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
-import { isQuestionAbout, NationQuestion } from '../../components/NationQuestions';
+import { isQuizAbout, NationQuestion } from '../../components/NationQuestions';
 import { useLang } from '../../lib/lang';
 import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
 import { fetchEvents, phase, type EventCardData } from '../../lib/events';
@@ -20,7 +20,7 @@ import { EventCard } from '../../components/EventBits';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
 const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
-  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', 'Questions and answers'];
+  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', 'Tell me about my nation\u2019s asset'];
 
 export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -90,11 +90,11 @@ export default function NationPage() {
 
   const t = (s: string) => (local ? tr.get(s) ?? s : s);
   if (!n) return <Loading />;
-  // Questions about this nation have their own place near the top; the other posts stay under From the community.
+  // Tell me about my nation's asset has its own place near the top. The Question of the Day stays in the Community.
   const said = (p: Post) => (local && p.lang !== l?.lang ? { ...p, body: t(p.body), body_en: null, lang: null } : p);
   const gone = (id: string) => setPosts((o) => o.filter((x) => x.id !== id));
-  const questions = posts.filter((p) => isQuestionAbout(p, n.name));
-  const others = posts.filter((p) => !isQuestionAbout(p, n.name));
+  const questions = posts.filter((p) => isQuizAbout(p, slug));
+  const others = posts.filter((p) => !isQuizAbout(p, slug) && p.featured !== 'question_of_day');
 
   const toggle = async () => {
     if (needSignIn(!!session)) return;
@@ -143,7 +143,7 @@ export default function NationPage() {
         </>
       ) : null}
 
-      {questions.length ? <Text style={st.h}>{t('Questions and answers')}</Text> : null}
+      {questions.length ? <Text style={st.h}>{t('Tell me about my nation\u2019s asset')}</Text> : null}
       {questions.map((p) => <NationQuestion key={p.id} p={said(p)} bySlug={maps?.bySlug} onGone={() => gone(p.id)} />)}
 
       <Text style={st.h}>{t('Latest deals')}</Text>
