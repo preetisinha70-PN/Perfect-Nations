@@ -2985,6 +2985,34 @@
       "title": "Perfect Mexico · Perfect Nations Design Studio (root pn-dr-mexico): the capital already committed (43 lines), the Living Line (7 standards, priced), the asset ledger (50 lines) and the PN Pipeline (39 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-mexico.sealed.json, members set dr-mexico). Built by tools/build_data_room.py from data/mexico.json and the locked private input (data/vault/private/mexico.json.enc).",
       "url": "https://perfectnations.com/blueprints/mexico/data-room/",
       "virtual": true
+    },
+    "pn-dr-micronesia": {
+      "file": "pages/data-room-micronesia.html",
+      "version": "1.9",
+      "title": "Perfect Micronesia · Perfect Nations Design Studio (root pn-dr-micronesia): the capital already committed (22 lines), the Living Line (7 standards, priced), the asset ledger (52 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-micronesia.sealed.json, members set dr-micronesia). Built by tools/build_data_room.py from data/micronesia.json and the locked private input (data/vault/private/micronesia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/micronesia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-moldova": {
+      "file": "pages/data-room-moldova.html",
+      "version": "1.9",
+      "title": "Perfect Moldova · Perfect Nations Design Studio (root pn-dr-moldova): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (55 lines) and the PN Pipeline (19 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-moldova.sealed.json, members set dr-moldova). Built by tools/build_data_room.py from data/moldova.json and the locked private input (data/vault/private/moldova.json.enc).",
+      "url": "https://perfectnations.com/blueprints/moldova/data-room/",
+      "virtual": true
+    },
+    "pn-dr-monaco": {
+      "file": "pages/data-room-monaco.html",
+      "version": "1.9",
+      "title": "Perfect Monaco · Perfect Nations Design Studio (root pn-dr-monaco): the capital already committed (8 lines), the Living Line (7 standards, not yet priced), the asset ledger (46 lines) and the PN Pipeline (0 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-monaco.sealed.json, members set dr-monaco). Built by tools/build_data_room.py from data/monaco.json and the locked private input (data/vault/private/monaco.json.enc).",
+      "url": "https://perfectnations.com/blueprints/monaco/data-room/",
+      "virtual": true
+    },
+    "pn-dr-mongolia": {
+      "file": "pages/data-room-mongolia.html",
+      "version": "1.9",
+      "title": "Perfect Mongolia · Perfect Nations Design Studio (root pn-dr-mongolia): the capital already committed (24 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (23 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-mongolia.sealed.json, members set dr-mongolia). Built by tools/build_data_room.py from data/mongolia.json and the locked private input (data/vault/private/mongolia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/mongolia/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -4730,6 +4758,66 @@
         6
       ],
       "about": "The whole of Perfect Mexico. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-micronesia": {
+      "file": "data/vault/dr-micronesia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Micronesia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-moldova": {
+      "file": "data/vault/dr-moldova.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Moldova. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-monaco": {
+      "file": "data/vault/dr-monaco.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Monaco. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-mongolia": {
+      "file": "data/vault/dr-mongolia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Mongolia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
