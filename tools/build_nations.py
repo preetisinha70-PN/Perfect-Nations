@@ -1547,7 +1547,7 @@ def work(d, p):
         '<p>%s</p>'
         '<div class="bpx-btns"><a class="bpx-btn bpx-btn--line" href="%s" target="_blank" rel="noopener noreferrer">Nominate yourself</a>'
         '<a class="bpx-btn bpx-btn--line" href="%s" target="_blank" rel="noopener noreferrer">Suggest a guest</a></div></li>'
-        '<li><p class="bpx-co3__k">Co-designers</p><h4>Join the community.</h4><p>%s</p>'
+        '<li><p class="bpx-co3__k">Co-designers</p><h4>Join the Design Studio.</h4><p>%s</p>'
         '<a class="bpx-btn bpx-btn--line" href="%s" target="_blank" rel="noopener noreferrer">Become a Co-designer</a></li></ul></div>'
         '</div></section>'
         % (mandates, ent(p['people']),
