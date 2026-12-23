@@ -65,7 +65,7 @@ GROUPS = [
     ['co', 'Concepts'], ['in', 'Instruments'], ['fu', 'Funders'], ['iv', 'Innovators'],
     ['en', 'Enterprises'], ['as', 'Assets'], ['pg', 'Pages'],
 ]
-PIPE = {'c': ('Coming to market', '#pl-coming'), 'w': ('Falling due', '#pl-wall'), 'x': ('Comparable deal', '#pl-comps')}
+PIPE = {'c': ('Coming to market', '#pl-week'), 'w': ('Falling due', '#pl-wall'), 'x': ('Comparable deal', '#pl-comps')}
 MONTHS = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 
 # the other names a nation goes by (the same list as the header search)
