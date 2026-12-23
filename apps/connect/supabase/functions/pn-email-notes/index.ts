@@ -19,6 +19,7 @@
 // (lessons finished and quiz results) goes to the institution's lead each time an admin asks for one.
 // 22 Dec 2026: messages and invitations to private rooms. One alert a conversation until it is opened; a message already
 // read in the app is not emailed. The email never gives the words of a message or the name of a room.
+// 23 Dec 2026: members are called Co-Designers in every email (Preeti Sinha, Chief Designer: "members should say co-designers").
 // Body {"dry": true} composes without sending or marking and returns only counts (no names or addresses).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
@@ -49,7 +50,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 
 function line(n: Note, names: Map<string, string>): { text: string; href: string } {
-  const who = (n.actor_id && names.get(n.actor_id)) || "A member";
+  const who = (n.actor_id && names.get(n.actor_id)) || "A Co-Designer";
   const text = n.kind === "topic" || n.kind === "pipeline" || n.kind === "moderation" || n.kind === "co_designer" || n.kind === "daily_question" || n.kind === "course_place" || n.kind === "course_offer"
       || (n.kind.startsWith("event_") && n.kind !== "event_request") ? (n.body ?? "An update from Perfect Nations")
     : n.kind === "event_request" ? `${who} ${n.body ?? "registered for an event"}`
@@ -81,7 +82,7 @@ function compose(first: string, items: { text: string; href: string }[], daily: 
 <tr><td style="padding:20px 22px 6px;font:17px/1.4 Arial,sans-serif;color:#0B3D45">Hello ${esc(first)},<br>${daily ? "Here is what happened in the Design Studio today." : "Here is what is new for you in the Design Studio."}</td></tr>
 <tr><td style="padding:0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>${more}</td></tr>
 <tr><td style="padding:20px 22px"><a href="${APP}/" style="display:inline-block;background:#E3C258;color:#082A30;font:bold 15px Arial,sans-serif;padding:12px 22px;border-radius:24px;text-decoration:none">Open Perfect Nations</a></td></tr>
-<tr><td style="padding:0 22px 22px;font:12.5px/1.5 Arial,sans-serif;color:#53676B">You receive this email as a member of the Perfect Nations Design Studio. To change how often, or to stop these emails, open <a href="${APP}/email-settings" style="color:#7E5A0C">Email notifications</a> in the app.<br>Perfect Nations &middot; perfectnations.com</td></tr>
+<tr><td style="padding:0 22px 22px;font:12.5px/1.5 Arial,sans-serif;color:#53676B">You receive this email as a Co-Designer in the Perfect Nations Design Studio. To change how often, or to stop these emails, open <a href="${APP}/email-settings" style="color:#7E5A0C">Email notifications</a> in the app.<br>Perfect Nations &middot; perfectnations.com</td></tr>
 </table></td></tr></table></body></html>`;
   const text = `Hello ${first},\n\n${items.map((i) => `- ${i.text}\n  ${i.href}`).join("\n")}\n\nOpen Perfect Nations: ${APP}/\nTo change how often, or to stop these emails: ${APP}/email-settings\n\nPerfect Nations · perfectnations.com`;
   return { subject, html, text };
@@ -116,12 +117,12 @@ function inviteMail(email: string, i: Inst) {
   const html = frame(
     P(`Hello,`) +
     P(`<b>${esc(i.name)}</b> has given you a place in <b>${esc(title)}</b>, a course of Making Capital Do Good, taught by Preeti Sinha, President and CEO of Perfect Nations.${i.lead_name ? ` ${esc(i.lead_name)} arranged it.` : ""}`) +
-    P(`To open it, join Perfect Nations free with this email address, <b>${esc(email)}</b>. If you are already a member, sign in with this address. Every lesson opens as soon as you have joined.${held ? ` ${held}` : ""}`) +
+    P(`To open it, join Perfect Nations free with this email address, <b>${esc(email)}</b>. If you are already a Co-Designer, sign in with this address. Every lesson opens as soon as you have joined.${held ? ` ${held}` : ""}`) +
     BUTTON(href, "Open the course") +
     P(`${esc(i.name)} will see your progress in this course: the lessons you finish and your quiz results.`) +
     `<tr><td style="height:14px"></td></tr>`,
     `You receive this email because ${esc(i.name)} gave your address to Perfect Nations for this course.`);
-  const text = `Hello,\n\n${i.name} has given you a place in "${title}", a course of Making Capital Do Good, taught by Preeti Sinha, President and CEO of Perfect Nations.${i.lead_name ? ` ${i.lead_name} arranged it.` : ""}\n\nTo open it, join Perfect Nations free with this email address, ${email}. If you are already a member, sign in with this address. Every lesson opens as soon as you have joined.${held ? ` ${held}` : ""}\n\nOpen the course: ${href}\n\n${i.name} will see your progress in this course: the lessons you finish and your quiz results.\n\nYou receive this email because ${i.name} gave your address to Perfect Nations for this course.\nPerfect Nations · perfectnations.com`;
+  const text = `Hello,\n\n${i.name} has given you a place in "${title}", a course of Making Capital Do Good, taught by Preeti Sinha, President and CEO of Perfect Nations.${i.lead_name ? ` ${i.lead_name} arranged it.` : ""}\n\nTo open it, join Perfect Nations free with this email address, ${email}. If you are already a Co-Designer, sign in with this address. Every lesson opens as soon as you have joined.${held ? ` ${held}` : ""}\n\nOpen the course: ${href}\n\n${i.name} will see your progress in this course: the lessons you finish and your quiz results.\n\nYou receive this email because ${i.name} gave your address to Perfect Nations for this course.\nPerfect Nations · perfectnations.com`;
   return { subject, html, text };
 }
 
@@ -206,7 +207,7 @@ Deno.serve(async (req) => {
       const { data: u } = await sb.auth.admin.getUserById(memberId);
       const to = u?.user?.email;
       if (!to) { await mark(ns); continue; }
-      const first = (names.get(memberId) ?? "").split(" ")[0] || "member";
+      const first = (names.get(memberId) ?? "").split(" ")[0] || "Co-Designer";
       const mail = compose(first, ns.map((n) => line(n, names)), p === "daily" && dailyNow);
       if (dry) { if (mail.subject && mail.html) out.composed++; continue; }
       try {
