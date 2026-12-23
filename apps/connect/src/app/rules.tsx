@@ -36,7 +36,7 @@ export default function Rules() {
       ))}
       <Text style={st.h2}>How it is kept</Text>
       <Text style={st.l}>Every item is checked twice: once by the database before it appears, then within about a minute by an AI reviewer that reads every language. Members can report anything; three reports from different members hide an item until Perfect Nations reviews it.</Text>
-      <Text style={st.l}>Each item that is refused or hidden is a strike. Three strikes in 30 days pause posting for 30 days. One threat or hateful item pauses posting until Perfect Nations lifts it. The same rules apply to every member, Observers and Co-Designers alike. To appeal, write to contact@perfectnations.com.</Text>
+      <Text style={st.l}>Each item that is refused or hidden is a strike. Three strikes in 30 days pause posting for 30 days. One threat or hateful item pauses posting until Perfect Nations lifts it. The same rules apply to every member. To appeal, write to contact@perfectnations.com.</Text>
       <Text style={st.l}>Posts, comments and messages are read by the automated reviewer and translated into English for other members. Your email is never shown. You can delete your account at any time from your profile.</Text>
       {session && !me?.accepted_rules_at ? <Btn label="I accept the Community Rules" onPress={accept} /> : null}
     </ScrollView>

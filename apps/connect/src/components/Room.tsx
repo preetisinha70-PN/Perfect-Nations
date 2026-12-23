@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase';
 import { MEMBER_LITE, REASON_WORDS } from '../lib/data';
 import { block, notice, report } from '../lib/actions';
 import { useAuth } from '../lib/auth';
+import { markConversationRead } from '../lib/rooms';
 import type { Said as SaidT } from '../lib/types';
 import { Avatar, Btn, Sheet, SheetItem } from './ui';
 import { Said } from './Said';
@@ -34,6 +35,7 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
       .on('postgres_changes', { event: '*', schema: 'public', table, filter: `${field}=eq.${value}` }, async (pl) => {
         const id = (pl.new as { id?: number })?.id ?? (pl.old as { id?: number })?.id;
         if (pl.eventType === 'DELETE') { setRows((o) => o.filter((r) => r.id !== id)); return; }
+        if (table === 'messages' && pl.eventType === 'INSERT' && (pl.new as { author_id?: string }).author_id !== session.user.id) markConversationRead(value, session.user.id);
         const { data } = await supabase.from(table).select(sel).eq('id', id!).maybeSingle();
         setRows((o) => {
           const r = data as unknown as SaidT | null;
@@ -88,7 +90,7 @@ export function Room({ table, field, value, header, emptyLine }: Props) {
             <Pressable onLongPress={() => setMenu(item)} delayLongPress={300} style={[st.row, mine && { flexDirection: 'row-reverse' }]}>
               {!mine ? <Pressable onPress={() => item.author && router.push(`/member/${item.author.id}`)}><Avatar m={item.author} size={34} /></Pressable> : null}
               <View style={[st.bub, mine ? st.mine : st.theirs, item.is_hidden && st.hidden]}>
-                {!mine ? <Text style={st.who}>{item.author?.display_name ?? 'Member'}{item.author?.is_co_designer ? ' ✦' : ''}</Text> : null}
+                {!mine ? <Text style={st.who}>{item.author?.display_name ?? 'Member'}{item.author?.is_principal ? ' ✦' : ''}</Text> : null}
                 {item.is_hidden ? (
                   <Text style={st.hiddenT}>Not published: {REASON_WORDS[item.hidden_reason ?? ''] ?? 'it broke the Community Rules'}.</Text>
                 ) : (

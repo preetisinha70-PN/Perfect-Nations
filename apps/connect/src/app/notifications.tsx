@@ -10,33 +10,16 @@ import { supabase } from '../lib/supabase';
 import { MEMBER_LITE } from '../lib/data';
 import type { MemberLite } from '../lib/types';
 import { Avatar, Empty, Loading } from '../components/ui';
-import { decideCoDesigner, pendingRequests } from '../lib/tiers';
-import type { CoRequest } from '../lib/tiers';
 
-type Note = { id: number; kind: string; post_id: string | null; wire_id: string | null; event_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; read_at: string | null; actor: MemberLite | null };
-const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer', mention: 'mentioned you', course_request: 'asked about a course', event_request: 'registered for an event' };
+type Note = { id: number; kind: string; post_id: string | null; wire_id: string | null; event_id: string | null; conversation_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; read_at: string | null; actor: MemberLite | null };
+const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer', message: 'sent you a message', room_invite: 'invited you to a private room', mention: 'mentioned you', course_request: 'asked about a course', event_request: 'registered for an event' };
 
 export default function Notifications() {
-  const { session, me } = useAuth();
+  const { session } = useAuth();
   const [rows, setRows] = useState<Note[] | null>(null);
-  // Co-Designer requests are answered right here (her choice, 19 Dec 2026): pending requests by member.
-  // Only the Steward-General (an admin) decides, so only she sees the buttons.
-  const [reqs, setReqs] = useState<Map<string, CoRequest>>(new Map());
-  const [done, setDone] = useState<Record<string, 'approved' | 'declined'>>({});
-  useEffect(() => {
-    if (!session || !me?.is_admin) return;
-    pendingRequests().then((r) => setReqs(new Map(r.map((q) => [q.member_id, q]))));
-  }, [session, me?.is_admin]);
-  const decide = async (memberId: string, approve: boolean) => {
-    const q = reqs.get(memberId);
-    if (!q) return;
-    setDone((o) => ({ ...o, [memberId]: approve ? 'approved' : 'declined' }));
-    const { error } = await decideCoDesigner(q.id, approve);
-    if (error) setDone((o) => { const n = { ...o }; delete n[memberId]; return n; });
-  };
   useEffect(() => {
     if (!session) return;
-    supabase.from('notifications').select(`id, kind, post_id, wire_id, event_id, nation_slug, body, created_at, read_at, actor:members!notifications_actor_id_fkey(${MEMBER_LITE})`)
+    supabase.from('notifications').select(`id, kind, post_id, wire_id, event_id, conversation_id, nation_slug, body, created_at, read_at, actor:members!notifications_actor_id_fkey(${MEMBER_LITE})`)
       .order('created_at', { ascending: false }).limit(100)
       .then(async ({ data }) => {
         setRows((data as unknown as Note[]) ?? []);
@@ -57,7 +40,7 @@ export default function Notifications() {
       ListEmptyComponent={<Empty title="Nothing yet" line="Likes, comments, requests to connect, new deals for your topics and event reminders appear here." />}
       renderItem={({ item: n }) => (
         <Pressable style={[st.row, !n.read_at && { backgroundColor: 'rgba(227,194,88,0.14)' }]}
-          onPress={() => (n.kind === 'pipeline' && n.nation_slug ? router.push(`/dataroom/${n.nation_slug}`) : n.event_id ? router.push(`/event/${n.event_id}`) : n.post_id ? router.push(`/post/${n.post_id}`) : n.wire_id ? router.push(`/deal/${n.wire_id}`) : n.kind.startsWith('connect') ? router.push('/connections') : n.kind.startsWith('co_designer') ? router.push('/co-designer') : n.kind === 'daily_question' ? router.push('/daily-question') : n.kind === 'course_request' ? router.push('/courses-admin') : n.kind === 'course_place' ? router.push('/courses') : null)}>
+          onPress={() => (n.kind === 'pipeline' && n.nation_slug ? router.push(`/dataroom/${n.nation_slug}`) : n.kind === 'message' && n.conversation_id ? router.push(`/chat/${n.conversation_id}`) : n.kind === 'room_invite' ? router.push('/messages') : n.event_id ? router.push(`/event/${n.event_id}`) : n.post_id ? router.push(`/post/${n.post_id}`) : n.wire_id ? router.push(`/deal/${n.wire_id}`) : n.kind.startsWith('connect') ? router.push('/connections') : n.kind.startsWith('co_designer') ? router.push('/co-designer') : n.kind === 'daily_question' ? router.push('/daily-question') : n.kind === 'course_request' ? router.push('/courses-admin') : n.kind === 'course_place' ? router.push('/courses') : null)}>
           {n.kind === 'moderation' ? <View style={st.mod}><Ionicons name="shield-checkmark" size={20} color={C.paper} /></View>
             : n.kind === 'topic' ? <View style={[st.mod, { backgroundColor: C.gold }]}><Ionicons name="notifications" size={20} color={C.depth} /></View>
             : n.kind === 'pipeline' ? <View style={[st.mod, { backgroundColor: C.gold }]}><Ionicons name="trending-up" size={20} color={C.depth} /></View>
@@ -69,21 +52,6 @@ export default function Notifications() {
           <View style={{ flex: 1 }}>
             <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' || n.kind === 'pipeline' || n.kind === 'co_designer' || n.kind === 'daily_question' || n.kind === 'course_place' || (n.kind.startsWith('event_') && n.kind !== 'event_request') ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {n.kind === 'co_designer_request' || n.kind === 'course_request' || n.kind === 'event_request' ? (n.body ?? WORDS[n.kind]) : (WORDS[n.kind] ?? '')}</>}</Text>
             <Text style={st.time}>{ago(n.created_at)}</Text>
-            {n.kind === 'co_designer_request' && n.actor && done[n.actor.id] ? (
-              <Text style={st.decided}>{done[n.actor.id] === 'approved' ? 'Approved: now a Co-Designer' : 'Declined'}</Text>
-            ) : n.kind === 'co_designer_request' && n.actor && reqs.has(n.actor.id) ? (
-              <>
-                {reqs.get(n.actor.id)?.note ? <Text style={st.why} numberOfLines={4}>{reqs.get(n.actor.id)!.note}</Text> : null}
-                <View style={st.acts}>
-                  <Pressable style={[st.act, st.actYes]} onPress={() => decide(n.actor!.id, true)} accessibilityLabel={`Approve ${n.actor.display_name}`}>
-                    <Ionicons name="checkmark" size={16} color={C.depth} /><Text style={st.actYesT}>Approve</Text>
-                  </Pressable>
-                  <Pressable style={st.act} onPress={() => decide(n.actor!.id, false)} accessibilityLabel={`Decline ${n.actor.display_name}`}>
-                    <Text style={st.actT}>Decline</Text>
-                  </Pressable>
-                </View>
-              </>
-            ) : null}
           </View>
         </Pressable>
       )}

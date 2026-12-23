@@ -12,7 +12,6 @@ import { locale, useDealType, useLang, useNationName, useT } from '../lib/lang';
 import { Btn, Chip, Flag, Kicker, StdChip } from './ui';
 import { NATION_NAMES } from '../lib/nationNames';
 import { useAuth } from '../lib/auth';
-import { goCoDesigner } from './TierRings';
 
 // The view analyses this deal alone (Preeti Sinha, 16 Dec 2026: "don't mention another nation where it could be done.
 // It would confuse the reader. Just analyze the current deal"): a sentence that names another nation where the deal
@@ -171,8 +170,8 @@ export function DealSheet({ w, note: base, noteChecked, byName, lang, moreDeals,
                 <View style={st.lock}>
                   <Ionicons name="lock-closed" size={16} color={C.gold} />
                   <Text style={st.lockT}>{t('The full Perfect Nations view is for Co-Designers.')}</Text>
-                  <Pressable onPress={() => goCoDesigner(!!session)} style={st.lockB} hitSlop={6}>
-                    <Text style={st.lockBT}>{t(session ? 'Ask to become a Co-Designer' : 'Join, then ask')}</Text>
+                  <Pressable onPress={() => router.push('/sign-in')} style={st.lockB} hitSlop={6}>
+                    <Text style={st.lockBT}>{t('Join the Design Studio, free')}</Text>
                   </Pressable>
                 </View>
               ) : null}

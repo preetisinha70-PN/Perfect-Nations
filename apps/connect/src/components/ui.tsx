@@ -10,11 +10,11 @@ import type { MemberLite } from '../lib/types';
 
 // A member's photo (19 Dec 2026), or their initials until they add one. avatar_path only ever holds a photo that
 // passed the AI check; `uri` shows the member their own new photo while it is being checked.
-export function Avatar({ m, size = 40, uri }: { m?: (Pick<MemberLite, 'display_name' | 'is_co_designer'> & { avatar_path?: string | null }) | null; size?: number; uri?: string | null }) {
+export function Avatar({ m, size = 40, uri }: { m?: (Pick<MemberLite, 'display_name' | 'is_principal'> & { is_chief?: boolean; avatar_path?: string | null }) | null; size?: number; uri?: string | null }) {
   const name = m?.display_name ?? '?';
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('');
   const src = uri ?? (m?.avatar_path ? photoUrl(m.avatar_path) : null);
-  const ring = m?.is_co_designer ? 2.5 : 0;
+  const ring = m?.is_principal || m?.is_chief ? 2.5 : 0;
   return (
     <View style={[s.av, { width: size, height: size, borderRadius: size / 2, borderWidth: ring, overflow: 'hidden' }]}>
       <Text style={[s.avT, { fontSize: size * 0.38 }]}>{initials || '?'}</Text>

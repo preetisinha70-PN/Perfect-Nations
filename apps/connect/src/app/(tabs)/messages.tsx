@@ -1,5 +1,5 @@
-// Messages: private conversations with connections, one to one or in groups. At the top, the Co-Designers' Circle:
-// one private group chat for every Co-Designer (19 Dec 2026), locked for members and absent for visitors.
+// Messages: private conversations with connections, and private rooms any member can open (22 Dec 2026), with the
+// invitations waiting for an answer at the top. The Co-Designers' Circle of 19 Dec 2026 is hidden, not deleted.
 import React, { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,60 +9,64 @@ import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import type { MemberLite } from '../../lib/types';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
-import { circleId } from '../../lib/tiers';
+import { useT } from '../../lib/lang';
+import { notice } from '../../lib/actions';
+import { answerInvite, myRoomInvites } from '../../lib/rooms';
+import type { RoomInvite } from '../../lib/rooms';
 
 type Conv = { id: string; is_group: boolean; title: string | null; kind?: string | null; last_message_at: string; conversation_members: { member_id: string; last_read_at: string; member: MemberLite | null }[] };
 
 export default function Messages() {
-  const { session, me } = useAuth();
+  const t = useT();
+  const { session } = useAuth();
   const [rows, setRows] = useState<Conv[] | null>(null);
-  const [circle, setCircle] = useState<string | null>(null);
-  const inner = !!(me?.is_co_designer || me?.is_admin);
+  const [asks, setAsks] = useState<RoomInvite[]>([]);
   useFocusEffect(useCallback(() => {
-    if (session && inner) circleId().then(setCircle); else setCircle(null);
-  }, [session, inner]));
+    if (session) myRoomInvites().then(setAsks); else setAsks([]);
+  }, [session]));
   useFocusEffect(useCallback(() => {
     if (!session) { setRows([]); return; }
     supabase.from('conversations')
-      .select('id, is_group, title, kind, last_message_at, conversation_members(member_id, last_read_at, member:members(id, handle, display_name, headline, institution, avatar_path, is_co_designer))')
+      .select('id, is_group, title, kind, last_message_at, conversation_members(member_id, last_read_at, member:members(id, handle, display_name, headline, institution, avatar_path, is_principal))')
       .order('last_message_at', { ascending: false }).limit(100)
       .then(({ data }) => setRows((data as unknown as Conv[]) ?? []));
   }, [session]));
 
   if (!session) return <Empty title="Messages" line="Sign in to talk privately with the people you are connected to." action={<Btn label="Sign in" onPress={() => router.push('/sign-in')} />} />;
   if (!rows) return <Loading />;
-  const circleRow = rows.find((c) => c.kind === 'co_designers' || c.id === circle);
-  const mineC = circleRow?.conversation_members.find((m) => m.member_id === session.user.id);
-  const circleUnread = !!(circleRow && mineC && new Date(circleRow.last_message_at) > new Date(mineC.last_read_at));
+  const answer = async (i: RoomInvite, yes: boolean) => {
+    setAsks((o) => o.filter((x) => x.conversation_id !== i.conversation_id));
+    const { data, error } = await answerInvite(i.conversation_id, yes);
+    if (error) { notice(t('Not saved'), error.message); myRoomInvites().then(setAsks); return; }
+    if (yes && data === 'accepted') router.push(`/chat/${i.conversation_id}`);
+    else if (yes) notice(t('This invitation is no longer open'));
+  };
   const head = (
     <View style={{ padding: 12, gap: 10 }}>
-      {inner ? (
-        circle ? (
-          <Pressable style={st.circle} onPress={() => router.push(`/chat/${circle}`)} accessibilityLabel="Co-Designers' Circle">
-            <View style={st.lockGold}><Ionicons name="lock-closed" size={18} color={C.depth} /></View>
-            <View style={{ flex: 1 }}>
-              <Text style={st.cK}>Private to Co-Designers</Text>
-              <Text style={st.cH}>Co-Designers{'\u2019'} Circle</Text>
-              <Text style={st.cL} numberOfLines={2}>{circleRow ? `${circleRow.conversation_members.length} members \u00b7 ` : ''}Talk across nations. Each nation{'\u2019'}s own room is on its page.</Text>
-            </View>
-            {circleUnread ? <View style={st.dot} /> : <Ionicons name="chevron-forward" size={18} color={C.gold} />}
-          </Pressable>
-        ) : null
-      ) : (
-        <Pressable style={st.locked} onPress={() => router.push('/co-designer')} accessibilityLabel="Co-Designers' Circle, for Co-Designers">
-          <Ionicons name="lock-closed-outline" size={18} color={C.muted} />
-          <Text style={st.lockedT}>Co-Designers{'\u2019'} Circle {'\u00b7'} for Co-Designers. Ask to become one {'\u203a'}</Text>
-        </Pressable>
-      )}
-      <Btn label="New message" onPress={() => router.push('/new-message')} />
+      {asks.map((i) => (
+        <View key={i.conversation_id} style={st.ask}>
+          <Text style={st.aK}>{t('Invitation to a private room')}</Text>
+          <Text style={st.aH}>{i.title}</Text>
+          <Text style={st.aL}>{t('From {x}', { x: i.inviter ?? t('A member') })} · {i.members === 1 ? t('1 member') : t('{n} members', { n: i.members })}</Text>
+          {i.purpose ? <Text style={st.aL}>{i.purpose}</Text> : null}
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+            <Btn small label={t('Accept')} onPress={() => answer(i, true)} />
+            <Btn small kind="gline" label={t('Decline')} onPress={() => answer(i, false)} />
+          </View>
+        </View>
+      ))}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <Btn label={t('New private room')} onPress={() => router.push('/new-room')} style={{ flexGrow: 1 }} />
+        <Btn kind="line" label={t('New message')} onPress={() => router.push('/new-message')} style={{ flexGrow: 1 }} />
+      </View>
     </View>
   );
   return (
     <FlatList
-      data={rows.filter((c) => c !== circleRow)}
+      data={rows.filter((c) => c.kind !== 'co_designers')}
       keyExtractor={(c) => c.id}
       ListHeaderComponent={head}
-      ListEmptyComponent={<Empty title="No conversations yet" line="Connect with members, then message them here. Every message is checked and shown in English." />}
+      ListEmptyComponent={<Empty title={t('No conversations yet')} line={t('Connect with members, then message them here or invite them to a private room.')} />}
       renderItem={({ item }) => {
         const others = item.conversation_members.filter((m) => m.member_id !== session.user.id).map((m) => m.member).filter(Boolean) as MemberLite[];
         const mine = item.conversation_members.find((m) => m.member_id === session.user.id);
@@ -70,10 +74,10 @@ export default function Messages() {
         const name = item.title || others.map((o) => o.display_name).join(', ') || 'Conversation';
         return (
           <Pressable style={st.row} onPress={() => router.push(`/chat/${item.id}`)}>
-            <Avatar m={others[0]} size={46} />
+            {item.kind === 'private_room' ? <View style={st.lock}><Ionicons name="lock-closed" size={20} color={C.gold} /></View> : <Avatar m={others[0]} size={46} />}
             <View style={{ flex: 1 }}>
               <Text style={[st.name, unread && { color: C.terracotta }]} numberOfLines={1}>{name}</Text>
-              <Text style={st.sub} numberOfLines={1}>{item.is_group ? `${others.length + 1} members` : others[0]?.headline ?? ''}</Text>
+              <Text style={st.sub} numberOfLines={1}>{item.kind === 'private_room' ? `${t('Private room')} · ${others.length ? t('{n} members', { n: others.length + 1 }) : t('1 member')}` : item.is_group ? t('{n} members', { n: others.length + 1 }) : others[0]?.headline ?? ''}</Text>
             </View>
             <View style={{ alignItems: 'flex-end', gap: 4 }}>
               <Text style={st.time}>{ago(item.last_message_at)}</Text>
@@ -92,11 +96,9 @@ const st = StyleSheet.create({
   sub: { fontFamily: F.body, fontSize: 13.5, color: C.muted },
   time: { fontFamily: F.body, fontSize: 12, color: C.muted },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.gold },
-  circle: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, backgroundColor: C.earth, borderWidth: 1.5, borderColor: C.gold },
-  lockGold: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
-  cK: { fontFamily: F.head, fontSize: 11.5, letterSpacing: 1.4, textTransform: 'uppercase', color: C.gold },
-  cH: { fontFamily: F.head, fontSize: 20, color: C.ivory },
-  cL: { fontFamily: F.body, fontSize: 13.5, lineHeight: 18, color: 'rgba(244,236,216,0.82)' },
-  locked: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: C.line, backgroundColor: C.paper },
-  lockedT: { fontFamily: F.bodyMed, fontSize: 14, color: C.muted, flex: 1 },
+  lock: { width: 46, height: 46, borderRadius: 23, backgroundColor: C.earth, alignItems: 'center', justifyContent: 'center' },
+  ask: { padding: 14, borderRadius: 16, backgroundColor: C.earth, borderWidth: 1.5, borderColor: C.gold },
+  aK: { fontFamily: F.head, fontSize: 12.5, letterSpacing: 1.2, textTransform: 'uppercase', color: C.gold },
+  aH: { fontFamily: F.head, fontSize: 21, lineHeight: 25, color: C.ivory, marginTop: 2 },
+  aL: { fontFamily: F.body, fontSize: 14.5, lineHeight: 19, color: 'rgba(244,236,216,0.88)', marginTop: 2 },
 });

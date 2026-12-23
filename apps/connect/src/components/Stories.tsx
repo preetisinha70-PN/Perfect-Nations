@@ -17,7 +17,7 @@ import { Avatar, Sheet } from './ui';
 
 const SECONDS = 5;
 
-export function StoriesRow({ groups, me, meId, onChanged }: { groups: StoryGroup[]; me?: Pick<MemberLite, 'display_name' | 'is_co_designer'> | null; meId: string; onChanged: () => void }) {
+export function StoriesRow({ groups, me, meId, onChanged }: { groups: StoryGroup[]; me?: Pick<MemberLite, 'display_name' | 'is_principal'> | null; meId: string; onChanged: () => void }) {
   const [open, setOpen] = useState<number | null>(null);
   const mine = groups.find((g) => g.author_id === meId);
   return (

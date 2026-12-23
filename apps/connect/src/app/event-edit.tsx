@@ -71,15 +71,14 @@ export default function EventEdit() {
       <Stack.Screen options={{ title: d.id ? 'Edit event' : 'New event' }} />
       <ScrollView style={{ flex: 1, backgroundColor: C.ivory }} contentContainerStyle={{ padding: 14, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
         <Label t="What kind of event" />
-        <Chips<EventKind> value={d.kind} options={KINDS.map((k) => [k.id, k.name])} onPick={(v) => {
+        <Chips<EventKind> value={d.kind} options={KINDS.filter((k) => k.id !== 'circle' || d.kind === 'circle').map((k) => [k.id, k.name])} onPick={(v) => {
           set('kind', v);
           if (v === 'nation_week') { set('format', 'written'); set('minutes', 2880); }
-          if (v === 'circle') set('audience', 'co_designers');
         }} />
         <Label t="Format" />
         <Chips<EventFormat> value={d.format} options={Object.entries(FORMAT_WORDS) as [EventFormat, string][]} onPick={(v) => set('format', v)} />
         <Label t="Who may join" />
-        <Chips<EventAudience> value={d.audience} options={Object.entries(AUDIENCE_WORDS) as [EventAudience, string][]} onPick={(v) => set('audience', v)} />
+        <Chips<EventAudience> value={d.audience} options={(Object.entries(AUDIENCE_WORDS) as [EventAudience, string][]).filter(([k]) => k !== 'co_designers' || d.audience === 'co_designers')} onPick={(v) => set('audience', v)} />
 
         <Label t="Title" />
         <Field value={d.title} onChange={(v) => set('title', v)} placeholder="Peru: a diversified opportunity fund" max={160} />
@@ -158,7 +157,7 @@ export default function EventEdit() {
           <Ionicons name={d.announce ? 'checkbox' : 'square-outline'} size={22} color={C.earth} />
           <View style={{ flex: 1 }}>
             <Text style={st.toggleT}>Tell every member when it is published</Text>
-            <Text style={st.toggleL}>Otherwise only the followers of its nation are told (and every Co-Designer, for a Circle).</Text>
+            <Text style={st.toggleL}>Otherwise only the followers of its nation are told.</Text>
           </View>
         </Pressable>
 

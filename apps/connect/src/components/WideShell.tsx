@@ -30,7 +30,7 @@ function LeftNav() {
     { icon: 'trending-up', label: 'Deals', go: () => router.navigate('/'), on: path === '/' },
     { icon: 'albums-outline', label: 'Every deal', go: () => router.navigate('/register'), on: path === '/register' },
     { icon: 'people', label: 'Design Studio', go: () => router.navigate('/community'), on: path === '/community' },
-    { icon: 'person-add-outline', label: 'Members', go: () => router.navigate('/people'), on: path === '/people' },
+    { icon: 'person-add-outline', label: 'Co-Designers', go: () => router.navigate('/people'), on: path === '/people' },
     { icon: 'earth', label: 'Nations', go: () => router.navigate('/nations'), on: path === '/nations' },
     { icon: 'school', label: 'Courses', go: () => router.navigate('/courses'), on: path === '/courses' || path.startsWith('/course') || path.startsWith('/lesson') },
     { icon: 'calendar', label: 'Events', go: () => router.navigate('/events'), on: path === '/events' || path.startsWith('/event') },
@@ -92,7 +92,7 @@ function RightRail() {
           {people === null ? null : people.length ? people.map((p) => (
             <View key={p.id} style={st.person}>
               <Pressable onPress={() => router.push(`/member/${p.id}`)} style={st.personL}>
-                <Avatar m={p} size={42} />
+                <Avatar m={{ ...p, is_principal: !!p.is_principal }} size={42} />
                 <View style={{ flex: 1 }}>
                   <Text style={st.pName} numberOfLines={2}>{p.display_name}</Text>
                   {p.headline || p.institution ? <Text style={st.pLine} numberOfLines={1}>{p.headline || p.institution}</Text> : null}
@@ -104,7 +104,7 @@ function RightRail() {
               )}
             </View>
           )) : <Text style={st.boxL}>{t('As members join and follow nations, people you may know appear here.')}</Text>}
-          <Pressable onPress={() => router.push('/people')} hitSlop={6} style={{ marginTop: 10 }}><Text style={st.pWhy}>{t('See all members')} ›</Text></Pressable>
+          <Pressable onPress={() => router.push('/people')} hitSlop={6} style={{ marginTop: 10 }}><Text style={st.pWhy}>{t('See all Co-Designers')} ›</Text></Pressable>
         </View>
       ) : (
         <View style={[st.box, { backgroundColor: C.earth }]}>

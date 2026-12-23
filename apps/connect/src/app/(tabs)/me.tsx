@@ -55,7 +55,7 @@ export default function Me() {
         <ProfilePhoto size={84} />
         <Text style={st.name}>{me?.display_name}</Text>
         <Text style={st.sub}>{[me?.headline, me?.institution].filter(Boolean).join(' · ') || `@${me?.handle}`}</Text>
-        <Badges m={me} size="md" />
+        <Badges m={me} size="md" dark />
         <Btn small kind="gold" label="Edit profile" onPress={() => router.push('/edit-profile')} style={{ marginTop: 10 }} />
       </View>
       <View style={st.stats}>
@@ -80,12 +80,13 @@ export default function Me() {
         {row('notifications-outline', 'Notifications', () => router.push('/notifications'), counts.notes)}
         {row('mail-outline', 'Email notifications', () => router.push('/email-settings'))}
         {row('people-outline', 'Connections and requests', () => router.push('/connections'), counts.req)}
-        {row('search-outline', 'Find members', () => router.push('/people'))}
+        {row('search-outline', 'Find Co-Designers', () => router.push('/people'))}
         {row('calendar-outline', 'Events and your places', () => router.push('/events'))}
         {row('bookmark-outline', 'Saved posts', () => router.push('/saved'))}
-        {row('ribbon-outline', me?.is_admin ? 'Co-Designers and requests' : me?.is_co_designer ? 'You are a Co-Designer' : 'Become a Co-Designer', () => router.push('/co-designer'))}
+        {row('lock-closed-outline', 'Messages and private rooms', () => router.push('/messages'))}
+        {row('ribbon-outline', 'Co-Designers and Principal Designers', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
-        {row('lock-closed-outline', 'Privacy Policy', () => openLegal('privacy'))}
+        {row('eye-off-outline', 'Privacy Policy', () => openLegal('privacy'))}
         {row('document-text-outline', 'Terms of Use', () => openLegal('terms'))}
         {me?.is_admin ? row('hammer-outline', 'Moderation (admin)', () => router.push('/admin')) : null}
         {me?.is_admin ? row('sunny-outline', 'Questions to post', () => router.push('/daily-question')) : null}

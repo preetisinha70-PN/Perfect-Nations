@@ -17,6 +17,8 @@
 // 19 Dec 2026: Courses for institutions. Each invitation to a place an institution bought goes once to the address the
 // admin entered (people who are already members are told through their own notifications instead); a progress report
 // (lessons finished and quiz results) goes to the institution's lead each time an admin asks for one.
+// 22 Dec 2026: messages and invitations to private rooms. One alert a conversation until it is opened; a message already
+// read in the app is not emailed. The email never gives the words of a message or the name of a room.
 // Body {"dry": true} composes without sending or marking and returns only counts (no names or addresses).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
@@ -33,10 +35,12 @@ const WORDS: Record<string, string> = {
   connect_request: "asked to connect with you",
   connect_accept: "accepted your request to connect",
   room_reply: "replied in a deal room",
-  mention: "mentioned you in the Community",
+  mention: "mentioned you in the Design Studio",
+  message: "sent you a message",
+  room_invite: "invited you to a private room",
 };
 
-type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null; event_id?: string | null };
+type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null; event_id?: string | null; conversation_id?: string | null; read_at?: string | null };
 
 // Notes that cannot wait for the morning email.
 const URGENT = new Set(["event_reminder", "event_place", "event_cancelled"]);
@@ -52,7 +56,7 @@ function line(n: Note, names: Map<string, string>): { text: string; href: string
     : n.kind === "co_designer_request" ? `${who} ${n.body ?? "asked to become a Co-Designer"}`
     : n.kind === "course_request" ? `${who} ${n.body ?? "asked about a course"}`
     : `${who} ${WORDS[n.kind] ?? "has an update for you"}`;
-  const href = n.kind === "pipeline" && n.nation_slug ? `${APP}/dataroom/${n.nation_slug}` : n.event_id ? `${APP}/event/${n.event_id}` : n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind.startsWith("connect") ? `${APP}/connections`
+  const href = n.kind === "pipeline" && n.nation_slug ? `${APP}/dataroom/${n.nation_slug}` : n.event_id ? `${APP}/event/${n.event_id}` : n.post_id ? `${APP}/post/${n.post_id}` : n.wire_id ? `${APP}/deal/${n.wire_id}` : n.kind === "message" && n.conversation_id ? `${APP}/chat/${n.conversation_id}` : n.kind === "room_invite" ? `${APP}/messages` : n.kind.startsWith("connect") ? `${APP}/connections`
     : n.kind.startsWith("co_designer") ? `${APP}/co-designer` : n.kind === "daily_question" ? `${APP}/daily-question`
     : n.kind === "course_request" ? `${APP}/courses-admin` : n.kind === "course_place" ? `${APP}/courses`
     : n.kind === "course_offer" ? `${APP}/course/${n.course_id ?? ""}`
@@ -74,12 +78,12 @@ function compose(first: string, items: { text: string; href: string }[], daily: 
 <tr><td style="background:#0B3D45;padding:18px 22px"><img src="${LOGO}" width="40" height="40" alt="Perfect Nations logo" style="vertical-align:middle;border:0">
 <span style="font:bold 22px Arial,sans-serif;color:#E3C258;vertical-align:middle;margin-left:10px">Perfect Nations</span></td></tr>
 <tr><td style="height:2px;background:#E3C258;font-size:0;line-height:0">&nbsp;</td></tr>
-<tr><td style="padding:20px 22px 6px;font:17px/1.4 Arial,sans-serif;color:#0B3D45">Hello ${esc(first)},<br>${daily ? "Here is what happened in the Community today." : "Here is what is new for you in the Community."}</td></tr>
+<tr><td style="padding:20px 22px 6px;font:17px/1.4 Arial,sans-serif;color:#0B3D45">Hello ${esc(first)},<br>${daily ? "Here is what happened in the Design Studio today." : "Here is what is new for you in the Design Studio."}</td></tr>
 <tr><td style="padding:0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>${more}</td></tr>
-<tr><td style="padding:20px 22px"><a href="${APP}/" style="display:inline-block;background:#E3C258;color:#082A30;font:bold 15px Arial,sans-serif;padding:12px 22px;border-radius:24px;text-decoration:none">Open the Community</a></td></tr>
-<tr><td style="padding:0 22px 22px;font:12.5px/1.5 Arial,sans-serif;color:#53676B">You receive this email as a member of the Perfect Nations Community. To change how often, or to stop these emails, open <a href="${APP}/email-settings" style="color:#7E5A0C">Email notifications</a> in the app.<br>Perfect Nations &middot; perfectnations.com</td></tr>
+<tr><td style="padding:20px 22px"><a href="${APP}/" style="display:inline-block;background:#E3C258;color:#082A30;font:bold 15px Arial,sans-serif;padding:12px 22px;border-radius:24px;text-decoration:none">Open Perfect Nations</a></td></tr>
+<tr><td style="padding:0 22px 22px;font:12.5px/1.5 Arial,sans-serif;color:#53676B">You receive this email as a member of the Perfect Nations Design Studio. To change how often, or to stop these emails, open <a href="${APP}/email-settings" style="color:#7E5A0C">Email notifications</a> in the app.<br>Perfect Nations &middot; perfectnations.com</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `Hello ${first},\n\n${items.map((i) => `- ${i.text}\n  ${i.href}`).join("\n")}\n\nOpen the Community: ${APP}/\nTo change how often, or to stop these emails: ${APP}/email-settings\n\nPerfect Nations · perfectnations.com`;
+  const text = `Hello ${first},\n\n${items.map((i) => `- ${i.text}\n  ${i.href}`).join("\n")}\n\nOpen Perfect Nations: ${APP}/\nTo change how often, or to stop these emails: ${APP}/email-settings\n\nPerfect Nations · perfectnations.com`;
   return { subject, html, text };
 }
 
@@ -162,10 +166,12 @@ Deno.serve(async (req) => {
 
   const since = new Date(Date.now() - 2 * 864e5).toISOString();
   const { data: notes, error } = await sb.from("notifications")
-    .select("id, member_id, kind, post_id, wire_id, nation_slug, body, created_at, actor_id, course_id, event_id")
+    .select("id, member_id, kind, post_id, wire_id, nation_slug, body, created_at, actor_id, course_id, event_id, conversation_id, read_at")
     .is("emailed_at", null).gt("created_at", since).order("created_at").limit(500);
   if (error) return json({ error: error.message }, 500);
-  const list = (notes ?? []) as Note[];
+  const seen = ((notes ?? []) as Note[]).filter((n) => n.kind === "message" && n.read_at);
+  if (seen.length && !dry) await sb.from("notifications").update({ emailed_at: new Date().toISOString() }).in("id", seen.map((n) => n.id));
+  const list = ((notes ?? []) as Note[]).filter((n) => !(n.kind === "message" && n.read_at));
 
   const ids = [...new Set(list.flatMap((n) => [n.member_id, n.actor_id]).filter((x): x is string => !!x))];
   const { data: mem } = ids.length ? await sb.from("members").select("id, display_name, email_notes").in("id", ids) : { data: [] };

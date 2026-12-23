@@ -26,7 +26,7 @@ export function HeaderRight() {
   }, [session]);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginRight: 14 }}>
-      <Pressable onPress={() => router.push(session ? '/people' : '/sign-in')} hitSlop={10} accessibilityLabel="Members">
+      <Pressable onPress={() => router.push(session ? '/people' : '/sign-in')} hitSlop={10} accessibilityLabel="Co-Designers">
         <Ionicons name="people-outline" size={24} color={C.ivory} />
       </Pressable>
       <Pressable onPress={() => router.push(session ? '/notifications' : '/sign-in')} hitSlop={10} accessibilityLabel="Notifications">

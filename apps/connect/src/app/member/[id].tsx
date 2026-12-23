@@ -12,7 +12,7 @@ import type { Photo, Member, Nation, NationLanguage, Post } from '../../lib/type
 import { PostCard } from '../../components/PostCard';
 import { Avatar, Btn, Chip, Flag, Kicker, Loading, Sheet } from '../../components/ui';
 import { Badges } from '../../components/Badges';
-import { inviteCoDesigner, setVerifiedOfficial } from '../../lib/tiers';
+import { setTitle, setVerifiedOfficial } from '../../lib/tiers';
 
 export default function MemberPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -57,6 +57,12 @@ export default function MemberPage() {
     await supabase.from('connections').update({ status: 'accepted', responded_at: new Date().toISOString() }).eq('requester', id).eq('addressee', session!.user.id);
     setConn({ status: 'accepted', requester: id });
   };
+  const title = async (kind: 'principal' | 'founding', award: boolean) => {
+    const { error } = await setTitle(m.id, kind, award);
+    if (error) return notice('Not saved', error.message);
+    setM({ ...m, ...(kind === 'principal' ? { is_principal: award } : { is_founding: award }) });
+    if (award) notice(`${m.display_name} is now a ${kind === 'principal' ? 'Principal Designer' : 'Founding Co-Designer'}`);
+  };
   const message = async () => {
     const { data, error } = await supabase.rpc('start_conversation', { member_ids: [id] });
     if (error) return notice('Could not open a conversation', error.message);
@@ -73,18 +79,10 @@ export default function MemberPage() {
         {!self ? (
           <View style={st.acts}>
             {!conn ? <Btn small label="Connect" onPress={connect} /> : null}
-            {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="line" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
+            {conn?.status === 'pending' && conn.requester === session?.user.id ? <Btn small kind="gline" label="Request sent" disabled style={{ borderColor: C.ivory }} /> : null}
             {conn?.status === 'pending' && conn.requester === id ? <Btn small label="Accept" onPress={accept} /> : null}
             {conn?.status === 'accepted' || me?.is_admin ? <Btn small kind="gold" label="Message" onPress={message} /> : null}
-            {(me?.is_co_designer || me?.is_admin) && !m.is_co_designer ? (
-              <Btn small kind="gold" label={me?.is_admin ? 'Make Co-Designer' : 'Invite as Co-Designer'} onPress={async () => {
-                const { data, error } = await inviteCoDesigner(m.id);
-                if (error) return notice('Not sent', error.message);
-                if (data === 'approved') { setM({ ...m, is_co_designer: true }); notice(`${m.display_name} is now a Co-Designer`); }
-                else notice('Invitation sent', 'Perfect Nations will review it, and you will both hear when it is decided.');
-              }} />
-            ) : null}
-            <Btn small kind="line" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />
+            <Btn small kind="gline" label="More" onPress={() => setMenu(true)} style={{ borderColor: C.ivory }} />
           </View>
         ) : <Btn small label="Edit profile" onPress={() => router.push('/edit-profile')} style={{ marginTop: 10 }} />}
       </View>
@@ -117,6 +115,8 @@ export default function MemberPage() {
         ...(me?.is_admin && !self ? [
           { label: 'Pause posting for 30 days (admin)', danger: true, onPress: async () => { await supabase.rpc('set_member_block', { member: m.id, until: new Date(Date.now() + 30 * 86400000).toISOString(), reason: 'admin' }); notice('Posting paused for 30 days'); } },
           { label: 'Lift any pause (admin)', onPress: async () => { await supabase.rpc('set_member_block', { member: m.id, until: null }); notice('Pause lifted'); } },
+          { label: m.is_principal ? 'Remove Principal Designer (admin)' : 'Name Principal Designer (admin)', onPress: () => title('principal', !m.is_principal) },
+          { label: m.is_founding ? 'Remove Founding Co-Designer (admin)' : 'Invite as Founding Co-Designer (admin)', onPress: () => title('founding', !m.is_founding) },
           { label: m.is_verified_official ? 'Remove Verified official (admin)' : 'Mark as Verified official (admin)', onPress: async () => { const v = !m.is_verified_official; const { error } = await setVerifiedOfficial(m.id, v); if (error) return notice('Not saved', error.message); setM({ ...m, is_verified_official: v }); } },
         ] : []),
       ]} />

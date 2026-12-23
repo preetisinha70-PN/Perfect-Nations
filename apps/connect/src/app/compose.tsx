@@ -265,15 +265,6 @@ export default function Compose() {
           <Text style={st.addT}>{photos.length ? `Add more photos (${photos.length} of 10)` : 'Add photos'}</Text>
         </Pressable>
       ) : null}
-      {(me?.is_co_designer || me?.is_admin) && !orig ? (
-        <View style={{ gap: 6 }}>
-          <Kicker>Who sees it</Kicker>
-          <View style={st.wrap}>
-            <Chip label="Everyone" tone={audience === 'all' ? 'gold' : undefined} onPress={() => setAudience('all')} />
-            <Chip label="Co-Designers only" tone={audience === 'co_designers' ? 'gold' : undefined} onPress={() => setAudience('co_designers')} />
-          </View>
-        </View>
-      ) : null}
       {(nation || wire || deal) ? (
         <View style={{ gap: 6 }}>
           <Kicker>About</Kicker>

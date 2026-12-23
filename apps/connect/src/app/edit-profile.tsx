@@ -52,7 +52,8 @@ export default function EditProfile() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
         {ROLES.map((r) => <Chip key={r} label={r} tone={f.role_kind === r ? 'earth' : 'line'} onPress={() => set('role_kind')(f.role_kind === r ? '' : r)} />)}
       </ScrollView>
-      {field('About you', 'bio', 600, true)}
+      {field('Short bio', 'bio', 200, true)}
+      <Text style={st.tip}>What you work on, and the nations you care about. Up to 200 characters.</Text>
       <Btn label="Save" onPress={save} style={{ marginTop: 10 }} />
     </ScrollView>
   );
