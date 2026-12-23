@@ -99,9 +99,14 @@ export async function nations() {
   return nationsCache;
 }
 
-export async function translateTexts(lang: string, texts: string[]): Promise<{ out: string[]; available: boolean }> {
+// The translator takes 80 texts at a time. context: the question that short texts (a quiz's choices) belong to.
+export async function translateTexts(lang: string, texts: string[], context?: string): Promise<{ out: string[]; available: boolean }> {
   if (lang === 'en' || !texts.length) return { out: texts, available: true };
-  const { data, error } = await supabase.functions.invoke('pn-translate', { body: { lang, texts } });
+  if (texts.length > 80) {
+    const parts = await Promise.all(Array.from({ length: Math.ceil(texts.length / 80) }, (_, i) => translateTexts(lang, texts.slice(i * 80, (i + 1) * 80), context)));
+    return { out: parts.flatMap((p) => p.out), available: parts.every((p) => p.available) };
+  }
+  const { data, error } = await supabase.functions.invoke('pn-translate', { body: { lang, texts, context } });
   if (error || !data?.translations) return { out: texts, available: false };
   return { out: data.translations as string[], available: !!data.available };
 }

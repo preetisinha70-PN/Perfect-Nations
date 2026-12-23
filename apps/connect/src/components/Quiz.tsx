@@ -8,15 +8,32 @@ import { Ionicons } from '@expo/vector-icons';
 import { C, F, tint } from '../lib/theme';
 import { supabase } from '../lib/supabase';
 import { needSignIn, notice } from '../lib/actions';
+import { translateTexts } from '../lib/data';
 import type { Post, QuizResult } from '../lib/types';
 
 export const QUIZ_NAME = 'Tell me about my nation\u2019s asset';
 const LETTER = ['A', 'B', 'C'];
+// The quiz's own words, translated with the rest of a nation's page (and listed in pn-translate, which readies them).
+export const QUIZ_WORDS = [QUIZ_NAME, 'You are right.', 'Not this time.', 'See the source', 'Be the first to answer', 'Tap your answer', 'Answers', 'Add a comment', 'Tell us more about this asset'];
+// On a nation's page read in the nation's language: that language, and the page's translated words.
+export type QuizLang = { lang: string; t: (s: string) => string };
 
-export function Quiz({ p, meId }: { p: Post; meId?: string }) {
+export function Quiz({ p, meId, local }: { p: Post; meId?: string; local?: QuizLang }) {
   const [r, setR] = useState<QuizResult | null>(p.quiz ?? null);
   const [picked, setPicked] = useState<string | null>(null);
   useEffect(() => { setR(p.quiz ?? null); }, [p.quiz]);
+  // The choices, and the fact once it shows, in the nation's language; English until they arrive.
+  const [said, setSaid] = useState<Record<string, string>>({});
+  const lang = local?.lang;
+  useEffect(() => {
+    if (!lang || !r) return;
+    let alive = true;
+    const texts = [...r.options.map((o) => o.label), ...(r.fact ? [r.fact] : [])];
+    translateTexts(lang, texts, p.body).then(({ out }) => { if (alive) setSaid(Object.fromEntries(texts.map((x, i) => [x, out[i] ?? x]))); }).catch(() => {});
+    return () => { alive = false; };
+  }, [lang, r?.post_id, r?.fact]);
+  const say = (x: string) => (lang ? said[x] ?? x : x);
+  const t = (x: string) => local?.t(x) ?? x;
   if (!r) return null;
   const done = !!r.my_option && !!r.right_option;
   const right = done && r.my_option === r.right_option;
@@ -36,17 +53,17 @@ export function Quiz({ p, meId }: { p: Post; meId?: string }) {
   return (
     <View style={st.box}>
       {r.options.map((o, i) => (
-        <Choice key={o.id} letter={LETTER[i] ?? ''} label={o.label} share={r.total ? o.votes / r.total : 0} done={done}
+        <Choice key={o.id} letter={LETTER[i] ?? ''} label={say(o.label)} share={r.total ? o.votes / r.total : 0} done={done}
           right={done && o.id === r.right_option} mine={o.id === r.my_option || o.id === picked} onPress={() => answer(o.id)} />
       ))}
       {done ? (
         <View style={st.fact}>
-          <Text style={[st.verdict, { color: right ? C.verified : C.terracotta }]}>{right ? 'You are right.' : 'Not this time.'}</Text>
-          {r.fact ? <Text style={st.factT}>{r.fact}</Text> : null}
-          {r.source_url ? <Text style={st.src} accessibilityRole="link" onPress={() => Linking.openURL(r.source_url!)}>See the source</Text> : null}
+          <Text style={[st.verdict, { color: right ? C.verified : C.terracotta }]}>{t(right ? 'You are right.' : 'Not this time.')}</Text>
+          {r.fact ? <Text style={st.factT}>{say(r.fact)}</Text> : null}
+          {r.source_url ? <Text style={st.src} accessibilityRole="link" onPress={() => Linking.openURL(r.source_url!)}>{t('See the source')}</Text> : null}
         </View>
       ) : null}
-      <Text style={st.foot}>{r.total ? `${r.total.toLocaleString('en-US')} ${r.total === 1 ? 'member has' : 'members have'} answered` : 'Be the first to answer'}{done ? '' : ' · Tap your answer'}</Text>
+      <Text style={st.foot}>{!r.total ? t('Be the first to answer') : lang ? `${t('Answers')}: ${r.total.toLocaleString('en-US')}` : `${r.total.toLocaleString('en-US')} ${r.total === 1 ? 'member has' : 'members have'} answered`}{done ? '' : ` · ${t('Tap your answer')}`}</Text>
     </View>
   );
 }

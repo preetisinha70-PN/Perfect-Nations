@@ -12,6 +12,7 @@ import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
 import { PostCard } from '../../components/PostCard';
+import { QUIZ_WORDS } from '../../components/Quiz';
 import { isQuizAbout, NationQuestion } from '../../components/NationQuestions';
 import { useLang } from '../../lib/lang';
 import { Btn, Chip, Flag, Kicker, Loading } from '../../components/ui';
@@ -20,7 +21,7 @@ import { EventCard } from '../../components/EventBits';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
 const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
-  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', 'Tell me about my nation\u2019s asset'];
+  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', ...QUIZ_WORDS];
 
 export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -72,8 +73,8 @@ export default function NationPage() {
   const texts = useMemo(() => {
     if (!n) return [] as string[];
     return [...LABELS, n.name, n.gap_text ?? '', ...wires.flatMap((w) => [w.title, w.deal_type]), ...news.map((x) => x.title),
-      ...posts.filter((p) => p.lang !== l?.lang).map((p) => p.body)].filter(Boolean);
-  }, [n, wires, news, posts, l]);
+      ...posts.filter((p) => p.lang !== l?.lang && p.featured !== 'question_of_day').map((p) => p.body), ...posts.filter((p) => isQuizAbout(p, slug)).flatMap((p) => (p.pictures ?? []).map((a) => a.name))].filter(Boolean);
+  }, [n, wires, news, posts, l, slug]);
 
   useEffect(() => {
     if (!l || l.lang === 'en' || !texts.length) return;
@@ -144,7 +145,8 @@ export default function NationPage() {
       ) : null}
 
       {questions.length ? <Text style={st.h}>{t('Tell me about my nation\u2019s asset')}</Text> : null}
-      {questions.map((p) => <NationQuestion key={p.id} p={said(p)} bySlug={maps?.bySlug} onGone={() => gone(p.id)} />)}
+      {questions.map((p) => <NationQuestion key={p.id} p={{ ...said(p), pictures: p.pictures?.map((a) => ({ ...a, name: t(a.name), nation: t(a.nation) })) }} bySlug={maps?.bySlug} onGone={() => gone(p.id)}
+        local={local && l ? { lang: l.lang, t } : undefined} />)}
 
       <Text style={st.h}>{t('Latest deals')}</Text>
       {wires.length ? wires.map((w) => (
