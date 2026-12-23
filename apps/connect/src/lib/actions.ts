@@ -51,7 +51,7 @@ export async function report(kind: 'post' | 'comment' | 'room_message' | 'messag
   if (!u.user) return router.push('/sign-in');
   const { error } = await supabase.from('reports').insert({ reporter: u.user.id, target_kind: kind, target_id: id, reason });
   if (error && !/duplicate/i.test(error.message)) return notice('The report could not be sent', error.message);
-  notice('Thank you', 'Perfect Nations will review it. Three reports from different members hide an item at once.');
+  notice('Thank you', 'Perfect Nations will review it. Three reports from different Co-Designers hide an item at once.');
 }
 
 export async function block(memberId: string, name: string) {
@@ -59,7 +59,7 @@ export async function block(memberId: string, name: string) {
   if (!u.user) return router.push('/sign-in');
   const { error } = await supabase.from('blocks').insert({ blocker: u.user.id, blocked: memberId });
   if (error && !/duplicate/i.test(error.message)) return notice('Could not block', error.message);
-  notice(`${name} is blocked`, 'You will no longer see each other’s posts, comments or messages. You can unblock in You > Blocked members.');
+  notice(`${name} is blocked`, 'You will no longer see each other’s posts, comments or messages. You can unblock in You > Blocked Co-Designers.');
 }
 
 export async function toggleWireLike(memberId: string, wireId: string, liked: boolean) {

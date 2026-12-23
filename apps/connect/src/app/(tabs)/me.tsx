@@ -66,7 +66,7 @@ export default function Me() {
       <View style={st.list}>
         {me?.is_admin ? row('trending-up-outline', 'PN Pipeline (private to you)', () => router.push('/pipeline')) : null}
         {me?.is_admin ? row('shield-checkmark-outline', 'Deals to check (admin)', () => router.push('/verify')) : null}
-        {row('person-outline', 'See my profile as members see it', () => router.push(`/member/${session.user.id}`))}
+        {row('person-outline', 'See my profile as Co-Designers see it', () => router.push(`/member/${session.user.id}`))}
       </View>
       {pics.length ? (
         <View style={{ marginHorizontal: 12, marginTop: 12 }}>

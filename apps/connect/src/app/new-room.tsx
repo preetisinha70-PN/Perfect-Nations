@@ -72,7 +72,7 @@ export default function NewRoom() {
           <Text style={st.label}>{t('Invite your connections')}{pick.size ? ` · ${pick.size}` : ''}</Text>
         </View>
       }
-      ListEmptyComponent={<Empty title={t(room ? 'No one left to invite' : 'No connections yet')} line={t('Find people in the Design Studio, tap Connect, then invite them here.')} action={<Btn label={t('Find members')} onPress={() => router.replace('/people')} />} />}
+      ListEmptyComponent={<Empty title={t(room ? 'No one left to invite' : 'No connections yet')} line={t('Find people in the Design Studio, tap Connect, then invite them here.')} action={<Btn label={t('Find Co-Designers')} onPress={() => router.replace('/people')} />} />}
       ListFooterComponent={list.length ? <Btn label={busy ? t('One moment…') : t(room ? 'Send the invitations' : 'Create the room')} onPress={go} disabled={!ok || busy} style={{ margin: 14 }} /> : undefined}
       renderItem={({ item }) => {
         const on = pick.has(item.other.id);

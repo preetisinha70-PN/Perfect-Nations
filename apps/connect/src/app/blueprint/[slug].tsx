@@ -197,7 +197,7 @@ export default function Blueprint() {
       ) : null}
 
       <View style={{ padding: 16, gap: 10 }}>
-        <Btn label={`Talk about ${name} with members`} onPress={() => router.push(`/nation/${slug}`)} />
+        <Btn label={`Talk about ${name} with Co-Designers`} onPress={() => router.push(`/nation/${slug}`)} />
         {bp.updated ? <Text style={[st.small, { textAlign: 'center' }]}>Blueprint updated {bp.updated}</Text> : null}
       </View>
     </ScrollView>

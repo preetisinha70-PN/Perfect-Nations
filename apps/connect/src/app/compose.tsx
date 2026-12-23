@@ -27,9 +27,9 @@ const KINDS: { k: Kind; label: string; icon: string }[] = [
   { k: 'poll', label: 'Poll', icon: 'stats-chart-outline' },
 ];
 const STYLES: { s: PollStyle; label: string; line: string }[] = [
-  { s: 'choice', label: 'Multiple choice', line: 'Members choose one of 2 to 6 answers.' },
-  { s: 'hotcold', label: 'Hot or cold', line: 'Members say how they feel, from cold to hot.' },
-  { s: 'percent', label: 'Percentage', line: 'Members answer with a number from 0 to 100%.' },
+  { s: 'choice', label: 'Multiple choice', line: 'Co-Designers choose one of 2 to 6 answers.' },
+  { s: 'hotcold', label: 'Hot or cold', line: 'Co-Designers say how they feel, from cold to hot.' },
+  { s: 'percent', label: 'Percentage', line: 'Co-Designers answer with a number from 0 to 100%.' },
 ];
 const ASK_MAX = 300;
 
@@ -185,7 +185,7 @@ export default function Compose() {
           : kind === 'poll' ? 'Your poll question, for example: Should the next sovereign bond be a green bond?'
           : 'Share an update, a deal, a question or a lesson from the field. Write in any language.'}
         placeholderTextColor={C.muted} style={[st.input, asking && st.inputAsk]} />
-      <Text style={st.count}>{body.length} / {asking ? ASK_MAX : 3000}{'  ·  '}@ to name a member, # for a topic</Text>
+      <Text style={st.count}>{body.length} / {asking ? ASK_MAX : 3000}{'  ·  '}@ to name a Co-Designer, # for a topic</Text>
 
       {people.length ? (
         <View style={st.people}>
@@ -217,7 +217,7 @@ export default function Compose() {
           <View style={st.wrap}>
             {STYLES.map((x) => <Chip key={x.s} label={x.label} tone={style === x.s ? 'solid' : undefined} onPress={() => setStyle(x.s)} />)}
           </View>
-          <Text style={st.note}>{STYLES.find((x) => x.s === style)?.line} Only totals are shown; how each member votes stays private.</Text>
+          <Text style={st.note}>{STYLES.find((x) => x.s === style)?.line} Only totals are shown; how each Co-Designer votes stays private.</Text>
           {style === 'choice' ? (
             <View style={{ gap: 8, marginTop: 4 }}>
               {options.map((o, i) => (

@@ -81,7 +81,7 @@ export default function People() {
         <View>
           <View style={st.search}>
             <Ionicons name="search" size={18} color={C.muted} />
-            <TextInput value={q} onChangeText={setQ} placeholder={t('Search members: a name, an institution, a city, a country')} placeholderTextColor={C.muted}
+            <TextInput value={q} onChangeText={setQ} placeholder={t('Search Co-Designers: a name, an institution, a city, a country')} placeholderTextColor={C.muted}
               style={[st.input, NO_OUTLINE]} autoCorrect={false} returnKeyType="search" />
             {q ? <Pressable onPress={() => setQ('')} hitSlop={8}><Ionicons name="close-circle" size={18} color={C.muted} /></Pressable> : null}
           </View>
@@ -96,8 +96,8 @@ export default function People() {
             <Pressable style={st.nudge} onPress={() => router.push('/edit-profile')}>
               <Ionicons name="id-card-outline" size={22} color={C.goldDeep} />
               <View style={{ flex: 1 }}>
-                <Text style={st.nudgeH}>{t('Tell members what you do')}</Text>
-                <Text style={st.nudgeL}>{t('Add your field, institution and country, so members can find you.')}</Text>
+                <Text style={st.nudgeH}>{t('Tell Co-Designers what you do')}</Text>
+                <Text style={st.nudgeL}>{t('Add your field, institution and country, so Co-Designers can find you.')}</Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={C.goldDeep} />
             </Pressable>

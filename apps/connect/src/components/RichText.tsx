@@ -12,7 +12,7 @@ import { useNationPop } from './NationPop';
 export async function openHandle(handle: string) {
   const { data } = await supabase.from('members').select('id').eq('handle', handle.toLowerCase()).maybeSingle();
   if (data) router.push(`/member/${(data as { id: string }).id}`);
-  else notice('No member with that name', `No member uses @${handle}.`);
+  else notice('No Co-Designer with that name', `No Co-Designer uses @${handle}.`);
 }
 
 // light: the words sit on a dark ground (a member's own message), so the tappable words are drawn in gold.

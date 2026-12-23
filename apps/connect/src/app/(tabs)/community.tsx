@@ -114,7 +114,7 @@ export default function Community() {
         <View style={st.hero}>
           <Text style={st.heroK}>The Perfect Nations Design Studio</Text>
           <Text style={st.heroH}>Designing the Prosperity of Nations</Text>
-          <Text style={st.heroL}>Members share what they see in the field, from new schools and clinics to the deals that build them.</Text>
+          <Text style={st.heroL}>Co-Designers share what they see in the field, from new schools and clinics to the deals that build them.</Text>
           <Btn label="Join Perfect Nations" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
         </View>
       </View>
@@ -176,7 +176,7 @@ export default function Community() {
       }
       ListEmptyComponent={
         <Empty title={view === 'Everyone' ? 'No posts yet' : 'Nothing from your connections yet'}
-          line={view === 'Everyone' ? 'Be the first: share an update or a photo from the field.' : 'Connect with members to see their updates here.'}
+          line={view === 'Everyone' ? 'Be the first: share an update or a photo from the field.' : 'Connect with Co-Designers to see their updates here.'}
           action={<Btn label="Share an update" onPress={() => router.push('/compose')} />} />
       }
       renderItem={({ item }) => (

@@ -76,7 +76,7 @@ export default function Chat() {
       <Pressable style={st.who} onPress={() => router.push(`/member/${mid}`)}>
         <Avatar m={m} size={36} />
         <View style={{ flex: 1 }}>
-          <Text style={st.name} numberOfLines={1}>{m?.display_name ?? t('A member')}</Text>
+          <Text style={st.name} numberOfLines={1}>{m?.display_name ?? t('A Co-Designer')}</Text>
           {note ? <Text style={st.note} numberOfLines={1}>{note}</Text> : null}
         </View>
       </Pressable>
@@ -89,7 +89,7 @@ export default function Chat() {
       <Pressable style={st.band} onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }}>
         <Ionicons name="lock-closed" size={16} color={C.gold} />
         <View style={{ flex: 1 }}>
-          <Text style={st.bandH}>{[t('Private room'), nation, c.conversation_members.length === 1 ? t('1 member') : t('{n} members', { n: c.conversation_members.length })].filter(Boolean).join(' · ')}</Text>
+          <Text style={st.bandH}>{[t('Private room'), nation, c.conversation_members.length === 1 ? t('1 Co-Designer') : t('{n} Co-Designers', { n: c.conversation_members.length })].filter(Boolean).join(' · ')}</Text>
           {c.purpose ? <Text style={st.bandT}>{c.purpose}</Text> : null}
         </View>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={C.gold} />
@@ -102,7 +102,7 @@ export default function Chat() {
           <View style={st.btns}>
             {runs ? <Btn small label={t('Invite')} onPress={() => router.push(`/new-room?room=${id}`)} /> : null}
             <Btn small kind="line" label={t('Leave the room')} onPress={() => setAsk({
-              title: c.conversation_members.length === 1 ? t('Leave? You are the only member, so the room and its messages will be deleted.') : runs ? t('Leave? The member who has been here longest will run the room.') : t('Leave this room?'),
+              title: c.conversation_members.length === 1 ? t('Leave? You are the only Co-Designer, so the room and its messages will be deleted.') : runs ? t('Leave? The Co-Designer who has been here longest will run the room.') : t('Leave this room?'),
               label: t('Leave the room'), go: leave })} />
           </View>
           <Text style={st.fine}>{t('Only the people in this room can read it. As everywhere in the app, an automated check reads each message for safety and translates it, and a message that someone reports is seen by Perfect Nations.')}</Text>

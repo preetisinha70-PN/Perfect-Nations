@@ -26,7 +26,7 @@ export default function Connections() {
     <FlatList
       data={data}
       keyExtractor={(x, i) => ('h' in x ? 'h' + i : x.c.other.id)}
-      ListEmptyComponent={<Empty title="No connections yet" line="Find members by name, institution or country, and tap Connect." action={<Btn label="Find members" onPress={() => router.push('/people')} />} />}
+      ListEmptyComponent={<Empty title="No connections yet" line="Find Co-Designers by name, institution or country, and tap Connect." action={<Btn label="Find Co-Designers" onPress={() => router.push('/people')} />} />}
       renderItem={({ item }) => {
         if ('h' in item) return <Kicker style={{ paddingHorizontal: 14, paddingTop: 18, paddingBottom: 6 }}>{item.h}</Kicker>;
         const { c, k } = item;

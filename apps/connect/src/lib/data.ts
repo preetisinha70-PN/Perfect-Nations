@@ -45,7 +45,7 @@ export async function fetchDealTalk(ids: string[]): Promise<Record<string, DealT
   const out: Record<string, DealTalk[]> = {};
   ((data ?? []) as unknown as { id: string; wire_id: string; body: string; body_en: string | null; lang: string | null; author: { display_name: string } | null }[]).forEach((r) => {
     const l = (out[r.wire_id] ??= []);
-    if (l.length < 2) l.unshift({ id: r.id, name: r.author?.display_name ?? 'Member', body: r.lang && r.lang !== 'en' && r.body_en ? r.body_en : r.body });
+    if (l.length < 2) l.unshift({ id: r.id, name: r.author?.display_name ?? 'Co-Designer', body: r.lang && r.lang !== 'en' && r.body_en ? r.body_en : r.body });
   });
   return out;
 }
@@ -114,7 +114,7 @@ export async function translateTexts(lang: string, texts: string[], context?: st
 export const REASON_WORDS: Record<string, string> = {
   empty: 'it was empty', unreadable: 'it could not be read', gibberish: 'it looked like gibberish', spam: 'it looked like spam',
   severe: 'it contained a threat or hate', threat: 'it contained a threat', hate: 'it contained hate', harassment: 'it looked like harassment',
-  sexual: 'it contained sexual content', scam: 'it looked like a scam', 'self-harm': 'it encouraged harm', reported: 'several members reported it',
+  sexual: 'it contained sexual content', scam: 'it looked like a scam', 'self-harm': 'it encouraged harm', reported: 'several Co-Designers reported it',
   harmful: 'it broke the Community Rules',
 };
 export const LANG_NAMES: Record<string, string> = {

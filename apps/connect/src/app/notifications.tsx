@@ -50,7 +50,7 @@ export default function Notifications() {
             : n.kind.startsWith('event_') && n.kind !== 'event_request' ? <View style={[st.mod, { backgroundColor: n.kind === 'event_cancelled' ? C.terracotta : C.gold }]}><Ionicons name={n.kind === 'event_reminder' ? 'alarm' : n.kind === 'event_after' ? 'document-text' : n.kind === 'event_cancelled' ? 'close' : 'calendar'} size={20} color={n.kind === 'event_cancelled' ? C.paper : C.depth} /></View>
             : <Avatar m={n.actor} size={40} />}
           <View style={{ flex: 1 }}>
-            <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' || n.kind === 'pipeline' || n.kind === 'co_designer' || n.kind === 'daily_question' || n.kind === 'course_place' || (n.kind.startsWith('event_') && n.kind !== 'event_request') ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A member'}</Text> {n.kind === 'co_designer_request' || n.kind === 'course_request' || n.kind === 'event_request' ? (n.body ?? WORDS[n.kind]) : (WORDS[n.kind] ?? '')}</>}</Text>
+            <Text style={st.t}>{n.kind === 'moderation' || n.kind === 'topic' || n.kind === 'pipeline' || n.kind === 'co_designer' || n.kind === 'daily_question' || n.kind === 'course_place' || (n.kind.startsWith('event_') && n.kind !== 'event_request') ? n.body : <><Text style={st.b}>{n.actor?.display_name ?? 'A Co-Designer'}</Text> {n.kind === 'co_designer_request' || n.kind === 'course_request' || n.kind === 'event_request' ? (n.body ?? WORDS[n.kind]) : (WORDS[n.kind] ?? '')}</>}</Text>
             <Text style={st.time}>{ago(n.created_at)}</Text>
           </View>
         </Pressable>

@@ -111,7 +111,7 @@ export function DealComments({ wire, deal, focus, scroll }: Props) {
 
       {!session ? (
         <View style={st.join}>
-          <Text style={st.joinT}>{t('Members comment on every deal: bankers, officials and students. Join free to read the comments and add yours.')}</Text>
+          <Text style={st.joinT}>{t('Co-Designers comment on every deal: bankers, officials and students. Join free to read the comments and add yours.')}</Text>
           <Btn small label={t('Join Perfect Nations')} onPress={() => router.push('/sign-in')} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
         </View>
       ) : list === null ? (
@@ -128,7 +128,7 @@ export function DealComments({ wire, deal, focus, scroll }: Props) {
               <Pressable onPress={() => p.author && router.push(`/member/${p.author.id}`)} hitSlop={4}><Avatar m={p.author} size={34} /></Pressable>
               <View style={{ flex: 1 }}>
                 <Text style={st.cw}>
-                  {p.author?.display_name ?? t('Member')}
+                  {p.author?.display_name ?? t('Co-Designer')}
                   {p.author?.headline ? <Text style={st.ch}>{`  ${p.author.headline}`}</Text> : null}
                 </Text>
                 {p.is_hidden

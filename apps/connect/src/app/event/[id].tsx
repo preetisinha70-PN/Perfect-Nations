@@ -73,7 +73,7 @@ export default function EventPage() {
       say('Something went wrong', (err as Error).message);
     } finally { setBusy(false); }
   };
-  const leave = () => confirm(e.mine === 'requested' ? 'Withdraw your request?' : 'Give up your place?', 'Your place goes to the next member on the waiting list.', 'Yes', async () => {
+  const leave = () => confirm(e.mine === 'requested' ? 'Withdraw your request?' : 'Give up your place?', 'Your place goes to the next Co-Designer on the waiting list.', 'Yes', async () => {
     try { await givePlaceUp(e.id); await load(); } catch (err) { say('Something went wrong', (err as Error).message); }
   });
 
@@ -249,7 +249,7 @@ function AdminPanel({ e, regs, reload }: { e: EventCardData; regs: Registration[
         <View key={r.member_id} style={st.reg}>
           <Pressable onPress={() => router.push(`/member/${r.member_id}`)}><Avatar m={r.member} size={36} /></Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={st.regN}>{r.member?.display_name ?? 'A member'}</Text>
+            <Text style={st.regN}>{r.member?.display_name ?? 'A Co-Designer'}</Text>
             {r.member?.headline || r.member?.institution ? <Text style={st.regL} numberOfLines={1}>{r.member?.headline || r.member?.institution}</Text> : null}
             <Text style={st.regS}>{PLACE_WORDS[r.status]} · {ago(r.created_at)}</Text>
             {r.question ? <Text style={st.regQ}>“{r.question}”</Text> : null}
