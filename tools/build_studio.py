@@ -111,7 +111,6 @@ def portraits():
         m = re.search(r'/blueprints/([a-z0-9-]+)/', url)
         if m:
             names[m.group(1)] = name
-    flags, flag_dir = flag_edition()
     out = {}
     for path in sorted(NATION_DIR.glob('*.json')):
         slug = path.stem
@@ -119,9 +118,8 @@ def portraits():
             continue
         d = json.loads(path.read_text(encoding='utf-8'))
         p = ((d.get('portrait') or {}).get('image') or '').strip()
-        f = ((d.get('flag_portrait') or {}).get('image') or '').strip()
-        if not f and slug in flags and flag_dir:
-            f = flag_dir + 'pn-portrait-flag-' + slug + '-768x768.png'
+        # 23 Dec 2026: the wall cannot carry the note in data/flag-editions.json, so it shows colours editions only
+        f = ''
         if p.startswith('https://') or f.startswith('https://'):
             out[slug] = {'name': names[slug], 'p': small(p) if p.startswith('https://') else '', 'f': small(f) if f.startswith('https://') else ''}
     return out

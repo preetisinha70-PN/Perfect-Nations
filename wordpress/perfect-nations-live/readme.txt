@@ -1,5 +1,5 @@
 === Perfect Nations Live Pages ===
-Version: 1.21.0
+Version: 1.21.1
 Requires PHP: 7.4
 
 Serves each Perfect Nations page from the Perfect Nations GitHub repository, so a page updates
@@ -70,6 +70,11 @@ Co-Designer's invitation receives it at once, and with it every members-only set
   Settings > General > Membership "Anyone can register" off, so invitations are the only way in.
 
 == Changes ==
+1.21.1 (23 December 2026) - colours editions only
+- The walls, covers and pictures of the Design Studio use the colours edition of each Nation Portrait.
+- To install: Plugins > Add New Plugin > Upload Plugin, choose perfect-nations-live.zip, and press
+  Replace current with uploaded. Nothing else changes.
+
 1.21.0 (22 December 2026) - Save a blueprint as a PDF
 - On every blueprint, Save as PDF takes the place of Save for offline. The reader saves the file to
   the device, a folder, Google Drive or another app. The PDF holds only what the page shows.
