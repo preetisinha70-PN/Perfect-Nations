@@ -2,6 +2,13 @@
 """Build the PN Pipeline (pages/pipeline.html, root pn-pipeline, and the sealed data/vault/pn-pipeline.sealed.json)
 from the deal index.
 
+v1.23 (23 Dec 2026), Preeti Sinha, Chief Designer: the Pipeline is kept by Perfect Nations. The page is a shop window: the
+counts by region and by structure, one sample deal to a region that changes every week, and Request a nation briefing
+(/contact/?about=briefing). The lists, the search, the refinancing wall, the comparable deals and the spreadsheets have
+left the page; the whole record is in her private Pipeline screen in the Perfect Nations app, and the sealed file opens
+to administrators alone (pages/manifest.json, members.pipeline). Nations under comprehensive US sanctions or in the
+cautious register (data/caution.json) are counted but never chosen as a sample.
+
 v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I only want deals that have a development finance aspects. ESG products.
 Not the general bond or treasury issuance of governments. Remove those."; "Sustainable debt market"; "And other
 financings equity, impact funds, and more linked to development and esg". The Pipeline now holds development finance and
@@ -43,6 +50,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -51,13 +59,13 @@ from build_standards import esc, plain, SVG  # noqa: E402
 from build_league import base_parts, fill, nav  # noqa: E402
 from vault import seal  # noqa: E402
 
-VERSION = '1.22'
-ASOF = '2026-12-22'
+VERSION = '1.23'
+ASOF = '2026-12-23'
 # v1.15 (10 Dec 2026), Preeti Sinha, Founder, "yes": a GSS+ Eurobond counts as a GSS+ bond ("Eurobonds?" in the pattern of
 # data/pipeline-rules.json), and GSS+ bonds of private banks and companies join the refinancing wall with no development bank named.
 # v1.5 (3 Dec 2026), Preeti Sinha, Founder: "I want only 5 deals to be visible not 12": five free lines in each list, on every
 # screen; and development finance and ESG alone (see the v1.5 note above and data/pipeline-rules.json)
-LIMIT = 5
+LIMIT = 6  # v1.23: the most sample deals shown
 ICON = SVG % ('<path d="M6 34h8l6-12 7 16 6-22 5 10h4"/><path d="M6 40h36"/>')
 MONTH = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?'
 DUE = [
@@ -212,6 +220,73 @@ def compact(rows, labels, nat_ix, nat_list, extra=None):
     return out
 
 
+REGION_NAMES = {'africa': 'Africa', 'asia': 'Asia', 'americas': 'The Americas', 'europe': 'Europe', 'oceania': 'Oceania',
+                'middle-east': 'The Middle East'}
+# the structures Perfect Nations would show first: capital raised for nature, climate and people, before budget support
+SHOW = ('labelled', 'swaps', 'sloans', 'outcomes', 'guarantees', 'disaster', 'carbon', 'sukuk', 'results', 'equity', 'ppp', 'funds', 'smefin')
+WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+
+
+def cc_rows(cc, order, labels):
+    """The structures by number of deals, the largest first; past the eighth they are counted together."""
+    rows = sorted([(labels[k], cc[k]) for k in order if cc.get(k)], key=lambda r: -r[1])
+    rest = sum(n for _l, n in rows[7:])
+    return rows[:7] + ([('Other structures', rest)] if rest else []) if len(rows) > 8 else rows
+
+
+def samples(coming):
+    """v1.23: one deal to a region, chosen again every ISO week: sourced, sized at US$20 million or more, and never a nation
+    in the cautious register or under sanctions; acted on in the last nine months, not yet signed, in a structure worth showing."""
+    care = {r['slug'] if isinstance(r, dict) and 'slug' in r else k for k, r in caution_rows()}
+    today = date(*[int(v) for v in ASOF.split('-')])
+    week, since = today.isocalendar()[1], (today - timedelta(days=275)).isoformat()
+    out, seen = [], set()
+    for reg in di.REGIONS:
+        rows = []
+        for x in coming:
+            m = usd_m(x['amount'])
+            if x['region'] == reg and x['url'] and m and m >= 20 and x['date'] >= since and not re.search(r'\bsigned\b', str(x['detail'])) and slug_of(x) not in care:
+                rows.append((-m, x['deal'], x))
+        rows = [r[2] for r in sorted(rows, key=lambda r: r[:2])]
+        rows = [x for x in rows if x['product'] in SHOW]
+        rows = [x for x in rows if x['product'] not in seen] or rows
+        if rows:
+            x = rows[week % len(rows)]
+            seen.add(x['product'])
+            out.append(x)
+    for x in sorted(coming, key=lambda x: x['date'], reverse=True):  # five at least: the newest of the other structures
+        if len(out) >= 5:
+            break
+        m = usd_m(x['amount'])
+        if (x['url'] and m and m >= 20 and x['product'] in SHOW and x['product'] not in seen and slug_of(x) not in care
+                and x['date'] >= since and x['region'] != '' and not re.search(r'\bsigned\b', str(x['detail']))):
+            seen.add(x['product'])
+            out.append(x)
+    return out[:LIMIT]
+
+
+def slug_of(x):
+    m = re.search(r'/blueprints/([a-z0-9-]+)/', x['url_of_nation'] or '')
+    return m.group(1) if m else x['nation']
+
+
+def caution_rows():
+    with open(os.path.join(ROOT, 'data', 'caution.json'), encoding='utf-8') as fh:
+        d = json.load(fh)
+    d = d.get('nations', d)
+    return d.items() if isinstance(d, dict) else [(r['slug'], r) for r in d]
+
+
+def sample_row(x, labels):
+    r = compact([x], labels, {}, [])[0]
+    return ('<tr class="st-d"><td><a class="st-nat" href="%s">%s</a><span class="st-sm">%s</span></td>'
+            '<td><span class="st-dn">%s <span class="st-kind">%s</span></span><span class="st-sm">%s</span></td>'
+            '<td class="n"><span class="st-amt%s">%s</span></td><td><span class="st-stat">%s</span></td>'
+            '<td><span class="st-by">%s</span></td></tr>'
+            % (esc(x['url_of_nation']), esc(x['name_of_nation']), r[2], r[3], esc(labels[r[1]]), r[4],
+               '' if r[6] else ' is-plain', r[5], r[7], r[8]))
+
+
 def main():
     rules, labels, deals, coming, closed, wall = build_data()
     css, common = base_parts()
@@ -243,46 +318,14 @@ def main():
         # local member previews only: writes the open record outside the repository; never commit it
         with open(os.environ['PN_PIPELINE_PREVIEW'], 'w', encoding='utf-8') as fh:
             json.dump(full, fh, ensure_ascii=True, separators=(',', ':'))
-    cnt_x = Counter(r[1] for r in rx)
-    # the page carries only the first lines of each list, and the count behind every filter
-    tc, tw, tx = rc[:LIMIT], rw[:LIMIT], rx[:LIMIT]
-    used = sorted({r[0] for r in tc + tw + tx})
-    remap = {old: new for new, old in enumerate(used)}
-
-    def teaser(rows):
-        return [[remap[r[0]]] + r[1:] for r in rows]
-    cnt = {'c': Counter(), 'w': Counter(), 'x': Counter()}
-    for r in rc:
-        for p_ in ('all', r[1]):
-            for o_ in ('all', r[10]):
-                cnt['c']['%s|%s' % (p_, o_)] += 1
-    for r in rw:
-        cnt['w']['all'] += 1
-        cnt['w'][str(r[10])] += 1
-    for r in rx:
-        cnt['x']['all'] += 1
-        cnt['x'][r[1]] += 1
-    page_data = json.dumps({'n': [nat_list[i] for i in used], 'k': klab, 'c': teaser(tc), 'w': teaser(tw), 'x': teaser(tx),
-                            'cnt': {k: dict(v) for k, v in cnt.items()}},
-                           ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
-
-    def btns(attr, counts, total, first='All'):
-        out = ['<button type="button" class="st-f" data-%s="all" aria-pressed="true">%s<em>%d</em></button>' % (attr, first, total)]
-        for k in order:
-            if counts.get(k):
-                out.append('<button type="button" class="st-f" data-%s="%s" aria-pressed="false">%s<em>%d</em></button>'
-                           % (attr, k, esc(labels[k]), counts[k]))
-        return ''.join(out)
-
+    regions = Counter(x['region'] for x in coming if x['region'])
     cc = Counter(x['product'] for x in coming)
-    years = Counter(w['due'] for w in wall)
-    wbtn = ['<button type="button" class="st-f" data-y="all" aria-pressed="true">2027 to 2030<em>%d</em></button>' % len(wall)]
-    wbtn += ['<button type="button" class="st-f" data-y="%d" aria-pressed="false">%d<em>%d</em></button>' % (y, y, years[y])
-             for y in sorted(years)]
-    src_btn = ('<button type="button" class="st-f" data-o="all" aria-pressed="true">All sources<em>%d</em></button>'
-               '<button type="button" class="st-f" data-o="s" aria-pressed="false">Announced by the sovereign<em>%d</em></button>'
-               '<button type="button" class="st-f" data-o="o" aria-pressed="false">Development banks and others<em>%d</em></button>'
-               % (len(coming), sov, len(coming) - sov))
+
+    def bars(rows):
+        top = max(n for _l, n in rows)
+        return ''.join('<li><span>%s</span><b>%d</b><i style="width:%d%%" aria-hidden="true"></i></li>'
+                       % (esc(REGION_NAMES.get(l, l)), n, max(2, round(100.0 * n / top))) for l, n in rows)
+    picks = samples(coming)
     wn = {w['nation'] for w in wall}
     cn = {x['nation'] for x in coming}
     kpis = ''.join([
@@ -292,8 +335,7 @@ def main():
         '<div class="st-kpi"><b>%s</b><span>comparable deals, closed, with the terms each source publishes</span></div>' % '{:,}'.format(len(rx)),
     ])
     tabs = ''.join('<a class="st-tab" href="#%s">%s<em>%s</em></a>' % (a, t, n) for a, t, n in [
-        ('pl-coming', 'Coming to market', len(coming)), ('pl-wall', 'Falling due', len(wall)),
-        ('pl-comps', 'Comparable deals', '{:,}'.format(len(rx)))])
+        ('pl-coming', 'Coming to market', len(coming)), ('pl-week', 'This week', len(picks))])
 
     with open(os.path.join(ROOT, 'src', 'pipeline.html'), encoding='utf-8') as f:
         page = f.read()
@@ -301,15 +343,13 @@ def main():
     page = fill(page, {'__ROOTID__': 'pn-pipeline', '__VERSION__': VERSION, '__DATE__': ASOF, '__ASOF__': asof, '__LIMIT__': str(LIMIT)},
                 {'nav': nav('pipeline'), 'icon': ICON, 'kpis': kpis, 'tabs': tabs,
                  'n-coming': str(len(coming)), 'n-cnat': str(len(cn)), 'n-sov': str(sov),
-                 'n-wall': str(len(wall)), 'n-wnat': str(len(wn)), 'n-comps': '{:,}'.format(len(rx)),
-                 'cbtn': btns('p', cc, len(coming)), 'obtn': src_btn, 'wbtn': ''.join(wbtn),
-                 'xbtn': btns('p', cnt_x, len(rx)), 'data': page_data}, 'pn-pipeline')
+                 'regions': bars(regions.most_common()), 'products': bars(cc_rows(cc, order, labels)),
+                 'n-week': WORDS[len(picks)], 'week': ''.join(sample_row(x, labels) for x in picks)}, 'pn-pipeline')
     with open(os.path.join(ROOT, 'pages', 'pipeline.html'), 'w', encoding='utf-8') as f:
         f.write(page)
     print('pages/pipeline.html v%s: %d coming to market (%d by sovereigns) in %d nations, %d bonds falling due in %d nations, '
           '%d comparable deals, %d characters' % (VERSION, len(coming), sov, len(cn), len(wall), len(wn), len(rx), len(page)))
     print('  by product, coming: %s' % dict(cc))
-    print('  falling due by year: %s' % dict(sorted(years.items())))
 
 
 if __name__ == '__main__':

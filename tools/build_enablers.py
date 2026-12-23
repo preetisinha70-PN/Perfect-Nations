@@ -23,7 +23,7 @@ import live_deals  # noqa: E402
 from build_standards import esc, plain, SVG, LIMIT  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 
-VERSION = '1.3'  # 1.3: one deal database: the page counts every Enabler deal in the Perfect Nations deal database (the blueprint registers, IFC, DFC and INDIGO; bank and fund lending that names no BASE purpose is trade and business finance), from its snapshot, read again after the page loads every 15 minutes, with a link to every deal in the app; the record date is the day of the build, not 29 November (Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all your recommendations").  # 1.2: the lead reads "the ground the BASE standards stand on" (Preeti Sinha, Founder, 5 Dec 2026: reduce any emphasis on seven).  # 1.1: BASE in the strip opens Perfect Capita (3 Dec 2026)
+VERSION = '1.4'  # 1.3: one deal database: the page counts every Enabler deal in the Perfect Nations deal database (the blueprint registers, IFC, DFC and INDIGO; bank and fund lending that names no BASE purpose is trade and business finance), from its snapshot, read again after the page loads every 15 minutes, with a link to every deal in the app; the record date is the day of the build, not 29 November (Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all your recommendations").  # 1.2: the lead reads "the ground the BASE standards stand on" (Preeti Sinha, Founder, 5 Dec 2026: reduce any emphasis on seven).  # 1.1: BASE in the strip opens Perfect Capita (3 Dec 2026)
 ASOF = __import__('datetime').date.today().isoformat()  # v1.3: the day of the build (was fixed at 2026-11-29)
 ICON = SVG % ('<path d="M6 40h36"/><path d="M10 40V30h28v10"/><path d="M14 30V22h20v8"/><path d="M18 22v-8h12v8"/>')
 
@@ -82,7 +82,7 @@ def main():
     rows.append('<tr class="st-empty" hidden><td colspan="5">No deal matches that search.</td></tr>')
     rows.append('<tr class="st-lock"><td colspan="5"><div class="st-lockrow"><p><b>Co-Designers</b>All <span data-n>%d</span> '
                 'enabler deals on record, each with its source, and the spreadsheet to download.</p>'
-                '<a class="st-btn is-ink is-gold" href="https://perfectnations.com/membership/">Become a Co-Designer</a>'
+                '<a class="st-btn is-ink is-gold" href="https://app.perfectnations.com/sign-in" target="_blank" rel="noopener">Become a Co-Designer</a>'
                 '</div></td></tr>' % len(deals))
 
     kc = Counter(x['enabler'] for x in deals)
@@ -115,7 +115,7 @@ def main():
     db_en = int(snap['enablers']) if snap else len(deals)
     kpis = ''.join([
         ('<div class="st-kpi"><b data-pn-n="enablers">%s</b><span>Enabler deals in the Perfect Nations deal database</span>'
-         '<a href="%s" target="_blank" rel="noopener">Members open every one in the app</a></div>' % ('{:,}'.format(db_en), site_data.APP)),
+         '<a href="%s" target="_blank" rel="noopener">Co-Designers open every one in the app</a></div>' % ('{:,}'.format(db_en), site_data.APP)),
         '<div class="st-kpi"><b>%d</b><span>investors active in two nations or more</span></div>' % len(league),
         '<div class="st-kpi"><b>%d</b><span>%s, the largest kind</span></div>' % (kc[big], esc(labels[big].lower())),
         '<div class="st-kpi"><b>%d</b><span>kinds of enabler, from governance to digital</span></div>' % len([k for k in kc if k != 'other']),

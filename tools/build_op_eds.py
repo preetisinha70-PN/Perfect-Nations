@@ -53,7 +53,7 @@ INDEX = SITE + '/op-eds/'
 WRITE = 'https://perfectnations.com/contact/?about=op-ed'
 HOTSPOTS = 'https://perfectnations.com/hotspots/'
 SHOWN = 6
-VERSION = '3.1'  # 3.1: the Op-Eds are signed President and CEO, Perfect Nations; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app")
+VERSION = '3.2'  # 3.1: the Op-Eds are signed President and CEO, Perfect Nations; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app")
 
 
 def a(s):
@@ -258,7 +258,7 @@ def you_card():
     return ('<li class="fn-card fn-card--you"><a href="%s">'
             '<p class="fn-c-eye">Co-Designers</p>'
             '<h3 class="fn-c-t">The next Op-Ed could be yours</h3>'
-            '<p class="fn-c-s">Invited Co-Designers write op-eds on how each crisis can be resolved, every figure with its source.</p>'
+            '<p class="fn-c-s">Co-Designers write op-eds on how each crisis can be resolved, every figure with its source.</p>'
             '<span class="fn-c-go">Write an op-ed</span></a></li>' % a(WRITE))
 
 
