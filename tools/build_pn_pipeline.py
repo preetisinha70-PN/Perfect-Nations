@@ -326,6 +326,11 @@ def main():
         return ''.join('<li><span>%s</span><b>%d</b><i style="width:%d%%" aria-hidden="true"></i></li>'
                        % (esc(REGION_NAMES.get(l, l)), n, max(2, round(100.0 * n / top))) for l, n in rows)
     picks = samples(coming)
+    # the sample deals once more as data: tools/build_search_index.py reads them for the search
+    six, slist = {}, []
+    srows = compact(picks, labels, six, slist)
+    page_data = json.dumps({'n': slist, 'k': klab, 'c': srows, 'w': [], 'x': []},
+                           ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
     wn = {w['nation'] for w in wall}
     cn = {x['nation'] for x in coming}
     kpis = ''.join([
@@ -344,7 +349,7 @@ def main():
                 {'nav': nav('pipeline'), 'icon': ICON, 'kpis': kpis, 'tabs': tabs,
                  'n-coming': str(len(coming)), 'n-cnat': str(len(cn)), 'n-sov': str(sov),
                  'regions': bars(regions.most_common()), 'products': bars(cc_rows(cc, order, labels)),
-                 'n-week': WORDS[len(picks)], 'week': ''.join(sample_row(x, labels) for x in picks)}, 'pn-pipeline')
+                 'n-week': WORDS[len(picks)], 'data': page_data, 'week': ''.join(sample_row(x, labels) for x in picks)}, 'pn-pipeline')
     with open(os.path.join(ROOT, 'pages', 'pipeline.html'), 'w', encoding='utf-8') as f:
         f.write(page)
     print('pages/pipeline.html v%s: %d coming to market (%d by sovereigns) in %d nations, %d bonds falling due in %d nations, '
