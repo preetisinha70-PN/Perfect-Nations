@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
 import site_data  # noqa: E402
 import live_deals  # noqa: E402
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked or watch-list source)
 from build_standards import esc, plain, SVG, LIMIT  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
 
@@ -53,7 +54,7 @@ def main():
         byt = ' &#183; '.join(esc(b) for b in by[:3]) + (' +%d' % (len(by) - 3) if len(by) > 3 else '')
         detail = str(x['detail'])
         detail = detail if len(detail) <= 96 else detail[:93].rsplit(' ', 1)[0] + '...'
-        name = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(x['url']), esc(x['deal']))) if x['url'] else esc(x['deal'])
+        name = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(x['url']), esc(x['deal']))) if x['url'] and not TS.blocked(x['url']) else esc(x['deal'])
         when = di.when((int(x['date'][:4]), int(x['date'][5:7]))) if x['date'] else ''
         rec.append([nat_ix[x['nation']], x['enabler'], esc(when), name, esc(detail), esc(x['amount']), 1 if x['money'] else 0,
                     esc(x['status']), byt, fold(' '.join([x['name_of_nation'], x['deal']] + by))])
