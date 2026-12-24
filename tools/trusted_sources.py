@@ -9,6 +9,7 @@ data/trusted-sources.json and data/blocked-sources.json; the database keeps the 
     trusted('https://www.afdb.org/en/news/...')   # True
     trusted('https://www.thevaluechainng.com/...')   # False
 """
+import html
 import json
 from pathlib import Path
 from urllib.parse import urlparse
@@ -30,7 +31,9 @@ LABELS = tuple(_T.get('labels', ['gov', 'gob', 'gouv']))
 EXCLUDE = tuple(_T.get('exclude_country_domains', {}).keys())
 BLOCKED = tuple(sorted({d.lower() for g in _B.get('groups', []) for d in g.get('domains', {})}))
 # Found on public malware and phishing lists, 19 Dec 2026 (private.domain_checks): never linked until cleared.
-WATCH = ('ecseonline.com', 'fsdafrica.org', 's3-eu-west-1.amazonaws.com', 'microinvest.md')
+WATCH = ('ecseonline.com', 'fsdafrica.org', 's3-eu-west-1.amazonaws.com', 'microinvest.md',
+         # 24 Dec 2026: on a public phishing or malware list that day (perhaps false alarms); unlinked until checked
+         'pratham.org', 'seedsindia.org', 'assnat.cm')
 
 
 def host(url):
@@ -105,6 +108,31 @@ def scrub_note(d):
     if isinstance(d.get('body'), list):
         d['body'] = [scrub(x, names) for x in d['body']]
     return d
+
+
+_A = re.compile(r'<a\b([^>]*?)\bhref=(\\?")(https?://[^"\\]+)\\?"([^>]*)>(.*?)(<\\?/a>)', re.S)
+
+
+def unlink(page):
+    """24 Dec 2026 (Preeti Sinha, President and CEO: "Yes" to removing every link to a blocked source). Takes the link
+    off every blocked source in a built page and keeps the words. Beside a Deal Note, the outside link goes entirely:
+    the Deal Note carries the deal."""
+    def one(m):
+        if not blocked(html.unescape(m.group(3))):
+            return m.group(0)
+        if re.search(r'class=\\?"(?:bpx|pnnw)-ext\b', m.group(1) + m.group(4)):
+            return ''
+        rest = re.sub(r'\s*\b(?:target|rel|title|aria-label)=(\\?").*?\1', '', m.group(1) + m.group(4)).strip()
+        return '<a%s>%s%s' % (' ' + rest if rest else '', m.group(5), m.group(6))
+    page = _A.sub(one, page)
+    return re.sub(r'(<p class="pnnw-s">[^<]*?)\s*(?:&#183;|\u00b7)\s*</p>', r'\1</p>', page)
+
+
+def held_js(text):
+    """The blocked domains a nation's own file links to, for the page script that draws links while a page is open
+    (tools/nation/script.js). Only those: a page never carries the whole blocked list, which scanners could misread."""
+    hosts = {host(u) for u in re.findall(r'https?://[^"\\\s]+', text)}
+    return json.dumps(sorted(d for d in set(BLOCKED + WATCH) if any(_under(h, d) for h in hosts)), separators=(',', ':'))
 
 
 def js_list():

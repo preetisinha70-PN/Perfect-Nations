@@ -28,6 +28,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked source)
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent / 'funders'
@@ -384,6 +386,7 @@ Bonds, week of 28 Dec 2026); Who it serves carries the newer Climate Bonds (H1 2
     bad = [(i, c) for i, c in enumerate(page) if ord(c) > 126]
     if bad:
         sys.exit('non-ASCII characters in the page: %r' % [(i, page[max(0, i - 30):i + 5]) for i, _ in bad[:5]])
+    page = TS.unlink(page)
     (PAGES / 'for-funders.html').write_text(page, encoding='utf-8')
     print('pages/for-funders.html: %d characters, %d Solutions in the pipeline, %d Matches'
           % (len(page), pipe['count']['lines'], len(doc['match']['items'])))

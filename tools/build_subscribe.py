@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked source)
 PART = ROOT / 'pages' / 'subscribe.html'
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -57,6 +59,7 @@ def main():
             day(up), (', ' + a(tk['edition'])) if tk.get('edition') else ''), inline=True)
     if any(ord(c) > 126 for c in page):
         sys.exit('non-ASCII character in pages/subscribe.html')
+    page = TS.unlink(page)
     PART.write_text(page, encoding='utf-8')
     print('pages/subscribe.html: %d deals written in' % len(items))
 
