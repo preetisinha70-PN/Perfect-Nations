@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "about": "Pages served live on perfectnations.com by the Perfect Nations Live Pages plugin. Each key is the id of the page's root element; the plugin serves the file in place of any pasted Custom HTML widget that contains that id. A key written as root@post-slug applies on that one post only, and is used before the plain root (plugin 1.1 or later). 'redirects' lists same-site paths answered with a 301 (plugin 1.1 or later). A change merged into main appears on the site within about ten minutes.",
   "pages": {
     "pn-hd": {
@@ -3069,6 +3069,34 @@
       "title": "Perfect Netherlands · Perfect Nations Design Studio (root pn-dr-netherlands): the capital already committed (13 lines), the Living Line (7 standards, priced), the asset ledger (47 lines) and the PN Pipeline (8 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-netherlands.sealed.json, members set dr-netherlands). Built by tools/build_data_room.py from data/netherlands.json and the locked private input (data/vault/private/netherlands.json.enc).",
       "url": "https://perfectnations.com/blueprints/netherlands/data-room/",
       "virtual": true
+    },
+    "pn-dr-new-zealand": {
+      "file": "pages/data-room-new-zealand.html",
+      "version": "1.10",
+      "title": "Perfect New Zealand · Perfect Nations Design Studio (root pn-dr-new-zealand): the capital already committed (5 lines), the Living Line (7 standards, priced), the asset ledger (51 lines) and the PN Pipeline (4 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-new-zealand.sealed.json, members set dr-new-zealand). Built by tools/build_data_room.py from data/new-zealand.json and the locked private input (data/vault/private/new-zealand.json.enc).",
+      "url": "https://perfectnations.com/blueprints/new-zealand/data-room/",
+      "virtual": true
+    },
+    "pn-dr-nicaragua": {
+      "file": "pages/data-room-nicaragua.html",
+      "version": "1.10",
+      "title": "Perfect Nicaragua · Perfect Nations Design Studio (root pn-dr-nicaragua): the capital already committed (3 lines), the Living Line (7 standards, priced), the asset ledger (51 lines) and the PN Pipeline (3 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-nicaragua.sealed.json, members set dr-nicaragua). Built by tools/build_data_room.py from data/nicaragua.json and the locked private input (data/vault/private/nicaragua.json.enc).",
+      "url": "https://perfectnations.com/blueprints/nicaragua/data-room/",
+      "virtual": true
+    },
+    "pn-dr-niger": {
+      "file": "pages/data-room-niger.html",
+      "version": "1.10",
+      "title": "Perfect Niger · Perfect Nations Design Studio (root pn-dr-niger): the capital already committed (19 lines), the Living Line (7 standards, priced), the asset ledger (50 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-niger.sealed.json, members set dr-niger). Built by tools/build_data_room.py from data/niger.json and the locked private input (data/vault/private/niger.json.enc).",
+      "url": "https://perfectnations.com/blueprints/niger/data-room/",
+      "virtual": true
+    },
+    "pn-dr-nigeria": {
+      "file": "pages/data-room-nigeria.html",
+      "version": "1.10",
+      "title": "Perfect Nigeria · Perfect Nations Design Studio (root pn-dr-nigeria): the capital already committed (38 lines), the Living Line (7 standards, priced), the asset ledger (50 lines) and the PN Pipeline (28 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-nigeria.sealed.json, members set dr-nigeria). Built by tools/build_data_room.py from data/nigeria.json and the locked private input (data/vault/private/nigeria.json.enc).",
+      "url": "https://perfectnations.com/blueprints/nigeria/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -4985,6 +5013,66 @@
         6
       ],
       "about": "The whole of Perfect Netherlands. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-new-zealand": {
+      "file": "data/vault/dr-new-zealand.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect New Zealand. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-nicaragua": {
+      "file": "data/vault/dr-nicaragua.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Nicaragua. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-niger": {
+      "file": "data/vault/dr-niger.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Niger. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-nigeria": {
+      "file": "data/vault/dr-nigeria.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Nigeria. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
