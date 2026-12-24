@@ -30,10 +30,13 @@ DOMAINS = tuple(sorted({d.lower() for d in _T.get('domains', [])}))
 LABELS = tuple(_T.get('labels', ['gov', 'gob', 'gouv']))
 EXCLUDE = tuple(_T.get('exclude_country_domains', {}).keys())
 BLOCKED = tuple(sorted({d.lower() for g in _B.get('groups', []) for d in g.get('domains', {})}))
+# Private leads only (24 Dec 2026, Preeti Sinha: "Unblock the 4 private sites"): read to find a deal, never cited or linked.
+LEADS = tuple(sorted(d.lower() for d in _B.get('leads_only', {}).get('domains', {})))
 # Found on public malware and phishing lists, 19 Dec 2026 (private.domain_checks): never linked until cleared.
 WATCH = ('ecseonline.com', 'fsdafrica.org', 's3-eu-west-1.amazonaws.com', 'microinvest.md',
          # 24 Dec 2026: on a public phishing or malware list that day (perhaps false alarms); unlinked until checked
-         'pratham.org', 'seedsindia.org', 'assnat.cm')
+         # (pratham.org, Pratham's own site, came off the same day at the President and CEO's word)
+         'seedsindia.org', 'assnat.cm')
 
 
 def host(url):
@@ -47,7 +50,7 @@ def _under(h, d):
 
 def blocked(url):
     h = host(url)
-    return bool(h) and any(_under(h, d) for d in BLOCKED + WATCH)
+    return bool(h) and any(_under(h, d) for d in BLOCKED + LEADS + WATCH)
 
 
 def trusted(url):
@@ -132,12 +135,12 @@ def held_js(text):
     """The blocked domains a nation's own file links to, for the page script that draws links while a page is open
     (tools/nation/script.js). Only those: a page never carries the whole blocked list, which scanners could misread."""
     hosts = {host(u) for u in re.findall(r'https?://[^"\\\s]+', text)}
-    return json.dumps(sorted(d for d in set(BLOCKED + WATCH) if any(_under(h, d) for h in hosts)), separators=(',', ':'))
+    return json.dumps(sorted(d for d in set(BLOCKED + LEADS + WATCH) if any(_under(h, d) for h in hosts)), separators=(',', ':'))
 
 
 def js_list():
     """The rule as the page script reads it (one JSON object)."""
-    return json.dumps({'d': list(DOMAINS), 'l': list(LABELS), 'x': list(EXCLUDE), 'b': list(BLOCKED + WATCH)},
+    return json.dumps({'d': list(DOMAINS), 'l': list(LABELS), 'x': list(EXCLUDE), 'b': list(BLOCKED + LEADS + WATCH)},
                       separators=(',', ':'))
 
 

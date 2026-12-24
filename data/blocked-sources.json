@@ -1,7 +1,7 @@
 {
- "about": "Sources that Perfect Nations never uses: not as a Deal Note source, not named or linked in State of Nations, the app or any page. Decided by Preeti Sinha, President and CEO, 18 December 2026: \"remove lesser know sites and any suspicious sites like Hurriyet news ... especially be careful of iran, lebanon Palestine and any nations under war or considered rogue nations\". Each entry is a domain; its subdomains are blocked too. The newsletter also cites only trusted sources (TRUSTED in tools/build_newsletter.py): a deal with no trusted source does not run in it. Updated by Preeti Sinha, 19 December 2026: \"we remove all news and media banned by US govt. However some of the third party aggregated sources should be ok\": every news or media site banned by the US government is blocked, and eight aggregators are released (see \"released\").",
- "version": "1.1",
- "updated": "2026-12-19",
+ "about": "Sources that Perfect Nations never uses: not as a Deal Note source, not named or linked in State of Nations, the app or any page. Decided by Preeti Sinha, President and CEO, 18 December 2026: \"remove lesser know sites and any suspicious sites like Hurriyet news ... especially be careful of iran, lebanon Palestine and any nations under war or considered rogue nations\". Each entry is a domain; its subdomains are blocked too. The newsletter also cites only trusted sources (TRUSTED in tools/build_newsletter.py): a deal with no trusted source does not run in it. Updated by Preeti Sinha, 19 December 2026: \"we remove all news and media banned by US govt. However some of the third party aggregated sources should be ok\": every news or media site banned by the US government is blocked, and eight aggregators are released (see \"released\"). Updated by Preeti Sinha, 24 December 2026: \"Unblock the 4 private sites and pratham. Keep all sanctioned and seized sites blocked\": four news sites are private leads only (see \"leads_only\").",
+ "version": "1.2",
+ "updated": "2026-12-24",
  "groups": [
   {
    "id": "designated",
@@ -253,7 +253,6 @@
     "europawire.eu": "press-release reposter",
     "chemxplore.com": "lesser known",
     "leguide.ma": "lesser known",
-    "indianinfrastructure.com": "lesser known",
     "thevaluechainng.com": "lesser known",
     "energetica-india.net": "lesser known",
     "africanmanager.com": "lesser known",
@@ -261,7 +260,6 @@
     "caribbeannewsglobal.com": "lesser known",
     "jamaica-homes.com": "lesser known",
     "moneytimes.com.br": "lesser known",
-    "sikafinance.com": "lesser known",
     "africa24tv.com": "lesser known",
     "24newshd.tv": "lesser known",
     "verangola.net": "lesser known",
@@ -300,9 +298,6 @@
     "tavulinews.com.sb": "lesser known",
     "eagle.co.ug": "lesser known",
     "dhnet.be": "lesser known",
-    "capitalethiopia.com": "lesser known",
-    "ecofinagency.com": "lesser known",
-    "agenceecofin.com": "lesser known",
     "heraldonline.co.zw": "state-owned (Zimbabwe)",
     "chinadailyhk.com": "state-run (China Daily)",
     "kt.kz": "state-run (Kazakhstan)"
@@ -337,6 +332,16 @@
    "tradingview.com": "TradingView: market data site carrying wire and press-release feeds",
    "miragenews.com": "Mirage News: republishes institutions' own press releases",
    "africa.com": "Africa.com: pan-African news and business portal"
+  }
+ },
+ "leads_only": {
+  "note": "Private leads only, from 24 December 2026. The Correspondent may read these sites to find a deal, then finds the institution's own release. They are never cited, named or linked, on the site, in State of Nations or in the app: tools/trusted_sources.py keeps their links off every page.",
+  "domains": {
+   "ecofinagency.com": "Ecofin Agency: African business news, in English",
+   "agenceecofin.com": "Agence Ecofin: African business news, in French",
+   "capitalethiopia.com": "Capital Ethiopia: weekly business newspaper, Addis Ababa",
+   "sikafinance.com": "Sikafinance: financial news of the West African market",
+   "indianinfrastructure.com": "Indian Infrastructure: infrastructure trade magazine"
   }
  }
 }
