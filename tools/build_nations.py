@@ -2522,7 +2522,18 @@ def main():
     ap.add_argument('--solutions', default=str(DATA / 'solutions-by-nation.json'))
     ap.add_argument('--son', default=str(DATA / 'state-of-nations.json'))
     ap.add_argument('--manifest', action='store_true', help='raise every built pn-bp-<slug> to this version in pages/manifest.json')
+    ap.add_argument('--no-snapshot', action='store_true',
+                    help='build without the deal database snapshot; the "More deals" line is then left out')
     args = ap.parse_args()
+    # 24 Dec 2026: pages built where the branch site-data had not been fetched lost their "More deals" line without a
+    # word. The builder now fetches the snapshot itself, and stops before it writes any page if it cannot be read.
+    if not args.no_snapshot:
+        sys.path.insert(0, str(HERE.parent))
+        import site_data
+        site_data.fetch()
+        if not (site_data.load('nations') or {}).get('n'):
+            sys.exit('stopped, no page written: the deal database snapshot (branch site-data, site/nations.json) cannot be '
+                     'read, so the "More deals" line would be lost. Check the connection to GitHub and run it again.')
     slugs = args.slugs or open_slugs()
     sbn = json.loads(Path(args.solutions).read_text(encoding='utf-8')) if Path(args.solutions).exists() else None
     son = json.loads(Path(args.son).read_text(encoding='utf-8')) if Path(args.son).exists() else None
