@@ -18,7 +18,7 @@ const MODEL = Deno.env.get("PN_AI_WRITER") ?? "claude-sonnet-5-5";
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 // The fixed words of a nation page (the same list as in src/app/nation/[slug].tsx and src/components/Quiz.tsx).
 const LABELS = ["Follow", "Following", "followers", "Latest deals", "In the news", "From the community", "Write a post about", "Open the blueprint",
-  "Furthest from reach", "Coming up", "No deals on the wire for this nation yet.", "No posts yet. Start the conversation.", "Deal room", "Every deal",
+  "Furthest from reach", "Coming up", "No deals on the wire for this nation yet.", "No posts yet. Start the conversation.", "Deal room", "Every deal", "follower", "More languages",
   "Tell me about my nation\u2019s asset", "You are right.", "Not this time.", "See the source", "Be the first to answer", "Tap your answer", "Answers",
   "Add a comment", "Tell us more about this asset"];
 const CORS = {
@@ -88,10 +88,20 @@ async function store(part: { t: string; k: string }[], lang: string, name: strin
   return { rows, ...r };
 }
 
+// Every language of the nation pages with its English name: the one a page opens in and the nation's other national
+// languages (more_langs, 24 Dec 2026).
+async function languages(): Promise<Map<string, string>> {
+  const { data } = await sb.from("nation_languages").select("lang, lang_en, more_langs");
+  const out = new Map<string, string>();
+  const rows = (data as { lang: string; lang_en: string; more_langs: { lang: string; en: string }[] | null }[] | null) ?? [];
+  rows.forEach((x) => (x.more_langs ?? []).forEach((m) => out.set(m.lang, m.en)));
+  rows.forEach((x) => out.set(x.lang, x.lang_en));
+  return out;
+}
+
 // Ready the headings of every nation page, and make again every line marked for it (an empty translation).
 async function warm() {
-  const { data: nl } = await sb.from("nation_languages").select("lang, lang_en").neq("lang", "en");
-  const langs = [...new Map(((nl as { lang: string; lang_en: string }[] | null) ?? []).map((x) => [x.lang, x.lang_en]))];
+  const langs = [...(await languages())].filter(([lang]) => lang !== "en");
   const jobs: { lang: string; name: string; part: { t: string; k: string }[] }[] = [];
   await Promise.all(langs.map(async ([lang, name]) => {
     const { data } = await sb.from("translation_cache").select("key, source, translated").eq("lang", lang).limit(1000);
@@ -142,8 +152,7 @@ Deno.serve(async (req) => {
   const missing = texts.map((t, i) => ({ t, k: keys[i] })).filter((x, i) => x.t.trim() && !have.has(keys[i]));
   const uniq = [...new Map(missing.map((x) => [x.k, x])).values()];
   if (uniq.length && member) {
-    const { data: nl } = await sb.from("nation_languages").select("lang_en").eq("lang", lang).limit(1);
-    const name = lang === "en" ? "English" : (nl?.[0]?.lang_en ?? lang);
+    const name = lang === "en" ? "English" : ((await languages()).get(lang) ?? lang);
     const parts: { t: string; k: string }[][] = [];
     for (let i = 0; i < uniq.length; i += 20) parts.push(uniq.slice(i, i + 20));
     await Promise.all(parts.map(async (part) => {

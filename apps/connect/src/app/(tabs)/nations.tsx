@@ -5,7 +5,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { C, F, NO_OUTLINE } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { nations } from '../../lib/data';
+import { nations, pageLangs } from '../../lib/data';
 import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage } from '../../lib/types';
 import { Btn, Flag, Loading } from '../../components/ui';
@@ -99,7 +99,7 @@ export default function Nations() {
             <Flag iso2={l?.iso2} size={38} />
             <View style={{ flex: 1 }}>
               <Text style={st.name}>{n.name}</Text>
-              <Text style={st.sub} numberOfLines={1}>{[n.region ? n.region[0].toUpperCase() + n.region.slice(1) : null, l && l.lang !== 'en' ? l.lang_native : null].filter(Boolean).join(' · ')}</Text>
+              <Text style={st.sub} numberOfLines={1}>{[n.region ? n.region[0].toUpperCase() + n.region.slice(1) : null, pageLangs(l).slice(0, 4).map((x) => x.native).join(', ') || null].filter(Boolean).join(' · ')}</Text>
             </View>
             <Btn small kind={on ? 'earth' : 'line'} label={on ? 'Following' : 'Follow'} onPress={() => toggle(n.slug)} />
           </Pressable>
