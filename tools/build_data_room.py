@@ -65,6 +65,11 @@ def key_of(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
+def src(url):
+    """The address a line carries into the page data and its CSV download; empty for a blocked or watch-list source."""
+    return '' if not url or TS.blocked(url) else url
+
+
 def link(url, text, cls=''):
     if url and str(url).startswith('#'):
         return '<a%s href="%s">%s</a>' % (' class="%s"' % cls if cls else '', esc(url), esc(text))
@@ -92,7 +97,7 @@ def capital(d):
         name = '<span class="st-dn">%s</span><span class="st-sm">%s</span>' % (link(x.get('url'), x['name']), esc(x.get('detail', '')))
         amt = '<span class="st-amt%s">%s</span>' % ('' if x.get('money') else ' is-plain', esc(x.get('amount', '')))
         rows.append([x.get('cat') or 'govt', name, amt, '<span class="st-stat">%s</span>' % esc(x.get('status', '')),
-                     '<span class="st-by">%s</span>' % who(x.get('by')), x.get('url') or ''])
+                     '<span class="st-by">%s</span>' % who(x.get('by')), src(x.get('url'))])
     return rows
 
 
@@ -108,7 +113,7 @@ def living_line(d, private):
         c1 = '<span class="st-dn">%s</span><span class="st-sm">%s</span>' % (esc(s), esc(x.get('note', '')))
         c2 = ('<span class="st-cov"><span class="st-trk"><i style="width:%.1f%%"></i></span><b>%s</b></span>%s'
               % (v, esc(x.get('display', '')), link(x.get('url'), x.get('source', ''), 'st-src')))
-        free.append([s, c1, c2, None, None, x.get('url') or ''])
+        free.append([s, c1, c2, None, None, src(x.get('url'))])
         r = cost.get(s)
         if r and r[1] is not None:
             c3 = '<span class="dr-fig">%s</span><span class="st-sm">a person a year</span>%s' % (usd(r[1], 2), link(r[4], r[3], 'st-src'))
@@ -119,7 +124,7 @@ def living_line(d, private):
             c4 = '<span class="st-sm">With livelihood</span>'
         else:
             c3 = c4 = '<span class="st-sm">Not yet priced</span>'
-        full.append([s, c1, c2, c3, c4, (r[4] if r else '') or x.get('url') or ''])
+        full.append([s, c1, c2, c3, c4, src((r[4] if r else '') or x.get('url'))])
     ll = private.get('living_line') or {}
     sumd = None
     if ll.get('perfect_capita'):
@@ -157,7 +162,7 @@ def pipeline(name):
             c2 = '<span class="st-amt%s">%s</span>' % ('' if x['money'] else ' is-plain', esc(x['amount']))
             c3 = '<span class="st-stat">%s</span><span class="st-sm">%s</span>' % (esc(x['status']), esc(when))
             c4 = '<span class="st-kind">%s</span><span class="st-by">%s</span>' % (esc(labels[x['product']]), who(x['by'], 2))
-            rows.append([f, c1, c2, c3, c4, x['url'] or ''])
+            rows.append([f, c1, c2, c3, c4, src(x['url'])])
 
     def span(xs):
         ys = sorted({x['date'][:4] for x in xs if x['date']})
@@ -192,10 +197,11 @@ def ratings(d):
         when = '%d %s %s' % (int(dd), di.MONTHS[int(m) - 1], y) if dd else ''
         o = (x.get('outlook') or '').strip()
         cards.append('<li><p class="dr-rt__a">%s</p><p class="dr-rt__r"><b>%s</b>%s</p><p class="dr-rt__d">%s</p>'
-                     '<a class="dr-rt__s" href="%s" target="_blank" rel="noopener" title="%s">Source</a></li>'
+                     '%s</li>'
                      % (esc(x['agency']), esc(x['rating']),
                         ('<em>%s %s<span class="dr-rt__o"> outlook</span></em>' % (OUTLOOK.get(o.lower(), ''), esc(o))) if o else '',
-                        esc(' \u00b7 '.join(v for v in [x.get('action') or '', when] if v)), esc(x['url']), esc(x.get('source') or '')))
+                        esc(' \u00b7 '.join(v for v in [x.get('action') or '', when] if v)), '<a class="dr-rt__s" href="%s" target="_blank" rel="noopener" title="%s">Source</a>' % (esc(x['url']), esc(x.get('source') or ''))
+                        if src(x['url']) else '<p class="dr-rt__d">%s</p>' % esc(x.get('source') or '')))
     if not cards:
         return ''
     return ('<div class="dr-rt" aria-labelledby="dr-rt-h"><p class="dr-rt__h" id="dr-rt-h">Sovereign credit ratings</p>'

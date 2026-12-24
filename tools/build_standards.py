@@ -23,6 +23,7 @@ import deals_index  # noqa: E402  (the shared funder names)
 import concepts as CONCEPTS  # noqa: E402  (the Concepts Perfect Nations proposes, tools/concepts.py)
 import site_data  # noqa: E402  (v1.10: the one deal database)
 import live_deals  # noqa: E402
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked or watch-list source)
 VERSION = '1.11'  # 1.10: one deal database: the page counts every deal of the standard in the Perfect Nations deal database (the blueprint registers, IFC, DFC and INDIGO), built from its snapshot and read again from it after the page loads, every 15 minutes, and opens them in the app for members; the deals listed on the page stay those of the blueprints (Preeti Sinha, President and CEO, 17 Dec 2026: "Go ahead with all your recommendations").  # 1.9: SI innovations in place of AI innovations (Preeti Sinha, Founder and Chief Designer, 11 Dec 2026: "Use SI everywhere instead of AI only leave AI where needed for fundraising under AI grants").  # 1.8: the close reads Contact Perfect Nations, in place of Request a Nation Briefing (Preeti Sinha, Founder, 10 Dec 2026: "Yes please change those to contact perfect nations")  # 1.7: the eyebrow reads BASE, with no number (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 1.6: 1.6: only finance instruments are Solutions; the rest are AI innovations, robotics, innovations and innovative enterprises, in a band named What works (Preeti Sinha, Founder, 5 Dec 2026)  # 1.5: BASE in the strip opens Perfect Capita, one page with BASE (3 Dec 2026)  # 1.4: Read the Perfect Nations(R) Wire (3 Dec 2026)  # 1.3: one line under the proven Solutions links to the Perfect Nations Concepts for the standard; the close no longer offers the designed Solutions in the Investor Portal (Preeti Sinha, 30 Nov 2026). 1.2: BASE, with SDG tags and Enablers (29 Nov 2026). 1.1: 1.1: Energy counts by purpose and labels by fuel (Preeti Sinha, 29 Nov 2026)
 LIMIT = 12
 STANDARDS = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihood']
@@ -397,6 +398,7 @@ def build(slug):
     if not first or first.group(1) != 'pn-std-%s' % slug:
         sys.exit('the first pn- id must be pn-std-%s' % slug)
     out = os.path.join(ROOT, 'pages', 'standard-%s.html' % slug)
+    page = TS.unlink(page)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
     print('pages/standard-%s.html v%s: %d Solutions, %d deals in %d nations, %d investors, %d nations ranked, '
