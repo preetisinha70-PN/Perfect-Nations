@@ -99,6 +99,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked source)
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools' / 'nation'
 VERSION = '15.9'  # 15.9: the BASE standards, never seven: "Every BASE standard, with its source" in place of "All seven, with their sources", and the mandate caption "Every BASE standard, every gap closed" (Preeti Sinha, Founder, 5 Dec 2026: "I want to call the standards BASE standards and reduce any emphasis on 7 or seven standards").  # 15.8: 15.8: a Newswire headline in another language shows in English, with the original under it (Preeti Sinha, Founder, 3 Dec 2026)  # 15.7: 03 Perfect Capita, the seven stars, in place of 03 Solutions (Assets. Capital. Perfect Capita.), with BASE, the Basic Standards for Everyone (Preeti Sinha, Founder, 3 Dec 2026: "Anything called solutions as the page should now be called perfect capita")  # 15.6: The Perfect Nations(R) Wire . <Nation> in place of The <Nation> Newswire (Preeti Sinha, Founder, 3 Dec 2026: 'Everywhere call tge wire or newswire or capital wire or solutions wire as the Perfect Nations (R) Wire')  # 15.5: What we do: "Perfect Nations is a development finance platform." (Preeti Sinha, Founder, 2 Dec 2026: "development finance platform across, like PitchBook")
 # 15.4: Perfect Nations Intelligence: the seal of the logo in place of the Nation Steward card; the Newswire carries each deal's Deal Note and marks every outside link External article (Preeti Sinha, Founder, 30 Nov 2026)  # The close in two rows: the Studio and Write to us; then the previous and next nations and All 195 nations (Preeti Sinha, Founder, 24 Nov 2026)
@@ -2414,7 +2416,7 @@ def build(slug, sbn, son, today):
     globe_cfg = {'root': rid, 'lat': gl['lat'], 'lng': gl['lng'], 'outline': gl['outline'], 'tex': EARTH}
     globe = (HERE / 'globe.js').read_text(encoding='utf-8').replace('/*pn:globe-cfg*/', 'var CFG = %s;' % js_str(globe_cfg))
     cfg = {'root': rid, 'slug': slug, 'name': d['nation'], 'nameIn': the_name(d['nation']), 'colours': COLOURS}
-    script = (HERE / 'script.js').read_text(encoding='utf-8').replace('/*pn:cfg*/', 'var CFG = %s;' % js_str(cfg))
+    script = (HERE / 'script.js').read_text(encoding='utf-8').replace('/*pn:cfg*/', 'var CFG = %s;' % js_str(cfg)).replace('/*pn:held*/[]', TS.held_js(json.dumps(d)))
     if slug in FORMAL:
         page = build_formal(slug, d, p, rid, css, globe, script, today, son)
         return _finish(slug, rid, page)
@@ -2512,6 +2514,7 @@ def _finish(slug, rid, page):
     bad = [(i, c) for i, c in enumerate(page) if ord(c) > 126]
     if bad:
         sys.exit('%s: non-ASCII characters in the page: %r' % (slug, bad[:5]))
+    page = TS.unlink(page)  # 24 Dec 2026: no link to a blocked source
     (PAGES / ('blueprint-%s.html' % slug)).write_text(page, encoding='utf-8')
     return len(page)
 

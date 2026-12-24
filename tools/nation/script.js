@@ -54,7 +54,10 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function T(v) { return typeof v === 'string' ? v : ''; }
   function okUrl(u) { return typeof u === 'string' && /^https:\/\/[^\s'"()<>\\]+$/.test(u); }
-  function link(a, u) { a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  /* 24 Dec 2026: a source on the blocked list (tools/trusted_sources.py) is never linked; its words stay */
+  var HELD = /*pn:held*/[];
+  function held(u) { var h = (String(u).split('/')[2] || '').toLowerCase().split(':')[0]; return HELD.some(function (d) { return h === d || h.slice(-d.length - 1) === '.' + d; }); }
+  function link(a, u) { if (held(u)) return a; a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
   function num(v) { return typeof v === 'number' && isFinite(v) && v >= 0 && v <= 100; }
   function fmt(v) { return String(Math.round(v * 10) / 10); }
   function lab(n) { return n === 'Livelihoods' ? 'Livelihood' : n; }
@@ -356,7 +359,7 @@
       var an = +w.dn_an > 0 ? +w.dn_an : 0; /* State of Nations v12.0: an item that opens a Perfect Nations Analysis */
       a = el('a'); a.href = SON_URL + (an ? '#analysis-' + an : '#deal-' + pad(n)); a.appendChild(titleB(w.dn_title, w.dn_figure)); li.appendChild(a);
       li.appendChild(el('span', 'bpx-src', ''));
-      x.appendChild(el('b', 'bpx-dn', an ? 'Analysis No. ' + an : 'Deal Note No. ' + pad(n))); x.appendChild(extA(w));
+      x.appendChild(el('b', 'bpx-dn', an ? 'Analysis No. ' + an : 'Deal Note No. ' + pad(n))); if (!held(w.url)) x.appendChild(extA(w));
     } else {
       /* v15.8 (Preeti Sinha, Founder, 3 Dec 2026): a headline in another language shows in English, the original under it */
       a = link(el('a'), w.url); a.appendChild(T(w.title_en) ? titleB(w.title_en, w.highlight_en || '') : titleB(w.title, w.highlight)); li.appendChild(a);

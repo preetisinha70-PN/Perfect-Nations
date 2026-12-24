@@ -35,6 +35,7 @@ from collections import Counter, OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deals_index as di  # noqa: E402
+import trusted_sources as TS  # noqa: E402
 import build_pn_pipeline as BP  # noqa: E402
 from build_standards import esc, SVG  # noqa: E402
 from build_league import base_parts, fill  # noqa: E402
@@ -67,7 +68,7 @@ def key_of(s):
 def link(url, text, cls=''):
     if url and str(url).startswith('#'):
         return '<a%s href="%s">%s</a>' % (' class="%s"' % cls if cls else '', esc(url), esc(text))
-    if url and str(url).startswith('https://'):
+    if url and str(url).startswith('https://') and not TS.blocked(url):
         return '<a%s href="%s" target="_blank" rel="noopener">%s</a>' % (' class="%s"' % cls if cls else '', esc(url), esc(text))
     return esc(text)
 

@@ -21,6 +21,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked source)
 PAGES = ROOT / 'pages'
 DATA = ROOT / 'data'
 SITE = 'https://perfectnations.com'
@@ -277,6 +279,7 @@ def write_newswire():
         ed = '<time data-k="edition" datetime="%s">Updated %s%s</time>' % (
             up, day(up), (', ' + ascii_html(tk['edition'])) if tk.get('edition') else '')
         code = put(code, 'WIRE-EDITION', ed, inline=True)
+    code = TS.unlink(code)
     part.write_text(code, encoding='utf-8')
     return len(items)
 
@@ -505,6 +508,7 @@ v10.1: Gold line in place of the painted botanical seams (the Steward-General, 9
         sys.exit('non-ASCII characters in a part: %r' % bad[:5])
     if re.search(r'(?:class|id)="[^"]*laurel', page, re.I):
         sys.exit('a class or id contains "laurel" (the header replaces such drawings with the cup mark)')
+    page = TS.unlink(page)
     (PAGES / 'home.html').write_text(page, encoding='utf-8')
     print('pages/home.html', len(page), 'characters,', len(ORDER), 'items')
 

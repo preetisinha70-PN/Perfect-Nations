@@ -35,6 +35,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked source)
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools'
 VERSION = '8.3'  # 8.3: the Letters are signed President and CEO, Perfect Nations; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app")
 TEMPLATE = PAGES / 'letter-dear-kenya.html'
@@ -180,6 +182,7 @@ def build(slug, w, man, today):
               ' &middot; '.join(src), ent(bp), ent(bp), text(name)))
     out = out.encode('ascii', 'xmlcharrefreplace').decode('ascii')  # the pages are plain ASCII, as the checks require
     f = PAGES / ('letter-dear-%s.html' % slug)
+    out = TS.unlink(out)
     f.write_text(out, encoding='utf-8')
     return f, root, name
 
