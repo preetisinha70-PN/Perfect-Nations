@@ -124,7 +124,9 @@ export type Nation = {
   gap_text: string | null;
   population: number | null;
 };
-export type NationLanguage = { nation_slug: string; iso2: string; lang: string; lang_en: string; lang_native: string };
+export type NationLanguage = { nation_slug: string; iso2: string; lang: string; lang_en: string; lang_native: string;
+  // 24 Dec 2026: the name shown when it differs (Flemish for Belgium), and the nation's other national languages.
+  label_en?: string | null; label_native?: string | null; more_langs?: { lang: string; en: string; native: string; label?: string }[] | null };
 
 export type Said = {
   id: string | number;

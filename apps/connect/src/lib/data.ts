@@ -99,6 +99,16 @@ export async function nations() {
   return nationsCache;
 }
 
+// The languages of a nation's page besides English: the one it opens in, then its other national languages, most widely
+// used first (24 Dec 2026). label is what a button reads: "Vlaams (Flemish)".
+export type PageLang = { lang: string; en: string; native: string; label: string };
+export function pageLangs(l?: NationLanguage | null): PageLang[] {
+  if (!l) return [];
+  const one = (lang: string, en: string, native: string): PageLang => ({ lang, en, native, label: native === en ? en : `${native} (${en})` });
+  return [one(l.lang, l.label_en ?? l.lang_en, l.label_native ?? l.lang_native), ...(l.more_langs ?? []).map((x) => one(x.lang, x.label ?? x.en, x.native))]
+    .filter((x) => x.lang !== 'en');
+}
+
 // The translator takes 80 texts at a time. context: the question that short texts (a quiz's choices) belong to.
 export async function translateTexts(lang: string, texts: string[], context?: string): Promise<{ out: string[]; available: boolean }> {
   if (lang === 'en' || !texts.length) return { out: texts, available: true };

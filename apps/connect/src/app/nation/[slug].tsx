@@ -6,7 +6,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { C, F, dayText } from '../../lib/theme';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
-import { fetchPosts, fetchWire, nations, translateTexts } from '../../lib/data';
+import { type DealText, fetchDealText, fetchPosts, fetchWire, nations, pageLangs, translateTexts } from '../../lib/data';
 import { needSignIn } from '../../lib/actions';
 import type { Nation, NationLanguage, Post, Wire } from '../../lib/types';
 import { DealCard } from '../../components/DealCard';
@@ -20,7 +20,9 @@ import { EventCard } from '../../components/EventBits';
 
 type News = { id: string; published_on: string; title: string; source: string; url: string };
 const LABELS = ['Follow', 'Following', 'followers', 'Latest deals', 'In the news', 'From the community', 'Write a post about', 'Open the blueprint',
-  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', ...QUIZ_WORDS];
+  'Furthest from reach', 'Coming up', 'No deals on the wire for this nation yet.', 'No posts yet. Start the conversation.', 'Deal room', 'Every deal', 'follower', 'More languages', ...QUIZ_WORDS];
+// A nation with more national languages than this keeps the others behind "More languages" (24 Dec 2026).
+const SHOWN = 4;
 
 export default function NationPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -34,7 +36,9 @@ export default function NationPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [followers, setFollowers] = useState(0);
   const [on, setOn] = useState(false);
-  const [useLocal, setUseLocal] = useState(true);
+  const [pick, setPick] = useState<string | null>(null); // the language chosen; null: the one the page opens in
+  const [allLangs, setAllLangs] = useState(false);
+  const [heads, setHeads] = useState<{ lang: string; by: Record<string, DealText> }>({ lang: '', by: {} });
   const [tr, setTr] = useState<Map<string, string>>(new Map());
   const [trNote, setTrNote] = useState('');
   const [maps, setMaps] = useState<Awaited<ReturnType<typeof nations>> | null>(null);
@@ -46,6 +50,8 @@ export default function NationPage() {
     const nat = all.bySlug.get(slug) ?? null;
     setN(nat);
     setL(all.lang.get(slug) ?? null);
+    setPick(null);
+    setAllLangs(false);
     if (!nat) return;
     nav.setOptions({ title: nat.name });
     const [ws, nw, ps] = await Promise.all([
@@ -68,34 +74,48 @@ export default function NationPage() {
   }, [slug, session, nav]);
   useEffect(() => { load(); }, [load]);
 
-  const local = !!l && l.lang !== 'en' && useLocal;
+  const langs = useMemo(() => pageLangs(l), [l]);
+  const cur = pick ?? l?.lang ?? 'en';
+  const now = langs.find((x) => x.lang === cur);
+  const local = !!now;
+  // Headlines come in English, French or Spanish from the deal texts, whatever language they were published in
+  // (24 Dec 2026: a French headline showed on Belgium's page with English chosen). The translator does the others.
+  const headLang = cur === 'fr' || cur === 'es' ? cur : 'en';
+  useEffect(() => {
+    if (!wires.length) return;
+    let alive = true;
+    fetchDealText(wires.map((w) => w.id), headLang).then((by) => { if (alive) setHeads({ lang: headLang, by }); }).catch(() => { if (alive) setHeads({ lang: headLang, by: {} }); });
+    return () => { alive = false; };
+  }, [wires, headLang]);
+  const headOf = useCallback((w: Wire) => (heads.lang === headLang ? heads.by[w.id]?.title : null) ?? w.title, [heads, headLang]);
   const texts = useMemo(() => {
     if (!n) return [] as string[];
-    return [...LABELS, n.name, n.gap_text ?? '', ...wires.flatMap((w) => [w.title, w.deal_type]), ...news.map((x) => x.title),
-      ...posts.filter((p) => p.lang !== l?.lang && p.featured !== 'question_of_day').map((p) => p.body), ...posts.filter((p) => isQuizAbout(p, slug)).flatMap((p) => (p.pictures ?? []).map((a) => a.name))].filter(Boolean);
-  }, [n, wires, news, posts, l, slug]);
+    return [...LABELS, n.name, n.gap_text ?? '', ...(headLang === 'en' && heads.lang === 'en' ? wires.map(headOf) : []), ...wires.map((w) => w.deal_type), ...news.map((x) => x.title),
+      ...posts.filter((p) => p.lang !== cur && p.featured !== 'question_of_day').map((p) => p.body), ...posts.filter((p) => isQuizAbout(p, slug)).flatMap((p) => (p.pictures ?? []).map((a) => a.name))].filter(Boolean);
+  }, [n, wires, news, posts, cur, slug, headLang, heads, headOf]);
 
   useEffect(() => {
-    if (!l || l.lang === 'en' || !texts.length) return;
+    if (!now || !texts.length) return;
     let alive = true;
-    translateTexts(l.lang, texts).then(({ out, available }) => {
+    translateTexts(now.lang, texts).then(({ out, available }) => {
       if (!alive) return;
       const m = new Map<string, string>();
       texts.forEach((t, i) => m.set(t, out[i] ?? t));
       setTr(m);
-      setTrNote(available ? '' : `${l.lang_native}: ${session ? 'translation starts once the translator is switched on' : 'sign in to read this page in ' + l.lang_en}.`);
+      setTrNote(available ? '' : `${now.native}: ${session ? 'translation starts once the translator is switched on' : 'sign in to read this page in ' + now.en}.`);
     });
     return () => { alive = false; };
-  }, [texts, l, session]);
+  }, [texts, now, session]);
 
   const t = (s: string) => (local ? tr.get(s) ?? s : s);
   if (!n) return <Loading />;
   // Tell me about my nation's asset has its own place near the top. The Question of the Day stays in the Community.
-  const said = (p: Post) => (local && p.lang !== l?.lang ? { ...p, body: t(p.body), body_en: null, lang: null } : p);
+  const said = (p: Post) => (local && p.lang !== cur ? { ...p, body: t(p.body), body_en: null, lang: null } : p);
   const gone = (id: string) => setPosts((o) => o.filter((x) => x.id !== id));
   const questions = posts.filter((p) => isQuizAbout(p, slug));
   const others = posts.filter((p) => !isQuizAbout(p, slug) && p.featured !== 'question_of_day');
 
+  const choose = (lang: string) => { if (lang !== cur) { setTr(new Map()); setTrNote(''); setPick(lang); } };
   const toggle = async () => {
     if (needSignIn(!!session)) return;
     setOn(!on);
@@ -112,12 +132,15 @@ export default function NationPage() {
         {local && t(n.name) !== n.name ? <Text style={st.sub}>{n.name}</Text> : null}
         <View style={st.row}>
           <Btn small kind={on ? 'earth' : 'gold'} label={t(on ? 'Following' : 'Follow')} onPress={toggle} />
-          {session ? <Text style={st.count}>{followers} {t('followers')}</Text> : null}
+          {session ? <Text style={st.count}>{followers} {t(followers === 1 ? 'follower' : 'followers')}</Text> : null}
         </View>
-        {l && l.lang !== 'en' ? (
+        {langs.length ? (
           <View style={st.langs}>
-            <Chip label={l.lang_native} tone={useLocal ? 'solid' : 'line'} onPress={() => setUseLocal(true)} />
-            <Chip label="English" tone={!useLocal ? 'solid' : 'line'} onPress={() => setUseLocal(false)} />
+            {langs.filter((x, i) => allLangs || i < SHOWN || x.lang === cur).map((x) => (
+              <Chip key={x.lang} label={x.label} tone={x.lang === cur ? 'solid' : 'line'} onPress={() => choose(x.lang)} />
+            ))}
+            <Chip label="English" tone={!local ? 'solid' : 'line'} onPress={() => choose('en')} />
+            {langs.length > SHOWN && !allLangs ? <Chip label={t('More languages')} onPress={() => setAllLangs(true)} /> : null}
           </View>
         ) : null}
         {local && trNote ? <Text style={st.trNote}>{trNote}</Text> : null}
@@ -145,11 +168,11 @@ export default function NationPage() {
 
       {questions.length ? <Text style={st.h}>{t('Tell me about my nation\u2019s asset')}</Text> : null}
       {questions.map((p) => <NationQuestion key={p.id} p={{ ...said(p), pictures: p.pictures?.map((a) => ({ ...a, name: t(a.name), nation: t(a.nation) })) }} bySlug={maps?.bySlug} onGone={() => gone(p.id)}
-        local={local && l ? { lang: l.lang, t } : undefined} />)}
+        local={now ? { lang: now.lang, t } : undefined} />)}
 
       <Text style={st.h}>{t('Latest deals')}</Text>
       {wires.length ? wires.map((w) => (
-        <DealCard key={w.id} w={w} compact byName={maps?.byName} lang={maps?.lang} title={local ? t(w.title) : undefined} />
+        <DealCard key={w.id} w={w} compact byName={maps?.byName} lang={maps?.lang} title={headLang === 'en' ? t(headOf(w)) : headOf(w)} />
       )) : <Text style={st.none}>{t('No deals on the wire for this nation yet.')}</Text>}
 
       {news.length ? <Text style={st.h}>{t('In the news')}</Text> : null}
@@ -178,7 +201,7 @@ const st = StyleSheet.create({
   sub: { fontFamily: F.bodyMed, fontSize: 14, color: 'rgba(244,236,216,0.75)' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
   count: { fontFamily: F.bodySemi, fontSize: 14, color: C.gold },
-  langs: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  langs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 10 },
   trNote: { fontFamily: F.body, fontSize: 12.5, color: 'rgba(244,236,216,0.75)', textAlign: 'center', marginTop: 4 },
   gap: { margin: 12, padding: 14, borderRadius: 14, backgroundColor: C.paper, borderLeftWidth: 4, borderColor: C.terracotta, gap: 4 },
   gapV: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.terracotta },
