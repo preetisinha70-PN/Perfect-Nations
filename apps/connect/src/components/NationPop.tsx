@@ -1,5 +1,5 @@
-// The card that opens when a member taps a nation named in a post or a comment: the nation's flag-edition Nation
-// Portrait (the colours edition, or the flag, until the flag edition is painted), its deals, followers and posts,
+// The card that opens when a member taps a nation named in a post or a comment: the nation's Nation
+// Portrait (the small flag until it is painted), its deals, followers and posts,
 // its latest deal and its weakest BASE standard, with Follow, the nation's page, its blueprint and Write a post.
 // Preeti Sinha, President and CEO, 17 Dec 2026: "when we mention a country, perhaps the flag edition of the nation
 // portrait could pop up".
@@ -38,10 +38,9 @@ export function NationPopProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-// The portrait to show: the flag edition first, then the colours edition, then the nation's flag.
-export function portraitOf(slug: string, iso2?: string | null): { uri?: string; edition: 'flag' | 'colours' | 'none' } {
+// The nation portrait, without a flag (the flag editions were retired on 23 Dec 2026), or the nation's small flag until it is painted.
+export function portraitOf(slug: string, iso2?: string | null): { uri?: string; edition: 'colours' | 'none' } {
   const p = PORTRAITS[slug];
-  if (p?.flag) return { uri: p.flag, edition: 'flag' };
   if (p?.colours) return { uri: p.colours, edition: 'colours' };
   return { uri: flagUrl(iso2, 320), edition: 'none' };
 }
@@ -109,7 +108,7 @@ function NationCard({ slug, onClose }: { slug: string | null; onClose: () => voi
                   </View>
                 )}
               </View>
-              <Text style={st.cap}>{pic.edition === 'flag' ? t('Nation Portrait · flag edition') : pic.edition === 'colours' ? t('Nation Portrait · colours edition') : t('The flag edition is being painted')} · Art of Nations</Text>
+              <Text style={st.cap}>{pic.edition === 'colours' ? t('Nation Portrait') : t('The nation portrait is being painted')} · Art of Nations</Text>
               <View style={st.nameRow}>
                 <Flag iso2={iso} size={26} />
                 <Text style={st.name} numberOfLines={2}>{name || ' '}</Text>
