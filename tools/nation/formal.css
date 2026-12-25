@@ -64,7 +64,11 @@
 #R .bpf-gap small{ display:block; margin-top:10px; font-size:.84rem; color:var(--dim); }
 #R .bpf-gap small a{ color:var(--mut); }
 #R ul.bpf-rooms{ list-style:none; margin:18px 0 18px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-#R .bpf-rooms li{ position:relative; margin:0; padding:16px 16px 14px; border-radius:14px; border:1px solid rgba(227,194,88,.35); background:rgba(245,241,232,.04); display:grid; gap:4px; }
+#R .bpf-rooms li{ margin:0; padding:0; display:grid; }
+#R .bpf-rooms li a{ position:relative; padding:16px 16px 14px; border-radius:14px; border:1px solid rgba(227,194,88,.35); background:rgba(245,241,232,.04); display:grid; gap:4px; align-content:start; color:var(--fg) !important; text-decoration:none !important; transition:background .2s,border-color .2s; }
+#R .bpf-rooms li a:hover,#R .bpf-rooms li a:focus-visible{ background:rgba(227,194,88,.12); border-color:var(--g); }
+#R .bpf-way{ margin:0 0 16px; font-size:.98rem; line-height:1.45; color:var(--mut); }
+#R .bpf-way b{ color:var(--fg); font-weight:600; }
 #R .bpf-rooms svg{ position:absolute; top:14px; right:14px; width:16px; height:16px; fill:none; stroke:var(--g); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 #R .bpf-rooms b{ padding-right:22px; font-family:var(--hd); font-size:1.25rem; font-weight:600; line-height:1.05; color:var(--fg); }
 #R .bpf-rooms span{ font-size:.92rem; line-height:1.35; color:var(--mut); }
@@ -134,7 +138,7 @@
   #R .bpf-sym b{ font-size:1.08rem; }
   #R ul.bpf-rooms{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   #R .bpf-rooms li:nth-child(3):last-child{ grid-column:1 / -1; }
-  #R .bpf-rooms li{ padding:14px 12px 12px; }
+  #R .bpf-rooms li a{ padding:14px 12px 12px; }
   #R .bpf-rooms b{ font-size:1.05rem; }
   #R .bpf-rooms span{ font-size:.82rem; }
   #R .bpf-gap b{ font-size:4.2rem; }
