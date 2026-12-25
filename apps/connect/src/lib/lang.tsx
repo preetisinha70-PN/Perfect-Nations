@@ -419,6 +419,8 @@ const DICT: Record<string, { fr: string; es: string }> = {
   'This week in {s}': { fr: 'Cette semaine : {s}', es: 'Esta semana: {s}' },
   'Nation spotlight': { fr: 'Pleins feux sur une nation', es: 'Nación destacada' },
   '{n} deals this week': { fr: '{n} opérations cette semaine', es: '{n} operaciones esta semana' },
+  'Nation Portrait': { fr: 'Portrait de la nation', es: 'Retrato de la nación' },
+  'The nation portrait is being painted': { fr: 'Le portrait de la nation est en cours de réalisation', es: 'El retrato de la nación se está pintando' },
   'Open the nation portrait': { fr: 'Ouvrir le portrait de la nation', es: 'Abrir el retrato de la nación' },
   'means the Basic Standards for Everyone: food, water, shelter, energy, education, health and a livelihood.': { fr: 'désigne les standards de base pour tous : l’alimentation, l’eau, le logement, l’énergie, l’éducation, la santé et un moyen de subsistance.', es: 'significa los estándares básicos para todos: alimentación, agua, vivienda, energía, educación, salud y un medio de vida.' },
   'Image: Perfect Nations': { fr: 'Image : Perfect Nations', es: 'Imagen: Perfect Nations' },

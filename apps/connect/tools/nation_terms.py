@@ -4,17 +4,14 @@ Run from apps/connect:  python3 tools/nation_terms.py
 
 - ALIASES: the names that also mean a nation (DRC, Ivory Coast, UK, UAE, Turkey, Burma ...). The same list is in
   private.nation_terms in the database (migration 20261217_16), which tags each post with the nations it names.
-- PORTRAITS: the flag edition (the nation painted with its flag) and the colours edition of each Nation Portrait,
-  the 768 px copies in the perfectnations.com Media Library. The flag editions come from tools/build_nations.py
-  (FLAG_EDITION, the 41 of December 2026) and from tools/nation/<slug>.json ("flag_portrait"); the colours editions
-  from art/catalogue.json (the 40 of October 2026) and tools/nation/<slug>.json ("portrait").
-  Preeti Sinha, President and CEO, 17 Dec 2026: "when we mention a country, perhaps the flag edition of the nation
-  portrait could pop up".
+- PORTRAITS: each nation's portrait without a flag, the same picture its blueprint uses ("portrait" in
+  tools/nation/<slug>.json on main, read with git from origin/main: run git fetch origin main first).
+  The flag editions are retired (Preeti Sinha, President and CEO, 23 Dec 2026) and left the app on 24 Dec 2026:
+  never add one back.
 """
-import glob
 import json
 import os
-import re
+import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
@@ -55,56 +52,39 @@ ALIASES = {
     'papua-new-guinea': ['PNG'],
 }
 
-# Flag editions not to show yet. Moldova: uploaded, held for permission to reproduce the State Flag
-# (claude/nation-portraits-151-flag-edition.md, 17 Dec 2026).
-HELD = {'moldova'}
-
-
 def portraits():
-    flag, colours = {}, {}
-    src = open(os.path.join(REPO, 'tools', 'build_nations.py'), encoding='utf-8').read()
-    m = re.search(r"^FLAG_EDITION = \(([^)]*)\)", src, re.M)
-    for slug in re.findall(r"'([a-z0-9-]+)'", m.group(1) if m else ''):
-        flag[slug] = 'https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-%s-768x768.png' % slug
-    cat = open(os.path.join(REPO, 'art', 'catalogue.json'), encoding='utf-8').read()
-    for url, slug in re.findall(r'(https://perfectnations\.com/wp-content/uploads/2026/10/pn-portrait-([a-z0-9-]+)-768x768\.png)', cat):
-        colours.setdefault(slug, url)
-    for f in sorted(glob.glob(os.path.join(REPO, 'tools', 'nation', '*.json'))):
-        slug = os.path.basename(f)[:-5]
-        d = json.load(open(f, encoding='utf-8'))
-        fp, cp = d.get('flag_portrait') or {}, d.get('portrait') or {}
-        if isinstance(fp, dict) and str(fp.get('image', '')).endswith('-768x768.png'):
-            flag[slug] = fp['image']
-        if isinstance(cp, dict) and str(cp.get('image', '')).endswith('-768x768.png'):
-            colours.setdefault(slug, cp['image'])
-    for slug in HELD:
-        flag.pop(slug, None)
-    return flag, colours
+    def git(*args):
+        return subprocess.run(('git', '-C', REPO) + args, capture_output=True, text=True, encoding='utf-8', check=True).stdout
+    colours = {}
+    for path in git('ls-tree', '--name-only', 'origin/main', 'tools/nation/').split():
+        slug = os.path.basename(path)[:-5]
+        if not path.endswith('.json') or slug == 'media':
+            continue
+        image = (json.loads(git('show', 'origin/main:' + path)).get('portrait') or {}).get('image') or ''
+        if image:
+            colours[slug] = image
+    return colours
 
 
 def main():
-    flag, colours = portraits()
-    slugs = sorted(set(flag) | set(colours))
+    colours = portraits()
+    slugs = sorted(colours)
     lines = [
         '// Written by tools/nation_terms.py: do not edit by hand.',
         '// The other names that mean a nation, and the Nation Portraits (768 px) to show when a member names one.',
         '// The same names are in private.nation_terms, which tags each post with the nations it names.',
         'export const ALIASES: Record<string, string[]> = ' + json.dumps(ALIASES, ensure_ascii=False, indent=2) + ';',
         '',
-        '// flag: the flag edition; colours: the colours edition (shown when a nation has no flag edition yet).',
-        'export const PORTRAITS: Record<string, { flag?: string; colours?: string }> = {',
+        '// The nation portraits without flags, the same pictures the blueprints use (tools/nation/<slug>.json on main). The flag',
+        '// editions are retired (Preeti Sinha, President and CEO, 23 Dec 2026) and left the app on 24 Dec 2026: never add one back.',
+        'export const PORTRAITS: Record<string, { colours?: string }> = {',
     ]
     for s in slugs:
-        o = {}
-        if s in flag:
-            o['flag'] = flag[s]
-        if s in colours:
-            o['colours'] = colours[s]
-        lines.append('  %s: %s,' % (json.dumps(s), json.dumps(o)))
+        lines.append('  %s: %s,' % (json.dumps(s), json.dumps({'colours': colours[s]})))
     lines.append('};')
     out = os.path.join(APP, 'src', 'lib', 'nationTerms.ts')
     open(out, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-    print('flag editions %d, colours editions %d, nations with a portrait %d -> %s' % (len(flag), len(colours), len(slugs), out))
+    print('%d nations with a portrait -> %s' % (len(slugs), out))
     # With --sql, also print the rows of private.nation_terms for a new migration (as in 20261217_16).
     import sys
     if '--sql' in sys.argv:
