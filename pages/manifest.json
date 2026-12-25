@@ -3967,6 +3967,34 @@
       "version": "8.4",
       "title": "Letter: Dear Yemen",
       "url": "https://perfectnations.com/dear-yemen/"
+    },
+    "pn-dr-portugal": {
+      "file": "pages/data-room-portugal.html",
+      "version": "1.11",
+      "title": "Perfect Portugal · Perfect Nations Design Studio (root pn-dr-portugal): the capital already committed (6 lines), the Living Line (7 standards, priced), the asset ledger (64 lines) and the PN Pipeline (4 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-portugal.sealed.json, members set dr-portugal). Built by tools/build_data_room.py from data/portugal.json and the locked private input (data/vault/private/portugal.json.enc).",
+      "url": "https://perfectnations.com/blueprints/portugal/data-room/",
+      "virtual": true
+    },
+    "pn-dr-qatar": {
+      "file": "pages/data-room-qatar.html",
+      "version": "1.11",
+      "title": "Perfect Qatar · Perfect Nations Design Studio (root pn-dr-qatar): the capital already committed (3 lines), the Living Line (7 standards, priced), the asset ledger (59 lines) and the PN Pipeline (2 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-qatar.sealed.json, members set dr-qatar). Built by tools/build_data_room.py from data/qatar.json and the locked private input (data/vault/private/qatar.json.enc).",
+      "url": "https://perfectnations.com/blueprints/qatar/data-room/",
+      "virtual": true
+    },
+    "pn-dr-republic-of-congo": {
+      "file": "pages/data-room-republic-of-congo.html",
+      "version": "1.11",
+      "title": "Perfect Republic of the Congo · Perfect Nations Design Studio (root pn-dr-republic-of-congo): the capital already committed (26 lines), the Living Line (7 standards, priced), the asset ledger (62 lines) and the PN Pipeline (21 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-republic-of-congo.sealed.json, members set dr-republic-of-congo). Built by tools/build_data_room.py from data/republic-of-congo.json and the locked private input (data/vault/private/republic-of-congo.json.enc).",
+      "url": "https://perfectnations.com/blueprints/republic-of-congo/data-room/",
+      "virtual": true
+    },
+    "pn-dr-romania": {
+      "file": "pages/data-room-romania.html",
+      "version": "1.11",
+      "title": "Perfect Romania · Perfect Nations Design Studio (root pn-dr-romania): the capital already committed (26 lines), the Living Line (7 standards, priced), the asset ledger (62 lines) and the PN Pipeline (22 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-romania.sealed.json, members set dr-romania). Built by tools/build_data_room.py from data/romania.json and the locked private input (data/vault/private/romania.json.enc).",
+      "url": "https://perfectnations.com/blueprints/romania/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -6123,6 +6151,66 @@
         6
       ],
       "about": "The whole of Perfect Poland. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-portugal": {
+      "file": "data/vault/dr-portugal.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Portugal. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-qatar": {
+      "file": "data/vault/dr-qatar.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Qatar. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-republic-of-congo": {
+      "file": "data/vault/dr-republic-of-congo.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Republic of the Congo. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-romania": {
+      "file": "data/vault/dr-romania.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Romania. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
