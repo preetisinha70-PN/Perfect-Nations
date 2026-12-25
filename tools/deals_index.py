@@ -89,6 +89,7 @@ GROUPS = {
     'Climate Finance Blending Facility', 'Infracredit': 'InfraCredit',
     'Infrastructure Credit Guarantee Company': 'InfraCredit',
     'Acumen Hardest-to-Reach': 'Acumen', 'Hardest-to-Reach': 'Acumen',
+    'BGFA': 'Beyond the Grid Fund for Africa', 'The Beyond the Grid Fund for Africa': 'Beyond the Grid Fund for Africa',
 }
 # The type of each funder, as the capital instruments register labels deal types (multi, regional, bilat,
 # private, impact). Known institutions are typed here; any other funder takes the most common type of its
@@ -118,7 +119,7 @@ for _t, _names in {
               'UK Caribbean Infrastructure Fund', 'Ireland Trust Fund', 'International Partners Group', 'Proparco',
               'FMO', 'DEG', 'British International Investment', 'Norfund', 'Swedfund', 'Finnfund', 'FinDev Canada',
               'Japan Fund for the Joint Crediting Mechanism', 'Japan Fund for Prosperous and Resilient Asia and the Pacific',
-              'Climate Finance Blending Facility'],
+              'Climate Finance Blending Facility', 'Beyond the Grid Fund for Africa'],
     'private': ['Standard Chartered', 'HSBC', 'BNP Paribas', 'Soci\u00e9t\u00e9 G\u00e9n\u00e9rale', 'Commerzbank',
                 'First Abu Dhabi Bank', 'NMB Bank', 'Masdar', 'ACWA Power', 'TotalEnergies', 'Eni', 'ConocoPhillips',
                 'Qair', 'Sunly', 'ACEA', 'Copenhagen Infrastructure Partners', 'InfraCredit'],
