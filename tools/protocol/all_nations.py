@@ -431,6 +431,8 @@ NOTES = {
 # WordPress "medium" size (about 300 px tall) and crops it to a circle. Only a portrait whose credit and licence are
 # known is listed; each credit shows under the name. Never take a photograph of a head of state from the web.
 UP = 'https://perfectnations.com/wp-content/uploads/2026/11/'
+UP12 = 'https://perfectnations.com/wp-content/uploads/2026/12/'
+CC_BY_3 = {'label': 'CC BY 3.0', 'url': 'https://creativecommons.org/licenses/by/3.0/'}
 CC_BY_SA_3 = {'label': 'CC BY-SA 3.0', 'url': 'https://creativecommons.org/licenses/by-sa/3.0/'}
 CC_BY_4 = {'label': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/'}
 CC_BY_2 = {'label': 'CC BY 2.0', 'url': 'https://creativecommons.org/licenses/by/2.0/'}
@@ -618,6 +620,16 @@ PORTRAITS_HOG = {
     'bangladesh': (UP + 'pn-hog-bangladesh-300x214.jpg', 'Press Information Department, Government of Bangladesh, 2026', {'label': 'public domain in Bangladesh'}),
     'samoa': (UP + 'pn-hog-samoa-232x300.jpg', 'U.S. Embassy New Zealand, U.S. Department of State, 2023', PD),
     'tonga': (UP + 'pn-hog-tonga-229x300.jpg', 'Daniel Walding, Department of Foreign Affairs and Trade, Australia, 2026', CC_BY_4),
+    # eleventh batch (25 December 2026): from Preeti Sinha's uploads, licences from their captions, citing the Commons files
+    'armenia': (UP + 'pn-hog-armenia-300x169.jpg', 'Office of the Prime Minister of Kazakhstan, 2025', CC_BY_4),
+    'bulgaria': (UP12 + 'pn-hog-bulgaria-224x300.jpg', 'Government of Bulgaria, 2026, cropped', CC_BY_4),
+    'czechia': (UP12 + 'pn-hog-czechia-207x300.jpg', 'Michal Turek, Seznam Zprávy, 2026, cropped', CC_BY_SA_4),
+    'dominica': (UP + 'pn-hog-dominica-214x300.jpg', 'mjones (Mrdj2904), 2010', CC_BY_SA_3),
+    'germany': (UP + 'pn-hog-germany-221x300.jpg', 'Gatis Rozenfelds, Estonian Government Office, 2026, cropped', CC_BY_4),
+    'mauritius': (UP + 'pn-hog-mauritius-226x300.jpg', 'Cabinet Public Relations Office, Government of Japan, 2025, cropped', GOJ),
+    'united-kingdom': (UP12 + 'pn-hog-united-kingdom-233x300.jpg', 'House of Commons, 2026, cropped', CC_BY_3),
+    # on record only: Lebanon is in the cautious register, whose band shows no photograph
+    'lebanon': (UP12 + 'pn-hog-lebanon-210x300.jpg', 'Freddie Everett, U.S. Department of State, 2026, cropped', PD),
 }
 
 GREET = {
