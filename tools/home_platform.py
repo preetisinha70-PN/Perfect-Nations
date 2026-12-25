@@ -333,6 +333,10 @@ def build():
                     '<s><i style="width:%dpx"></i><b>%s</b></s><em>%d</em></a>'
                     % (di.slug(g), i, esc(g), max(4, round(70 * F[g]['d'] / ftop)), '{:,}'.format(F[g]['d']), Fn[g])
                     for i, g in enumerate(funders[:8], 1))
+    # 25 Dec 2026: a nation with no deal on record yet (San Marino) has no name here; without this the build stopped
+    for s_ in N:
+        if s_ not in nat:
+            nat[s_] = (di.nation_name(di.nations().get(s_) or {}) or s_.replace('-', ' ').title(), 'https://perfectnations.com/blueprints/%s/' % s_)
     norder = sorted(N, key=lambda s: (-N[s]['d'], -Nf.get(s, 0), nat[s][0]))
     ntop = N[norder[0]]['d']
     nlist = ''.join('<a class="pp-li" href="%s"><u>%02d</u><strong>%s</strong><s><i style="width:%dpx"></i><b>%s</b></s><em>%d</em></a>'

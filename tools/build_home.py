@@ -213,7 +213,8 @@ def deal_notes():
         own, u = str(x.get('url') or ''), str(x.get('wire') or '')
         an = int(x.get('an') or 0) if x.get('kind') == 'deal' else 0  # v16.12: a Perfect Nations Analysis (State of Nations v12.0)
         href = own if re.match(r'^https://[^\s"<>]+$', own) else ('%s/state-of-nations/#analysis-%d' % (SITE, an) if an else '%s/state-of-nations/#deal-%02d' % (SITE, x['no']))
-        if re.match(r'^https://[^\s"<>]+$', u) and _key(u) not in out:
+        # 25 Dec 2026: a blocked or watch-list address is never written into the page, not even as a look-up key
+        if re.match(r'^https://[^\s"<>]+$', u) and _key(u) not in out and not TS.blocked(u):
             out[_key(u)] = [x['no'], str(x['title']), href, an]
     return out
 
@@ -355,6 +356,25 @@ def write_tape():
         code, k3 = re.subn(r'(<span class="cw-upd">)[^<]*(</span>)', lambda m: m.group(1) + ed + m.group(2), code)
     if k1 != 1 or k2 != 2 or k3 != 2:
         sys.exit('home-capital-wire.html: expected data-count once and two counts and two editions (%d, %d, %d)' % (k1, k2, k3))
+    # 25 Dec 2026: the deals the tape opens with (pnCwSeed) follow data/ticker.json at every build, trusted sources
+    # only; until now they were a fixed copy of 5 November 2026
+    seed = dict(tk)
+    seed['items'] = [x for x in tk.get('items') or [] if str(x.get('url') or '').startswith('https://') and TS.trusted(x['url'])][:12]
+    if len(seed['items']) < 4:
+        sys.exit('data/ticker.json: fewer than four deals for the Capital Wire')
+    blob = json.dumps(seed, ensure_ascii=True, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
+    code, k4 = re.subn(r'(<script type="application/json" id="pnCwSeed">).*?(</script>)', lambda m: m.group(1) + blob + m.group(2), code, flags=re.S)
+    signals = ('Record', 'First', 'Oversubscribed', 'Innovative')  # the script's own list
+    rows = []
+    for i, x in enumerate(seed['items']):
+        n, f, ln = (ascii_html(x.get(k) or '') for k in ('nation', 'figure', 'line'))
+        sg = x.get('signal') if x.get('signal') in signals else ''
+        rows.append('          <li><button class="cw-i" type="button" data-i="%d" aria-label="%s, %s, %s%s. Open the deal"><span class="cw-n">%s</span>'
+                    '<span class="cw-f">%s</span><span class="cw-l">%s</span>%s</button></li>'
+                    % (i, n, f, ln, ', ' + sg if sg else '', n, f, ln, '<span class="cw-s">%s</span>' % sg if sg else ''))
+    code, k5 = re.subn(r'(<ul class="cw-list" id="pnCwList">\n).*?(\n        </ul>)', lambda m: m.group(1) + '\n'.join(rows) + m.group(2), code, flags=re.S)
+    if k4 != 1 or k5 != 1:
+        sys.exit('home-capital-wire.html: expected one pnCwSeed and one pnCwList (%d, %d)' % (k4, k5))
     part.write_text(code, encoding='utf-8')
     return cnt
 
