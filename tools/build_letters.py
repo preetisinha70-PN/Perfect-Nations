@@ -9,6 +9,8 @@ Each Letter is built from:
   tools/nation/<slug>.json   the opening paragraph and the quotation (the Letter already on the blueprint)
   tools/letters/words.json   what the nation has already built (one paragraph, every figure from its blueprint) and
                              the sources of that paragraph, and its two-letter code (the seal and the page root)
+  (style 2, v8.4: words marked "style": 2 use ahead2, imagine2 and invite2 below; governance nations are written to
+  their people with their status named, as data/caution.json and the cautious-tone guide ask)
   data/<slug>.json           the work ahead: the three standards furthest from reach, with their sourced figures,
                              and the five Sovereign Assets for the closing paragraph
 The page root is #pn-letter-<code>; the WordPress post (slug dear-<slug>, category Letter To The Nations, one Custom
@@ -38,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import trusted_sources as TS  # noqa: E402  (24 Dec 2026: no link to a blocked source)
 PAGES, DATA, HERE = ROOT / 'pages', ROOT / 'data', ROOT / 'tools'
-VERSION = '8.3'  # 8.3: the Letters are signed President and CEO, Perfect Nations; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app")
+VERSION = '8.4'  # 8.4: the last 131 nations (Preeti Sinha, 25 Dec 2026: the Letters to the Nations "for all nations in full as posts"), style 2 below; 8.3: the Letters are signed President and CEO, Perfect Nations; her title reads President and CEO everywhere (Preeti Sinha, 16 Dec 2026: "Yes change everywhere to President and CEO on website and app")
 TEMPLATE = PAGES / 'letter-dear-kenya.html'
 TEMPLATE_ROOT = 'pn-letter-ke'
 ORDER = ['Food', 'Water', 'Shelter', 'Energy', 'Education', 'Health', 'Livelihoods']
@@ -72,6 +74,7 @@ def plain_note(g):
     n, disp = (g.get('note') or '').strip(), (g.get('display') or '').strip()
     n = re.sub(r';\s*\d{4},\s*dated$', '', n)
     n = re.sub(r',\s*dated$', '', n)
+    n = re.sub(r';\s*(19|20)\d{2}$', '', n)
     n = re.sub(r'\s*\(\d{4}\)', '', n)
     n = n.replace('; safely managed sanitation is not measured', '')
     n = n.replace('against the Living Line of 1,000', 'against the 1,000 a decent life needs')
@@ -119,6 +122,118 @@ def imagine(name, d, lead):
             % (lead % name, assets_phrase(d)))
 
 
+# ---------------------------------------------------------------- style 2 (v8.4, 25 December 2026)
+CAUTION = json.loads((DATA / 'caution.json').read_text(encoding='utf-8'))['nations']
+THE_NAMES = {'Bahamas', 'Comoros', 'Dominican Republic', 'Holy See', 'Maldives', 'Marshall Islands', 'Netherlands',
+             'Solomon Islands', 'United Arab Emirates', 'United Kingdom', 'United States'}
+# lines of an asset ledger that are finance, not assets a balance sheet leaves out
+FINANCE = {'The Debt Ceiling', 'The Credit', 'The Borrowing Power', 'The Bond Market', 'The Green Bond Programme',
+           'The Income', 'The Bank', 'The Property'}
+
+
+def the_name(name):
+    return 'the ' + name if name in THE_NAMES else name
+
+
+def governed(slug):
+    return CAUTION.get(slug, {}).get('register') == 'governance'
+
+
+def closed(slug):
+    """Comprehensive US sanctions: no invitation and no Design Studio button."""
+    return CAUTION.get(slug, {}).get('us_sanctions') == 'comprehensive'
+
+
+def gaps2(d):
+    """The standards still short, the one the blueprint names first (coverage.set_by) at the head. The WHO index is
+    an index, not a share of people, so it is named only below 80."""
+    gs = [g for g in d['guarantees'] if isinstance(g.get('value'), (int, float)) and g['value'] < 97
+          and not (g['name'] == 'Health' and g['value'] >= 80)]
+    first = (d.get('coverage') or {}).get('set_by') or ''
+    gs.sort(key=lambda g: (g['name'].rstrip('s') != first.rstrip('s'), g['value']))
+    return gs[:3]
+
+
+def note2(g):
+    s = plain_note(g)
+    m = re.search(r', and ([\d.]+)% of city dwellers live in slums( \(UN-Habitat, 2022\))?', s)
+    if m:  # the slum figure is UN-Habitat's, not the sanitation source's: named as such, and only where it is large
+        s = s.replace(m.group(0), '')
+        if float(m.group(1)) >= 15:
+            s += ', and %s%% of city dwellers live in slums (UN-Habitat)' % m.group(1)
+    return s
+
+
+def ahead2(d, gs, gov):
+    if not gs:
+        return ''
+    nm = [SHOW.get(g['name'], g['name']) for g in gs]
+    s = 'The work ahead is plain, and it is worth saying plainly. %s is furthest from reach: %s.' % (nm[0], note2(gs[0]))
+    if len(gs) == 2:
+        s += ' %s comes next: %s.' % (nm[1], note2(gs[1]))
+    elif len(gs) == 3:
+        s += ' %s and %s come next: %s; and %s.' % (nm[1], nm[2].lower(), note2(gs[1]), note2(gs[2]))
+    return s if gov else s + (' It is within your reach.' if len(gs) == 1 else ' Both are within your reach.' if len(gs) == 2 else ' Each of them is within your reach.')
+
+
+def picture(g):
+    n = g.get('note') or ''
+    return {
+        'Food': 'when no one at any table wonders about the next meal',
+        'Water': 'when every tap runs with safe water',
+        'Shelter': 'when every family in the city lives in a sound home' if n.startswith('City dwellers outside') else 'when every home has safe sanitation',
+        'Energy': 'when every meal is cooked on clean fuel' if re.search(r'(9[5-9][\d.]*|100)% have electricity', n) else 'when every home has power it can count on, and every meal is cooked on clean fuel',
+        'Education': 'when every child leaves primary school a reader' if 'read' in n else 'when every young person finishes lower secondary school',
+        'Health': 'when a nurse and the right medicine are close to every home',
+        'Livelihoods': 'when every household has an income it can live on',
+    }[g['name']]
+
+
+def assets2(d, gov=False):
+    out = FINANCE | ({'The People', 'The Diaspora', 'The Visitors'} if gov else set())  # people do not belong to anyone
+    names = [x['name'] for x in d['assets']['items'] if x.get('name') and x['name'] not in out]
+    parts = ['your ' + {'The Diaspora': 'people abroad', 'The Oil and Gas': 'oil and gas'}.get(n, re.sub('^The ', '', n).lower()) for n in names]
+    s = ', '.join(parts[:-1]) + ' and ' + parts[-1] if len(parts) > 1 else parts[0]
+    return s[:1].upper() + s[1:]
+
+
+def imagine2(slug, name, d, gs, gov):
+    pics = '; '.join(picture(g) for g in gs)
+    pics = re.sub(r'; (?=[^;]*$)', '; and ', pics) if len(gs) > 1 else pics
+    base = 'the BASE standards, the Basic Standards for Everyone: food, water, shelter, energy, education, health and livelihood'
+    if gov:
+        how = 'Through independent, monitored channels%s, finance could reach households, clinics, farmers and schools directly, and help every one of you toward %s.' % (
+            ', and only where sanctions allow' if closed(slug) or 'sanctions' in json.dumps(d).lower() else '', base)
+        return 'Imagine Perfect %s: a morning %s. %s belong to you, the people of %s. %s' % (name, pics, assets2(d, True), the_name(name), how)
+    return ('Now imagine Perfect %s: a morning %s. None of this needs a miracle. %s are assets no balance sheet counts, and '
+            'together they can carry every one of you to %s.' % (name, pics, assets2(d), base))
+
+
+def status2(slug, name):
+    """The constraint, named early (steward-standard, Cautious tone, rule 1), and its source."""
+    c = CAUTION[slug]
+    if c.get('freedom_house') is not None:
+        return ('We write to you, the people of %s. Freedom House rates the country Not Free, at %d out of 100 '
+                'in 2026.' % (the_name(name), c['freedom_house']), ['Freedom House, Freedom in the World 2026', 'https://www.freedomhouse.org/country/Scores'])
+    if c.get('hotspot_rank'):
+        return ('We write to you, the people of %s, in the middle of a humanitarian emergency.' % the_name(name),
+                ['Perfect Nations Hotspots (INFORM Severity Index, September 2026)', 'https://perfectnations.com/hotspots/'])
+    return ('We write to you, the people of %s. The Democracy Index of the Economist Intelligence Unit rates '
+            'the system of government authoritarian (2025).' % the_name(name), ['EIU Democracy Index 2025', 'https://worldpopulationreview.com/country-rankings/democracy-index-by-country'])
+
+
+def invite2(slug, name, gov):
+    if closed(slug):
+        return ('This letter asks nothing of you, and it offers nothing to the state. It is a record, kept in the open, of what a decent '
+                'life for every one of you would take. You deserve no less than anyone on earth.')
+    if gov:
+        return ('So this is an invitation to the development partners and investors who already work beside you: begin with the standard '
+                'furthest from reach, and publish what is delivered. People of %s who live abroad are welcome in the Perfect %s Design Studio, '
+                'under a pen name if they wish. We ask no one inside the country to tell a story in public.' % (the_name(name), name))
+    return ('So this is an invitation. Bring your vision, your story and your ideas to the Perfect %s Design Studio, and join our '
+            'community of Co-Designers. Perfect %s will not be designed for you. It will be designed by you.' % (name, name))
+
+
 def dump_like(obj, original):
     """JSON written in the same layout as the file it replaces: one line, or indented by the same number of spaces."""
     lines = original.rstrip('\n').split('\n')
@@ -140,14 +255,27 @@ def build(slug, w, man, today):
     opening = p['letter']['paras'][0]
     if '…' in opening or '<' in opening:
         raise SystemExit('%s: the opening of the Letter is shortened or holds markup; write it in full first' % slug)
-    ahead, used = work_ahead(d)
-    paras = [opening, w['built'], ahead, imagine(name, d, w.get('imagine_lead') or 'Now imagine Perfect %s')]
+    two = w.get('style') == 2
+    gov = two and governed(slug)
+    dear, extra = name, []
+    if two:
+        used = gaps2(d)
+        built = w['built']
+        if gov:
+            line, src_ = status2(slug, name)
+            built, extra, dear = line + ' ' + built, [src_], 'people of ' + the_name(name)
+        paras = [opening, built, w.get('ahead') or ahead2(d, used, gov), w.get('imagine') or imagine2(slug, name, d, used, gov)]
+    else:
+        ahead, used = work_ahead(d)
+        paras = [opening, w['built'], ahead, imagine(name, d, w.get('imagine_lead') or 'Now imagine Perfect %s')]
     invite = ('So this is an invitation. Bring your vision, your story and your solutions to the Perfect %s Design Studio, '
               'and join the Co-Designers who are already imagining what comes next. Perfect %s will not be designed for you. '
               'It will be designed by you.' % (name, name))
+    if two:
+        invite = invite2(slug, name, gov)
     bp = (man['pages'].get(p['root']) or {}).get('url') or 'https://perfectnations.com/blueprints/%s/' % slug
     src, seen = [], set()
-    for label, url in [tuple(x) for x in w['sources']] + [('%s: %s' % (g.get('source'), SHOW.get(g['name'], g['name']).lower()), g.get('url')) for g in used]:
+    for label, url in [tuple(x) for x in extra + w['sources']] + [('%s: %s' % (g.get('source'), SHOW.get(g['name'], g['name']).lower()), g.get('url')) for g in used]:
         if url and url.startswith('https://') and url not in seen:
             seen.add(url)
             src.append('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (ent(url), text(label)))
@@ -174,12 +302,14 @@ def build(slug, w, man, today):
            '  </article>\n'
            '  <p class="lt-src">Sources: %s</p>\n'
            '  <div class="lt-next">\n'
-           '    <a class="lt-btn" href="%s#bp-dataroom" target="_blank" rel="noopener noreferrer">Enter the Design Studio</a>\n'
+           '%s'
            '    <a class="lt-btn lt-btn--line" href="%s" target="_blank" rel="noopener noreferrer">Read the %s blueprint</a>\n'
            '  </div>\n'
            '</div>\n'
-           % (root, ent(bp), text(name), text(name), text(name), body, text(p['letter']['quote']), text(invite), code,
-              ' &middot; '.join(src), ent(bp), ent(bp), text(name)))
+           % (root, ent(bp), text(name), text(name), text(dear), body, text(p['letter']['quote']), text(invite), code,
+              ' &middot; '.join(src),
+              '' if two and closed(slug) else '    <a class="lt-btn" href="%s#bp-dataroom" target="_blank" rel="noopener noreferrer">Enter the Design Studio</a>\n' % ent(bp),
+              ent(bp), text(name)))
     out = out.encode('ascii', 'xmlcharrefreplace').decode('ascii')  # the pages are plain ASCII, as the checks require
     f = PAGES / ('letter-dear-%s.html' % slug)
     out = TS.unlink(out)
@@ -205,10 +335,11 @@ def main():
         f, root, name = build(slug, words[slug], man, today)
         bp = 'https://perfectnations.com/blueprints/%s/' % slug
         opening = json.loads((HERE / 'nation' / ('%s.json' % slug)).read_text(encoding='utf-8'))['letter']['paras'][0]
-        posts.append({'title': 'Dear %s' % name, 'slug': 'dear-%s' % slug, 'status': 'publish', 'categories': [643],
+        dear = 'people of ' + the_name(name) if words[slug].get('style') == 2 and governed(slug) else name
+        posts.append({'title': 'Dear %s' % dear, 'slug': 'dear-%s' % slug, 'status': 'publish', 'categories': [643],
                       'excerpt': first_sentence(opening),
                       'content': '<!-- wp:html -->\n<div id="%s"><p>Dear %s, the full letter from Perfect Nations is loading. '
-                                 '<a href="%s">Read the %s blueprint</a>.</p></div>\n<!-- /wp:html -->' % (root, ent(name), bp, ent(name)),
+                                 '<a href="%s">Read the %s blueprint</a>.</p></div>\n<!-- /wp:html -->' % (root, ent(dear), bp, ent(name)),
                       'meta': {'_jetpack_dont_email_post_to_subs': '1'}})
         print('%s: %d characters' % (f.relative_to(ROOT), len(f.read_text(encoding='utf-8'))))
         if '--manifest' in sys.argv:

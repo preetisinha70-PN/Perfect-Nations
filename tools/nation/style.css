@@ -442,6 +442,8 @@
 #R .bpx-sheet::before{ content:""; position:absolute; top:0; bottom:0; left:clamp(20px,2.4vw,40px); width:1px; background:rgba(160,70,40,.35); }
 #R .bpx-sheet__lh{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding-bottom:9px; border-bottom:1px solid var(--ihair); font-family:var(--hd); font-size:.62rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--inkd); }
 #R .bpx-sheet__dear{ margin:12px 0 0; font-family:var(--hand); font-weight:600; font-size:clamp(1.7rem,2.4vw,2.2rem); line-height:1; color:#2A2014 !important; }
+#R .bpx-sheet__dear a{ color:inherit !important; text-decoration:none; }
+#R .bpx-sheet__dear a:hover,#R .bpx-sheet__dear a:focus-visible{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
 #R .bpx-sheet__p{ margin:8px 0 0; font-size:clamp(.94rem,1.02vw,1.02rem); line-height:1.58; color:var(--inkm); }
 #R .bpx-sheet__q{ margin:12px 0 0; padding:2px 0 2px 14px; border-left:3px solid #9C6B12; font-family:var(--hd); font-weight:500; font-size:clamp(1.08rem,1.4vw,1.26rem); line-height:1.3; color:var(--ink); }
 #R .bpx-sheet__foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--ihair); }
