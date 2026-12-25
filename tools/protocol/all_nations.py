@@ -665,6 +665,8 @@ PORTRAITS_HOG = {
     'sao-tome-and-principe': (UP12 + 'pn-hog-sao-tome-and-principe-300x282.jpg', 'Prime Minister’s Office of Japan, 2025', {'label': 'Japan Public Data Licence 1.0, compatible with CC BY 4.0'}),
     'timor-leste': (UP12 + 'pn-hog-timor-leste-206x300.jpg', 'Prime Minister’s Office of Japan, 2023, cropped', GOJ),
     'tuvalu': (UP12 + 'pn-hog-tuvalu-227x300.jpg', 'Office of the President, Taiwan, 2024', CC_BY_2),
+    # thirteenth batch (25 December 2026): a still from a video released under Creative Commons Attribution on YouTube
+    'cabo-verde': (UP12 + 'pn-hog-cabo-verde-226x300.jpg', 'Nha Terra Nha Cretcheu, 2026, still from video', CC_BY_4),
     # on record only: Lebanon is in the cautious register, whose band shows no photograph
     'lebanon': (UP12 + 'pn-hog-lebanon-210x300.jpg', 'Freddie Everett, U.S. Department of State, 2026, cropped', PD),
 }
