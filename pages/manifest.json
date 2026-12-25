@@ -3995,6 +3995,34 @@
       "title": "Perfect Romania · Perfect Nations Design Studio (root pn-dr-romania): the capital already committed (26 lines), the Living Line (7 standards, priced), the asset ledger (62 lines) and the PN Pipeline (22 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-romania.sealed.json, members set dr-romania). Built by tools/build_data_room.py from data/romania.json and the locked private input (data/vault/private/romania.json.enc).",
       "url": "https://perfectnations.com/blueprints/romania/data-room/",
       "virtual": true
+    },
+    "pn-dr-russia": {
+      "file": "pages/data-room-russia.html",
+      "version": "1.11",
+      "title": "Perfect Russia · Perfect Nations Design Studio (root pn-dr-russia): the capital already committed (4 lines), the Living Line (7 standards, priced), the asset ledger (57 lines) and the PN Pipeline (0 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-russia.sealed.json, members set dr-russia). Built by tools/build_data_room.py from data/russia.json and the locked private input (data/vault/private/russia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/russia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-rwanda": {
+      "file": "pages/data-room-rwanda.html",
+      "version": "1.11",
+      "title": "Perfect Rwanda · Perfect Nations Design Studio (root pn-dr-rwanda): the capital already committed (34 lines), the Living Line (7 standards, priced), the asset ledger (64 lines) and the PN Pipeline (33 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-rwanda.sealed.json, members set dr-rwanda). Built by tools/build_data_room.py from data/rwanda.json and the locked private input (data/vault/private/rwanda.json.enc).",
+      "url": "https://perfectnations.com/blueprints/rwanda/data-room/",
+      "virtual": true
+    },
+    "pn-dr-saint-kitts-and-nevis": {
+      "file": "pages/data-room-saint-kitts-and-nevis.html",
+      "version": "1.11",
+      "title": "Perfect Saint Kitts and Nevis · Perfect Nations Design Studio (root pn-dr-saint-kitts-and-nevis): the capital already committed (3 lines), the Living Line (7 standards, priced), the asset ledger (65 lines) and the PN Pipeline (2 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-saint-kitts-and-nevis.sealed.json, members set dr-saint-kitts-and-nevis). Built by tools/build_data_room.py from data/saint-kitts-and-nevis.json and the locked private input (data/vault/private/saint-kitts-and-nevis.json.enc).",
+      "url": "https://perfectnations.com/blueprints/saint-kitts-and-nevis/data-room/",
+      "virtual": true
+    },
+    "pn-dr-saint-lucia": {
+      "file": "pages/data-room-saint-lucia.html",
+      "version": "1.11",
+      "title": "Perfect Saint Lucia · Perfect Nations Design Studio (root pn-dr-saint-lucia): the capital already committed (10 lines), the Living Line (7 standards, priced), the asset ledger (69 lines) and the PN Pipeline (8 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-saint-lucia.sealed.json, members set dr-saint-lucia). Built by tools/build_data_room.py from data/saint-lucia.json and the locked private input (data/vault/private/saint-lucia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/saint-lucia/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -6211,6 +6239,66 @@
         6
       ],
       "about": "The whole of Perfect Romania. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-russia": {
+      "file": "data/vault/dr-russia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Russia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-rwanda": {
+      "file": "data/vault/dr-rwanda.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Rwanda. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-saint-kitts-and-nevis": {
+      "file": "data/vault/dr-saint-kitts-and-nevis.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Saint Kitts and Nevis. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-saint-lucia": {
+      "file": "data/vault/dr-saint-lucia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Saint Lucia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
