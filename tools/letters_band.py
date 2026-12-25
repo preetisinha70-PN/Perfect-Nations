@@ -55,7 +55,7 @@ def bump(v):
 def sort_key(name):
     n = unicodedata.normalize('NFKD', name)
     n = ''.join(c for c in n if not unicodedata.combining(c))
-    n = re.sub(r'^the\s+', '', n.strip(), flags=re.I)
+    n = re.sub(r'^(people of\s+)?(the\s+)?', '', n.strip(), flags=re.I)
     return re.sub(r'[^a-z0-9 ]', '', n.lower())
 
 
