@@ -140,7 +140,7 @@ export const PORTRAITS: Record<string, { flag?: string; colours?: string }> = {
   "bahamas": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-bahamas-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-bahamas-768x768.png"},
   "bahrain": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-bahrain-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-bahrain-768x768.png"},
   "bangladesh": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-bangladesh-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/10/pn-portrait-bangladesh-768x768.png"},
-  "barbados": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-barbados-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/07/barbado-trident-in-bloom-768x768.png"},
+  "barbados": {"colours": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-barbados-768x768.png"},
   "belarus": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-belarus-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-belarus-768x768.png"},
   "belgium": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-belgium-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-belgium-768x768.png"},
   "belize": {"flag": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-flag-belize-768x768.png", "colours": "https://perfectnations.com/wp-content/uploads/2026/12/pn-portrait-belize-768x768.png"},
