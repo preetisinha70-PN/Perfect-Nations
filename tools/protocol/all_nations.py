@@ -29,6 +29,13 @@ CHECKED = '2026-11-15'
 SRC = {
     'UN': ('United Nations Protocol, list of 13 November 2026',
            'https://www.un.org/dgacm/sites/www.un.org.dgacm/files/Documents_Protocol/hspmfmlist.pdf'),
+    # 25 December 2026: three heads of government corrected from the news of their taking office
+    'IL-PM': ('Associated Press, PBS News, 10 December 2026',
+              'https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament'),
+    'LT-PM': ('LRT, Lithuanian National Radio and Television, 30 June 2026',
+              'https://www.lrt.lt/en/news-in-english/19/2976107/seimas-votes-to-appoint-sinkevicius-as-new-pm'),
+    'MA-PM': ('Reuters, CNN, 29 September 2026',
+              'https://www.cnn.com/2026/09/29/africa/morocco-woman-prime-minister-intl-latam'),
     'CPH': ('Copenhagen Diplomatic List, 26 October 2026',
             'https://um.dk/media/3pjjbw5h/copenhagen-diplomatic-list-26102026.pdf'),
     'SE': ('Government Offices of Sweden, National Days',
@@ -289,7 +296,7 @@ iceland | Kristrún Frostadóttir | Prime Minister of Iceland |
 india | Narendra Modi | Prime Minister of the Republic of India |
 iraq | Ali Falih Al-Zaidi | Prime Minister of the Republic of Iraq | 2026-05-14
 ireland | Micheál Martin | Taoiseach of Ireland |
-israel | Benjamin Netanyahu | Prime Minister of the State of Israel |
+israel | Gadi Eisenkot | Prime Minister of the State of Israel | 2026-12-10
 italy | Giorgia Meloni | President of the Council of Ministers of the Italian Republic |
 jamaica | Andrew Holness | Prime Minister of Jamaica |
 japan | Takaichi Sanae | Prime Minister of Japan |
@@ -297,7 +304,7 @@ latvia | Andris Kulbergs | Prime Minister of the Republic of Latvia | 2026-05-28
 lebanon | Nawaf Salam | President of the Council of Ministers of the Republic of Lebanon |
 lesotho | Samuel Ntsokoane Matekane | Prime Minister of the Kingdom of Lesotho |
 liechtenstein | Brigitte Haas | Prime Minister of the Principality of Liechtenstein |
-lithuania | Inga Ruginienė | Prime Minister of the Republic of Lithuania |
+lithuania | Mindaugas Sinkevičius | Prime Minister of the Republic of Lithuania | 2026-07-14
 luxembourg | Luc Frieden | Prime Minister of the Grand Duchy of Luxembourg |
 malaysia | Anwar Ibrahim | Prime Minister of Malaysia |
 malta | Robert Abela | Prime Minister of the Republic of Malta |
@@ -305,7 +312,7 @@ mauritius | Navinchandra Ramgoolam | Prime Minister of the Republic of Mauritius
 moldova | Vasile Tofan | Prime Minister of the Republic of Moldova | 2026-07-22
 mongolia | Uchral Nyam-Osor | Prime Minister of Mongolia | 2026-03-30
 montenegro | Milojko Spajić | Prime Minister of Montenegro |
-morocco | Aziz Akhannouch | Head of Government of the Kingdom of Morocco |
+morocco | Fatima Ezzahra El Mansouri | Head of Government of the Kingdom of Morocco | 2026-09-29
 nepal | Balendra Shah | Prime Minister of Nepal | 2026-03-27
 netherlands | Rob Jetten | Prime Minister of the Kingdom of the Netherlands | 2026-02-23
 new-zealand | Christopher Luxon | Prime Minister of New Zealand |
@@ -547,7 +554,21 @@ PORTRAITS = {
     'south-sudan': (UP + 'pn-hog-south-sudan-300x185.jpg', 'Presidential Executive Office of Russia (kremlin.ru), 2026', CC_BY_4),
     # head of state on record (the band shows the Prime Minister)
     'albania': (UP + 'pn-hos-albania-296x300.jpg', 'Presidential Press and Information Office of Azerbaijan, cropped', CC_BY_4),
+    # twelfth batch (25 December 2026): from Preeti Sinha's uploads, licences from their captions, citing the Commons files
+    'benin': (UP12 + 'pn-hog-benin-220x300.jpg', 'Bibamad, 2026, cropped', CC_BY_SA_4),
+    'gambia': (UP12 + 'pn-hog-gambia-240x300.jpg', 'Chatham House, 2018, cropped', CC_BY_2),
+    'kiribati': (UP12 + 'pn-hog-kiribati.jpg', 'Office of the President, Taiwan, 2016, cropped', CC_BY_2),
+    'malawi': (UP12 + 'pn-hog-malawi-300x274.jpg', 'USAID Africa Bureau, 2014, cropped', PD),
+    'marshall-islands': (UP12 + 'pn-hog-marshall-islands-227x300.jpg', 'Nathan Fulton, Department of Foreign Affairs and Trade, Australia, 2022, cropped', CC_BY_4),
+    'nauru': (UP12 + 'pn-hog-nauru-225x300.jpg', 'Prime Minister’s Office of Japan, 2024, cropped', {'label': 'Japan Public Data Licence 1.0, compatible with CC BY 4.0'}),
+    'palau': (UP12 + 'pn-hog-palau-217x300.jpg', 'Office of the President, Taiwan, 2024', {'label': 'free use with attribution'}),
+    'sierra-leone': (UP12 + 'pn-hog-sierra-leone-208x300.jpg', 'UK Department for International Development, 2020, cropped', CC_BY_2),
+    'switzerland': (UP12 + 'pn-hog-switzerland-225x300.jpg', 'Swiss Federal Chancellery, 2025, cropped', {'label': 'free use with attribution'}),
 }
+HOG_SRC = {'israel': 'IL-PM', 'lithuania': 'LT-PM', 'morocco': 'MA-PM'}  # the rest come from the UN list
+# where the face sits in a photograph that is not a centred portrait (portrait_focus)
+FOCUS = {'malawi': '100% 0%', 'sao-tome-and-principe': '20% 0%'}
+
 PORTRAITS_HOG = {
     'india': (UP + 'pn-hos-india-240x300.jpg', 'Prime Minister’s Office, Government of India', {'label': 'GODL-India'}),
     # licence confirmed by the Steward-General from the Wikimedia Commons file page, 15 November 2026
@@ -628,6 +649,22 @@ PORTRAITS_HOG = {
     'germany': (UP + 'pn-hog-germany-221x300.jpg', 'Gatis Rozenfelds, Estonian Government Office, 2026, cropped', CC_BY_4),
     'mauritius': (UP + 'pn-hog-mauritius-226x300.jpg', 'Cabinet Public Relations Office, Government of Japan, 2025, cropped', GOJ),
     'united-kingdom': (UP12 + 'pn-hog-united-kingdom-233x300.jpg', 'House of Commons, 2026, cropped', CC_BY_3),
+    # twelfth batch (25 December 2026): from Preeti Sinha's uploads, licences from their captions, citing the Commons files
+    'bosnia-and-herzegovina': (UP12 + 'pn-hog-bosnia-and-herzegovina-225x300.jpg', 'Michael Gruber, Austrian Foreign Ministry, 2025, cropped', CC_BY_2),
+    'georgia': (UP12 + 'pn-hog-georgia-225x300.jpg', 'Jennifer Jacquemart, European Union, 2024, cropped', CC_BY_4),
+    'israel': (UP12 + 'pn-hog-israel-240x300.jpg', 'Elad Malka, 2023, cropped', CC_BY_SA_3),
+    'lesotho': (UP12 + 'pn-hog-lesotho-239x300.jpg', 'Adam Schultz, The White House, 2022, cropped', PD),
+    'liechtenstein': (UP12 + 'pn-hog-liechtenstein-225x300.jpg', 'Michael Zanghellini, Presse- und Informationsamt, Vaduz, 2025, cropped', {'label': 'free use with attribution'}),
+    'lithuania': (UP12 + 'pn-hog-lithuania-207x300.jpg', 'Pagulbi74, 2016', {'label': 'CC0 1.0', 'url': 'https://creativecommons.org/publicdomain/zero/1.0/'}),
+    'mongolia': (UP12 + 'pn-hog-mongolia-225x300.jpg', 'Federation Council of Russia (council.gov.ru), 2026, cropped', CC_BY_4),
+    'morocco': (UP12 + 'pn-hog-morocco-224x300.jpg', 'Presidential Executive Office of Russia (kremlin.ru), 2026, cropped', CC_BY_4),
+    'nepal': (UP12 + 'pn-hog-nepal-210x300.jpg', 'Prime Minister’s Office, Government of India, 2026', {'label': 'GODL-India'}),
+    'netherlands': (UP12 + 'pn-hog-netherlands-225x300.jpg', 'Martine van Bemmel, D66, 2017, cropped', CC_BY_SA_4),
+    'romania': (UP12 + 'pn-hog-romania-225x300.jpg', 'Arash99777, 2026, cropped', CC_BY_SA_4),
+    'saint-kitts-and-nevis': (UP12 + 'pn-hog-saint-kitts-and-nevis-215x300.jpg', 'Office of the President, Taiwan, 2024', CC_BY_2),
+    'sao-tome-and-principe': (UP12 + 'pn-hog-sao-tome-and-principe-300x282.jpg', 'Prime Minister’s Office of Japan, 2025', {'label': 'Japan Public Data Licence 1.0, compatible with CC BY 4.0'}),
+    'timor-leste': (UP12 + 'pn-hog-timor-leste-206x300.jpg', 'Prime Minister’s Office of Japan, 2023, cropped', GOJ),
+    'tuvalu': (UP12 + 'pn-hog-tuvalu-227x300.jpg', 'Office of the President, Taiwan, 2024', CC_BY_2),
     # on record only: Lebanon is in the cautious register, whose band shows no photograph
     'lebanon': (UP12 + 'pn-hog-lebanon-210x300.jpg', 'Freddie Everett, U.S. Department of State, 2026, cropped', PD),
 }
@@ -684,7 +721,7 @@ def main():
         l = leaders.get(slug) or others.get(slug)
         if not l:
             return {'same_as_head_of_state': True}
-        rec = {'title': l['title'], 'name': l['name'], 'portrait': '', 'source': src('UN')}
+        rec = {'title': l['title'], 'name': l['name'], 'portrait': '', 'source': src(HOG_SRC.get(slug, 'UN'))}
         if l['since']:
             rec['since'] = l['since']
         return rec
@@ -700,6 +737,8 @@ def main():
             rec['portrait'], rec['portrait_credit'] = url, credit
             if licence:
                 rec['portrait_licence'] = licence
+            if FOCUS.get(slug):
+                rec['portrait_focus'] = FOCUS[slug]
     missing = sorted(set(names) - set(table) - {'france'})
     extra = sorted(set(table) - set(names))
     if missing or extra:
