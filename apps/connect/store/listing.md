@@ -42,7 +42,7 @@ A COMMUNITY THAT DESIGNS WHAT COMES NEXT
 • Post, ask questions and run polls; share photos and stories; react, comment and repost.
 • Connect with members, and message them one to one or in groups.
 • Every post and comment is translated into English, so members of every nation can talk to each other.
-• Co-Designers, by invitation, meet officials in each nation’s private room and download the data.
+• Everyone who joins is a Co-Designer, free. Open every nation’s Design Studio and create private groups with your connections.
 
 SAFE BY DESIGN
 • Every post, comment, photo and message is checked before and after it appears, in every language.
