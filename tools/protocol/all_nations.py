@@ -564,6 +564,11 @@ PORTRAITS = {
     'palau': (UP12 + 'pn-hog-palau-217x300.jpg', 'Office of the President, Taiwan, 2024', {'label': 'free use with attribution'}),
     'sierra-leone': (UP12 + 'pn-hog-sierra-leone-208x300.jpg', 'UK Department for International Development, 2020, cropped', CC_BY_2),
     'switzerland': (UP12 + 'pn-hog-switzerland-225x300.jpg', 'Swiss Federal Chancellery, 2025, cropped', {'label': 'free use with attribution'}),
+    # fourteenth batch (25 December 2026): from Preeti Sinha's uploads, licences from their captions, citing the Commons files
+    'holy-see': (UP12 + 'pn-hos-holy-see-209x300.jpg', 'Edgar Beltrán, The Pillar, 2025, cropped', CC_BY_SA_4),
+    'madagascar': (UP12 + 'pn-hos-madagascar-228x300.jpg', 'Sergey Bobylev, Presidential Executive Office of Russia, 2026, cropped', CC_BY_4),
+    'monaco': (UP12 + 'pn-hos-monaco-225x300.jpg', 'Ricardo Stuckert, Presidency of Brazil, 2025, cropped', CC_BY_SA_2),
+    'peru': (UP12 + 'pn-hos-peru-225x300.jpg', 'Ministerio de la Producción, Peru, 2026, cropped and edited', PD),
 }
 HOG_SRC = {'israel': 'IL-PM', 'lithuania': 'LT-PM', 'morocco': 'MA-PM'}  # the rest come from the UN list
 # where the face sits in a photograph that is not a centred portrait (portrait_focus)
@@ -665,6 +670,14 @@ PORTRAITS_HOG = {
     'sao-tome-and-principe': (UP12 + 'pn-hog-sao-tome-and-principe-300x282.jpg', 'Prime Minister’s Office of Japan, 2025', {'label': 'Japan Public Data Licence 1.0, compatible with CC BY 4.0'}),
     'timor-leste': (UP12 + 'pn-hog-timor-leste-206x300.jpg', 'Prime Minister’s Office of Japan, 2023, cropped', GOJ),
     'tuvalu': (UP12 + 'pn-hog-tuvalu-227x300.jpg', 'Office of the President, Taiwan, 2024', CC_BY_2),
+    # thirteenth batch (25 December 2026): a still from a video released under Creative Commons Attribution on YouTube
+    'cabo-verde': (UP12 + 'pn-hog-cabo-verde-226x300.jpg', 'Nha Terra Nha Cretcheu, 2026, still from video', CC_BY_4),
+    # fourteenth batch (25 December 2026): from Preeti Sinha's uploads, licences from their captions, citing the Commons files
+    'hungary': (UP12 + 'pn-hog-hungary-225x300.jpg', 'Norbert Banhalmi, 2026, cropped', CC_BY_SA_4),
+    'latvia': (UP12 + 'pn-hog-latvia-225x300.jpg', 'Gints Ivuskans, European Union, 2026, cropped', CC_BY_4),
+    'moldova': (UP12 + 'pn-hog-moldova-238x300.jpg', 'Government of Moldova, 2026', CC_BY_SA_4),
+    'slovenia': (UP12 + 'pn-hog-slovenia-226x300.jpg', 'Government of Slovenia, 2026, cropped', PD),
+    'solomon-islands': (UP12 + 'pn-hog-solomon-islands-232x300.jpg', 'Prime Minister’s Office of Japan, 2026, cropped', {'label': 'Japan Public Data Licence 1.0, compatible with CC BY 4.0'}),
     # on record only: Lebanon is in the cautious register, whose band shows no photograph
     'lebanon': (UP12 + 'pn-hog-lebanon-210x300.jpg', 'Freddie Everett, U.S. Department of State, 2026, cropped', PD),
 }
