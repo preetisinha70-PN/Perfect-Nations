@@ -38,7 +38,7 @@ const WORDS: Record<string, string> = {
   room_reply: "replied in a deal room",
   mention: "mentioned you in the Design Studio",
   message: "sent you a message",
-  room_invite: "invited you to a private room",
+  room_invite: "invited you to a private group",
 };
 
 type Note = { id: number; member_id: string; kind: string; post_id: string | null; wire_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; actor_id: string | null; course_id?: string | null; event_id?: string | null; conversation_id?: string | null; read_at?: string | null };
