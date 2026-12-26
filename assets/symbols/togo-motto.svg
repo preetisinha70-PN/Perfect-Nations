@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+<title id="t">A ribbon scroll in three panels, one for each word of the motto of Togo, “Travail – Liberté – Patrie”, engraved in gold on deep teal</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#14606F"/><stop offset="1" stop-color="#0B3D45"/></radialGradient>
+<g id="end" stroke="#0B3D45" stroke-width="1.6" stroke-linejoin="round">
+<path d="M74 118C58 116 42 122 26 132L42 152L30 172C46 164 60 160 74 162Z" fill="#E3C258"/>
+<path d="M70 128C56 127 46 131 36 136M70 152C58 152 48 156 40 161" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M62 136L80 152V130Z" fill="#B08F38"/>
+</g>
+</defs>
+<circle cx="120" cy="120" r="120" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="111" fill="none" stroke="#E3C258" stroke-opacity=".55" stroke-width="1.5"/>
+<g transform="translate(0 6)">
+<use href="#end"/>
+<use href="#end" transform="matrix(-1 0 0 1 240 0)"/>
+<path d="M62 88Q120 62 178 88V136Q120 110 62 136Z" fill="#E3C258" stroke="#0B3D45" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M68 97Q120 73 172 97M68 127Q120 103 172 127" fill="none" stroke="#0B3D45" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</svg>
