@@ -538,7 +538,7 @@
     },
     "pn-bp-senegal": {
       "file": "pages/blueprint-senegal.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "Senegal blueprint",
       "url": "https://perfectnations.com/blueprints/senegal/"
     },
@@ -898,7 +898,7 @@
     },
     "pn-bp-seychelles": {
       "file": "pages/blueprint-seychelles.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "Seychelles blueprint",
       "url": "https://perfectnations.com/blueprints/seychelles/"
     },
@@ -1630,7 +1630,7 @@
     },
     "pn-bp-serbia": {
       "file": "pages/blueprint-serbia.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "Serbia blueprint",
       "url": "https://perfectnations.com/blueprints/serbia/"
     },
@@ -4051,6 +4051,34 @@
       "title": "Perfect São Tomé and Príncipe · Perfect Nations Design Studio (root pn-dr-sao-tome-and-principe): the capital already committed (13 lines), the Living Line (7 standards, priced), the asset ledger (61 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-sao-tome-and-principe.sealed.json, members set dr-sao-tome-and-principe). Built by tools/build_data_room.py from data/sao-tome-and-principe.json and the locked private input (data/vault/private/sao-tome-and-principe.json.enc).",
       "url": "https://perfectnations.com/blueprints/sao-tome-and-principe/data-room/",
       "virtual": true
+    },
+    "pn-dr-saudi-arabia": {
+      "file": "pages/data-room-saudi-arabia.html",
+      "version": "1.11",
+      "title": "Perfect Saudi Arabia · Perfect Nations Design Studio (root pn-dr-saudi-arabia): the capital already committed (23 lines), the Living Line (7 standards, priced), the asset ledger (57 lines) and the PN Pipeline (11 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-saudi-arabia.sealed.json, members set dr-saudi-arabia). Built by tools/build_data_room.py from data/saudi-arabia.json and the locked private input (data/vault/private/saudi-arabia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/saudi-arabia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-senegal": {
+      "file": "pages/data-room-senegal.html",
+      "version": "1.11",
+      "title": "Perfect Senegal · Perfect Nations Design Studio (root pn-dr-senegal): the capital already committed (21 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (16 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-senegal.sealed.json, members set dr-senegal). Built by tools/build_data_room.py from data/senegal.json and the locked private input (data/vault/private/senegal.json.enc).",
+      "url": "https://perfectnations.com/blueprints/senegal/data-room/",
+      "virtual": true
+    },
+    "pn-dr-serbia": {
+      "file": "pages/data-room-serbia.html",
+      "version": "1.11",
+      "title": "Perfect Serbia · Perfect Nations Design Studio (root pn-dr-serbia): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-serbia.sealed.json, members set dr-serbia). Built by tools/build_data_room.py from data/serbia.json and the locked private input (data/vault/private/serbia.json.enc).",
+      "url": "https://perfectnations.com/blueprints/serbia/data-room/",
+      "virtual": true
+    },
+    "pn-dr-seychelles": {
+      "file": "pages/data-room-seychelles.html",
+      "version": "1.11",
+      "title": "Perfect Seychelles · Perfect Nations Design Studio (root pn-dr-seychelles): the capital already committed (16 lines), the Living Line (7 standards, priced), the asset ledger (58 lines) and the PN Pipeline (10 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-seychelles.sealed.json, members set dr-seychelles). Built by tools/build_data_room.py from data/seychelles.json and the locked private input (data/vault/private/seychelles.json.enc).",
+      "url": "https://perfectnations.com/blueprints/seychelles/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -6387,6 +6415,66 @@
         6
       ],
       "about": "The whole of Perfect São Tomé and Príncipe. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-saudi-arabia": {
+      "file": "data/vault/dr-saudi-arabia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Saudi Arabia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-senegal": {
+      "file": "data/vault/dr-senegal.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Senegal. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-serbia": {
+      "file": "data/vault/dr-serbia.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Serbia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-seychelles": {
+      "file": "data/vault/dr-seychelles.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Seychelles. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
