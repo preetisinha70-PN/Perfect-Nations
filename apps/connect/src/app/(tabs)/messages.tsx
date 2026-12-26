@@ -9,6 +9,7 @@ import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import type { MemberLite } from '../../lib/types';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
+import { GroupCard } from '../../components/GroupCard';
 import { useT } from '../../lib/lang';
 import { notice } from '../../lib/actions';
 import { answerInvite, chatNames, myRoomInvites } from '../../lib/rooms';
@@ -45,7 +46,7 @@ export default function Messages() {
     <View style={{ padding: 12, gap: 10 }}>
       {asks.map((i) => (
         <View key={i.conversation_id} style={st.ask}>
-          <Text style={st.aK}>{t('Invitation to a private room')}</Text>
+          <Text style={st.aK}>{t('Invitation to a private group')}</Text>
           <Text style={st.aH}>{i.title}</Text>
           <Text style={st.aL}>{t('From {x}', { x: i.inviter ?? t('A Co-Designer') })} · {i.members === 1 ? t('1 Co-Designer') : t('{n} Co-Designers', { n: i.members })}</Text>
           {i.purpose ? <Text style={st.aL}>{i.purpose}</Text> : null}
@@ -55,10 +56,8 @@ export default function Messages() {
           </View>
         </View>
       ))}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        <Btn label={t('New private room')} onPress={() => router.push('/new-room')} style={{ flexGrow: 1 }} />
-        <Btn kind="line" label={t('New message')} onPress={() => router.push('/new-message')} style={{ flexGrow: 1 }} />
-      </View>
+      <GroupCard />
+      <Btn kind="line" label={t('New message')} onPress={() => router.push('/new-message')} />
     </View>
   );
   return (
@@ -66,7 +65,7 @@ export default function Messages() {
       data={rows.filter((c) => c.kind !== 'co_designers')}
       keyExtractor={(c) => c.id}
       ListHeaderComponent={head}
-      ListEmptyComponent={<Empty title={t('No conversations yet')} line={t('Connect with Co-Designers, then message them here or invite them to a private room.')} />}
+      ListEmptyComponent={<Empty title={t('No conversations yet')} line={t('Connect with Co-Designers, then message them here or invite them to a private group.')} />}
       renderItem={({ item }) => {
         const others = item.conversation_members.filter((m) => m.member_id !== session.user.id).map((m) => m.member).filter(Boolean) as MemberLite[];
         const mine = item.conversation_members.find((m) => m.member_id === session.user.id);
@@ -77,7 +76,7 @@ export default function Messages() {
             {item.kind === 'private_room' ? <View style={st.lock}><Ionicons name="lock-closed" size={20} color={C.gold} /></View> : <Avatar m={others[0]} size={46} />}
             <View style={{ flex: 1 }}>
               <Text style={[st.name, unread && { color: C.terracotta }]} numberOfLines={1}>{name}</Text>
-              <Text style={st.sub} numberOfLines={1}>{item.kind === 'private_room' ? `${t('Private room')} · ${others.length ? t('{n} Co-Designers', { n: others.length + 1 }) : t('1 Co-Designer')}` : item.is_group ? t('{n} Co-Designers', { n: others.length + 1 }) : others[0]?.headline ?? ''}</Text>
+              <Text style={st.sub} numberOfLines={1}>{item.kind === 'private_room' ? `${t('Private group')} · ${others.length ? t('{n} Co-Designers', { n: others.length + 1 }) : t('1 Co-Designer')}` : item.is_group ? t('{n} Co-Designers', { n: others.length + 1 }) : others[0]?.headline ?? ''}</Text>
             </View>
             <View style={{ alignItems: 'flex-end', gap: 4 }}>
               <Text style={st.time}>{ago(item.last_message_at)}</Text>

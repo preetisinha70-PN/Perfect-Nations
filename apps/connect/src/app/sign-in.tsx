@@ -72,7 +72,7 @@ export default function SignIn() {
     <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }} keyboardShouldPersistTaps="handled">
       <Text style={st.k}>Perfect Nations</Text>
       <Text style={st.h}>{mode === 'join' ? 'Join the Design Studio.' : 'Welcome back.'}</Text>
-      <Text style={st.lead}>{mode === 'join' ? 'Become a Co-Designer, free: every deal of 195 nations, posts, messages and private rooms. Already joined? Tap Sign in.' : 'For Co-Designers who have already joined. Not joined yet? Tap New here.'}</Text>
+      <Text style={st.lead}>{mode === 'join' ? 'Become a Co-Designer, free: every deal of 195 nations, posts, messages and private groups. Already joined? Tap Sign in.' : 'For Co-Designers who have already joined. Not joined yet? Tap New here.'}</Text>
       <View style={st.tabs}>
         <Pressable onPress={() => setMode('join')} style={[st.tab, mode === 'join' && st.tabOn]}><Text style={[st.tabT, mode === 'join' && st.tabTOn]}>New here</Text></Pressable>
         <Pressable onPress={() => setMode('in')} style={[st.tab, mode === 'in' && st.tabOn]}><Text style={[st.tabT, mode === 'in' && st.tabTOn]}>Sign in</Text></Pressable>

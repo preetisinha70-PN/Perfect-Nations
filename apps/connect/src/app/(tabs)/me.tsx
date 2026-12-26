@@ -84,7 +84,8 @@ export default function Me() {
         {row('search-outline', 'Find Co-Designers', () => router.push('/people'))}
         {row('calendar-outline', 'Events and your places', () => router.push('/events'))}
         {row('bookmark-outline', 'Saved posts', () => router.push('/saved'))}
-        {row('lock-closed-outline', 'Messages and private rooms', () => router.push('/messages'))}
+        {row('lock-closed-outline', 'Create a private group', () => router.push('/new-room'))}
+        {row('chatbubbles-outline', 'Messages and private groups', () => router.push('/messages'))}
         {row('ribbon-outline', 'Co-Designers and Principal Designers', () => router.push('/co-designer'))}
         {row('shield-checkmark-outline', 'Community Rules', () => router.push('/rules'))}
         {row('eye-off-outline', 'Privacy Policy', () => openLegal('privacy'))}

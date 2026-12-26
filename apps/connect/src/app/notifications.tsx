@@ -12,7 +12,7 @@ import type { MemberLite } from '../lib/types';
 import { Avatar, Empty, Loading } from '../components/ui';
 
 type Note = { id: number; kind: string; post_id: string | null; wire_id: string | null; event_id: string | null; conversation_id: string | null; nation_slug?: string | null; body: string | null; created_at: string; read_at: string | null; actor: MemberLite | null };
-const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer', message: 'sent you a message', room_invite: 'invited you to a private room', mention: 'mentioned you', course_request: 'asked about a course', event_request: 'registered for an event' };
+const WORDS: Record<string, string> = { like: 'reacted to your post', repost: 'reposted your post', comment: 'commented on your post', connect_request: 'asked to connect', connect_accept: 'accepted your request to connect', room_reply: 'replied in a deal room', co_designer_request: 'asked to become a Co-Designer', message: 'sent you a message', room_invite: 'invited you to a private group', mention: 'mentioned you', course_request: 'asked about a course', event_request: 'registered for an event' };
 
 export default function Notifications() {
   const { session } = useAuth();

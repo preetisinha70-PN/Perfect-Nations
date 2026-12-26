@@ -26,7 +26,7 @@ export default function NewRoom() {
   const [nation, setNation] = useState('');
   const [all, setAll] = useState<{ slug: string; name: string }[]>([]);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { if (room) nav.setOptions({ title: t('Invite to the room') }); else nations().then((n) => setAll(n.list.map((x) => ({ slug: x.slug, name: x.name })))); }, [room]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (room) nav.setOptions({ title: t('Invite to the group') }); else nations().then((n) => setAll(n.list.map((x) => ({ slug: x.slug, name: x.name })))); }, [room]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!session) return;
     (async () => {
@@ -41,13 +41,13 @@ export default function NewRoom() {
   const exact = useMemo(() => all.find((n) => n.name.toLowerCase() === q), [all, q]);
   const hints = q && !exact ? all.filter((n) => n.name.toLowerCase().includes(q)).slice(0, 5) : [];
 
-  if (ready && !session) return <Empty title={t('Private rooms')} line={t('Join Perfect Nations to open a private room.')} action={<Btn label={t('Join Perfect Nations')} onPress={() => router.replace('/sign-in')} />} />;
+  if (ready && !session) return <Empty title={t('Private groups')} line={t('Join Perfect Nations to open a private group.')} action={<Btn label={t('Join Perfect Nations')} onPress={() => router.replace('/sign-in')} />} />;
   if (!list) return <Loading />;
   const go = async () => {
     setBusy(true);
     const { data, error } = room ? await inviteToRoom(room, [...pick]) : await createRoom(name.trim(), [...pick], purpose.trim(), exact?.slug ?? null);
     setBusy(false);
-    if (error) return notice(t(room ? 'Not sent' : 'The room did not open'), error.message);
+    if (error) return notice(t(room ? 'Not sent' : 'The group did not open'), error.message);
     if (room) router.back(); else router.replace(`/chat/${data}`);
   };
   const ok = pick.size > 0 && (!!room || (name.trim().length >= 3 && (!q || !!exact)));
@@ -61,8 +61,8 @@ export default function NewRoom() {
         <View style={{ padding: 14, gap: 10 }}>
           {!room ? (
             <>
-              <Text style={st.lead}>{t('Only the people you invite can see this room or know that it exists. Each one accepts or declines.')}</Text>
-              <TextInput value={name} onChangeText={setName} placeholder={t('Name the room')} placeholderTextColor={C.muted} style={st.input} maxLength={80} />
+              <Text style={st.lead}>{t('Only the people you invite can see this group or know that it exists. Each one accepts or declines.')}</Text>
+              <TextInput value={name} onChangeText={setName} placeholder={t('Name the group')} placeholderTextColor={C.muted} style={st.input} maxLength={80} />
               <TextInput value={purpose} onChangeText={setPurpose} placeholder={t('What it is for (optional)')} placeholderTextColor={C.muted} style={st.input} maxLength={160} />
               <TextInput value={nation} onChangeText={setNation} placeholder={t('Nation (optional)')} placeholderTextColor={C.muted} style={[st.input, exact && { borderColor: C.gold }]} maxLength={60} />
               {hints.length ? <View style={st.hints}>{hints.map((h) => <Pressable key={h.slug} onPress={() => setNation(h.name)} style={st.hint}><Text style={st.hintT}>{h.name}</Text></Pressable>)}</View>
@@ -73,7 +73,7 @@ export default function NewRoom() {
         </View>
       }
       ListEmptyComponent={<Empty title={t(room ? 'No one left to invite' : 'No connections yet')} line={t('Find people in the Design Studio, tap Connect, then invite them here.')} action={<Btn label={t('Find Co-Designers')} onPress={() => router.replace('/people')} />} />}
-      ListFooterComponent={list.length ? <Btn label={busy ? t('One moment…') : t(room ? 'Send the invitations' : 'Create the room')} onPress={go} disabled={!ok || busy} style={{ margin: 14 }} /> : undefined}
+      ListFooterComponent={list.length ? <Btn label={busy ? t('One moment…') : t(room ? 'Send the invitations' : 'Create the group')} onPress={go} disabled={!ok || busy} style={{ margin: 14 }} /> : undefined}
       renderItem={({ item }) => {
         const on = pick.has(item.other.id);
         return (
