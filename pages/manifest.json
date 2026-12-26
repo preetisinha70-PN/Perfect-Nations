@@ -892,7 +892,7 @@
     },
     "pn-bp-sao-tome-and-principe": {
       "file": "pages/blueprint-sao-tome-and-principe.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "São Tomé and Príncipe blueprint",
       "url": "https://perfectnations.com/blueprints/sao-tome-and-principe/"
     },
@@ -1180,7 +1180,7 @@
     },
     "pn-bp-samoa": {
       "file": "pages/blueprint-samoa.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "Samoa blueprint",
       "url": "https://perfectnations.com/blueprints/samoa/"
     },
@@ -1348,7 +1348,7 @@
     },
     "pn-bp-saint-vincent-and-the-grenadines": {
       "file": "pages/blueprint-saint-vincent-and-the-grenadines.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "Saint Vincent and the Grenadines blueprint",
       "url": "https://perfectnations.com/blueprints/saint-vincent-and-the-grenadines/"
     },
@@ -1504,7 +1504,7 @@
     },
     "pn-bp-san-marino": {
       "file": "pages/blueprint-san-marino.html",
-      "version": "16.30",
+      "version": "16.31",
       "title": "San Marino blueprint",
       "url": "https://perfectnations.com/blueprints/san-marino/"
     },
@@ -4023,6 +4023,34 @@
       "title": "Perfect Saint Lucia · Perfect Nations Design Studio (root pn-dr-saint-lucia): the capital already committed (10 lines), the Living Line (7 standards, priced), the asset ledger (69 lines) and the PN Pipeline (8 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-saint-lucia.sealed.json, members set dr-saint-lucia). Built by tools/build_data_room.py from data/saint-lucia.json and the locked private input (data/vault/private/saint-lucia.json.enc).",
       "url": "https://perfectnations.com/blueprints/saint-lucia/data-room/",
       "virtual": true
+    },
+    "pn-dr-saint-vincent-and-the-grenadines": {
+      "file": "pages/data-room-saint-vincent-and-the-grenadines.html",
+      "version": "1.11",
+      "title": "Perfect Saint Vincent and the Grenadines · Perfect Nations Design Studio (root pn-dr-saint-vincent-and-the-grenadines): the capital already committed (13 lines), the Living Line (7 standards, priced), the asset ledger (63 lines) and the PN Pipeline (9 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-saint-vincent-and-the-grenadines.sealed.json, members set dr-saint-vincent-and-the-grenadines). Built by tools/build_data_room.py from data/saint-vincent-and-the-grenadines.json and the locked private input (data/vault/private/saint-vincent-and-the-grenadines.json.enc).",
+      "url": "https://perfectnations.com/blueprints/saint-vincent-and-the-grenadines/data-room/",
+      "virtual": true
+    },
+    "pn-dr-samoa": {
+      "file": "pages/data-room-samoa.html",
+      "version": "1.11",
+      "title": "Perfect Samoa · Perfect Nations Design Studio (root pn-dr-samoa): the capital already committed (12 lines), the Living Line (7 standards, priced), the asset ledger (60 lines) and the PN Pipeline (9 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-samoa.sealed.json, members set dr-samoa). Built by tools/build_data_room.py from data/samoa.json and the locked private input (data/vault/private/samoa.json.enc).",
+      "url": "https://perfectnations.com/blueprints/samoa/data-room/",
+      "virtual": true
+    },
+    "pn-dr-san-marino": {
+      "file": "pages/data-room-san-marino.html",
+      "version": "1.11",
+      "title": "Perfect San Marino · Perfect Nations Design Studio (root pn-dr-san-marino): the capital already committed (0 lines), the Living Line (7 standards, priced), the asset ledger (48 lines) and the PN Pipeline (0 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-san-marino.sealed.json, members set dr-san-marino). Built by tools/build_data_room.py from data/san-marino.json and the locked private input (data/vault/private/san-marino.json.enc).",
+      "url": "https://perfectnations.com/blueprints/san-marino/data-room/",
+      "virtual": true
+    },
+    "pn-dr-sao-tome-and-principe": {
+      "file": "pages/data-room-sao-tome-and-principe.html",
+      "version": "1.11",
+      "title": "Perfect São Tomé and Príncipe · Perfect Nations Design Studio (root pn-dr-sao-tome-and-principe): the capital already committed (13 lines), the Living Line (7 standards, priced), the asset ledger (61 lines) and the PN Pipeline (12 lines). The first three lines of each room are free; the whole room is sealed (data/vault/dr-sao-tome-and-principe.sealed.json, members set dr-sao-tome-and-principe). Built by tools/build_data_room.py from data/sao-tome-and-principe.json and the locked private input (data/vault/private/sao-tome-and-principe.json.enc).",
+      "url": "https://perfectnations.com/blueprints/sao-tome-and-principe/data-room/",
+      "virtual": true
     }
   },
   "redirects": {
@@ -6299,6 +6327,66 @@
         6
       ],
       "about": "The whole of Perfect Saint Lucia. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-saint-vincent-and-the-grenadines": {
+      "file": "data/vault/dr-saint-vincent-and-the-grenadines.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Saint Vincent and the Grenadines. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-samoa": {
+      "file": "data/vault/dr-samoa.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect Samoa. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-san-marino": {
+      "file": "data/vault/dr-san-marino.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect San Marino. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
+    },
+    "dr-sao-tome-and-principe": {
+      "file": "data/vault/dr-sao-tome-and-principe.sealed.json",
+      "levels": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "download": [
+        2,
+        5,
+        6
+      ],
+      "about": "The whole of Perfect São Tomé and Príncipe. Level 6 (Co-Designer) and administrators open it and may download it; levels 2, 3 and 5 (closed to new sign-ups) keep it for anyone still on them."
     }
   },
   "members_about": "Members-only data (Live Pages 1.6): each set is a file sealed by tools/vault.py with the site public key in data/vault/site-public-key.pem. The site holds the private key and serves a set only to the Paid Memberships Pro levels listed, at admin-ajax.php?action=pn_members_data&set=<name>.",
