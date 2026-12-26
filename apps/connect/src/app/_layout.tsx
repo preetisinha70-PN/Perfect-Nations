@@ -91,7 +91,7 @@ export default function Root() {
         <Stack.Screen name="email-settings" options={{ title: 'Email notifications' }} />
         <Stack.Screen name="co-designer" options={{ title: 'Co-Designers' }} />
         <Stack.Screen name="welcome" options={{ title: 'Your profile', presentation: 'modal' }} />
-        <Stack.Screen name="new-room" options={{ title: 'New private room', presentation: 'modal' }} />
+        <Stack.Screen name="new-room" options={{ title: 'Create a private group', presentation: 'modal' }} />
         <Stack.Screen name="new-message" options={{ title: 'New message', presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ title: 'Moderation' }} />
         <Stack.Screen name="pipeline" options={{ title: 'PN Pipeline' }} />

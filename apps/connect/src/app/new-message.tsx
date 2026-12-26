@@ -32,7 +32,7 @@ export default function NewMessage() {
         <View style={{ padding: 14, gap: 10 }}>
           <Pressable style={st.room} onPress={() => router.replace('/new-room')}>
             <Ionicons name="lock-closed" size={18} color={C.gold} />
-            <Text style={st.roomT}>Several people? Open a private room</Text>
+            <Text style={st.roomT}>Several people? Create a private group</Text>
             <Ionicons name="chevron-forward" size={18} color={C.gold} />
           </Pressable>
           <Text style={st.tip}>Tap a name to message.</Text>

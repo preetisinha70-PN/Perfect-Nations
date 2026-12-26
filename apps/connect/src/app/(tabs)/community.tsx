@@ -18,6 +18,7 @@ import { PostCard } from '../../components/PostCard';
 import { assetPhotos, PostPhotos, visiblePhotos } from '../../components/Photos';
 import { Avatar, Btn, Empty, Loading } from '../../components/ui';
 import { fetchNextEvent, type EventCardData } from '../../lib/events';
+import { GroupCard } from '../../components/GroupCard';
 import { NextEvent } from '../../components/EventBits';
 
 const VIEWS = ['Everyone', 'My connections'] as const;
@@ -156,6 +157,7 @@ export default function Community() {
               <Text style={st.qbT}>Saved</Text>
             </Pressable>
           </View>
+          <GroupCard style={{ marginHorizontal: 12, marginTop: 10 }} />
           {view === 'Everyone' && nextEv ? <NextEvent e={nextEv} /> : null}
           {view === 'Everyone' && qotd ? <QuestionOfDay q={qotd} /> : null}
           {view === 'Everyone' && !qotd && me?.is_admin ? (

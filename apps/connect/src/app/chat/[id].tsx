@@ -89,26 +89,26 @@ export default function Chat() {
       <Pressable style={st.band} onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }}>
         <Ionicons name="lock-closed" size={16} color={C.gold} />
         <View style={{ flex: 1 }}>
-          <Text style={st.bandH}>{[t('Private room'), nation, c.conversation_members.length === 1 ? t('1 Co-Designer') : t('{n} Co-Designers', { n: c.conversation_members.length })].filter(Boolean).join(' · ')}</Text>
+          <Text style={st.bandH}>{[t('Private group'), nation, c.conversation_members.length === 1 ? t('1 Co-Designer') : t('{n} Co-Designers', { n: c.conversation_members.length })].filter(Boolean).join(' · ')}</Text>
           {c.purpose ? <Text style={st.bandT}>{c.purpose}</Text> : null}
         </View>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={C.gold} />
       </Pressable>
       {open ? (
         <ScrollView style={st.panel} contentContainerStyle={{ padding: 14, gap: 10 }}>
-          {c.conversation_members.map((m) => person(m.member, m.member_id, m.member_id === c.created_by ? t('Runs this room') : m.member?.headline ?? '',
-            runs && m.member_id !== uid ? { label: t('Remove'), go: () => setAsk({ title: t('Remove {x} from the room?', { x: m.member?.display_name ?? '' }), label: t('Remove'), go: () => out(m.member_id) }) } : undefined))}
+          {c.conversation_members.map((m) => person(m.member, m.member_id, m.member_id === c.created_by ? t('Runs this group') : m.member?.headline ?? '',
+            runs && m.member_id !== uid ? { label: t('Remove'), go: () => setAsk({ title: t('Remove {x} from the group?', { x: m.member?.display_name ?? '' }), label: t('Remove'), go: () => out(m.member_id) }) } : undefined))}
           {runs ? wait.map((w) => person(w.member, w.member_id, t('Invited, not yet answered'), { label: t('Withdraw'), go: () => out(w.member_id) })) : null}
           <View style={st.btns}>
             {runs ? <Btn small label={t('Invite')} onPress={() => router.push(`/new-room?room=${id}`)} /> : null}
-            <Btn small kind="line" label={t('Leave the room')} onPress={() => setAsk({
-              title: c.conversation_members.length === 1 ? t('Leave? You are the only Co-Designer, so the room and its messages will be deleted.') : runs ? t('Leave? The Co-Designer who has been here longest will run the room.') : t('Leave this room?'),
-              label: t('Leave the room'), go: leave })} />
+            <Btn small kind="line" label={t('Leave the group')} onPress={() => setAsk({
+              title: c.conversation_members.length === 1 ? t('Leave? You are the only Co-Designer, so the group and its messages will be deleted.') : runs ? t('Leave? The Co-Designer who has been here longest will run the group.') : t('Leave this group?'),
+              label: t('Leave the group'), go: leave })} />
           </View>
-          <Text style={st.fine}>{t('Only the people in this room can read it. As everywhere in the app, an automated check reads each message for safety and translates it, and a message that someone reports is seen by Perfect Nations.')}</Text>
+          <Text style={st.fine}>{t('Only the people in this group can read it. As everywhere in the app, an automated check reads each message for safety and translates it, and a message that someone reports is seen by Perfect Nations.')}</Text>
         </ScrollView>
       ) : null}
-      <Room table="messages" field="conversation_id" value={id} emptyLine="The room is open. Write in any language: it is shown in English to the others." />
+      <Room table="messages" field="conversation_id" value={id} emptyLine="The group is open. Write in any language: it is shown in English to the others." />
       <Sheet open={!!ask} onClose={() => setAsk(null)} title={ask?.title} items={ask ? [{ label: ask.label, danger: true, onPress: ask.go }] : []} />
     </View>
   );
